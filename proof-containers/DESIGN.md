@@ -598,3 +598,19 @@
 - Settings 'Undo seconds' (30; 5-120, whole) for Scan and Use in this call; after Fill an Undo chip (bottom right, 44 px) stays while the
   Scan sheet is closed. R9: a dual 35/5 shows the side's own rated µF. Labels scan.retry / wrongsys / oldunit / clear / keep / badphoto /
   badread / photosdone / waiting / undofoot. Test r85 (15; fails on 0.61.0); test-harness: lockBusy, noNet, onSleep, cache.remove, run().
+
+## 0.62.0 (Prompts no. 217 stage 2, F: Task no. 215 R7 + Danny's scan test (3)) (script unchanged: test-door-14)
+- 13 equipment Fields (tools/convert-to-0620.js, fixture S63), names from the equipment library: Condenser Product no., Condenser MCA,
+  Factory charge (lb), Refrigerant (Outdoor); Air handler Product no., Air handler MCA, Metering device, Blower HP, Motor type, Heat kit,
+  Heat kit kW, Heat kit MCA, Heat kit MOCP (Indoor 1). Pre-fill yes, File check alert, Save to Equipment.<col>, a Visits column of the same
+  name, History 'specs', Everything group Equipment, NO Items box (Scan fills them; the visit row saves them). EQUIP_COLS knows the 7 new
+  Equipment columns (Product no., Blower HP, Motor type, Heat kit, Heat kit kW / MCA / MOCP).
+- Generic labels go to ONE unit: 'Manufactured date', 'Product No.', 'MCA' = the unit whose Model / Serial came just before on the read
+  (else the read's first unit, else Outdoor); the per-unit names (Condenser Mfg date ...) are sent too. Two units on one photo keep both.
+- The Lists tab (sheet dropdowns, Task no. 214): Motor type (PSC, ECM, Unknown) and Metering device (TXV, EXV, Piston, Fixed) on Equipment
+  Motor type / Metering and the Visits columns. The page snaps a read value to those words (TXU = TXV, X13 = ECM ...).
+- Old unit: the unit's equipment boxes still holding the FILE value (Mfg date, Product no., MCA ...) that the scan did not read are offered
+  with its ratings ('Air handler MCA 9.5'); Fill empties the box (Undo puts it back).
+- Known gap (door): 'New equipment' on the card makes the new piece with the identity columns only (PIECE_IDENT): Product no., MCA, Blower HP,
+  Motor type, Heat kit ... of a NEW piece reach Visits but not the Equipment row (a next door number can add them).
+- Test r86 (8; fails on 0.61.1 except the touch guards).

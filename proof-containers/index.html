@@ -4063,7 +4063,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.61.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.62.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4073,7 +4073,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.61.1', stamp: '2026-11-28 18:31:54', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.62.0', stamp: '2026-11-28 18:39:35', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8750,7 +8750,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.61.1';
+  const PROOF_VERSION = '0.62.0';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -10499,6 +10499,10 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     return { map, labels }; }
   const scanFieldOf = id => (FCTL || []).find(F => F.id === id) || null;
   const scanNum = v => { const m = /^\s*(-?\d+(?:[.,]\d+)?)\s*[a-z°%µ/ ]*$/i.exec(String(v)); return m ? m[1].replace(',', '.') : null; };
+  // 0.62.0 (no. 217 F): the Lists tab's words for these two (the sheet's dropdowns): a read 'TXU' / 'X13' becomes TXV / ECM
+  const SCAN_LISTS = [[/metering/i, [[/^(txv|txu|tev)$|thermo|expansion valve|^tx/i, 'TXV'], [/^exv$|electronic/i, 'EXV'], [/piston|accurator/i, 'Piston'], [/fixed|orifice|cap(illary)? tube/i, 'Fixed']]],
+    [/motor type/i, [[/ecm|x13|variable|constant|eon/i, 'ECM'], [/psc|split capacitor/i, 'PSC'], [/unknown/i, 'Unknown']]]];
+  function scanListVal(F, v) { const L0 = F && SCAN_LISTS.find(x => x[0].test(F.name || '')); if (!L0) return v; const t = String(v).trim(), hit = L0[1].find(x => x[0].test(t)); return hit ? hit[1] : t; }
   const scanCur = () => (call.__sys && call.__sys.cur) || 'A';
   const scanSysOf = k => k === scanCur() ? scanSys() : sysShow((call.__sys && call.__sys.labels && call.__sys.labels[k]) || 'System 1');
   const undoMs = () => gearStep('undo seconds', 5, 120, true) * 1000;   // 0.61.1 (no. 217 G): Settings 'Undo seconds'
@@ -10532,7 +10536,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (!r.t) { r.why = 'nobox'; return; }
       // a value from the FILE (pre-filled, not typed or brought in) stays ticked: the new one is shown against it ('file: ...') and the
       // different-from-file card still asks on save; a typed / brought-in value starts unticked ('was ...')
-      if (r.t.k === 'f') { const F = scanFieldOf(r.t.id); const num = F && F.unit ? scanNum(r.val) : null; if (num != null) r.val = num; const cur = String(call[r.t.id] == null ? '' : call[r.t.id]).trim(), fv = String(((f && f.values) || {})[r.t.id] == null ? '' : f.values[r.t.id]).trim(); r.cur = cur;
+      if (r.t.k === 'f') { const F = scanFieldOf(r.t.id); const num = F && F.unit ? scanNum(r.val) : null; if (num != null) r.val = num; r.val = scanListVal(F, r.val); const cur = String(call[r.t.id] == null ? '' : call[r.t.id]).trim(), fv = String(((f && f.values) || {})[r.t.id] == null ? '' : f.values[r.t.id]).trim(); r.cur = cur;
         if (cur && cmpTrim(cur) === cmpTrim(r.val)) { r.on = false; r.why = 'same'; } else if (cur && cmpTrim(cur) === cmpTrim(fv) && !srcOf(r.t.id)) { r.why = 'file'; } else if (cur) { r.on = false; r.why = 'was'; } }
       else if (r.t.k === 'r') { const n = scanNum(r.val); if (n != null && !/filter/i.test(r.t.c)) r.val = n; const cols = (((f && f.spec) || {})[r.t.Fid] || {}).cols || {}, cur = cols[r.t.c] == null ? '' : String(cols[r.t.c]).trim(), brought = !!(call.__from || {})[scanCur() + ':' + r.t.Fid + '#' + r.t.c]; r.cur = cur;
         if (!f) { r.on = false; r.why = 'noplace'; } else if (cur && cmpTrim(cur) === cmpTrim(r.val)) { r.on = false; r.why = 'same'; } else if (cur && !brought) { r.why = 'file'; } else if (cur) { r.on = false; r.why = 'was'; } }
@@ -10557,6 +10561,11 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const out = []; Object.keys(f.spec).forEach(Fid => { const cols = (f.spec[Fid] || {}).cols || {}; Object.keys(cols).forEach(col => { const v = String(cols[col] == null ? '' : cols[col]).trim(); if (!v) return;
       const key = Fid + '#' + col; if (seen[key]) return; const sl = scanSlotOfSpec(Fid, col), u = units[sl]; if (!u) return;
       out.push({ key, Fid, col, v, slot: sl, old: u.old, on: key in S0.oldPick ? !!S0.oldPick[key] : u.model, unit: unitText((scanFieldOf(Fid) || {}).unit || '').trim() }); }); });
+    // 0.62.0 (F): the unit's other equipment boxes still holding the FILE value (Mfg date, Product no., MCA, Refrigerant ...) that this scan did not read
+    const read = {}; S0.rows.forEach(r => { if (r.t && r.t.k === 'f') read[r.t.id] = 1; });
+    (FCTL || []).forEach(F => { const u = units[F.equip]; if (!u || F.prefill !== 'yes' || F.saveTab !== 'Equipment' || /model|serial/i.test(F.name || '') || read[F.id]) return;
+      const v = String(call[F.id] == null ? '' : call[F.id]).trim(), fv = String(((f.values || {})[F.id]) == null ? '' : f.values[F.id]).trim(); if (!v || cmpTrim(v) !== cmpTrim(fv) || srcOf(F.id)) return;
+      const key = 'v:' + F.id; out.push({ key, Fid: F.id, col: '', box: true, name: F.name, v, slot: F.equip, old: u.old, on: key in S0.oldPick ? !!S0.oldPick[key] : u.model, unit: unitText(F.unit || '').trim() }); });
     return out; }
   const scanTarget = r => !r.t ? T('scan.nobox') : r.t.k === 'r' ? ((scanFieldOf(r.t.Fid) || {}).name || r.t.Fid) + ' · ' + (RATING_HEAD[r.t.c] || r.t.c) : r.t.k === 'cap' ? (r.t.label || 'Capacitor test') : ((scanFieldOf(r.t.id) || {}).name || r.t.id);
   // R9 (Task no. 215): a dual 35/5 shows the side's own rated µF
@@ -10589,7 +10598,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
             : '<input class="ps-val" data-val="' + i + '" value="' + esc(r.val) + '" aria-label="' + esc(r.lab) + '">') +
           '<div class="ps-to">→ ' + esc(scanTarget(r)) + (r.why === 'was' ? ' <span class="ps-was">(' + esc(T('scan.was', { v: r.cur })) + ')</span>' : r.why === 'file' ? ' <span class="ps-was">(' + esc(T('scan.file', { v: r.cur })) + ')</span>' : r.why === 'same' ? ' <span class="ps-was">(' + esc(T('scan.same')) + ')</span>' : r.why === 'guess' ? ' <span class="ps-was">(' + esc(T('scan.guess')) + ')</span>' : r.why === 'noplace' ? ' <span class="ps-was">(' + esc(T('use.noplace')) + ')</span>' : '') + '</div></div></div>').join('') +
           (O.length ? '<div class="ps-oldhead">' + esc(T('scan.oldunit', { model: O[0].old || '?' })) + '</div>' + O.map(o => '<div class="ps-row ps-old' + (o.on ? ' on' : '') + '"><button type="button" class="ps-tick" role="checkbox" aria-checked="' + o.on + '" data-old="' + esc(o.key) + '">' + (o.on ? '✓' : '') + '</button>' +
-            '<div class="ps-mid"><div class="ps-val">' + esc((RATING_HEAD[o.col] || o.col) + ' ' + o.v + (o.unit && /^-?[\d.]+$/.test(o.v) ? ' ' + o.unit : '')) + '</div><div class="ps-to">' + esc(o.on ? T('scan.clear') : T('scan.keep')) + '</div></div></div>').join('') : '') + '</div>' : '') +
+            '<div class="ps-mid"><div class="ps-val">' + esc((o.box ? o.name : (RATING_HEAD[o.col] || o.col)) + ' ' + o.v + (o.unit && /^-?[\d.]+$/.test(o.v) ? ' ' + o.unit : '')) + '</div><div class="ps-to">' + esc(o.on ? T('scan.clear') : T('scan.keep')) + '</div></div></div>').join('') : '') + '</div>' : '') +
         '<div class="ps-foot">' + (undoOn ? '<button type="button" data-s="undo">' + esc(T('scan.undo')) + '</button>' : '') + '<button type="button" data-s="cancel">' + esc(R.length || busy ? T('scan.cancel') : T('scan.close')) + '</button>' +
         (R.length && !other ? '<button type="button" data-s="fill" class="ps-primary"' + (n ? '' : ' disabled') + '>' + esc(T('scan.fill', { n })) + '</button>' : '') + '</div>';
       el.appendChild(inp(true)); el.appendChild(inp(false));
@@ -10687,7 +10696,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         if (vo && am) { sd.mode = 'live'; sd.volts = vo; sd.amps = am; sd.uf = ''; } else if (rated && isFinite(vn) && c.var !== '') { sd.mode = 'direct'; sd.uf = String(Math.round(Number(rated) * (1 + vn / 100) * 10) / 10); }
         const txt = capReport(d); if (!txt) return; if (!(id in snap.call)) snap.call[id] = call[id]; call.__cap = call.__cap || {}; call.__cap[id] = d; call[id] = txt; includeOnUse(id); call.__from[sk + ':' + id] = { text: tag, v: txt, scan: rd.mode || 'photo' }; n++; } });
     // C: the old unit's ratings ticked to clear leave this visit (and the capacitor box's pre-picked rated µF of that side, if not tested)
-    O.forEach(o => { const sp = f && f.spec && f.spec[o.Fid]; if (!sp) return; const cols = Object.assign({}, sp.cols || {}); delete cols[o.col];
+    O.forEach(o => { if (o.box) { if (!(o.Fid in snap.call)) snap.call[o.Fid] = call[o.Fid]; delete call[o.Fid]; try { refreshDiff(o.Fid); } catch (e) {} n++; return; }
+      const sp = f && f.spec && f.spec[o.Fid]; if (!sp) return; const cols = Object.assign({}, sp.cols || {}); delete cols[o.col];
       if (Object.keys(cols).length) { const F = scanFieldOf(o.Fid), col = ((F && F.saveCols) || Object.keys(cols)).find(k => cols[k]) || Object.keys(cols)[0]; f.spec[o.Fid] = Object.assign({}, sp, { cols, v: cols[col], word: /^target/i.test(col) ? 'target' : 'rated' }); } else delete f.spec[o.Fid];
       delete call.__from[sk + ':' + o.Fid + '#' + o.col];
       const side = Object.keys(SCAN_CAP_COL).find(k => SCAN_CAP_COL[k] === o.col), d = side && call.__cap && call.__cap[o.Fid], sd = d && d.sides && d.sides[side];
@@ -11942,7 +11952,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'Email 1', 'Email 1 name', 'Email 2', 'Email 2 name', 'Email 3', 'Email 3 name', 'Access codes', 'Site notes', 'Lat', 'Lng', 'Active', 'Created by', 'Created at', 'Last changed by', 'Last changed at'];
   const RULES_COLS = ['Rule Id', 'Site Id', 'Building Id', 'Kind', 'Label', 'Floor from', 'Floor to', 'Units per floor', 'Unit numbers', 'Prefix', 'Access notes', 'Active'];
   const EQUIP_COLS = ['Piece Id', 'Place Id', 'System Id', 'System label', 'Service area', 'Slot', 'Type', 'Status', 'Since', 'Until', 'Replaced by', 'Brand', 'Model', 'Serial', 'Mfg date', 'Refrigerant', 'Tons',
-    'RLA', 'ODF FLA', 'IDF FLA', 'Herm cap', 'ODF cap', 'IDF cap', 'Target SC', 'Metering', 'Filter size', 'Rated static', 'Factory charge', 'MCA', 'Max breaker', 'Voltage', 'Phase', 'Notes', 'Created at', 'Last changed at', 'LRA', 'ODF HP', 'Max fuse'];
+    'RLA', 'ODF FLA', 'IDF FLA', 'Herm cap', 'ODF cap', 'IDF cap', 'Target SC', 'Metering', 'Filter size', 'Rated static', 'Factory charge', 'MCA', 'Max breaker', 'Voltage', 'Phase', 'Notes', 'Created at', 'Last changed at', 'LRA', 'ODF HP', 'Max fuse',
+    'Product no.', 'Blower HP', 'Motor type', 'Heat kit', 'Heat kit kW', 'Heat kit MCA', 'Heat kit MOCP'];   // the last 7: 0.62.0 (no. 217 F, the equipment library's names)
   const LEVELS = { house: 1, site: 1, building: 1, unit: 1, special: 1 }, STATUSES = { active: 1, replaced: 1, removed: 1 };
   const CTL_PREFILL = { yes: 1, spec: 1, no: 1 }, CTL_CHECK = { alert: 1, add: 1, none: 1 }, CTL_REPORT = { yes: 1, no: 1, ask: 1 }, SAVE_TO_RE = /^(Places|Equipment)\.(.+)$/;
   const INHERIT = ['Address', 'Access codes', 'Site notes', 'Lat', 'Lng'];   // a unit / building takes these from above when its own cell is blank (KEPT, 0.26.0 R10: Places columns are not Fields; the C7 data model fixes this list)
