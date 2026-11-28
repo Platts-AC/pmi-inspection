@@ -1042,6 +1042,8 @@ body.proof-autofill-mode > *:not(#proof-autofill){display:none !important}
 #proof-bar.pb-change-only .pb-mid .pb-chg{font-size:18px;color:inherit}
 #proof-bar .pb-dot{flex:0 0 44px;display:flex;align-items:center;justify-content:center;padding:0}
 #proof-bar .pb-dot i{display:block;width:12px;height:12px;border-radius:50%;background:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.25)}
+/* 0.55.0 (no. 202 H1): ~small~ text in a card pattern */
+#viewport-canvas-frame .proof-hi-v small,#viewport-canvas-frame .proof-hit small{font-size:.72em;opacity:.85;margin-left:1px}
 /* 0.53.0 (no. 198 stage 2, PART M): the systems strip scrolls sideways by touch; a fade shows more on that side */
 #viewport-canvas-frame .proof-sys-list{touch-action:pan-x;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 #viewport-canvas-frame .proof-sys-list.more-r{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
@@ -4014,7 +4016,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.54.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.55.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4024,7 +4026,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.54.0', stamp: '2026-11-28 08:02:42', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.55.0', stamp: '2026-11-28 08:22:06', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8701,7 +8703,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.54.0';
+  const PROOF_VERSION = '0.55.0';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -8847,8 +8849,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   let SETTINGS = {};
   const SETTING_VALUES = { 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
     'script url': '*', 'save chip': '*', 'tech name': '*', 'location at save': ['only when i used gps on the call', 'silent read at save if i did not use gps', 'off'], 'reveal chip': ['on', 'off'],
-    'section gear': ['on', 'off'], 'placeholder lightness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'placeholder boldness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'system label': '*', 'find card main': '*', 'find card lines': '*', 'history card lines': '*' };   // 0.51.0 (no. 195 stage 3, PARTS G, I, K)   // 0.47.0 (no. 192, CARRY 45 (2)): Reveal chip   // 0.38.0 (C7e): Location at save   // '*' = free text, kept as typed (C7b, 0.25.0)   // Debug boxes: 0.22.4; Report format: 0.24.0 (C7a)
-  const SETTING_START = { 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'find card main': '', 'find card lines': '', 'history card lines': '' };
+    'section gear': ['on', 'off'], 'placeholder lightness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'placeholder boldness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'system label': '*', 'compare equipment columns': '*', 'find card main': '*', 'find card lines': '*', 'history card lines': '*' };   // 0.51.0 (no. 195 stage 3, PARTS G, I, K)   // 0.47.0 (no. 192, CARRY 45 (2)): Reveal chip   // 0.38.0 (C7e): Location at save   // '*' = free text, kept as typed (C7b, 0.25.0)   // Debug boxes: 0.22.4; Report format: 0.24.0 (C7a)
+  const SETTING_START = { 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'find card main': '', 'find card lines': '', 'history card lines': '' };
   function parseSettings(rows, notes) {
     const out = {}; (rows || []).forEach((r, i) => { const k = g2(r, 'Setting').toLowerCase(), v = g2(r, 'Value').toLowerCase(); if (!k) return;
       if (!SETTING_VALUES[k]) { notes.push('Settings row ' + (i + 2) + ': "' + g2(r, 'Setting') + '" is not a setting this page knows; not used.'); return; }
@@ -9926,12 +9928,28 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // (comma list, in order; a missing or empty one is skipped), 'History card lines' = Visits columns. Blank = as before.
   const colList = k => String(SETTINGS[k] || '').split(',').map(x => x.trim()).filter(Boolean);
   const hitCols = h => { if (!(h && h.place && h.place.cols)) return null; try { return placeCols(h.place); } catch (e) { return h.place.cols; } };   // with the building / site values a unit inherits
-  function cardMain(h) { const c = hitCols(h), cols = colList('find card main'); if (!c || !cols.length) return h.name; unknownCols('find card main', cols, k => k in c); const v = cols.map(k => String(c[k] == null ? '' : c[k]).trim()).filter(Boolean); return v.length ? v.join(' · ') : h.name; }
-  function cardLines(h) { const c = hitCols(h), cols = colList('find card lines'); if (!c || !cols.length) return '<span>' + esc(h.address) + (h.phone ? ' · ' + esc(h.phone) : '') + '</span>'; unknownCols('find card lines', cols, k => k in c);
-    return cols.map(k => String(c[k] == null ? '' : c[k]).trim()).filter(Boolean).map(v => '<span>' + esc(v) + '</span>').join('') || '<span>' + esc(h.address) + '</span>'; }
-  function histCardLine(r) { const cols = colList('history card lines'); if (!cols.length) return histShort(r); const fu = hg(r, 'Follow-up'); unknownCols('history card lines', cols, visitsHas);
-    const out = cols.map(k => { const v = hg(r, k); if (v === '') return ''; const F = (FCTL || []).find(x => x.visitsCol === k); return (F ? shortName(F) : k) + ' ' + v; }).filter(Boolean);
-    return (fu ? 'Follow-up: ' + fu + (out.length ? ' · ' : '') : '') + out.join(' · ') || histShort(r); }
+  // 0.55.0 (no. 202 H1): a card item may be a PATTERN: text with {field} (a Field Id without 'f:' or a Field's Name; on Find cards also a
+  // Places column), {field:unit} adds the Fields Unit, ~text~ is drawn small; an item whose values are all missing is dropped. A plain
+  // column name (no { }) works as before. A {name} nothing knows = a footer note.
+  const PAT = /\{([^{}:]+)(?::(unit))?\}/g;
+  const fieldOfName = n => { n = String(n).trim().toLowerCase(); return (FCTL || []).find(F => String(F.id).toLowerCase() === 'f:' + n || String(F.id).toLowerCase() === n || String(F.name || '').toLowerCase() === n || String(F.visitsCol || '').toLowerCase() === n) || null; };
+  function cardPat(k, item, get, place) {   // -> { html, text } or null (all its values missing)
+    let any = false; const bad = []; const fill = t => t.replace(PAT, (m, name, u) => { const F = fieldOfName(name); let v = '';
+      if (place && !F) { v = get(name.trim()); if (v === undefined) bad.push(name.trim()); v = v || ''; }
+      else if (!F) { bad.push(name.trim()); v = ''; } else { v = get(F.visitsCol || F.name) || ''; if (place && !v) v = get(F.name) || ''; }
+      if (v !== '') any = true; return v === '' ? '' : v + (u && F && F.unit ? (F.unit === ':1' ? ':1' : ' ' + F.unit) : ''); });
+    const parts = String(item).split('~'), html = parts.map((t, i) => i % 2 ? '<small>' + esc(fill(t)) + '</small>' : esc(fill(t))).join(''), text = parts.map(fill).join('');
+    if (bad.length) lateNote('Settings "' + k.replace(/^./, x => x.toUpperCase()) + '": no field or column named ' + bad.map(x => '"' + x + '"').join(', ') + ' in "' + item + '" (check the spelling).');
+    return any ? { html: html.trim(), text: text.trim() } : null; }
+  const isPat = x => /\{[^{}]+\}/.test(x);
+  function cardMain(h) { const c = hitCols(h), cols = colList('find card main'); if (!c || !cols.length) return h.name; unknownCols('find card main', cols.filter(x => !isPat(x)), k => k in c);
+    const v = cols.map(k => isPat(k) ? ((cardPat('find card main', k, n => n in c ? String(c[n] == null ? '' : c[n]).trim() : undefined, true) || {}).text || '') : String(c[k] == null ? '' : c[k]).trim()).filter(Boolean); return v.length ? v.join(' · ') : h.name; }
+  function cardLines(h) { const c = hitCols(h), cols = colList('find card lines'); if (!c || !cols.length) return '<span>' + esc(h.address) + (h.phone ? ' · ' + esc(h.phone) : '') + '</span>'; unknownCols('find card lines', cols.filter(x => !isPat(x)), k => k in c);
+    return cols.map(k => isPat(k) ? ((cardPat('find card lines', k, n => n in c ? String(c[n] == null ? '' : c[n]).trim() : undefined, true) || {}).html || '') : esc(String(c[k] == null ? '' : c[k]).trim())).filter(Boolean).map(v => '<span>' + v + '</span>').join('') || '<span>' + esc(h.address) + '</span>'; }
+  function histCardHtml(r) { const cols = colList('history card lines'); if (!cols.length) return esc(histShort(r)); const fu = hg(r, 'Follow-up'); unknownCols('history card lines', cols.filter(x => !isPat(x)), visitsHas);
+    const out = cols.map(k => { if (isPat(k)) { const p = cardPat('history card lines', k, n => hg(r, n), false); return p ? p.html : ''; }
+      const v = hg(r, k); if (v === '') return ''; const F = (FCTL || []).find(x => x.visitsCol === k); return esc((F ? shortName(F) : k) + ' ' + v); }).filter(Boolean);
+    return (fu ? esc('Follow-up: ' + fu) + (out.length ? ' · ' : '') : '') + out.join(' · ') || esc(histShort(r)); }
   function histFilterBar(rows) {
     const sy = {}; rows.forEach(r => { const id = hg(r, 'System Id'); if (id && !sy[id]) sy[id] = sysName(r); });
     if (hist.sys && !sy[hist.sys]) { const s = call.__sys; sy[hist.sys] = (s && s.labels && s.labels[hist.sys]) || 'System ' + hist.sys; }
@@ -9988,7 +10006,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const out = [], has = k => rs.some(r => hg(r, k) !== ''), put = (name, vals, unit) => out.push({ name, vals, unit: unit || '' });
     const eqs = rs.map(eqThatDay), slots = []; eqs.forEach(es => es.forEach(e => { if (slots.indexOf(e.slot) < 0) slots.push(e.slot); }));
     slots.forEach(sl => put('Equipment that day', eqs.map(es => { const e = es.find(x => x.slot === sl); return e ? e.text : ''; })));
-    CMP_EQ.forEach(k => { if (has(k)) put(k, rs.map(r => hg(r, k))); });
+    const eqCols = colList('compare equipment columns'); (eqCols.length ? eqCols : CMP_EQ).forEach(k => { if (has(k)) put(k, rs.map(r => hg(r, k))); });   // 0.55.0 (H8): Settings 'Compare equipment columns'
     const seen = {}; (FCTL || []).filter(F => F.visitsCol && (F.kind === 'number' || F.kind === 'calculated')).forEach(F => { if (seen[F.visitsCol] || !has(F.visitsCol)) return; seen[F.visitsCol] = 1; put(F.visitsCol, rs.map(r => hg(r, F.visitsCol)), F.unit); });
     if (has('Area temp') && !seen['Area temp']) put('Area temp', rs.map(r => hg(r, 'Area temp')), '°F');
     { const pairs = [['Return Dry Bulb', 'Supply Dry Bulb'], ['Return temp (PM)', 'Supply temp (PM)']];   // 0.44.0 (R9): Delta T per visit, where that visit has no saved ΔT
@@ -9997,8 +10015,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (row) row.vals = row.vals.map((v, i) => v !== '' ? v : dt[i]); else if (dt.some(Boolean)) put('Delta T (return − supply)', dt, '°F'); }
     return out;
   }
-  const cmpDiff = (a, b) => { const x = String(a == null ? '' : a).trim(), y = String(b == null ? '' : b).trim(); if (!x || !y) return false;   // 0.44.0 (R9): a blank never amber; 10.0 = 10
-    const nx = numOf(x), ny = numOf(y); return nx !== null && ny !== null ? nx !== ny : x.toLowerCase() !== y.toLowerCase(); };
+  const cmpDiff = (a, b, tol) => { const x = String(a == null ? '' : a).trim(), y = String(b == null ? '' : b).trim(); if (!x || !y) return false;   // 0.44.0 (R9): a blank never amber; 10.0 = 10
+    const nx = numOf(x), ny = numOf(y); return nx !== null && ny !== null ? (tol ? Math.abs(nx - ny) >= tol - 1e-9 : nx !== ny) : x.toLowerCase() !== y.toLowerCase(); };   // 0.55.0 (H8): amber only from the Field's Compare tolerance
+  const cmpTol = name => { const F = (FCTL || []).find(x => x.visitsCol === name || x.name === name); return F && F.tol ? F.tol : 0; };
   function cmpTitle(r) {   // 0.53.0 (O, CARRY 48 (2)): the title names the COMPARED visits' system, never the one History was opened on
     const sn = sysName(r), t = String(hist.title || ''), ss = (call.__sys && call.__sys.labels) || {}, labs = Object.keys(ss).map(k => ss[k]).concat(['System 1']);
     let base = t; labs.concat(sn ? [sn] : []).forEach(l => { if (l && base.endsWith(' · ' + l)) base = base.slice(0, -(l.length + 3)); });
@@ -10008,7 +10027,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (rs.length < 2) { hist.mode = 'list'; return null; }
     const head = '<tr><th></th>' + rs.map(r => '<th>' + esc(hg(r, 'Date')) + '<i>' + esc([hg(r, 'Call type'), hg(r, 'Tech')].filter(Boolean).join(' · ')) + '</i>' + (r._legacy ? '<i>Legacy</i>' : '') + '</th>').join('') + '</tr>';
     const body = cmpRows(rs).map(x => '<tr' + (x.name === 'Equipment that day' ? ' class="eq"' : '') + '><td>' + esc(x.name) + (x.unit ? ' <small>' + esc(x.unit) + '</small>' : '') + '</td>' +
-      x.vals.map((v, i) => '<td' + (i > 0 && cmpDiff(v, x.vals[0]) ? ' class="diff"' : '') + '>' + esc(v === '' ? '–' : v) + '</td>').join('') + '</tr>').join('');
+      x.vals.map((v, i) => '<td' + (i > 0 && cmpDiff(v, x.vals[0], cmpTol(x.name)) ? ' class="diff"' : '') + '>' + esc(v === '' ? '–' : v) + '</td>').join('') + '</tr>').join('');
     return '<div class="proof-hi proof-hi-cmp"><div class="proof-hi-title">' + esc(cmpTitle(rs[0])) + '</div><div class="proof-hi-note">Side by side, newest first. Amber = different from the newest visit.</div><table class="proof-hi-tab">' + head + body + '</table></div>';
   }
   // 0.46.0 (no. 189, PART 4 + 5): the view chips of one visit and 'USE IN THIS CALL'. Which Field shows in 'Equipment & specs' / 'Readings'
@@ -10118,7 +10137,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const pk = hist.pick || [];
     const junk = r => /^test junk$/i.test(hg(r, 'Status'));   // 0.44.0 (R3): a row marked 'Test junk' on the sheet shows greyed
     const list = rows.map(r => '<button type="button" class="proof-hi-v' + (r._legacy || junk(r) ? ' leg' : '') + (pk.indexOf(hg(r, 'Visit Id')) >= 0 ? ' picked' : '') + '" data-hvid="' + esc(hg(r, 'Visit Id')) + '">' + (junk(r) ? '' : '<span class="proof-hi-tick" role="checkbox" aria-checked="' + (pk.indexOf(hg(r, 'Visit Id')) >= 0) + '" data-htick="' + esc(hg(r, 'Visit Id')) + '">' + (pk.indexOf(hg(r, 'Visit Id')) >= 0 ? '✓' : '') + '</span>') + '<b>' + esc([hg(r, 'Date'), hg(r, 'Call type'), hg(r, 'Tech'), sysName(r)].filter(Boolean).join(' · ')) + '</b>' +
-      (hist.places.length > 1 && hg(r, 'Address') ? '<i>' + esc(hg(r, 'Address')) + '</i>' : '') + '<span>' + esc(histCardLine(r)) + '</span>' + (eqLine(r) ? '<em class="proof-hi-eq">' + esc(eqLine(r)) + '</em>' : '') + (junk(r) ? '<em>Test junk</em>' : r._legacy ? '<em>Legacy (read only)</em>' : r._mine && histNet.st === 'ok' ? '<em>on this phone, not on the sheet yet</em>' : '') + '</button>').join('');
+      (hist.places.length > 1 && hg(r, 'Address') ? '<i>' + esc(hg(r, 'Address')) + '</i>' : '') + '<span>' + histCardHtml(r) + '</span>' + (eqLine(r) ? '<em class="proof-hi-eq">' + esc(eqLine(r)) + '</em>' : '') + (junk(r) ? '<em>Test junk</em>' : r._legacy ? '<em>Legacy (read only)</em>' : r._mine && histNet.st === 'ok' ? '<em>on this phone, not on the sheet yet</em>' : '') + '</button>').join('');
     const none = histNet.st === 'loading' && !all.length ? '' : '<div class="proof-empty">' + (all.length ? 'No visits for this system yet.' : 'No visits yet.') + '</div>';
     const cmpBar = '<div class="proof-hi-cmpbar">' + (pk.length ? '<button type="button" data-hcmp="1"' + (pk.length < 2 ? ' disabled' : '') + '>Compare ' + pk.length + ' visit' + (pk.length === 1 ? '' : 's') + '</button><button type="button" data-hclear="1">Clear</button>' : '<span>Tick up to 3 visits of one system to compare them.</span>') + '</div>';
     return '<div class="proof-hi">' + head + histFilterBar(all) + (rows.length > 1 ? cmpBar : '') + (st ? '<div class="proof-hi-st">' + esc(st) + '</div>' : '') + '<div class="proof-hi-list">' + (list || none) + '</div></div>';
@@ -10881,7 +10900,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   }
   const STRUCTURE_COLS = ['Screen', 'Section', 'Column', 'Line name', 'Cells', 'Cell widths', 'Line height', 'Column width', 'Freeze', 'Fold', 'Widths like'];   // Widths like: 0.51.0 (PART H)   // Fold: C2a
   const ITEM_SKIP = { 'Id': 1, 'Line': 1, 'Cell': 1, 'Weight': 1, 'Field': 1, 'Recipe': 1, 'Join with': 1, 'Join sep': 1, 'Label size': 1 };   // placing / recipe columns (every other column is look); a cell's width lives on Structure 'Cell widths' (Danny, Q-015)
-  const FIELDS_COLS = ['Field Id', 'Name', 'Short label', 'Aliases', 'Kind', 'Unit', 'Hard min', 'Hard max', 'Report wording', 'Scope', 'Notes', 'Find fill', 'Calc', 'Equipment', 'Pre-fill', 'File check', 'Save to', 'Visits column', 'In report', 'Compare as', 'History view', 'Fit text', 'Card label'];   // Card label: 0.53.0 (PART J)   // Fit text: 0.51.0 (PART J)   // Compare as: 0.27.0 (C7c-1); History view 0.46.0 (0.50.0: it was missing here)
+  const FIELDS_COLS = ['Field Id', 'Name', 'Short label', 'Aliases', 'Kind', 'Unit', 'Hard min', 'Hard max', 'Report wording', 'Scope', 'Notes', 'Find fill', 'Calc', 'Equipment', 'Pre-fill', 'File check', 'Save to', 'Visits column', 'In report', 'Compare as', 'History view', 'Fit text', 'Card label', 'Compare tolerance'];   // Compare tolerance: 0.55.0 (H8)   // Card label: 0.53.0 (PART J)   // Fit text: 0.51.0 (PART J)   // Compare as: 0.27.0 (C7c-1); History view 0.46.0 (0.50.0: it was missing here)
   const CMP_KINDS = ['phone', 'email', 'address', 'name', 'model', 'serial', 'mfg date', 'refrigerant', 'metering', 'rating', 'dual cap', 'filter size', 'tonnage', 'unit label', 'equipment type', 'text'];   // 0.27.0: the same-or-different rule kinds   // the last 5: C7a (0.24.0)   // Equipment: C4b   // Calc: C2a   // Find fill: 0.12.2 (R7)   // Blueprint P7
   const SIZES_COLS = ['Profile', 'Target', 'Font size', 'Line height', 'Pad X', 'Pad Y', 'Min size', 'Max size', 'Notes'];   // Blueprint P12
   const ITEM_B1_COLS = ['Field', 'Recipe', 'Join with', 'Join sep', 'Label size', 'Box lines'];   // Box lines: C3c   // Blueprint P18 (B1) + BD-6
@@ -10986,7 +11005,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         { const ca = g2(r, 'Compare as').toLowerCase(); if (ca && CMP_KINDS.indexOf(ca) < 0) why.push('Compare as "' + g2(r, 'Compare as') + '" must be one of ' + CMP_KINDS.join(', ') + ' (or blank)'); }   // 0.27.0 (C7c-1)
       }
       if (why.length) { msgs.push({ _refuse: where + ' refused: ' + why.join(', ') + '.' }); if (id && !map[id] && !bad[id]) bad[id] = where; return; }
-      map[id] = { id, name, short: g2(r, 'Short label'), card: g2(r, 'Card label'), kind, unit: g2(r, 'Unit'), wording, hmin, hmax, scope, where, find: ff };
+      map[id] = { id, name, short: g2(r, 'Short label'), card: g2(r, 'Card label'), tol: (() => { const t = g2(r, 'Compare tolerance'), n = Number(String(t).replace(',', '.')); if (t !== '' && !(isFinite(n) && n >= 0)) msgs.push({ _note: where + ' "' + id + '": Compare tolerance "' + t + '" is not a number (any difference is amber).' }); return t !== '' && isFinite(n) && n >= 0 ? n : null; })(), kind, unit: g2(r, 'Unit'), wording, hmin, hmax, scope, where, find: ff };
       { const st = g2(r, 'Save to'), m = st ? SAVE_TO_RE.exec(st) : null;   // C7a
         Object.assign(map[id], { compareAs: g2(r, 'Compare as').toLowerCase(), prefill: g2(r, 'Pre-fill').toLowerCase(), fileCheck: g2(r, 'File check').toLowerCase(), inReport: g2(r, 'In report').toLowerCase(), visitsCol: g2(r, 'Visits column'), fit: /^(yes|y|true|1)$/i.test(g2(r, 'Fit text')), hview: 'History view' in r ? g2(r, 'History view').toLowerCase() : null,   // 0.46.0 (no. 189, PART 4): specs / readings / blank; null = no column (an older sheet)
           saveTab: m ? m[1] : '', saveCols: m ? m[2].split(',').map(x => x.trim()).filter(Boolean) : [] }); }
@@ -11071,7 +11090,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (FD) FD.msgs.forEach(m => out.push(m));
     out._house = FD ? Object.keys(FD.map).map(k => FD.map[k]).filter(f => f.scope === 'house').map(f => ({ id: f.id, find: f.find || '' })) : null;   // 0.13.1 (R6)
     out._scope = FD ? Object.fromEntries(Object.keys(FD.map).map(k => [k, FD.map[k].scope || ''])) : null;   // 0.32.0 (C7d)
-    out._fctl = FD ? Object.keys(FD.map).map(k => FD.map[k]).filter(f => f.saveTab || f.inReport || f.visitsCol).map(f => ({ id: f.id, name: f.name, short: f.short || '', card: f.card || '', unit: f.unit, equip: f.equip || '', prefill: f.prefill, saveTab: f.saveTab, saveCols: f.saveCols, inReport: f.inReport, kind: f.kind, visitsCol: f.visitsCol || '', fileCheck: f.fileCheck || '', compareAs: f.compareAs || '', hview: f.hview == null ? null : f.hview })) : null;   // C7a; C7b: every Field with a Visits column
+    out._fctl = FD ? Object.keys(FD.map).map(k => FD.map[k]).filter(f => f.saveTab || f.inReport || f.visitsCol).map(f => ({ id: f.id, name: f.name, short: f.short || '', card: f.card || '', tol: f.tol == null ? null : f.tol, unit: f.unit, equip: f.equip || '', prefill: f.prefill, saveTab: f.saveTab, saveCols: f.saveCols, inReport: f.inReport, kind: f.kind, visitsCol: f.visitsCol || '', fileCheck: f.fileCheck || '', compareAs: f.compareAs || '', hview: f.hview == null ? null : f.hview })) : null;   // C7a; C7b: every Field with a Visits column
     const ids = {};
     items.forEach((r, i) => {
       const where = 'Items row ' + (i + 2), why = formulaErrors(r);

@@ -435,3 +435,11 @@
 - E: light theme: the box inside .proof-face has no background (one frame); History title follows the filter (All = '... · All systems',
   a system = '... · SYS n'); the bolt (toggle-live) is lit only in edit mode (markActive; the engine lit it while live).
 - Tests: r70 (10 checks; all fail on 0.53.0); r66 L1 / P1 and r69 K1 use a copy-report History-only button now.
+
+## 0.55.0 (Prompts no. 202 stage 2: card patterns, Compare tolerance)
+- H1: 'History card lines', 'Find card main', 'Find card lines' items may be PATTERNS (cardPat): {field} = a Field Id without 'f:' or a
+  Field's Name (Find cards: also a Places column), {field:unit} adds the Fields Unit, ~text~ = <small>; an item whose values are all missing
+  is dropped; an unknown {name} = a footer note. Plain names as before. History cards are built as HTML (histCardHtml).
+- H8: Fields 'Compare tolerance' (amber only when |difference| >= it; a bad value = note, any difference); Settings 'Compare equipment
+  columns' (blank = CMP_EQ).
+- Tests: r71 (8 checks; the 7 new ones fail on 0.54.0). Fixture tools/convert-to-0550.js, S55.
