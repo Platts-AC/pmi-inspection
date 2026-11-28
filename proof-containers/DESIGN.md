@@ -474,3 +474,14 @@
 - T4: fitSubs(): a header small name that does not fit drops its letter spacing, then shrinks (down to 7 px) instead of '...'.
 - T5: nextSysLabel(): + Add system = the next free 'System N' (highest number among the call's systems and the place's pieces + 1).
 - Tests: r74 (6 checks; all fail on 0.57.0).
+
+## 0.58.0 (Prompts no. 206 stage 1: saved systems are always remembered; Task 0.57.1 R1, CARRY 55)
+- An ADDED system counts as having entries only when something is typed in it (sysHasEntries: an 'add' plan alone no longer does); an empty
+  one is not saved (no Visits row, no Equipment row): a footer note 'Systems: SYS n had nothing typed: not saved' (emptySysNote).
+- An added system saved with no equipment typed sends ONE bare piece (addPiece, col Type, Slot Outdoor, key '__bare:<sys>'), Piece Id
+  EQ-<visit>-<sys>-outdoor = the id a model typed later uses (the script sets that row's cell in place; sent again = 'already'); the answer
+  sets plan.done.outdoor (+ plan.bare). No script change.
+- nextSysId / nextSysLabel also read the place's saved visits (placeVisits: the phone's History copy); visitsInBackground() asks the script
+  for the place's visits after a pick (setTimeout, never awaited; offline / no script = not asked, the copy is used).
+- Mary Jones' two 'System 5' visits on the test sheet stay (forward-only fix).
+- Tests: r75 (8 checks; all fail on 0.57.1); r70 E2 types a reading in the added system (an empty one is not saved any more).

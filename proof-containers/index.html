@@ -4018,7 +4018,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.57.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.58.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4028,7 +4028,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.57.1', stamp: '2026-11-28 09:23:25', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.58.0', stamp: '2026-11-28 10:38:42', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8705,7 +8705,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.57.1';
+  const PROOF_VERSION = '0.58.0';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -11534,7 +11534,14 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       return { id: P.id, place: P, lat: c['Lat'], lng: c['Lng'], name: shown, alsoNames: [bld && bld.cols['Name'], usite && usite.cols['Name'], site && site.cols['Name']].filter(Boolean).join(' '), address: c['Address'], phone: c['Phone 1'], phonesAll: phoneCols(c).map(k => c[k]).filter(Boolean), email: c['Email 1'], notes: c['Site notes'] }; });
   }
   // pre-fill on pick (C7a): every Field whose Pre-fill is yes / spec gets its value from its Save to; snapshot kept as call.__file
+  // 0.58.0 (no. 206 A (3), Danny's condition 2): the place's visits are asked for in the BACKGROUND after the pick (never awaited: picking is
+  // as fast as before); the answer goes into the phone's History copy. No signal / no script = nothing asked, the phone's copy is used.
+  let visitsAskedFor = '';
+  function visitsInBackground(pid) { const url = scriptUrl(); if (!pid || !url || pid === visitsAskedFor || (typeof navigator !== 'undefined' && navigator.onLine === false)) return; visitsAskedFor = pid;
+    setTimeout(async () => { try { const r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: TOKEN, op: 'history', places: [pid], system: '', limit: 100 }) }).then(a => a.json()), 15000);
+      if (r && r.ok && Array.isArray(r.rows)) histKeep(r.rows, false); } catch (e) { visitsAskedFor = ''; } }, 0); }
   function prefillPlace(P) {   // 0.32.0 (C7d): the house part here; each system's part in prefillSystem() (System 1 now, the others on a tap)
+    try { visitsInBackground(P.id); } catch (e) {}   // 0.58.0 (A (3)): never awaited
     const c = placeCols(P), vals = {};
     const act = ONFILE.pieces.filter(x => x.place === P.id && x.status === 'active');
     const sys = [...new Set(act.map(x => x.system))].sort((a, b) => { const la = (act.find(x => x.system === a) || {}).label || a, lb = (act.find(x => x.system === b) || {}).label || b; return String(la).localeCompare(String(lb), undefined, { numeric: true }); });
@@ -12674,7 +12681,10 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       else if (c.status === 'changed') { d.choice = 'open'; d.conflict = 'The sheet changed meanwhile: it now says "' + c.now + '"' + (c.note ? ' (' + c.note + ')' : ''); d.file = String(c.now); if (f.values) f.values[c.key] = String(c.now); }
       else if (c.status === 'missing') { d.applied = true; d.missing = true; } });
     { const s = call.__sys, pl = s && s.plan && s.plan[s.cur];   // 0.33.0 (C7d): a new piece of the plan is known by its Piece Id from now on
-      if (pl) (r.changes || []).forEach(c => { const F = (FCTL || []).find(x => x.id === c.key); if (!c.newId || !F || !F.equip) return;
+      (r.changes || []).forEach(c => { if (!/^__bare:/.test(c.key || '') || !c.newId || !(c.status === 'applied' || c.status === 'already')) return; const p2 = s && s.plan && s.plan[c.key.slice(7)]; if (!p2) return;   // 0.58.0 (A (1)): the bare piece, by its own system
+        p2.done = p2.done || {}; if (!p2.done.outdoor) { p2.done.outdoor = c.newId; p2.bare = true; touched = true; } });
+      if (pl) (r.changes || []).forEach(c => { if (/^__bare:/.test(c.key || '')) return;
+        const F = (FCTL || []).find(x => x.id === c.key); if (!c.newId || !F || !F.equip) return;
         if (c.status === 'changed' && pl.done && pl.done[F.equip] === c.newId) { call.__diffs = call.__diffs || {};   // 0.33.1 (R3): the new piece was changed on the sheet meanwhile
           call.__diffs[c.key] = { id: c.key, name: F.name, file: String(c.now == null ? '' : c.now), entered: String(c.new == null ? '' : c.new), choice: 'open', plan: true, conflict: 'The sheet changed meanwhile: it now says "' + c.now + '"', at: Date.now(), tab: 'Equipment', cols: F.saveCols }; touched = true; return; }
         if (c.status !== 'applied' && c.status !== 'already') return; pl.sent = pl.sent || {}; if (pl.sent[c.key] !== c.new) { pl.sent[c.key] = c.new; touched = true; }
@@ -12727,7 +12737,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     return Object.keys(bag.vals || {}).some(k => { const v = String(bag.vals[k] == null ? '' : bag.vals[k]).trim(); if (!v || k === 'f:system') return false;
       if (fv[k] != null && String(fv[k]).trim() === v) return false; const def = ((bag.maps || {}).__def || {})[k]; if (def != null && bag.vals[k] === def && !(((bag.maps || {}).__ok || {})[k])) return false; return true; })
       || Object.keys(((bag.maps || {}).__diffs) || {}).some(k => bag.maps.__diffs[k].choice !== 'open') || Object.keys(((bag.maps || {}).__pre) || {}).length > 0; };
-  function sysHasEntries(id) { const s = call.__sys; if (!s) return callHasContent(); if (s.plan && s.plan[id]) return true; if (Object.keys(call.__from || {}).some(k => k.indexOf(id + ':') === 0 && call.__from[k] && call.__from[k].rate)) return true; /* 0.49.0 (R2 (3)): a rating brought in */ /* 0.33.0: an added / replaced system */ if (id === s.cur) { const b = sysBag(); const t = bagTouched(b); sysUnbag(b); return t; } return !!(s.store[id] && bagTouched(s.store[id])); }
+  function sysHasEntries(id) { const s = call.__sys; if (!s) return callHasContent(); if (s.plan && s.plan[id] && s.plan[id].kind !== 'add') return true;   /* 0.58.0 (A (2)): an ADDED system counts only when something is typed in it */ if (Object.keys(call.__from || {}).some(k => k.indexOf(id + ':') === 0 && call.__from[k] && call.__from[k].rate)) return true; /* 0.49.0 (R2 (3)): a rating brought in */ /* 0.33.0: an added / replaced system */ if (id === s.cur) { const b = sysBag(); const t = bagTouched(b); sysUnbag(b); return t; } return !!(s.store[id] && bagTouched(s.store[id])); }
   const rowVid = id => { const V = visitOf(), s = call.__sys; return !s || id === s.first ? V.id : V.id + '-' + id; };
   const rowSysOf = vid => { if (!call.__visit) return null; const b = call.__visit.id, s = call.__sys; if (vid === b) return s ? s.first : '';
     return vid.indexOf(b + '-') === 0 && s && s.order.indexOf(vid.slice(b.length + 1)) >= 0 ? vid.slice(b.length + 1) : null; };
@@ -12797,7 +12807,10 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const slotFields = slot => (FCTL || []).filter(F => F.saveTab === 'Equipment' && F.equip === slot);
   const allSlots = () => [...new Set((FCTL || []).filter(F => F.saveTab === 'Equipment' && F.equip).map(F => F.equip))];
   const slotName = slot => { const F = slotFields(slot).find(x => /model/i.test(x.name)); return F ? F.name.replace(/\s*model\s*$/i, '') : slot; };
-  function nextSysId(s) { const f = call.__file || {}, used = new Set(s.order.concat(ONFILE ? ONFILE.pieces.filter(x => x.place === f.place).map(x => x.system) : []));
+  // 0.58.0 (no. 206 A (3), Task R1): the place's saved VISITS count too (the phone's History copy, filled in the background when the place is
+  // picked; offline = what the phone already has): a system saved before with no equipment is never reused (its Id or its 'System N').
+  const placeVisits = () => { const f = call.__file || {}, pid = f.place || call.__placeId || ''; if (!pid) return []; const c = histCache(); return Object.keys(c.rows || {}).map(k => c.rows[k]).filter(r => hg(r, 'Place Id') === pid); };
+  function nextSysId(s) { const f = call.__file || {}, used = new Set(s.order.concat(ONFILE ? ONFILE.pieces.filter(x => x.place === f.place).map(x => x.system) : []).concat(placeVisits().map(r => hg(r, 'System Id')).filter(Boolean)));
     for (let i = 0; i < 26; i++) { const c = String.fromCharCode(65 + i); if (!used.has(c)) return c; } return 'S' + Date.now().toString(36).toUpperCase(); }
   let addsysFor = null;
   function addSystemFlow(o) {   // the ONE flow: o = {from: strip | card | menu | photo, fid, slot, value, next}
@@ -12832,6 +12845,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function nextSysLabel(s, id) { const used = new Set(Object.keys(s.labels).filter(k => k !== id).map(k => String(s.labels[k]).trim().toLowerCase())); let top = 0;
     const see = l => { const m = /^system\s+(\d+)$/i.exec(String(l || '').trim()); if (m) top = Math.max(top, Number(m[1])); };
     Object.keys(s.labels).forEach(k => { if (k !== id) see(s.labels[k]); }); const f = call.__file; if (f && f.place && ONFILE) ONFILE.pieces.filter(x => x.place === f.place).forEach(x => see(x.label));
+    placeVisits().forEach(r => { const l = hg(r, 'System label'); see(l); if (l) used.add(String(l).trim().toLowerCase()); });   // 0.58.0 (A (3))
     let n = Math.max(top + 1, s.order.length); while (used.has(('system ' + n).toLowerCase())) n++; return 'System ' + n; }
   function doAdditional(o) {
     const s = ensureSys(), id = nextSysId(s); if (o.fid) backToFile(o.fid);
@@ -12869,6 +12883,12 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       const F0 = typed[0] || fs[0]; if (!F0) return;
       out.push({ key: F0.id, tab: 'Equipment', record: old.id, col: F0.saveCols[0], old: String(old.cols[F0.saveCols[0]] == null ? '' : old.cols[F0.saveCols[0]]), new: String(call[F0.id] == null ? '' : call[F0.id]).trim(), reason: 'New equipment', choice: 'newEquip', newId: nid, piece });
       typed.filter(F => F !== F0).forEach(add); });
+    // 0.58.0 (no. 206 A (1), Danny's condition 1): an ADDED system saved with no equipment typed sends ONE bare piece (Outdoor, its Type) so the
+    // next call's strip knows it. Its Piece Id is the same one a model / serial typed later uses (EQ-<visit>-<system>-outdoor): the script sets
+    // that row's cell in place, so it is never a second row; sent again = 'already'.
+    if (pl.kind === 'add' && !out.length && !(pl.done || {}).outdoor && !pl.bare && sysHasEntries(s.cur)) { const slot = 'outdoor', nid = 'EQ-' + V.id.replace(/^V-/, '') + '-' + s.cur + '-' + slot;
+      const meta = { 'Place Id': place, 'System Id': s.cur, 'System label': s.labels[s.cur] || '', 'Service area': s.areas[s.cur] || '', 'Slot': SLOT_SHEET[slot], 'Type': (call.__equip || {})[slot] || EQUIP_TYPES[slot][0] };
+      out.push({ key: '__bare:' + s.cur, tab: 'Equipment', record: nid, col: 'Type', old: '', new: meta['Type'], reason: 'New system', choice: 'addPiece', newId: nid, piece: meta }); }
     return out;
   }
   document.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('#viewport-canvas-frame .proof-systems button.same'); if (!b || !isLiveInteraction) return;   // 0.34.0 (B1)
@@ -12981,6 +13001,11 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   document.addEventListener('focusin', e => { const b = e.target && e.target.closest && e.target.closest('.proof-box'); if (!b || !b.dataset.key || b.dataset.key in find || isDraft(b.dataset.key)) return; holdBox = { key: b.dataset.key, val: call[b.dataset.key] }; });
   var pendLeft = false;   // 0.52.0 (PART B (1)): a 'left box' save waiting for the next tick (saveBeforeHist sends it at once)
   document.addEventListener('focusout', e => { const b = e.target && e.target.closest && e.target.closest('.proof-box'); if (!b || !holdBox || b.dataset.key !== holdBox.key) return; const ch = call[holdBox.key] !== holdBox.val; holdBox = null; if (ch) { pendLeft = true; setTimeout(() => { if (!pendLeft) return; pendLeft = false; try { saveCall('left box'); } catch (e2) {} }, 0); } });   // leaving the box sends it
+  // 0.58.0 (no. 206 A (2), Q2): an added system with nothing typed is not saved (no Visits row, no Equipment row) and is gone on the next call;
+  // the footer says so while it is empty
+  function emptySysNote() { const s = call.__sys, i = notes.findIndex(t => /^Systems: /.test(t)); if (i >= 0) notes.splice(i, 1);
+    const e = s && s.plan ? s.order.filter(id => s.plan[id] && s.plan[id].kind === 'add' && !sysHasEntries(id)) : [];
+    if (e.length) notes.push('Systems: ' + e.map(id => sysShow(s.labels[id] || id)).join(', ') + ' had nothing typed: not saved (gone on the next call).'); try { paintNotes(); } catch (x) {} }
   function saveCall(why) {   // queue the call when it changed since its last queued copy; then send
     if (!savingOn() || TAB.passive) return;
     if (histQuiet()) return;   // 0.47.0 (no. 192, PART A, Task R1): nothing is saved while History, Find (history) or the grid in history mode shows
@@ -12993,6 +13018,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     // text goes when the box is left, the chip is tapped, New / Find, or the app is hidden. The phone keeps every letter at once (K.call).
     const ae = document.activeElement, hk = why === 'timer' && holdBox && ae && ae.classList && ae.classList.contains('proof-box') && ae.dataset.key === holdBox.key && holdBox.key in call && call[holdBox.key] !== holdBox.val ? holdBox.key : '';
     const keepNow = hk ? call[hk] : null; if (hk) call[hk] = holdBox.val;
+    try { emptySysNote(); } catch (e) {}   // 0.58.0 (A (2))
     let bodies = []; try { bodies = rowBodies(why); } finally { if (hk) { call[hk] = keepNow; lsSet(K.call, call); } }
     if (hk) bodies.forEach(bd => { if (Array.isArray(bd.changes)) bd.changes = bd.changes.filter(c => c.key !== hk); });   // nor its change for the file (a quiet Added / a correction)
     bodies.forEach(body => {   // 0.32.0 (C7d): one row per system with entries
