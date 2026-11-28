@@ -962,6 +962,8 @@ body.light-theme #proof-gmenu{background:#f8fafc;color:#0f172a}body.light-theme 
 body.light-theme #viewport-canvas-frame .proof-box::placeholder{color:rgba(71,85,105,var(--ph-a,.55))}
 /* 0.52.0 (no. 198 stage 1): a long Section title is cut before 'N of M filled' (PART C) */
 #viewport-canvas-frame .proof-head-title span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block}
+/* 0.58.2 (tester B1): the title's flex wrappers may shrink (min-width 0) so the title is cut with ... inside its padding, never under 'N of M filled' */
+#viewport-canvas-frame .proof-head-title{min-width:0}#viewport-canvas-frame .proof-head-title>div,#viewport-canvas-frame .proof-head-title>div>div{min-width:0;max-width:100%;overflow:hidden}#viewport-canvas-frame .proof-head-title span.truncate{min-width:0;flex:0 1 auto}
 .proof-fh-hide{visibility:hidden!important;pointer-events:none!important}.proof-fh-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 8px;padding:6px 10px;border:1px solid #5eead4;border-radius:8px;background:#06302c;color:#ccfbf1;font-size:13px}.proof-fh-bar[hidden]{display:none}.proof-fh-bar button{min-height:30px;padding:2px 12px;border:1px solid #5eead4;border-radius:15px;background:transparent;color:#5eead4;font:600 12px system-ui,sans-serif}#viewport-canvas-frame .proof-systems button.hist{color:#5eead4;background:transparent;padding:2px 10px}
 .proof-results .proof-hit .proof-why{float:right;margin-left:8px;font-style:normal;font-size:11px;line-height:20px;color:#fbbf24}
 .proof-results .proof-hit i{font-size:11px;color:#94a3b8}
@@ -1275,6 +1277,7 @@ html body.light-theme #viewport-canvas-frame .proof-face{background:#fff!importa
 html body.light-theme #viewport-canvas-frame .proof-box{color:#0f172a!important}
 html body.light-theme #viewport-canvas-frame .proof-face .proof-box{background:transparent!important}
 html body.light-theme #viewport-canvas-frame span.font-mono.text-cyan-400{color:#155e75!important}   /* 0.57.1 (T3): the header's small names at least 4.5 : 1 */   /* 0.54.0 (E1): one frame per box (no lighter rectangle inside) */
+html body.light-theme .proof-hi-tab small{color:#475569!important}   /* 0.58.2 (tester B3): Compare units at least 4.5 : 1 on the #f4f7fa tint (#64748b was 4.43) */
 html body.light-theme #viewport-canvas-frame .proof-box::placeholder{color:rgba(51,65,85,var(--ph-a,.55))!important}
 html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::placeholder{-webkit-text-fill-color:rgba(51,65,85,var(--ph-a,.55))!important}
 </style>
@@ -4018,7 +4021,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.58.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.58.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4028,7 +4031,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.58.1', stamp: '2026-11-28 11:02:26', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.58.2', stamp: '2026-11-28 11:28:27', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8705,7 +8708,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.58.1';
+  const PROOF_VERSION = '0.58.2';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -9367,7 +9370,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       let s = head.querySelector(':scope > .proof-fold-status'); if (!s) { s = document.createElement('span'); s.className = 'proof-fold-status'; head.appendChild(s); }
       if (s.textContent !== text) s.textContent = text;
       const chip = bands[ri].querySelector(':scope > .proof-chip'), gear = head.querySelector(':scope > .proof-gear'), right = (chip && chip.offsetParent ? chip.offsetWidth + 16 : 0) + (gear ? 44 : 0), rt = right ? right + (chip && chip.offsetParent ? 0 : 6) + 'px' : ''; if (s.style.right !== rt) s.style.right = rt;   // 0.51.0: and left of the section gear
-      const tp = head.querySelector(':scope > .grid-split-partition'); if (tp) { const pr = Math.round((parseFloat(rt) || 6) + s.offsetWidth + 8) + 'px'; tp.classList.add('proof-head-title'); if (tp.style.paddingRight !== pr) tp.style.paddingRight = pr; } });   // 0.52.0 (PART C): a long title is cut with ... before it reaches 'N of M filled'   // beside the '+N hidden' chip, never under it
+      const tp = head.querySelector(':scope > .grid-split-partition'); if (tp) { const pr = Math.round((parseFloat(rt) || 6) + s.offsetWidth + 8) + 'px'; tp.classList.add('proof-head-title'); if (tp.style.paddingRight !== pr || tp.style.getPropertyPriority('padding-right') !== 'important') tp.style.setProperty('padding-right', pr, 'important'); } });   // 0.58.2 (tester B1): the engine's '.grid-split-partition { padding: 0 !important }' beat the plain style   // 0.52.0 (PART C): a long title is cut with ... before it reaches 'N of M filled'   // beside the '+N hidden' chip, never under it
   }
 
   // ---------- Round C3b / C3c: Comments tab, pick list, defaults, ticks ----------
@@ -13308,11 +13311,15 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // 0.12.2 (R12): the tray shows the active View and template (their buttons look pressed)
   // 0.57.1 (T4): a header button's small name (the engine's sub label) that does not fit its button shrinks (letter spacing first, then the
   // size, down to 7 px) instead of ending in '...' (HISTORY at 375 px on an iPhone)
-  function fitSubs() { document.querySelectorAll('#viewport-canvas-frame .grid-split-partition span.font-mono.text-cyan-400').forEach(sp => {
+  function fitSubs() { watchFrame(); document.querySelectorAll('#viewport-canvas-frame .grid-split-partition span.font-mono.text-cyan-400').forEach(sp => {
     if (!sp.getClientRects().length) return; if (sp.dataset.fs0 == null) sp.dataset.fs0 = parseFloat(getComputedStyle(sp).fontSize) || 9; let fs = Number(sp.dataset.fs0);
     sp.style.letterSpacing = ''; sp.style.fontSize = fs + 'px'; if (sp.scrollWidth <= sp.clientWidth + 0.5) return; sp.style.letterSpacing = '0';
     while (sp.scrollWidth > sp.clientWidth + 0.5 && fs > 7) { fs -= 0.5; sp.style.fontSize = fs + 'px'; } }); }
-  try { let fsT = 0; const reFit = () => { clearTimeout(fsT); fsT = setTimeout(() => { try { fitSubs(); } catch (e) {} }, 120); }; window.addEventListener('resize', reFit); window.addEventListener('orientationchange', reFit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(reFit); } catch (e) {}   // 0.58.1 (G, Task R8)
+  let fsT = 0, fsRO = null, fsFrame = null, fsW = 0; const reFit = () => { clearTimeout(fsT); fsT = setTimeout(() => { try { fitSubs(); } catch (e) {} }, 120); };
+  try { window.addEventListener('resize', reFit); window.addEventListener('orientationchange', reFit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(reFit); } catch (e) {}   // 0.58.1 (G, Task R8)
+  // 0.58.2 (tester B2): the frame can get narrower with no window resize (a scrollbar once History's visits arrive): watch the frame's width too
+  function watchFrame() { try { const f = document.getElementById('viewport-canvas-frame'); if (!f || f === fsFrame || !window.ResizeObserver) return; fsFrame = f;
+    if (!fsRO) fsRO = new ResizeObserver(es => { const w = Math.round(es[es.length - 1].contentRect.width); if (w !== fsW) { fsW = w; reFit(); } }); fsRO.disconnect(); fsRO.observe(f); } catch (e) {} }
   const BOLT_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
   function markActive() { document.querySelectorAll('#viewport-canvas-frame .grid-split-partition').forEach(part => { const c = cellOfPart(part), a = c && c.clickAction || '', btn = part.querySelector('button.rounded-lg'); if (!btn) return;
     if (a === 'toggle-live') { btn.classList.toggle('ctl-on', !isLiveInteraction);   /* 0.57.1 (T3): the engine's ⚡ / 🛠 emoji (faint in light) = a drawn bolt that takes the text colour */

@@ -498,3 +498,12 @@
 - G: card patterns take fixed Visits columns on History cards; ':modifier' other than unit = note; fitSubs on resize / orientation /
   fonts ready.
 - Tests: r76 (9 checks; the new ones fail on 0.58.0). Fixture tools/convert-to-0581.js, S58.
+
+## 0.58.2 (Prompts no. 206 stage 3: Gemini suite tester B, no. 205, 'iPhone checks' B1-B4)
+- B1: paintFolds sets the title's padding-right with !important (the engine's '.grid-split-partition { padding: 0 !important }' had
+  beaten the plain style since 0.52.0); the title's flex wrappers get min-width 0 / overflow hidden, so a title is cut with ... before
+  'N of M filled' with the Reveal chip and the section gear on.
+- B2: fitSubs also re-runs when #viewport-canvas-frame changes width with no window resize (ResizeObserver, watchFrame()).
+- B3: light TUNE: Compare units (.proof-hi-tab small) #475569 (#64748b was 4.43 : 1 on the #f4f7fa tint).
+- B4: test-proof-r72.js turn() scrolls the wheel in steps (scrollTop + a scroll event) instead of mouse.wheel (mobile WebKit refuses it).
+- Tests: r77 (8 checks; B1-B3 + P1 fail on 0.58.1; B4 failed before r72 was changed).
