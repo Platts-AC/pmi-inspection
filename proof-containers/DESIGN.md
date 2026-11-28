@@ -424,3 +424,14 @@
   r16 R3, r66 L1 (WebKit), r57 (test-touch launch) updated. R7: an unknown card column = a footer note (lateNote).
 - Test sheet: Fields 'Card label'; Settings Placeholder boldness 40, System label SYS; Items tools.phlabel; hist.copyvisit + Header 4
   removed; PM -> PMI. Fixture tools/convert-to-0530.js, S53. Tests: r69 (fails on 0.52.0: all 11).
+
+## 0.54.0 (Prompts no. 202 stage 1: Task 0.53 R1-R5 + Danny's 0.53 notes)
+- A: History card columns are checked against the Visits header (fixed columns + Fields Visits columns / Names + ratings + any column on a
+  loaded visit), never one row (the script leaves blank cells out).
+- B: report pins saved under 't:PM' move to 't:PMI' (merged) in pinsAll().
+- C: SVG: no 'id'; <svg> only as the root; only the SVG namespace (none given = SVG; another = refused); parts in another namespace dropped.
+- D: old placeholder key dropped with lsDrop (also once the phone store is up); 'hist-copy' action removed (an old row = refused: unknown
+  action); lightgen keeps @media / @supports wrappers; __pycache__ out of git (.gitignore).
+- E: light theme: the box inside .proof-face has no background (one frame); History title follows the filter (All = '... · All systems',
+  a system = '... · SYS n'); the bolt (toggle-live) is lit only in edit mode (markActive; the engine lit it while live).
+- Tests: r70 (10 checks; all fail on 0.53.0); r66 L1 / P1 and r69 K1 use a copy-report History-only button now.

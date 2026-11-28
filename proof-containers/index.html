@@ -1270,6 +1270,7 @@ html body.light-theme .proof-fh-bar{background:#fef3c7!important;color:#78350f!i
 html body.light-theme .proof-fh-bar button{background:#fff!important;color:#0f766e!important;border-color:#0f766e!important}
 html body.light-theme #viewport-canvas-frame .proof-face{background:#fff!important;border-color:#94a3b8!important}
 html body.light-theme #viewport-canvas-frame .proof-box{color:#0f172a!important}
+html body.light-theme #viewport-canvas-frame .proof-face .proof-box{background:transparent!important}   /* 0.54.0 (E1): one frame per box (no lighter rectangle inside) */
 html body.light-theme #viewport-canvas-frame .proof-box::placeholder{color:rgba(51,65,85,var(--ph-a,.55))!important}
 html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::placeholder{-webkit-text-fill-color:rgba(51,65,85,var(--ph-a,.55))!important}
 </style>
@@ -4013,7 +4014,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.53.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.54.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4023,7 +4024,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.53.0', stamp: '2026-11-28 06:02:02', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.54.0', stamp: '2026-11-28 08:02:42', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8700,7 +8701,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.53.0';
+  const PROOF_VERSION = '0.54.0';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -8719,7 +8720,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const findFillOf = p => p.proofField ? (p.proofField.find || '') : (FIND_BOX_FILL[p.proofKey] || FIND_FILL_FALLBACK[p.proofKey] || '');
   const TYPES = { button: 1, text: 1, logo: 1, badge: 1, picture: 1 };   // picture: 0.50.0 (no. 195, PART B)
   const TOOL_ACTIONS = { 'reload-layout': 1, 'proof-save-tweaks': 1, 'proof-clear-tweaks': 1, 'proof-profile': 1, 'toggle-tray': 1, 'proof-adjust': 1, 'refresh-page': 1 };
-  const ACTIONS = Object.assign({ 'toggle-theme': 1, 'hist-copy': 1, 'ph-minus': 1, 'ph-plus': 1, /* 0.51.0 */ /* 0.50.0 (PARTS E, L) */ 'proof-badge': 1, 'proof-find': 1, 'proof-cancel': 1, 'toggle-inspector': 1, 'toggle-live': 1, 'new-call': 1, 'reveal-hidden': 1, 'start-new-customer': 1, 'save-new-customer': 1, 'open-call-type': 1, 'call-type-back': 1, 'condo-back': 1, 'history-back': 1, 'open-history': 1, 'site-back': 1, 'save-site': 1, 'use-location': 1, 'location-menu': 1, 'near-me': 1, 'copy-report': 1, 'open-followups': 1 },   /* 0.29.0: open-followups */ TOOL_ACTIONS);   // C2b: copy-report   // 0.14.1: call-type-back   // C1b: open-call-type   // C1a: Blueprint P8 (Stage C)
+  const ACTIONS = Object.assign({ 'toggle-theme': 1, 'ph-minus': 1,   /* 0.54.0 (D, Q5): 'hist-copy' removed (copy from the Report page) */ 'ph-plus': 1, /* 0.51.0 */ /* 0.50.0 (PARTS E, L) */ 'proof-badge': 1, 'proof-find': 1, 'proof-cancel': 1, 'toggle-inspector': 1, 'toggle-live': 1, 'new-call': 1, 'reveal-hidden': 1, 'start-new-customer': 1, 'save-new-customer': 1, 'open-call-type': 1, 'call-type-back': 1, 'condo-back': 1, 'history-back': 1, 'open-history': 1, 'site-back': 1, 'save-site': 1, 'use-location': 1, 'location-menu': 1, 'near-me': 1, 'copy-report': 1, 'open-followups': 1 },   /* 0.29.0: open-followups */ TOOL_ACTIONS);   // C2b: copy-report   // 0.14.1: call-type-back   // C1b: open-call-type   // C1a: Blueprint P8 (Stage C)
   const tplName = x => { const t = String(x == null ? '' : x).trim(); return /^pm$/i.test(t) ? 'PMI' : t; };   // 0.53.0 (no. 198 stage 2, PART N): the template PM is called PMI now; an old 'PM' (phone, old rows) reads as PMI
   const TPL_NAME = /^[A-Za-z0-9][A-Za-z0-9 _.-]{0,29}$/, TPL_ACTION = /^set-template:([A-Za-z0-9][A-Za-z0-9 _.-]{0,29})?$/;   // round B2: set-template:<name> (set-template: alone = no template)
   // What a tweak can change (DESIGN.md). Each rule turns a value into its normal text form, or returns an error.
@@ -8737,13 +8738,16 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // in the footer); a value with url( / javascript: / data: / a backslash escape is dropped too.
   const SVG_EL = { svg: 1, g: 1, path: 1, circle: 1, ellipse: 1, rect: 1, line: 1, polyline: 1, polygon: 1, title: 1, defs: 1, lineargradient: 1, radialgradient: 1, stop: 1, clippath: 1, text: 1, tspan: 1 };
   const SVG_AT = { viewbox: 1, d: 1, cx: 1, cy: 1, r: 1, rx: 1, ry: 1, x: 1, y: 1, x1: 1, y1: 1, x2: 1, y2: 1, dx: 1, dy: 1, width: 1, height: 1, points: 1, fill: 1, 'fill-rule': 1, 'clip-rule': 1, stroke: 1, 'stroke-width': 1, 'stroke-linecap': 1, 'stroke-linejoin': 1,
-    'stroke-miterlimit': 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1, opacity: 1, 'fill-opacity': 1, 'stroke-opacity': 1, transform: 1, offset: 1, 'stop-color': 1, 'stop-opacity': 1, id: 1, 'text-anchor': 1, 'font-size': 1, 'font-weight': 1, 'font-family': 1,
-    'dominant-baseline': 1, xmlns: 1, version: 1, gradientunits: 1, gradienttransform: 1, fx: 1, fy: 1, preserveaspectratio: 1 };
+    'stroke-miterlimit': 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1, opacity: 1, 'fill-opacity': 1, 'stroke-opacity': 1, transform: 1, offset: 1, 'stop-color': 1, 'stop-opacity': 1, 'text-anchor': 1, 'font-size': 1, 'font-weight': 1, 'font-family': 1,
+    'dominant-baseline': 1, xmlns: 1, version: 1, gradientunits: 1, gradienttransform: 1, fx: 1, fy: 1, preserveaspectratio: 1 };   // 0.54.0 (C): no 'id' (nothing may point at a part by id)
+  const SVG_NS = 'http://www.w3.org/2000/svg';
   function cleanSvg(t, dropped) { dropped = dropped || []; t = String(t == null ? '' : t).trim(); if (!/^<svg[\s>]/i.test(t) || t.length > 20000) return '';
-    let d; try { d = new DOMParser().parseFromString(t, 'image/svg+xml'); } catch (e) { return ''; } const root = d && d.documentElement; if (!root || root.nodeName.toLowerCase() !== 'svg' || d.getElementsByTagName('parsererror').length) return '';
+    let d; try { d = new DOMParser().parseFromString(t, 'image/svg+xml'); } catch (e) { return ''; } let root = d && d.documentElement; if (!root || root.nodeName.toLowerCase() !== 'svg' || d.getElementsByTagName('parsererror').length) return '';
+    if (root.namespaceURI && root.namespaceURI !== SVG_NS) return '';   // 0.54.0 (C): only the SVG namespace (none given = SVG)
+    if (!root.namespaceURI) { const d2 = new DOMParser().parseFromString(t.replace(/^<svg\b/i, '<svg xmlns="' + SVG_NS + '"'), 'image/svg+xml'); const r2 = d2 && d2.documentElement; if (!r2 || r2.namespaceURI !== SVG_NS || d2.getElementsByTagName('parsererror').length) return ''; root = r2; }
     const note = w => { if (dropped.indexOf(w) < 0) dropped.push(w); };
-    Array.from(root.querySelectorAll('*')).reverse().forEach(el => { const n = el.nodeName.toLowerCase(); if (!SVG_EL[n]) { note('<' + n + '>'); el.remove(); } });
-    [root, ...root.querySelectorAll('*')].forEach(el => Array.from(el.attributes).forEach(at => { const n = at.name.toLowerCase(), v = String(at.value || '');
+    Array.from(root.querySelectorAll('*')).reverse().forEach(el => { const n = el.nodeName.toLowerCase(); if (!SVG_EL[n] || n === 'svg' || el.namespaceURI !== SVG_NS) { note('<' + n + '>'); el.remove(); } });   // 0.54.0 (C): <svg> only as the root
+    [root, ...root.querySelectorAll('*')].forEach(el => Array.from(el.attributes).forEach(at => { const n = at.name.toLowerCase(), v = String(at.value || ''); if (n === 'xmlns') return;
       if (!SVG_AT[n] || /url\s*\(|javascript:|data:|\\|expression|@import/i.test(v)) { note(at.name); el.removeAttribute(at.name); } }));
     root.removeAttribute('width'); root.removeAttribute('height'); return new XMLSerializer().serializeToString(root); }
   function parseIcons(rows, notes) { const out = {}; (rows || []).forEach((r, i) => { const n = String(r['Name'] == null ? '' : r['Name']).trim().toLowerCase(), raw = r['SVG text']; if (!n && !String(raw || '').trim()) return;
@@ -9629,7 +9633,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // Included = this call (callView.included); pinned = this phone (proof-containers.pins.v1), included on every new call and after Reload;
   // a tap on a pinned label turns it off for this call only. The report holds only included lines; everything filled stays in the call.
   // C3c (I-201, the main app's typePins): pins belong to the template ('' = no template). Pins saved by 0.17 / 0.18 (one flat set) = ''.
-  const pinsAll = () => { let o = lsGet(K.pins, {}); if (!o || typeof o !== 'object') o = {}; if (!o.__byTpl) { o = { __byTpl: 1, '': o }; lsSet(K.pins, o); } return o; };
+  const pinsAll = () => { let o = lsGet(K.pins, {}); if (!o || typeof o !== 'object') o = {}; if (!o.__byTpl) { o = { __byTpl: 1, '': o }; lsSet(K.pins, o); }
+    Object.keys(o).forEach(k => { if (!/^t:/.test(k)) return; const n = 't:' + tplName(k.slice(2)); if (n !== k) { o[n] = Object.assign({}, o[k], o[n] || {}); delete o[k]; lsSet(K.pins, o); } });   // 0.54.0 (no. 202 B): pins saved under t:PM belong to PMI
+    return o; };
   const pinsNow = () => { const o = pinsAll(), k = 't:' + tplKey(); return o[k] || (tplKey() === '' ? o[''] || {} : {}); };
   const isPinned = id => !!pinsNow()[id];
   const isIncluded = id => { const m = callView.included || {}; return id in m ? !!m[id] : isPinned(id); };
@@ -9904,6 +9910,11 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const sysName = r => hg(r, 'System label') || histLab[hg(r, 'System Id')] || (hg(r, 'System Id') ? 'System ' + hg(r, 'System Id') : '');
   const readingFields = () => (FCTL || []).filter(F => F.visitsCol && (F.kind === 'number' || F.kind === 'calculated'));
   const shortName = F => String(F.card || F.short || F.name || F.visitsCol).replace(/\s*\(.*\)\s*$/, '');   // 0.53.0 (PART J): Fields 'Card label' first (SH / SC / SUC)
+  // 0.54.0 (no. 202 A, Task 0.53 R1): a History card column is checked against the Visits HEADER, not one row (the script leaves blank cells
+  // out of a row): the fixed Visits columns + every Fields 'Visits column' / Name + the ratings + any column seen on a loaded visit.
+  const VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text'];
+  const visitsHas = k => { const n = String(k).trim().toLowerCase(), eq = x => String(x || '').trim().toLowerCase() === n; if (VISITS_FIXED.some(eq) || /^rated |^target |cap rated$|^max /i.test(k)) return true;
+    if (FCTL.some(F => eq(F.visitsCol) || eq(F.name))) return true; const c = histCache(); return Object.keys(c.rows || {}).some(id => Object.keys(c.rows[id] || {}).some(eq)) || !!(histNet.rows || []).some(r => Object.keys(r).some(eq)); };
   const lateNote = t => { if (notes.indexOf(t) >= 0) return; notes.push(t); try { paintNotes(); } catch (e) {} };   // 0.53.0 (R7): a note found while drawing
   const unknownCols = (k, cols, has) => { const bad = cols.filter(c => !has(c)); if (bad.length) lateNote('Settings "' + k.replace(/^./, x => x.toUpperCase()) + '": no column named ' + bad.map(x => '"' + x + '"').join(', ') + ' (check the spelling; skipped).'); };
   function histShort(r) {   // the follow-up if any, else the first 3 readings
@@ -9918,7 +9929,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function cardMain(h) { const c = hitCols(h), cols = colList('find card main'); if (!c || !cols.length) return h.name; unknownCols('find card main', cols, k => k in c); const v = cols.map(k => String(c[k] == null ? '' : c[k]).trim()).filter(Boolean); return v.length ? v.join(' · ') : h.name; }
   function cardLines(h) { const c = hitCols(h), cols = colList('find card lines'); if (!c || !cols.length) return '<span>' + esc(h.address) + (h.phone ? ' · ' + esc(h.phone) : '') + '</span>'; unknownCols('find card lines', cols, k => k in c);
     return cols.map(k => String(c[k] == null ? '' : c[k]).trim()).filter(Boolean).map(v => '<span>' + esc(v) + '</span>').join('') || '<span>' + esc(h.address) + '</span>'; }
-  function histCardLine(r) { const cols = colList('history card lines'); if (!cols.length) return histShort(r); const fu = hg(r, 'Follow-up'); unknownCols('history card lines', cols, k => k in r);
+  function histCardLine(r) { const cols = colList('history card lines'); if (!cols.length) return histShort(r); const fu = hg(r, 'Follow-up'); unknownCols('history card lines', cols, visitsHas);
     const out = cols.map(k => { const v = hg(r, k); if (v === '') return ''; const F = (FCTL || []).find(x => x.visitsCol === k); return (F ? shortName(F) : k) + ' ' + v; }).filter(Boolean);
     return (fu ? 'Follow-up: ' + fu + (out.length ? ' · ' : '') : '') + out.join(' · ') || histShort(r); }
   function histFilterBar(rows) {
@@ -10088,9 +10099,13 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       const b = document.querySelector('#viewport-canvas-frame .proof-box[data-key="' + id + '"]'); if (!b || !b.parentElement) return; const host = b.parentElement;
       let t = host.querySelector('.proof-fromtag'); if (!t) { t = document.createElement('span'); t.className = 'proof-fromtag'; t.dataset.key = id; host.appendChild(t); if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; }
       const tx = tagLine(f); if (t.textContent !== tx) t.textContent = tx; }); }
+  function histTitle(rows) {   // 0.54.0 (no. 202 E2): the title follows the filter: 'Mary Jones · SYS 5', with All on: 'Mary Jones · All systems'
+    const t = String(hist.title || ''); if (!histFilterBar(rows)) return t; const ss = (call.__sys && call.__sys.labels) || {}, labs = Object.keys(ss).map(k => ss[k]).concat(['System 1']);
+    rows.forEach(r => { const l = hg(r, 'System label'); if (l) labs.push(l); }); let base = t; labs.forEach(l => { if (l && base.endsWith(' · ' + l)) base = base.slice(0, -(l.length + 3)); });
+    if (!hist.sys) return base + ' · All systems'; const lab = (ss[hist.sys]) || (rows.find(r => hg(r, 'System Id') === hist.sys) ? sysName(rows.find(r => hg(r, 'System Id') === hist.sys)) : ''); return lab ? base + ' · ' + sysShow(lab) : t; }
   function histHtml() {
     if (!hist) return '<div class="proof-hi"><div class="proof-empty">Open History from Find, the condo screen or the systems strip.</div></div>';
-    const all = histRows(), head = '<div class="proof-hi-title">' + esc(hist.title) + '</div>';
+    const all = histRows(), head = '<div class="proof-hi-title">' + esc(histTitle(all)) + '</div>';
     if (hist.mode === 'cmp') { const c = cmpHtml(); if (c) return c; }
     if (hist.mode === 'one') { const r = histOneRow();
       if (!r && (hist.only || histNet.st === 'loading')) return '<div class="proof-hi">' + head + '<div class="proof-empty">' + (histNet.st === 'loading' || !histNet.st ? 'Looking up the visit...' : histNet.st === 'ok' ? 'That visit is not on the sheet any more.' : 'No signal, and this phone has no copy of that visit.') + '</div></div>';   // 0.49.0 (R3)
@@ -10176,8 +10191,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // 0.53.0 (no. 198 stage 2, PART L): it is 'Placeholder boldness' now (0 = faint ... 100 = bold; + = bolder; blank = 50). An old 'Placeholder
   // lightness' row and an old phone value (phlight.v1) are read as 100 - value (the same look), the phone's value moves to phbold.v1.
   const K_PH = 'proof-containers.phlight.v1', K_PB = 'proof-containers.phbold.v1';
+  const STORE_READY_NOW = () => !!(STORE.booted || STORE.dead || !STORE.on);
   const sNum = k => { const v = String(SETTINGS[k] == null ? '' : SETTINGS[k]).trim(), n = Number(v); return v !== '' && isFinite(n) ? Math.max(0, Math.min(100, n)) : null; };
-  const phNow = () => { let m = lsGet(K_PB, null); if (m == null) { const o = lsGet(K_PH, null); if (o != null && isFinite(Number(o))) { m = 100 - Math.max(0, Math.min(100, Number(o))); lsSet(K_PB, m); try { localStorage.removeItem(K_PH); } catch (e) {} } }
+  const phNow = () => { let m = lsGet(K_PB, null); if (m != null && lsGet(K_PH, null) != null && STORE_READY_NOW()) lsDrop(K_PH);   /* 0.54.0 (D): also once the phone store is up (an early start may run before it) */ if (m == null) { const o = lsGet(K_PH, null); if (o != null && isFinite(Number(o))) { m = 100 - Math.max(0, Math.min(100, Number(o))); lsSet(K_PB, m); lsDrop(K_PH); }   /* 0.54.0 (D): lsDrop clears the phone store too */ }
     if (m != null && isFinite(Number(m))) return Math.max(0, Math.min(100, Number(m)));
     const b = sNum('placeholder boldness'); if (b != null) return b; const l = sNum('placeholder lightness'); return l != null ? 100 - l : 50; };
   function phApply() { const a = (0.1 + phNow() / 100 * 0.9).toFixed(2); if (document.body.style.getPropertyValue('--ph-a') !== a) document.body.style.setProperty('--ph-a', a); }
@@ -10191,9 +10207,6 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function fitTexts() { document.querySelectorAll('#viewport-canvas-frame .proof-box').forEach(b => { try { fitOne(b); } catch (e) {} }); }
   document.addEventListener('focusout', e => { const b = e.target && e.target.closest && e.target.closest('.proof-box'); if (b) setTimeout(() => { try { fitOne(b); } catch (x) {} }, 0); }, true);
   document.addEventListener('input', e => { const b = e.target && e.target.closest && e.target.closest('.proof-box'); if (b && document.activeElement !== b) try { fitOne(b); } catch (x) {} }, true);
-  window.EngineActions['hist-copy'] = () => {   // 0.50.0 (PART L): a History-only button: copy the open visit's report text
-    const r = hist && hist.mode === 'one' ? histOneRow() : null; if (!r) { say('Open a visit first, then Copy visit.', 'warn', 4000); return; }
-    copyText(histReport(r).text || '').then(ok => say(ok ? 'Visit report copied ✓' : 'Copy failed: select the text instead', ok ? 'done' : 'warn', 4000)); };
   window.EngineActions['history-back'] = () => {
     if (hist && !hist.only && (hist.mode === 'one' || hist.mode === 'cmp')) { hist.mode = 'list'; hist.vid = ''; lsSet(K_HISTNAV, hist); paintHist(); return; }   // 0.43.0: Back from Compare too (the ticks stay)
     const to = (hist && hist.from) || { view: 'find', top: 0 }; hist = null; lsSet(K_HISTNAV, null);
@@ -13090,7 +13103,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   ['all', 'template', 'values'].forEach(v => { window.EngineActions['set-show:' + v] = () => whenFree(() => { callView.view = v; saveView(); applyVis(); paintNotes(); markActive(); say('View: ' + viewWord(), 'done'); }); });
   // 0.12.2 (R12): the tray shows the active View and template (their buttons look pressed)
   function markActive() { document.querySelectorAll('#viewport-canvas-frame .grid-split-partition').forEach(part => { const c = cellOfPart(part), a = c && c.clickAction || '', btn = part.querySelector('button.rounded-lg'); if (!btn) return;
-    if (/^set-show:/.test(a)) btn.classList.toggle('ctl-on', a === 'set-show:' + callView.view);
+    if (a === 'toggle-live') btn.classList.toggle('ctl-on', !isLiveInteraction);   // 0.54.0 (no. 202 E3): the bolt lights only in EDIT mode (the engine lit it while live)
+    else if (/^set-show:/.test(a)) btn.classList.toggle('ctl-on', a === 'set-show:' + callView.view);
     else if (TPL_ACTION.test(a)) btn.classList.toggle('ctl-on', sameName(a.slice(13).trim(), callView.tpl)); }); }
   function setTemplate(name) { name = tplName(name); whenFree(() => { callView.tpl = name; saveView(); try { applyDefaults(); } catch (e) {} applyVis(); paintNotes(); markActive(); paintInc(); say('Template: ' + (name || 'none'), 'done'); }); }
   window.EngineActions['reveal-hidden'] = (cell) => { let ri = -1; (engineState.rows || []).forEach((r, i) => r.containers.forEach(c => c.stacks.forEach(s => { if (s.splits.indexOf(cell) >= 0) ri = i; }))); if (ri >= 0) revealSection(ri); };
