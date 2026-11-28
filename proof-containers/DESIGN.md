@@ -537,3 +537,11 @@
   rules never win over a changed role; Section background is the navy below luminance .011 (the engine's #0e1c31 header buttons are Button
   background). The 0.59.0 build (f851d93) still showed 'v0.58.3' (PROOF_VERSION not bumped); 0.59.1 shows its own.
 - Tests: r80 (4 checks; C1 375 fails on 0.59.0).
+
+## 0.60.0 (Prompts no. 212 stage 1: the Colors tab)
+- A: tab 'Colors' (Name | Hex | Notes), read with the bundle (cached = offline): parseColors() = name (case / spaces ignored) -> #hex. A Theme
+  Dark / Light cell may hold a NAME (the sheet's dropdown from Colors!A, other values allowed) or a #hex as before; an unknown name = today's +
+  a note ('... or a name on the Colors tab'; no Colors tab = '... and there is no Colors tab'). The Theme tab's helper columns 'Dark hex' /
+  'Light hex' (formulas) are ignored by the page. Fixture tools/convert-to-0600.js (palette FIRST, then 'Today: <role>' / 'Today light:
+  <role>'), S60.
+- Tests: r81 (9 checks; A1 + UPG guards, the rest fail on 0.59.1).
