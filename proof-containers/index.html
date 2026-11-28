@@ -4018,7 +4018,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.58.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.58.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4028,7 +4028,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.58.0', stamp: '2026-11-28 10:38:42', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.58.1', stamp: '2026-11-28 11:02:26', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8705,7 +8705,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.58.0';
+  const PROOF_VERSION = '0.58.1';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -8793,7 +8793,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'cmp.clear': ['Clear', 'History list: clears the ticks'],
     'cmp.max': ['Up to 3 visits side by side.', 'History list: a 4th tick'],
     'cmp.onesys': ['Compare visits of one system: {name}.', 'History list: a tick on another system'],
-    'cmp.note': ['Side by side, newest first. Amber = different from the newest visit.', 'Compare: the note under the title'],
+    'cmp.note': ['Side by side, newest first. Amber = differs from the newest visit by at least its tolerance.', 'Compare: the note under the title'],
     'cmp.legacy': ['Legacy', 'Compare: an old visit'],
     'cmp.eqday': ['Equipment that day', 'Compare: the equipment row'],
     'use.tickall': ['Tick all equipment', 'History visit: tick every equipment line'],
@@ -8828,6 +8828,13 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'diff.later.sub': ['No decision now (the line stays amber).', 'Different-from-file: under Later'],
     'diff.nochoice': ['No choice for this line', 'After Later'],
     'diff.kept': ['{choice}: kept for this line', 'After a different-from-file choice'],
+    'diff.leave': ['Leave as is', 'Different-from-file card: keep both as they are (Copy report / New)'],
+    'diff.follow': ['Follow up', 'Different-from-file card: a follow-up for later'],
+    'diff.keepmine': ['Keep mine', 'Different-from-file card (a new piece the sheet changed meanwhile): keep what I typed'],
+    'diff.takesheet': ["Take the sheet's", 'Different-from-file card (a new piece the sheet changed meanwhile): take the sheet value'],
+    'diff.back': ['Back', 'Different-from-file card: back to the call'],
+    'diff.photo': ['Photo', 'Different-from-file card: add a photo'],
+    'use.clash.many': ['The open call already has different values', 'Use in this call: the clash question (2 or more)'],
     'menu.pin': ['Pin for future reports', 'The ⋯ menu: pin'],
     'menu.unpin': ['Unpin from future reports', 'The ⋯ menu: unpin'],
     'menu.tpl': ['Template: {t}', 'The ⋯ menu: under the pin button'],
@@ -8955,14 +8962,15 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   let SETTINGS = {};
   const SETTING_VALUES = { 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
     'script url': '*', 'save chip': '*', 'tech name': '*', 'location at save': ['only when i used gps on the call', 'silent read at save if i did not use gps', 'off'], 'reveal chip': ['on', 'off'],
-    'section gear': ['on', 'off'], 'placeholder lightness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'placeholder boldness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'system label': '*', 'compare equipment columns': '*', 'report bullet': '*', 'report section style': ['upper', 'as typed'], 'report empty text': '*', 'capacitor in range word': '*', 'capacitor default method': ['live', 'under load', 'bench', 'bench test'], 'capacitor default tolerance': '*', 'capacitor tolerances': '*', 'capacitor report details': ['yes', 'no'], 'filter default size': '*', 'filter widths': '*', 'filter thicknesses': '*', 'outdoor types': '*', 'indoor 1 types': '*', 'indoor 2 types': '*',   /* 0.56.0 (no. 202 H3, H5, H9, H10) */ 'find card main': '*', 'find card lines': '*', 'history card lines': '*' };   // 0.51.0 (no. 195 stage 3, PARTS G, I, K)   // 0.47.0 (no. 192, CARRY 45 (2)): Reveal chip   // 0.38.0 (C7e): Location at save   // '*' = free text, kept as typed (C7b, 0.25.0)   // Debug boxes: 0.22.4; Report format: 0.24.0 (C7a)
-  const SETTING_START = { 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '' };
+    'section gear': ['on', 'off'], 'placeholder lightness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'placeholder boldness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'system label': '*', 'compare equipment columns': '*', 'area temp compare tolerance': '*', 'report bullet': '*', 'report section style': ['upper', 'as typed'], 'report empty text': '*', 'capacitor in range word': '*', 'capacitor default method': ['live', 'under load', 'bench', 'bench test'], 'capacitor default tolerance': '*', 'capacitor tolerances': '*', 'capacitor report details': ['yes', 'no'], 'filter default size': '*', 'filter widths': '*', 'filter thicknesses': '*', 'outdoor types': '*', 'indoor 1 types': '*', 'indoor 2 types': '*',   /* 0.56.0 (no. 202 H3, H5, H9, H10) */ 'find card main': '*', 'find card lines': '*', 'history card lines': '*' };   // 0.51.0 (no. 195 stage 3, PARTS G, I, K)   // 0.47.0 (no. 192, CARRY 45 (2)): Reveal chip   // 0.38.0 (C7e): Location at save   // '*' = free text, kept as typed (C7b, 0.25.0)   // Debug boxes: 0.22.4; Report format: 0.24.0 (C7a)
+  const SETTING_START = { 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '' };
   // 0.56.0 (no. 202 H9, H10, H5): checks for the free-text settings (a bad value = a footer note + the built-in value)
   const numList = t => String(t).split(',').map(x => x.trim()).filter(Boolean);
   const SETTING_CHECK = {
+    'area temp compare tolerance': v => { const n = Number(v.replace(',', '.')); return isFinite(n) && n >= 0 ? '' : 'must be a number (°F)'; },
     'capacitor default tolerance': v => { const n = Number(v.replace('%', '')); return isFinite(n) && n >= 1 && n <= 50 ? '' : 'must be a number from 1 to 50'; },
     'capacitor tolerances': v => { const l = numList(v.replace(/%/g, '')); return l.length && l.length <= 8 && l.every(x => isFinite(Number(x)) && Number(x) >= 1 && Number(x) <= 50) ? '' : 'must be 1 to 8 numbers from 1 to 50 (e.g. 5, 6, 10)'; },
-    'filter default size': v => (fParse(v) ? '' : 'must be a size like 20x20x1 within the filter widths and thicknesses'),
+    'filter default size': v => (/^\s*.+?\s*[x×*]\s*.+?\s*[x×*]\s*\d/i.test(v) ? '' : 'must be a size like 20x20x1'),   /* 0.58.1 (C): its widths / thicknesses are checked after those lists are read (filterCheck) */
     'filter widths': v => (filterWidths(v) ? '' : 'must be whole inches like 6-40 or 10, 12, 14, 16, 20, 25 (1 to 99)'),
     'filter thicknesses': v => { const l = numList(v); return l.length && l.every(x => /^\d$/.test(x) && Number(x) >= 1) ? '' : 'must be whole inches 1 to 9 (e.g. 1, 2, 4, 5)'; },
     'outdoor types': v => (numList(v).length ? '' : 'needs at least one type'), 'indoor 1 types': v => (numList(v).length ? '' : 'needs at least one type'), 'indoor 2 types': v => (numList(v).length ? '' : 'needs at least one type') };
@@ -8970,12 +8978,16 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (m) { const a = Number(m[1]), b = Number(m[2]); if (!(a >= 1 && b >= a && b <= 99)) return null; l = []; for (let i = b; i >= a; i--) l.push(String(i)); return l; }
     l = numList(t); if (!l.length || !l.every(x => /^\d{1,2}$/.test(x) && Number(x) >= 1)) return null; return l.map(Number).sort((a, b) => b - a).map(String); }
   const setOf = k => { const v = SETTINGS[k]; return v == null || String(v).trim() === '' ? SETTING_START[k] : String(v).trim(); };
+  function filterCheck(out, notes) {   // 0.58.1 (C, Task R3): 'Filter default size' against the SHEET's Filter widths / thicknesses (read first)
+    const v = out['filter default size']; if (!v) return; const W0 = F_WHOLE, T0 = F_THICK; try { F_WHOLE = filterWidths(out['filter widths'] || SETTING_START['filter widths']) || F_WHOLE_B;
+      const t = numList(out['filter thicknesses'] || SETTING_START['filter thicknesses']).filter(x => /^\d$/.test(x)); F_THICK = t.length ? t.map(Number).sort((a, b) => b - a).map(String) : F_THICK_B;
+      if (!fParse(v)) { notes.push('Settings: Filter default size "' + v + '" is not within the Filter widths / thicknesses; the built-in 20x20x1 is used.'); delete out['filter default size']; } } finally { F_WHOLE = W0; F_THICK = T0; } }
   function parseSettings(rows, notes) {
     const out = {}; (rows || []).forEach((r, i) => { const k = g2(r, 'Setting').toLowerCase(), v = g2(r, 'Value').toLowerCase(); if (!k) return;
       if (!SETTING_VALUES[k]) { notes.push('Settings row ' + (i + 2) + ': "' + g2(r, 'Setting') + '" is not a setting this page knows; not used.'); return; }
       if (SETTING_VALUES[k] === '*') { const val = g2(r, 'Value'), bad = val && SETTING_CHECK[k] ? SETTING_CHECK[k](val) : ''; if (bad) { notes.push('Settings row ' + (i + 2) + ': ' + g2(r, 'Setting') + ' "' + val + '": ' + bad + '; the built-in value is used.'); return; } if (val) out[k] = val; return; }
       if (v && SETTING_VALUES[k].indexOf(v) < 0) { notes.push('Settings row ' + (i + 2) + ': ' + g2(r, 'Setting') + ' must be ' + SETTING_VALUES[k].join(', ') + ' (not "' + g2(r, 'Value') + '"); ' + SETTING_START[k] + ' is used.'); return; }
-      if (v) out[k] = v; }); return out;
+      if (v) out[k] = v; }); try { filterCheck(out, notes); } catch (e) {} return out;
   }
   const custMode = () => SETTINGS['customer required'] || 'remind';
   function hasCustomer() { const hf = houseFields || Object.keys(FIND_FILL_FALLBACK).map(id => ({ id, find: FIND_FILL_FALLBACK[id] }));
@@ -9515,7 +9527,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       const bv = capBull(c, 'volts'), ba = capBull(c, 'amps');
       el.querySelector('.pc-info').textContent = [r.lo !== null ? 'OK ' + r.lo.toFixed(2) + '–' + r.hi.toFixed(2) + ' µF' : 'choose rating and tolerance', r.volts ? 'V ' + r.volts.map(v => v.toFixed(0)).join('–') + (bv !== null ? ' (' + bv.toFixed(1) + ')' : '') : '', r.amps ? 'A ' + r.amps.map(v => v.toFixed(2)).join('–') + (ba !== null ? ' (' + ba.toFixed(2) + ')' : '') : ''].filter(Boolean).join(' · ');
       el.querySelector('.pc-report').textContent = capReport(d) || '—';
-      const st = el.querySelector('.pc-settings summary'); if (st) st.textContent = (d.method === 'live' ? 'Under load' : 'Bench test') + ' · ' + (capPos(d.tolerance) ? '±' + d.tolerance + '%' : 'no tolerance') + (d.reportDetails ? ' · details in report' : '') + ' '; if (st) st.insertAdjacentHTML('beforeend', ICON.caret);
+      const st = el.querySelector('.pc-settings summary'); if (st) st.textContent = (d.method === 'live' ? 'Under load' : 'Bench test') + ' · ' + (capPos(d.tolerance) ? '±' + d.tolerance + ' %' : 'no tolerance') + (d.reportDetails ? ' · details in report' : '') + ' · Settings';   // 0.58.1 (E, CARRY 56 (2)): one fold marker (the browser's), no second caret; it reads as the settings
     }
     function render() {
       settle(); if (!d.sides[active]) active = d.list.filter(s => d.sides[s])[0];
@@ -9662,6 +9674,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // 0.31.0 (no. 169, CT-28): the line's \u22ef menu = the universal place for its file choices. Chosen before or while typing, the choice is
   // kept for that line in this call (call.__pre, a small tag on the line) and no card opens on leaving; Later = no decision (clears the tag).
   const PRE_LABEL = { typo: 'Typo on file', newCust: 'New customer', newEquip: 'New equipment' };
+  const preWord = c => ({ typo: T('diff.typo'), newCust: T('diff.newcust'), newEquip: T('diff.newequip') }[c] || PRE_LABEL[c] || '');
   function preOptions(F) {
     if (!F || F.fileCheck !== 'alert' || !call.__file || !F.saveTab) return []; const fv = fileValOf(F.id); if (fv == null || !String(fv).trim()) return [];
     const contact = F.saveTab === 'Places' && /^(Phone|Email) \d+ name$/.test(String((F.saveCols || [])[0] || '')), house = F.saveTab === 'Places';
@@ -9676,13 +9689,13 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     call.__pre = call.__pre || {}; if (c === 'later') delete call.__pre[id]; else call.__pre[id] = c;
     const d = (call.__diffs || {})[id]; if (d) { d.choice = c; d.at = Date.now(); }
     lsSet(K.call, call); try { closeCard(); paintDiffs(); saveCall('menu'); } catch (x) {}
-    say(c === 'later' ? T('diff.nochoice') : T('diff.kept', { choice: T({ typo: 'diff.typo', newCust: 'diff.newcust', newEquip: 'diff.newequip' }[c] || '') || PRE_LABEL[c] }), 'done');
+    say(c === 'later' ? T('diff.nochoice') : T('diff.kept', { choice: preWord(c) }), 'done');
   }
   function paintPreTags() { const pre = call.__pre || {};
     document.querySelectorAll('#viewport-canvas-frame .proof-pretag').forEach(t => { const k = t.dataset.key; if (!pre[k]) t.remove(); });
     Object.keys(pre).forEach(k => { const b = document.querySelector('#viewport-canvas-frame .proof-box[data-key="' + k + '"]'); if (!b) return; const host = b.parentElement; if (!host) return;
       let t = host.querySelector('.proof-pretag'); if (!t) { t = document.createElement('span'); t.className = 'proof-pretag'; t.dataset.key = k; host.appendChild(t); if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; }
-      if (t.textContent !== PRE_LABEL[pre[k]]) t.textContent = PRE_LABEL[pre[k]] || ''; }); }
+      const w = preWord(pre[k]); if (t.textContent !== w) t.textContent = w; }); }   // 0.58.1 (B): the Labels tab
   function closeFMenu() { const o = document.getElementById('proof-fmenu'); if (o) o.remove(); }
   function openFMenu(F) {   // the main app's field menu: Pin / Unpin for future reports (here: for this template), Close
     closeFMenu(); closePick(); closeAsk(); closeCap(); closeFilter();
@@ -10061,15 +10074,18 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // 0.55.0 (no. 202 H1): a card item may be a PATTERN: text with {field} (a Field Id without 'f:' or a Field's Name; on Find cards also a
   // Places column), {field:unit} adds the Fields Unit, ~text~ is drawn small; an item whose values are all missing is dropped. A plain
   // column name (no { }) works as before. A {name} nothing knows = a footer note.
-  const PAT = /\{([^{}:]+)(?::(unit))?\}/g;
+  const PAT = /\{([^{}:]+)(?::([^{}]*))?\}/g;   // 0.58.1 (G): any ':modifier' is read (only 'unit' is known; another = a note)
   const fieldOfName = n => { n = String(n).trim().toLowerCase(); return (FCTL || []).find(F => String(F.id).toLowerCase() === 'f:' + n || String(F.id).toLowerCase() === n || String(F.name || '').toLowerCase() === n || String(F.visitsCol || '').toLowerCase() === n) || null; };
   function cardPat(k, item, get, place) {   // -> { html, text } or null (all its values missing)
-    let any = false; const bad = []; const fill = t => t.replace(PAT, (m, name, u) => { const F = fieldOfName(name); let v = '';
-      if (place && !F) { v = get(name.trim()); if (v === undefined) bad.push(name.trim()); v = v || ''; }
+    let any = false; const bad = [], badMod = []; const fill = t => t.replace(PAT, (m, name, u) => { if (u != null && u !== 'unit') { badMod.push(m); u = undefined; } const F = fieldOfName(name); let v = '';
+      if (place && F && F.saveCols && F.saveCols.length && F.saveTab === 'Places') { v = get(F.saveCols[0]); if (v === undefined) v = get(F.name); v = v || ''; }   // 0.58.1 (D, Task R4): {customer} {phone} {email} = their Places column
+      else if (place && !F) { v = get(name.trim()); if (v === undefined) bad.push(name.trim()); v = v || ''; }
+      else if (!F && !place && visitsHas(name.trim())) { v = get(name.trim()) || ''; }   // 0.58.1 (G, Task R6): a fixed Visits column ({Tech}, {Call type}, {Area temp} ...)
       else if (!F) { bad.push(name.trim()); v = ''; } else { v = get(F.visitsCol || F.name) || ''; if (place && !v) v = get(F.name) || ''; }
       if (v !== '') any = true; return v === '' ? '' : v + (u && F && F.unit ? (F.unit === ':1' ? ':1' : ' ' + F.unit) : ''); });
     const parts = String(item).split('~'), html = parts.map((t, i) => i % 2 ? '<small>' + esc(fill(t)) + '</small>' : esc(fill(t))).join(''), text = parts.map(fill).join('');
     if (bad.length) lateNote('Settings "' + k.replace(/^./, x => x.toUpperCase()) + '": no field or column named ' + bad.map(x => '"' + x + '"').join(', ') + ' in "' + item + '" (check the spelling).');
+    if (badMod.length) lateNote('Settings "' + k.replace(/^./, x => x.toUpperCase()) + '": ' + [...new Set(badMod)].map(x => '"' + x + '"').join(', ') + ' in "' + item + '": the only word after ":" is unit (read without it).');
     return any ? { html: html.trim(), text: text.trim() } : null; }
   const isPat = x => /\{[^{}]+\}/.test(x);
   function cardMain(h) { const c = hitCols(h), cols = colList('find card main'); if (!c || !cols.length) return h.name; unknownCols('find card main', cols.filter(x => !isPat(x)), k => k in c);
@@ -10136,8 +10152,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const out = [], has = k => rs.some(r => hg(r, k) !== ''), put = (name, vals, unit) => out.push({ name, vals, unit: unit || '' });
     const eqs = rs.map(eqThatDay), slots = []; eqs.forEach(es => es.forEach(e => { if (slots.indexOf(e.slot) < 0) slots.push(e.slot); }));
     slots.forEach(sl => put('Equipment that day', eqs.map(es => { const e = es.find(x => x.slot === sl); return e ? e.text : ''; })));
-    const eqCols = colList('compare equipment columns'); (eqCols.length ? eqCols : CMP_EQ).forEach(k => { if (has(k)) put(k, rs.map(r => hg(r, k))); });   // 0.55.0 (H8): Settings 'Compare equipment columns'
-    const seen = {}; (FCTL || []).filter(F => F.visitsCol && (F.kind === 'number' || F.kind === 'calculated')).forEach(F => { if (seen[F.visitsCol] || !has(F.visitsCol)) return; seen[F.visitsCol] = 1; put(F.visitsCol, rs.map(r => hg(r, F.visitsCol)), F.unit); });
+    const eqCols = colList('compare equipment columns'); if (eqCols.length) unknownCols('compare equipment columns', eqCols, visitsHas);   // 0.58.1 (F, Task R7): a typo = a note
+    const seen = {}; (eqCols.length ? eqCols : CMP_EQ).forEach(k => { if (seen[k] || !has(k)) return; seen[k] = 1; put(k, rs.map(r => hg(r, k))); });   // a column never twice   // 0.55.0 (H8): Settings 'Compare equipment columns'
+    (FCTL || []).filter(F => F.visitsCol && (F.kind === 'number' || F.kind === 'calculated')).forEach(F => { if (seen[F.visitsCol] || !has(F.visitsCol)) return; seen[F.visitsCol] = 1; put(F.visitsCol, rs.map(r => hg(r, F.visitsCol)), F.unit); });
     if (has('Area temp') && !seen['Area temp']) put('Area temp', rs.map(r => hg(r, 'Area temp')), '°F');
     { const pairs = [['Return Dry Bulb', 'Supply Dry Bulb'], ['Return temp (PM)', 'Supply temp (PM)']];   // 0.44.0 (R9): Delta T per visit, where that visit has no saved ΔT
       const dt = rs.map(r => { const p = pairs.find(q => numOf(hg(r, q[0])) != null && numOf(hg(r, q[1])) != null); return p ? String(Math.round((numOf(hg(r, p[0])) - numOf(hg(r, p[1]))) * 10) / 10) : ''; });
@@ -10147,7 +10164,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   }
   const cmpDiff = (a, b, tol) => { const x = String(a == null ? '' : a).trim(), y = String(b == null ? '' : b).trim(); if (!x || !y) return false;   // 0.44.0 (R9): a blank never amber; 10.0 = 10
     const nx = numOf(x), ny = numOf(y); return nx !== null && ny !== null ? (tol ? Math.abs(nx - ny) >= tol - 1e-9 : nx !== ny) : x.toLowerCase() !== y.toLowerCase(); };   // 0.55.0 (H8): amber only from the Field's Compare tolerance
-  const cmpTol = name => { const F = (FCTL || []).find(x => x.visitsCol === name || x.name === name); return F && F.tol ? F.tol : 0; };
+  const cmpTol = name => { if (name === 'Area temp') { const n = Number(String(SETTINGS['area temp compare tolerance'] || '').replace(',', '.')); return isFinite(n) && n > 0 ? n : 0; }   // 0.58.1 (F, Q5)
+    const F = (FCTL || []).find(x => x.visitsCol === name || x.name === name) || (/^Delta T/.test(name) ? (FCTL || []).find(x => x.id === 'f:deltaT') : null); return F && F.tol ? F.tol : 0; };   // the made-up Delta T row = f:deltaT's
   function cmpTitle(r) {   // 0.53.0 (O, CARRY 48 (2)): the title names the COMPARED visits' system, never the one History was opened on
     const sn = sysName(r), t = String(hist.title || ''), ss = (call.__sys && call.__sys.labels) || {}, labs = Object.keys(ss).map(k => ss[k]).concat(['System 1']);
     let base = t; labs.concat(sn ? [sn] : []).forEach(l => { if (l && base.endsWith(' · ' + l)) base = base.slice(0, -(l.length + 3)); });
@@ -10214,7 +10232,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       say(n ? T('use.done', { n: filled.length + (rs.length ? ' + ' + rs.length + ' rating' + (rs.length > 1 ? 's' : '') : ''), sys: sysLabelNow() }) : noFile ? T('use.noplace') : T('use.nothing'), n ? 'done' : '', 6000); };
     if (!clash.length && !rclash.length) { apply(false); return; }
     const where = src.replace(/^from /, '');
-    ask(T('use.clash') + (clash.length + rclash.length > 1 ? 's' : '') + ': ' + clash.map(c => c.F.name + ': call ' + c.cur + ' / ' + where + ' ' + c.v).concat(rclash.map(c => c.R.col + ': call ' + c.cur + ' / ' + where + ' ' + c.R.v)).join('; '),
+    ask((clash.length + rclash.length > 1 ? T('use.clash.many') : T('use.clash')) + ': ' + clash.map(c => c.F.name + ': call ' + c.cur + ' / ' + where + ' ' + c.v).concat(rclash.map(c => c.R.col + ': call ' + c.cur + ' / ' + where + ' ' + c.R.v)).join('; '),
       [[T('use.keep'), () => apply(false)], [T('use.take'), () => apply(true)]]);   // (2): closing it changes nothing
   }
   function undoUse() { if (!histUndo || histUndo.until < Date.now()) return; const cur = (call.__sys && call.__sys.cur) || 'A';
@@ -12531,11 +12549,11 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function openCard(id, mode, next) {   // mode: leave (after leaving the box) / close (Copy report, New: adds Leave as is, Follow up, Back)
     const d = (call.__diffs || {})[id]; if (!d) { if (next) next(); return; }
     let el = document.getElementById('proof-diff'); if (!el) { el = document.createElement('div'); el.id = 'proof-diff'; document.body.appendChild(el); }
-    const contact = d.tab === 'Places' && /^(Phone|Email) \d+ name$/.test(String((d.cols || [])[0] || '')), house = d.tab === 'Places', btn = (c, t, cls) => '<button type="button" data-choice="' + c + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + t + '</button>';
+    const contact = d.tab === 'Places' && /^(Phone|Email) \d+ name$/.test(String((d.cols || [])[0] || '')), house = d.tab === 'Places', btn = (c, t, cls) => '<button type="button" data-choice="' + c + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(t) + '</button>';   /* 0.58.1: the words may come from the Labels tab */
     el.innerHTML = '<div class="pd-title">' + esc(d.name) + ': different from file</div><div class="pd-cols"><div><div class="pd-h">ON FILE</div><div class="pd-v pd-file">' + esc(d.file) + '</div></div><div><div class="pd-h">YOU ENTERED</div><div class="pd-v pd-entered">' + esc(d.entered) + '</div></div></div>' +
       (d.hint ? '<div class="pd-hint">' + esc(d.hint) + '</div>' : '') + (d.conflict ? '<div class="pd-hint pd-conflict">' + esc(d.conflict) + '</div>' : '') + '<div class="pd-photo-view"></div>' +
-      '<div class="pd-btns">' + (d.plan ? btn('keep', 'Keep mine') + btn('take', "Take the sheet's") + btn('later', 'Later') + (mode === 'close' ? btn('back', 'Back', 'pd-back') : '') + '</div>' : '') + (d.plan ? '' : btn('typo', 'Typo on file') + (contact ? '' : btn(house ? 'newCust' : 'newEquip', house ? 'New customer' : 'New equipment')) + (mode === 'close' ? btn('leave', 'Leave as is') + btn('follow', 'Follow up') : (d.followup ? btn('leave', 'Leave as is') : '') + btn('later', 'Later')) +   /* 0.29.0: a reopened follow-up can be settled with Leave as is */
-      '<label class="pd-photo">Photo<input type="file" accept="image/*" hidden></label>' + (mode === 'close' ? btn('back', 'Back', 'pd-back') : '') + '</div>');   // 0.33.1 (R3): a plan line has its own 3 choices
+      '<div class="pd-btns">' + (d.plan ? btn('keep', T('diff.keepmine')) + btn('take', T('diff.takesheet')) + btn('later', T('diff.later')) + (mode === 'close' ? btn('back', T('diff.back'), 'pd-back') : '') + '</div>' : '') + (d.plan ? '' : btn('typo', T('diff.typo')) + (contact ? '' : btn(house ? 'newCust' : 'newEquip', house ? T('diff.newcust') : T('diff.newequip'))) + (mode === 'close' ? btn('leave', T('diff.leave')) + btn('follow', T('diff.follow')) : (d.followup ? btn('leave', T('diff.leave')) : '') + btn('later', T('diff.later'))) +   /* 0.58.1 (B, Task R2): the Labels tab */   /* 0.29.0: a reopened follow-up can be settled with Leave as is */
+      '<label class="pd-photo">' + esc(T('diff.photo')) + '<input type="file" accept="image/*" hidden></label>' + (mode === 'close' ? btn('back', T('diff.back'), 'pd-back') : '') + '</div>');   // 0.33.1 (R3): a plan line has its own 3 choices
     el.dataset.id = id; el.dataset.mode = mode; el.style.display = ''; cardFor = { id, mode, next, view: currentView };   // 0.30.1 (R7): the screen it belongs to
     try { document.activeElement && document.activeElement.blur && document.activeElement.blur(); } catch (e) {}
   }
@@ -13294,6 +13312,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (!sp.getClientRects().length) return; if (sp.dataset.fs0 == null) sp.dataset.fs0 = parseFloat(getComputedStyle(sp).fontSize) || 9; let fs = Number(sp.dataset.fs0);
     sp.style.letterSpacing = ''; sp.style.fontSize = fs + 'px'; if (sp.scrollWidth <= sp.clientWidth + 0.5) return; sp.style.letterSpacing = '0';
     while (sp.scrollWidth > sp.clientWidth + 0.5 && fs > 7) { fs -= 0.5; sp.style.fontSize = fs + 'px'; } }); }
+  try { let fsT = 0; const reFit = () => { clearTimeout(fsT); fsT = setTimeout(() => { try { fitSubs(); } catch (e) {} }, 120); }; window.addEventListener('resize', reFit); window.addEventListener('orientationchange', reFit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(reFit); } catch (e) {}   // 0.58.1 (G, Task R8)
   const BOLT_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
   function markActive() { document.querySelectorAll('#viewport-canvas-frame .grid-split-partition').forEach(part => { const c = cellOfPart(part), a = c && c.clickAction || '', btn = part.querySelector('button.rounded-lg'); if (!btn) return;
     if (a === 'toggle-live') { btn.classList.toggle('ctl-on', !isLiveInteraction);   /* 0.57.1 (T3): the engine's ⚡ / 🛠 emoji (faint in light) = a drawn bolt that takes the text colour */

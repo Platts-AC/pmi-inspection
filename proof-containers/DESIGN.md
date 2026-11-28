@@ -485,3 +485,16 @@
   for the place's visits after a pick (setTimeout, never awaited; offline / no script = not asked, the copy is used).
 - Mary Jones' two 'System 5' visits on the test sheet stay (forward-only fix).
 - Tests: r75 (8 checks; all fail on 0.57.1); r70 E2 types a reading in the added system (an empty one is not saved any more).
+
+## 0.58.1 (Prompts no. 206 stage 2: Task 0.57.1 R2-R9 + CARRY 56)
+- B: openCard buttons (Typo on file, New customer / equipment, Later, Leave as is, Follow up, Keep mine, Take the sheet's, Back, Photo) and the
+  pre-choice tags (preWord) read the Labels tab; new keys diff.leave / diff.follow / diff.keepmine / diff.takesheet / diff.back /
+  diff.photo / use.clash.many (the plural, no appended 's'). Card button words are escaped.
+- C: filterCheck() checks 'Filter default size' against the sheet's Filter widths / thicknesses after parseSettings.
+- D: Find card patterns: a Places Field ({customer} {phone} {email}) reads its Save to column (saveCols[0]).
+- E: capacitor settings summary: '<method> · ±N % · Settings', no ICON.caret (the browser's fold marker only).
+- F: cmp.note = 'Amber = differs from the newest visit by at least its tolerance.'; 'Compare equipment columns': unknown names = note,
+  a column never twice; the made-up Delta T row uses f:deltaT's tolerance; Settings 'Area temp compare tolerance'.
+- G: card patterns take fixed Visits columns on History cards; ':modifier' other than unit = note; fitSubs on resize / orientation /
+  fonts ready.
+- Tests: r76 (9 checks; the new ones fail on 0.58.0). Fixture tools/convert-to-0581.js, S58.
