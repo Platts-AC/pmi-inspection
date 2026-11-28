@@ -726,6 +726,7 @@
 /* round B1 (Danny, U79): the engine's 'Layout updated to the new built-in version' pop-up is not used on this page */
 #layout-replaced-banner{display:none!important}
 /* round B2: '+N hidden' chip (reveals the Section's hidden Lines), the Hard min / max note, the 'both' switch, the wheel */
+.grid-row-band.proof-has-gear > .proof-chip{right:46px}   /* 0.57.1 (T1): left of the 40 px section gear */
 .grid-row-band > .proof-chip{position:absolute;top:2px;right:4px;z-index:6;font:600 11px/1.2 system-ui,sans-serif;padding:3px 9px;border-radius:10px;border:1px solid #f59e0b;background:#451a03;color:#fde68a}
 #viewport-canvas-frame .proof-face{position:relative}
 #viewport-canvas-frame .proof-limit{position:absolute;left:9px;bottom:1px;font:600 10px/1.1 system-ui,sans-serif;color:#fbbf24;pointer-events:none;white-space:nowrap}
@@ -1272,7 +1273,8 @@ html body.light-theme .proof-fh-bar{background:#fef3c7!important;color:#78350f!i
 html body.light-theme .proof-fh-bar button{background:#fff!important;color:#0f766e!important;border-color:#0f766e!important}
 html body.light-theme #viewport-canvas-frame .proof-face{background:#fff!important;border-color:#94a3b8!important}
 html body.light-theme #viewport-canvas-frame .proof-box{color:#0f172a!important}
-html body.light-theme #viewport-canvas-frame .proof-face .proof-box{background:transparent!important}   /* 0.54.0 (E1): one frame per box (no lighter rectangle inside) */
+html body.light-theme #viewport-canvas-frame .proof-face .proof-box{background:transparent!important}
+html body.light-theme #viewport-canvas-frame span.font-mono.text-cyan-400{color:#155e75!important}   /* 0.57.1 (T3): the header's small names at least 4.5 : 1 */   /* 0.54.0 (E1): one frame per box (no lighter rectangle inside) */
 html body.light-theme #viewport-canvas-frame .proof-box::placeholder{color:rgba(51,65,85,var(--ph-a,.55))!important}
 html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::placeholder{-webkit-text-fill-color:rgba(51,65,85,var(--ph-a,.55))!important}
 </style>
@@ -4016,7 +4018,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.57.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.57.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4026,7 +4028,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.57.0', stamp: '2026-11-28 09:17:03', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.57.1', stamp: '2026-11-28 09:23:25', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8703,7 +8705,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.57.0';
+  const PROOF_VERSION = '0.57.1';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -10305,9 +10307,11 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const gearRows = () => (engineState.rows || []).map((row, ri) => ({ row, ri })).filter(x => x.row.view && x.row.view === 'entry' && !x.row.sticky && !x.row.isTray && (row => (row.containers || []).length === 1 && titleHead(row))(x.row));
   function paintGears() { const bands = document.querySelectorAll('#viewport-canvas-frame .grid-row-band'), want = {};
     if (gearOn() && isLiveInteraction && currentView === 'entry') gearRows().forEach(({ row, ri }) => { const b = bands[ri], head = b && b.querySelector('.grid-stack-row'); if (!head) return; want[ri] = 1;
+      b.classList.add('proof-has-gear');   // 0.57.1 (T1): the reveal chip moves left of the gear
       let g = head.querySelector(':scope > .proof-gear'); if (!g) { g = document.createElement('button'); g.type = 'button'; g.className = 'proof-gear'; g.innerHTML = ICON_GEAR; head.appendChild(g); if (getComputedStyle(head).position === 'static') head.style.position = 'relative'; }
       g.dataset.row = String(ri); g.setAttribute('aria-label', (row.name || 'Section') + ' settings'); });
-    let gone = 0; document.querySelectorAll('#viewport-canvas-frame .proof-gear').forEach(g => { if (!want[g.dataset.row]) { g.remove(); gone++; } }); if (Object.keys(want).length || gone) try { paintFolds(); } catch (e) {} }   // the 'N of M filled' moves left of a new gear at once
+    let gone = 0; document.querySelectorAll('#viewport-canvas-frame .proof-gear').forEach(g => { if (!want[g.dataset.row]) { g.remove(); gone++; } });
+    bands.forEach((b, i) => { if (!want[i]) b.classList.remove('proof-has-gear'); }); if (Object.keys(want).length || gone) try { paintFolds(); } catch (e) {} }   // the 'N of M filled' moves left of a new gear at once
   const ICON_GEAR = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
   const secCells = ri => { const out = []; const row = engineState.rows[ri]; (row && row.containers || []).forEach(c => (c.stacks || []).forEach(st => (st.splits || []).forEach(p => { if (p.proofId && !isBadge(p)) out.push(p); }))); return out; };
   const labelPiece = p => !!p.proofLabelOf, valuePiece = p => p.slot === 'box' && !!p.proofField && p.proofPh !== 'name';   // 0.52.0: the small name box of a Contact line is not a value box
@@ -12823,10 +12827,16 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     runCalcs(); lsSet(K.call, call); addsysFor = null; goView('entry'); try { paintStrip(); paintDiffs(); paintPreTags(); } catch (e) {}
     say(msg, 'done', 3500); try { saveCall('add system'); } catch (e) {} if (o.next) o.next();
   }
+  // 0.57.1 (no. 202 T5, tester no. 200): the new system's name = the next FREE number (a place with systems 2, 3, 4 on file and no 1 got a
+  // second 'System 4'): the highest 'System N' among the call's systems and the place's pieces (any status) + 1, never a name in use.
+  function nextSysLabel(s, id) { const used = new Set(Object.keys(s.labels).filter(k => k !== id).map(k => String(s.labels[k]).trim().toLowerCase())); let top = 0;
+    const see = l => { const m = /^system\s+(\d+)$/i.exec(String(l || '').trim()); if (m) top = Math.max(top, Number(m[1])); };
+    Object.keys(s.labels).forEach(k => { if (k !== id) see(s.labels[k]); }); const f = call.__file; if (f && f.place && ONFILE) ONFILE.pieces.filter(x => x.place === f.place).forEach(x => see(x.label));
+    let n = Math.max(top + 1, s.order.length); while (used.has(('system ' + n).toLowerCase())) n++; return 'System ' + n; }
   function doAdditional(o) {
     const s = ensureSys(), id = nextSysId(s); if (o.fid) backToFile(o.fid);
     try { saveCall('switch'); } catch (e) {}
-    s.order.push(id); s.labels[id] = 'System ' + s.order.length; s.areas[id] = ''; s.plan = s.plan || {}; s.plan[id] = { kind: 'add' };
+    s.order.push(id); s.labels[id] = nextSysLabel(s, id); s.areas[id] = ''; s.plan = s.plan || {}; s.plan[id] = { kind: 'add' };
     swapTo(id); if (o.fid && o.value) call[o.fid] = o.value;
     flowDone(o, s.labels[id] + ' added' + (o.value ? ' with ' + o.value : '') + ': type its equipment');
   }
@@ -13252,8 +13262,16 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   }
   ['all', 'template', 'values'].forEach(v => { window.EngineActions['set-show:' + v] = () => whenFree(() => { callView.view = v; saveView(); applyVis(); paintNotes(); markActive(); say('View: ' + viewWord(), 'done'); }); });
   // 0.12.2 (R12): the tray shows the active View and template (their buttons look pressed)
+  // 0.57.1 (T4): a header button's small name (the engine's sub label) that does not fit its button shrinks (letter spacing first, then the
+  // size, down to 7 px) instead of ending in '...' (HISTORY at 375 px on an iPhone)
+  function fitSubs() { document.querySelectorAll('#viewport-canvas-frame .grid-split-partition span.font-mono.text-cyan-400').forEach(sp => {
+    if (!sp.getClientRects().length) return; if (sp.dataset.fs0 == null) sp.dataset.fs0 = parseFloat(getComputedStyle(sp).fontSize) || 9; let fs = Number(sp.dataset.fs0);
+    sp.style.letterSpacing = ''; sp.style.fontSize = fs + 'px'; if (sp.scrollWidth <= sp.clientWidth + 0.5) return; sp.style.letterSpacing = '0';
+    while (sp.scrollWidth > sp.clientWidth + 0.5 && fs > 7) { fs -= 0.5; sp.style.fontSize = fs + 'px'; } }); }
+  const BOLT_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
   function markActive() { document.querySelectorAll('#viewport-canvas-frame .grid-split-partition').forEach(part => { const c = cellOfPart(part), a = c && c.clickAction || '', btn = part.querySelector('button.rounded-lg'); if (!btn) return;
-    if (a === 'toggle-live') btn.classList.toggle('ctl-on', !isLiveInteraction);   // 0.54.0 (no. 202 E3): the bolt lights only in EDIT mode (the engine lit it while live)
+    if (a === 'toggle-live') { btn.classList.toggle('ctl-on', !isLiveInteraction);   /* 0.57.1 (T3): the engine's ⚡ / 🛠 emoji (faint in light) = a drawn bolt that takes the text colour */
+      if (!btn.querySelector('svg')) { const tw = document.createTreeWalker(btn, NodeFilter.SHOW_TEXT); let tn = null, nn; while ((nn = tw.nextNode())) { if (/⚡|🛠/.test(nn.nodeValue)) { tn = nn; break; } } if (tn) { const sp = document.createElement('span'); sp.className = 'proof-bolt'; sp.innerHTML = BOLT_SVG; const rest = tn.nodeValue.replace(/⚡|🛠/g, '').trim(); tn.replaceWith(sp); if (rest) sp.after(document.createTextNode(' ' + rest)); } } }   // 0.54.0 (no. 202 E3): the bolt lights only in EDIT mode (the engine lit it while live)
     else if (/^set-show:/.test(a)) btn.classList.toggle('ctl-on', a === 'set-show:' + callView.view);
     else if (TPL_ACTION.test(a)) btn.classList.toggle('ctl-on', sameName(a.slice(13).trim(), callView.tpl)); }); }
   function setTemplate(name) { name = tplName(name); whenFree(() => { callView.tpl = name; saveView(); try { applyDefaults(); } catch (e) {} applyVis(); paintNotes(); markActive(); paintInc(); say('Template: ' + (name || 'none'), 'done'); }); }
@@ -13342,7 +13360,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // after each draw: wheel boxes, limit notes, hidden Lines
   function decorateB2() {
     document.querySelectorAll('#viewport-canvas-frame .proof-box').forEach(box => { const p = boxCell(box); if (!p) return; if (p.proofInput) setBoxMode(box, p); paintLimit(box); });
-    applyVis(); markActive();
+    applyVis(); markActive(); try { fitSubs(); } catch (e) {}
   }
 
   // ---------- the bottom line ----------

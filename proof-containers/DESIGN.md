@@ -465,3 +465,12 @@
   the new-call question, the different-from-file choices + messages, the ⋯ menu pin, the Report page buttons.
 - tools/convert-to-0570.js reads LB from proof.js (the fixture / test sheet list never goes stale). window.__proofLabels() = the list.
 - Tests: r73 (8 checks; the new ones fail on 0.56.0).
+
+## 0.57.1 (Prompts no. 202 stage 5: suite tester no. 200, CARRY 54)
+- T1: a band with a section gear gets .proof-has-gear; its reveal chip sits left of the gear (right: 46px).
+- T2: stale tests updated (PM now PMI): r14b RB2-21, r31 F12, r32 check 2.
+- T3: light theme: the header's small names #155e75 (lightgen TUNE); the engine's live / edit emoji (⚡ / 🛠) is replaced by a drawn bolt
+  (.proof-bolt, the text colour) in markActive. The look guards compare both as 'bolt' (test-lib-b2 geometry, r15).
+- T4: fitSubs(): a header small name that does not fit drops its letter spacing, then shrinks (down to 7 px) instead of '...'.
+- T5: nextSysLabel(): + Add system = the next free 'System N' (highest number among the call's systems and the place's pieces + 1).
+- Tests: r74 (6 checks; all fail on 0.57.0).
