@@ -507,3 +507,14 @@
 - B3: light TUNE: Compare units (.proof-hi-tab small) #475569 (#64748b was 4.43 : 1 on the #f4f7fa tint).
 - B4: test-proof-r72.js turn() scrolls the wheel in steps (scrollTop + a scroll event) instead of mouse.wheel (mobile WebKit refuses it).
 - Tests: r77 (8 checks; B1-B3 + P1 fail on 0.58.1; B4 failed before r72 was changed).
+
+## 0.58.3 (Prompts no. 209: Task no. 207 R1-R3, all PROVEN by tester no. 208)
+- R1: visitsInBackground keeps the pending lookup (visitsInfl); doAdditional waits for it (at most 2 s, footer 'Checking this place's
+  visits...') before nextSysId / nextSysLabel; offline / no script = nothing asked, no wait. Slower than 2 s (Q1): lateSysCheck() renumbers
+  the added system to the next free Id / label when the answer shows a clash and nothing is typed in it yet (footer note).
+- R2: (1) same call (Q3): the bare Outdoor row is reused for the first Indoor piece typed while nothing is typed for Outdoor (changes
+  '__bareSlot:<sys>:<slot>' col Slot, '__type:<sys>:<slot>' col Type, the piece's lines on the same Piece Id); an Outdoor piece after that
+  = '-outdoor2'. (2) pl.types: a piece this call made (the bare one too) follows its Type when it is changed later ('__type:' change, the
+  script's old-value guard). No script change (Slot / Type are in PIECE_IDENT).
+- R3: light TUNE: .proof-hi-tab td.diff #fde68a, text #78350f, inset 3 px #d97706 bar (Q2).
+- Tests: r78 (9 checks; fail on 0.58.2 except R1c, an offline guard).
