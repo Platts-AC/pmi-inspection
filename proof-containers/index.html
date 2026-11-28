@@ -4022,7 +4022,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.60.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.60.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4032,7 +4032,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.60.0', stamp: '2026-11-28 14:20:41', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.60.1', stamp: '2026-11-28 14:37:44', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8709,7 +8709,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.60.0';
+  const PROOF_VERSION = '0.60.1';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -8791,6 +8791,11 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'hist.v.readings': ['Readings', 'History visit: view chip'],
     'hist.v.report': ['Report', 'History visit: view chip'],
     'hist.v.all': ['Everything', 'History visit: view chip'],
+    'hist.g.job': ['Job', 'History Everything: group heading'],
+    'hist.g.place': ['Customer and place', 'History Everything: group heading'],
+    'hist.g.equip': ['Equipment', 'History Everything: group heading'],
+    'hist.g.readings': ['Readings and checks', 'History Everything: group heading'],
+    'hist.g.other': ['Other', 'History Everything: group heading'],
     'cmp.tick': ['Tick up to 3 visits of one system to compare them.', 'History list: the compare hint'],
     'cmp.btn': ['Compare {n} visits', 'History list: the Compare button ({n} = how many)'],
     'cmp.btn1': ['Compare 1 visit', 'History list: the Compare button with one tick'],
@@ -8849,6 +8854,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'rp.edit': ['Edit', 'Report page: edit one line']
   };
   const T = (k, v) => { const d = LB[k] ? LB[k][0] : k, x = LABELS[k]; let t = x != null && String(x).trim() !== '' ? String(x) : d; if (v) t = t.replace(/\{(\w+)\}/g, (m, n) => (n in v ? String(v[n]) : m)); return t; };
+  const LBT = (k, v) => T(k, v);   // T under another name (show() has its own T)
   function parseLabels(rows, notes) { const out = {}; (rows || []).forEach((r, i) => { const k = String(r['Key'] == null ? '' : r['Key']).trim(), t = r['Text'] == null ? '' : String(r['Text']); if (!k) return;
     if (!LB[k]) { notes.push('Labels row ' + (i + 2) + ': "' + k + '" is not a built-in text this page knows; not used.'); return; } if (k in out) { notes.push('Labels row ' + (i + 2) + ': "' + k + '" is there twice (the first one is used).'); return; } if (t.trim() !== '') out[k] = t.trim(); }); return out; }
   window.__proofLabels = () => Object.keys(LB).map(k => [k, LB[k][0], LB[k][1]]);   // the full list (tests, the sheet fill)
@@ -9108,13 +9114,17 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // ---------- 0.22.3 (Prompts no. 151): the 'Settings' tab (columns Setting, Value), read like Sites / Call types ----------
   // Customer required: no / remind (start value: blank or missing) / yes
   let SETTINGS = {};
-  const SETTING_VALUES = { 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
+  const SETTING_VALUES = { 'history default view': '*', 'source tag pattern': '*', 'gear text step': '*', 'gear width step': '*', 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
     'script url': '*', 'save chip': '*', 'tech name': '*', 'location at save': ['only when i used gps on the call', 'silent read at save if i did not use gps', 'off'], 'reveal chip': ['on', 'off'],
     'section gear': ['on', 'off'], 'placeholder lightness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'placeholder boldness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'system label': '*', 'compare equipment columns': '*', 'area temp compare tolerance': '*', 'report bullet': '*', 'report section style': ['upper', 'as typed'], 'report empty text': '*', 'capacitor in range word': '*', 'capacitor default method': ['live', 'under load', 'bench', 'bench test'], 'capacitor default tolerance': '*', 'capacitor tolerances': '*', 'capacitor report details': ['yes', 'no'], 'filter default size': '*', 'filter widths': '*', 'filter thicknesses': '*', 'outdoor types': '*', 'indoor 1 types': '*', 'indoor 2 types': '*',   /* 0.56.0 (no. 202 H3, H5, H9, H10) */ 'find card main': '*', 'find card lines': '*', 'history card lines': '*' };   // 0.51.0 (no. 195 stage 3, PARTS G, I, K)   // 0.47.0 (no. 192, CARRY 45 (2)): Reveal chip   // 0.38.0 (C7e): Location at save   // '*' = free text, kept as typed (C7b, 0.25.0)   // Debug boxes: 0.22.4; Report format: 0.24.0 (C7a)
-  const SETTING_START = { 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '' };
+  const SETTING_START = { 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '' };
   // 0.56.0 (no. 202 H9, H10, H5): checks for the free-text settings (a bad value = a footer note + the built-in value)
   const numList = t => String(t).split(',').map(x => x.trim()).filter(Boolean);
   const SETTING_CHECK = {
+    // 0.60.1 (no. 212 B, C, D): History default view, Source tag pattern, Gear steps
+    'source tag pattern': v => { const bad = (String(v).match(/\{[^}]*\}/g) || []).filter(x => TAG_KEYS.indexOf(x.slice(1, -1).trim().toLowerCase()) < 0); return bad.length ? 'unknown placeholder ' + bad.join(', ') + ' (use ' + TAG_KEYS.map(k => '{' + k + '}').join(' ') + ')' : (/\{/.test(v) ? '' : 'has no {placeholder}'); },
+    'gear text step': v => { const n = Number(String(v).replace(',', '.')); return isFinite(n) ? '' : 'must be a number (px, 0.5 to 4)'; },
+    'gear width step': v => { const n = Number(String(v).replace(',', '.')); return isFinite(n) ? '' : 'must be a whole number (1 to 5)'; },
     'area temp compare tolerance': v => { const n = Number(v.replace(',', '.')); return isFinite(n) && n >= 0 ? '' : 'must be a number (°F)'; },
     'capacitor default tolerance': v => { const n = Number(v.replace('%', '')); return isFinite(n) && n >= 1 && n <= 50 ? '' : 'must be a number from 1 to 50'; },
     'capacitor tolerances': v => { const l = numList(v.replace(/%/g, '')); return l.length && l.length <= 8 && l.every(x => isFinite(Number(x)) && Number(x) >= 1 && Number(x) <= 50) ? '' : 'must be 1 to 8 numbers from 1 to 50 (e.g. 5, 6, 10)'; },
@@ -9125,6 +9135,10 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function filterWidths(v) { const t = String(v).trim(), m = /^(\d{1,2})\s*-\s*(\d{1,2})$/.exec(t); let l;
     if (m) { const a = Number(m[1]), b = Number(m[2]); if (!(a >= 1 && b >= a && b <= 99)) return null; l = []; for (let i = b; i >= a; i--) l.push(String(i)); return l; }
     l = numList(t); if (!l.length || !l.every(x => /^\d{1,2}$/.test(x) && Number(x) >= 1)) return null; return l.map(Number).sort((a, b) => b - a).map(String); }
+  const TAG_KEYS = ['date', 'mmdd', 'prefix', 'unit', 'building', 'site', 'place'];
+  function histViewKey(v) { const t = String(v == null ? '' : v).trim().toLowerCase(); if (!t) return ''; const hit = [['specs', 'hist.v.specs'], ['readings', 'hist.v.readings'], ['report', 'hist.v.report'], ['all', 'hist.v.all']].find(([k, w]) => t === k || t === (LB[w] ? LB[w][0] : '').toLowerCase() || (LABELS[w] && t === String(LABELS[w]).trim().toLowerCase())); return hit ? hit[0] : (t === 'everything' ? 'all' : ''); }
+  const histDefault = () => histViewKey(setOf('history default view')) || 'report';
+  const gearStep = (k, lo, hi, whole) => { const n = Number(String(setOf(k) || '1').replace(',', '.')); let v = isFinite(n) ? n : 1; if (whole) v = Math.round(v); return Math.max(lo, Math.min(hi, v)); };
   const setOf = k => { const v = SETTINGS[k]; return v == null || String(v).trim() === '' ? SETTING_START[k] : String(v).trim(); };
   function filterCheck(out, notes) {   // 0.58.1 (C, Task R3): 'Filter default size' against the SHEET's Filter widths / thicknesses (read first)
     const v = out['filter default size']; if (!v) return; const W0 = F_WHOLE, T0 = F_THICK; try { F_WHOLE = filterWidths(out['filter widths'] || SETTING_START['filter widths']) || F_WHOLE_B;
@@ -9135,7 +9149,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (!SETTING_VALUES[k]) { notes.push('Settings row ' + (i + 2) + ': "' + g2(r, 'Setting') + '" is not a setting this page knows; not used.'); return; }
       if (SETTING_VALUES[k] === '*') { const val = g2(r, 'Value'), bad = val && SETTING_CHECK[k] ? SETTING_CHECK[k](val) : ''; if (bad) { notes.push('Settings row ' + (i + 2) + ': ' + g2(r, 'Setting') + ' "' + val + '": ' + bad + '; the built-in value is used.'); return; } if (val) out[k] = val; return; }
       if (v && SETTING_VALUES[k].indexOf(v) < 0) { notes.push('Settings row ' + (i + 2) + ': ' + g2(r, 'Setting') + ' must be ' + SETTING_VALUES[k].join(', ') + ' (not "' + g2(r, 'Value') + '"); ' + SETTING_START[k] + ' is used.'); return; }
-      if (v) out[k] = v; }); try { filterCheck(out, notes); } catch (e) {} return out;
+      if (v) out[k] = v; }); try { filterCheck(out, notes); } catch (e) {}
+    [['gear text step', .5, 4, false], ['gear width step', 1, 5, true]].forEach(([k, lo, hi, whole]) => { if (!(k in out)) return; const n0 = Number(String(out[k]).replace(',', '.')), n = Math.max(lo, Math.min(hi, whole ? Math.round(n0) : n0)); if (n !== n0) { notes.push('Settings: ' + k[0].toUpperCase() + k.slice(1) + ' "' + out[k] + '" is outside ' + lo + ' to ' + hi + (whole ? ' (whole steps)' : '') + '; ' + n + ' is used.'); out[k] = String(n); } });
+    return out;
   }
   const custMode = () => SETTINGS['customer required'] || 'remind';
   function hasCustomer() { const hf = houseFields || Object.keys(FIND_FILL_FALLBACK).map(id => ({ id, find: FIND_FILL_FALLBACK[id] }));
@@ -10178,7 +10194,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (!histView) { say(T('hist.nosheet'), 'warn', 6000); return; }
     places = (places || []).filter(Boolean); if (!places.length) return; saveBeforeHist();
     const sc = document.getElementById('viewport-outer-scroller'), back = currentView === histView ? (hist && hist.from) : { view: currentView || 'find', top: sc ? sc.scrollTop : 0 };
-    hist = { places, title: title || places[0], sys: sys || '', from: back, mode: 'list', vid: '', show: 'report', pick: [] }; lsSet(K_HISTNAV, hist);
+    hist = { places, title: title || places[0], sys: sys || '', from: back, mode: 'list', vid: '', show: histDefault(), pick: [] }; lsSet(K_HISTNAV, hist);
     histNet = { key: '', st: '', rows: null, at: '', err: '' }; goView(histView); histFetch();
   }
   async function histFetch() {
@@ -10266,11 +10282,16 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (hg(r, 'Recap') && !lines.some(l => /^Recap:/.test(l))) lines.push('Recap: ' + hg(r, 'Recap'));
     return { text: (sysName(r) ? sysName(r) + '\n' : '') + lines.join('\n'), rebuilt: true };
   }
+  window.__proofEvGroups = () => { const out = {}; (FCTL || []).forEach(F => { const c = F.visitsCol; if (!c) return; const eq = hviewOf(F) === 'specs' || Object.keys(RATING_HEAD).some(k => RATING_HEAD[k] === c) || /\b(model|serial|mfg)\b/i.test(c);
+    out[F.id] = HIST_SKIP.indexOf(c) >= 0 ? '' : HIST_JOB.indexOf(c) >= 0 ? LB['hist.g.job'][0] : HIST_PLACE.indexOf(c) >= 0 ? LB['hist.g.place'][0] : eq ? LB['hist.g.equip'][0] : LB['hist.g.readings'][0]; }); return out; };   // today's groups (the test sheet fill)
   function histEverything(r) {   // every filled cell, grouped: the job, the place, the readings and checks (in the Fields order), the rest
     const used = {}, grp = (name, keys) => { const ls = keys.filter(k => !used[k] && hg(r, k) !== '' && HIST_SKIP.indexOf(k) < 0).map(k => { used[k] = 1; return '<div class="proof-hi-kv"><span>' + esc(k) + '</span><b>' + esc(hg(r, k)) + '</b></div>'; });
       return ls.length ? '<div class="proof-hi-grp"><div class="proof-hi-gh">' + esc(name) + '</div>' + ls.join('') + '</div>' : ''; };
     const fc = (FCTL || []).filter(F => F.visitsCol).map(F => F.visitsCol), eq = (FCTL || []).filter(F => F.visitsCol && hviewOf(F) === 'specs').map(F => F.visitsCol).concat(Object.keys(RATING_HEAD).map(c => RATING_HEAD[c]), Object.keys(r).filter(k => /\b(model|serial|mfg)\b/i.test(k)));
-    return grp('Job', HIST_JOB) + grp('Customer and place', HIST_PLACE) + grp('Equipment', eq) + grp('Readings and checks', fc) + grp('Other', Object.keys(r));   // 0.48.0 (PART C): models / serials / ratings under Equipment
+    // 0.60.1 (B, H7): a Field's 'Everything group' moves its column to that group (the group headings are Labels hist.g.*)
+    const pin = {}; (FCTL || []).forEach(F => { if (F.visitsCol && F.evg) pin[F.visitsCol] = F.evg; });
+    const G = (key, keys) => grp(T('hist.g.' + key), keys.filter(k => !pin[k] || pin[k] === key).concat(Object.keys(pin).filter(k => pin[k] === key && keys.indexOf(k) < 0)));
+    return G('job', HIST_JOB) + G('place', HIST_PLACE) + G('equip', eq) + G('readings', fc) + G('other', Object.keys(r));   // 0.48.0 (PART C): models / serials / ratings under Equipment
   }
   // 0.43.0 (no. 185 stage 2, I-215): the equipment active THAT DAY (Equipment Since / Until). Shown only for a slot that has had more than
   // one piece (a replacement): 'Condenser TC-99X (old)' / 'Condenser TC-11A (new since 2026-11-25)'.
@@ -10333,6 +10354,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // filled, the same value is left, a different value is never overwritten silently (a question shows both); each filled box is marked
   // 'from #0404, 2026-06-12' on Entry (not in the report) and the Different-from-file check runs as for a typed value. 'Undo' (10 s) puts
   // every box back.
+  function evGroupKey(t) { t = String(t).trim().toLowerCase(); return ['job', 'place', 'equip', 'readings', 'other'].find(k => t === k || t === LB['hist.g.' + k][0].toLowerCase() || (LABELS['hist.g.' + k] && t === String(LABELS['hist.g.' + k]).trim().toLowerCase())) || ''; }
   const HIST_VIEWS = [['specs', 'hist.v.specs'], ['readings', 'hist.v.readings'], ['report', 'hist.v.report'], ['all', 'hist.v.all']];   // 0.57.0: keys of the Labels tab
   const hviewOf = F => F.hview != null ? F.hview : (F.equip ? 'specs' : (F.kind === 'number' || F.kind === 'calculated') ? 'readings' : '');
   const isSerial = F => /serial/i.test(F.name || '') || /serial/i.test(F.visitsCol || '');
@@ -10390,10 +10412,17 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     call.__from = histUndo.from; try { runCalcs(); } catch (e) {} lsSet(K.call, call); say(T('use.undone'), 'done', 5000); histUndo = null; paintHist(); }
   function openTagVisit(f) {   // 0.48.0 (PART B (6)); 0.49.0: from the line's ⋯ menu (the tag itself is not tappable)
     const P = f.place && placeById(f.place); openHistory([f.place].filter(Boolean), (P ? placeTitle(P) : f.place) + ' · ' + f.date); if (!hist) return;
-    hist.mode = 'one'; hist.vid = f.vid; hist.show = 'report'; hist.only = true; lsSet(K_HISTNAV, hist); paintHist(); }
+    hist.mode = 'one'; hist.vid = f.vid; hist.show = histDefault(); hist.only = true; lsSet(K_HISTNAV, hist); paintHist(); }
   const fromCardText = f => T('use.from') + ' ' + [f.where || tagLine(f).replace(/^\d{4}-\d{2}-\d{2} · /, ''), f.date, f.type, f.tech].filter(Boolean).join(' · ');
   const unitPrefix = B => { const r = (condoRulesOf(B) || []).find(x => String(x['Kind'] || '').toLowerCase() === 'floors' && String(x['Prefix'] || '').trim()); return r ? String(r['Prefix']).trim().replace(/[-\s]+$/, '') : ''; };
-  function tagLine(f) {   // 0.49.0 (PART M, CARRY 47): DATE first, then the unit with its building prefix, then the building / site name ('2026-09-01 · N404 Test Oceana North'); a house = date + place name
+  function tagLine(f) { const t0 = tagLine0(f), pat = setOf('source tag pattern'); if (!pat || !f.date) return t0;
+    const P = f.place && placeById(f.place), o = { date: f.date, mmdd: f.date.slice(5, 7) + '/' + f.date.slice(8, 10), prefix: '', unit: '', building: '', site: '', place: '' };   // 0.60.1 (C, H11)
+    if (P) { const u = String(P.cols['Unit label'] || '').trim(), B = u && P.parent && placeById(P.parent), S = B && B.parent && placeById(B.parent);
+      if (!u) o.place = placeTitle(P) || f.place; else { o.unit = u; const pre = B ? unitPrefix(B) : ''; o.prefix = pre && u.toUpperCase().indexOf(pre.toUpperCase()) !== 0 ? pre : ''; o.building = (B && String(B.cols['Name'] || '').trim()) || ''; o.site = (S && placeTitle(S)) || ''; o.place = o.building || o.site; } }
+    const out = pat.replace(/\{([^}]*)\}/g, (m, k) => { k = k.trim().toLowerCase(); return k in o ? o[k] : m; }).replace(/\s+/g, ' ').replace(/(\s*·\s*)+$/, '').replace(/^(\s*·\s*)+/, '').trim();
+    return out || t0; }
+  window.__proofTagLine = f => tagLine(f);   // the tests
+  function tagLine0(f) {   // 0.49.0 (PART M, CARRY 47): DATE first, then the unit with its building prefix, then the building / site name ('2026-09-01 · N404 Test Oceana North'); a house = date + place name
     const P = f.place && placeById(f.place);
     if (f.date && P) { const u = String(P.cols['Unit label'] || '').trim(); if (!u) return f.date + ' · ' + (placeTitle(P) || f.place);
       const B = P.parent && placeById(P.parent), pre = B ? unitPrefix(B) : '', S = B && B.parent && placeById(B.parent), nm = (B && String(B.cols['Name'] || '').trim()) || (S && placeTitle(S)) || '';
@@ -10425,7 +10454,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (hist.mode === 'one') { const r = histOneRow();
       if (!r && (hist.only || histNet.st === 'loading')) return '<div class="proof-hi">' + head + '<div class="proof-empty">' + esc(histNet.st === 'loading' || !histNet.st ? T('hist.loading') : histNet.st === 'ok' ? T('hist.gone') : T('hist.nosignal')) + '</div></div>';   // 0.49.0 (R3)
       if (!r) { hist.mode = 'list'; return histHtml(); }
-      const tg = '<div class="proof-hi-tog">' + HIST_VIEWS.map(([k, w]) => '<button type="button" data-hshow="' + k + '"' + ((hist.show || 'report') === k ? ' class="on"' : '') + '>' + esc(T(w)) + '</button>').join('') + '</div>';   // 0.46.0 (PART 4): 4 view chips
+      const tg = '<div class="proof-hi-tog">' + HIST_VIEWS.map(([k, w]) => '<button type="button" data-hshow="' + k + '"' + ((hist.show || histDefault()) === k ? ' class="on"' : '') + '>' + esc(T(w)) + '</button>').join('') + '</div>';   // 0.46.0 (PART 4): 4 view chips
       const top = '<div class="proof-hi-one-h"><b>' + esc(hg(r, 'Date') + (hg(r, 'Time') ? ' ' + hg(r, 'Time') : '')) + '</b> · ' + esc([hg(r, 'Call type'), hg(r, 'Tech'), sysName(r)].filter(Boolean).join(' · ')) + (r._legacy ? ' <i class="proof-hi-leg">' + esc(T('hist.legacy')) + '</i>' : '') + (r._mine ? ' <i class="proof-hi-mine">' + esc(T('hist.mine')) + '</i>' : '') + (eqLine(r) ? '<div class="proof-hi-eq">' + esc(eqLine(r)) + '</div>' : '') + '</div>';
       let body; if (hist.show === 'all') body = histEverything(r); else if (hist.show === 'specs' || hist.show === 'readings') body = histView2(r, hist.show); else { const rp = histReport(r); body = (rp.rebuilt ? '<div class="proof-hi-note">' + esc(T('hist.rebuilt')) + '</div>' : '') + '<pre class="proof-hi-rep">' + esc(rp.text || T('hist.norep')) + '</pre>'; }
       return '<div class="proof-hi proof-hi-one' + (r._legacy ? ' leg' : '') + '">' + head + top + tg + '<div class="proof-hi-body">' + body + '</div></div>'; }
@@ -10454,7 +10483,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       hist.pick = pk; }
     else if (t.dataset.hcmp) { if ((hist.pick || []).length < 2) return; hist.mode = 'cmp'; }
     else if (t.dataset.hclear) hist.pick = [];
-    else if (t.dataset.hvid) { hist.mode = 'one'; hist.vid = t.dataset.hvid; hist.show = useOn() ? 'specs' : 'report'; hist.use = []; }   // 0.46.0: another place's visit during a call opens on its specs
+    else if (t.dataset.hvid) { hist.mode = 'one'; hist.vid = t.dataset.hvid; hist.show = useOn() ? 'specs' : histDefault(); hist.use = []; }   /* 0.60.1 (B): Settings 'History default view' */   // 0.46.0: another place's visit during a call opens on its specs
     else if ('hsys' in t.dataset) { const was = hist.sys, ns = t.dataset.hsys, all = histRows(); hist.sys = ns;
       if (ns) hist.pick = (hist.pick || []).filter(id => { const r = all.find(x => hg(x, 'Visit Id') === id); return r && (hg(r, 'System Id') || 'A') === ns; });   // 0.44.0 (R8): other systems' ticks go
       const nk = histNet.key.split('#')[1] || '', cut = histNet.st === 'ok' && histNet.total > (histNet.rows || []).length;
@@ -10483,8 +10512,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const labelPiece = p => !!p.proofLabelOf, valuePiece = p => p.slot === 'box' && !!p.proofField && p.proofPh !== 'name';   // 0.52.0: the small name box of a Contact line is not a value box
   function secStep(ri, what, d) {   // one step for the whole Section; returns what it now says
     const cells = secCells(ri); let n = 0, now = '';
-    if (what === 'fs') cells.forEach(p => { if (!(labelPiece(p) || (p.slot === 'box' && p.proofField))) return; /* 0.52.0 (PART C): only the Section's labels and boxes (never its title or empty cells) */ const L = limits(p), v = Math.max(L.lo, Math.min(L.hi, (Number(p.fontSize) || 12) + d)); if (v !== Number(p.fontSize)) { p.fontSize = v; n++; } now = 'text ' + v; });
-    else cells.forEach(p => { if (!(what === 'lw' ? labelPiece(p) : valuePiece(p))) return; const v = Math.max(1, Math.min(20, (Number(p.weight) || 1) + d)); if (v !== Number(p.weight)) { p.weight = v; n++; } now = (what === 'lw' ? 'label width ' : 'value width ') + v; });
+    if (what === 'fs') cells.forEach(p => { if (!(labelPiece(p) || (p.slot === 'box' && p.proofField))) return; /* 0.52.0 (PART C): only the Section's labels and boxes (never its title or empty cells) */ const L = limits(p), v = Math.max(L.lo, Math.min(L.hi, Math.round(((Number(p.fontSize) || 12) + d * gearStep('gear text step', .5, 4)) * 2) / 2)); if (v !== Number(p.fontSize)) { p.fontSize = v; n++; } now = 'text ' + v; });
+    else cells.forEach(p => { if (!(what === 'lw' ? labelPiece(p) : valuePiece(p))) return; const v = Math.max(1, Math.min(20, (Number(p.weight) || 1) + d * gearStep('gear width step', 1, 5, true))); if (v !== Number(p.weight)) { p.weight = v; n++; } now = (what === 'lw' ? 'label width ' : 'value width ') + v; });
     if (n) { try { renderCanvas(); } catch (e) {} } return { n, now }; }
   function secReset(ri) { let n = 0; secCells(ri).forEach(p => { const b0 = base && base[p.proofId]; if (!b0) return; ['fontSize', 'weight'].forEach(k => { if (b0[k] != null && String(propsOf(p)[k]) !== b0[k]) { setProp(p, k, b0[k]); n++; } }); }); if (n) { try { renderCanvas(); } catch (e) {} } return n; }
   function closeGMenu() { const o = document.getElementById('proof-gmenu'); if (o) o.remove(); }
@@ -11199,7 +11228,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   }
   const STRUCTURE_COLS = ['Screen', 'Section', 'Column', 'Line name', 'Cells', 'Cell widths', 'Line height', 'Column width', 'Freeze', 'Fold', 'Widths like'];   // Widths like: 0.51.0 (PART H)   // Fold: C2a
   const ITEM_SKIP = { 'Id': 1, 'Line': 1, 'Cell': 1, 'Weight': 1, 'Field': 1, 'Recipe': 1, 'Join with': 1, 'Join sep': 1, 'Label size': 1 };   // placing / recipe columns (every other column is look); a cell's width lives on Structure 'Cell widths' (Danny, Q-015)
-  const FIELDS_COLS = ['Field Id', 'Name', 'Short label', 'Aliases', 'Kind', 'Unit', 'Hard min', 'Hard max', 'Report wording', 'Scope', 'Notes', 'Find fill', 'Calc', 'Equipment', 'Pre-fill', 'File check', 'Save to', 'Visits column', 'In report', 'Compare as', 'History view', 'Fit text', 'Card label', 'Compare tolerance'];   // Compare tolerance: 0.55.0 (H8)   // Card label: 0.53.0 (PART J)   // Fit text: 0.51.0 (PART J)   // Compare as: 0.27.0 (C7c-1); History view 0.46.0 (0.50.0: it was missing here)
+  const FIELDS_COLS = ['Field Id', 'Name', 'Short label', 'Aliases', 'Kind', 'Unit', 'Hard min', 'Hard max', 'Report wording', 'Scope', 'Notes', 'Find fill', 'Calc', 'Equipment', 'Pre-fill', 'File check', 'Save to', 'Visits column', 'In report', 'Compare as', 'History view', 'Fit text', 'Card label', 'Compare tolerance', 'Everything group'];   // Everything group: 0.60.1 (H7)   // Compare tolerance: 0.55.0 (H8)   // Card label: 0.53.0 (PART J)   // Fit text: 0.51.0 (PART J)   // Compare as: 0.27.0 (C7c-1); History view 0.46.0 (0.50.0: it was missing here)
   const CMP_KINDS = ['phone', 'email', 'address', 'name', 'model', 'serial', 'mfg date', 'refrigerant', 'metering', 'rating', 'dual cap', 'filter size', 'tonnage', 'unit label', 'equipment type', 'text'];   // 0.27.0: the same-or-different rule kinds   // the last 5: C7a (0.24.0)   // Equipment: C4b   // Calc: C2a   // Find fill: 0.12.2 (R7)   // Blueprint P7
   const SIZES_COLS = ['Profile', 'Target', 'Font size', 'Line height', 'Pad X', 'Pad Y', 'Min size', 'Max size', 'Notes'];   // Blueprint P12
   const ITEM_B1_COLS = ['Field', 'Recipe', 'Join with', 'Join sep', 'Label size', 'Box lines'];   // Box lines: C3c   // Blueprint P18 (B1) + BD-6
@@ -11306,7 +11335,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (why.length) { msgs.push({ _refuse: where + ' refused: ' + why.join(', ') + '.' }); if (id && !map[id] && !bad[id]) bad[id] = where; return; }
       map[id] = { id, name, short: g2(r, 'Short label'), card: g2(r, 'Card label'), tol: (() => { const t = g2(r, 'Compare tolerance'), n = Number(String(t).replace(',', '.')); if (t !== '' && !(isFinite(n) && n >= 0)) msgs.push({ _note: where + ' "' + id + '": Compare tolerance "' + t + '" is not a number (any difference is amber).' }); return t !== '' && isFinite(n) && n >= 0 ? n : null; })(), kind, unit: g2(r, 'Unit'), wording, hmin, hmax, scope, where, find: ff };
       { const st = g2(r, 'Save to'), m = st ? SAVE_TO_RE.exec(st) : null;   // C7a
-        Object.assign(map[id], { compareAs: g2(r, 'Compare as').toLowerCase(), prefill: g2(r, 'Pre-fill').toLowerCase(), fileCheck: g2(r, 'File check').toLowerCase(), inReport: g2(r, 'In report').toLowerCase(), visitsCol: g2(r, 'Visits column'), fit: /^(yes|y|true|1)$/i.test(g2(r, 'Fit text')), hview: 'History view' in r ? g2(r, 'History view').toLowerCase() : null,   // 0.46.0 (no. 189, PART 4): specs / readings / blank; null = no column (an older sheet)
+        Object.assign(map[id], { compareAs: g2(r, 'Compare as').toLowerCase(), prefill: g2(r, 'Pre-fill').toLowerCase(), fileCheck: g2(r, 'File check').toLowerCase(), inReport: g2(r, 'In report').toLowerCase(), visitsCol: g2(r, 'Visits column'), fit: /^(yes|y|true|1)$/i.test(g2(r, 'Fit text')), hview: 'History view' in r ? g2(r, 'History view').toLowerCase() : null, evg: (() => { const t = g2(r, 'Everything group'); if (!t) return ''; const k = evGroupKey(t); if (!k) msgs.push({ _note: where + ' "' + id + '": Everything group "' + t + '" is not a group (Job, Customer and place, Equipment, Readings and checks, Other); Other is used.' }); return k || 'other'; })(),   // 0.46.0 (no. 189, PART 4): specs / readings / blank; null = no column (an older sheet)
           saveTab: m ? m[1] : '', saveCols: m ? m[2].split(',').map(x => x.trim()).filter(Boolean) : [] }); }
       { const hv = map[id].hview; if (hv && hv !== 'specs' && hv !== 'readings') { msgs.push({ _note: where + ': History view "' + g2(r, 'History view') + '" must be specs, readings or blank (read as blank).' }); map[id].hview = ''; } }   // 0.48.0 (PART C)
       if (calc) map[id].calc = calc;
@@ -11389,7 +11418,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (FD) FD.msgs.forEach(m => out.push(m));
     out._house = FD ? Object.keys(FD.map).map(k => FD.map[k]).filter(f => f.scope === 'house').map(f => ({ id: f.id, find: f.find || '' })) : null;   // 0.13.1 (R6)
     out._scope = FD ? Object.fromEntries(Object.keys(FD.map).map(k => [k, FD.map[k].scope || ''])) : null;   // 0.32.0 (C7d)
-    out._fctl = FD ? Object.keys(FD.map).map(k => FD.map[k]).filter(f => f.saveTab || f.inReport || f.visitsCol).map(f => ({ id: f.id, name: f.name, short: f.short || '', card: f.card || '', tol: f.tol == null ? null : f.tol, unit: f.unit, equip: f.equip || '', prefill: f.prefill, saveTab: f.saveTab, saveCols: f.saveCols, inReport: f.inReport, kind: f.kind, visitsCol: f.visitsCol || '', fileCheck: f.fileCheck || '', compareAs: f.compareAs || '', hview: f.hview == null ? null : f.hview })) : null;   // C7a; C7b: every Field with a Visits column
+    out._fctl = FD ? Object.keys(FD.map).map(k => FD.map[k]).filter(f => f.saveTab || f.inReport || f.visitsCol).map(f => ({ id: f.id, name: f.name, short: f.short || '', card: f.card || '', tol: f.tol == null ? null : f.tol, unit: f.unit, equip: f.equip || '', prefill: f.prefill, saveTab: f.saveTab, saveCols: f.saveCols, inReport: f.inReport, kind: f.kind, visitsCol: f.visitsCol || '', fileCheck: f.fileCheck || '', compareAs: f.compareAs || '', hview: f.hview == null ? null : f.hview, evg: f.evg || '' })) : null;   // C7a; C7b: every Field with a Visits column
     const ids = {};
     items.forEach((r, i) => {
       const where = 'Items row ' + (i + 2), why = formulaErrors(r);
@@ -12032,7 +12061,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     CALL_TYPES = Array.isArray(L.rows._ctypes) ? L.rows._ctypes : null;   // C1b: from the copy that won
     COMMENTS = L.rows._comments || null; try { applyDefaults(); } catch (e) {}   // C3b
     SETTINGS = L.rows._settings || {};   // 0.22.3
-    SHEET_ICONS = L.rows._icons || {}; LABELS = L.rows._labels || {}; THEME = L.rows._theme || {}; try { applyTheme(); thNotes.forEach(x => { if (n.indexOf(x) < 0) n.push(x); }); } catch (e) {}   // 0.59.0   // 0.57.0   // 0.50.0 (PART A): from the copy that won (none = the built-in icons)
+    SHEET_ICONS = L.rows._icons || {}; LABELS = L.rows._labels || {}; THEME = L.rows._theme || {}; { const hv = SETTINGS['history default view']; if (hv && !histViewKey(hv)) n.push('Settings: History default view "' + hv + '" is not one of the History view chips (' + HIST_VIEWS.map(x => LBT(x[1])).join(', ') + '); Report is used.'); }   // 0.60.1 (B): checked here, with the Labels names
+    try { applyTheme(); thNotes.forEach(x => { if (n.indexOf(x) < 0) n.push(x); }); } catch (e) {}   // 0.59.0   // 0.57.0   // 0.50.0 (PART A): from the copy that won (none = the built-in icons)
     ONFILE = L.rows._places || null; FCTL = Array.isArray(L.rows._fctl) ? L.rows._fctl : []; SCOPE = L.rows._scope && typeof L.rows._scope === 'object' ? L.rows._scope : {};   // C7a; 0.32.0 SCOPE
     MISSING = Array.isArray(L.rows._missing) ? L.rows._missing : [];   // 0.26.1
     try { stampDate(); } catch (e) {}   // 0.26.0 (C1)

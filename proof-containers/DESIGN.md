@@ -545,3 +545,15 @@
   'Light hex' (formulas) are ignored by the page. Fixture tools/convert-to-0600.js (palette FIRST, then 'Today: <role>' / 'Today light:
   <role>'), S60.
 - Tests: r81 (9 checks; A1 + UPG guards, the rest fail on 0.59.1).
+
+## 0.60.1 (Prompts no. 212 stage 2: H7, H11, H12)
+- B: Settings 'History default view' (a chip name, today's or the Labels one; blank = Report; checked in show() with the Labels names; a bad
+  one = a note + Report): a visit opens on it (not in 'Use in this call', which opens on specs). Fields column 'Everything group' (Job /
+  Customer and place / Equipment / Readings and checks / Other, or their Labels words; blank = today's group; unknown = Other + a note) moves a
+  Field's column in histEverything(); the headings are Labels hist.g.*. window.__proofEvGroups() = today's groups (the sheet fill,
+  tools/evgroups-0601.json).
+- C: Settings 'Source tag pattern' ({date} {mmdd} {prefix} {unit} {building} {site} {place}); blank = today's tagLine0(); an unknown
+  placeholder = a note + today's.
+- D: Settings 'Gear text step' (0.5-4 px) and 'Gear width step' (1-5, whole); outside = clamped + a note.
+- LBT(): T() under another name, for show() (its own T is the tweaks). Fixture tools/convert-to-0601.js, S61.
+- Tests: r82 (7 checks; fail on 0.60.0).
