@@ -1062,6 +1062,9 @@ body.proof-autofill-mode > *:not(#proof-autofill){display:none !important}
 #proof-scan div.ps-val{font:600 15px system-ui,sans-serif;margin:2px 0}#proof-scan .ps-to{font-size:12px;color:#93c5fd;overflow-wrap:anywhere}#proof-scan .ps-was{color:#fbbf24}
 #proof-scan .ps-foot{position:sticky;bottom:0;display:flex;gap:8px;justify-content:flex-end;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:#0b1220;border-top:1px solid #1f2937;margin-top:6px}
 #proof-scan .ps-foot .ps-primary{background:#0f766e;border-color:#5eead4;color:#f0fdfa}#proof-scan .ps-foot button[disabled]{opacity:.5}
+/* 0.61.1 (no. 217): the old unit's ratings, the picture errors, Try again, the Undo chip */
+#proof-scan .ps-oldhead{margin:12px 0 2px;font-size:13px;font-weight:700;color:#fbbf24}#proof-scan .ps-row.ps-old{background:#1f1a0e;border-color:#78350f}#proof-scan .ps-errs{margin-top:4px;color:#fbbf24}
+#proof-undo{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483002;min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid #5eead4;background:#0f766e;color:#f0fdfa;font:700 14px system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 /* 0.55.0 (no. 202 H1): ~small~ text in a card pattern */
 #viewport-canvas-frame .proof-hi-v small,#viewport-canvas-frame .proof-hit small{font-size:.72em;opacity:.85;margin-left:1px}
 /* 0.53.0 (no. 198 stage 2, PART M): the systems strip scrolls sideways by touch; a fade shows more on that side */
@@ -1304,6 +1307,10 @@ body.light-theme #proof-scan .ps-to{color:#0352ab!important}
 body.light-theme #proof-scan .ps-was{color:#6d4f02!important}
 body.light-theme #proof-scan .ps-foot{background-color:#f1f4fa!important;border-top:1px solid #becada!important}
 body.light-theme #proof-scan .ps-foot .ps-primary{background-color:#d4f7f5!important;color:#0d604d!important}
+body.light-theme #proof-scan .ps-oldhead{color:#6d4f02!important}
+body.light-theme #proof-scan .ps-row.ps-old{background-color:#f9f7f2!important;border-color:#dec7ba!important}
+body.light-theme #proof-scan .ps-errs{color:#6d4f02!important}
+body.light-theme #proof-undo{background-color:#d4f7f5!important;color:#0d604d!important;box-shadow:0 4px 12px rgba(0,0,0,0.14)!important}
 /* 0.53.0 light theme: hand-set */
 html body.light-theme .proof-fh-bar{background:#fef3c7!important;color:#78350f!important;border-color:#d97706!important}
 html body.light-theme .proof-fh-bar button{background:#fff!important;color:#0f766e!important;border-color:#0f766e!important}
@@ -4056,7 +4063,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.61.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.61.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4066,7 +4073,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.61.0', stamp: '2026-11-28 15:10:38', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.61.1', stamp: '2026-11-28 18:31:54', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8743,7 +8750,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.61.0';
+  const PROOF_VERSION = '0.61.1';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -8840,6 +8847,11 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'scan.fill': ['Fill {n}', 'Scan: the button'], 'scan.cancel': ['Cancel', 'Scan: the button'], 'scan.close': ['Close', 'Scan: the button'], 'scan.undo': ['Undo', 'Scan: after Fill (10 s)'],
     'scan.filled': ['Filled {n} into {sys}.', 'Scan: after Fill'],
     'scan.tag.photo': ['photo {time}', 'Scan: the tag under a filled box'], 'scan.tag.voice': ['voice {time}', 'Scan: the tag under a filled box'], 'scan.tag.text': ['text {time}', 'Scan: the tag under a filled box'],
+    // 0.61.1 (no. 217)
+    'scan.retry': ['Try again', 'Scan: after the reader did not answer (the same read: never charged twice)'], 'scan.wrongsys': ['This review is for {sys}. Switch back to {sys} to fill it (or Cancel).', 'Scan: the review belongs to another system'],
+    'scan.oldunit': ['From the old unit ({model}), not on this tag: tick = clear', 'Scan review: the old unit\'s ratings'], 'scan.clear': ['clear from this visit', 'Scan review: an old rating ticked'], 'scan.keep': ['keep', 'Scan review: an old rating unticked'],
+    'scan.badphoto': ['{name} could not be opened (HEIC? take a new photo or a screenshot).', 'Scan: a picture that did not open'], 'scan.badread': ['{name}: {why}', 'Scan: a picture that was not read'], 'scan.photosdone': ['{n} of {m} pictures read.', 'Scan: after several pictures'],
+    'scan.waiting': ['{n} lines read: tap Scan to check them.', 'Scan: an answer came while the Scan sheet was closed'], 'scan.undofoot': ['Undo ({s} s)', 'The Undo chip after Fill / Use in this call'],
     'hist.g.job': ['Job', 'History Everything: group heading'],
     'hist.g.place': ['Customer and place', 'History Everything: group heading'],
     'hist.g.equip': ['Equipment', 'History Everything: group heading'],
@@ -9163,10 +9175,10 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // ---------- 0.22.3 (Prompts no. 151): the 'Settings' tab (columns Setting, Value), read like Sites / Call types ----------
   // Customer required: no / remind (start value: blank or missing) / yes
   let SETTINGS = {};
-  const SETTING_VALUES = { 'ai model': ['gemini-2.5-flash', 'gemini-3.5-flash'], 'history default view': '*', 'source tag pattern': '*', 'gear text step': '*', 'gear width step': '*', 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
+  const SETTING_VALUES = { 'undo seconds': '*', 'ai model': ['gemini-2.5-flash', 'gemini-3.5-flash'], 'history default view': '*', 'source tag pattern': '*', 'gear text step': '*', 'gear width step': '*', 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
     'script url': '*', 'save chip': '*', 'tech name': '*', 'location at save': ['only when i used gps on the call', 'silent read at save if i did not use gps', 'off'], 'reveal chip': ['on', 'off'],
     'section gear': ['on', 'off'], 'placeholder lightness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'placeholder boldness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'system label': '*', 'compare equipment columns': '*', 'area temp compare tolerance': '*', 'report bullet': '*', 'report section style': ['upper', 'as typed'], 'report empty text': '*', 'capacitor in range word': '*', 'capacitor default method': ['live', 'under load', 'bench', 'bench test'], 'capacitor default tolerance': '*', 'capacitor tolerances': '*', 'capacitor report details': ['yes', 'no'], 'filter default size': '*', 'filter widths': '*', 'filter thicknesses': '*', 'outdoor types': '*', 'indoor 1 types': '*', 'indoor 2 types': '*',   /* 0.56.0 (no. 202 H3, H5, H9, H10) */ 'find card main': '*', 'find card lines': '*', 'history card lines': '*' };   // 0.51.0 (no. 195 stage 3, PARTS G, I, K)   // 0.47.0 (no. 192, CARRY 45 (2)): Reveal chip   // 0.38.0 (C7e): Location at save   // '*' = free text, kept as typed (C7b, 0.25.0)   // Debug boxes: 0.22.4; Report format: 0.24.0 (C7a)
-  const SETTING_START = { 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '' };
+  const SETTING_START = { 'undo seconds': '30', 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '' };
   // 0.56.0 (no. 202 H9, H10, H5): checks for the free-text settings (a bad value = a footer note + the built-in value)
   const numList = t => String(t).split(',').map(x => x.trim()).filter(Boolean);
   const SETTING_CHECK = {
@@ -9174,6 +9186,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'source tag pattern': v => { const bad = (String(v).match(/\{[^}]*\}/g) || []).filter(x => TAG_KEYS.indexOf(x.slice(1, -1).trim().toLowerCase()) < 0); return bad.length ? 'unknown placeholder ' + bad.join(', ') + ' (use ' + TAG_KEYS.map(k => '{' + k + '}').join(' ') + ')' : (/\{/.test(v) ? '' : 'has no {placeholder}'); },
     'gear text step': v => { const n = Number(String(v).replace(',', '.')); return isFinite(n) ? '' : 'must be a number (px, 0.5 to 4)'; },
     'gear width step': v => { const n = Number(String(v).replace(',', '.')); return isFinite(n) ? '' : 'must be a whole number (1 to 5)'; },
+    'undo seconds': v => { const n = Number(String(v).replace(',', '.')); return isFinite(n) ? '' : 'must be a whole number of seconds (5 to 120)'; },   // 0.61.1 (no. 217 G)
     'area temp compare tolerance': v => { const n = Number(v.replace(',', '.')); return isFinite(n) && n >= 0 ? '' : 'must be a number (°F)'; },
     'capacitor default tolerance': v => { const n = Number(v.replace('%', '')); return isFinite(n) && n >= 1 && n <= 50 ? '' : 'must be a number from 1 to 50'; },
     'capacitor tolerances': v => { const l = numList(v.replace(/%/g, '')); return l.length && l.length <= 8 && l.every(x => isFinite(Number(x)) && Number(x) >= 1 && Number(x) <= 50) ? '' : 'must be 1 to 8 numbers from 1 to 50 (e.g. 5, 6, 10)'; },
@@ -9199,7 +9212,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (SETTING_VALUES[k] === '*') { const val = g2(r, 'Value'), bad = val && SETTING_CHECK[k] ? SETTING_CHECK[k](val) : ''; if (bad) { notes.push('Settings row ' + (i + 2) + ': ' + g2(r, 'Setting') + ' "' + val + '": ' + bad + '; the built-in value is used.'); return; } if (val) out[k] = val; return; }
       if (v && SETTING_VALUES[k].indexOf(v) < 0) { notes.push('Settings row ' + (i + 2) + ': ' + g2(r, 'Setting') + ' must be ' + SETTING_VALUES[k].join(', ') + ' (not "' + g2(r, 'Value') + '"); ' + SETTING_START[k] + ' is used.'); return; }
       if (v) out[k] = v; }); try { filterCheck(out, notes); } catch (e) {}
-    [['gear text step', .5, 4, false], ['gear width step', 1, 5, true]].forEach(([k, lo, hi, whole]) => { if (!(k in out)) return; const n0 = Number(String(out[k]).replace(',', '.')), n = Math.max(lo, Math.min(hi, whole ? Math.round(n0) : n0)); if (n !== n0) { notes.push('Settings: ' + k[0].toUpperCase() + k.slice(1) + ' "' + out[k] + '" is outside ' + lo + ' to ' + hi + (whole ? ' (whole steps)' : '') + '; ' + n + ' is used.'); out[k] = String(n); } });
+    [['gear text step', .5, 4, false], ['gear width step', 1, 5, true], ['undo seconds', 5, 120, true]].forEach(([k, lo, hi, whole]) => { if (!(k in out)) return; const n0 = Number(String(out[k]).replace(',', '.')), n = Math.max(lo, Math.min(hi, whole ? Math.round(n0) : n0)); if (n !== n0) { notes.push('Settings: ' + k[0].toUpperCase() + k.slice(1) + ' "' + out[k] + '" is outside ' + lo + ' to ' + hi + (whole ? ' (whole steps)' : '') + '; ' + n + ' is used.'); out[k] = String(n); } });
     return out;
   }
   const custMode = () => SETTINGS['customer required'] || 'remind';
@@ -10446,8 +10459,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       call.__from = call.__from || {}; filled.forEach(id => { call.__from[sk + ':' + id] = Object.assign({ text: src, v: String(call[id]) }, info.card); try { refreshDiff(id); } catch (e) {} });
       rs.forEach(x => { delete call.__from[sk + ':' + x.R.F.id]; call.__from[sk + ':' + x.R.F.id + '#' + x.R.c] = Object.assign({ text: src, v: String(x.R.v), rate: x.R.c }, info.card); });   // 0.52.0 (PART B (2)): RLA + LRA each their own   // 0.49.0 (R2 (2)): a rating brought in has the same tag + card
       try { runCalcs(); } catch (e) {} lsSet(K.call, call); const n = filled.length + rs.length;
-      histUndo = n ? { until: Date.now() + 10000, sys: sk, before, src: srcB, from: fromB, spec: rs.length ? specB : null, ids: filled.slice() } : null;   // (3): the system and the old sources
-      hist.use = []; lsSet(K_HISTNAV, hist); paintHist(); setTimeout(() => { try { paintHist(); } catch (e) {} }, 10100);
+      histUndo = n ? { until: Date.now() + undoMs(), sys: sk, before, src: srcB, from: fromB, spec: rs.length ? specB : null, ids: filled.slice() } : null;   // (3): the system and the old sources
+      hist.use = []; lsSet(K_HISTNAV, hist); paintHist(); setTimeout(() => { try { paintHist(); } catch (e) {} }, undoMs() + 100);   // 0.61.1 (G): Settings 'Undo seconds'
       say(n ? T('use.done', { n: filled.length + (rs.length ? ' + ' + rs.length + ' rating' + (rs.length > 1 ? 's' : '') : ''), sys: sysLabelNow() }) : noFile ? T('use.noplace') : T('use.nothing'), n ? 'done' : '', 6000); };
     if (!clash.length && !rclash.length) { apply(false); return; }
     const where = src.replace(/^from /, '');
@@ -10469,123 +10482,203 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const SCAN_RATES = [['Compressor RLA Rated', 'RLA'], ['Compressor LRA Rated', 'LRA'], ['Outdoor Fan FLA Rated', 'ODF FLA'], ['Indoor Blower FLA Rated', 'IDF FLA'], ['Herm Capacitor Rated', 'Herm cap'], ['Outdoor Fan Capacitor Rated', 'ODF cap'],
     ['Indoor Fan Capacitor Rated', 'IDF cap'], ['Target Subcooling', 'Target SC'], ['Rated filter size', 'Filter size'], ['Outdoor Fan HP Rated', 'ODF HP'], ['Max Fuse', 'Max fuse'], ['Max Breaker', 'Max breaker']];
   const SCAN_CAP = [['Capacitor Rated', 'rated'], ['Capacitor Variation', 'var'], ['Capacitor Volts', 'volts'], ['Capacitor Amps', 'amps'], ['Capacitor Under Test', 'side']];
+  // 0.61.1 (no. 217 B, F): a label that goes to ONE unit's Field: the unit whose Model / Serial came just before it on the same read (else the
+  // read's first unit, else Outdoor). The per-unit names (Condenser Mfg date, Air handler Product no. ...) are sent too and win.
+  const SCAN_GEN = [['Manufactured date', 'mfg', F => /mfg|manufact/i.test(F.name || '')], ['Product No.', 'pn', F => /product\s*(no|number)/i.test(F.name || '')], ['MCA', 'mca', F => /(^|\s)mca$/i.test(String(F.name || '').trim()) && !/heat\s*kit/i.test(F.name || '')]];
   const SCAN_KINDS = { tag: 'This is an equipment data tag or nameplate: model, serial, RLA, FLA, capacitor, refrigerant, charge.', joblink: 'This is a screenshot of the Fieldpiece Job Link app: capacitor under load, refrigerant side, air side (dry bulb, wet bulb), electrical or refrigerant diagnostics.', other: '' };
   const scanNorm = t => String(t == null ? '' : t).toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
   const capFieldOf = () => { let id = ''; try { eachCell(engineState, p => { if (!id && p.proofField && edOf(p) === 'capacitor') id = p.proofField.id; }); } catch (e) {} return id ? (FCTL || []).find(F => F.id === id) || { id, name: 'Capacitor test', unit: '' } : null; };
-  function scanVocab() {   // label -> target: { k: 'f', id } | { k: 'r', c, F } | { k: 'cap', w } | { k: 'mfg' }
+  function scanVocab() {   // label -> target: { k: 'f', id } | { k: 'r', c, Fid } | { k: 'cap', w } | { k: 'gen', g }
     const map = {}, labels = [], add = (l, t, show) => { const k = scanNorm(l); if (!k || k in map) return; map[k] = Object.assign({ label: l }, t); if (show) labels.push(l); };
-    const skip = F => F.kind === 'calculated' || F.kind === 'readonly' || /mfg|manufact/i.test(F.name || '') || /^report text$/i.test(F.visitsCol || '');
-    // the capacitor-test, rating and date names first (they win over a Field of the same name, e.g. 'Capacitor volts', 'Max fuse')
+    const skip = F => F.kind === 'calculated' || F.kind === 'readonly' || /^report text$/i.test(F.visitsCol || '');
+    // the capacitor-test, rating and unit names first (they win over a Field of the same name, e.g. 'Capacitor volts', 'Max fuse')
     if (capFieldOf()) SCAN_CAP.forEach(([l, w]) => add(l, { k: 'cap', w }, true));
-    SCAN_RATES.forEach(([l, c]) => { const F = (FCTL || []).find(x => x.prefill === 'spec' && (x.saveCols || []).indexOf(c) >= 0); if (!F) return; add(l, { k: 'r', c, F }, true); if (RATING_HEAD[c]) add(RATING_HEAD[c], { k: 'r', c, F }, false); });
-    if ((FCTL || []).some(F => /mfg|manufact/i.test(F.name || '') && F.equip)) add('Manufactured date', { k: 'mfg' }, true);
+    SCAN_RATES.forEach(([l, c]) => { const F = (FCTL || []).find(x => x.prefill === 'spec' && (x.saveCols || []).indexOf(c) >= 0); if (!F) return; add(l, { k: 'r', c, Fid: F.id }, true); if (RATING_HEAD[c]) add(RATING_HEAD[c], { k: 'r', c, Fid: F.id }, false); });
+    SCAN_GEN.forEach(([l, g, is]) => { if (g === 'pn' || (FCTL || []).some(F => F.equip && is(F))) add(l, { k: 'gen', g }, true); });   // B: 'Product No.' always (its own line, even with no box)
     (FCTL || []).forEach(F => { if (skip(F)) return; add(F.name, { k: 'f', id: F.id }, true); [F.short].concat(String(F.aliases || '').split(/[,;]/)).forEach(a => { a = String(a || '').trim(); if (a) add(a, { k: 'f', id: F.id }, true); }); });
     return { map, labels }; }
   const scanFieldOf = id => (FCTL || []).find(F => F.id === id) || null;
   const scanNum = v => { const m = /^\s*(-?\d+(?:[.,]\d+)?)\s*[a-z°%µ/ ]*$/i.exec(String(v)); return m ? m[1].replace(',', '.') : null; };
-  let scanS = null;   // { reads: [{ id, mode, kind, thumb, at }], rows: [...], busy, undo }
+  const scanCur = () => (call.__sys && call.__sys.cur) || 'A';
+  const scanSysOf = k => k === scanCur() ? scanSys() : sysShow((call.__sys && call.__sys.labels && call.__sys.labels[k]) || 'System 1');
+  const undoMs = () => gearStep('undo seconds', 5, 120, true) * 1000;   // 0.61.1 (no. 217 G): Settings 'Undo seconds'
+  let scanS = null;   // { callRef, sys, reads: [{ id, mode, kind, thumb, at, text, sys }], rows: [...], oldPick, busy, gen, ctrl, pend, errs, undo }
+  // 0.61.1 (no. 217 E): the review belongs to the CALL (kept in call.__scan, so a reload or the x keeps it) and to ONE system (scanS.sys)
+  function scanState() {
+    if (scanS && scanS.callRef === call) return scanS;
+    const k = call.__scan || {}, undo = scanS && scanS.undo && scanS.undo.callRef === call ? scanS.undo : null;
+    scanS = { callRef: call, sys: k.sys || '', reads: (k.reads || []).slice(), rows: (k.rows || []).map(r => Object.assign({}, r)), oldPick: Object.assign({}, k.oldPick || {}), busy: 0, gen: 1, ctrls: [], pend: null, errs: [], undo, status: '' };
+    return scanS; }
+  function scanKeep() { const S0 = scanS; if (!S0 || S0.callRef !== call) return;
+    if (S0.rows.length || S0.reads.some(x => x.stale)) call.__scan = { sys: S0.sys, rows: S0.rows.map(r => Object.assign({}, r)), reads: S0.reads.map(x => { const o = Object.assign({}, x); delete o.thumb; return o; }), oldPick: S0.oldPick };
+    else delete call.__scan;
+    lsSet(K.call, call); }
   function scanRows(text, read, V) {   // one read's answer -> review rows
-    const lines = String(text || '').split(/\n/).map(x => x.trim()).filter(x => /^[^:]{2,60}:\s*\S/.test(x)), rows = [], cap = {}, s = call.__sys, f = call.__file;
-    let mfg = null, slotHint = '';
+    const lines = String(text || '').split(/\n/).map(x => x.trim()).filter(x => /^[^:]{2,60}:\s*\S/.test(x)), rows = [], cap = {}, f = call.__file;
+    let lastSlot = '', firstSlot = '';
     lines.forEach(l => { const i = l.indexOf(':'), lab = l.slice(0, i).trim(), val = l.slice(i + 1).trim().replace(/\.$/, ''), t = V.map[scanNorm(lab)];
-      if (t && t.k === 'f') { const F = scanFieldOf(t.id); if (F && F.equip && /model|serial/i.test(F.name || '')) slotHint = slotHint || F.equip; }
-      if (t && t.k === 'cap') { cap[t.w] = val; return; } if (t && t.k === 'mfg') { mfg = { lab, val }; return; }
-      rows.push({ read: read.id, lab, val, t: t || null }); });
-    if (mfg) { const want = slotHint || 'outdoor', F = (FCTL || []).find(x => /mfg|manufact/i.test(x.name || '') && x.equip === want) || (FCTL || []).find(x => /mfg|manufact/i.test(x.name || '') && x.equip);
-      rows.push({ read: read.id, lab: mfg.lab, val: mfg.val, t: F ? { k: 'f', id: F.id, label: F.name } : null }); }
+      if (t && t.k === 'f') { const F = scanFieldOf(t.id); if (F && F.equip && /model|serial/i.test(F.name || '')) { lastSlot = F.equip; firstSlot = firstSlot || F.equip; } }
+      if (t && t.k === 'cap') { cap[t.w] = val; return; }
+      if (t && t.k === 'gen') { rows.push({ read: read.id, lab, val, gen: t.g, slotAt: lastSlot, t: null }); return; }
+      rows.push({ read: read.id, lab, val, t: t ? Object.assign({}, t) : null }); });
+    rows.forEach(r => { if (!r.gen) return; const is = (SCAN_GEN.find(x => x[1] === r.gen) || [])[2], want = r.slotAt || firstSlot || 'outdoor';   // F: each generic line to ITS unit (two units on one photo keep both)
+      const F = is ? (FCTL || []).find(x => x.equip === want && is(x)) || (r.slotAt || firstSlot ? null : (FCTL || []).find(x => x.equip && is(x))) : null;
+      r.t = F ? { k: 'f', id: F.id, label: F.name } : null; });
     if (Object.keys(cap).length) { const CF = capFieldOf(), sideW = String(cap.side || '').toLowerCase(); let side = /indoor|blower|idf|evap/.test(sideW) ? 'IDF' : /fan|odf|cond/.test(sideW) ? 'FAN' : /comp|herm/.test(sideW) ? 'HERM' : '', guessed = !side;
       const r0 = String(cap.rated || ''), dual = /^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/.exec(r0), rn = Number(scanNum(r0) || (dual ? dual[1] : ''));
       if (!side) side = dual ? 'HERM' : rn && rn < 15 ? 'FAN' : 'HERM';
       rows.push({ read: read.id, lab: 'Capacitor test', cap: { rated: r0, var: cap.var || '', volts: cap.volts || '', amps: cap.amps || '', side, dual: dual ? [dual[1], dual[2]] : null }, guessed, t: CF ? { k: 'cap', id: CF.id, label: CF.name } : null }); }
-    rows.forEach(r => { r.on = !!r.t; r.why = '';
+    rows.forEach(r => { r.on = !!r.t; r.why = ''; r.sys = scanCur();
       if (!r.t) { r.why = 'nobox'; return; }
       // a value from the FILE (pre-filled, not typed or brought in) stays ticked: the new one is shown against it ('file: ...') and the
       // different-from-file card still asks on save; a typed / brought-in value starts unticked ('was ...')
       if (r.t.k === 'f') { const F = scanFieldOf(r.t.id); const num = F && F.unit ? scanNum(r.val) : null; if (num != null) r.val = num; const cur = String(call[r.t.id] == null ? '' : call[r.t.id]).trim(), fv = String(((f && f.values) || {})[r.t.id] == null ? '' : f.values[r.t.id]).trim(); r.cur = cur;
         if (cur && cmpTrim(cur) === cmpTrim(r.val)) { r.on = false; r.why = 'same'; } else if (cur && cmpTrim(cur) === cmpTrim(fv) && !srcOf(r.t.id)) { r.why = 'file'; } else if (cur) { r.on = false; r.why = 'was'; } }
-      else if (r.t.k === 'r') { const n = scanNum(r.val); if (n != null && !/filter/i.test(r.t.c)) r.val = n; const cols = (((f && f.spec) || {})[r.t.F.id] || {}).cols || {}, cur = cols[r.t.c] == null ? '' : String(cols[r.t.c]).trim(), sk0 = (s && s.cur) || 'A', brought = !!(call.__from || {})[sk0 + ':' + r.t.F.id + '#' + r.t.c]; r.cur = cur;
+      else if (r.t.k === 'r') { const n = scanNum(r.val); if (n != null && !/filter/i.test(r.t.c)) r.val = n; const cols = (((f && f.spec) || {})[r.t.Fid] || {}).cols || {}, cur = cols[r.t.c] == null ? '' : String(cols[r.t.c]).trim(), brought = !!(call.__from || {})[scanCur() + ':' + r.t.Fid + '#' + r.t.c]; r.cur = cur;
         if (!f) { r.on = false; r.why = 'noplace'; } else if (cur && cmpTrim(cur) === cmpTrim(r.val)) { r.on = false; r.why = 'same'; } else if (cur && !brought) { r.why = 'file'; } else if (cur) { r.on = false; r.why = 'was'; } }
       else if (r.t.k === 'cap') { const cur = String(call[r.t.id] == null ? '' : call[r.t.id]).trim(); r.cur = cur; if (cur) { r.on = false; r.why = 'was'; } else if (r.guessed) { r.on = false; r.why = 'guess'; } } });
     return rows; }
-  const scanTarget = r => !r.t ? T('scan.nobox') : r.t.k === 'r' ? (r.t.F.name || r.t.F.id) + ' · ' + (RATING_HEAD[r.t.c] || r.t.c) : r.t.k === 'cap' ? (r.t.label || 'Capacitor test') : ((scanFieldOf(r.t.id) || {}).name || r.t.id);
-  const scanCapText = c => [c.rated && (c.rated + ' µF rated'), c.var && (c.var + ' %'), c.volts && (c.volts + ' V'), c.amps && (c.amps + ' A')].filter(Boolean).join(', ');
+  // 0.61.1 (no. 217 C, Task R4): a ticked row that CHANGES a unit's Model (or Serial) from the file: that unit's ratings on file that this scan
+  // did not read are offered for clearing ('from the old unit (AH-24B)'); Model changed = ticked (clear), Serial only = unticked (keep).
+  const SCAN_SLOT_COL = c => /^(IDF |Filter size)/.test(c) ? 'indoor1' : 'outdoor';   // only when the call has no record (a 0.61.0 call in progress)
+  function scanSlotOfSpec(Fid, col) { const f = call.__file || {}, sf = (f.specFrom || {})[Fid]; if (sf && sf[col]) return sf[col];
+    const F = scanFieldOf(Fid); if (F && F.equip) return F.equip;
+    try { const pc = (ONFILE.pieces || []).find(x => x.place === f.place && x.system === f.system && x.status === 'active' && x.cols && String(x.cols[col] == null ? '' : x.cols[col]).trim()); if (pc && pc.slot) return pc.slot; } catch (e) {}
+    return SCAN_SLOT_COL(col); }
+  const SCAN_CAP_COL = { HERM: 'Herm cap', FAN: 'ODF cap', IDF: 'IDF cap' };
+  function scanOld() { const S0 = scanS, f = call.__file; if (!S0 || !f || !f.spec || S0.sys !== scanCur()) return [];
+    const units = {};
+    S0.rows.forEach(r => { if (!r.on || !r.t || r.t.k !== 'f') return; const F = scanFieldOf(r.t.id); if (!F || !F.equip || !/model|serial/i.test(F.name || '')) return;
+      const fv = String(((f.values || {})[F.id]) == null ? '' : f.values[F.id]).trim(); if (!fv || cmpTrim(fv) === cmpTrim(r.val)) return;
+      const u = units[F.equip] = units[F.equip] || { model: false, old: '' }; if (/model/i.test(F.name)) { u.model = true; u.old = fv; } });
+    Object.keys(units).forEach(sl => { const u = units[sl]; if (!u.old) { const MF = (FCTL || []).find(x => x.equip === sl && /model/i.test(x.name || '')); u.old = MF ? String((f.values || {})[MF.id] || call[MF.id] || '').trim() : ''; } });
+    if (!Object.keys(units).length) return [];
+    const seen = {}; S0.rows.forEach(r => { if (r.t && r.t.k === 'r') seen[r.t.Fid + '#' + r.t.c] = 1; if (r.cap && r.on && r.t) seen[r.t.id + '#' + SCAN_CAP_COL[r.cap.side]] = 1; });
+    const out = []; Object.keys(f.spec).forEach(Fid => { const cols = (f.spec[Fid] || {}).cols || {}; Object.keys(cols).forEach(col => { const v = String(cols[col] == null ? '' : cols[col]).trim(); if (!v) return;
+      const key = Fid + '#' + col; if (seen[key]) return; const sl = scanSlotOfSpec(Fid, col), u = units[sl]; if (!u) return;
+      out.push({ key, Fid, col, v, slot: sl, old: u.old, on: key in S0.oldPick ? !!S0.oldPick[key] : u.model, unit: unitText((scanFieldOf(Fid) || {}).unit || '').trim() }); }); });
+    return out; }
+  const scanTarget = r => !r.t ? T('scan.nobox') : r.t.k === 'r' ? ((scanFieldOf(r.t.Fid) || {}).name || r.t.Fid) + ' · ' + (RATING_HEAD[r.t.c] || r.t.c) : r.t.k === 'cap' ? (r.t.label || 'Capacitor test') : ((scanFieldOf(r.t.id) || {}).name || r.t.id);
+  // R9 (Task no. 215): a dual 35/5 shows the side's own rated µF
+  const scanCapText = c => [c.rated && ((c.dual ? (c.side === 'FAN' ? c.dual[1] : c.dual[0]) + ' µF rated (' + c.rated + ')' : c.rated + ' µF rated')), c.var && (c.var + ' %'), c.volts && (c.volts + ' V'), c.amps && (c.amps + ' A')].filter(Boolean).join(', ');
   function scanSys() { return sysShow(sysLabelNow()); }
-  function closeScan() { const e = document.getElementById('proof-scan'); if (e) e.remove(); if (scanS && scanS.rec) { try { scanS.rec.stop(); } catch (e) {} } }
+  function closeScan() { const e = document.getElementById('proof-scan'); if (e) e.remove(); try { undoChip(); } catch (x) {} }   // 0.61.1 (E): the x keeps the review (and a read still running)
+  function scanDiscard() { const S0 = scanS; if (!S0) return; S0.gen++; (S0.ctrls || []).forEach(c => { try { c.abort(); } catch (e) {} }); S0.ctrls = []; if (S0.rec) { S0.recCancel = true; try { S0.rec.stop(); } catch (e) {} }
+    S0.busy = 0; S0.rows = []; S0.reads = []; S0.oldPick = {}; S0.status = ''; S0.pend = null; S0.errs = []; S0.sys = ''; scanKeep(); }
+  const scanBusy = () => !!(scanS && (scanS.busy > 0 || scanS.rec));
   function openScan() { closeScan(); try { blurNow(); closeCard(); closeFMenu(); } catch (e) {}
-    scanS = scanS && scanS.keep ? scanS : { reads: [], rows: [], busy: false, undo: null, status: '' }; scanS.keep = false;
-    const el = document.createElement('div'); el.id = 'proof-scan'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('scan.title', { sys: scanSys() }));
+    scanState();
+    const el = document.createElement('div'); el.id = 'proof-scan'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('scan.title', { sys: scanSysOf(scanS.sys || scanCur()) }));
     let kind = 'tag'; try { const k = localStorage.getItem('proofc-scan-kind'); if (k && k in SCAN_KINDS) kind = k; } catch (e) {}
     const inp = cam => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.hidden = true; if (cam) i.setAttribute('capture', 'environment'); else i.multiple = true; i.className = cam ? 'ps-cam' : 'ps-album'; return i; };
     const paint = () => {
-      const R = scanS.rows, n = R.filter(r => r.on).length, reads = scanS.reads;
-      el.innerHTML = '<div class="ps-head"><b>' + esc(T('scan.title', { sys: scanSys() })) + '</b><button type="button" data-s="close" aria-label="' + esc(T('scan.close')) + '">×</button></div>' +
+      if (!document.body.contains(el)) return;
+      if (scanS.sys && scanS.sys === scanCur()) scanRebuild();
+      const R = scanS.rows, O = scanOld(), n = R.filter(r => r.on && r.t).length + O.filter(o => o.on).length, reads = scanS.reads, busy = scanBusy(), other = scanS.sys && scanS.sys !== scanCur(), dis = busy ? ' disabled' : '';
+      const undoOn = scanS.undo && scanS.undo.until > Date.now();
+      el.innerHTML = '<div class="ps-head"><b>' + esc(T('scan.title', { sys: scanSysOf(scanS.sys || scanCur()) })) + '</b><button type="button" data-s="close" aria-label="' + esc(T('scan.close')) + '">×</button></div>' +
         '<div class="ps-kinds" role="group">' + Object.keys(SCAN_KINDS).map(k => '<button type="button" data-kind="' + k + '"' + (k === kind ? ' class="on"' : '') + '>' + esc(T('scan.kind.' + k)) + '</button>').join('') + '</div>' +
         (kind === 'other' ? '<input class="ps-hint" type="text" maxlength="120" placeholder="' + esc(T('scan.hint')) + '" value="' + esc(scanS.hint || '') + '">' : '') +
-        '<div class="ps-btns"><button type="button" data-s="cam">' + esc(T('scan.photo')) + '</button><button type="button" data-s="album">' + esc(T('scan.album')) + '</button><button type="button" data-s="speak">' + esc(scanS.rec ? T('scan.stop') : T('scan.speak')) + '</button><button type="button" data-s="paste">' + esc(T('scan.paste')) + '</button></div>' +
-        (scanS.pasteOn ? '<textarea class="ps-text" rows="4" placeholder="' + esc(T('scan.pastehint')) + '">' + esc(scanS.text || '') + '</textarea><div class="ps-btns"><button type="button" data-s="asis">' + esc(T('scan.asis')) + '</button><button type="button" data-s="tidy">' + esc(T('scan.tidy')) + '</button></div>' : '') +
-        '<div class="ps-status" role="status">' + esc(scanS.status || '') + '</div>' +
+        '<div class="ps-btns"><button type="button" data-s="cam"' + dis + '>' + esc(T('scan.photo')) + '</button><button type="button" data-s="album"' + dis + '>' + esc(T('scan.album')) + '</button><button type="button" data-s="speak"' + (busy && !scanS.rec ? ' disabled' : '') + '>' + esc(scanS.rec ? T('scan.stop') : T('scan.speak')) + '</button><button type="button" data-s="paste"' + dis + '>' + esc(T('scan.paste')) + '</button></div>' +
+        (scanS.pasteOn ? '<textarea class="ps-text" rows="4" placeholder="' + esc(T('scan.pastehint')) + '">' + esc(scanS.text || '') + '</textarea><div class="ps-btns"><button type="button" data-s="asis"' + dis + '>' + esc(T('scan.asis')) + '</button><button type="button" data-s="tidy"' + dis + '>' + esc(T('scan.tidy')) + '</button></div>' : '') +
+        '<div class="ps-status" role="status">' + esc(other ? T('scan.wrongsys', { sys: scanSysOf(scanS.sys) }) : (scanS.status || '')) + (scanS.errs && scanS.errs.length ? '<div class="ps-errs">' + scanS.errs.map(x => esc(x)).join('<br>') + '</div>' : '') + '</div>' +
+        (scanS.pend && !busy ? '<div class="ps-btns"><button type="button" data-s="retry">' + esc(T('scan.retry')) + '</button></div>' : '') +
         (reads.length ? '<div class="ps-thumbs">' + reads.filter(x => x.thumb).map(x => '<img alt="" src="' + x.thumb + '">').join('') + '</div>' : '') +
-        (R.length ? '<div class="ps-list">' + R.map((r, i) => '<div class="ps-row' + (r.on ? ' on' : '') + (r.t ? '' : ' nobox') + '" data-i="' + i + '"><button type="button" class="ps-tick" role="checkbox" aria-checked="' + r.on + '" data-tick="' + i + '"' + (r.t ? '' : ' disabled') + '>' + (r.on ? '✓' : '') + '</button>' +
+        (R.length && !other ? '<div class="ps-list">' + R.map((r, i) => '<div class="ps-row' + (r.on ? ' on' : '') + (r.t ? '' : ' nobox') + '" data-i="' + i + '"><button type="button" class="ps-tick" role="checkbox" aria-checked="' + r.on + '" data-tick="' + i + '"' + (r.t ? '' : ' disabled') + '>' + (r.on ? '✓' : '') + '</button>' +
           '<div class="ps-mid"><div class="ps-lab">' + esc(r.lab) + '</div>' + (r.cap ? '<div class="ps-val">' + esc(scanCapText(r.cap)) + '</div><div class="ps-sides">' + ['HERM', 'FAN', 'IDF'].map(sd => '<button type="button" data-side="' + i + ':' + sd + '"' + (r.cap.side === sd ? ' class="on"' : '') + '>' + sd + '</button>').join('') + '</div>'
             : '<input class="ps-val" data-val="' + i + '" value="' + esc(r.val) + '" aria-label="' + esc(r.lab) + '">') +
-          '<div class="ps-to">→ ' + esc(scanTarget(r)) + (r.why === 'was' ? ' <span class="ps-was">(' + esc(T('scan.was', { v: r.cur })) + ')</span>' : r.why === 'file' ? ' <span class="ps-was">(' + esc(T('scan.file', { v: r.cur })) + ')</span>' : r.why === 'same' ? ' <span class="ps-was">(' + esc(T('scan.same')) + ')</span>' : r.why === 'guess' ? ' <span class="ps-was">(' + esc(T('scan.guess')) + ')</span>' : r.why === 'noplace' ? ' <span class="ps-was">(' + esc(T('use.noplace')) + ')</span>' : '') + '</div></div></div>').join('') + '</div>' : '') +
-        '<div class="ps-foot">' + (scanS.undo && scanS.undo.until > Date.now() ? '<button type="button" data-s="undo">' + esc(T('scan.undo')) + '</button>' : '') + '<button type="button" data-s="cancel">' + esc(R.length ? T('scan.cancel') : T('scan.close')) + '</button>' +
-        (R.length ? '<button type="button" data-s="fill" class="ps-primary"' + (n ? '' : ' disabled') + '>' + esc(T('scan.fill', { n })) + '</button>' : '') + '</div>';
+          '<div class="ps-to">→ ' + esc(scanTarget(r)) + (r.why === 'was' ? ' <span class="ps-was">(' + esc(T('scan.was', { v: r.cur })) + ')</span>' : r.why === 'file' ? ' <span class="ps-was">(' + esc(T('scan.file', { v: r.cur })) + ')</span>' : r.why === 'same' ? ' <span class="ps-was">(' + esc(T('scan.same')) + ')</span>' : r.why === 'guess' ? ' <span class="ps-was">(' + esc(T('scan.guess')) + ')</span>' : r.why === 'noplace' ? ' <span class="ps-was">(' + esc(T('use.noplace')) + ')</span>' : '') + '</div></div></div>').join('') +
+          (O.length ? '<div class="ps-oldhead">' + esc(T('scan.oldunit', { model: O[0].old || '?' })) + '</div>' + O.map(o => '<div class="ps-row ps-old' + (o.on ? ' on' : '') + '"><button type="button" class="ps-tick" role="checkbox" aria-checked="' + o.on + '" data-old="' + esc(o.key) + '">' + (o.on ? '✓' : '') + '</button>' +
+            '<div class="ps-mid"><div class="ps-val">' + esc((RATING_HEAD[o.col] || o.col) + ' ' + o.v + (o.unit && /^-?[\d.]+$/.test(o.v) ? ' ' + o.unit : '')) + '</div><div class="ps-to">' + esc(o.on ? T('scan.clear') : T('scan.keep')) + '</div></div></div>').join('') : '') + '</div>' : '') +
+        '<div class="ps-foot">' + (undoOn ? '<button type="button" data-s="undo">' + esc(T('scan.undo')) + '</button>' : '') + '<button type="button" data-s="cancel">' + esc(R.length || busy ? T('scan.cancel') : T('scan.close')) + '</button>' +
+        (R.length && !other ? '<button type="button" data-s="fill" class="ps-primary"' + (n ? '' : ' disabled') + '>' + esc(T('scan.fill', { n })) + '</button>' : '') + '</div>';
       el.appendChild(inp(true)); el.appendChild(inp(false));
       el.querySelectorAll('input[type=file]').forEach(i => i.addEventListener('change', () => { const fs = Array.from(i.files || []); i.value = ''; scanPhotos(fs, kind); }));
       const ta = el.querySelector('.ps-text'); if (ta) ta.addEventListener('input', () => { scanS.text = ta.value; });
       const hi = el.querySelector('.ps-hint'); if (hi) hi.addEventListener('input', () => { scanS.hint = hi.value; });
-      el.querySelectorAll('input[data-val]').forEach(x => x.addEventListener('input', () => { const r = scanS.rows[Number(x.dataset.val)]; if (r) r.val = x.value; }));
+      el.querySelectorAll('input[data-val]').forEach(x => x.addEventListener('input', () => { const r = scanS.rows[Number(x.dataset.val)]; if (r) { r.val = x.value; scanKeep(); } }));
     };
     scanS.paint = paint;
-    el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation();
+    el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; e.stopPropagation();
       if (b.dataset.kind) { kind = b.dataset.kind; try { localStorage.setItem('proofc-scan-kind', kind); } catch (x) {} paint(); return; }
-      if (b.dataset.tick != null) { const r = scanS.rows[Number(b.dataset.tick)]; if (r && r.t) { r.on = !r.on; paint(); } return; }
-      if (b.dataset.side) { const [i, sd] = b.dataset.side.split(':'), r = scanS.rows[Number(i)]; if (r && r.cap) { r.cap.side = sd; if (r.why === 'guess') { r.why = ''; r.on = true; } paint(); } return; }
+      if (b.dataset.tick != null) { const r = scanS.rows[Number(b.dataset.tick)]; if (r && r.t) { r.on = !r.on; scanKeep(); paint(); } return; }
+      if (b.dataset.old != null) { const o = scanOld().find(x => x.key === b.dataset.old); if (o) { scanS.oldPick[o.key] = !o.on; scanKeep(); paint(); } return; }
+      if (b.dataset.side) { const [i, sd] = b.dataset.side.split(':'), r = scanS.rows[Number(i)]; if (r && r.cap) { r.cap.side = sd; if (r.why === 'guess') { r.why = ''; r.on = true; } scanKeep(); paint(); } return; }
       const a = b.dataset.s; if (!a) return;
-      if (a === 'close' || a === 'cancel') { scanS.rows = []; scanS.reads = []; scanS.status = ''; closeScan(); return; }
+      if (a === 'close') { closeScan(); return; }
+      if (a === 'cancel') { scanDiscard(); closeScan(); return; }
       if (a === 'cam') { el.querySelector('.ps-cam').click(); return; } if (a === 'album') { el.querySelector('.ps-album').click(); return; }
       if (a === 'paste') { scanS.pasteOn = !scanS.pasteOn; paint(); return; }
-      if (a === 'asis') { const t = String(scanS.text || '').trim(); if (!t) return; scanAdd(t, { mode: 'text' }); scanS.text = ''; scanS.pasteOn = false; paint(); return; }
-      if (a === 'tidy') { const t = String(scanS.text || '').trim(); if (!t) return; scanAi('text', { text: t }, kind, { mode: 'text' }).then(() => { scanS.text = ''; scanS.pasteOn = false; paint(); }); return; }
+      if (a === 'asis') { const t = String(scanS.text || '').trim(); if (!t || !scanStart()) return; scanAdd(t, { mode: 'text' }); scanS.text = ''; scanS.pasteOn = false; paint(); return; }
+      if (a === 'tidy') { const t = String(scanS.text || '').trim(); if (!t || !scanStart()) return; scanAi('text', { text: t }, kind, { mode: 'text' }).then(ok => { if (ok) { scanS.text = ''; scanS.pasteOn = false; } paint(); }); return; }
       if (a === 'speak') { scanSpeak(kind); return; }
+      if (a === 'retry') { scanRetry(); return; }
       if (a === 'fill') { scanFill(); paint(); return; }
       if (a === 'undo') { scanUndo(); paint(); return; } });
     document.body.appendChild(el); paint(); }
   window.EngineActions['proof-scan'] = () => openScan();
-  function scanAdd(text, meta) { const V = scanVocab(), read = Object.assign({ id: 'R' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), at: hhmm() }, meta); const rows = scanRows(text, read, V);
-    scanS.reads.push(read); scanS.rows = scanS.rows.concat(rows); scanS.status = rows.length ? T('scan.read', { n: rows.length }) : T('scan.nothing'); return rows.length; }
-  function scanAi(mode, extra, kind, meta) {
-    const url = scriptUrl(); if (!url || (typeof navigator !== 'undefined' && navigator.onLine === false)) { scanS.status = T('scan.offline'); scanS.paint && scanS.paint(); return Promise.resolve(false); }
-    const V = scanVocab(), hint = kind === 'other' ? String(scanS.hint || '').trim() : SCAN_KINDS[kind] || '';
-    const body = JSON.stringify(Object.assign({ token: TOKEN, op: 'ai', mode, labels: V.labels, hint, model: setOf('ai model'), tech: setOf('tech name') || '' }, extra));
-    const go = () => withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }).then(a => a.json()), 30000);
-    return go().catch(e => new Promise(r => setTimeout(r, 1500)).then(go)).then(d => {
-      if (!d || !d.ok) { scanS.status = (d && d.error) || T('scan.nothing'); return false; } scanAdd(d.text, Object.assign({ model: d.model }, meta)); return true; },
-      e => { scanS.status = T('scan.noanswer'); return false; }).then(x => { scanS.paint && scanS.paint(); return x; }); }
+  // 0.61.1 (E): a new read only for the review's own system (or when there is no review yet); one read at a time
+  function scanStart() { scanState(); if (scanBusy()) return false;
+    if (scanS.rows.length && scanS.sys && scanS.sys !== scanCur()) { scanS.status = T('scan.wrongsys', { sys: scanSysOf(scanS.sys) }); scanS.paint && scanS.paint(); return false; }
+    if (!scanS.rows.length) { scanS.sys = scanCur(); scanS.errs = []; } return true; }
+  function scanRebuild() { const V = scanVocab(); let n = 0; scanS.reads.forEach(rd => { if (!rd.stale) return; rd.stale = false; const rows = scanRows(rd.text, rd, V); scanS.rows = scanS.rows.concat(rows); n += rows.length; }); if (n) scanKeep(); return n; }
+  function scanAdd(text, meta) { const S0 = scanState(), read = Object.assign({ id: meta.readId || ('R' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)), at: hhmm(), text: String(text || '').slice(0, 4000), sys: S0.sys || scanCur() }, meta); delete read.readId;
+    if (!S0.sys) S0.sys = read.sys;
+    S0.reads.push(read); let n;
+    if (S0.sys !== scanCur()) { read.stale = true; n = String(text || '').split(/\n/).filter(x => /:\s*\S/.test(x)).length; S0.status = T('scan.wrongsys', { sys: scanSysOf(S0.sys) }); }   // built when the tech is back on that system
+    else { const rows = scanRows(text, read, scanVocab()); S0.rows = S0.rows.concat(rows); n = rows.length; S0.status = n ? T('scan.read', { n }) : T('scan.nothing'); }
+    scanKeep(); if (!document.getElementById('proof-scan') && n) say(T('scan.waiting', { n }), 'done', 8000);
+    return n; }
+  // 0.61.1 (A, Task R3): every read has a read id; a repeat (automatic after a network error, or Try again) sends the SAME id, so the door
+  // answers from its store and Gemini is asked once. The page waits 60 s (AbortController), then offers Try again.
+  const scanWaitMs = () => { try { const t = Number(localStorage.getItem('proofc-scan-wait')); if (t > 0) return t; } catch (e) {} return 60000; };   // the tests shorten it
+  function scanAi(mode, extra, kind, meta, again) {
+    const S0 = scanState(), url = scriptUrl(); if (!url || (typeof navigator !== 'undefined' && navigator.onLine === false)) { S0.status = T('scan.offline'); S0.paint && S0.paint(); return Promise.resolve(false); }
+    const V = scanVocab(), hint = kind === 'other' ? String(S0.hint || '').trim() : SCAN_KINDS[kind] || '', readId = (again && again.readId) || ('R' + Date.now().toString(36) + Math.random().toString(36).slice(2, 9)), gen = S0.gen;
+    const body = JSON.stringify(Object.assign({ token: TOKEN, op: 'ai', mode, labels: V.labels, hint, model: setOf('ai model'), tech: setOf('tech name') || '', readId }, extra));
+    S0.pend = null; S0.busy++; S0.paint && S0.paint();
+    const go = () => { const ac = typeof AbortController !== 'undefined' ? new AbortController() : null; if (ac) S0.ctrls.push(ac); let tm = null;
+      const p = fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, signal: ac ? ac.signal : undefined }).then(a => a.json());
+      const t = new Promise((_, no) => { tm = setTimeout(() => { if (ac) { try { ac.abort(); } catch (e) {} } no(Object.assign(new Error('time-out'), { timeout: true })); }, scanWaitMs()); });
+      return Promise.race([p, t]).finally(() => { clearTimeout(tm); S0.ctrls = S0.ctrls.filter(x => x !== ac); }); };
+    const retry = (e) => { if (e && e.timeout) throw e; if (S0.gen !== gen) throw e; return new Promise(r => setTimeout(r, 1500)).then(go); };   // a network error: once more, the SAME read id
+    return go().catch(retry).then(d => {
+      if (S0.gen !== gen || S0.callRef !== call) return false;   // E: cancelled / another call: the late answer is dropped
+      if (d && !d.ok && d.busy) { S0.pend = { mode, extra, kind, meta, readId }; S0.status = d.error || T('scan.noanswer'); return false; }
+      if (!d || !d.ok) { S0.status = (d && d.error) || T('scan.nothing'); return false; }
+      scanAdd(d.text, Object.assign({ model: d.model, readId }, meta)); return true; },
+      e => { if (S0.gen !== gen || S0.callRef !== call) return false; S0.pend = { mode, extra, kind, meta, readId }; S0.status = T('scan.noanswer'); return false; })
+      .then(x => { S0.busy = Math.max(0, S0.busy - 1); S0.paint && S0.paint(); return x; }); }
+  function scanRetry() { const S0 = scanState(), p = S0.pend; if (!p || scanBusy()) return; scanAi(p.mode, p.extra, p.kind, p.meta, { readId: p.readId }); }
+  // G (Task R8): the canvases are emptied after use (Safari keeps their memory otherwise)
   const scanShrink = file => new Promise((ok, no) => { const img = new Image(), u = URL.createObjectURL(file);
     img.onload = () => { const sc = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc)); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
       const ts = Math.min(1, 240 / Math.max(c.width, c.height)), t = document.createElement('canvas'); t.width = Math.max(1, Math.round(c.width * ts)); t.height = Math.max(1, Math.round(c.height * ts)); t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
-      ok({ data: c.toDataURL('image/jpeg', 0.8).split(',')[1], thumb: t.toDataURL('image/jpeg', 0.6) }); };
-    img.onerror = () => { URL.revokeObjectURL(u); no(new Error('A picture could not be opened.')); }; img.src = u; });
-  function scanPhotos(files, kind) { files = files.slice(0, 6); if (!files.length || scanS.busy) return; scanS.busy = true; let i = 0;
-    const next = () => { if (i >= files.length) { scanS.busy = false; scanS.paint && scanS.paint(); return; } scanS.status = T('scan.reading', { n: i + 1, m: files.length }); scanS.paint && scanS.paint();
-      scanShrink(files[i]).then(sh => scanAi('photo', { mime: 'image/jpeg', data: sh.data }, kind, { mode: 'photo', kind, thumb: sh.thumb, name: files[i].name || '' }), e => { scanS.status = e.message; }).then(() => { i++; next(); }); };
+      const out = { data: c.toDataURL('image/jpeg', 0.8).split(',')[1], thumb: t.toDataURL('image/jpeg', 0.6) }; c.width = c.height = 0; t.width = t.height = 0; window.__scanCanvases = (window.__scanCanvases || 0) + 1; ok(out); };
+    img.onerror = () => { URL.revokeObjectURL(u); no(new Error('could not be opened')); }; img.src = u; });
+  function scanPhotos(files, kind) { files = files.slice(0, 6); if (!files.length || !scanStart()) return; const S0 = scanS, gen = S0.gen; S0.busy++; S0.errs = []; let i = 0, got = 0;
+    const next = () => { if (S0.gen !== gen) return; if (i >= files.length) { S0.busy = Math.max(0, S0.busy - 1);
+        if (S0.errs.length) S0.status = T('scan.photosdone', { n: got, m: files.length }); S0.paint && S0.paint(); return; }
+      S0.status = T('scan.reading', { n: i + 1, m: files.length }); S0.paint && S0.paint(); const nm = files[i].name || ('#' + (i + 1));
+      scanShrink(files[i]).then(sh => scanAi('photo', { mime: 'image/jpeg', data: sh.data }, kind, { mode: 'photo', kind, thumb: sh.thumb, name: nm }).then(ok => { if (ok) got++; else if (S0.gen === gen) S0.errs.push(T('scan.badread', { name: nm, why: S0.status })); }),
+        e => { S0.errs.push(T('scan.badphoto', { name: nm })); }).then(() => { i++; next(); }); };   // G: each bad picture is listed, never overwritten
     next(); }
-  function scanSpeak(kind) { if (scanS.rec) { try { scanS.rec.stop(); } catch (e) {} return; }
-    if (!navigator.mediaDevices || typeof MediaRecorder === 'undefined') { scanS.status = T('scan.norec'); scanS.paint(); return; }
-    navigator.mediaDevices.getUserMedia({ audio: true }).then(st => { const ch = [], rec = new MediaRecorder(st); scanS.rec = rec;
+  function scanSpeak(kind) { const S0 = scanState(); if (S0.rec) { try { S0.rec.stop(); } catch (e) {} return; }
+    if (!scanStart()) return;
+    if (!navigator.mediaDevices || typeof MediaRecorder === 'undefined') { S0.status = T('scan.norec'); S0.paint(); return; }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(st => { const ch = [], rec = new MediaRecorder(st); S0.rec = rec; S0.recCancel = false;
       rec.ondataavailable = e => { if (e.data && e.data.size) ch.push(e.data); };
-      rec.onstop = () => { st.getTracks().forEach(t => t.stop()); scanS.rec = null; const blob = new Blob(ch, { type: rec.mimeType || 'audio/webm' }); if (!blob.size || blob.size > 4500000) { scanS.status = T('scan.nothing'); scanS.paint(); return; }
-        const fr = new FileReader(); fr.onload = () => scanAi('voice', { mime: (blob.type || 'audio/webm').split(';')[0], data: String(fr.result).split(',')[1] }, kind, { mode: 'voice' }); fr.readAsDataURL(blob); };
-      rec.start(); scanS.status = T('scan.listening'); scanS.paint(); setTimeout(() => { try { rec.state !== 'inactive' && rec.stop(); } catch (e) {} }, 120000); }, () => { scanS.status = T('scan.nomic'); scanS.paint(); }); }
+      rec.onstop = () => { st.getTracks().forEach(t => t.stop()); S0.rec = null; if (S0.recCancel) { S0.recCancel = false; S0.paint && S0.paint(); return; } const blob = new Blob(ch, { type: rec.mimeType || 'audio/webm' }); if (!blob.size || blob.size > 4500000) { S0.status = T('scan.nothing'); S0.paint(); return; }
+        S0.busy++; const fr = new FileReader(); fr.onload = () => { S0.busy = Math.max(0, S0.busy - 1); scanAi('voice', { mime: (blob.type || 'audio/webm').split(';')[0], data: String(fr.result).split(',')[1] }, kind, { mode: 'voice' }); }; fr.readAsDataURL(blob); };
+      rec.start(); S0.status = T('scan.listening'); S0.paint(); setTimeout(() => { try { rec.state !== 'inactive' && rec.stop(); } catch (e) {} }, 120000); }, () => { S0.status = T('scan.nomic'); S0.paint(); }); }
   function scanFill() {
-    const R = scanS.rows.filter(r => r.on && r.t); if (!R.length) return; const s = call.__sys, sk = (s && s.cur) || 'A', f = call.__file;
-    const snap = { sys: sk, call: {}, src: JSON.parse(JSON.stringify(call.__src || {})), from: JSON.parse(JSON.stringify(call.__from || {})), spec: f ? JSON.parse(JSON.stringify(f.spec || {})) : null, cap: JSON.parse(JSON.stringify(call.__cap || {})), until: Date.now() + 10000 };
+    const S0 = scanState(); if (S0.sys && S0.sys !== scanCur()) { S0.status = T('scan.wrongsys', { sys: scanSysOf(S0.sys) }); say(S0.status, 'warn', 5000); return; }   // E: never into another system
+    const R = S0.rows.filter(r => r.on && r.t), O = scanOld().filter(o => o.on); if (!R.length && !O.length) return; const sk = scanCur(), f = call.__file;
+    const snap = { callRef: call, sys: sk, call: {}, src: JSON.parse(JSON.stringify(call.__src || {})), from: JSON.parse(JSON.stringify(call.__from || {})), spec: f ? JSON.parse(JSON.stringify(f.spec || {})) : null, cap: JSON.parse(JSON.stringify(call.__cap || {})), until: Date.now() + undoMs() };
     call.__from = call.__from || {}; let n = 0;
-    R.forEach(r => { const rd = scanS.reads.find(x => x.id === r.read) || {}, tag = T('scan.tag.' + (rd.mode || 'photo'), { time: rd.at || hhmm() });
+    R.forEach(r => { const rd = S0.reads.find(x => x.id === r.read) || {}, tag = T('scan.tag.' + (rd.mode || 'photo'), { time: rd.at || hhmm() });
       if (r.t.k === 'f') { const id = r.t.id, v = String(r.val).trim(); if (!v) return; if (!(id in snap.call)) snap.call[id] = call[id]; call[id] = v; setSrc(id, 'history'); call.__from[sk + ':' + id] = { text: tag, v, scan: rd.mode || 'photo' }; try { refreshDiff(id); } catch (e) {} n++; return; }
-      if (r.t.k === 'r') { if (!f) return; const F = r.t.F; f.spec = f.spec || {}; const cols = Object.assign({}, ((f.spec[F.id] || {}).cols) || {}); cols[r.t.c] = String(r.val).trim(); const col = F.saveCols.find(k => cols[k]) || r.t.c;
+      if (r.t.k === 'r') { const F = scanFieldOf(r.t.Fid); if (!f || !F) return; f.spec = f.spec || {}; const cols = Object.assign({}, ((f.spec[F.id] || {}).cols) || {}); cols[r.t.c] = String(r.val).trim(); const col = F.saveCols.find(k => cols[k]) || r.t.c;
         f.spec[F.id] = { cols, v: cols[col], word: /^target/i.test(col) ? 'target' : 'rated', unit: unitText(F.unit).trim() }; delete call.__from[sk + ':' + F.id]; call.__from[sk + ':' + F.id + '#' + r.t.c] = { text: tag, v: String(r.val).trim(), rate: r.t.c, scan: rd.mode || 'photo' }; n++; return; }
       if (r.t.k === 'cap') { const id = r.t.id, c = r.cap, d = (call.__cap && call.__cap[id]) ? JSON.parse(JSON.stringify(call.__cap[id])) : capBlank(), side = c.side;
         if (d.list.indexOf(side) < 0) { d.list = capSort(d.list.concat([side])); d.sides[side] = capNewSide(d.method); }
@@ -10593,15 +10686,31 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         sd.rating = String(rated || sd.rating || '');
         if (vo && am) { sd.mode = 'live'; sd.volts = vo; sd.amps = am; sd.uf = ''; } else if (rated && isFinite(vn) && c.var !== '') { sd.mode = 'direct'; sd.uf = String(Math.round(Number(rated) * (1 + vn / 100) * 10) / 10); }
         const txt = capReport(d); if (!txt) return; if (!(id in snap.call)) snap.call[id] = call[id]; call.__cap = call.__cap || {}; call.__cap[id] = d; call[id] = txt; includeOnUse(id); call.__from[sk + ':' + id] = { text: tag, v: txt, scan: rd.mode || 'photo' }; n++; } });
+    // C: the old unit's ratings ticked to clear leave this visit (and the capacitor box's pre-picked rated µF of that side, if not tested)
+    O.forEach(o => { const sp = f && f.spec && f.spec[o.Fid]; if (!sp) return; const cols = Object.assign({}, sp.cols || {}); delete cols[o.col];
+      if (Object.keys(cols).length) { const F = scanFieldOf(o.Fid), col = ((F && F.saveCols) || Object.keys(cols)).find(k => cols[k]) || Object.keys(cols)[0]; f.spec[o.Fid] = Object.assign({}, sp, { cols, v: cols[col], word: /^target/i.test(col) ? 'target' : 'rated' }); } else delete f.spec[o.Fid];
+      delete call.__from[sk + ':' + o.Fid + '#' + o.col];
+      const side = Object.keys(SCAN_CAP_COL).find(k => SCAN_CAP_COL[k] === o.col), d = side && call.__cap && call.__cap[o.Fid], sd = d && d.sides && d.sides[side];
+      if (sd && !sd.volts && !sd.amps && !sd.uf && cmpTrim(sd.rating) === cmpTrim(o.v)) sd.rating = '';
+      n++; });
     try { runCalcs(); } catch (e) {} lsSet(K.call, call); try { refreshEd(); paintFromTags(); } catch (e) {}
-    scanS.undo = n ? snap : null; scanS.rows = []; scanS.reads = []; scanS.status = n ? T('scan.filled', { n, sys: scanSys() }) : T('scan.nothing'); say(scanS.status, n ? 'done' : '', 6000);
-    setTimeout(() => { try { if (document.getElementById('proof-scan') && scanS.paint) scanS.paint(); } catch (e) {} }, 10100); }
-  function scanUndo() { const u = scanS && scanS.undo; if (!u || u.until < Date.now()) return; const cur = (call.__sys && call.__sys.cur) || 'A';
+    S0.undo = n ? snap : null; S0.rows = []; S0.reads = []; S0.oldPick = {}; S0.sys = ''; S0.pend = null; scanKeep(); S0.status = n ? T('scan.filled', { n, sys: scanSys() }) : T('scan.nothing'); say(S0.status, n ? 'done' : '', 6000);
+    undoChip(); }
+  function scanUndo() { const u = scanS && scanS.undo; if (!u || u.until < Date.now() || u.callRef !== call) return; const cur = scanCur();
     if (u.sys !== cur) { say(T('use.switch', { sys: (call.__sys && call.__sys.labels && call.__sys.labels[u.sys]) || u.sys }), 'warn', 5000); return; }
     Object.keys(u.call).forEach(id => { const v = u.call[id]; if (v == null || v === '') delete call[id]; else call[id] = v; try { refreshDiff(id); } catch (e) {} });
     call.__src = u.src; call.__from = u.from; call.__cap = u.cap; if (u.spec && call.__file) call.__file.spec = u.spec;
-    try { runCalcs(); } catch (e) {} lsSet(K.call, call); try { refreshEd(); paintFromTags(); } catch (e) {} scanS.undo = null; scanS.status = T('use.undone'); say(T('use.undone'), 'done', 5000); }
-  window.__proofScan = { vocab: () => scanVocab(), rows: () => scanS ? scanS.rows : [], add: (t, m) => { if (!scanS) openScan(); const n = scanAdd(t, m || { mode: 'text' }); scanS.paint && scanS.paint(); return n; } };   // the tests
+    try { runCalcs(); } catch (e) {} lsSet(K.call, call); try { refreshEd(); paintFromTags(); } catch (e) {} scanS.undo = null; scanS.status = T('use.undone'); say(T('use.undone'), 'done', 5000); undoChip(); }
+  // G (Task R8): after Fill an Undo chip at the bottom of the screen stays until the Undo time is up, after the Scan sheet is closed too (the
+  // sheet has its own Undo while open). Use in this call keeps its Undo in the History page (both last 'Undo seconds').
+  let undoTick = null;
+  function undoChip() { let e = document.getElementById('proof-undo'); const u = scanS && scanS.undo && scanS.undo.callRef === call && scanS.undo.until > Date.now() ? scanS.undo : null, open = !!document.getElementById('proof-scan');
+    if (!u) { if (e) e.remove(); if (undoTick) { clearInterval(undoTick); undoTick = null; } try { if (open && scanS && scanS.paint) scanS.paint(); } catch (x) {} return; }
+    if (!undoTick) undoTick = setInterval(undoChip, 1000);
+    if (open) { if (e) e.remove(); return; }
+    if (!e) { e = document.createElement('button'); e.type = 'button'; e.id = 'proof-undo'; e.addEventListener('click', ev => { ev.stopPropagation(); scanUndo(); undoChip(); }); document.body.appendChild(e); }
+    e.textContent = T('scan.undofoot', { s: Math.max(1, Math.ceil((u.until - Date.now()) / 1000)) }); }
+  window.__proofScan = { vocab: () => scanVocab(), rows: () => scanS ? scanS.rows : [], old: () => scanOld(), state: () => scanS, add: (t, m) => { if (!document.getElementById('proof-scan')) openScan(); scanStart(); const n = scanAdd(t, m || { mode: 'text' }); scanS.paint && scanS.paint(); return n; } };   // the tests
   function openTagVisit(f) {   // 0.48.0 (PART B (6)); 0.49.0: from the line's ⋯ menu (the tag itself is not tappable)
     const P = f.place && placeById(f.place); openHistory([f.place].filter(Boolean), (P ? placeTitle(P) : f.place) + ' · ' + f.date); if (!hist) return;
     hist.mode = 'one'; hist.vid = f.vid; hist.show = histDefault(); hist.only = true; lsSet(K_HISTNAV, hist); paintHist(); }
@@ -11954,14 +12063,14 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const pieceFor = (F, col) => (F.equip ? mine.find(x => x.slot === F.equip) : null) || (F.equip ? null : mine.find(x => x.cols[col]));
     FCTL.forEach(F => { if (F.saveTab && F.saveTab !== 'Places') { delete call[F.id]; delete f.values[F.id]; delete f.records[F.id]; } });
     call.__equip = {}; mine.forEach(pc => { const t0 = String(pc.cols['Type'] || '').trim(), t = t0.toLowerCase(), l = EQUIP_TYPES[pc.slot] || [], hit = l.find(x => x.toLowerCase() === t); if (hit || t0) call.__equip[pc.slot] = hit || t0; });   /* 0.56.0 (H5): a type no longer listed still shows */   // 0.26.0 (R4): the piece's Type
-    const spec = {};
+    const spec = {}, specFrom = {};
     FCTL.forEach(F => { if (!F.prefill || F.prefill === 'no' || !F.saveTab || F.saveTab === 'Places') return;
       if (F.prefill === 'yes') { const pc = pieceFor(F, F.saveCols[0]), v = pc ? pc.cols[F.saveCols[0]] : ''; if (v) { call[F.id] = v; f.values[F.id] = v; } return; }
-      const got = {}; F.saveCols.forEach(col => { const pc = pieceFor(F, col), v = pc ? pc.cols[col] : ''; if (v) got[col] = v; });   // spec: kept beside, never in the box
+      const got = {}; F.saveCols.forEach(col => { const pc = pieceFor(F, col), v = pc ? pc.cols[col] : ''; if (v) { got[col] = v; specFrom[F.id] = specFrom[F.id] || {}; specFrom[F.id][col] = pc.slot; } });   // spec: kept beside, never in the box; 0.61.1 (no. 217 C): which piece (slot) each rating came from
       if (Object.keys(got).length) { const col = F.saveCols.find(k => got[k]); spec[F.id] = { cols: got, v: got[col], word: /^target/i.test(col) ? 'target' : 'rated', unit: unitText(F.unit).trim() }; } });   // 0.26.0 (R10): the unit from the Fields Unit column
     const pieces = {}; mine.forEach(pc => { if (pc.slot) pieces[pc.slot] = pc.id; });
     FCTL.forEach(F => { if (!F.saveTab || F.saveTab === 'Places' || !F.saveCols.length) return; const col = F.saveCols[0]; const pc = pieceFor(F, col); if (pc) f.records[F.id] = { tab: 'Equipment', id: pc.id, col, slot: pc.slot }; });
-    f.system = sid; f.pieces = pieces; f.spec = spec;
+    f.system = sid; f.pieces = pieces; f.spec = spec; f.specFrom = specFrom;
   }
   const specOf = id => ((call.__file || {}).spec || {})[id] || null;
   function paintSpec() {   // small grey 'rated 14.1 A' beside the measured box (the main app's pmi-spec); editors take their ratings inside
@@ -13110,8 +13219,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function sysBag() {   // the system on screen, taken out of the flat call
     const bag = { vals: {}, maps: {}, file: null, equip: call.__equip || null }; Object.keys(call).forEach(k => { if (k.indexOf('__') === 0 || sysShared(k)) return; bag.vals[k] = call[k]; delete call[k]; });
     SYS_MAPS.forEach(m => { const o = call[m]; if (!o || typeof o !== 'object') return; bag.maps[m] = {}; Object.keys(o).forEach(id => { if (!sysShared(id)) { bag.maps[m][id] = o[id]; delete o[id]; } }); });
-    const f = call.__file; if (f) { bag.file = { system: f.system, pieces: f.pieces || {}, spec: f.spec || {}, records: {}, values: {} };
-      ['records', 'values'].forEach(k => { const o = f[k] || {}; Object.keys(o).forEach(id => { if (!sysShared(id)) { bag.file[k][id] = o[id]; delete o[id]; } }); }); f.pieces = {}; f.spec = {}; }
+    const f = call.__file; if (f) { bag.file = { system: f.system, pieces: f.pieces || {}, spec: f.spec || {}, specFrom: f.specFrom || {}, records: {}, values: {} };
+      ['records', 'values'].forEach(k => { const o = f[k] || {}; Object.keys(o).forEach(id => { if (!sysShared(id)) { bag.file[k][id] = o[id]; delete o[id]; } }); }); f.pieces = {}; f.spec = {}; f.specFrom = {}; }
     delete call.__equip;
     const inc = callView.included || {}; bag.incl = {}; Object.keys(inc).forEach(id => { if (!sysShared(id)) { bag.incl[id] = inc[id]; delete inc[id]; } });   // 0.34.0 (B1): each system its own report choices
     bag.order = (callView.order || []).slice(); callView.order = []; return bag;   // and its own report order
@@ -13119,7 +13228,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function sysUnbag(bag) {
     Object.keys(bag.vals || {}).forEach(k => { call[k] = bag.vals[k]; });
     Object.keys(bag.maps || {}).forEach(m => { call[m] = call[m] || {}; Object.assign(call[m], bag.maps[m]); });
-    const f = call.__file; if (f && bag.file) { f.system = bag.file.system; f.pieces = bag.file.pieces || {}; f.spec = bag.file.spec || {}; f.records = Object.assign(f.records || {}, bag.file.records); f.values = Object.assign(f.values || {}, bag.file.values); }
+    const f = call.__file; if (f && bag.file) { f.system = bag.file.system; f.pieces = bag.file.pieces || {}; f.spec = bag.file.spec || {}; f.specFrom = bag.file.specFrom || {}; f.records = Object.assign(f.records || {}, bag.file.records); f.values = Object.assign(f.values || {}, bag.file.values); }
     if (bag.equip) call.__equip = bag.equip;
     if (bag.incl) { callView.included = callView.included || {}; Object.assign(callView.included, bag.incl); }   // 0.34.0 (B1)
     if (bag.order) callView.order = bag.order.slice();

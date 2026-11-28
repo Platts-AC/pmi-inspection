@@ -578,3 +578,23 @@
 - Fixtures: tools/convert-to-0610.js (S62: Header 2 5 cells, hdr.scan, Icons 'camera', Settings 'AI model'), fixtures/ai-answers.json
   (recorded FAKE answers; replace with the library's Photos values later). Tests r83 (10) + r84 (9). r28 / r29 G: 'New customer' may shrink
   since 0.59.1 (guard updated).
+
+## 0.61.1 (Prompts no. 217 stage 1: the AI fix round, Task no. 215 R1-R6, R8, R9) + test-door-14
+- Door (test-door-14): reads counted in Script properties by the Eastern day, 150 per tech AND 300 for the door (AI_DAILY_TOTAL; the tech name
+  comes from the page, so the total is the real ceiling); a read is reserved under the script lock for a moment (never during the Gemini call)
+  and given back when it fails. Each read carries a read id: the same id again = the stored answer (CacheService 'aiid-<id>', 10 min; no 2nd
+  Gemini call, not counted); a running id waits up to 25 s, else 'Still reading'. The 2nd model only after 404 / 500 / 503. book_() first
+  for op 'ai' too. authorizeAi() (run once from the editor). Prompt: Model = MODEL / CATALOG line only, never PRODUCT / P/N ('Product No.'
+  is its own line); MCA, the installed heat kit, Motor type / Blower HP rules only when the page lists those labels (0.62.0 Fields).
+- Page: read id per read; AbortController 60 s (localStorage 'proofc-scan-wait' shortens it in the tests); one automatic repeat with the
+  SAME id after a network error; a time-out = Try again (same id). The review belongs to the call (call.__scan: kept through the x and a
+  reload; Cancel discards and aborts) and to ONE system (another system: 'Switch back to System 1', no Fill; an answer that arrives on
+  another system waits until the tech is back). One read at a time (the buttons are off while one runs).
+- Old unit (C, Task R4): pre-fill records which piece each rating came from (__file.specFrom; a 0.61.0 call uses the file's pieces, then
+  IDF* / Filter size = Indoor 1, the rest = Outdoor). A ticked row that changes a unit's Model (or Serial) lists that unit's ratings on file
+  that the scan did not read: Model changed = ticked (clear from this visit), Serial only = unticked (keep). Fill removes them from __file.spec
+  (and the untested capacitor side's pre-picked rated µF); Undo puts them back. The Equipment row is not changed (New equipment on the card).
+- Pictures: a bad one is listed ('IMG_1.HEIC could not be opened ...', '2 of 3 pictures read'); canvases set to 0 x 0 after use.
+- Settings 'Undo seconds' (30; 5-120, whole) for Scan and Use in this call; after Fill an Undo chip (bottom right, 44 px) stays while the
+  Scan sheet is closed. R9: a dual 35/5 shows the side's own rated µF. Labels scan.retry / wrongsys / oldunit / clear / keep / badphoto /
+  badread / photosdone / waiting / undofoot. Test r85 (15; fails on 0.61.0); test-harness: lockBusy, noNet, onSleep, cache.remove, run().

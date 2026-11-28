@@ -1,5 +1,14 @@
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
+// test-door-14 (proof 0.61.1, Prompts no. 217, the AI fix round, Task no. 215 R1-R5): (R1) the daily reads are counted in Script properties
+// keyed by the Eastern day: 150 per tech AND 300 for the whole door (the tech name comes from the page, so the total is the real ceiling);
+// a read is reserved under the lock for a moment (never during the Gemini call) and given back when the call fails (failed reads do not
+// count). (R3) every read carries a read id: the same id again gets the stored answer (no 2nd Gemini call, not counted); while the first
+// is still running it waits up to 25 s for it. The 2nd model is tried only when the 1st answers 404 / 500 / 503 (never after a 200).
+// (R2) the prompt: Model = the MODEL / CATALOG line only, never the PRODUCT line; the product number is its own 'Product No.' line.
+// (F) the prompt gives MCA, the installed heat kit, Motor type / Blower HP when the page lists those labels (proof 0.62.0 Fields).
+// (R5) authorizeAi(): run once from the editor so Google asks for the internet permission; op 'ai' checks the sheet (book_) first like
+// every other op and never holds the save lock while Gemini reads.
 // test-door-13 (proof 0.61.0, Prompts no. 213, the AI round): op 'ai' = read a photo / a recording / typed text into 'Label: value' lines
 // (the main app's actionAi_ + aiPrompt_, copied; photo / voice / text). The key is the Script property GEMINI_KEY of THIS project (set it in
 // Project settings > Script properties; it never reaches the page). The model comes from the page's Settings 'AI model' (only the ones in
@@ -58,14 +67,14 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-13';
+var SCRIPT_VERSION = 'test-door-14';
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text'];   // test-door-11: + Report text
 var LEGACY_TAB = 'Visits (legacy)', HISTORY_MAX = 100;
 var MAX_VISIT_BODY = 80000;    // characters in one Visits save
 var MAX_AI_BODY = 7500000;     // test-door-13: an 'ai' request (a picture or a recording, base64)
-var AI_KEY_PROPERTY = 'GEMINI_KEY', AI_MODELS = ['gemini-2.5-flash', 'gemini-3.5-flash'], AI_DAILY_LIMIT = 150;
+var AI_KEY_PROPERTY = 'GEMINI_KEY', AI_MODELS = ['gemini-2.5-flash', 'gemini-3.5-flash'], AI_DAILY_LIMIT = 150, AI_DAILY_TOTAL = 300, AI_ID_KEEP = 600, AI_ID_WAIT = 25;   // test-door-14: the door's total a day; an answer kept 10 min under its read id; a repeat waits up to 25 s
 var MAX_VISIT_VALUES = 400;    // Field + rating values in one Visits save
 var CLIENT_ID_HOURS = 6;       // a repeated save (same client id) within this time = the same row, nothing new
 var CHANGE_TABS = { 'Places': 'Place Id', 'Equipment': 'Piece Id' };   // the tabs a file change may touch, and their id column
@@ -599,9 +608,9 @@ function doPost(e) {
     if (body.length > MAX_AI_BODY || (body.length > MAX_VISIT_BODY && body.indexOf('"op":"ai"') < 0)) return out_({ ok: false, error: 'too big' });   // test-door-13: an 'ai' read may be bigger (a picture)
     var b = JSON.parse(body || '{}');
     if (b.token !== TOKEN) return out_({ ok: false, error: 'bad token' });
+    book_();   // test-door-14 (R5): op 'ai' too (only checks this is the test sheet; no lock)
     if (b.op === 'ai') return out_(actionAi_(b));   // test-door-13: reads only, never the sheet
     if (body.length > MAX_VISIT_BODY) return out_({ ok: false, error: 'too big' });
-    book_();
     if (b.op === 'saveVisit') return visitsSave_(b, body);
     if (b.op === 'newSite') return newSite_(b);   // test-door-7 part 2 (proof 0.37.0): the site builder
     if (b.op === 'editSite') return editSite_(b);   // test-door-9 (proof 0.40.0): change a saved site
@@ -614,6 +623,7 @@ function doPost(e) {
 // ---------- test-door-13 (proof 0.61.0, no. 213): the AI reader (copied from the main app's script, PMI-sheet-door.gs v63) ----------
 function aiClip_(v, n) { v = String(v == null ? '' : v); return v.length > n ? v.slice(0, n) : v; }
 function aiPrompt_(mode, labels, hint) {
+  var has = function (l) { l = String(l).toLowerCase(); return labels.some(function (x) { return String(x).toLowerCase() === l; }); };   // test-door-14 (F): a rule only for the labels the page sends
   return 'You help an HVAC technician fill an inspection form. ' +
     (mode === 'photo' ? 'The image is a photo or screenshot of an equipment data plate, a gauge, a meter or a controller screen. Read it. '
       : mode === 'voice' ? 'The audio is the technician speaking readings and notes. Listen to it. '
@@ -634,9 +644,13 @@ function aiPrompt_(mode, labels, hint) {
     'When a data tag shows a PRODUCT NUMBER and also a CATALOG NUMBER or MODEL NUMBER, the Model is the catalog or model number, never the product number. ' +
     'Never end a value with a period. ' +
     // v59 reader rules
-    'When a tag shows the model more than once (a Model Number at the barcode, a Product line, a shorter Model line), give the FULL one from the barcode, Model Number or Product line (58STA090---16116), not the shorter one (58STA090-16). ' +
-    'MAX UNIT AMPS (or UNIT AMPS, MAX AMPS) and MCA / MIN CIRCUIT AMPACITY are the whole unit\'s electrical rating: leave them out. MAX FUSE (or MOCP, MAX OVERCURRENT) and MAX BREAKER: give them as Max Fuse and Max Breaker when those labels are listed, else leave them out. None of these is ever a reading or the Indoor Blower FLA Rated or Indoor Blower Amps. ' +   /* test-door-13: the container has Max fuse / Max breaker ratings */
+    // test-door-14 (R2): the v59 rule said 'or Product line' and made the reader give the PRODUCT number as the model (ICP FXM4X3600AL11E)
+    'MODEL RULE: the Model is ONLY the text after MODEL, MODEL NO., MODEL NUMBER, M/N or CATALOG NO. (when the MODEL line is printed twice, short and long, give the long MODEL line). The PRODUCT, PROD, PRODUCT NO. or P/N line is NEVER the Model: give it as Product No. when that label is listed, else leave it out (on FXM4X3600AL11E / FXM4X3600AL the Model is FXM4X3600AL). ' +
+    'MAX UNIT AMPS (or UNIT AMPS, MAX AMPS) and MCA / MIN CIRCUIT AMPACITY are the whole unit\'s electrical rating: ' + (has('MCA') ? 'give MCA / MIN CIRCUIT AMPACITY as MCA (the unit\'s own, never a heater\'s; with values for 208 V and 230 V give the 230 V one) and leave MAX UNIT AMPS out. ' : 'leave them out. ') + 'MAX FUSE (or MOCP, MAX OVERCURRENT) and MAX BREAKER: give them as Max Fuse and Max Breaker when those labels are listed, else leave them out. None of these is ever a reading or the Indoor Blower FLA Rated or Indoor Blower Amps. ' +   /* test-door-13: the container has Max fuse / Max breaker ratings */
     'A PART NO. / PART NUMBER line and the models listed in a HEAT KIT table are never the unit model: leave them out. ' +
+    (has('Heat kit') ? 'HEAT KIT (HEATER, ELECTRIC HEAT): only when the tag shows WHICH heater is installed (marked, ticked, or its own heater label): give its model as Heat kit, and its kW, MCA and MOCP as Heat kit kW, Heat kit MCA and Heat kit MOCP (the 230 V values when both are shown). A table of approved heaters with none marked is NOT an installed heat kit: leave it out. ' : '') +
+    (has('Motor type') ? 'Motor type is only PSC or ECM (ECM, X13, constant-torque or variable-speed = ECM; a motor with a run capacitor = PSC). Blower HP is the indoor blower motor HP as printed (1/2, 3/4). ' : '') +
+    'Manufactured date, Product No. and MCA go right after the Model and Serial of the unit they belong to; on a photo with two units give each unit\'s lines together, one unit after the other. ' +
     'FLA RULE (the only one): an FLA or amps line goes by its MOTOR NAME, never by the letters FLA alone: COND, CONDENSER, OUTDOOR, FAN or ODF motor = Outdoor Fan FLA Rated; BLOWER, INDOOR, EVAP or IDF MOTOR = Indoor Blower FLA Rated. COMPRESSOR RLA = Compressor RLA Rated. A bare FLA with no motor name is Outdoor Fan FLA Rated ONLY on a condenser, heat pump or package unit plate; on any other plate (furnace, air handler, coil) leave it out. ' +
     'A Model is ONLY the text printed under or after a MODEL, MODEL NO., MODEL NUMBER or M/N label. A short code printed beside a part name (for example next to the words Evaporator Coil, Coil, Blower or Heater) is NOT a model number: leave it out. ' +
     'A Target label (Target Superheat, Target Subcooling) takes ONLY a value printed with the word Target (or Design or Desired) on the screen or the tag. A line marked Actual, Measured or Calculated (for example Actual Superheat 20.7, Actual Subcooling 11.2) is the measured reading: give it with the plain label (Superheat, Subcooling, Indoor Superheat, Indoor Subcooling), never with a Target label. If a screen shows no Target line, give no Target value. ' +
@@ -644,18 +658,53 @@ function aiPrompt_(mode, labels, hint) {
     'A capacitor TEST is valid ONLY when the screen shows VOLTS above zero (with the amps and the variation after Calculate). The rated MFD and tolerance are always shown and prove nothing. A screen with volts 0.0, or with only amps, is NOT a capacitor test: do not give Capacitor Rated or Capacitor Variation from it (ignore its old variation percent); give the amps as Compressor Amps Measured or Outdoor Fan Amps Measured, judging by size (a compressor draws much more than a fan, and fans differ), and add the words "(unsure)" at the end of that line. ' +
     'If the same screenshot or the same reading appears twice, give it once. ' +
     'On a condenser tag, the line "Indoor TXV sub cooling 8 F" is Target Subcooling (8). ' +
-    'Tonnage only when the tag prints it (as tons or a size); do not decode it from the model number. Never give heater kW. ' +
+    'Tonnage only when the tag prints it (as tons or a size); do not decode it from the model number. ' + (has('Heat kit kW') ? '' : 'Never give heater kW. ') +
     'Include a line only when you can read or hear it clearly. If unsure, leave it out. Never guess or invent a value. ' +
     'When a capacitor screen also shows the VOLTS and the AMPS of the test, give them as Capacitor Volts and Capacitor Amps (numbers only). ' +
     (hint ? 'Note from the technician: ' + hint + '. ' : '');
 }
-function aiRateLimited_(who) {
+// test-door-14 (R1): the reads of the day, in Script properties keyed by the Eastern day ('ai-2026-11-28-dan' per tech, 'ai-2026-11-28-*' for
+// the door); old days are cleared. aiReserve_ takes one read under the lock (a few ms) or says why not; aiGiveBack_ returns it when the read failed.
+function aiDay_() { return now_().slice(0, 10); }
+function aiKeys_(who) { var d = aiDay_(); return { me: 'ai-' + d + '-' + (String(who || 'tech').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 30) || 'tech'), all: 'ai-' + d + '-*', day: d }; }
+function aiCount_(pr, ks, by) {
+  var me = Number(pr.getProperty(ks.me) || 0), all = Number(pr.getProperty(ks.all) || 0);
+  if (by > 0) { if (all >= AI_DAILY_TOTAL) return 'Daily limit reached for this door (' + AI_DAILY_TOTAL + ' reads).'; if (me >= AI_DAILY_LIMIT) return 'Daily limit reached (' + AI_DAILY_LIMIT + ' reads).'; }
+  pr.setProperty(ks.me, String(Math.max(0, me + by))); pr.setProperty(ks.all, String(Math.max(0, all + by))); return '';
+}
+function aiReserve_(who) {
+  var pr = PropertiesService.getScriptProperties(), ks = aiKeys_(who), lock = LockService.getScriptLock();
+  try { lock.waitLock(5000); } catch (e) { return 'busy, try again'; }
+  try {
+    try { var all = pr.getProperties(); Object.keys(all).forEach(function (q) { if (/^ai-\d{4}-\d\d-\d\d-/.test(q) && q.indexOf('ai-' + ks.day + '-') !== 0) pr.deleteProperty(q); }); } catch (e) {}
+    return aiCount_(pr, ks, 1);
+  } finally { try { lock.releaseLock(); } catch (e) {} }
+}
+function aiGiveBack_(who) {
+  var pr = PropertiesService.getScriptProperties(), ks = aiKeys_(who), lock = LockService.getScriptLock();
+  try { lock.waitLock(5000); } catch (e) { return; }
+  try { aiCount_(pr, ks, -1); } finally { try { lock.releaseLock(); } catch (e) {} }
+}
+// test-door-14 (R3): one read id = at most ONE Gemini call. 'aiid-<id>' in the cache: 'busy' while it runs, then the answer (10 min).
+function aiIdOf_(b) { var id = String(b.readId || ''); return /^[A-Za-z0-9_-]{6,60}$/.test(id) ? id : ''; }
+function aiIdClaim_(id) {   // '' = go (this call owns the id); an object = the stored answer; 'wait' = another call still runs
+  var c = CacheService.getScriptCache(), lock = LockService.getScriptLock();
+  try { lock.waitLock(5000); } catch (e) { return 'wait'; }
+  try { var v = c.get('aiid-' + id); if (v === 'busy') return 'wait'; if (v) { try { return JSON.parse(v); } catch (e) {} } c.put('aiid-' + id, 'busy', 120); return ''; }
+  finally { try { lock.releaseLock(); } catch (e) {} }
+}
+function aiIdWait_(id) {
   var c = CacheService.getScriptCache();
-  var k = 'ai-' + Utilities.formatDate(new Date(), 'America/New_York', 'yyyyMMdd').slice(0, 10) + '-' + String(who || 'key').toLowerCase();
-  var n = Number(c.get(k) || 0);
-  if (n >= AI_DAILY_LIMIT) return true;
-  c.put(k, String(n + 1), 21600);
-  return false;
+  for (var i = 0; i < AI_ID_WAIT; i++) { var v = c.get('aiid-' + id); if (v && v !== 'busy') { try { return JSON.parse(v); } catch (e) { return null; } } if (!v) return null; Utilities.sleep(1000); }
+  return null;
+}
+function aiIdDone_(id, res) { var c = CacheService.getScriptCache(); try { if (res && res.ok) c.put('aiid-' + id, JSON.stringify(res), AI_ID_KEEP); else c.remove('aiid-' + id); } catch (e) {} }
+// Run once from the editor (pick authorizeAi, then Run). One small call to Google (no key) so Apps Script asks for the 'connect to an external
+// service' permission that op 'ai' needs. A 'not found' answer is fine.
+function authorizeAi() {
+  var r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models', { muteHttpExceptions: true });
+  Logger.log('The reader may call the internet (Google answered ' + r.getResponseCode() + '). Now deploy a new version (Deploy > Manage deployments > edit > New version).');
+  return r.getResponseCode();
 }
 function actionAi_(b) {
   var key = PropertiesService.getScriptProperties().getProperty(AI_KEY_PROPERTY);
@@ -676,22 +725,36 @@ function actionAi_(b) {
     if (!data || data.length > 7000000 || !/^[A-Za-z0-9+\/=]+$/.test(data)) return { ok: false, error: 'The file is empty, too large, or damaged.' };
     parts.push({ inline_data: { mime_type: mime === 'audio/x-m4a' ? 'audio/mp4' : mime, data: data } });
   }
-  if (aiRateLimited_(b.tech || b.device || 'key')) return { ok: false, error: 'Daily limit reached (' + AI_DAILY_LIMIT + ' reads).' };
+  var who = b.tech || b.device || 'tech', id = aiIdOf_(b);
+  if (id) { var got = aiIdClaim_(id);   // test-door-14 (R3): a repeat of a read never calls Gemini again
+    if (got === 'wait') { got = aiIdWait_(id); if (!got) return { ok: false, busy: true, readId: id, error: 'Still reading. Tap Try again in a moment.' }; }
+    if (got) { got.repeat = true; return got; } }
+  var why = aiReserve_(who); if (why) { if (id) aiIdDone_(id, null); return { ok: false, error: why, limit: /limit/.test(why) }; }
+  var res = aiCall_(b, key, parts);
+  if (!res.ok) aiGiveBack_(who);   // test-door-14 (R1): a failed read does not count
+  if (id) { res.readId = id; aiIdDone_(id, res); }
+  return res;
+}
+function aiCall_(b, key, parts) {
   var want = String(b.model || ''), models = AI_MODELS.indexOf(want) >= 0 ? [want].concat(AI_MODELS.filter(function (m) { return m !== want; })) : AI_MODELS.slice();
   var lastErr = 'The AI service did not answer.';
   for (var i = 0; i < models.length; i++) {
-    var res = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + models[i] + ':generateContent', {
+    var res;
+    try { res = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + models[i] + ':generateContent', {
       method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': key }, muteHttpExceptions: true,
       payload: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { temperature: 0 } })
-    });
+    }); } catch (e) { var m = String(e && e.message || e);
+      if (/permission|authori[sz]|scope|UrlFetchApp/i.test(m)) return { ok: false, error: 'The test script may not call the internet yet. Open the script, run authorizeAi once, then deploy a new version.', setup: true };
+      return { ok: false, error: aiClip_(m, 200) }; }
     var code = res.getResponseCode(), j = null;
     try { j = JSON.parse(res.getContentText()); } catch (e) {}
-    if (code === 200 && j && j.candidates && j.candidates[0] && j.candidates[0].content) {
-      var text = (j.candidates[0].content.parts || []).map(function (p) { return p.text || ''; }).join('\n').replace(/```[a-z]*/g, '').trim();
+    if (code === 200) {   // test-door-14 (R3): a 200 is billed: never a 2nd model after it (an empty answer = nothing read)
+      var text = (j && j.candidates && j.candidates[0] && j.candidates[0].content) ? (j.candidates[0].content.parts || []).map(function (p) { return p.text || ''; }).join('\n').replace(/```[a-z]*/g, '').trim() : '';
       return { ok: true, text: aiClip_(text, 4000), model: models[i] };
     }
     lastErr = (j && j.error && j.error.message) ? aiClip_(j.error.message, 200) : 'Service error ' + code;
     if (code === 429) return { ok: false, error: 'The service is busy or over its limit. Try again in a minute.' };
+    if ([404, 500, 503].indexOf(code) < 0) return { ok: false, error: lastErr };   // test-door-14 (R3): only 'model not there / down' tries the other model
   }
   return { ok: false, error: lastErr };
 }
