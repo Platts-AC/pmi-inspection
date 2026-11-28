@@ -557,3 +557,24 @@
 - D: Settings 'Gear text step' (0.5-4 px) and 'Gear width step' (1-5, whole); outside = clamped + a note.
 - LBT(): T() under another name, for show() (its own T is the tweaks). Fixture tools/convert-to-0601.js, S61.
 - Tests: r82 (7 checks; fail on 0.60.0).
+
+## 0.61.0 (Prompts no. 213 S1 + S2: SCAN, the AI round) + test-door-13
+- The Scan button (Items 'hdr.scan', Content proof-scan, Header 2 cell 4; Theme moves to cell 5) opens #proof-scan: What is it (Data tag /
+  Job Link screen / Other + a hint, remembered), Take photo / From album (up to 6) / Speak (MediaRecorder, 2 min) / Paste text (Use as is =
+  no AI; Tidy up = mode text). A picture is shrunk to 1600 px JPEG 0.8 (+ a 240 px thumbnail). scanAi() posts op 'ai' (mode, labels, hint,
+  Settings 'AI model', tech) to the door script; 30 s + one retry; offline / no script = 'Scan needs signal'.
+- scanVocab(): the labels sent: the capacitor-test names (Capacitor Rated / Variation / Volts / Amps / Under Test), the main app's rating
+  names (Compressor RLA Rated ... Max Fuse / Max Breaker, + the Visits 'Rated ...' heads) for a spec Field that saves that column,
+  'Manufactured date', then every Field's Name / Short label / Aliases (not calculated / readonly / mfg). First match wins.
+- scanRows(): one review row per line; no box = unticked; a TYPED / brought-in value it would replace = unticked ('was ...'); a FILE value
+  (pre-filled, not typed) = ticked ('file: ...'; the different-from-file card asks on save); same = unticked; the capacitor lines of one read
+  = ONE row (side said = ticked; guessed by size (< 15 = FAN, 35/5 = HERM) = unticked until HERM / FAN / IDF is tapped); Manufactured date
+  = the mfg Field of the unit whose model / serial is on the same read (else Outdoor).
+- scanFill(): Field = the value + setSrc 'history' + __from 'photo hh:mm' (refreshDiff); rating = f.spec cols + its own tag; capacitor =
+  call.__cap side (rating; volts + amps = under load; else rated x (1 + % / 100) = direct µF) + capReport text; Undo 10 s (one snapshot).
+- test-door-13: op 'ai' before the sheet is opened (reads only); the main app's aiPrompt_ (copied) + a capacitor volts / amps line + Max Fuse
+  / Max Breaker allowed; GEMINI_KEY Script property; models gemini-2.5-flash / gemini-3.5-flash (the page's first, the other the fallback);
+  150 a day per tech; an 'ai' body up to 7.5 MB (others still 80 000). test-harness: UrlFetchApp faked (o.ai), o.props, aiCalls.
+- Fixtures: tools/convert-to-0610.js (S62: Header 2 5 cells, hdr.scan, Icons 'camera', Settings 'AI model'), fixtures/ai-answers.json
+  (recorded FAKE answers; replace with the library's Photos values later). Tests r83 (10) + r84 (9). r28 / r29 G: 'New customer' may shrink
+  since 0.59.1 (guard updated).

@@ -1045,6 +1045,23 @@ body.proof-autofill-mode > *:not(#proof-autofill){display:none !important}
 #proof-bar.pb-change-only .pb-mid .pb-chg{font-size:18px;color:inherit}
 #proof-bar .pb-dot{flex:0 0 44px;display:flex;align-items:center;justify-content:center;padding:0}
 #proof-bar .pb-dot i{display:block;width:12px;height:12px;border-radius:50%;background:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.25)}
+/* 0.61.0 (no. 213): the Scan sheet */
+#proof-scan{position:fixed;left:0;right:0;bottom:0;z-index:2147483001;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0b1220;color:#e5e7eb;border-top:2px solid #5eead4;border-radius:14px 14px 0 0;padding:12px 12px 0;font:15px system-ui,sans-serif;box-shadow:0 -8px 24px rgba(0,0,0,.5)}
+#proof-scan .ps-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}#proof-scan .ps-head b{font-size:16px}#proof-scan .ps-head button{min-width:44px;min-height:44px;font-size:22px;background:transparent;border:0;color:#94a3b8}
+#proof-scan .ps-kinds,#proof-scan .ps-btns,#proof-scan .ps-sides{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#proof-scan .ps-kinds button,#proof-scan .ps-btns button,#proof-scan .ps-sides button,#proof-scan .ps-foot button{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid #334155;background:#1f2937;color:#e5e7eb;font:600 14px system-ui,sans-serif}
+#proof-scan .ps-kinds button.on,#proof-scan .ps-sides button.on{border-color:#5eead4;background:#0f766e;color:#f0fdfa}
+#proof-scan .ps-sides button{min-height:36px;padding:4px 10px;font-size:13px}
+#proof-scan .ps-hint,#proof-scan .ps-text{width:100%;box-sizing:border-box;margin:4px 0;padding:8px;border-radius:8px;border:1px solid #334155;background:#07111f;color:#e5e7eb;font:15px system-ui,sans-serif}
+#proof-scan .ps-status{min-height:20px;margin:6px 0;color:#94a3b8;font-size:13px}
+#proof-scan .ps-thumbs{display:flex;gap:6px;overflow-x:auto;margin:4px 0}#proof-scan .ps-thumbs img{height:64px;border-radius:6px;border:1px solid #334155}
+#proof-scan .ps-row{display:flex;gap:10px;align-items:flex-start;min-height:52px;padding:8px;margin:6px 0;border-radius:10px;background:#16233a;border:1px solid #1e3a5f}
+#proof-scan .ps-row.nobox{opacity:.7}#proof-scan .ps-tick{flex:0 0 32px;width:32px;height:32px;border-radius:8px;border:2px solid #5eead4;background:transparent;color:#5eead4;font:700 18px system-ui,sans-serif}
+#proof-scan .ps-row.on .ps-tick{background:#0f766e;color:#f0fdfa}#proof-scan .ps-tick[disabled]{border-color:#475569}
+#proof-scan .ps-mid{flex:1;min-width:0}#proof-scan .ps-lab{font-size:13px;color:#94a3b8}#proof-scan input.ps-val{width:100%;box-sizing:border-box;margin:2px 0;padding:6px 8px;border-radius:8px;border:1px solid #334155;background:#07111f;color:#e5e7eb;font:600 16px system-ui,sans-serif}
+#proof-scan div.ps-val{font:600 15px system-ui,sans-serif;margin:2px 0}#proof-scan .ps-to{font-size:12px;color:#93c5fd;overflow-wrap:anywhere}#proof-scan .ps-was{color:#fbbf24}
+#proof-scan .ps-foot{position:sticky;bottom:0;display:flex;gap:8px;justify-content:flex-end;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:#0b1220;border-top:1px solid #1f2937;margin-top:6px}
+#proof-scan .ps-foot .ps-primary{background:#0f766e;border-color:#5eead4;color:#f0fdfa}#proof-scan .ps-foot button[disabled]{opacity:.5}
 /* 0.55.0 (no. 202 H1): ~small~ text in a card pattern */
 #viewport-canvas-frame .proof-hi-v small,#viewport-canvas-frame .proof-hit small{font-size:.72em;opacity:.85;margin-left:1px}
 /* 0.53.0 (no. 198 stage 2, PART M): the systems strip scrolls sideways by touch; a fade shows more on that side */
@@ -1270,6 +1287,23 @@ body.light-theme #proof-status.warn{color:#675202!important}
 body.light-theme #proof-bar .pb-mid .pb-chg{color:#47556a!important}
 body.light-theme #proof-bar .pb-mid.changed{background-color:#f7dbd2!important}
 body.light-theme #proof-bar .pb-mid.changed .pb-chg{color:#804602!important}
+body.light-theme #proof-scan{background-color:#f1f4fa!important;color:#4d5564!important;box-shadow:0 -8px 24px rgba(0,0,0,0.17)!important}
+body.light-theme #proof-scan .ps-head button{color:#47556a!important}
+body.light-theme #proof-scan .ps-kinds button,body.light-theme #proof-scan .ps-btns button,body.light-theme #proof-scan .ps-sides button,body.light-theme #proof-scan .ps-foot button{border:1px solid #bfcad9!important;background-color:#eff2f6!important;color:#4d5564!important}
+body.light-theme #proof-scan .ps-kinds button.on,body.light-theme #proof-scan .ps-sides button.on{background-color:#d4f7f5!important;color:#0d604d!important}
+body.light-theme #proof-scan .ps-hint,body.light-theme #proof-scan .ps-text{border:1px solid #bfcad9!important;background-color:#f0f5fc!important;color:#4d5564!important}
+body.light-theme #proof-scan .ps-status{color:#47556a!important}
+body.light-theme #proof-scan .ps-thumbs img{border:1px solid #bfcad9!important}
+body.light-theme #proof-scan .ps-row{background-color:#edf1f8!important;border:1px solid #bacade!important}
+body.light-theme #proof-scan .ps-tick{color:#0c5f52!important}
+body.light-theme #proof-scan .ps-row.on .ps-tick{background-color:#d4f7f5!important;color:#0d604d!important}
+body.light-theme #proof-scan .ps-tick[disabled]{border-color:#c2cad6!important}
+body.light-theme #proof-scan .ps-lab{color:#47556a!important}
+body.light-theme #proof-scan input.ps-val{border:1px solid #bfcad9!important;background-color:#f0f5fc!important;color:#4d5564!important}
+body.light-theme #proof-scan .ps-to{color:#0352ab!important}
+body.light-theme #proof-scan .ps-was{color:#6d4f02!important}
+body.light-theme #proof-scan .ps-foot{background-color:#f1f4fa!important;border-top:1px solid #becada!important}
+body.light-theme #proof-scan .ps-foot .ps-primary{background-color:#d4f7f5!important;color:#0d604d!important}
 /* 0.53.0 light theme: hand-set */
 html body.light-theme .proof-fh-bar{background:#fef3c7!important;color:#78350f!important;border-color:#d97706!important}
 html body.light-theme .proof-fh-bar button{background:#fff!important;color:#0f766e!important;border-color:#0f766e!important}
@@ -4022,7 +4056,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.60.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.61.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4032,7 +4066,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.60.1', stamp: '2026-11-28 14:37:44', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.61.0', stamp: '2026-11-28 15:10:38', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8709,7 +8743,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.60.1';
+  const PROOF_VERSION = '0.61.0';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -8728,7 +8762,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const findFillOf = p => p.proofField ? (p.proofField.find || '') : (FIND_BOX_FILL[p.proofKey] || FIND_FILL_FALLBACK[p.proofKey] || '');
   const TYPES = { button: 1, text: 1, logo: 1, badge: 1, picture: 1 };   // picture: 0.50.0 (no. 195, PART B)
   const TOOL_ACTIONS = { 'reload-layout': 1, 'proof-save-tweaks': 1, 'proof-clear-tweaks': 1, 'proof-profile': 1, 'toggle-tray': 1, 'proof-adjust': 1, 'refresh-page': 1 };
-  const ACTIONS = Object.assign({ 'toggle-theme': 1, 'ph-minus': 1,   /* 0.54.0 (D, Q5): 'hist-copy' removed (copy from the Report page) */ 'ph-plus': 1, /* 0.51.0 */ /* 0.50.0 (PARTS E, L) */ 'proof-badge': 1, 'proof-find': 1, 'proof-cancel': 1, 'toggle-inspector': 1, 'toggle-live': 1, 'new-call': 1, 'reveal-hidden': 1, 'start-new-customer': 1, 'save-new-customer': 1, 'open-call-type': 1, 'call-type-back': 1, 'condo-back': 1, 'history-back': 1, 'open-history': 1, 'site-back': 1, 'save-site': 1, 'use-location': 1, 'location-menu': 1, 'near-me': 1, 'copy-report': 1, 'open-followups': 1 },   /* 0.29.0: open-followups */ TOOL_ACTIONS);   // C2b: copy-report   // 0.14.1: call-type-back   // C1b: open-call-type   // C1a: Blueprint P8 (Stage C)
+  const ACTIONS = Object.assign({ 'proof-scan': 1, /* 0.61.0 */ 'toggle-theme': 1, 'ph-minus': 1,   /* 0.54.0 (D, Q5): 'hist-copy' removed (copy from the Report page) */ 'ph-plus': 1, /* 0.51.0 */ /* 0.50.0 (PARTS E, L) */ 'proof-badge': 1, 'proof-find': 1, 'proof-cancel': 1, 'toggle-inspector': 1, 'toggle-live': 1, 'new-call': 1, 'reveal-hidden': 1, 'start-new-customer': 1, 'save-new-customer': 1, 'open-call-type': 1, 'call-type-back': 1, 'condo-back': 1, 'history-back': 1, 'open-history': 1, 'site-back': 1, 'save-site': 1, 'use-location': 1, 'location-menu': 1, 'near-me': 1, 'copy-report': 1, 'open-followups': 1 },   /* 0.29.0: open-followups */ TOOL_ACTIONS);   // C2b: copy-report   // 0.14.1: call-type-back   // C1b: open-call-type   // C1a: Blueprint P8 (Stage C)
   const tplName = x => { const t = String(x == null ? '' : x).trim(); return /^pm$/i.test(t) ? 'PMI' : t; };   // 0.53.0 (no. 198 stage 2, PART N): the template PM is called PMI now; an old 'PM' (phone, old rows) reads as PMI
   const TPL_NAME = /^[A-Za-z0-9][A-Za-z0-9 _.-]{0,29}$/, TPL_ACTION = /^set-template:([A-Za-z0-9][A-Za-z0-9 _.-]{0,29})?$/;   // round B2: set-template:<name> (set-template: alone = no template)
   // What a tweak can change (DESIGN.md). Each rule turns a value into its normal text form, or returns an error.
@@ -8791,6 +8825,21 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'hist.v.readings': ['Readings', 'History visit: view chip'],
     'hist.v.report': ['Report', 'History visit: view chip'],
     'hist.v.all': ['Everything', 'History visit: view chip'],
+    'scan.title': ['Scan into this call ({sys})', 'Scan: the title ({sys} = the system the values go to)'],
+    'scan.kind.tag': ['Data tag', 'Scan: what is it'], 'scan.kind.joblink': ['Job Link screen', 'Scan: what is it'], 'scan.kind.other': ['Other', 'Scan: what is it'],
+    'scan.hint': ['What is in the photo?', 'Scan: Other (a hint for the reader)'],
+    'scan.photo': ['Take photo', 'Scan: button'], 'scan.album': ['From album', 'Scan: button (up to 6)'], 'scan.speak': ['Speak', 'Scan: button'], 'scan.stop': ['Stop', 'Scan: recording'],
+    'scan.paste': ['Paste text', 'Scan: button'], 'scan.pastehint': ['Label: value, one per line (or loose text, then Tidy up)', 'Scan: the text box'],
+    'scan.asis': ['Use as is', 'Scan: read the Label: value lines without the AI'], 'scan.tidy': ['Tidy up', 'Scan: the AI turns loose text into lines'],
+    'scan.reading': ['Reading {n} of {m}…', 'Scan: while reading'], 'scan.listening': ['Listening… say the readings, then tap Stop.', 'Scan: recording'],
+    'scan.read': ['{n} lines read. Check them, then tap Fill.', 'Scan: after a read'], 'scan.nothing': ['Nothing could be read. Try a clearer photo.', 'Scan: nothing read'],
+    'scan.offline': ['Scan needs signal (and the script address in Settings).', 'Scan: offline'], 'scan.noanswer': ['The reader did not answer. Try again.', 'Scan: time-out'],
+    'scan.norec': ['This browser cannot record. Use Paste text.', 'Scan: no recorder'], 'scan.nomic': ['The microphone is not allowed.', 'Scan: no microphone'],
+    'scan.nobox': ['no box on this sheet', 'Scan review: a line the sheet has no box for'], 'scan.was': ['was {v}', 'Scan review: the value it would replace'],
+    'scan.same': ['already the same', 'Scan review: the box already holds it'], 'scan.file': ['file: {v}', 'Scan review: the value on file it would replace (the different-from-file card asks on save)'], 'scan.guess': ['side guessed: tap HERM / FAN / IDF', 'Scan review: a capacitor side the reader did not say'],
+    'scan.fill': ['Fill {n}', 'Scan: the button'], 'scan.cancel': ['Cancel', 'Scan: the button'], 'scan.close': ['Close', 'Scan: the button'], 'scan.undo': ['Undo', 'Scan: after Fill (10 s)'],
+    'scan.filled': ['Filled {n} into {sys}.', 'Scan: after Fill'],
+    'scan.tag.photo': ['photo {time}', 'Scan: the tag under a filled box'], 'scan.tag.voice': ['voice {time}', 'Scan: the tag under a filled box'], 'scan.tag.text': ['text {time}', 'Scan: the tag under a filled box'],
     'hist.g.job': ['Job', 'History Everything: group heading'],
     'hist.g.place': ['Customer and place', 'History Everything: group heading'],
     'hist.g.equip': ['Equipment', 'History Everything: group heading'],
@@ -9114,10 +9163,10 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // ---------- 0.22.3 (Prompts no. 151): the 'Settings' tab (columns Setting, Value), read like Sites / Call types ----------
   // Customer required: no / remind (start value: blank or missing) / yes
   let SETTINGS = {};
-  const SETTING_VALUES = { 'history default view': '*', 'source tag pattern': '*', 'gear text step': '*', 'gear width step': '*', 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
+  const SETTING_VALUES = { 'ai model': ['gemini-2.5-flash', 'gemini-3.5-flash'], 'history default view': '*', 'source tag pattern': '*', 'gear text step': '*', 'gear width step': '*', 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
     'script url': '*', 'save chip': '*', 'tech name': '*', 'location at save': ['only when i used gps on the call', 'silent read at save if i did not use gps', 'off'], 'reveal chip': ['on', 'off'],
     'section gear': ['on', 'off'], 'placeholder lightness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'placeholder boldness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'system label': '*', 'compare equipment columns': '*', 'area temp compare tolerance': '*', 'report bullet': '*', 'report section style': ['upper', 'as typed'], 'report empty text': '*', 'capacitor in range word': '*', 'capacitor default method': ['live', 'under load', 'bench', 'bench test'], 'capacitor default tolerance': '*', 'capacitor tolerances': '*', 'capacitor report details': ['yes', 'no'], 'filter default size': '*', 'filter widths': '*', 'filter thicknesses': '*', 'outdoor types': '*', 'indoor 1 types': '*', 'indoor 2 types': '*',   /* 0.56.0 (no. 202 H3, H5, H9, H10) */ 'find card main': '*', 'find card lines': '*', 'history card lines': '*' };   // 0.51.0 (no. 195 stage 3, PARTS G, I, K)   // 0.47.0 (no. 192, CARRY 45 (2)): Reveal chip   // 0.38.0 (C7e): Location at save   // '*' = free text, kept as typed (C7b, 0.25.0)   // Debug boxes: 0.22.4; Report format: 0.24.0 (C7a)
-  const SETTING_START = { 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '' };
+  const SETTING_START = { 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '' };
   // 0.56.0 (no. 202 H9, H10, H5): checks for the free-text settings (a bad value = a footer note + the built-in value)
   const numList = t => String(t).split(',').map(x => x.trim()).filter(Boolean);
   const SETTING_CHECK = {
@@ -10410,6 +10459,149 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     Object.keys(histUndo.before).forEach(id => { const v = histUndo.before[id]; if (v == null || v === '') delete call[id]; else call[id] = v; setSrc(id, histUndo.src[id] || ''); try { refreshDiff(id); } catch (e) {} });
     if (histUndo.spec && call.__file) call.__file.spec = histUndo.spec;
     call.__from = histUndo.from; try { runCalcs(); } catch (e) {} lsSet(K.call, call); say(T('use.undone'), 'done', 5000); histUndo = null; paintHist(); }
+  // ---------- 0.61.0 (Prompts no. 213, the AI round): SCAN. A data tag or a Fieldpiece Job Link screen (photo / album), speech or typed text ->
+  // the door script's 'ai' op (test-door-13: Gemini; the key in its Script properties) -> 'Label: value' lines -> a REVIEW (a tick per line,
+  // the target box, the value can be edited; a line that would replace a value, one with no box and a guessed capacitor side start unticked)
+  // -> Fill: the ticked lines go into the call's boxes with a tag ('photo 14:53') and an Undo, like values brought in with Use in this call.
+  // Nothing is written without Fill. Model / serial go in like typed ones (the different-from-file card still asks); data-tag ratings go
+  // beside their box (spec), never in it; a capacitor screen fills the capacitor test (its side: HERM / FAN / IDF). The labels sent come from
+  // the sheet: every Field's Name / Short label / Aliases (not calculated ones) + the rating and capacitor names.
+  const SCAN_RATES = [['Compressor RLA Rated', 'RLA'], ['Compressor LRA Rated', 'LRA'], ['Outdoor Fan FLA Rated', 'ODF FLA'], ['Indoor Blower FLA Rated', 'IDF FLA'], ['Herm Capacitor Rated', 'Herm cap'], ['Outdoor Fan Capacitor Rated', 'ODF cap'],
+    ['Indoor Fan Capacitor Rated', 'IDF cap'], ['Target Subcooling', 'Target SC'], ['Rated filter size', 'Filter size'], ['Outdoor Fan HP Rated', 'ODF HP'], ['Max Fuse', 'Max fuse'], ['Max Breaker', 'Max breaker']];
+  const SCAN_CAP = [['Capacitor Rated', 'rated'], ['Capacitor Variation', 'var'], ['Capacitor Volts', 'volts'], ['Capacitor Amps', 'amps'], ['Capacitor Under Test', 'side']];
+  const SCAN_KINDS = { tag: 'This is an equipment data tag or nameplate: model, serial, RLA, FLA, capacitor, refrigerant, charge.', joblink: 'This is a screenshot of the Fieldpiece Job Link app: capacitor under load, refrigerant side, air side (dry bulb, wet bulb), electrical or refrigerant diagnostics.', other: '' };
+  const scanNorm = t => String(t == null ? '' : t).toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+  const capFieldOf = () => { let id = ''; try { eachCell(engineState, p => { if (!id && p.proofField && edOf(p) === 'capacitor') id = p.proofField.id; }); } catch (e) {} return id ? (FCTL || []).find(F => F.id === id) || { id, name: 'Capacitor test', unit: '' } : null; };
+  function scanVocab() {   // label -> target: { k: 'f', id } | { k: 'r', c, F } | { k: 'cap', w } | { k: 'mfg' }
+    const map = {}, labels = [], add = (l, t, show) => { const k = scanNorm(l); if (!k || k in map) return; map[k] = Object.assign({ label: l }, t); if (show) labels.push(l); };
+    const skip = F => F.kind === 'calculated' || F.kind === 'readonly' || /mfg|manufact/i.test(F.name || '') || /^report text$/i.test(F.visitsCol || '');
+    // the capacitor-test, rating and date names first (they win over a Field of the same name, e.g. 'Capacitor volts', 'Max fuse')
+    if (capFieldOf()) SCAN_CAP.forEach(([l, w]) => add(l, { k: 'cap', w }, true));
+    SCAN_RATES.forEach(([l, c]) => { const F = (FCTL || []).find(x => x.prefill === 'spec' && (x.saveCols || []).indexOf(c) >= 0); if (!F) return; add(l, { k: 'r', c, F }, true); if (RATING_HEAD[c]) add(RATING_HEAD[c], { k: 'r', c, F }, false); });
+    if ((FCTL || []).some(F => /mfg|manufact/i.test(F.name || '') && F.equip)) add('Manufactured date', { k: 'mfg' }, true);
+    (FCTL || []).forEach(F => { if (skip(F)) return; add(F.name, { k: 'f', id: F.id }, true); [F.short].concat(String(F.aliases || '').split(/[,;]/)).forEach(a => { a = String(a || '').trim(); if (a) add(a, { k: 'f', id: F.id }, true); }); });
+    return { map, labels }; }
+  const scanFieldOf = id => (FCTL || []).find(F => F.id === id) || null;
+  const scanNum = v => { const m = /^\s*(-?\d+(?:[.,]\d+)?)\s*[a-z°%µ/ ]*$/i.exec(String(v)); return m ? m[1].replace(',', '.') : null; };
+  let scanS = null;   // { reads: [{ id, mode, kind, thumb, at }], rows: [...], busy, undo }
+  function scanRows(text, read, V) {   // one read's answer -> review rows
+    const lines = String(text || '').split(/\n/).map(x => x.trim()).filter(x => /^[^:]{2,60}:\s*\S/.test(x)), rows = [], cap = {}, s = call.__sys, f = call.__file;
+    let mfg = null, slotHint = '';
+    lines.forEach(l => { const i = l.indexOf(':'), lab = l.slice(0, i).trim(), val = l.slice(i + 1).trim().replace(/\.$/, ''), t = V.map[scanNorm(lab)];
+      if (t && t.k === 'f') { const F = scanFieldOf(t.id); if (F && F.equip && /model|serial/i.test(F.name || '')) slotHint = slotHint || F.equip; }
+      if (t && t.k === 'cap') { cap[t.w] = val; return; } if (t && t.k === 'mfg') { mfg = { lab, val }; return; }
+      rows.push({ read: read.id, lab, val, t: t || null }); });
+    if (mfg) { const want = slotHint || 'outdoor', F = (FCTL || []).find(x => /mfg|manufact/i.test(x.name || '') && x.equip === want) || (FCTL || []).find(x => /mfg|manufact/i.test(x.name || '') && x.equip);
+      rows.push({ read: read.id, lab: mfg.lab, val: mfg.val, t: F ? { k: 'f', id: F.id, label: F.name } : null }); }
+    if (Object.keys(cap).length) { const CF = capFieldOf(), sideW = String(cap.side || '').toLowerCase(); let side = /indoor|blower|idf|evap/.test(sideW) ? 'IDF' : /fan|odf|cond/.test(sideW) ? 'FAN' : /comp|herm/.test(sideW) ? 'HERM' : '', guessed = !side;
+      const r0 = String(cap.rated || ''), dual = /^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/.exec(r0), rn = Number(scanNum(r0) || (dual ? dual[1] : ''));
+      if (!side) side = dual ? 'HERM' : rn && rn < 15 ? 'FAN' : 'HERM';
+      rows.push({ read: read.id, lab: 'Capacitor test', cap: { rated: r0, var: cap.var || '', volts: cap.volts || '', amps: cap.amps || '', side, dual: dual ? [dual[1], dual[2]] : null }, guessed, t: CF ? { k: 'cap', id: CF.id, label: CF.name } : null }); }
+    rows.forEach(r => { r.on = !!r.t; r.why = '';
+      if (!r.t) { r.why = 'nobox'; return; }
+      // a value from the FILE (pre-filled, not typed or brought in) stays ticked: the new one is shown against it ('file: ...') and the
+      // different-from-file card still asks on save; a typed / brought-in value starts unticked ('was ...')
+      if (r.t.k === 'f') { const F = scanFieldOf(r.t.id); const num = F && F.unit ? scanNum(r.val) : null; if (num != null) r.val = num; const cur = String(call[r.t.id] == null ? '' : call[r.t.id]).trim(), fv = String(((f && f.values) || {})[r.t.id] == null ? '' : f.values[r.t.id]).trim(); r.cur = cur;
+        if (cur && cmpTrim(cur) === cmpTrim(r.val)) { r.on = false; r.why = 'same'; } else if (cur && cmpTrim(cur) === cmpTrim(fv) && !srcOf(r.t.id)) { r.why = 'file'; } else if (cur) { r.on = false; r.why = 'was'; } }
+      else if (r.t.k === 'r') { const n = scanNum(r.val); if (n != null && !/filter/i.test(r.t.c)) r.val = n; const cols = (((f && f.spec) || {})[r.t.F.id] || {}).cols || {}, cur = cols[r.t.c] == null ? '' : String(cols[r.t.c]).trim(), sk0 = (s && s.cur) || 'A', brought = !!(call.__from || {})[sk0 + ':' + r.t.F.id + '#' + r.t.c]; r.cur = cur;
+        if (!f) { r.on = false; r.why = 'noplace'; } else if (cur && cmpTrim(cur) === cmpTrim(r.val)) { r.on = false; r.why = 'same'; } else if (cur && !brought) { r.why = 'file'; } else if (cur) { r.on = false; r.why = 'was'; } }
+      else if (r.t.k === 'cap') { const cur = String(call[r.t.id] == null ? '' : call[r.t.id]).trim(); r.cur = cur; if (cur) { r.on = false; r.why = 'was'; } else if (r.guessed) { r.on = false; r.why = 'guess'; } } });
+    return rows; }
+  const scanTarget = r => !r.t ? T('scan.nobox') : r.t.k === 'r' ? (r.t.F.name || r.t.F.id) + ' · ' + (RATING_HEAD[r.t.c] || r.t.c) : r.t.k === 'cap' ? (r.t.label || 'Capacitor test') : ((scanFieldOf(r.t.id) || {}).name || r.t.id);
+  const scanCapText = c => [c.rated && (c.rated + ' µF rated'), c.var && (c.var + ' %'), c.volts && (c.volts + ' V'), c.amps && (c.amps + ' A')].filter(Boolean).join(', ');
+  function scanSys() { return sysShow(sysLabelNow()); }
+  function closeScan() { const e = document.getElementById('proof-scan'); if (e) e.remove(); if (scanS && scanS.rec) { try { scanS.rec.stop(); } catch (e) {} } }
+  function openScan() { closeScan(); try { blurNow(); closeCard(); closeFMenu(); } catch (e) {}
+    scanS = scanS && scanS.keep ? scanS : { reads: [], rows: [], busy: false, undo: null, status: '' }; scanS.keep = false;
+    const el = document.createElement('div'); el.id = 'proof-scan'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('scan.title', { sys: scanSys() }));
+    let kind = 'tag'; try { const k = localStorage.getItem('proofc-scan-kind'); if (k && k in SCAN_KINDS) kind = k; } catch (e) {}
+    const inp = cam => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.hidden = true; if (cam) i.setAttribute('capture', 'environment'); else i.multiple = true; i.className = cam ? 'ps-cam' : 'ps-album'; return i; };
+    const paint = () => {
+      const R = scanS.rows, n = R.filter(r => r.on).length, reads = scanS.reads;
+      el.innerHTML = '<div class="ps-head"><b>' + esc(T('scan.title', { sys: scanSys() })) + '</b><button type="button" data-s="close" aria-label="' + esc(T('scan.close')) + '">×</button></div>' +
+        '<div class="ps-kinds" role="group">' + Object.keys(SCAN_KINDS).map(k => '<button type="button" data-kind="' + k + '"' + (k === kind ? ' class="on"' : '') + '>' + esc(T('scan.kind.' + k)) + '</button>').join('') + '</div>' +
+        (kind === 'other' ? '<input class="ps-hint" type="text" maxlength="120" placeholder="' + esc(T('scan.hint')) + '" value="' + esc(scanS.hint || '') + '">' : '') +
+        '<div class="ps-btns"><button type="button" data-s="cam">' + esc(T('scan.photo')) + '</button><button type="button" data-s="album">' + esc(T('scan.album')) + '</button><button type="button" data-s="speak">' + esc(scanS.rec ? T('scan.stop') : T('scan.speak')) + '</button><button type="button" data-s="paste">' + esc(T('scan.paste')) + '</button></div>' +
+        (scanS.pasteOn ? '<textarea class="ps-text" rows="4" placeholder="' + esc(T('scan.pastehint')) + '">' + esc(scanS.text || '') + '</textarea><div class="ps-btns"><button type="button" data-s="asis">' + esc(T('scan.asis')) + '</button><button type="button" data-s="tidy">' + esc(T('scan.tidy')) + '</button></div>' : '') +
+        '<div class="ps-status" role="status">' + esc(scanS.status || '') + '</div>' +
+        (reads.length ? '<div class="ps-thumbs">' + reads.filter(x => x.thumb).map(x => '<img alt="" src="' + x.thumb + '">').join('') + '</div>' : '') +
+        (R.length ? '<div class="ps-list">' + R.map((r, i) => '<div class="ps-row' + (r.on ? ' on' : '') + (r.t ? '' : ' nobox') + '" data-i="' + i + '"><button type="button" class="ps-tick" role="checkbox" aria-checked="' + r.on + '" data-tick="' + i + '"' + (r.t ? '' : ' disabled') + '>' + (r.on ? '✓' : '') + '</button>' +
+          '<div class="ps-mid"><div class="ps-lab">' + esc(r.lab) + '</div>' + (r.cap ? '<div class="ps-val">' + esc(scanCapText(r.cap)) + '</div><div class="ps-sides">' + ['HERM', 'FAN', 'IDF'].map(sd => '<button type="button" data-side="' + i + ':' + sd + '"' + (r.cap.side === sd ? ' class="on"' : '') + '>' + sd + '</button>').join('') + '</div>'
+            : '<input class="ps-val" data-val="' + i + '" value="' + esc(r.val) + '" aria-label="' + esc(r.lab) + '">') +
+          '<div class="ps-to">→ ' + esc(scanTarget(r)) + (r.why === 'was' ? ' <span class="ps-was">(' + esc(T('scan.was', { v: r.cur })) + ')</span>' : r.why === 'file' ? ' <span class="ps-was">(' + esc(T('scan.file', { v: r.cur })) + ')</span>' : r.why === 'same' ? ' <span class="ps-was">(' + esc(T('scan.same')) + ')</span>' : r.why === 'guess' ? ' <span class="ps-was">(' + esc(T('scan.guess')) + ')</span>' : r.why === 'noplace' ? ' <span class="ps-was">(' + esc(T('use.noplace')) + ')</span>' : '') + '</div></div></div>').join('') + '</div>' : '') +
+        '<div class="ps-foot">' + (scanS.undo && scanS.undo.until > Date.now() ? '<button type="button" data-s="undo">' + esc(T('scan.undo')) + '</button>' : '') + '<button type="button" data-s="cancel">' + esc(R.length ? T('scan.cancel') : T('scan.close')) + '</button>' +
+        (R.length ? '<button type="button" data-s="fill" class="ps-primary"' + (n ? '' : ' disabled') + '>' + esc(T('scan.fill', { n })) + '</button>' : '') + '</div>';
+      el.appendChild(inp(true)); el.appendChild(inp(false));
+      el.querySelectorAll('input[type=file]').forEach(i => i.addEventListener('change', () => { const fs = Array.from(i.files || []); i.value = ''; scanPhotos(fs, kind); }));
+      const ta = el.querySelector('.ps-text'); if (ta) ta.addEventListener('input', () => { scanS.text = ta.value; });
+      const hi = el.querySelector('.ps-hint'); if (hi) hi.addEventListener('input', () => { scanS.hint = hi.value; });
+      el.querySelectorAll('input[data-val]').forEach(x => x.addEventListener('input', () => { const r = scanS.rows[Number(x.dataset.val)]; if (r) r.val = x.value; }));
+    };
+    scanS.paint = paint;
+    el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation();
+      if (b.dataset.kind) { kind = b.dataset.kind; try { localStorage.setItem('proofc-scan-kind', kind); } catch (x) {} paint(); return; }
+      if (b.dataset.tick != null) { const r = scanS.rows[Number(b.dataset.tick)]; if (r && r.t) { r.on = !r.on; paint(); } return; }
+      if (b.dataset.side) { const [i, sd] = b.dataset.side.split(':'), r = scanS.rows[Number(i)]; if (r && r.cap) { r.cap.side = sd; if (r.why === 'guess') { r.why = ''; r.on = true; } paint(); } return; }
+      const a = b.dataset.s; if (!a) return;
+      if (a === 'close' || a === 'cancel') { scanS.rows = []; scanS.reads = []; scanS.status = ''; closeScan(); return; }
+      if (a === 'cam') { el.querySelector('.ps-cam').click(); return; } if (a === 'album') { el.querySelector('.ps-album').click(); return; }
+      if (a === 'paste') { scanS.pasteOn = !scanS.pasteOn; paint(); return; }
+      if (a === 'asis') { const t = String(scanS.text || '').trim(); if (!t) return; scanAdd(t, { mode: 'text' }); scanS.text = ''; scanS.pasteOn = false; paint(); return; }
+      if (a === 'tidy') { const t = String(scanS.text || '').trim(); if (!t) return; scanAi('text', { text: t }, kind, { mode: 'text' }).then(() => { scanS.text = ''; scanS.pasteOn = false; paint(); }); return; }
+      if (a === 'speak') { scanSpeak(kind); return; }
+      if (a === 'fill') { scanFill(); paint(); return; }
+      if (a === 'undo') { scanUndo(); paint(); return; } });
+    document.body.appendChild(el); paint(); }
+  window.EngineActions['proof-scan'] = () => openScan();
+  function scanAdd(text, meta) { const V = scanVocab(), read = Object.assign({ id: 'R' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), at: hhmm() }, meta); const rows = scanRows(text, read, V);
+    scanS.reads.push(read); scanS.rows = scanS.rows.concat(rows); scanS.status = rows.length ? T('scan.read', { n: rows.length }) : T('scan.nothing'); return rows.length; }
+  function scanAi(mode, extra, kind, meta) {
+    const url = scriptUrl(); if (!url || (typeof navigator !== 'undefined' && navigator.onLine === false)) { scanS.status = T('scan.offline'); scanS.paint && scanS.paint(); return Promise.resolve(false); }
+    const V = scanVocab(), hint = kind === 'other' ? String(scanS.hint || '').trim() : SCAN_KINDS[kind] || '';
+    const body = JSON.stringify(Object.assign({ token: TOKEN, op: 'ai', mode, labels: V.labels, hint, model: setOf('ai model'), tech: setOf('tech name') || '' }, extra));
+    const go = () => withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }).then(a => a.json()), 30000);
+    return go().catch(e => new Promise(r => setTimeout(r, 1500)).then(go)).then(d => {
+      if (!d || !d.ok) { scanS.status = (d && d.error) || T('scan.nothing'); return false; } scanAdd(d.text, Object.assign({ model: d.model }, meta)); return true; },
+      e => { scanS.status = T('scan.noanswer'); return false; }).then(x => { scanS.paint && scanS.paint(); return x; }); }
+  const scanShrink = file => new Promise((ok, no) => { const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => { const sc = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc)); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      const ts = Math.min(1, 240 / Math.max(c.width, c.height)), t = document.createElement('canvas'); t.width = Math.max(1, Math.round(c.width * ts)); t.height = Math.max(1, Math.round(c.height * ts)); t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
+      ok({ data: c.toDataURL('image/jpeg', 0.8).split(',')[1], thumb: t.toDataURL('image/jpeg', 0.6) }); };
+    img.onerror = () => { URL.revokeObjectURL(u); no(new Error('A picture could not be opened.')); }; img.src = u; });
+  function scanPhotos(files, kind) { files = files.slice(0, 6); if (!files.length || scanS.busy) return; scanS.busy = true; let i = 0;
+    const next = () => { if (i >= files.length) { scanS.busy = false; scanS.paint && scanS.paint(); return; } scanS.status = T('scan.reading', { n: i + 1, m: files.length }); scanS.paint && scanS.paint();
+      scanShrink(files[i]).then(sh => scanAi('photo', { mime: 'image/jpeg', data: sh.data }, kind, { mode: 'photo', kind, thumb: sh.thumb, name: files[i].name || '' }), e => { scanS.status = e.message; }).then(() => { i++; next(); }); };
+    next(); }
+  function scanSpeak(kind) { if (scanS.rec) { try { scanS.rec.stop(); } catch (e) {} return; }
+    if (!navigator.mediaDevices || typeof MediaRecorder === 'undefined') { scanS.status = T('scan.norec'); scanS.paint(); return; }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(st => { const ch = [], rec = new MediaRecorder(st); scanS.rec = rec;
+      rec.ondataavailable = e => { if (e.data && e.data.size) ch.push(e.data); };
+      rec.onstop = () => { st.getTracks().forEach(t => t.stop()); scanS.rec = null; const blob = new Blob(ch, { type: rec.mimeType || 'audio/webm' }); if (!blob.size || blob.size > 4500000) { scanS.status = T('scan.nothing'); scanS.paint(); return; }
+        const fr = new FileReader(); fr.onload = () => scanAi('voice', { mime: (blob.type || 'audio/webm').split(';')[0], data: String(fr.result).split(',')[1] }, kind, { mode: 'voice' }); fr.readAsDataURL(blob); };
+      rec.start(); scanS.status = T('scan.listening'); scanS.paint(); setTimeout(() => { try { rec.state !== 'inactive' && rec.stop(); } catch (e) {} }, 120000); }, () => { scanS.status = T('scan.nomic'); scanS.paint(); }); }
+  function scanFill() {
+    const R = scanS.rows.filter(r => r.on && r.t); if (!R.length) return; const s = call.__sys, sk = (s && s.cur) || 'A', f = call.__file;
+    const snap = { sys: sk, call: {}, src: JSON.parse(JSON.stringify(call.__src || {})), from: JSON.parse(JSON.stringify(call.__from || {})), spec: f ? JSON.parse(JSON.stringify(f.spec || {})) : null, cap: JSON.parse(JSON.stringify(call.__cap || {})), until: Date.now() + 10000 };
+    call.__from = call.__from || {}; let n = 0;
+    R.forEach(r => { const rd = scanS.reads.find(x => x.id === r.read) || {}, tag = T('scan.tag.' + (rd.mode || 'photo'), { time: rd.at || hhmm() });
+      if (r.t.k === 'f') { const id = r.t.id, v = String(r.val).trim(); if (!v) return; if (!(id in snap.call)) snap.call[id] = call[id]; call[id] = v; setSrc(id, 'history'); call.__from[sk + ':' + id] = { text: tag, v, scan: rd.mode || 'photo' }; try { refreshDiff(id); } catch (e) {} n++; return; }
+      if (r.t.k === 'r') { if (!f) return; const F = r.t.F; f.spec = f.spec || {}; const cols = Object.assign({}, ((f.spec[F.id] || {}).cols) || {}); cols[r.t.c] = String(r.val).trim(); const col = F.saveCols.find(k => cols[k]) || r.t.c;
+        f.spec[F.id] = { cols, v: cols[col], word: /^target/i.test(col) ? 'target' : 'rated', unit: unitText(F.unit).trim() }; delete call.__from[sk + ':' + F.id]; call.__from[sk + ':' + F.id + '#' + r.t.c] = { text: tag, v: String(r.val).trim(), rate: r.t.c, scan: rd.mode || 'photo' }; n++; return; }
+      if (r.t.k === 'cap') { const id = r.t.id, c = r.cap, d = (call.__cap && call.__cap[id]) ? JSON.parse(JSON.stringify(call.__cap[id])) : capBlank(), side = c.side;
+        if (d.list.indexOf(side) < 0) { d.list = capSort(d.list.concat([side])); d.sides[side] = capNewSide(d.method); }
+        const sd = d.sides[side], rated = c.dual ? (side === 'FAN' ? c.dual[1] : c.dual[0]) : (scanNum(c.rated) || ''), vn = Number(scanNum(c.var)), vo = scanNum(c.volts), am = scanNum(c.amps);
+        sd.rating = String(rated || sd.rating || '');
+        if (vo && am) { sd.mode = 'live'; sd.volts = vo; sd.amps = am; sd.uf = ''; } else if (rated && isFinite(vn) && c.var !== '') { sd.mode = 'direct'; sd.uf = String(Math.round(Number(rated) * (1 + vn / 100) * 10) / 10); }
+        const txt = capReport(d); if (!txt) return; if (!(id in snap.call)) snap.call[id] = call[id]; call.__cap = call.__cap || {}; call.__cap[id] = d; call[id] = txt; includeOnUse(id); call.__from[sk + ':' + id] = { text: tag, v: txt, scan: rd.mode || 'photo' }; n++; } });
+    try { runCalcs(); } catch (e) {} lsSet(K.call, call); try { refreshEd(); paintFromTags(); } catch (e) {}
+    scanS.undo = n ? snap : null; scanS.rows = []; scanS.reads = []; scanS.status = n ? T('scan.filled', { n, sys: scanSys() }) : T('scan.nothing'); say(scanS.status, n ? 'done' : '', 6000);
+    setTimeout(() => { try { if (document.getElementById('proof-scan') && scanS.paint) scanS.paint(); } catch (e) {} }, 10100); }
+  function scanUndo() { const u = scanS && scanS.undo; if (!u || u.until < Date.now()) return; const cur = (call.__sys && call.__sys.cur) || 'A';
+    if (u.sys !== cur) { say(T('use.switch', { sys: (call.__sys && call.__sys.labels && call.__sys.labels[u.sys]) || u.sys }), 'warn', 5000); return; }
+    Object.keys(u.call).forEach(id => { const v = u.call[id]; if (v == null || v === '') delete call[id]; else call[id] = v; try { refreshDiff(id); } catch (e) {} });
+    call.__src = u.src; call.__from = u.from; call.__cap = u.cap; if (u.spec && call.__file) call.__file.spec = u.spec;
+    try { runCalcs(); } catch (e) {} lsSet(K.call, call); try { refreshEd(); paintFromTags(); } catch (e) {} scanS.undo = null; scanS.status = T('use.undone'); say(T('use.undone'), 'done', 5000); }
+  window.__proofScan = { vocab: () => scanVocab(), rows: () => scanS ? scanS.rows : [], add: (t, m) => { if (!scanS) openScan(); const n = scanAdd(t, m || { mode: 'text' }); scanS.paint && scanS.paint(); return n; } };   // the tests
   function openTagVisit(f) {   // 0.48.0 (PART B (6)); 0.49.0: from the line's ⋯ menu (the tag itself is not tappable)
     const P = f.place && placeById(f.place); openHistory([f.place].filter(Boolean), (P ? placeTitle(P) : f.place) + ' · ' + f.date); if (!hist) return;
     hist.mode = 'one'; hist.vid = f.vid; hist.show = histDefault(); hist.only = true; lsSet(K_HISTNAV, hist); paintHist(); }
@@ -11333,7 +11525,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         { const ca = g2(r, 'Compare as').toLowerCase(); if (ca && CMP_KINDS.indexOf(ca) < 0) why.push('Compare as "' + g2(r, 'Compare as') + '" must be one of ' + CMP_KINDS.join(', ') + ' (or blank)'); }   // 0.27.0 (C7c-1)
       }
       if (why.length) { msgs.push({ _refuse: where + ' refused: ' + why.join(', ') + '.' }); if (id && !map[id] && !bad[id]) bad[id] = where; return; }
-      map[id] = { id, name, short: g2(r, 'Short label'), card: g2(r, 'Card label'), tol: (() => { const t = g2(r, 'Compare tolerance'), n = Number(String(t).replace(',', '.')); if (t !== '' && !(isFinite(n) && n >= 0)) msgs.push({ _note: where + ' "' + id + '": Compare tolerance "' + t + '" is not a number (any difference is amber).' }); return t !== '' && isFinite(n) && n >= 0 ? n : null; })(), kind, unit: g2(r, 'Unit'), wording, hmin, hmax, scope, where, find: ff };
+      map[id] = { id, name, aliases: g2(r, 'Aliases'), short: g2(r, 'Short label'), card: g2(r, 'Card label'), tol: (() => { const t = g2(r, 'Compare tolerance'), n = Number(String(t).replace(',', '.')); if (t !== '' && !(isFinite(n) && n >= 0)) msgs.push({ _note: where + ' "' + id + '": Compare tolerance "' + t + '" is not a number (any difference is amber).' }); return t !== '' && isFinite(n) && n >= 0 ? n : null; })(), kind, unit: g2(r, 'Unit'), wording, hmin, hmax, scope, where, find: ff };
       { const st = g2(r, 'Save to'), m = st ? SAVE_TO_RE.exec(st) : null;   // C7a
         Object.assign(map[id], { compareAs: g2(r, 'Compare as').toLowerCase(), prefill: g2(r, 'Pre-fill').toLowerCase(), fileCheck: g2(r, 'File check').toLowerCase(), inReport: g2(r, 'In report').toLowerCase(), visitsCol: g2(r, 'Visits column'), fit: /^(yes|y|true|1)$/i.test(g2(r, 'Fit text')), hview: 'History view' in r ? g2(r, 'History view').toLowerCase() : null, evg: (() => { const t = g2(r, 'Everything group'); if (!t) return ''; const k = evGroupKey(t); if (!k) msgs.push({ _note: where + ' "' + id + '": Everything group "' + t + '" is not a group (Job, Customer and place, Equipment, Readings and checks, Other); Other is used.' }); return k || 'other'; })(),   // 0.46.0 (no. 189, PART 4): specs / readings / blank; null = no column (an older sheet)
           saveTab: m ? m[1] : '', saveCols: m ? m[2].split(',').map(x => x.trim()).filter(Boolean) : [] }); }
@@ -11418,7 +11610,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (FD) FD.msgs.forEach(m => out.push(m));
     out._house = FD ? Object.keys(FD.map).map(k => FD.map[k]).filter(f => f.scope === 'house').map(f => ({ id: f.id, find: f.find || '' })) : null;   // 0.13.1 (R6)
     out._scope = FD ? Object.fromEntries(Object.keys(FD.map).map(k => [k, FD.map[k].scope || ''])) : null;   // 0.32.0 (C7d)
-    out._fctl = FD ? Object.keys(FD.map).map(k => FD.map[k]).filter(f => f.saveTab || f.inReport || f.visitsCol).map(f => ({ id: f.id, name: f.name, short: f.short || '', card: f.card || '', tol: f.tol == null ? null : f.tol, unit: f.unit, equip: f.equip || '', prefill: f.prefill, saveTab: f.saveTab, saveCols: f.saveCols, inReport: f.inReport, kind: f.kind, visitsCol: f.visitsCol || '', fileCheck: f.fileCheck || '', compareAs: f.compareAs || '', hview: f.hview == null ? null : f.hview, evg: f.evg || '' })) : null;   // C7a; C7b: every Field with a Visits column
+    out._fctl = FD ? Object.keys(FD.map).map(k => FD.map[k]).filter(f => f.saveTab || f.inReport || f.visitsCol).map(f => ({ id: f.id, name: f.name, aliases: f.aliases || '', short: f.short || '', card: f.card || '', tol: f.tol == null ? null : f.tol, unit: f.unit, equip: f.equip || '', prefill: f.prefill, saveTab: f.saveTab, saveCols: f.saveCols, inReport: f.inReport, kind: f.kind, visitsCol: f.visitsCol || '', fileCheck: f.fileCheck || '', compareAs: f.compareAs || '', hview: f.hview == null ? null : f.hview, evg: f.evg || '' })) : null;   // C7a; C7b: every Field with a Visits column
     const ids = {};
     items.forEach((r, i) => {
       const where = 'Items row ' + (i + 2), why = formulaErrors(r);

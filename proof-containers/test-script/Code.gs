@@ -1,5 +1,9 @@
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
+// test-door-13 (proof 0.61.0, Prompts no. 213, the AI round): op 'ai' = read a photo / a recording / typed text into 'Label: value' lines
+// (the main app's actionAi_ + aiPrompt_, copied; photo / voice / text). The key is the Script property GEMINI_KEY of THIS project (set it in
+// Project settings > Script properties; it never reaches the page). The model comes from the page's Settings 'AI model' (only the ones in
+// AI_MODELS; the other one is the fallback); 150 reads a day per person (AI_DAILY_LIMIT); a picture up to about 5 MB. Nothing is written.
 // test-door-12 (proof 0.47.0, Prompts no. 192): saveVisit keeps a Visits row whose Status is 'Test junk' (like 'Done'): a phone save never
 // turns it back to 'In progress'.
 // test-door-11 (proof 0.42.0, Prompts no. 185, round C7f: HISTORY): op 'history' = the newest visits of some places (a house, a unit, a
@@ -54,12 +58,14 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-12';
+var SCRIPT_VERSION = 'test-door-13';
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text'];   // test-door-11: + Report text
 var LEGACY_TAB = 'Visits (legacy)', HISTORY_MAX = 100;
 var MAX_VISIT_BODY = 80000;    // characters in one Visits save
+var MAX_AI_BODY = 7500000;     // test-door-13: an 'ai' request (a picture or a recording, base64)
+var AI_KEY_PROPERTY = 'GEMINI_KEY', AI_MODELS = ['gemini-2.5-flash', 'gemini-3.5-flash'], AI_DAILY_LIMIT = 150;
 var MAX_VISIT_VALUES = 400;    // Field + rating values in one Visits save
 var CLIENT_ID_HOURS = 6;       // a repeated save (same client id) within this time = the same row, nothing new
 var CHANGE_TABS = { 'Places': 'Place Id', 'Equipment': 'Piece Id' };   // the tabs a file change may touch, and their id column
@@ -590,9 +596,11 @@ function doGet(e) {
 function doPost(e) {
   try {
     var body = (e && e.postData && e.postData.contents) || '';
-    if (body.length > MAX_VISIT_BODY) return out_({ ok: false, error: 'too big' });
+    if (body.length > MAX_AI_BODY || (body.length > MAX_VISIT_BODY && body.indexOf('"op":"ai"') < 0)) return out_({ ok: false, error: 'too big' });   // test-door-13: an 'ai' read may be bigger (a picture)
     var b = JSON.parse(body || '{}');
     if (b.token !== TOKEN) return out_({ ok: false, error: 'bad token' });
+    if (b.op === 'ai') return out_(actionAi_(b));   // test-door-13: reads only, never the sheet
+    if (body.length > MAX_VISIT_BODY) return out_({ ok: false, error: 'too big' });
     book_();
     if (b.op === 'saveVisit') return visitsSave_(b, body);
     if (b.op === 'newSite') return newSite_(b);   // test-door-7 part 2 (proof 0.37.0): the site builder
@@ -601,4 +609,89 @@ function doPost(e) {
     if (b.op === 'whereAmI') return out_(whereAmI_(b));   // test-door-7 part 3 (proof 0.38.0): Use my location
     return tweaksPost_(b, body);
   } catch (err) { return out_({ ok: false, error: String(err && err.message || err) }); }
+}
+
+// ---------- test-door-13 (proof 0.61.0, no. 213): the AI reader (copied from the main app's script, PMI-sheet-door.gs v63) ----------
+function aiClip_(v, n) { v = String(v == null ? '' : v); return v.length > n ? v.slice(0, n) : v; }
+function aiPrompt_(mode, labels, hint) {
+  return 'You help an HVAC technician fill an inspection form. ' +
+    (mode === 'photo' ? 'The image is a photo or screenshot of an equipment data plate, a gauge, a meter or a controller screen. Read it. '
+      : mode === 'voice' ? 'The audio is the technician speaking readings and notes. Listen to it. '
+      : 'The text is what the technician typed or dictated. ') +
+    'Reply with ONLY lines in the form "Label: value", one per line, nothing else (no headings, no commentary, no markdown). ' +
+    'Use ONLY these labels, written exactly as listed: ' + labels.join(' | ') + '. ' +
+    'Readings: write just the number (digits and a decimal point), no unit words. Temperatures are in degrees Fahrenheit. Pressures are psig. ' +
+    'For model and serial numbers write the text exactly as printed. ' +
+    'On a data plate: RLA is Compressor RLA Rated; an FLA goes by its motor name (see the FLA rule below), and a model or serial number belongs to the unit the plate is on (use the matching Model or Serial label). ' +
+    'A capacitor marked "35/5 MFD" means Herm Capacitor Rated 35 and Outdoor Fan Capacitor Rated 5. ' +
+    'A Fieldpiece Capacitor Under Load screen shows a rated MFD and a MicroFarad Variation percent: give them as Capacitor Rated (the rated number, such as 45 or 35/5) and Capacitor Variation (the percent, keep a minus sign), copied from the screen, not worked out. Use Capacitor Under Test (Fan or Compressor) only when the technician says which capacitor it is. ' +
+    'The image may instead be a service work order or customer screen: Customer is the customer or account name, Address is the service street address (with city, state and zip when shown), Phone and Email belong to the customer: write EVERY phone number and EVERY email address you can read, each on its own line (a second "Phone:" line for a second number, a second "Email:" line for a second address, in the order shown), Reason for Call is why they called, and Date is the appointment date written YYYY-MM-DD. ' +
+    'System is the equipment label or number, such as A1, AH2 or System 2: write it as printed or spoken with capitals and numerals (2, not two). Service area is a room or place the unit serves, such as guest room, upstairs or pool house. Never put the same text in both; if unsure which one it is, leave it out. Building, Site, Customer and Address are filled only when stated. ' +
+    'Site notes is ONLY for lasting facts about the place (gate and access instructions, pets, parking). Never put what was found, what was done or what the customer said on today\'s call in Site notes; if it is about today\'s call and no other label fits, leave it out. ' +
+    'Access codes: a gate, door, lobby or garage code with any short note written beside it (for example "Garage: 3454 (up arrow)") keeps that note exactly as written. ' +
+    // v43 reader rules
+    'Metering Device is only TXV, EXV, Piston or Fixed: a printed "TXU" is a TXV. ' +
+    'When a data tag shows a PRODUCT NUMBER and also a CATALOG NUMBER or MODEL NUMBER, the Model is the catalog or model number, never the product number. ' +
+    'Never end a value with a period. ' +
+    // v59 reader rules
+    'When a tag shows the model more than once (a Model Number at the barcode, a Product line, a shorter Model line), give the FULL one from the barcode, Model Number or Product line (58STA090---16116), not the shorter one (58STA090-16). ' +
+    'MAX UNIT AMPS (or UNIT AMPS, MAX AMPS) and MCA / MIN CIRCUIT AMPACITY are the whole unit\'s electrical rating: leave them out. MAX FUSE (or MOCP, MAX OVERCURRENT) and MAX BREAKER: give them as Max Fuse and Max Breaker when those labels are listed, else leave them out. None of these is ever a reading or the Indoor Blower FLA Rated or Indoor Blower Amps. ' +   /* test-door-13: the container has Max fuse / Max breaker ratings */
+    'A PART NO. / PART NUMBER line and the models listed in a HEAT KIT table are never the unit model: leave them out. ' +
+    'FLA RULE (the only one): an FLA or amps line goes by its MOTOR NAME, never by the letters FLA alone: COND, CONDENSER, OUTDOOR, FAN or ODF motor = Outdoor Fan FLA Rated; BLOWER, INDOOR, EVAP or IDF MOTOR = Indoor Blower FLA Rated. COMPRESSOR RLA = Compressor RLA Rated. A bare FLA with no motor name is Outdoor Fan FLA Rated ONLY on a condenser, heat pump or package unit plate; on any other plate (furnace, air handler, coil) leave it out. ' +
+    'A Model is ONLY the text printed under or after a MODEL, MODEL NO., MODEL NUMBER or M/N label. A short code printed beside a part name (for example next to the words Evaporator Coil, Coil, Blower or Heater) is NOT a model number: leave it out. ' +
+    'A Target label (Target Superheat, Target Subcooling) takes ONLY a value printed with the word Target (or Design or Desired) on the screen or the tag. A line marked Actual, Measured or Calculated (for example Actual Superheat 20.7, Actual Subcooling 11.2) is the measured reading: give it with the plain label (Superheat, Subcooling, Indoor Superheat, Indoor Subcooling), never with a Target label. If a screen shows no Target line, give no Target value. ' +
+    'On a thermostat photo, the room temperature is NOT Return Dry Bulb (it is not a return air reading): leave it out. ' +
+    'A capacitor TEST is valid ONLY when the screen shows VOLTS above zero (with the amps and the variation after Calculate). The rated MFD and tolerance are always shown and prove nothing. A screen with volts 0.0, or with only amps, is NOT a capacitor test: do not give Capacitor Rated or Capacitor Variation from it (ignore its old variation percent); give the amps as Compressor Amps Measured or Outdoor Fan Amps Measured, judging by size (a compressor draws much more than a fan, and fans differ), and add the words "(unsure)" at the end of that line. ' +
+    'If the same screenshot or the same reading appears twice, give it once. ' +
+    'On a condenser tag, the line "Indoor TXV sub cooling 8 F" is Target Subcooling (8). ' +
+    'Tonnage only when the tag prints it (as tons or a size); do not decode it from the model number. Never give heater kW. ' +
+    'Include a line only when you can read or hear it clearly. If unsure, leave it out. Never guess or invent a value. ' +
+    'When a capacitor screen also shows the VOLTS and the AMPS of the test, give them as Capacitor Volts and Capacitor Amps (numbers only). ' +
+    (hint ? 'Note from the technician: ' + hint + '. ' : '');
+}
+function aiRateLimited_(who) {
+  var c = CacheService.getScriptCache();
+  var k = 'ai-' + Utilities.formatDate(new Date(), 'America/New_York', 'yyyyMMdd').slice(0, 10) + '-' + String(who || 'key').toLowerCase();
+  var n = Number(c.get(k) || 0);
+  if (n >= AI_DAILY_LIMIT) return true;
+  c.put(k, String(n + 1), 21600);
+  return false;
+}
+function actionAi_(b) {
+  var key = PropertiesService.getScriptProperties().getProperty(AI_KEY_PROPERTY);
+  if (!key) return { ok: false, error: 'The reader is not set up yet (Script property GEMINI_KEY).', setup: true };
+  var mode = String(b.mode || '');
+  if (['photo', 'voice', 'text'].indexOf(mode) < 0) return { ok: false, error: 'Unknown mode.' };
+  var labels = (Array.isArray(b.labels) ? b.labels : []).slice(0, 300).map(function (x) { return aiClip_(String(x).replace(/[|\n\r]/g, ' '), 60); }).filter(String);
+  if (!labels.length) return { ok: false, error: 'No labels were sent.' };
+  var parts = [{ text: aiPrompt_(mode, labels, aiClip_(String(b.hint || '').replace(/[\n\r]+/g, ' '), 200)) }];
+  if (mode === 'text') {
+    var tx = String(b.text || '').trim();
+    if (!tx) return { ok: false, error: 'There is no text.' };
+    parts.push({ text: 'TEXT:\n' + aiClip_(tx, 4000) });
+  } else {
+    var data = String(b.data || ''), mime = String(b.mime || '').toLowerCase().split(';')[0];
+    var okMime = mode === 'photo' ? ['image/jpeg', 'image/png', 'image/webp'] : ['audio/webm', 'audio/mp4', 'audio/mpeg', 'audio/wav', 'audio/ogg', 'audio/aac', 'audio/x-m4a'];
+    if (okMime.indexOf(mime) < 0) return { ok: false, error: 'That file type is not accepted (' + mime + ').' };
+    if (!data || data.length > 7000000 || !/^[A-Za-z0-9+\/=]+$/.test(data)) return { ok: false, error: 'The file is empty, too large, or damaged.' };
+    parts.push({ inline_data: { mime_type: mime === 'audio/x-m4a' ? 'audio/mp4' : mime, data: data } });
+  }
+  if (aiRateLimited_(b.tech || b.device || 'key')) return { ok: false, error: 'Daily limit reached (' + AI_DAILY_LIMIT + ' reads).' };
+  var want = String(b.model || ''), models = AI_MODELS.indexOf(want) >= 0 ? [want].concat(AI_MODELS.filter(function (m) { return m !== want; })) : AI_MODELS.slice();
+  var lastErr = 'The AI service did not answer.';
+  for (var i = 0; i < models.length; i++) {
+    var res = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + models[i] + ':generateContent', {
+      method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': key }, muteHttpExceptions: true,
+      payload: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { temperature: 0 } })
+    });
+    var code = res.getResponseCode(), j = null;
+    try { j = JSON.parse(res.getContentText()); } catch (e) {}
+    if (code === 200 && j && j.candidates && j.candidates[0] && j.candidates[0].content) {
+      var text = (j.candidates[0].content.parts || []).map(function (p) { return p.text || ''; }).join('\n').replace(/```[a-z]*/g, '').trim();
+      return { ok: true, text: aiClip_(text, 4000), model: models[i] };
+    }
+    lastErr = (j && j.error && j.error.message) ? aiClip_(j.error.message, 200) : 'Service error ' + code;
+    if (code === 429) return { ok: false, error: 'The service is busy or over its limit. Try again in a minute.' };
+  }
+  return { ok: false, error: lastErr };
 }
