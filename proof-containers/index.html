@@ -4016,7 +4016,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.56.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.57.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4026,7 +4026,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.56.0', stamp: '2026-11-28 08:40:42', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.57.0', stamp: '2026-11-28 09:17:03', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8703,7 +8703,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.56.0';
+  const PROOF_VERSION = '0.57.0';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -8735,6 +8735,110 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // outside links). A picture Item (Type picture) shows a small SVG from its Content, or a picture link (a Drive file link shown through Drive's
   // public picture address; the phone's browser keeps it after the first view).
   const ICON_NAME = /^[a-z0-9][a-z0-9_-]{0,30}$/;
+  // 0.57.0 (no. 202 H6 + H23): the built-in words, keyed; a sheet tab 'Labels' (Key | Text | Notes) can change any of them. A missing key or a
+  // blank Text = the built-in text; {n} {name} ... are filled by the page. Internal choice keys never change (only what is shown).
+  let LABELS = {};
+  const LB = {
+    'find.type': ['Type to find', 'Find: before anything is typed'],
+    'find.digits': ['Type 3 or more digits', 'Find: a phone search with fewer than 3 digits'],
+    'find.none': ['No match. Change what you typed.', 'Find: nothing found'],
+    'find.none.new': ['No match. Change what you typed, or tap New customer.', 'Find: nothing found (the sheet has New customer)'],
+    'find.one': ['1 match', 'Find: the count with one result'],
+    'find.many': ['{n} matches', 'Find: the count ({n} = how many)'],
+    'find.more': ['{max} of {n}: keep typing', 'Find: too many results ({max} shown of {n})'],
+    'find.near': ['Near me, nearest first:', 'Find: in front of the count after Near me'],
+    'find.matched': ['Matched:', 'Find card: in front of what matched'],
+    'find.likely': ['(likely)', 'Find card: after a likely match'],
+    'find.onphone': ['on this phone', 'Find card: a customer kept on this phone'],
+    'find.histpill': ['History', 'Find card: the History pill'],
+    'findhist.bar': ['Find (history).', 'Find (history): the yellow bar title'],
+    'findhist.hint': ['Tap a place to see its past visits.', 'Find (history): the yellow bar text'],
+    'findhist.cancel': ['Cancel history', 'Find (history): the button that ends history mode'],
+    'findhist.title': ['Find (history)', 'Find (history): the screen title'],
+    'condo.histtitle': ['Which unit? (history)', 'Condo grid in history mode: the title'],
+    'condo.histhint': ['Tap a unit to see its past visits. Grey = not on file (no visits).', 'Condo grid in history mode: the hint'],
+    'condo.onfile': ['On file', 'Condo grid: a unit on file (press-and-hold name)'],
+    'condo.new': ['New', 'Condo grid: a unit not on file (press-and-hold name)'],
+    'condo.floor': ['Floor {n}', 'Condo grid: a special room\'s floor'],
+    'hist.ask': ['History', 'History question: the title'],
+    'hist.ask.this': ['History of {name}', 'History question: this call\'s place'],
+    'hist.ask.other': ['Look up another place', 'History question: Find (history)'],
+    'hist.ask.cancel': ['Cancel', 'History question: close'],
+    'hist.nosheet': ['This sheet has no History screen yet.', 'History: the sheet has no History screen'],
+    'hist.start': ['Open History from Find, the condo screen or the systems strip.', 'History: opened with nothing picked'],
+    'hist.allsys': ['All systems', 'History title: with the All filter'],
+    'hist.all': ['All', 'History: the All filter button'],
+    'hist.loading': ['Looking up the visit...', 'History: a visit is being fetched'],
+    'hist.gone': ['That visit is not on the sheet any more.', 'History: the visit was removed'],
+    'hist.nosignal': ['No signal, and this phone has no copy of that visit.', 'History: offline, no copy'],
+    'hist.none': ['No visits yet.', 'History: a place with no visits'],
+    'hist.nonesys': ['No visits for this system yet.', 'History: the filtered system has no visits'],
+    'hist.legacy': ['Legacy (read only)', 'History: an old visit from the legacy tab'],
+    'hist.mine': ['on this phone', 'History: a visit only on this phone'],
+    'hist.mine.long': ['on this phone, not on the sheet yet', 'History card: a visit only on this phone'],
+    'hist.junk': ['Test junk', 'History card: a test visit'],
+    'hist.rebuilt': ['Rebuilt from the saved values (this visit was saved before the report was kept).', 'History visit: an old report'],
+    'hist.norep': ['No report lines.', 'History visit: nothing in its report'],
+    'hist.nospecs': ['No equipment or specs saved on this visit.', 'History visit: Equipment & specs empty'],
+    'hist.noread': ['No readings saved on this visit.', 'History visit: Readings empty'],
+    'hist.v.specs': ['Equipment & specs', 'History visit: view chip'],
+    'hist.v.readings': ['Readings', 'History visit: view chip'],
+    'hist.v.report': ['Report', 'History visit: view chip'],
+    'hist.v.all': ['Everything', 'History visit: view chip'],
+    'cmp.tick': ['Tick up to 3 visits of one system to compare them.', 'History list: the compare hint'],
+    'cmp.btn': ['Compare {n} visits', 'History list: the Compare button ({n} = how many)'],
+    'cmp.btn1': ['Compare 1 visit', 'History list: the Compare button with one tick'],
+    'cmp.clear': ['Clear', 'History list: clears the ticks'],
+    'cmp.max': ['Up to 3 visits side by side.', 'History list: a 4th tick'],
+    'cmp.onesys': ['Compare visits of one system: {name}.', 'History list: a tick on another system'],
+    'cmp.note': ['Side by side, newest first. Amber = different from the newest visit.', 'Compare: the note under the title'],
+    'cmp.legacy': ['Legacy', 'Compare: an old visit'],
+    'cmp.eqday': ['Equipment that day', 'Compare: the equipment row'],
+    'use.tickall': ['Tick all equipment', 'History visit: tick every equipment line'],
+    'use.go': ['Use in this call', 'History visit: put the ticked values in the open call'],
+    'use.undo': ['Undo', 'History visit: undo Use in this call'],
+    'use.into': ['Into {sys} of the open call. Serial numbers are never copied.', 'History visit: under the buttons'],
+    'use.ratings': ['Ratings (go beside the box as \'rated ...\')', 'History visit: the ratings group'],
+    'use.ratnoplace': ['Ratings need a place from the sheet: this call has none, so they are not ticked.', 'History visit: ratings on a call with no place'],
+    'use.done': ['Used {n} in {sys}.', 'After Use in this call ({n} = what was used)'],
+    'use.noplace': ['Ratings need a place from the sheet.', 'After Use in this call: ratings only, no place'],
+    'use.nothing': ['Nothing new: the call already has these.', 'After Use in this call: nothing to add'],
+    'use.clash': ['The open call already has a different value', 'Use in this call: the clash question'],
+    'use.keep': ['Keep the call\'s', 'Use in this call clash: keep'],
+    'use.take': ['Use the ticked ones', 'Use in this call clash: take the ticked'],
+    'use.switch': ['Switch back to {sys} to undo.', 'Undo from another system'],
+    'use.undone': ['Undone: the call is as it was.', 'After Undo'],
+    'use.from': ['From', 'The brought-in card: in front of where it came from'],
+    'ct.none': ['No call types on the sheet (a Call types tab).', 'Call type question: no list'],
+    'ct.noscreen': ['No call types on the sheet (a Call types tab and a Screen with the call-types Slot).', 'Call type screen: no list'],
+    'new.saved': ['This call is saved for {place}.', 'New call question: the open call is saved'],
+    'new.entries': ['This call has entries for {place} (not saved yet).', 'New call question: the open call has entries'],
+    'new.ask': ['Start a new call for {place}?', 'New call question: the question'],
+    'new.go': ['Start a new call', 'New call question: yes'],
+    'new.stay': ['Stay on this call', 'New call question: no'],
+    'diff.typo': ['Typo on file', 'Different-from-file choice: the file is wrong'],
+    'diff.typo.sub': ['On file: {v}. The file gets what you type.', 'Different-from-file: under Typo on file'],
+    'diff.newcust': ['New customer', 'Different-from-file choice (a contact line)'],
+    'diff.newcust.sub': ['Same house, the customer changed.', 'Different-from-file: under New customer'],
+    'diff.newequip': ['New equipment', 'Different-from-file choice (an equipment line)'],
+    'diff.newequip.sub': ['The old piece is replaced by a new one.', 'Different-from-file: under New equipment'],
+    'diff.later': ['Later', 'Different-from-file choice: decide later'],
+    'diff.later.sub': ['No decision now (the line stays amber).', 'Different-from-file: under Later'],
+    'diff.nochoice': ['No choice for this line', 'After Later'],
+    'diff.kept': ['{choice}: kept for this line', 'After a different-from-file choice'],
+    'menu.pin': ['Pin for future reports', 'The ⋯ menu: pin'],
+    'menu.unpin': ['Unpin from future reports', 'The ⋯ menu: unpin'],
+    'menu.tpl': ['Template: {t}', 'The ⋯ menu: under the pin button'],
+    'rp.approveall': ['Approve all', 'Report page: approve every pending line'],
+    'rp.pending': ['Pending', 'Report page: a line waiting for a value'],
+    'rp.novalue': ['No value yet', 'Report page: an open pending line'],
+    'rp.approve': ['Approve', 'Report page: approve one line'],
+    'rp.edit': ['Edit', 'Report page: edit one line']
+  };
+  const T = (k, v) => { const d = LB[k] ? LB[k][0] : k, x = LABELS[k]; let t = x != null && String(x).trim() !== '' ? String(x) : d; if (v) t = t.replace(/\{(\w+)\}/g, (m, n) => (n in v ? String(v[n]) : m)); return t; };
+  function parseLabels(rows, notes) { const out = {}; (rows || []).forEach((r, i) => { const k = String(r['Key'] == null ? '' : r['Key']).trim(), t = r['Text'] == null ? '' : String(r['Text']); if (!k) return;
+    if (!LB[k]) { notes.push('Labels row ' + (i + 2) + ': "' + k + '" is not a built-in text this page knows; not used.'); return; } if (k in out) { notes.push('Labels row ' + (i + 2) + ': "' + k + '" is there twice (the first one is used).'); return; } if (t.trim() !== '') out[k] = t.trim(); }); return out; }
+  window.__proofLabels = () => Object.keys(LB).map(k => [k, LB[k][0], LB[k][1]]);   // the full list (tests, the sheet fill)
   let SHEET_ICONS = {};
   // 0.52.0 (no. 198, PART A; Task 0.51 R1): an ALLOWLIST: only these elements and attributes stay; anything else is dropped (and named
   // in the footer); a value with url( / javascript: / data: / a backslash escape is dropped too.
@@ -9559,9 +9663,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function preOptions(F) {
     if (!F || F.fileCheck !== 'alert' || !call.__file || !F.saveTab) return []; const fv = fileValOf(F.id); if (fv == null || !String(fv).trim()) return [];
     const contact = F.saveTab === 'Places' && /^(Phone|Email) \d+ name$/.test(String((F.saveCols || [])[0] || '')), house = F.saveTab === 'Places';
-    const o = [['typo', 'Typo on file', 'On file: ' + fv + '. The file gets what you type.']];
-    if (!contact) o.push(house ? ['newCust', 'New customer', 'Same house, the customer changed.'] : ['newEquip', 'New equipment', 'The old piece is replaced by a new one.']);
-    o.push(['later', 'Later', 'No decision now (the line stays amber).']); return o;
+    const o = [['typo', T('diff.typo'), T('diff.typo.sub', { v: fv })]];
+    if (!contact) o.push(house ? ['newCust', T('diff.newcust'), T('diff.newcust.sub')] : ['newEquip', T('diff.newequip'), T('diff.newequip.sub')]);
+    o.push(['later', T('diff.later'), T('diff.later.sub')]); return o;
   }
   const nameOfLine = F => { const col = F && F.saveTab === 'Places' && String((F.saveCols || [])[0] || ''); if (!col || !/^(Phone|Email) \d+$/.test(col)) return null;   // the contact name on a phone / email line
     return (FCTL || []).find(x => x.saveTab === 'Places' && String((x.saveCols || [])[0] || '') === col + ' name') || null; };
@@ -9570,7 +9674,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     call.__pre = call.__pre || {}; if (c === 'later') delete call.__pre[id]; else call.__pre[id] = c;
     const d = (call.__diffs || {})[id]; if (d) { d.choice = c; d.at = Date.now(); }
     lsSet(K.call, call); try { closeCard(); paintDiffs(); saveCall('menu'); } catch (x) {}
-    say(c === 'later' ? 'No choice for this line' : PRE_LABEL[c] + ': kept for this line', 'done');
+    say(c === 'later' ? T('diff.nochoice') : T('diff.kept', { choice: T({ typo: 'diff.typo', newCust: 'diff.newcust', newEquip: 'diff.newequip' }[c] || '') || PRE_LABEL[c] }), 'done');
   }
   function paintPreTags() { const pre = call.__pre || {};
     document.querySelectorAll('#viewport-canvas-frame .proof-pretag').forEach(t => { const k = t.dataset.key; if (!pre[k]) t.remove(); });
@@ -9583,7 +9687,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const pinned = isPinned(F.id), el = document.createElement('div'); el.id = 'proof-fmenu'; el.setAttribute('role', 'dialog');
     const groups = [F, nameOfLine(F)].filter(Boolean).map(G => ({ G, o: preOptions(G), cur: (call.__pre || {})[G.id] })).filter(g => g.o.length);   // 0.31.0 (CT-28): the line's choices, before or while typing
     const fr = fromOf(F.id), frHtml = fr ? '<div class="pp-sub">Brought in</div><div class="pp-from">' + esc(fromCardText(fr)) + '</div>' + (fr.vid && fr.place ? '<button type="button" data-m="openvisit">Open that visit<small>That visit in History (read only); Back returns here</small></button>' : '') : '';   // 0.49.0 (PART M)
-    el.innerHTML = '<div class="pp-title">' + esc(fieldName(F.id)) + '</div>' + frHtml + groups.map(g => (groups.length > 1 || g.G !== F ? '<div class="pp-sub">' + esc(g.G.name) + '</div>' : '') + g.o.map(o => '<button type="button" data-m="pc:' + esc(g.G.id) + ':' + o[0] + '"' + (g.cur === o[0] ? ' class="on"' : '') + '>' + (g.cur === o[0] ? '\u2713 ' : '') + esc(o[1]) + '<small>' + esc(o[2]) + '</small></button>').join('')).join('') + '<button type="button" data-m="pin">' + (pinned ? 'Unpin from future reports' : 'Pin for future reports') + '<small>Template: ' + esc(tplKey() || 'none') + '</small></button>' +
+    el.innerHTML = '<div class="pp-title">' + esc(fieldName(F.id)) + '</div>' + frHtml + groups.map(g => (groups.length > 1 || g.G !== F ? '<div class="pp-sub">' + esc(g.G.name) + '</div>' : '') + g.o.map(o => '<button type="button" data-m="pc:' + esc(g.G.id) + ':' + o[0] + '"' + (g.cur === o[0] ? ' class="on"' : '') + '>' + (g.cur === o[0] ? '\u2713 ' : '') + esc(o[1]) + '<small>' + esc(o[2]) + '</small></button>').join('')).join('') + '<button type="button" data-m="pin">' + esc(pinned ? T('menu.unpin') : T('menu.pin')) + '<small>' + esc(T('menu.tpl', { t: tplKey() || 'none' })) + '</small></button>' +
       (call.__sys && call.__sys.order.length > 1 ? '<button type="button" data-m="incall">Include on all systems<small>This line in every system\'s report</small></button><button type="button" data-m="excall">Remove from all systems<small>This line out of every system\'s report</small></button>' : '') +   /* 0.34.0 (B1) */
       '<button type="button" data-m="close">Close</button>';
     el.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; e.stopPropagation(); if (b.dataset.m === 'pin') { togglePin(F.id); try { paintInc(); paintReport(); } catch (x) {} }
@@ -9634,10 +9738,10 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function reportHtml() {
     const items = reportItems();
     if (!items.length) return '<div class="proof-report-body"><span class="proof-report-empty">' + esc(setOf('report empty text')) + '</span></div>';
-    const all = items.some(x => x.pending && x.v) ? '<button type="button" class="proof-rp-all" data-act="all">Approve all</button>' : '';
-    return '<div class="proof-report-body">' + (repHead() ? '<div class="proof-rp-head">' + esc(repHead()) + '</div>' : '') + all + items.map(x => '<div class="proof-rp-row' + (x.pending ? ' pending' : '') + '" data-id="' + esc(x.id) + '"><span class="proof-rp-text" data-act="open">' + esc(x.pending ? BUL() + x.label + ': Pending' : lineOf(x)) + '</span>' +
+    const all = items.some(x => x.pending && x.v) ? '<button type="button" class="proof-rp-all" data-act="all">' + esc(T('rp.approveall')) + '</button>' : '';
+    return '<div class="proof-report-body">' + (repHead() ? '<div class="proof-rp-head">' + esc(repHead()) + '</div>' : '') + all + items.map(x => '<div class="proof-rp-row' + (x.pending ? ' pending' : '') + '" data-id="' + esc(x.id) + '"><span class="proof-rp-text" data-act="open">' + esc(x.pending ? BUL() + x.label + ': ' + T('rp.pending') : lineOf(x)) + '</span>' +
       '<span class="proof-rp-btns"><button type="button" data-act="up" aria-label="Up">' + ICON.up + '</button><button type="button" data-act="down" aria-label="Down">' + ICON.down + '</button><button type="button" data-act="x" aria-label="Drop from the report">' + ICON.cross + '</button></span></div>' +
-      (rpOpen === x.id && x.pending ? '<div class="proof-rp-open" data-id="' + esc(x.id) + '"><div class="rp-val">' + esc(x.v || 'No value yet') + '</div>' + (x.v ? '<button type="button" data-act="approve">Approve</button>' : '') + '<button type="button" data-act="edit">Edit</button></div>' : '')).join('') + '</div>';
+      (rpOpen === x.id && x.pending ? '<div class="proof-rp-open" data-id="' + esc(x.id) + '"><div class="rp-val">' + esc(x.v || T('rp.novalue')) + '</div>' + (x.v ? '<button type="button" data-act="approve">' + esc(T('rp.approve')) + '</button>' : '') + '<button type="button" data-act="edit">' + esc(T('rp.edit')) + '</button></div>' : '')).join('') + '</div>';
   }
   const paintReport = () => document.querySelectorAll('#viewport-canvas-frame .proof-report-body').forEach(el => { el.outerHTML = reportHtml(); });
   document.addEventListener('click', e => {
@@ -9778,7 +9882,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function closeCtWheel() { const o = document.getElementById('proof-ctwheel'); if (o) o.remove(); }
   function openCallType(style) {
     if (style !== 'wheel') { window.EngineActions['open-call-type'](); return; }
-    const list = activeTypes(); if (!list.length) { say('No call types on the sheet (a Call types tab).', 'warn'); return; }
+    const list = activeTypes(); if (!list.length) { say(T('ct.none'), 'warn'); return; }
     closeCtWheel(); try { closePick(); closeAsk(); closeCap(); closeFilter(); closeFMenu(); } catch (e) {}
     const el = document.createElement('div'); el.id = 'proof-ctwheel'; el.setAttribute('role', 'dialog');
     el.innerHTML = '<div class="pp-title">Call type</div>' + wheelHtml('ct', list.map(t => t.type)) + '<div class="pc-btns"><button type="button" data-w="cancel">Cancel</button><button type="button" data-w="use" class="pc-primary">Use</button></div>';
@@ -9788,7 +9892,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   }
   document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-ctwheel'); if (o && !o.contains(e.target)) { e.preventDefault(); e.stopPropagation(); closeCtWheel(); } }, true);
   window.EngineActions['open-call-type'] = () => {
-    if (!ctView || !activeTypes().length) { say('No call types on the sheet (a Call types tab and a Screen with the call-types Slot).', 'warn'); return; }
+    if (!ctView || !activeTypes().length) { say(T('ct.noscreen'), 'warn'); return; }
     ctFilter = ''; ctFrom = currentView !== ctView ? currentView : ctFrom; goView(ctView);   // 0.14.1: Back returns here
   };
   // 0.14.1: Back on the call-type question: to the screen it was opened from by Change (Entry); after a chosen customer, to the screen
@@ -9839,7 +9943,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const other = onFile.filter(o => !used[o.id]).map(o => ({ label: o.cols['Unit label'] || o.id, floor: o.cols['Floor'] || '', level: o.level, P: o }));   // on file, not on the grid
     return { floors: Object.keys(floors).map(Number).sort((a, b) => b - a).map(fl => ({ floor: fl, units: floors[fl] })), specials, other };
   }
-  const condoCell = (u, k) => '<button type="button" class="proof-cd-u' + (u.P ? ' cd-on' : '') + (u.level === 'special' ? ' cd-sp' : '') + '" data-k="' + k + '" title="' + esc(u.P ? 'On file' : 'New') + '">' + esc(u.label) + (u.level === 'special' && u.floor !== '' ? '<i>Floor ' + esc(u.floor) + '</i>' : '') + '</button>';
+  const condoCell = (u, k) => '<button type="button" class="proof-cd-u' + (u.P ? ' cd-on' : '') + (u.level === 'special' ? ' cd-sp' : '') + '" data-k="' + k + '" title="' + esc(u.P ? T('condo.onfile') : T('condo.new')) + '">' + esc(u.label) + (u.level === 'special' && u.floor !== '' ? '<i>' + esc(T('condo.floor', { n: u.floor })) + '</i>' : '') + '</button>';
   let condoCells = [];
   window.EngineSlots['condo-grid'] = { render() {
     condoCells = []; const S = condo.site && placeById(condo.site), B = condo.bld && placeById(condo.bld);
@@ -9908,7 +10012,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const placeTitle = P => { const c = (P && P.cols) || {}; return c['Name'] || c['Customer'] || c['Unit label'] || c['Address'] || (P && P.id) || ''; };
   function saveBeforeHist() { if (histQuiet()) return; let ch = false; if (holdBox) { ch = call[holdBox.key] !== holdBox.val; holdBox = null; try { blurNow(); } catch (e) {} } if (pendLeft) { pendLeft = false; ch = true; } if (ch) try { saveCall('left box'); } catch (e) {} }   // 0.52.0 (PART B (1)): also a box left a moment ago (its 'left box' save still waiting)   // 0.49.0 (no. 195, R1 (1)): the Entry edit is saved BEFORE History shows (History itself never saves)
   function openHistory(places, title, sys) {
-    if (!histView) { say('This sheet has no History screen yet.', 'warn', 6000); return; }
+    if (!histView) { say(T('hist.nosheet'), 'warn', 6000); return; }
     places = (places || []).filter(Boolean); if (!places.length) return; saveBeforeHist();
     const sc = document.getElementById('viewport-outer-scroller'), back = currentView === histView ? (hist && hist.from) : { view: currentView || 'find', top: sc ? sc.scrollTop : 0 };
     hist = { places, title: title || places[0], sys: sys || '', from: back, mode: 'list', vid: '', show: 'report', pick: [] }; lsSet(K_HISTNAV, hist);
@@ -9978,7 +10082,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const sy = {}; rows.forEach(r => { const id = hg(r, 'System Id'); if (id && !sy[id]) sy[id] = sysName(r); });
     if (hist.sys && !sy[hist.sys]) { const s = call.__sys; sy[hist.sys] = (s && s.labels && s.labels[hist.sys]) || 'System ' + hist.sys; }
     const ids = Object.keys(sy).sort(); if (ids.length < 2 && !hist.sys) return '';
-    return '<div class="proof-hi-sys">' + ['<button type="button" data-hsys=""' + (!hist.sys ? ' class="on"' : '') + '>All</button>'].concat(ids.map(id => '<button type="button" data-hsys="' + esc(id) + '"' + (hist.sys === id ? ' class="on"' : '') + '>' + esc(sysShow(sy[id])) + '</button>')).join('') + '</div>';
+    return '<div class="proof-hi-sys">' + ['<button type="button" data-hsys=""' + (!hist.sys ? ' class="on"' : '') + '>' + esc(T('hist.all')) + '</button>'].concat(ids.map(id => '<button type="button" data-hsys="' + esc(id) + '"' + (hist.sys === id ? ' class="on"' : '') + '>' + esc(sysShow(sy[id])) + '</button>')).join('') + '</div>';
   }
   function histStatus(rows) {
     if (histNet.st === 'loading') return rows.length ? 'Looking for newer visits… (showing the ones saved on this phone)' : 'Looking up the visits…';
@@ -10049,10 +10153,10 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function cmpHtml() {
     const all = histRows(), rs = (hist.pick || []).map(id => all.find(r => hg(r, 'Visit Id') === id)).filter(Boolean).sort((a, b) => histKey(b).localeCompare(histKey(a)));
     if (rs.length < 2) { hist.mode = 'list'; return null; }
-    const head = '<tr><th></th>' + rs.map(r => '<th>' + esc(hg(r, 'Date')) + '<i>' + esc([hg(r, 'Call type'), hg(r, 'Tech')].filter(Boolean).join(' · ')) + '</i>' + (r._legacy ? '<i>Legacy</i>' : '') + '</th>').join('') + '</tr>';
-    const body = cmpRows(rs).map(x => '<tr' + (x.name === 'Equipment that day' ? ' class="eq"' : '') + '><td>' + esc(x.name) + (x.unit ? ' <small>' + esc(x.unit) + '</small>' : '') + '</td>' +
+    const head = '<tr><th></th>' + rs.map(r => '<th>' + esc(hg(r, 'Date')) + '<i>' + esc([hg(r, 'Call type'), hg(r, 'Tech')].filter(Boolean).join(' · ')) + '</i>' + (r._legacy ? '<i>' + esc(T('cmp.legacy')) + '</i>' : '') + '</th>').join('') + '</tr>';
+    const body = cmpRows(rs).map(x => '<tr' + (x.name === 'Equipment that day' ? ' class="eq"' : '') + '><td>' + esc(x.name === 'Equipment that day' ? T('cmp.eqday') : x.name) + (x.unit ? ' <small>' + esc(x.unit) + '</small>' : '') + '</td>' +
       x.vals.map((v, i) => '<td' + (i > 0 && cmpDiff(v, x.vals[0], cmpTol(x.name)) ? ' class="diff"' : '') + '>' + esc(v === '' ? '–' : v) + '</td>').join('') + '</tr>').join('');
-    return '<div class="proof-hi proof-hi-cmp"><div class="proof-hi-title">' + esc(cmpTitle(rs[0])) + '</div><div class="proof-hi-note">Side by side, newest first. Amber = different from the newest visit.</div><table class="proof-hi-tab">' + head + body + '</table></div>';
+    return '<div class="proof-hi proof-hi-cmp"><div class="proof-hi-title">' + esc(cmpTitle(rs[0])) + '</div><div class="proof-hi-note">' + esc(T('cmp.note')) + '</div><table class="proof-hi-tab">' + head + body + '</table></div>';
   }
   // 0.46.0 (no. 189, PART 4 + 5): the view chips of one visit and 'USE IN THIS CALL'. Which Field shows in 'Equipment & specs' / 'Readings'
   // is the Fields column 'History view' (specs / readings; blank = Everything only). With no such column: specs = a Field with an
@@ -10061,7 +10165,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // filled, the same value is left, a different value is never overwritten silently (a question shows both); each filled box is marked
   // 'from #0404, 2026-06-12' on Entry (not in the report) and the Different-from-file check runs as for a typed value. 'Undo' (10 s) puts
   // every box back.
-  const HIST_VIEWS = [['specs', 'Equipment & specs'], ['readings', 'Readings'], ['report', 'Report'], ['all', 'Everything']];
+  const HIST_VIEWS = [['specs', 'hist.v.specs'], ['readings', 'hist.v.readings'], ['report', 'hist.v.report'], ['all', 'hist.v.all']];   // 0.57.0: keys of the Labels tab
   const hviewOf = F => F.hview != null ? F.hview : (F.equip ? 'specs' : (F.kind === 'number' || F.kind === 'calculated') ? 'readings' : '');
   const isSerial = F => /serial/i.test(F.name || '') || /serial/i.test(F.visitsCol || '');
   const useOn = r => { const pid = callPid(); if (!hist || !pid || hist.only) return false; r = r || (hist.mode === 'one' && hist.vid ? histOneRow() : null); const vp = r ? hg(r, 'Place Id') : '';
@@ -10070,13 +10174,13 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const out = []; Object.keys(RATING_HEAD).forEach(c => { const v = hg(r, RATING_HEAD[c]); if (v === '') return; const F = (FCTL || []).find(x => x.prefill === 'spec' && (x.saveCols || []).indexOf(c) >= 0) || null; out.push({ c, col: RATING_HEAD[c], v, F }); }); return out; }
   function histView2(r, which) {
     const Fs = (FCTL || []).filter(F => F.visitsCol && hviewOf(F) === which && hg(r, F.visitsCol) !== ''), pk = hist.use || [], can = which === 'specs' && useOn(r), Rs = which === 'specs' ? histRates(r) : [];
-    if (!Fs.length && !Rs.length) return '<div class="proof-empty">' + (which === 'specs' ? 'No equipment or specs saved on this visit.' : 'No readings saved on this visit.') + '</div>';
+    if (!Fs.length && !Rs.length) return '<div class="proof-empty">' + esc(which === 'specs' ? T('hist.nospecs') : T('hist.noread')) + '</div>';
     const lines = Fs.map(F => { const tk = can && !isSerial(F), on = pk.indexOf(F.id) >= 0;
       return '<div class="proof-hi-kv' + (tk ? ' tk' : '') + '"' + (tk ? ' data-huse="' + esc(F.id) + '"' : '') + '>' + (tk ? '<span class="proof-hi-tick" role="checkbox" aria-checked="' + on + '">' + (on ? '✓' : '') + '</span>' : '') + '<span>' + esc(F.name || F.visitsCol) + '</span><b>' + esc(hg(r, F.visitsCol) + (F.unit && /^-?[\d.]+$/.test(hg(r, F.visitsCol)) ? ' ' + F.unit : '')) + '</b></div>'; }).join('');
     const noFile = can && !call.__file && Rs.some(R => R.F), rl = Rs.map(R => { const tk = can && !!R.F && !!call.__file, id = 'r:' + R.c, on = pk.indexOf(id) >= 0, u = R.F && R.F.unit && /^-?[\d.]+$/.test(R.v) ? ' ' + R.F.unit : '';
       return '<div class="proof-hi-kv' + (tk ? ' tk' : '') + '"' + (tk ? ' data-huse="' + esc(id) + '"' : '') + '>' + (tk ? '<span class="proof-hi-tick" role="checkbox" aria-checked="' + on + '">' + (on ? '✓' : '') + '</span>' : '') + '<span>' + esc(R.col) + '</span><b>' + esc(R.v + u) + '</b></div>'; }).join('');   // 0.48.0: the ratings of that visit
-    const bar = can ? '<div class="proof-hi-usebar"><button type="button" data-huseall="1">Tick all equipment</button><button type="button" data-husego="1"' + (pk.length ? '' : ' disabled') + '>Use in this call' + (pk.length ? ' (' + pk.length + ')' : '') + '</button>' + (histUndo && histUndo.until > Date.now() ? '<button type="button" data-huseundo="1">Undo</button>' : '') + '<i>Into ' + esc(sysLabelNow()) + ' of the open call. Serial numbers are never copied.</i></div>' : '';
-    return bar + (lines ? '<div class="proof-hi-grp">' + lines + '</div>' : '') + (rl ? '<div class="proof-hi-grp"><div class="proof-hi-gh">Ratings (go beside the box as \'rated ...\')</div>' + (noFile ? '<div class="proof-hi-note">Ratings need a place from the sheet: this call has none, so they are not ticked.</div>' : '') + rl + '</div>' : '');   // 0.49.0 (R2 (1))
+    const bar = can ? '<div class="proof-hi-usebar"><button type="button" data-huseall="1">' + esc(T('use.tickall')) + '</button><button type="button" data-husego="1"' + (pk.length ? '' : ' disabled') + '>' + esc(T('use.go')) + (pk.length ? ' (' + pk.length + ')' : '') + '</button>' + (histUndo && histUndo.until > Date.now() ? '<button type="button" data-huseundo="1">' + esc(T('use.undo')) + '</button>' : '') + '<i>' + esc(T('use.into', { sys: sysLabelNow() })) + '</i></div>' : '';
+    return bar + (lines ? '<div class="proof-hi-grp">' + lines + '</div>' : '') + (rl ? '<div class="proof-hi-grp"><div class="proof-hi-gh">' + esc(T('use.ratings')) + '</div>' + (noFile ? '<div class="proof-hi-note">' + esc(T('use.ratnoplace')) + '</div>' : '') + rl + '</div>' : '');   // 0.49.0 (R2 (1))
   }
   const sysLabelNow = () => { const s = call.__sys; return (s && s.labels && s.labels[s.cur]) || 'System 1'; };
   let histUndo = null;
@@ -10105,21 +10209,21 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       try { runCalcs(); } catch (e) {} lsSet(K.call, call); const n = filled.length + rs.length;
       histUndo = n ? { until: Date.now() + 10000, sys: sk, before, src: srcB, from: fromB, spec: rs.length ? specB : null, ids: filled.slice() } : null;   // (3): the system and the old sources
       hist.use = []; lsSet(K_HISTNAV, hist); paintHist(); setTimeout(() => { try { paintHist(); } catch (e) {} }, 10100);
-      say(n ? 'Used ' + filled.length + (rs.length ? ' + ' + rs.length + ' rating' + (rs.length > 1 ? 's' : '') : '') + ' in ' + sysLabelNow() + '.' : noFile ? 'Ratings need a place from the sheet.' : 'Nothing new: the call already has these.', n ? 'done' : '', 6000); };
+      say(n ? T('use.done', { n: filled.length + (rs.length ? ' + ' + rs.length + ' rating' + (rs.length > 1 ? 's' : '') : ''), sys: sysLabelNow() }) : noFile ? T('use.noplace') : T('use.nothing'), n ? 'done' : '', 6000); };
     if (!clash.length && !rclash.length) { apply(false); return; }
     const where = src.replace(/^from /, '');
-    ask('The open call already has a different value' + (clash.length + rclash.length > 1 ? 's' : '') + ': ' + clash.map(c => c.F.name + ': call ' + c.cur + ' / ' + where + ' ' + c.v).concat(rclash.map(c => c.R.col + ': call ' + c.cur + ' / ' + where + ' ' + c.R.v)).join('; '),
-      [['Keep the call\'s', () => apply(false)], ['Use the ticked ones', () => apply(true)]]);   // (2): closing it changes nothing
+    ask(T('use.clash') + (clash.length + rclash.length > 1 ? 's' : '') + ': ' + clash.map(c => c.F.name + ': call ' + c.cur + ' / ' + where + ' ' + c.v).concat(rclash.map(c => c.R.col + ': call ' + c.cur + ' / ' + where + ' ' + c.R.v)).join('; '),
+      [[T('use.keep'), () => apply(false)], [T('use.take'), () => apply(true)]]);   // (2): closing it changes nothing
   }
   function undoUse() { if (!histUndo || histUndo.until < Date.now()) return; const cur = (call.__sys && call.__sys.cur) || 'A';
-    if (histUndo.sys && cur !== histUndo.sys) { say('Switch back to ' + ((call.__sys && call.__sys.labels && call.__sys.labels[histUndo.sys]) || histUndo.sys) + ' to undo.', 'warn', 5000); return; }   // 0.48.0 (PART B (3)): never into another system
+    if (histUndo.sys && cur !== histUndo.sys) { say(T('use.switch', { sys: (call.__sys && call.__sys.labels && call.__sys.labels[histUndo.sys]) || histUndo.sys }), 'warn', 5000); return; }   // 0.48.0 (PART B (3)): never into another system
     Object.keys(histUndo.before).forEach(id => { const v = histUndo.before[id]; if (v == null || v === '') delete call[id]; else call[id] = v; setSrc(id, histUndo.src[id] || ''); try { refreshDiff(id); } catch (e) {} });
     if (histUndo.spec && call.__file) call.__file.spec = histUndo.spec;
-    call.__from = histUndo.from; try { runCalcs(); } catch (e) {} lsSet(K.call, call); say('Undone: the call is as it was.', 'done', 5000); histUndo = null; paintHist(); }
+    call.__from = histUndo.from; try { runCalcs(); } catch (e) {} lsSet(K.call, call); say(T('use.undone'), 'done', 5000); histUndo = null; paintHist(); }
   function openTagVisit(f) {   // 0.48.0 (PART B (6)); 0.49.0: from the line's ⋯ menu (the tag itself is not tappable)
     const P = f.place && placeById(f.place); openHistory([f.place].filter(Boolean), (P ? placeTitle(P) : f.place) + ' · ' + f.date); if (!hist) return;
     hist.mode = 'one'; hist.vid = f.vid; hist.show = 'report'; hist.only = true; lsSet(K_HISTNAV, hist); paintHist(); }
-  const fromCardText = f => 'From ' + [f.where || tagLine(f).replace(/^\d{4}-\d{2}-\d{2} · /, ''), f.date, f.type, f.tech].filter(Boolean).join(' · ');
+  const fromCardText = f => T('use.from') + ' ' + [f.where || tagLine(f).replace(/^\d{4}-\d{2}-\d{2} · /, ''), f.date, f.type, f.tech].filter(Boolean).join(' · ');
   const unitPrefix = B => { const r = (condoRulesOf(B) || []).find(x => String(x['Kind'] || '').toLowerCase() === 'floors' && String(x['Prefix'] || '').trim()); return r ? String(r['Prefix']).trim().replace(/[-\s]+$/, '') : ''; };
   function tagLine(f) {   // 0.49.0 (PART M, CARRY 47): DATE first, then the unit with its building prefix, then the building / site name ('2026-09-01 · N404 Test Oceana North'); a house = date + place name
     const P = f.place && placeById(f.place);
@@ -10145,25 +10249,25 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function histTitle(rows) {   // 0.54.0 (no. 202 E2): the title follows the filter: 'Mary Jones · SYS 5', with All on: 'Mary Jones · All systems'
     const t = String(hist.title || ''); if (!histFilterBar(rows)) return t; const ss = (call.__sys && call.__sys.labels) || {}, labs = Object.keys(ss).map(k => ss[k]).concat(['System 1']);
     rows.forEach(r => { const l = hg(r, 'System label'); if (l) labs.push(l); }); let base = t; labs.forEach(l => { if (l && base.endsWith(' · ' + l)) base = base.slice(0, -(l.length + 3)); });
-    if (!hist.sys) return base + ' · All systems'; const lab = (ss[hist.sys]) || (rows.find(r => hg(r, 'System Id') === hist.sys) ? sysName(rows.find(r => hg(r, 'System Id') === hist.sys)) : ''); return lab ? base + ' · ' + sysShow(lab) : t; }
+    if (!hist.sys) return base + ' · ' + T('hist.allsys'); const lab = (ss[hist.sys]) || (rows.find(r => hg(r, 'System Id') === hist.sys) ? sysName(rows.find(r => hg(r, 'System Id') === hist.sys)) : ''); return lab ? base + ' · ' + sysShow(lab) : t; }
   function histHtml() {
-    if (!hist) return '<div class="proof-hi"><div class="proof-empty">Open History from Find, the condo screen or the systems strip.</div></div>';
+    if (!hist) return '<div class="proof-hi"><div class="proof-empty">' + esc(T('hist.start')) + '</div></div>';
     const all = histRows(), head = '<div class="proof-hi-title">' + esc(histTitle(all)) + '</div>';
     if (hist.mode === 'cmp') { const c = cmpHtml(); if (c) return c; }
     if (hist.mode === 'one') { const r = histOneRow();
-      if (!r && (hist.only || histNet.st === 'loading')) return '<div class="proof-hi">' + head + '<div class="proof-empty">' + (histNet.st === 'loading' || !histNet.st ? 'Looking up the visit...' : histNet.st === 'ok' ? 'That visit is not on the sheet any more.' : 'No signal, and this phone has no copy of that visit.') + '</div></div>';   // 0.49.0 (R3)
+      if (!r && (hist.only || histNet.st === 'loading')) return '<div class="proof-hi">' + head + '<div class="proof-empty">' + esc(histNet.st === 'loading' || !histNet.st ? T('hist.loading') : histNet.st === 'ok' ? T('hist.gone') : T('hist.nosignal')) + '</div></div>';   // 0.49.0 (R3)
       if (!r) { hist.mode = 'list'; return histHtml(); }
-      const tg = '<div class="proof-hi-tog">' + HIST_VIEWS.map(([k, w]) => '<button type="button" data-hshow="' + k + '"' + ((hist.show || 'report') === k ? ' class="on"' : '') + '>' + w + '</button>').join('') + '</div>';   // 0.46.0 (PART 4): 4 view chips
-      const top = '<div class="proof-hi-one-h"><b>' + esc(hg(r, 'Date') + (hg(r, 'Time') ? ' ' + hg(r, 'Time') : '')) + '</b> · ' + esc([hg(r, 'Call type'), hg(r, 'Tech'), sysName(r)].filter(Boolean).join(' · ')) + (r._legacy ? ' <i class="proof-hi-leg">Legacy (read only)</i>' : '') + (r._mine ? ' <i class="proof-hi-mine">on this phone</i>' : '') + (eqLine(r) ? '<div class="proof-hi-eq">' + esc(eqLine(r)) + '</div>' : '') + '</div>';
-      let body; if (hist.show === 'all') body = histEverything(r); else if (hist.show === 'specs' || hist.show === 'readings') body = histView2(r, hist.show); else { const rp = histReport(r); body = (rp.rebuilt ? '<div class="proof-hi-note">Rebuilt from the saved values (this visit was saved before the report was kept).</div>' : '') + '<pre class="proof-hi-rep">' + esc(rp.text || 'No report lines.') + '</pre>'; }
+      const tg = '<div class="proof-hi-tog">' + HIST_VIEWS.map(([k, w]) => '<button type="button" data-hshow="' + k + '"' + ((hist.show || 'report') === k ? ' class="on"' : '') + '>' + esc(T(w)) + '</button>').join('') + '</div>';   // 0.46.0 (PART 4): 4 view chips
+      const top = '<div class="proof-hi-one-h"><b>' + esc(hg(r, 'Date') + (hg(r, 'Time') ? ' ' + hg(r, 'Time') : '')) + '</b> · ' + esc([hg(r, 'Call type'), hg(r, 'Tech'), sysName(r)].filter(Boolean).join(' · ')) + (r._legacy ? ' <i class="proof-hi-leg">' + esc(T('hist.legacy')) + '</i>' : '') + (r._mine ? ' <i class="proof-hi-mine">' + esc(T('hist.mine')) + '</i>' : '') + (eqLine(r) ? '<div class="proof-hi-eq">' + esc(eqLine(r)) + '</div>' : '') + '</div>';
+      let body; if (hist.show === 'all') body = histEverything(r); else if (hist.show === 'specs' || hist.show === 'readings') body = histView2(r, hist.show); else { const rp = histReport(r); body = (rp.rebuilt ? '<div class="proof-hi-note">' + esc(T('hist.rebuilt')) + '</div>' : '') + '<pre class="proof-hi-rep">' + esc(rp.text || T('hist.norep')) + '</pre>'; }
       return '<div class="proof-hi proof-hi-one' + (r._legacy ? ' leg' : '') + '">' + head + top + tg + '<div class="proof-hi-body">' + body + '</div></div>'; }
     const rows = hist.sys ? all.filter(r => hg(r, 'System Id') === hist.sys) : all, st = histStatus(all);
     const pk = hist.pick || [];
     const junk = r => /^test junk$/i.test(hg(r, 'Status'));   // 0.44.0 (R3): a row marked 'Test junk' on the sheet shows greyed
     const list = rows.map(r => '<button type="button" class="proof-hi-v' + (r._legacy || junk(r) ? ' leg' : '') + (pk.indexOf(hg(r, 'Visit Id')) >= 0 ? ' picked' : '') + '" data-hvid="' + esc(hg(r, 'Visit Id')) + '">' + (junk(r) ? '' : '<span class="proof-hi-tick" role="checkbox" aria-checked="' + (pk.indexOf(hg(r, 'Visit Id')) >= 0) + '" data-htick="' + esc(hg(r, 'Visit Id')) + '">' + (pk.indexOf(hg(r, 'Visit Id')) >= 0 ? '✓' : '') + '</span>') + '<b>' + esc([hg(r, 'Date'), hg(r, 'Call type'), hg(r, 'Tech'), sysName(r)].filter(Boolean).join(' · ')) + '</b>' +
-      (hist.places.length > 1 && hg(r, 'Address') ? '<i>' + esc(hg(r, 'Address')) + '</i>' : '') + '<span>' + histCardHtml(r) + '</span>' + (eqLine(r) ? '<em class="proof-hi-eq">' + esc(eqLine(r)) + '</em>' : '') + (junk(r) ? '<em>Test junk</em>' : r._legacy ? '<em>Legacy (read only)</em>' : r._mine && histNet.st === 'ok' ? '<em>on this phone, not on the sheet yet</em>' : '') + '</button>').join('');
-    const none = histNet.st === 'loading' && !all.length ? '' : '<div class="proof-empty">' + (all.length ? 'No visits for this system yet.' : 'No visits yet.') + '</div>';
-    const cmpBar = '<div class="proof-hi-cmpbar">' + (pk.length ? '<button type="button" data-hcmp="1"' + (pk.length < 2 ? ' disabled' : '') + '>Compare ' + pk.length + ' visit' + (pk.length === 1 ? '' : 's') + '</button><button type="button" data-hclear="1">Clear</button>' : '<span>Tick up to 3 visits of one system to compare them.</span>') + '</div>';
+      (hist.places.length > 1 && hg(r, 'Address') ? '<i>' + esc(hg(r, 'Address')) + '</i>' : '') + '<span>' + histCardHtml(r) + '</span>' + (eqLine(r) ? '<em class="proof-hi-eq">' + esc(eqLine(r)) + '</em>' : '') + (junk(r) ? '<em>' + esc(T('hist.junk')) + '</em>' : r._legacy ? '<em>' + esc(T('hist.legacy')) + '</em>' : r._mine && histNet.st === 'ok' ? '<em>' + esc(T('hist.mine.long')) + '</em>' : '') + '</button>').join('');
+    const none = histNet.st === 'loading' && !all.length ? '' : '<div class="proof-empty">' + esc(all.length ? T('hist.nonesys') : T('hist.none')) + '</div>';
+    const cmpBar = '<div class="proof-hi-cmpbar">' + (pk.length ? '<button type="button" data-hcmp="1"' + (pk.length < 2 ? ' disabled' : '') + '>' + esc(pk.length === 1 ? T('cmp.btn1') : T('cmp.btn', { n: pk.length })) + '</button><button type="button" data-hclear="1">' + esc(T('cmp.clear')) + '</button>' : '<span>' + esc(T('cmp.tick')) + '</span>') + '</div>';
     return '<div class="proof-hi">' + head + histFilterBar(all) + (rows.length > 1 ? cmpBar : '') + (st ? '<div class="proof-hi-st">' + esc(st) + '</div>' : '') + '<div class="proof-hi-list">' + (list || none) + '</div></div>';
   }
   window.EngineSlots['history'] = { render() { if (hist && !histNet.st) { histNet.st = 'loading'; setTimeout(histFetch, 0); } return '<div class="proof-hist">' + histHtml() + '</div>'; } };   // after a reload on History: look again
@@ -10177,8 +10281,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const tk = e.target.closest('[data-htick]');
     if (tk) { const id = tk.dataset.htick, pk = hist.pick || [], r = histRows().find(x => hg(x, 'Visit Id') === id), i = pk.indexOf(id);   // 0.43.0: tick for Compare
       if (i >= 0) pk.splice(i, 1); else { const f = pk.length && histRows().find(x => hg(x, 'Visit Id') === pk[0]);
-        if (f && r && (hg(f, 'Place Id') !== hg(r, 'Place Id') || (hg(f, 'System Id') || 'A') !== (hg(r, 'System Id') || 'A'))) { say('Compare visits of one system: ' + (sysName(f) || 'this one') + (hg(f, 'Address') && hg(f, 'Place Id') !== hg(r, 'Place Id') ? ' at ' + hg(f, 'Address') : '') + '.', 'warn', 5000); return; }
-        if (pk.length >= 3) { say('Up to 3 visits side by side.', 'warn', 4000); return; } pk.push(id); }
+        if (f && r && (hg(f, 'Place Id') !== hg(r, 'Place Id') || (hg(f, 'System Id') || 'A') !== (hg(r, 'System Id') || 'A'))) { say(T('cmp.onesys', { name: (sysName(f) || 'this one') + (hg(f, 'Address') && hg(f, 'Place Id') !== hg(r, 'Place Id') ? ' at ' + hg(f, 'Address') : '') }), 'warn', 5000); return; }
+        if (pk.length >= 3) { say(T('cmp.max'), 'warn', 4000); return; } pk.push(id); }
       hist.pick = pk; }
     else if (t.dataset.hcmp) { if ((hist.pick || []).length < 2) return; hist.mode = 'cmp'; }
     else if (t.dataset.hclear) hist.pick = [];
@@ -10276,15 +10380,16 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function startFindHist() { saveBeforeHist(); findHist = true; try { clearFind(); } catch (e) {} goView('find'); paintFindMode(); }
   function leaveFindHist() { if (!findHist) return; findHist = false; paintFindMode(); }
   window.EngineActions['open-history'] = () => {
-    if (!histView) { say('This sheet has no History screen yet.', 'warn', 6000); return; }
+    if (!histView) { say(T('hist.nosheet'), 'warn', 6000); return; }
     const pid = callPid(), s = call.__sys;
     if (!pid || /^NU-/.test(pid) && !placeById(pid)) { startFindHist(); return; }
-    ask('History', [['History of ' + callTitle(), () => { try { blurNow(); } catch (e) {} openHistory([pid], callTitle() + ' · ' + ((s && s.labels && s.labels[s.cur]) || 'System 1'), (s && s.cur) || 'A'); }],
-      ['Look up another place', () => startFindHist()], ['Cancel', () => {}]]);
+    ask(T('hist.ask'), [[T('hist.ask.this', { name: callTitle() }), () => { try { blurNow(); } catch (e) {} openHistory([pid], callTitle() + ' · ' + ((s && s.labels && s.labels[s.cur]) || 'System 1'), (s && s.cur) || 'A'); }],
+      [T('hist.ask.other'), () => startFindHist()], [T('hist.ask.cancel'), () => {}]]);
   };
-  const TITLE_SWAP = [['find.title', 'Find (history)'], ['condo.title', 'Which unit? (history)'], ['condo.hint', 'Tap a unit to see its past visits. Grey = not on file (no visits).']];   // 0.47.0: + the grid's hint
+  const TITLE_SWAP = [['find.title', 'findhist.title'], ['condo.title', 'condo.histtitle'], ['condo.hint', 'condo.histhint']];   // 0.57.0: keys of the Labels tab (TITLE_SWAP_T gives the words)
+  const TITLE_SWAP_T = () => TITLE_SWAP.map(x => [x[0], T(x[1])]);   // 0.47.0: + the grid's hint
   function paintFindMode() {   // the Find / condo titles + the 'Cancel history' chip follow the mode (the sheet's own words come back when it ends)
-    TITLE_SWAP.forEach(([pid, word]) => { const part = document.querySelector('#viewport-canvas-frame .grid-split-partition[data-pid="' + pid + '"]'); if (!part) return;
+    TITLE_SWAP_T().forEach(([pid, word]) => { const part = document.querySelector('#viewport-canvas-frame .grid-split-partition[data-pid="' + pid + '"]'); if (!part) return;
       const w = document.createTreeWalker(part, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (!t || (n.__proofWas == null && (!n.parentElement || !n.parentElement.getClientRects().length || n.parentElement.closest('.cell-corner-tag, .split-width-tag')))) continue;   // the shown words, not the editor's tags
         if (findHist) { if (t !== word) { if (n.__proofWas == null) n.__proofWas = n.nodeValue; n.nodeValue = word; } } else if (n.__proofWas != null) { n.nodeValue = n.__proofWas; delete n.__proofWas; } break; } });
     document.body.classList.toggle('proof-fh', findHist);
@@ -10585,15 +10690,15 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     try { const f = await here('silent'); silentBusy = false; if (((call.__file && call.__file.place) || call.__placeId) !== pid) return; keepLoc(Object.assign(f, { place: pid }), 'silent'); saveCall('location'); } catch (e) { silentBusy = false; }
   }
   const hasNewCustomer = () => { let y = false; eachCell(engineState, p => { if (p.clickAction === 'start-new-customer') y = true; }); return y; };
-  function resultsHtml() { return (findHist ? '<div class="proof-fh-bar"><b>Find (history).</b> <span>Tap a place to see its past visits.</span> <button type="button" data-fhcancel="1">Cancel history</button></div>' : '') + resultsHtml0(); }   // 0.45.0 (PART 3)
+  function resultsHtml() { return (findHist ? '<div class="proof-fh-bar"><b>' + esc(T('findhist.bar')) + '</b> <span>' + esc(T('findhist.hint')) + '</span> <button type="button" data-fhcancel="1">' + esc(T('findhist.cancel')) + '</button></div>' : '') + resultsHtml0(); }   // 0.45.0 (PART 3)
   function resultsHtml0() {
     const all = matches();
-    if (!all) return '<div class="proof-count proof-hint">Type to find</div>';
-    const q = typed(); if (!all.length && q[2] && !q[0] && !q[1] && digits(q[2]).length < 3) return '<div class="proof-count proof-hint">Type 3 or more digits</div>';   // 0.13.1 (R2)
-    if (!all.length) return '<div class="proof-empty">No match. Change what you typed' + (hasNewCustomer() ? ', or tap New customer.' : '.') + '</div>';
+    if (!all) return '<div class="proof-count proof-hint">' + esc(T('find.type')) + '</div>';
+    const q = typed(); if (!all.length && q[2] && !q[0] && !q[1] && digits(q[2]).length < 3) return '<div class="proof-count proof-hint">' + esc(T('find.digits')) + '</div>';   // 0.13.1 (R2)
+    if (!all.length) return '<div class="proof-empty">' + esc(T(hasNewCustomer() ? 'find.none.new' : 'find.none')) + '</div>';
     const m = all.slice(0, LIST_MAX);
-    const count = (nearMe && !typed().some(Boolean) ? 'Near me, nearest first: ' : '') + (all.length > LIST_MAX ? LIST_MAX + ' of ' + all.length + ': keep typing' : all.length + (all.length === 1 ? ' match' : ' matches'));
-    return '<div class="proof-count">' + count + '</div><div class="proof-list">' + m.map(x => '<button type="button" class="proof-hit" data-i="' + x.i + '">' + (histView && x.h.place && x.h.place.id && !/^NU-/.test(x.h.place.id) ? '<span class="proof-hist-b" role="button" data-hp="' + x.i + '">History</span>' : '') + '<em class="proof-why">Matched: ' + x.why.map(w => PART_WORD[w]).join(', ') + (x.likely ? ' (likely)' : '') + '</em><b>' + esc(cardMain(x.h)) + '</b>' + (x.h.onPhone ? ' <i>on this phone</i>' : '') +
+    const count = esc((nearMe && !typed().some(Boolean) ? T('find.near') + ' ' : '') + (all.length > LIST_MAX ? T('find.more', { max: LIST_MAX, n: all.length }) : all.length === 1 ? T('find.one') : T('find.many', { n: all.length })));
+    return '<div class="proof-count">' + count + '</div><div class="proof-list">' + m.map(x => '<button type="button" class="proof-hit" data-i="' + x.i + '">' + (histView && x.h.place && x.h.place.id && !/^NU-/.test(x.h.place.id) ? '<span class="proof-hist-b" role="button" data-hp="' + x.i + '">' + esc(T('find.histpill')) + '</span>' : '') + '<em class="proof-why">' + esc(T('find.matched')) + ' ' + x.why.map(w => PART_WORD[w]).join(', ') + (x.likely ? ' ' + esc(T('find.likely')) : '') + '</em><b>' + esc(cardMain(x.h)) + '</b>' + (x.h.onPhone ? ' <i>' + esc(T('find.onphone')) + '</i>' : '') +
       cardLines(x.h) + (x.dist != null ? '<em class="proof-dist">' + esc(miles(x.dist)) + '</em>' : '') + '</button>').join('') + '</div>';
   }
   const paintResults = () => document.querySelectorAll('.proof-results').forEach(el => { el.innerHTML = resultsHtml(); });
@@ -10638,9 +10743,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function loadSite(x, extra) {
     const cur = (call.__file && call.__file.place) || call.__placeId || '', nid = x ? pidOf(x) : '';
     if (x && (call.__visit || enteredSomething()) && cur && nid && cur !== nid) {   // 0.41.0 (R8): entries typed but not saved yet ask too
-      ask((call.__visit ? 'This call is saved for ' + placeWord(cur) : 'This call has entries for ' + placeWord(cur) + ' (not saved yet)') + '. Start a new call for ' + placeWord(nid, x) + '?', [['Start a new call', () => {
+      ask((call.__visit ? T('new.saved', { place: placeWord(cur) }) : T('new.entries', { place: placeWord(cur) })) + ' ' + T('new.ask', { place: placeWord(nid, x) }), [[T('new.go'), () => {
         const go = () => { freshCall(); loadSiteNow(x, extra); };
-        if (allOpenCount()) askAtClose(go); else go(); }], ['Stay on this call', () => {}]]);
+        if (allOpenCount()) askAtClose(go); else go(); }], [T('new.stay'), () => {}]]);
       return;
     }
     loadSiteNow(x, extra);
@@ -11268,7 +11373,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   async function readBundle(notes, profile) {
     let st, it, fl, ps, si = null;
     let ct = null, cm = null, sg = null, pl = null, pr = null, eq = null;
-    const icP = gviz('Icons').catch(() => null);   // 0.50.0 (PART A): a missing tab = the built-in icons
+    const icP = gviz('Icons').catch(() => null), lbP = gviz('Labels').catch(() => null);   // 0.57.0: + the Labels tab (missing = the built-in words)   // 0.50.0 (PART A): a missing tab = the built-in icons
     const onFile = Promise.all([gviz('Places').catch(() => null), gviz('Place rules').catch(() => null), gviz('Equipment').catch(() => null)]);   // C7a (a missing tab = null); 0.26.0 (R12): started together with the layout tabs below
     try { [st, it, fl, ps, si, ct, cm, sg, [pl, pr, eq]] = await Promise.all([gviz('Structure'), gviz('Items'), gviz('Fields'), gviz('Profile sizes'), gviz('Sites').catch(() => null), gviz('Call types').catch(() => null), gviz('Comments', 0, true).catch(() => null), gviz('Settings').catch(() => null), onFile.catch(() => [null, null, null])]); }   // Settings: 0.22.3
     catch (e) { return { failed: true, why: e.message }; }
@@ -11287,7 +11392,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     }
     const opt = { fields: hasF ? fl.rows : null, sizes: hasF && hasP ? ps.rows : null, profile };
     const ic = await icP, icRows = ic && hasCols(ic, ['Name', 'SVG text']) ? ic.rows : null;
-    const rows = bundleRows(st.rows, items.rows, opt); rows._icons = parseIcons(icRows, notes);
+    const lb = await lbP, lbRows = lb && hasCols(lb, ['Key', 'Text']) ? lb.rows : null;
+    const rows = bundleRows(st.rows, items.rows, opt); rows._icons = parseIcons(icRows, notes); rows._labels = parseLabels(lbRows, notes);
     if (!build(rows).used) return { failed: true, why: 'nothing on Structure + Items could be drawn' };
     const knownS = STRUCTURE_COLS.concat(['Templates']), knownI = ['Id', 'Line', 'Cell'].concat(ITEM_B1_COLS, ['Input style', 'Wheel', 'Templates'], COLS.slice(6), Object.keys(COLPROP), ['Icon', 'Press style', 'Min size', 'Max size']);   // no Weight: widths live on Structure
     const unknown = st.labels.filter(l => l && knownS.indexOf(l) < 0).map(l => 'Structure: ' + l).concat(items.labels.filter(l => l && knownI.indexOf(l) < 0).map(l => itemsTab + ': ' + l),
@@ -11304,7 +11410,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     rows._places = plRows ? parsePlaces(plRows, prRows, eqRows, notes) : null;   // C7a: travels with this copy (offline after one load)
     const cmTab = cm && fl && cm.grid && cm.grid.some(r => r.some(l => l && fl.rows.some(x => cmNf(g2(x, 'Name')) === cmNf(l)))) ? { grid: cm.grid } : null;   // C3b / C3c (a wrong-tab answer matches no Field Name)
     rows._comments = cmTab ? parseComments(cmTab, fl.rows, notes) : null;
-    lsSet(K.bundle, { at: Date.now(), structure: st.rows, items: items.rows, itemsTab, fields: opt.fields, sizes: opt.sizes, sites: sitesRows, ctypes: ctRows, comments: cmTab, settings: sgRows, places: plRows, rules: prRows, equip: eqRows, icons: icRows });
+    lsSet(K.bundle, { at: Date.now(), structure: st.rows, items: items.rows, itemsTab, fields: opt.fields, sizes: opt.sizes, sites: sitesRows, ctypes: ctRows, comments: cmTab, settings: sgRows, places: plRows, rules: prRows, equip: eqRows, icons: icRows, labels: lbRows });
     return { rows, source: 'bundle', sourceText: bundleText(opt, itemsTab, 'Layout read from ') };
   }
   function bundleText(opt, itemsTab, lead) {
@@ -11321,6 +11427,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     rows._comments = c.comments && c.fields ? parseComments(c.comments, c.fields, siteNotes) : null;   // C3b
     rows._settings = parseSettings(Array.isArray(c.settings) ? c.settings : null, siteNotes);   // 0.22.3
     rows._icons = parseIcons(Array.isArray(c.icons) ? c.icons : null, siteNotes);   // 0.50.0
+    rows._labels = parseLabels(Array.isArray(c.labels) ? c.labels : null, siteNotes);   // 0.57.0
     rows._places = Array.isArray(c.places) ? parsePlaces(c.places, Array.isArray(c.rules) ? c.rules : null, Array.isArray(c.equip) ? c.equip : null, siteNotes) : null;   // C7a
     return build(rows).used ? { rows, at: c.at, notes: siteNotes, text: bundleText(opt, c.itemsTab || 'Items', 'Layout from the last good copy of ') } : null;
   }
@@ -11743,7 +11850,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     CALL_TYPES = Array.isArray(L.rows._ctypes) ? L.rows._ctypes : null;   // C1b: from the copy that won
     COMMENTS = L.rows._comments || null; try { applyDefaults(); } catch (e) {}   // C3b
     SETTINGS = L.rows._settings || {};   // 0.22.3
-    SHEET_ICONS = L.rows._icons || {};   // 0.50.0 (PART A): from the copy that won (none = the built-in icons)
+    SHEET_ICONS = L.rows._icons || {}; LABELS = L.rows._labels || {};   // 0.57.0   // 0.50.0 (PART A): from the copy that won (none = the built-in icons)
     ONFILE = L.rows._places || null; FCTL = Array.isArray(L.rows._fctl) ? L.rows._fctl : []; SCOPE = L.rows._scope && typeof L.rows._scope === 'object' ? L.rows._scope : {};   // C7a; 0.32.0 SCOPE
     MISSING = Array.isArray(L.rows._missing) ? L.rows._missing : [];   // 0.26.1
     try { stampDate(); } catch (e) {}   // 0.26.0 (C1)

@@ -454,3 +454,14 @@
   not in the list still shows (equipNow keeps it; the next tap goes to the list's first).
 - Free-text settings checked by SETTING_CHECK (a bad value = note + built-in value).
 - Tests: r72 (9 checks; the new ones fail on 0.55.0; T0 = the test sheet's own rows change nothing). r31 F12 updated (PMI since 0.53.0).
+
+## 0.57.0 (Prompts no. 202 stage 4: the Labels tab)
+- LB = { key: [built-in text, where] } (95 keys); T(key, vars) = the Labels tab's Text, else the built-in; {n} {name} {sys} {place} {v}
+  {t} {max} {choice} filled by the page. parseLabels: an unknown key / a key twice = footer note; blank Text = built-in. The tab is read by
+  gviz like Icons (missing = built-in words) and kept in the cached sheet copy (K.bundle.labels). Internal choice keys (later, typo,
+  newCust, ...) never change. Screens: Find (count, empty, hints, card words, History pill), Find (history) bar + Cancel, condo grid
+  (history title / hint, on file / new, floor), History (question, empty states, view chips, legacy / phone tags, All, All systems),
+  Compare (buttons, hints, note, equipment row), Use in this call (bar, ratings group, messages, clash question), call-type messages,
+  the new-call question, the different-from-file choices + messages, the ⋯ menu pin, the Report page buttons.
+- tools/convert-to-0570.js reads LB from proof.js (the fixture / test sheet list never goes stale). window.__proofLabels() = the list.
+- Tests: r73 (8 checks; the new ones fail on 0.56.0).
