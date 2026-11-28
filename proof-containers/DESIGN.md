@@ -518,3 +518,14 @@
   script's old-value guard). No script change (Slot / Type are in PIECE_IDENT).
 - R3: light TUNE: .proof-hi-tab td.diff #fde68a, text #78350f, inset 3 px #d97706 bar (Q2).
 - Tests: r78 (9 checks; fail on 0.58.2 except R1c, an offline guard).
+
+## 0.59.0 (Prompts no. 210 stage 1: the Theme tab, Task H4)
+- A: tab 'Theme' (Role | Dark | Light | Notes), read with the bundle (cached = offline). TH_ROLES: 34 roles, each a FAMILY of shades of one
+  kind found in the page's own CSS (proof + engine + Tailwind) by thRole() (selector hints first, then hue / luminance). A row holding today's
+  main shade (or blank) makes NO override (the page is exactly 0.58.3). A changed row: themeScan() reads the dark rules once; applyTheme()
+  writes '#proof-theme' with 'html:root body:not(.light-theme) <sel>' (dark) and 'html:root body.light-theme <sel>' (light) rules, every
+  shade moved by the same hue / lightness / saturation shift (thShift, Q1); Light blank or today's = made from the new Dark (thLight = the
+  lightgen.py maths in JS, Q2). Header names (a shared Tailwind class) and the Compare bar (light only) are set by their own selectors.
+  A bad value / unknown role = today's + a footer note. Fixture tools/convert-to-0590.js (reads TH_ROLES), S59.
+- B: TH_PAIRS: a text role on its background under 4.5 : 1 (frames 3 : 1), dark or light, only for changed rows = a footer note (kept, Q3).
+- Tests: r79 (10 checks; A1 + UPG are guards, the rest fail on 0.58.3).

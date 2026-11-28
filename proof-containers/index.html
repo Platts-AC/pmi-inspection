@@ -4032,7 +4032,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.58.3', stamp: '2026-11-28 12:30:30', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.58.3', stamp: '2026-11-28 13:40:08', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8852,6 +8852,144 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function parseLabels(rows, notes) { const out = {}; (rows || []).forEach((r, i) => { const k = String(r['Key'] == null ? '' : r['Key']).trim(), t = r['Text'] == null ? '' : String(r['Text']); if (!k) return;
     if (!LB[k]) { notes.push('Labels row ' + (i + 2) + ': "' + k + '" is not a built-in text this page knows; not used.'); return; } if (k in out) { notes.push('Labels row ' + (i + 2) + ': "' + k + '" is there twice (the first one is used).'); return; } if (t.trim() !== '') out[k] = t.trim(); }); return out; }
   window.__proofLabels = () => Object.keys(LB).map(k => [k, LB[k][0], LB[k][1]]);   // the full list (tests, the sheet fill)
+  // ---------- 0.59.0 (Prompts no. 210, Task H4): the Theme tab (Role | Dark | Light | Notes) ----------
+  // Every page colour belongs to a ROLE: a family of shades of one kind (background / text / frame) found in the page's own CSS (proof +
+  // engine + Tailwind). A row that holds today's main shade (or is blank) changes NOTHING: no override is made at all. A changed row makes
+  // override rules: Dark only in dark, Light only in light; the role's main shade becomes the new colour and its other shades move with it
+  // (the same hue / lightness / saturation shift, Q1). Light blank or still today's while Dark changed = made from the new Dark the lightgen
+  // way (Q2). A bad value = today's colour + a footer note. A text role on its background under 4.5 : 1 (frames 3 : 1) = a footer note, the
+  // colour is kept (B; only rows that differ from today, Q3).
+  const TH_ROLES = [   // key, name, kind (bg | fg | bd | box = box-shadow bar), today's dark, today's light, notes (where it shows)
+    ['page', 'Page background', 'bg', '#070e1b', '#ffffff', 'behind everything: the darkest navy shades'],
+    ['section', 'Section background', 'bg', '#0c1a2e', '#eef3fb', 'the section bands and cells'],
+    ['header', 'Header background', 'bg', '#070e1a', '#f8fafc', 'the top button rows (they stay on screen)'],
+    ['box', 'Box background', 'bg', '#07111f', '#ffffff', 'the boxes you type in'],
+    ['button', 'Button background', 'bg', '#0f213a', '#ecf2fa', 'buttons, pills, the cards on Find and History (the lighter navy shades)'],
+    ['on', 'Button on', 'bg', '#0f766e', '#d4f7f5', 'a pressed / chosen button (the screen you are on, a SYS pill on)'],
+    ['popup', 'Pop-up background', 'bg', '#0f213a', '#ecf2fa', 'cards that pop up: different-from-file, + Add system, the ⋯ menu, the editors'],
+    ['footer', 'Footer background', 'bg', '#0f172a', '#eff2f9', 'the note line at the bottom'],
+    ['frame', 'Frame', 'bd', '#2b4f7e', '#bacade', 'box, button and card frames (navy)'],
+    ['line', 'Faint line', 'bd', '#334155', '#bfcad9', 'dividers and table lines (grey)'],
+    ['text', 'Text', 'fg', '#e2e8f0', '#3d5677', 'normal text'],
+    ['faint', 'Faint text', 'fg', '#94a3b8', '#47556a', 'small grey text: units, hints, the footer'],
+    ['bright', 'Bright text', 'fg', '#ffffff', '#545454', 'white text on buttons'],
+    ['hname', 'Header names', 'fg', '#22d3ee', '#155e75', 'the small names on the top buttons (HISTORY ...)'],
+    ['ph', 'Placeholder', 'fg', '#94a3b8', '#334155', 'the grey hint inside an empty box (its lightness is the Settings row)'],
+    ['hi', 'Highlight', 'any', '#5eead4', '#0c5f52', 'teal: a chosen pill frame, + Add system, the Find distance'],
+    ['sel', 'Selection', 'any', '#22d3ee', '#085d6b', 'cyan: the selected cell in edit mode, focus'],
+    ['info', 'Info blue', 'any', '#38bdf8', '#055a81', 'sky blue: links, the mode line, crumbs'],
+    ['amber', 'Amber text', 'any', '#fbbf24', '#6d4f02', 'amber: tags, ⋯ choices, notes on file, amber frames'],
+    ['amberfill', 'Amber fill', 'bg', '#451a03', '#fbf1eb', 'amber backgrounds: pre-choice tags, the follow-up note'],
+    ['cmp', 'Compare amber', 'bg', '#451a03', '#fde68a', 'the amber cell in Compare'],
+    ['cmpbar', 'Compare amber bar', 'box', '', '#d97706', 'the 3 px bar on the left of a Compare amber cell'],
+    ['cmptext', 'Compare amber text', 'fg', '#fde68a', '#78350f', 'the text in a Compare amber cell'],
+    ['warn', 'Warning text', 'any', '#fca5a5', '#ac0606', 'red / rose: warnings and errors'],
+    ['warnfill', 'Warning fill', 'bg', '#450a0a', '#fbeaea', 'red backgrounds'],
+    ['ok', 'OK green', 'any', '#6ee7b7', '#106041', 'green: saved, OK, the current door in the badge'],
+    ['edit', 'Edit mode', 'any', '#a855f7', '#740ada', 'purple: edit mode and batch select'],
+    ['badge', 'Version badge', 'fg', '#94a3b8', '#47556a', 'the version badge text (v0.59.0 · D12)'],
+    ['chip', 'Save chip', 'fg', '#94a3b8', '#47556a', 'the Saved hh:mm chip text'],
+    ['acyan', 'Accent cyan', 'any', '#67e8f9', '#0e7490', "Items 'Accent' cyan"],
+    ['aamber', 'Accent amber', 'any', '#fcd34d', '#b45309', "Items 'Accent' amber"],
+    ['aemerald', 'Accent emerald', 'any', '#6ee7b7', '#047857', "Items 'Accent' emerald"],
+    ['apurple', 'Accent purple', 'any', '#d8b4fe', '#7e22ce', "Items 'Accent' purple"],
+    ['arose', 'Accent rose', 'any', '#fda4af', '#be123c', "Items 'Accent' rose"]
+  ];
+  const TH = {}; TH_ROLES.forEach(r => { TH[r[0]] = { key: r[0], name: r[1], kind: r[2], d0: r[3], l0: r[4], notes: r[5] }; });
+  let THEME = {};   // role key -> { dark, light } from the sheet (only rows that differ from today)
+  // colour maths (lightgen.py's, for the light shades made from a new dark)
+  const thLin = x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); };
+  const thLum = c => .2126 * thLin(c[0]) + .7152 * thLin(c[1]) + .0722 * thLin(c[2]);
+  const thRatio = (a, b) => { const x = thLum(a), y = thLum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  const thHex = s => { const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(s || '').trim()); if (!m) return null; let h = m[1]; if (h.length === 3) h = h.replace(/./g, c => c + c); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const thFmt = c => '#' + c.slice(0, 3).map(x => ('0' + Math.max(0, Math.min(255, Math.round(x))).toString(16)).slice(-2)).join('');
+  function thToHls(c) { const r = c[0] / 255, g = c[1] / 255, b = c[2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; if (mx === mn) return [0, l, 0];
+    const d = mx - mn, s = l <= .5 ? d / (mx + mn) : d / (2 - mx - mn); let h = mx === r ? (g - b) / d : mx === g ? 2 + (b - r) / d : 4 + (r - g) / d; h = (h / 6) % 1; if (h < 0) h += 1; return [h, l, s]; }
+  function thFromHls(h, l, s) { if (!s) return [l * 255, l * 255, l * 255]; const m2 = l <= .5 ? l * (1 + s) : l + s - l * s, m1 = 2 * l - m2;
+    const v = hh => { hh = ((hh % 1) + 1) % 1; return hh < 1 / 6 ? m1 + (m2 - m1) * hh * 6 : hh < .5 ? m2 : hh < 2 / 3 ? m1 + (m2 - m1) * (2 / 3 - hh) * 6 : m1; };
+    return [v(h + 1 / 3) * 255, v(h) * 255, v(h - 1 / 3) * 255].map(Math.round); }
+  const thWithL = (c, L, cap) => { const [h, , s0] = thToHls(c); return thFromHls(h, L, cap == null ? s0 : Math.min(s0, cap)); };
+  function thDarkText(c, target) { let lo = 0, hi = .6; for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (thLum(thWithL(c, mid)) > (target || .09)) hi = mid; else lo = mid; } return thWithL(c, lo); }
+  const thLight = (kind, c, a) => {   // lightgen.py: bg_light / fg_dark / border_light (null = already right for a light page)
+    if (kind === 'bg') { if (a < .6 || thLum(c) >= .25) return null; const [, l, s] = thToHls(c); return thWithL(c, s > .35 && l > .2 ? .965 - l * .25 : .975 - l * .15, .7); }
+    if (kind === 'fg') { if (1.05 / (thLum(c) + .05) >= 4.5 && a > .9) return null; return thDarkText(c); }
+    if (kind === 'bd') { if (thLum(c) >= .1 || a < .4) return null; return thWithL(c, .8, .35); }
+    return null; };
+  function thShift(c, from, to) { if (!from) return to.slice(); const a = thToHls(c), f = thToHls(from), t = thToHls(to);
+    const s = f[2] > .02 ? Math.min(1, a[2] * t[2] / f[2]) : Math.min(1, a[2] + t[2]); return thFromHls(a[0] + t[0] - f[0], Math.max(0, Math.min(1, a[1] + t[1] - f[1])), s); }
+  // which role a colour in a CSS rule belongs to (first match wins); kind = bg | fg | bd
+  function thRole(kind, sel, c) { const [h0, l, s] = thToHls(c), h = h0 * 360, L = thLum(c);
+    const acc = /data-accent="(cyan|amber|emerald|purple|rose)"/.exec(sel); if (acc) return 'a' + acc[1];
+    if (/\.proof-hi-tab td\.diff/.test(sel)) return kind === 'bg' ? 'cmp' : kind === 'fg' ? 'cmptext' : '';
+    if (/#proof-badge/.test(sel) && kind === 'fg' && s < .3) return 'badge';
+    if (/proof-savechip|header-save-pill/.test(sel) && kind === 'fg' && s < .3) return 'chip';
+    if (/::?placeholder/.test(sel)) return kind === 'fg' ? 'ph' : '';
+    if (/#proof-notes/.test(sel) && kind === 'bg') return 'footer';
+    const hueOf = () => s < .18 ? '' : (h >= 255 && h < 330) ? 'edit' : (h >= 330 || h < 15) ? 'warn' : (h < 62) ? 'amber' : (h < 165) ? 'ok' : (h < 182) ? 'hi' : (h < 196) ? 'sel' : (h < 250 && s > .55 && l > .45) ? 'info' : '';
+    if (kind === 'bg') {
+      if (/(^|[\s.])(on|ctl-on|cd-on|ct-on)\b/.test(sel) && L < .25) return 'on';
+      const hu = hueOf(); if (hu === 'amber') return 'amberfill'; if (hu === 'warn') return 'warnfill'; if (hu === 'edit' || hu === 'ok' || hu === 'hi' || hu === 'sel' || hu === 'info') return hu;
+      if (L > .25 || s > .75) return '';
+      if (/proof-face|proof-box|af-face|proof-namebox/.test(sel)) return 'box';
+      if (/#proof-(diff|addsys|fmenu|ask|cap|filter|wheel|gmenu|follow|autofill|newcust)\b|proof-card\b|pc-|pf-item/.test(sel)) return 'popup';
+      if (/row-sticky/.test(sel)) return 'header';
+      return L < .0068 ? 'page' : L < .012 ? 'section' : 'button'; }
+    if (kind === 'fg') { const hu = hueOf(); if (hu) return hu;
+      if (L < .2 || s > .45) return ''; return L > .88 ? 'bright' : L > .55 ? 'text' : 'faint'; }
+    if (kind === 'bd') { const hu = hueOf(); if (hu && s > .4 && L > .02) return hu; if (L > .2) return ''; return s < .28 ? 'line' : 'frame'; }
+    return ''; }
+  const TH_COL = /#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|rgba?\(\s*[\d.]+\s*[, ]\s*[\d.]+\s*[, ]\s*[\d.]+\s*(?:[,/]\s*(?:[^()]|\([^)]*\))*)?\)/g;
+  const thParse = t => { if (t[0] === '#') { const c = thHex(t); return c ? { c, a: 1 } : null; } const n = t.replace(/var\([^)]*\)/g, '').match(/[\d.]+/g); if (!n || n.length < 3) return null; const al = n.length > 3 ? +n[3] : 1; return { c: [+n[0], +n[1], +n[2]], a: al }; };
+  const thPut = (t, c) => { if (t[0] === '#') return thFmt(c); const sp = !/^rgba?\(\s*[\d.]+\s*,/.test(t); const rest = sp ? t.replace(/^rgba?\(\s*[\d.]+\s+[\d.]+\s+[\d.]+/, '') : t.replace(/^rgba?\(\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+/, '');
+    c = c.map(x => Math.max(0, Math.min(255, Math.round(x)))); return sp ? 'rgb(' + c.join(' ') + rest : (t.slice(0, 4) === 'rgba' ? 'rgba(' : 'rgb(') + c.join(',') + rest; };
+  const TH_KIND = p => /^(color|fill|stroke|caret-color|-webkit-text-fill-color|text-decoration-color)$/.test(p) ? 'fg' : /^background(-color|-image)?$/.test(p) ? 'bg' : /^(border(-(top|right|bottom|left))?(-color)?|outline(-color)?)$/.test(p) ? 'bd' : '';
+  function thSplitSel(sel) { const out = []; let d = 0, cur = ''; for (const ch of sel) { if (ch === '(') d++; else if (ch === ')') d--; if (ch === ',' && !d) { out.push(cur.trim()); cur = ''; } else cur += ch; } if (cur.trim()) out.push(cur.trim()); return out; }
+  const thPre = (s, light) => { const head = light ? 'html:root body.light-theme' : 'html:root body:not(.light-theme)'; return /^body\b/.test(s) ? s.replace(/^body\b(\.[\w-]+)*/, head) : /^(html|:root)\b/.test(s) ? '' : head + ' ' + s; };
+  let thScan = null;   // [{sel, prop, val, toks: [{t, role, c, a}]}] from the page's own dark rules (once)
+  function themeScan() { if (thScan) return thScan; const out = [];
+    const walk = (rules, media) => { Array.from(rules || []).forEach(r => { if (r.cssRules && !r.selectorText) { const m = r.media ? '@media ' + r.media.mediaText : r.conditionText ? '@supports ' + r.conditionText : null; if (m && !/keyframes/i.test(r.cssText.slice(0, 20))) walk(r.cssRules, media.concat([m])); return; }
+      if (!r.selectorText || !r.style || /light-theme|^html|:root/.test(r.selectorText)) return;
+      for (let i = 0; i < r.style.length; i++) { const p = r.style[i], k = TH_KIND(p); if (!k) continue; const v = r.style.getPropertyValue(p); if (!v || /var\(--(?!tw-|ph-a)/.test(v)) continue; const toks = [];
+        (v.match(TH_COL) || []).forEach(t => { const q = thParse(t); if (!q || q.a < .05) return; const role = thRole(k, r.selectorText, q.c); if (role) toks.push({ t, role, c: q.c, a: q.a }); });
+        if (toks.length) out.push({ sel: r.selectorText, prop: p, val: v, kind: k, toks, media }); } }); };
+    Array.from(document.styleSheets).forEach(ss => { if (ss.ownerNode && ss.ownerNode.id === 'proof-theme') return; try { walk(ss.cssRules, []); } catch (e) {} });
+    return (thScan = out); }
+  window.__proofThemeScanRaw = () => themeScan().map(d => ({ sel: d.sel, prop: d.prop, kind: d.kind, toks: d.toks.map(t => ({ role: t.role, hex: thFmt(t.c) })) }));
+  window.__proofThemeScan = () => { const n = {}; themeScan().forEach(d => d.toks.forEach(t => { const k = t.role + '|' + d.kind + '|' + thFmt(t.c); n[k] = (n[k] || 0) + 1; })); return n; };   // the tests / the main shades
+  function parseTheme(rows, notes) { const out = {}; (rows || []).forEach((r, i) => { const nm = String(r['Role'] == null ? '' : r['Role']).trim(); if (!nm) return;
+      const R = TH_ROLES.find(x => x[1].toLowerCase() === nm.toLowerCase() || x[0] === nm.toLowerCase()); if (!R) { notes.push('Theme row ' + (i + 2) + ': "' + nm + '" is not a role this page knows; not used.'); return; }
+      const one = (col, base) => { const v = String(r[col] == null ? '' : r[col]).trim(); if (!v) return null; const c = thHex(v); if (!c) { notes.push('Theme row ' + (i + 2) + ' (' + R[1] + '): ' + col + ' "' + v + '" is not a colour (#abc or #aabbcc): today\'s is used.'); return null; }
+        return base && thFmt(c) === base.toLowerCase() ? null : thFmt(c); };
+      const d = one('Dark', R[3]), l = one('Light', R[4]); if (d || l) out[R[0]] = { dark: d, light: l }; });
+    return out; }
+  let thMs = 0; window.__proofThemeMs = () => thMs;
+  function applyTheme() { const t0 = performance.now(); try { applyTheme0(); } finally { thMs = Math.round(performance.now() - t0); } }
+  function applyTheme0() { let el = document.getElementById('proof-theme'); const keys = Object.keys(THEME || {}); thNotes.length = 0;
+    if (!keys.length) { if (el) el.remove(); return; }
+    const want = {}; keys.forEach(k => { const R = TH[k], e = THEME[k], d0 = thHex(R.d0), l0 = thHex(R.l0), dN = e.dark ? thHex(e.dark) : null, lN = e.light ? thHex(e.light) : null;
+      want[k] = { d0, l0, dN, lN, kind: R.kind }; });
+    const css = [];
+    const lightOf = (w, kind, c, a) => { if (w.lN) { const base = thLight(kind, c, a) || c; return thShift(base, w.l0 || thLight(kind, w.d0, 1) || w.d0, w.lN); } if (w.dN) { const nd = thShift(c, w.d0, w.dN); return thLight(kind, nd, a) || nd; } return null; };
+    themeScan().forEach(d => { const hit = d.toks.filter(t => want[t.role]); if (!hit.length) return; let dv = d.val, lv = d.val, dd = false, ll = false;
+      hit.forEach(t => { const w = want[t.role]; if (w.dN) { dv = dv.split(t.t).join(thPut(t.t, thShift(t.c, w.d0, w.dN))); dd = true; } const L = lightOf(w, d.kind, t.c, t.a); if (L) { lv = lv.split(t.t).join(thPut(t.t, L)); ll = true; } });
+      const sels = thSplitSel(d.sel), wrap = s => d.media.reduceRight((x, m) => m + '{' + x + '}', s);
+      if (dd) { const s = sels.map(x => thPre(x, false)).filter(Boolean).join(','); if (s) css.push(wrap(s + '{' + d.prop + ':' + dv.replace(/!important/g, '') + '!important}')); }
+      if (ll) { const s = sels.map(x => thPre(x, true)).filter(Boolean).join(','); if (s) css.push(wrap(s + '{' + d.prop + ':' + lv.replace(/!important/g, '') + '!important}')); } });
+    // roles that are not plain CSS colours of one rule: the header names (a shared Tailwind class in dark), the Compare bar (light only)
+    const W = (k, sel, prop, fn) => { const w = want[k]; if (!w) return; if (w.dN) css.push('html:root body:not(.light-theme) ' + sel + '{' + prop + ':' + fn(thFmt(w.dN)) + '!important}'); const L = w.lN || (w.dN ? (thLight(thCk(TH[k]), w.dN, 1) || w.dN) : null); if (L) css.push('html:root body.light-theme ' + sel + '{' + prop + ':' + fn(thFmt(L)) + '!important}'); };
+    if (want.sel && !want.hname) want.hname = { d0: thHex(TH.hname.d0), l0: thHex(TH.hname.l0), dN: thHex(TH.hname.d0), lN: thHex(TH.hname.l0), kind: 'fg' };   // the header names share Selection's Tailwind class: they stay put
+    W('hname', '#viewport-canvas-frame .grid-split-partition span.font-mono.text-cyan-400', 'color', x => x);
+    W('cmpbar', '.proof-hi-tab td.diff', 'box-shadow', x => 'inset 3px 0 0 ' + x);
+    if (!el) { el = document.createElement('style'); el.id = 'proof-theme'; document.head.appendChild(el); } el.textContent = css.join('\n');
+    themeContrast(want); }
+  const thNotes = [];
+  const TH_PAIRS = [['text', 'section'], ['text', 'button'], ['text', 'box'], ['faint', 'section'], ['faint', 'button'], ['bright', 'button'], ['bright', 'on'], ['hname', 'header'], ['amber', 'section'], ['warn', 'section'], ['ok', 'section'],
+    ['cmptext', 'cmp'], ['text', 'popup'], ['faint', 'footer'], ['badge', 'section'], ['chip', 'header'], ['frame', 'section', 3], ['hi', 'section', 3]];
+  const thCk = R => R.kind === 'bg' ? 'bg' : R.kind === 'bd' || R.kind === 'box' ? 'bd' : 'fg';
+  function themeContrast(want) { const eff = (k, light) => { const R = TH[k], w = want[k] || {}, d0 = thHex(R.d0), l0 = thHex(R.l0); if (!light) return w.dN || d0; if (w.lN) return w.lN; if (w.dN) return thLight(thCk(R), w.dN, 1) || w.dN; return l0 || d0; };
+    TH_PAIRS.forEach(([f, b, min]) => { if (!want[f] && !want[b]) return; [false, true].forEach(light => { const x = eff(f, light), y = eff(b, light); if (!x || !y) return; const r = thRatio(x, y), lim = min || 4.5;
+      if (r < lim) thNotes.push('Theme: ' + TH[f].name + ' on ' + TH[b].name + ' is ' + (Math.round(r * 10) / 10) + ' : 1 (' + (light ? 'light' : 'dark') + '), hard to read (' + lim + ' : 1 or more is easy).'); }); }); }
+  window.__proofTheme = () => TH_ROLES.map(r => r.slice(0, 6));   // the full list (tests, the sheet fill)
   let SHEET_ICONS = {};
   // 0.52.0 (no. 198, PART A; Task 0.51 R1): an ALLOWLIST: only these elements and attributes stay; anything else is dropped (and named
   // in the footer); a value with url( / javascript: / data: / a backslash escape is dropped too.
@@ -11399,7 +11537,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   async function readBundle(notes, profile) {
     let st, it, fl, ps, si = null;
     let ct = null, cm = null, sg = null, pl = null, pr = null, eq = null;
-    const icP = gviz('Icons').catch(() => null), lbP = gviz('Labels').catch(() => null);   // 0.57.0: + the Labels tab (missing = the built-in words)   // 0.50.0 (PART A): a missing tab = the built-in icons
+    const icP = gviz('Icons').catch(() => null), lbP = gviz('Labels').catch(() => null), thP = gviz('Theme').catch(() => null);   // 0.59.0: + the Theme tab (missing = today's colours)   // 0.57.0: + the Labels tab (missing = the built-in words)   // 0.50.0 (PART A): a missing tab = the built-in icons
     const onFile = Promise.all([gviz('Places').catch(() => null), gviz('Place rules').catch(() => null), gviz('Equipment').catch(() => null)]);   // C7a (a missing tab = null); 0.26.0 (R12): started together with the layout tabs below
     try { [st, it, fl, ps, si, ct, cm, sg, [pl, pr, eq]] = await Promise.all([gviz('Structure'), gviz('Items'), gviz('Fields'), gviz('Profile sizes'), gviz('Sites').catch(() => null), gviz('Call types').catch(() => null), gviz('Comments', 0, true).catch(() => null), gviz('Settings').catch(() => null), onFile.catch(() => [null, null, null])]); }   // Settings: 0.22.3
     catch (e) { return { failed: true, why: e.message }; }
@@ -11419,7 +11557,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const opt = { fields: hasF ? fl.rows : null, sizes: hasF && hasP ? ps.rows : null, profile };
     const ic = await icP, icRows = ic && hasCols(ic, ['Name', 'SVG text']) ? ic.rows : null;
     const lb = await lbP, lbRows = lb && hasCols(lb, ['Key', 'Text']) ? lb.rows : null;
-    const rows = bundleRows(st.rows, items.rows, opt); rows._icons = parseIcons(icRows, notes); rows._labels = parseLabels(lbRows, notes);
+    const th = await thP, thRows = th && hasCols(th, ['Role', 'Dark']) ? th.rows : null;
+    const rows = bundleRows(st.rows, items.rows, opt); rows._icons = parseIcons(icRows, notes); rows._labels = parseLabels(lbRows, notes); rows._theme = parseTheme(thRows, notes);
     if (!build(rows).used) return { failed: true, why: 'nothing on Structure + Items could be drawn' };
     const knownS = STRUCTURE_COLS.concat(['Templates']), knownI = ['Id', 'Line', 'Cell'].concat(ITEM_B1_COLS, ['Input style', 'Wheel', 'Templates'], COLS.slice(6), Object.keys(COLPROP), ['Icon', 'Press style', 'Min size', 'Max size']);   // no Weight: widths live on Structure
     const unknown = st.labels.filter(l => l && knownS.indexOf(l) < 0).map(l => 'Structure: ' + l).concat(items.labels.filter(l => l && knownI.indexOf(l) < 0).map(l => itemsTab + ': ' + l),
@@ -11436,7 +11575,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     rows._places = plRows ? parsePlaces(plRows, prRows, eqRows, notes) : null;   // C7a: travels with this copy (offline after one load)
     const cmTab = cm && fl && cm.grid && cm.grid.some(r => r.some(l => l && fl.rows.some(x => cmNf(g2(x, 'Name')) === cmNf(l)))) ? { grid: cm.grid } : null;   // C3b / C3c (a wrong-tab answer matches no Field Name)
     rows._comments = cmTab ? parseComments(cmTab, fl.rows, notes) : null;
-    lsSet(K.bundle, { at: Date.now(), structure: st.rows, items: items.rows, itemsTab, fields: opt.fields, sizes: opt.sizes, sites: sitesRows, ctypes: ctRows, comments: cmTab, settings: sgRows, places: plRows, rules: prRows, equip: eqRows, icons: icRows, labels: lbRows });
+    lsSet(K.bundle, { at: Date.now(), structure: st.rows, items: items.rows, itemsTab, fields: opt.fields, sizes: opt.sizes, sites: sitesRows, ctypes: ctRows, comments: cmTab, settings: sgRows, places: plRows, rules: prRows, equip: eqRows, icons: icRows, labels: lbRows, theme: thRows });
     return { rows, source: 'bundle', sourceText: bundleText(opt, itemsTab, 'Layout read from ') };
   }
   function bundleText(opt, itemsTab, lead) {
@@ -11454,6 +11593,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     rows._settings = parseSettings(Array.isArray(c.settings) ? c.settings : null, siteNotes);   // 0.22.3
     rows._icons = parseIcons(Array.isArray(c.icons) ? c.icons : null, siteNotes);   // 0.50.0
     rows._labels = parseLabels(Array.isArray(c.labels) ? c.labels : null, siteNotes);   // 0.57.0
+    rows._theme = parseTheme(Array.isArray(c.theme) ? c.theme : null, siteNotes);   // 0.59.0
     rows._places = Array.isArray(c.places) ? parsePlaces(c.places, Array.isArray(c.rules) ? c.rules : null, Array.isArray(c.equip) ? c.equip : null, siteNotes) : null;   // C7a
     return build(rows).used ? { rows, at: c.at, notes: siteNotes, text: bundleText(opt, c.itemsTab || 'Items', 'Layout from the last good copy of ') } : null;
   }
@@ -11886,7 +12026,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     CALL_TYPES = Array.isArray(L.rows._ctypes) ? L.rows._ctypes : null;   // C1b: from the copy that won
     COMMENTS = L.rows._comments || null; try { applyDefaults(); } catch (e) {}   // C3b
     SETTINGS = L.rows._settings || {};   // 0.22.3
-    SHEET_ICONS = L.rows._icons || {}; LABELS = L.rows._labels || {};   // 0.57.0   // 0.50.0 (PART A): from the copy that won (none = the built-in icons)
+    SHEET_ICONS = L.rows._icons || {}; LABELS = L.rows._labels || {}; THEME = L.rows._theme || {}; try { applyTheme(); thNotes.forEach(x => { if (n.indexOf(x) < 0) n.push(x); }); } catch (e) {}   // 0.59.0   // 0.57.0   // 0.50.0 (PART A): from the copy that won (none = the built-in icons)
     ONFILE = L.rows._places || null; FCTL = Array.isArray(L.rows._fctl) ? L.rows._fctl : []; SCOPE = L.rows._scope && typeof L.rows._scope === 'object' ? L.rows._scope : {};   // C7a; 0.32.0 SCOPE
     MISSING = Array.isArray(L.rows._missing) ? L.rows._missing : [];   // 0.26.1
     try { stampDate(); } catch (e) {}   // 0.26.0 (C1)
