@@ -4022,7 +4022,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.58.3", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.59.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4032,7 +4032,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.58.3', stamp: '2026-11-28 13:40:08', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.59.1', stamp: '2026-11-28 13:52:07', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8709,7 +8709,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.58.3';
+  const PROOF_VERSION = '0.59.1';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -8933,7 +8933,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (/proof-face|proof-box|af-face|proof-namebox/.test(sel)) return 'box';
       if (/#proof-(diff|addsys|fmenu|ask|cap|filter|wheel|gmenu|follow|autofill|newcust)\b|proof-card\b|pc-|pf-item/.test(sel)) return 'popup';
       if (/row-sticky/.test(sel)) return 'header';
-      return L < .0068 ? 'page' : L < .012 ? 'section' : 'button'; }
+      return L < .0068 ? 'page' : L < .011 ? 'section' : 'button'; }
     if (kind === 'fg') { const hu = hueOf(); if (hu) return hu;
       if (L < .2 || s > .45) return ''; return L > .88 ? 'bright' : L > .55 ? 'text' : 'faint'; }
     if (kind === 'bd') { const hu = hueOf(); if (hu && s > .4 && L > .02) return hu; if (L > .2) return ''; return s < .28 ? 'line' : 'frame'; }
@@ -8944,7 +8944,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     c = c.map(x => Math.max(0, Math.min(255, Math.round(x)))); return sp ? 'rgb(' + c.join(' ') + rest : (t.slice(0, 4) === 'rgba' ? 'rgba(' : 'rgb(') + c.join(',') + rest; };
   const TH_KIND = p => /^(color|fill|stroke|caret-color|-webkit-text-fill-color|text-decoration-color)$/.test(p) ? 'fg' : /^background(-color|-image)?$/.test(p) ? 'bg' : /^(border(-(top|right|bottom|left))?(-color)?|outline(-color)?)$/.test(p) ? 'bd' : '';
   function thSplitSel(sel) { const out = []; let d = 0, cur = ''; for (const ch of sel) { if (ch === '(') d++; else if (ch === ')') d--; if (ch === ',' && !d) { out.push(cur.trim()); cur = ''; } else cur += ch; } if (cur.trim()) out.push(cur.trim()); return out; }
-  const thPre = (s, light) => { const head = light ? 'html:root body.light-theme' : 'html:root body:not(.light-theme)'; return /^body\b/.test(s) ? s.replace(/^body\b(\.[\w-]+)*/, head) : /^(html|:root)\b/.test(s) ? '' : head + ' ' + s; };
+  const TH_UP = ':not(#th-a):not(#th-b)';   // + 2 ids of weight (they match every body): wins over the engine's id-based light rules
+  const thPre = (s, light) => { const head = light ? 'html:root body.light-theme' + TH_UP : 'html:root body:not(.light-theme)' + TH_UP; return /^body\b/.test(s) ? s.replace(/^body\b(\.[\w-]+)*/, head) : /^(html|:root)\b/.test(s) ? '' : head + ' ' + s; };
   let thScan = null;   // [{sel, prop, val, toks: [{t, role, c, a}]}] from the page's own dark rules (once)
   function themeScan() { if (thScan) return thScan; const out = [];
     const walk = (rules, media) => { Array.from(rules || []).forEach(r => { if (r.cssRules && !r.selectorText) { const m = r.media ? '@media ' + r.media.mediaText : r.conditionText ? '@supports ' + r.conditionText : null; if (m && !/keyframes/i.test(r.cssText.slice(0, 20))) walk(r.cssRules, media.concat([m])); return; }
@@ -8976,7 +8977,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (dd) { const s = sels.map(x => thPre(x, false)).filter(Boolean).join(','); if (s) css.push(wrap(s + '{' + d.prop + ':' + dv.replace(/!important/g, '') + '!important}')); }
       if (ll) { const s = sels.map(x => thPre(x, true)).filter(Boolean).join(','); if (s) css.push(wrap(s + '{' + d.prop + ':' + lv.replace(/!important/g, '') + '!important}')); } });
     // roles that are not plain CSS colours of one rule: the header names (a shared Tailwind class in dark), the Compare bar (light only)
-    const W = (k, sel, prop, fn) => { const w = want[k]; if (!w) return; if (w.dN) css.push('html:root body:not(.light-theme) ' + sel + '{' + prop + ':' + fn(thFmt(w.dN)) + '!important}'); const L = w.lN || (w.dN ? (thLight(thCk(TH[k]), w.dN, 1) || w.dN) : null); if (L) css.push('html:root body.light-theme ' + sel + '{' + prop + ':' + fn(thFmt(L)) + '!important}'); };
+    const W = (k, sel, prop, fn) => { const w = want[k]; if (!w) return; if (w.dN) css.push('html:root body:not(.light-theme)' + TH_UP + ' ' + sel + '{' + prop + ':' + fn(thFmt(w.dN)) + '!important}'); const L = w.lN || (w.dN ? (thLight(thCk(TH[k]), w.dN, 1) || w.dN) : null); if (L) css.push('html:root body.light-theme' + TH_UP + ' ' + sel + '{' + prop + ':' + fn(thFmt(L)) + '!important}'); };
     if (want.sel && !want.hname) want.hname = { d0: thHex(TH.hname.d0), l0: thHex(TH.hname.l0), dN: thHex(TH.hname.d0), lN: thHex(TH.hname.l0), kind: 'fg' };   // the header names share Selection's Tailwind class: they stay put
     W('hname', '#viewport-canvas-frame .grid-split-partition span.font-mono.text-cyan-400', 'color', x => x);
     W('cmpbar', '.proof-hi-tab td.diff', 'box-shadow', x => 'inset 3px 0 0 ' + x);
@@ -13493,7 +13494,12 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function fitSubs() { watchFrame(); document.querySelectorAll('#viewport-canvas-frame .grid-split-partition span.font-mono.text-cyan-400').forEach(sp => {
     if (!sp.getClientRects().length) return; if (sp.dataset.fs0 == null) sp.dataset.fs0 = parseFloat(getComputedStyle(sp).fontSize) || 9; let fs = Number(sp.dataset.fs0);
     sp.style.letterSpacing = ''; sp.style.fontSize = fs + 'px'; if (sp.scrollWidth <= sp.clientWidth + 0.5) return; sp.style.letterSpacing = '0';
-    while (sp.scrollWidth > sp.clientWidth + 0.5 && fs > 7) { fs -= 0.5; sp.style.fontSize = fs + 'px'; } }); }
+    while (sp.scrollWidth > sp.clientWidth + 0.5 && fs > 7) { fs -= 0.5; sp.style.fontSize = fs + 'px'; } });
+    // 0.59.1 (no. 210 C, tester B side note): a button's own label ('New customer' on Find at 375) shrinks to fit too (down to 10 px), never '...'
+    document.querySelectorAll('#viewport-canvas-frame .grid-split-partition button.rounded-lg > span:not(.font-mono)').forEach(sp => { if (sp.children.length || !sp.textContent.trim() || !sp.getClientRects().length) return;
+      if (sp.dataset.fl0 == null) sp.dataset.fl0 = parseFloat(getComputedStyle(sp).fontSize) || 13; let fs = Number(sp.dataset.fl0);
+      sp.style.fontSize = ''; if (sp.scrollWidth <= sp.clientWidth + 0.5) return; sp.style.fontSize = fs + 'px';
+      while (sp.scrollWidth > sp.clientWidth + 0.5 && fs > 10) { fs -= 0.5; sp.style.fontSize = fs + 'px'; } }); }
   let fsT = 0, fsRO = null, fsFrame = null, fsW = 0; const reFit = () => { clearTimeout(fsT); fsT = setTimeout(() => { try { fitSubs(); } catch (e) {} }, 120); };
   try { window.addEventListener('resize', reFit); window.addEventListener('orientationchange', reFit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(reFit); } catch (e) {}   // 0.58.1 (G, Task R8)
   // 0.58.2 (tester B2): the frame can get narrower with no window resize (a scrollbar once History's visits arrive): watch the frame's width too

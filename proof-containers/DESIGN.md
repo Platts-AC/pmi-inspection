@@ -529,3 +529,11 @@
   A bad value / unknown role = today's + a footer note. Fixture tools/convert-to-0590.js (reads TH_ROLES), S59.
 - B: TH_PAIRS: a text role on its background under 4.5 : 1 (frames 3 : 1), dark or light, only for changed rows = a footer note (kept, Q3).
 - Tests: r79 (10 checks; A1 + UPG are guards, the rest fail on 0.58.3).
+
+## 0.59.1 (Prompts no. 210 stage 2)
+- C: fitSubs also shrinks a live button's own label (button.rounded-lg > span, not the small name) until it fits, down to 10 px ('New
+  customer' on Find at 375), never '...'.
+- Theme fixes found on the 390 walk: the override prefix carries ':not(#th-a):not(#th-b)' (two ids of weight) so the engine's id-based light
+  rules never win over a changed role; Section background is the navy below luminance .011 (the engine's #0e1c31 header buttons are Button
+  background). The 0.59.0 build (f851d93) still showed 'v0.58.3' (PROOF_VERSION not bumped); 0.59.1 shows its own.
+- Tests: r80 (4 checks; C1 375 fails on 0.59.0).
