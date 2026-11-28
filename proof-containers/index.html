@@ -4016,7 +4016,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.55.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.56.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4026,7 +4026,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.55.0', stamp: '2026-11-28 08:22:06', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.56.0', stamp: '2026-11-28 08:40:42', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8703,7 +8703,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.55.0';
+  const PROOF_VERSION = '0.56.0';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -8849,12 +8849,25 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   let SETTINGS = {};
   const SETTING_VALUES = { 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
     'script url': '*', 'save chip': '*', 'tech name': '*', 'location at save': ['only when i used gps on the call', 'silent read at save if i did not use gps', 'off'], 'reveal chip': ['on', 'off'],
-    'section gear': ['on', 'off'], 'placeholder lightness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'placeholder boldness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'system label': '*', 'compare equipment columns': '*', 'find card main': '*', 'find card lines': '*', 'history card lines': '*' };   // 0.51.0 (no. 195 stage 3, PARTS G, I, K)   // 0.47.0 (no. 192, CARRY 45 (2)): Reveal chip   // 0.38.0 (C7e): Location at save   // '*' = free text, kept as typed (C7b, 0.25.0)   // Debug boxes: 0.22.4; Report format: 0.24.0 (C7a)
-  const SETTING_START = { 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'find card main': '', 'find card lines': '', 'history card lines': '' };
+    'section gear': ['on', 'off'], 'placeholder lightness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'placeholder boldness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'system label': '*', 'compare equipment columns': '*', 'report bullet': '*', 'report section style': ['upper', 'as typed'], 'report empty text': '*', 'capacitor in range word': '*', 'capacitor default method': ['live', 'under load', 'bench', 'bench test'], 'capacitor default tolerance': '*', 'capacitor tolerances': '*', 'capacitor report details': ['yes', 'no'], 'filter default size': '*', 'filter widths': '*', 'filter thicknesses': '*', 'outdoor types': '*', 'indoor 1 types': '*', 'indoor 2 types': '*',   /* 0.56.0 (no. 202 H3, H5, H9, H10) */ 'find card main': '*', 'find card lines': '*', 'history card lines': '*' };   // 0.51.0 (no. 195 stage 3, PARTS G, I, K)   // 0.47.0 (no. 192, CARRY 45 (2)): Reveal chip   // 0.38.0 (C7e): Location at save   // '*' = free text, kept as typed (C7b, 0.25.0)   // Debug boxes: 0.22.4; Report format: 0.24.0 (C7a)
+  const SETTING_START = { 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '' };
+  // 0.56.0 (no. 202 H9, H10, H5): checks for the free-text settings (a bad value = a footer note + the built-in value)
+  const numList = t => String(t).split(',').map(x => x.trim()).filter(Boolean);
+  const SETTING_CHECK = {
+    'capacitor default tolerance': v => { const n = Number(v.replace('%', '')); return isFinite(n) && n >= 1 && n <= 50 ? '' : 'must be a number from 1 to 50'; },
+    'capacitor tolerances': v => { const l = numList(v.replace(/%/g, '')); return l.length && l.length <= 8 && l.every(x => isFinite(Number(x)) && Number(x) >= 1 && Number(x) <= 50) ? '' : 'must be 1 to 8 numbers from 1 to 50 (e.g. 5, 6, 10)'; },
+    'filter default size': v => (fParse(v) ? '' : 'must be a size like 20x20x1 within the filter widths and thicknesses'),
+    'filter widths': v => (filterWidths(v) ? '' : 'must be whole inches like 6-40 or 10, 12, 14, 16, 20, 25 (1 to 99)'),
+    'filter thicknesses': v => { const l = numList(v); return l.length && l.every(x => /^\d$/.test(x) && Number(x) >= 1) ? '' : 'must be whole inches 1 to 9 (e.g. 1, 2, 4, 5)'; },
+    'outdoor types': v => (numList(v).length ? '' : 'needs at least one type'), 'indoor 1 types': v => (numList(v).length ? '' : 'needs at least one type'), 'indoor 2 types': v => (numList(v).length ? '' : 'needs at least one type') };
+  function filterWidths(v) { const t = String(v).trim(), m = /^(\d{1,2})\s*-\s*(\d{1,2})$/.exec(t); let l;
+    if (m) { const a = Number(m[1]), b = Number(m[2]); if (!(a >= 1 && b >= a && b <= 99)) return null; l = []; for (let i = b; i >= a; i--) l.push(String(i)); return l; }
+    l = numList(t); if (!l.length || !l.every(x => /^\d{1,2}$/.test(x) && Number(x) >= 1)) return null; return l.map(Number).sort((a, b) => b - a).map(String); }
+  const setOf = k => { const v = SETTINGS[k]; return v == null || String(v).trim() === '' ? SETTING_START[k] : String(v).trim(); };
   function parseSettings(rows, notes) {
     const out = {}; (rows || []).forEach((r, i) => { const k = g2(r, 'Setting').toLowerCase(), v = g2(r, 'Value').toLowerCase(); if (!k) return;
       if (!SETTING_VALUES[k]) { notes.push('Settings row ' + (i + 2) + ': "' + g2(r, 'Setting') + '" is not a setting this page knows; not used.'); return; }
-      if (SETTING_VALUES[k] === '*') { if (g2(r, 'Value')) out[k] = g2(r, 'Value'); return; }
+      if (SETTING_VALUES[k] === '*') { const val = g2(r, 'Value'), bad = val && SETTING_CHECK[k] ? SETTING_CHECK[k](val) : ''; if (bad) { notes.push('Settings row ' + (i + 2) + ': ' + g2(r, 'Setting') + ' "' + val + '": ' + bad + '; the built-in value is used.'); return; } if (val) out[k] = val; return; }
       if (v && SETTING_VALUES[k].indexOf(v) < 0) { notes.push('Settings row ' + (i + 2) + ': ' + g2(r, 'Setting') + ' must be ' + SETTING_VALUES[k].join(', ') + ' (not "' + g2(r, 'Value') + '"); ' + SETTING_START[k] + ' is used.'); return; }
       if (v) out[k] = v; }); return out;
   }
@@ -9347,7 +9360,10 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const capNum = id => Number((String(id).match(/(\d+)$/) || [0, 1])[1]);
   const capId = (k, n) => (n > 1 ? k + n : k);
   const capSort = l => l.slice().sort((a, b) => KORDER.indexOf(capKind(a)) - KORDER.indexOf(capKind(b)) || capNum(a) - capNum(b));
-  const capBlank = () => ({ method: 'live', tolerance: '10', reportDetails: false, list: ['HERM', 'FAN'], sides: { HERM: capNewSide('live'), FAN: capNewSide('live') } });
+  const capMethod = () => (/^bench/.test(setOf('capacitor default method')) ? 'bench' : 'live');   // 0.56.0 (H9): the sheet's capacitor defaults
+  const capTolDef = () => String(Math.max(1, Math.min(50, Number(String(setOf('capacitor default tolerance')).replace('%', '')) || 10)));
+  const capTols = () => numList(String(setOf('capacitor tolerances')).replace(/%/g, '')).map(x => String(Math.max(1, Math.min(50, Number(x)))));
+  const capBlank = () => ({ method: capMethod(), tolerance: capMethod() === 'live' ? capTolDef() : '', reportDetails: setOf('capacitor report details') === 'yes', list: ['HERM', 'FAN'], sides: { HERM: capNewSide(capMethod()), FAN: capNewSide(capMethod()) } });
   function capNewSide(method) { return { rating: '', volts: '', amps: '', uf: '', mode: method === 'bench' ? 'direct' : 'live' }; }
   const capCount = (d, id) => d.list.filter(x => capKind(x) === capKind(id)).length;
   const capLabel = (d, id) => { const k = capKind(id), base = k === 'FAN' ? 'ODF' : k; return capCount(d, id) > 1 ? base + ' ' + capNum(id) : base; };
@@ -9365,7 +9381,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function capReport(d) {   // the main app's capReport, report style 'Rated first'
     const all = d.list.filter(s => d.sides[s]).map(s => ({ s, c: d.sides[s], r: capResult(d.sides[s], d.tolerance) })).filter(x => x.r.measured !== null);
     if (!all.length) return '';
-    return all.map(({ s, c, r }) => { const pr = r.percent !== null ? ' (' + pcOf(r) + ')' : '', st = r.status === 'pass' ? 'within range' : r.status === 'fail' ? 'outside tolerance' : '';
+    return all.map(({ s, c, r }) => { const pr = r.percent !== null ? ' (' + pcOf(r) + ')' : '', st = r.status === 'pass' ? setOf('capacitor in range word') : r.status === 'fail' ? 'outside tolerance' : '';
       let t = capName(d, s) + ' ' + (capPos(c.rating) ? c.rating + ' µF rated, ' : '') + r.measured.toFixed(2) + ' µF measured' + pr + (st ? ', ' + st : '');
       if (d.reportDetails) { const bits = []; if (c.mode === 'live') bits.push(c.volts + ' V / ' + c.amps + ' A'); if (capPos(d.tolerance)) bits.push('tolerance ±' + d.tolerance + '%'); if (bits.length) t += ' [' + bits.join('; ') + ']'; }
       return t; }).join('; ') + '.';
@@ -9404,14 +9420,14 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       const valRow = key => '<div class="pc-row"><span class="pc-lbl">' + (key === 'volts' ? 'Volts' : key === 'amps' ? 'Amps' : 'Measured') + '</span><button type="button" class="pc-choose" data-key="' + key + '">' + (String(c[key] || '').trim() ? esc(c[key]) + ' ' + CAP_NUM[key].unit + ' ' + ICON.caret : 'Choose ' + CAP_NUM[key].word + ' ' + ICON.caret) + '</button></div><div class="pc-pick" data-for="' + key + '"></div>';
       el.innerHTML = '<div class="pc-top"><div class="pc-tabs">' + tabs + adds + '</div><div class="pc-bar"><div class="pc-sum"></div><div class="pc-info"></div></div></div>' +
         '<details class="pc-settings"' + (setOpen ? ' open' : '') + '><summary></summary><label>Test method <select class="pc-method">' + opt('live', 'Under load', d.method) + opt('bench', 'Bench test', d.method) + '</select></label>' +
-        '<label>Tolerance <select class="pc-tol">' + opt('', 'Select tolerance', d.tolerance) + opt('5', '±5%', d.tolerance) + opt('6', '±6%', d.tolerance) + opt('10', '±10%', d.tolerance) + '</select></label>' +
+        '<label>Tolerance <select class="pc-tol">' + opt('', 'Select tolerance', d.tolerance) + capTols().concat(d.tolerance && capTols().indexOf(String(d.tolerance)) < 0 ? [String(d.tolerance)] : []).map(t => opt(t, '±' + t + '%', d.tolerance)).join('') + '</select></label>' +
         '<label class="pc-chk"><input type="checkbox" class="pc-det"' + (d.reportDetails ? ' checked' : '') + '> Include volts, amps and tolerance in report</label></details>' +
         '<div class="pc-side"><div class="pc-row"><button type="button" class="pc-rated">' + (capPos(c.rating) ? 'Rated: ' + esc(c.rating) + ' µF ' : 'Choose rated µF ') + ICON.caret + '</button>' +
         '<select class="pc-mode" aria-label="' + esc(lab) + ' measurement">' + opt('live', 'From volts + amps', c.mode) + opt('direct', 'Enter measured µF', c.mode) + '</select><button type="button" class="pc-remove">Remove</button></div>' +
         '<div class="pc-pick" data-for="rating"></div>' + (c.mode === 'live' ? valRow('volts') + valRow('amps') : valRow('uf')) + '</div>' +
         '<div class="pc-rt">Report</div><div class="pc-report"></div><div class="pc-btns"><button type="button" data-a="cancel">Cancel</button><button type="button" data-a="clear">Clear test</button><button type="button" data-a="use" class="pc-primary">Use results</button></div>';
       const det = el.querySelector('.pc-settings'); det.addEventListener('toggle', () => { setOpen = det.open; });
-      el.querySelector('.pc-method').onchange = e => { d.method = e.target.value; d.tolerance = d.method === 'live' ? '10' : ''; Object.keys(d.sides).forEach(s => { d.sides[s].mode = d.method === 'live' ? 'live' : 'direct'; }); render(); };
+      el.querySelector('.pc-method').onchange = e => { d.method = e.target.value; d.tolerance = d.method === 'live' ? capTolDef() : ''; Object.keys(d.sides).forEach(s => { d.sides[s].mode = d.method === 'live' ? 'live' : 'direct'; }); render(); };
       el.querySelector('.pc-tol').onchange = e => { d.tolerance = e.target.value; paint(); };
       el.querySelector('.pc-det').onchange = e => { d.reportDetails = e.target.checked; paint(); };
       el.querySelector('.pc-mode').onchange = e => { c.mode = e.target.value; render(); };
@@ -9457,7 +9473,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function includeOnUse(id) { callView.included = callView.included || {}; callView.included[id] = true; saveView(); }
   function refreshEd() { try { setTimeout(() => { try { syncMirrors(); paintDebug(); paintSpec(); } catch (x) {} }, 0); document.querySelectorAll('#viewport-canvas-frame .proof-box').forEach(bx => { const k = bx.dataset.key; if (k && k in call || k) bx.value = valOf(k); }); applyVis(); paintInc(); paintReport(); paintNotes(); } catch (e) {} }
   // ---- filter size: the main app's three wheels ----
-  const F_WHOLE = range(40, 6), F_THICK = ['5', '4', '3', '2', '1'], F_FR = ['7/8', '3/4', '5/8', '1/2', '3/8', '1/4', '1/8', '0'];
+  const F_WHOLE_B = range(40, 6), F_THICK_B = ['5', '4', '3', '2', '1'];   // 0.56.0 (H10): the built-in lists; the sheet's lists win
+  let F_WHOLE = F_WHOLE_B, F_THICK = F_THICK_B; const filterLists = () => { F_WHOLE = filterWidths(setOf('filter widths')) || F_WHOLE_B; const t = numList(setOf('filter thicknesses')).filter(x => /^\d$/.test(x)); F_THICK = t.length ? t.map(Number).sort((a, b) => b - a).map(String) : F_THICK_B; };
+  const F_FR = ['7/8', '3/4', '5/8', '1/2', '3/8', '1/4', '1/8', '0'];
   const fNorm = f => ({ '0/8': '0', '2/8': '1/4', '4/8': '1/2', '6/8': '3/4' }[f] || f);
   const fDim = t => { t = String(t).trim(); let m = /^(\d{1,2})(?:\s+([1-7])\/([248]))?$/.exec(t); if (m) { if (!m[2]) return { w: m[1], f: '0' }; const x = Number(m[2]) * 8 / Number(m[3]); return x === Math.round(x) ? { w: m[1], f: fNorm(x + '/8') } : null; }
     m = /^(\d{1,2})\.(\d+)$/.exec(t); if (m) { const x = Number('0.' + m[2]) * 8; return Math.abs(x - Math.round(x)) < 1e-9 ? { w: m[1], f: fNorm(Math.round(x) + '/8') } : null; } return null; };
@@ -9468,10 +9486,10 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function closeFilter() { const o = document.getElementById('proof-filter'); if (o) o.remove(); }
   function openFilter(F) {
     closeFilter(); closePick(); closeAsk(); closeCap();
-    const have = fSplit(call[F.id]), parsed = have.map(fParse); let done = [], cur = null, startTyped = false;
+    filterLists(); const have = fSplit(call[F.id]), parsed = have.map(fParse); let done = [], cur = null, startTyped = false;
     if (have.length && parsed.every(Boolean)) { done = have.slice(0, -1); cur = parsed[parsed.length - 1]; } else if (have.length) startTyped = true;
     const sp = specOf(F.id);   // C7a: the filter size on file is the picker's start
-    const base = cur || (sp && fParse(sp.v)) || fParse(lsGet(K.filterLast, '')) || { w: '20', wf: '0', l: '20', lf: '0', t: '1' };
+    const base = cur || (sp && fParse(sp.v)) || fParse(lsGet(K.filterLast, '')) || fParse(setOf('filter default size')) || { w: F_WHOLE.indexOf('20') >= 0 ? '20' : F_WHOLE[0], wf: '0', l: F_WHOLE.indexOf('20') >= 0 ? '20' : F_WHOLE[0], lf: '0', t: F_THICK[F_THICK.length - 1] };
     let fr = !!lsGet(K.filterFr, false) || [base].concat(parsed).some(z => z && (z.wf !== '0' || z.lf !== '0'));
     const el = document.createElement('div'); el.id = 'proof-filter'; el.setAttribute('role', 'dialog');
     el.innerHTML = '<div class="pp-title">' + esc(F.name) + '</div><div class="pf-read"></div><div class="pf-done"></div>' +
@@ -9512,11 +9530,15 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // 04-sheet-and-hooks.js openMenu, tools/fields.js equipTypes / cycleEquip / applyEquipLabels) ----------
   const FIELD_SLOTS = { 'f-plus': 1, 'f-menu': 1, 'f-equip': 1, 'f-spacer': 1 };   // 0.49.0: + f-spacer (an empty piece that shows the line's ⋯ while it holds a brought-in value)
   const EQUIP_OF = { outdoor: 'outdoor', 'indoor 1': 'indoor1', indoor1: 'indoor1', 'indoor 2': 'indoor2', indoor2: 'indoor2' };
-  const EQUIP_TYPES = { outdoor: ['Condenser', 'Heat pump', 'Package unit', 'RTU', 'Mini-split'], indoor1: ['Air handler', 'Coil', 'High wall', 'Cassette', 'Furnace'], indoor2: ['Furnace', 'Coil', 'Air handler', 'High wall', 'Cassette'] };
-  const equipNow = slot => { const t = (call.__equip || {})[slot]; return EQUIP_TYPES[slot].indexOf(t) >= 0 ? t : EQUIP_TYPES[slot][0]; };
+  const EQUIP_TYPES_B = { outdoor: ['Condenser', 'Heat pump', 'Package unit', 'RTU', 'Mini-split'], indoor1: ['Air handler', 'Coil', 'High wall', 'Cassette', 'Furnace'], indoor2: ['Furnace', 'Coil', 'Air handler', 'High wall', 'Cassette'] };
+  // 0.56.0 (no. 202 H5): Settings 'Outdoor types' / 'Indoor 1 types' / 'Indoor 2 types' (comma lists; first = the default); a type saved
+  // before (on the call or the piece) that the list no longer has still shows; the next tap goes to the list's first.
+  const TYPE_SET = { outdoor: 'outdoor types', indoor1: 'indoor 1 types', indoor2: 'indoor 2 types' };
+  const EQUIP_TYPES = new Proxy({}, { get: (o, sl) => { const k = TYPE_SET[sl]; if (!k) return EQUIP_TYPES_B[sl]; const l = numList(setOf(k)); return l.length ? l : EQUIP_TYPES_B[sl]; } });
+  const equipNow = slot => { const t = (call.__equip || {})[slot]; return t ? t : EQUIP_TYPES[slot][0]; };
   // the label of an equipment Field follows its slot's type: a Name that starts with the slot's first type ('Condenser model') gets the
   // type now ('Heat pump model'); the main app writes '<type> Model' / '<type> Serial'
-  function equipLabel(F, base) { const d = EQUIP_TYPES[F.equip][0], now = equipNow(F.equip); return base.toLowerCase().indexOf(d.toLowerCase()) === 0 ? now + base.slice(d.length) : base; }
+  function equipLabel(F, base) { const now = equipNow(F.equip), d = [EQUIP_TYPES[F.equip][0], (EQUIP_TYPES_B[F.equip] || [''])[0]].find(w => w && base.toLowerCase().indexOf(w.toLowerCase()) === 0); return d ? now + base.slice(d.length) : base; }
   function applyEquip() { eachCell(engineState, p => { const F = p.proofField || (p.proofLabelOf && fieldById(p.proofLabelOf)); if (!F || !F.equip) return;
     if (p.proofLabelOf && p.slot !== 'box') { if (p._eqBase == null) p._eqBase = p.label; p.label = equipLabel(F, p._eqBase); }
     if (p.slot === 'box') { if (p._eqBase == null) p._eqBase = p.proofLabel || F.name; p.proofLabel = equipLabel(F, p._eqBase); } }); }
@@ -9605,13 +9627,15 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const ord = callView.order || [], rank = x => { const i = ord.indexOf(x.id); return i >= 0 ? i : 10000 + x.at; };
     return out.sort((a, b) => rank(a) - rank(b));
   }
-  const lineOf = x => specLine(x) || ('►' + x.label + ': ' + x.v + unitText(x.F.unit));   // C7a: a rated value = the main app's report style
+  const BUL = () => setOf('report bullet');   // 0.56.0 (H3): Settings 'Report bullet' (blank = ►)
+  const repHead = () => { const h = sysHeading(); return h && setOf('report section style') === 'upper' ? h.toUpperCase() : h; };   // 0.56.0 (H3): Report section style
+  const lineOf = x => specLine(x) || (BUL() + x.label + ': ' + x.v + unitText(x.F.unit));   // C7a: a rated value = the main app's report style
   let rpOpen = '';
   function reportHtml() {
     const items = reportItems();
-    if (!items.length) return '<div class="proof-report-body"><span class="proof-report-empty">Nothing in the report yet.</span></div>';
+    if (!items.length) return '<div class="proof-report-body"><span class="proof-report-empty">' + esc(setOf('report empty text')) + '</span></div>';
     const all = items.some(x => x.pending && x.v) ? '<button type="button" class="proof-rp-all" data-act="all">Approve all</button>' : '';
-    return '<div class="proof-report-body">' + (sysHeading() ? '<div class="proof-rp-head">' + esc(sysHeading()) + '</div>' : '') + all + items.map(x => '<div class="proof-rp-row' + (x.pending ? ' pending' : '') + '" data-id="' + esc(x.id) + '"><span class="proof-rp-text" data-act="open">' + esc(x.pending ? '►' + x.label + ': Pending' : lineOf(x)) + '</span>' +
+    return '<div class="proof-report-body">' + (repHead() ? '<div class="proof-rp-head">' + esc(repHead()) + '</div>' : '') + all + items.map(x => '<div class="proof-rp-row' + (x.pending ? ' pending' : '') + '" data-id="' + esc(x.id) + '"><span class="proof-rp-text" data-act="open">' + esc(x.pending ? BUL() + x.label + ': Pending' : lineOf(x)) + '</span>' +
       '<span class="proof-rp-btns"><button type="button" data-act="up" aria-label="Up">' + ICON.up + '</button><button type="button" data-act="down" aria-label="Down">' + ICON.down + '</button><button type="button" data-act="x" aria-label="Drop from the report">' + ICON.cross + '</button></span></div>' +
       (rpOpen === x.id && x.pending ? '<div class="proof-rp-open" data-id="' + esc(x.id) + '"><div class="rp-val">' + esc(x.v || 'No value yet') + '</div>' + (x.v ? '<button type="button" data-act="approve">Approve</button>' : '') + '<button type="button" data-act="edit">Edit</button></div>' : '')).join('') + '</div>';
   }
@@ -9670,7 +9694,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // above its lines, a blank line between Sections; only Fields that have a value (calc values included); New customer drafts never.
   const unitText = u => (u ? (u === ':1' ? ':1' : ' ' + u) : '');
   // C3a (I-199 d, e): no Section titles; only the INCLUDED lines that have a value; C3b: in the Report page order, Pending lines left out
-  function reportBody() { const t = reportItems().filter(x => !x.pending).map(lineOf).join('\n'), h = sysHeading(); return h && t ? h + '\n' + t : t; }   // 0.32.0 (C7d): the selected system's heading
+  function reportBody() { const t = reportItems().filter(x => !x.pending).map(lineOf).join('\n'), h = repHead(); return h && t ? h + '\n' + t : t; }   // 0.32.0 (C7d): the selected system's heading
   window.EngineSlots['report-body'] = { render() { return reportHtml(); } };   // C3b: lines with Pending, X, arrows, Approve / Edit
   // copy-report: the main app's copy (clipboard, then the old select-and-copy way) and its messages
   function copyText(text) {
@@ -9681,7 +9705,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // C3b: the main app's rule with Pending lines: the first tap warns ('N pending: tap Copy again to copy anyway', 4 s); a second tap
   // copies without the Pending lines ('Copied with N pending')
   let copyArmed = 0;
-  window.EngineActions['copy-report'] = () => { const t = reportBody(); if (!t) { say('Nothing in the report yet', 'warn'); return; }
+  window.EngineActions['copy-report'] = () => { const t = reportBody(); if (!t) { say(setOf('report empty text').replace(/\.$/, ''), 'warn'); return; }
     const n = reportItems().filter(x => x.pending).length;
     if (n && Date.now() - copyArmed > 4000) { copyArmed = Date.now(); say(n + ' pending: tap Copy again to copy anyway', 'warn', 4000); return; }
     copyArmed = 0; copyText(t).then(ok => { say(ok ? (n ? 'Copied with ' + n + ' pending' : 'Report copied ✓') : 'Copy failed: select the text instead', ok ? 'done' : 'warn');
@@ -11419,7 +11443,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const act = ONFILE.pieces.filter(x => x.place === P.id && x.status === 'active'), mine = act.filter(x => x.system === sid), f = call.__file;
     const pieceFor = (F, col) => (F.equip ? mine.find(x => x.slot === F.equip) : null) || (F.equip ? null : mine.find(x => x.cols[col]));
     FCTL.forEach(F => { if (F.saveTab && F.saveTab !== 'Places') { delete call[F.id]; delete f.values[F.id]; delete f.records[F.id]; } });
-    call.__equip = {}; mine.forEach(pc => { const t = String(pc.cols['Type'] || '').trim().toLowerCase(), l = EQUIP_TYPES[pc.slot] || [], hit = l.find(x => x.toLowerCase() === t); if (hit) call.__equip[pc.slot] = hit; });   // 0.26.0 (R4): the piece's Type
+    call.__equip = {}; mine.forEach(pc => { const t0 = String(pc.cols['Type'] || '').trim(), t = t0.toLowerCase(), l = EQUIP_TYPES[pc.slot] || [], hit = l.find(x => x.toLowerCase() === t); if (hit || t0) call.__equip[pc.slot] = hit || t0; });   /* 0.56.0 (H5): a type no longer listed still shows */   // 0.26.0 (R4): the piece's Type
     const spec = {};
     FCTL.forEach(F => { if (!F.prefill || F.prefill === 'no' || !F.saveTab || F.saveTab === 'Places') return;
       if (F.prefill === 'yes') { const pc = pieceFor(F, F.saveCols[0]), v = pc ? pc.cols[F.saveCols[0]] : ''; if (v) { call[F.id] = v; f.values[F.id] = v; } return; }
@@ -11445,7 +11469,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const u = sp.unit ? ' ' + sp.unit : '', sty = SETTINGS['report format'] || 'rated first', nv = numOf(String(x.v).replace(/[^\d.\-]/g, '')), nr = numOf(sp.v), mv = x.v + unitText(x.F.unit);
     const body = sty === 'measured first' ? mv + ' (' + sp.word + ' ' + sp.v + u + ')' : sty === 'slash' ? mv + ' / ' + sp.v + u
       : sty === 'within range' && nv !== null && nr !== null ? mv + (sp.word === 'target' ? ' (target ' + sp.v + u + ')' : nv <= nr ? ' within range' + ' (' + sp.v + u + ')' : ' above rating (' + sp.v + u + ')') : sp.word + ' ' + sp.v + u + ', measured ' + mv;
-    return '►' + x.label + ': ' + body;
+    return BUL() + x.label + ': ' + body;
   }
   function eachCell(state, fn) { (state.rows || []).forEach(r => (r.containers || []).forEach(c => (c.stacks || []).forEach(s => (s.splits || []).forEach(p => fn(p, r))))); }
   // Round 6 (4): the version badge is an ORDINARY cell: a layout-tab row (Id 'badge', Type button, Content proof-badge), by default

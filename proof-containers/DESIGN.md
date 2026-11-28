@@ -443,3 +443,14 @@
 - H8: Fields 'Compare tolerance' (amber only when |difference| >= it; a bad value = note, any difference); Settings 'Compare equipment
   columns' (blank = CMP_EQ).
 - Tests: r71 (8 checks; the 7 new ones fail on 0.54.0). Fixture tools/convert-to-0550.js, S55.
+
+## 0.56.0 (Prompts no. 202 stage 3: report wording, capacitor, filter, equipment types from Settings)
+- H3: 'Report bullet' (blank = ►; the cell is trimmed), 'Report section style' (UPPER / As typed: the system heading), 'Report empty text'
+  (the Report page + the Copy message), 'Capacitor in range word' (capReport). Report format unchanged.
+- H9: 'Capacitor default method' (Under load / Bench test), 'Capacitor default tolerance' (1-50, else note), 'Capacitor tolerances' (the
+  choices; a saved other value still shows), 'Capacitor report details' (yes / no).
+- H10: 'Filter default size' (after the file's spec and the phone's last pick), 'Filter widths' (6-40 or a list), 'Filter thicknesses'.
+- H5: 'Outdoor types', 'Indoor 1 types', 'Indoor 2 types' (first = default; EQUIP_TYPES is a Proxy over the Settings); a saved / file type
+  not in the list still shows (equipNow keeps it; the next tap goes to the list's first).
+- Free-text settings checked by SETTING_CHECK (a bad value = note + built-in value).
+- Tests: r72 (9 checks; the new ones fail on 0.55.0; T0 = the test sheet's own rows change nothing). r31 F12 updated (PMI since 0.53.0).
