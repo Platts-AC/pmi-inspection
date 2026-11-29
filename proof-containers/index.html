@@ -805,6 +805,7 @@ body:not(.proof-ready) #reopen-inspector-fab{display:none!important}
 #proof-follownote{display:block;width:100%;box-sizing:border-box;padding:6px 12px;border-bottom:1px solid #f59e0b;border-radius:6px;background:#1f1406;color:#fbbf24;font:600 13px system-ui,sans-serif;cursor:pointer}
 #proof-follow{position:fixed;inset:0;z-index:2147483001;background:#0b1220;color:#e5e7eb;font:15px system-ui,sans-serif;overflow:auto;padding:14px}
 #proof-follow .pf-title{font-weight:700;color:#fbbf24;margin-bottom:10px;font-size:17px}
+#proof-follow .pf-row{display:flex;gap:8px;align-items:stretch;margin:0 0 8px}#proof-follow .pf-row .pf-item{margin:0;flex:1 1 auto}#proof-follow .pf-rm{flex:0 0 auto;min-width:72px;min-height:44px;border:1px solid #64748b;border-radius:10px;background:transparent;color:#cbd5e1;font:600 13px system-ui,sans-serif}   /* 0.76.2 (no. 242 P1) */
 #proof-follow .pf-item{display:block;width:100%;text-align:left;margin:0 0 8px;padding:10px 12px;border:1px solid #f59e0b;border-radius:10px;background:#1f2937;color:#f8fafc;font:14px system-ui,sans-serif;line-height:1.35}
 #proof-follow .pf-none{color:#94a3b8;margin:10px 0}
 #proof-follow .pf-close{width:100%;min-height:44px;border:1px solid #334155;border-radius:10px;background:transparent;color:#cbd5e1;font:600 15px system-ui,sans-serif}
@@ -871,7 +872,7 @@ body:not(.proof-ready) #reopen-inspector-fab{display:none!important}
 .proof-report-body .proof-rp-row.pending .proof-rp-text{cursor:pointer}
 .proof-report-body .proof-rp-tag{display:inline-block;font:800 10px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:6px;background:#f59e0b;color:#1c1203;vertical-align:1px}
 body.light-theme .proof-report-body .proof-rp-row.pending{background:#fffbeb}
-.proof-report-body .proof-rp-btns{flex:0 0 auto;display:flex;gap:4px}
+.proof-report-body .proof-rp-btns{flex:0 0 auto;display:flex;gap:14px}   /* 0.76.2 (Suite B B2): room for the 44 x 44 tap rings */
 .proof-report-body .proof-rp-btns button{min-width:30px;min-height:30px;border-radius:6px;border:1px solid #2b4f7e;background:#0f213a;color:#e2e8f0;font:600 13px system-ui,sans-serif}
 .proof-report-body .proof-rp-open{margin:4px 0 8px 12px;padding:8px;border-radius:8px;border:1px solid #38bdf8;background:#082f49;font-family:system-ui,sans-serif}
 .proof-report-body .proof-rp-open .rp-val{margin-bottom:6px}
@@ -1038,21 +1039,21 @@ body.proof-autofill-mode > *:not(#proof-autofill){display:none !important}
 #proof-status{display:none;position:fixed;left:8px;right:8px;z-index:75;font:600 12px/20px system-ui,sans-serif;height:20px;padding:0 8px;border-radius:6px;background:rgba(15,23,42,.92);border:1px solid #334155;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;text-align:center}
 #proof-status.done{color:#6ee7b7;border-color:#065f46}
 #proof-status.warn{color:#fde68a;border-color:#b45309}
-#proof-status.mirror{position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}   /* 0.70.0: the old line, kept one round as a hidden mirror */
+#proof-status.mirror{position:fixed;left:-10000px;top:0;width:300px;pointer-events:none}   /* 0.76.2 (Suite B B4): off screen, not clipped: WebKit gives innerText for it */   /* 0.70.0: the old line, kept one round as a hidden mirror */
 #proof-msg{position:fixed;left:6px;right:6px;top:calc(env(safe-area-inset-top,0px) + 2px);z-index:2147483647;box-sizing:content-box;font:600 12px/16px system-ui,sans-serif;min-height:16px;max-height:calc(var(--ml,2) * 16px);padding:2px 8px;border-radius:6px;background:rgba(15,23,42,.94);border:1px solid #334155;color:#cbd5e1;white-space:normal;overflow:hidden;overflow-wrap:anywhere;cursor:pointer;-webkit-user-select:none;user-select:none}
 #viewport-canvas-frame .grid-split-partition.proof-nosee{visibility:hidden !important;pointer-events:none !important}#viewport-canvas-frame .grid-row-band.proof-nosee-band{display:none !important}   /* 0.72.0: Who can see */
 .proof-logo-text{font:800 13px/1.1 system-ui,sans-serif;color:#5eead4;letter-spacing:.04em;white-space:nowrap}#proof-signin .ps-look{margin:4px 0 6px;font:13px system-ui,sans-serif;color:#fbbf24}   /* 0.73.0 */
-#proof-signin .ps-gbtn.ps-hide{display:none}#proof-signin .ps-test{margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,.3);display:flex;gap:10px;align-items:center;font-size:12px;opacity:.95}#proof-signin .ps-test button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #f59e0b;background:transparent;color:inherit;font-weight:700;flex:none}#proof-signin .ps-test button.on{background:#f59e0b;color:#1c1203}#proof-testbar{position:fixed;top:0;right:0;z-index:2147483003;background:#f59e0b;color:#1c1203;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.04em;padding:5px 10px;border-radius:0 0 0 8px;cursor:pointer;pointer-events:auto}#proof-scan .ps-mline.held{color:#f59e0b}#proof-signin .ps-switch{display:block;margin:8px 0;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #5eead4;background:#0f213a;color:#e2e8f0;font:600 15px system-ui,sans-serif}   /* 0.73.1 */
+#proof-signin .ps-gbtn.ps-hide{display:none}#proof-signin .ps-test{margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,.3);display:flex;gap:10px;align-items:center;font-size:12px;opacity:.95}#proof-signin .ps-test button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #f59e0b;background:transparent;color:inherit;font-weight:700;flex:none}#proof-signin .ps-test button.on{background:#f59e0b;color:#1c1203}#proof-testbar{position:fixed;top:var(--pline,0px);right:6px;z-index:2147483646;border-radius:0 0 8px 8px;height:22px;box-sizing:border-box;line-height:22px !important;padding-top:0 !important;padding-bottom:0 !important;background:#f59e0b;color:#1c1203;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.04em;padding:5px 10px;border-radius:0 0 0 8px;cursor:pointer;pointer-events:auto}#proof-scan .ps-mline.held{color:#f59e0b}#proof-signin .ps-switch{display:block;margin:8px 0;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #5eead4;background:#0f213a;color:#e2e8f0;font:600 15px system-ui,sans-serif}   /* 0.73.1 */
 #proof-scan .ps-match{margin:8px 0;padding:8px;border:1px solid #2b4f7e;border-radius:8px;background:#0f213a}#proof-scan .ps-mline{margin:4px 0;font:14px/1.35 system-ui,sans-serif;color:#e2e8f0}#proof-scan .ps-mline.ok{color:#6ee7b7}#proof-scan .ps-mline.maybe{color:#fbbf24}#proof-scan .ps-mline button{margin-left:6px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#e2e8f0;font:600 13px system-ui,sans-serif}#proof-scan .ps-warn{color:#fbbf24}   /* 0.74.0 */
 #proof-check{position:fixed;left:0;right:0;bottom:0;z-index:2147483001;max-height:92vh;max-height:min(92dvh,calc(100dvh - var(--pmsg,0px)));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#0b1220;color:#e5e7eb;border-top:2px solid #5eead4;border-radius:14px 14px 0 0;padding:12px 12px calc(16px + env(safe-area-inset-bottom,0px));font:15px system-ui,sans-serif;box-shadow:0 -8px 24px rgba(0,0,0,.5)}#proof-check .pt-head{display:flex;justify-content:space-between;align-items:center}#proof-check .pt-head button{min-width:44px;min-height:44px;border:0;background:transparent;color:#e2e8f0;font-size:24px}#proof-check .pc-h{margin:12px 0 6px;font-weight:700;color:#5eead4}#proof-check .pc-row{margin:6px 0;padding:8px;border:1px solid #2b4f7e;border-radius:8px;background:#0f213a}#proof-check .pc-sub,#proof-check .pc-on,#proof-check .pc-st{font-size:13px;color:#94a3b8;margin-top:2px}#proof-check .pc-on{color:#6ee7b7}#proof-check .pc-st{color:#fbbf24}#proof-check .pc-btns{display:flex;gap:8px;margin-top:6px}#proof-check button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#e2e8f0;font:600 14px system-ui,sans-serif}#proof-check button:disabled{opacity:.45}#proof-check .pc-side{display:flex;gap:8px;margin-top:6px;font-size:13px}#proof-check .pc-side>div{flex:1;padding:6px;border-radius:6px;background:#0b1220}#proof-check .pc-r{color:#fbbf24}   /* 0.75.0 the Day list Check screen */
-#proof-check ~ #proof-ask,#proof-scan ~ #proof-ask{z-index:2147483002}   /* 0.75.0: a question over the Check / Scan screen */
+#proof-check ~ #proof-ask,#proof-scan ~ #proof-ask,#proof-follow ~ #proof-ask{z-index:2147483002}   /* 0.75.0: a question over the Check / Scan screen */
 #proof-msg.empty{background:transparent;border-color:transparent;pointer-events:none}
 #proof-msg.done{color:#6ee7b7;border-color:#065f46}
 #proof-msg.warn{color:#fde68a;border-color:#b45309}
 #proof-msg.more{padding-right:22px}
-#proof-msg.more::after{content:'BE';position:absolute;right:7px;bottom:2px;color:#94a3b8}
+#proof-msg.more::after{content:'\25BE';position:absolute;right:7px;bottom:2px;color:#94a3b8}
 #proof-msg.open{max-height:50vh;overflow-y:auto;box-shadow:0 6px 18px rgba(0,0,0,.45)}
-#proof-msg.open::after{content:'B4'}
+#proof-msg.open::after{content:'\25B4'}
 body.proof-msgtop #viewport-canvas-frame{margin-top:0 !important;padding-top:var(--pmsg,24px) !important}   /* 0.70.0: the page starts below the message line (and the old 20 px top gap is gone) */
 body.proof-msgtop #proof-follow{top:var(--pmsg,0px)}
 body.proof-msgtop #proof-storewarn{top:calc(var(--pmsg,24px) + 2px)}   /* 0.70.0: the storage banner under the message line */
@@ -1100,7 +1101,8 @@ body.proof-msgtop #proof-tpl,body.proof-msgtop #proof-scan{max-height:min(92vh,c
 #proof-scan .ps-status{min-height:20px;margin:6px 0;color:#94a3b8;font-size:13px}
 #proof-scan .ps-thumbs{display:flex;gap:6px;overflow-x:auto;margin:4px 0}#proof-scan .ps-thumbs img{height:64px;border-radius:6px;border:1px solid #334155}
 #proof-scan .ps-row{display:flex;gap:10px;align-items:flex-start;min-height:52px;padding:8px;margin:6px 0;border-radius:10px;background:#16233a;border:1px solid #1e3a5f}
-#proof-scan .ps-row.nobox{opacity:.7}#proof-scan .ps-tick{flex:0 0 32px;width:32px;height:32px;border-radius:8px;border:2px solid #5eead4;background:transparent;color:#5eead4;font:700 18px system-ui,sans-serif}
+#proof-scan .ps-row.nobox .ps-lab,.ps-row.nobox .ps-val,.ps-row.nobox .ps-to{color:#9aa8bc}   /* 0.76.2 (Suite B B3): no opacity: a grey with 4.5 : 1 or more */
+body.light-theme .ps-row.nobox .ps-lab,body.light-theme .ps-row.nobox .ps-val,body.light-theme .ps-row.nobox .ps-to{color:#475569}#proof-scan .ps-tick{flex:0 0 32px;width:32px;height:32px;border-radius:8px;border:2px solid #5eead4;background:transparent;color:#5eead4;font:700 18px system-ui,sans-serif}
 #proof-scan .ps-row.on .ps-tick{background:#0f766e;color:#f0fdfa}#proof-scan .ps-tick[disabled]{border-color:#475569}
 #proof-scan .ps-mid{flex:1;min-width:0}#proof-scan .ps-lab{font-size:13px;color:#94a3b8}#proof-scan input.ps-val{width:100%;box-sizing:border-box;margin:2px 0;padding:6px 8px;border-radius:8px;border:1px solid #334155;background:#07111f;color:#e5e7eb;font:600 16px system-ui,sans-serif}
 #proof-scan div.ps-val{font:600 15px system-ui,sans-serif;margin:2px 0}#proof-scan .ps-to{font-size:12px;color:#93c5fd;overflow-wrap:anywhere}#proof-scan .ps-was{color:#fbbf24}
@@ -1128,8 +1130,8 @@ body.light-theme .proof-face{background:#fff}
 body.light-theme .proof-box{color:#0f172a}
 /* 0.65.0 (tester no. 222 N6): small controls get an invisible tap ring of at least 44 x 44 (the look stays the same); a field button's cell lets its ring out; the capacitor / filter buttons (rows close together) are 40 tall; the systems list has room above / below for the ring */
 #viewport-canvas-frame .grid-split-partition:has(.proof-fbtn),#viewport-canvas-frame .grid-split-partition:has(.proof-fbtn) .proof-cell{overflow:visible}.proof-fbtn{z-index:1}.proof-hi-tick{z-index:1}#proof-cap button,#proof-filter button,#proof-cap .pc-add{min-height:40px}#viewport-canvas-frame .proof-sys-list{padding:6px 0}
-.proof-hist-b,.proof-fbtn,.proof-hi-sys button,.proof-hi-tog button,.proof-hi-cmpbar button,.proof-hi-usebar button,.proof-fh-bar button,#proof-scan .ps-tick{position:relative}
-.proof-hist-b::before,.proof-fbtn::before,.proof-hi-sys button::before,.proof-hi-tog button::before,.proof-hi-cmpbar button::before,.proof-hi-usebar button::before,.proof-fh-bar button::before,#proof-scan .ps-tick::before,.proof-hi-tick::before,#viewport-canvas-frame .proof-systems button::before{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.proof-hist-b,.proof-fbtn,.proof-hi-sys button,.proof-hi-tog button,.proof-hi-cmpbar button,.proof-hi-usebar button,.proof-fh-bar button,#proof-scan .ps-tick,.proof-report-body .proof-rp-btns button{position:relative}
+.proof-hist-b::before,.proof-fbtn::before,.proof-hi-sys button::before,.proof-hi-tog button::before,.proof-hi-cmpbar button::before,.proof-hi-usebar button::before,.proof-fh-bar button::before,#proof-scan .ps-tick::before,.proof-hi-tick::before,#viewport-canvas-frame .proof-systems button::before,.proof-report-body .proof-rp-btns button::before{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
 /* 0.53.0 light theme, made by lightgen.py from the rules above */
 body.light-theme #viewport-canvas-frame .proof-face{border:1px solid #bacade!important;background-color:#f0f5fc!important}
 body.light-theme #viewport-canvas-frame .proof-piece{color:#415670!important}
@@ -1193,6 +1195,7 @@ body.light-theme #viewport-canvas-frame .proof-followline{color:#6d4f02!importan
 body.light-theme #proof-follownote{background-color:#fcf7f0!important;color:#6d4f02!important}
 body.light-theme #proof-follow{background-color:#f1f4fa!important;color:#4d5564!important}
 body.light-theme #proof-follow .pf-title{color:#6d4f02!important}
+body.light-theme #proof-follow .pf-rm{color:#415670!important}
 body.light-theme #proof-follow .pf-item{background-color:#eff2f6!important;color:#34577a!important}
 body.light-theme #proof-follow .pf-none{color:#47556a!important}
 body.light-theme #proof-follow .pf-close{border:1px solid #bfcad9!important;color:#415670!important}
@@ -1401,6 +1404,7 @@ body.light-theme #proof-scan .ps-hint,body.light-theme #proof-scan .ps-text{bord
 body.light-theme #proof-scan .ps-status{color:#47556a!important}
 body.light-theme #proof-scan .ps-thumbs img{border:1px solid #bfcad9!important}
 body.light-theme #proof-scan .ps-row{background-color:#edf1f8!important;border:1px solid #bacade!important}
+body.light-theme #proof-scan .ps-row.nobox .ps-lab,body.light-theme .ps-row.nobox .ps-val,body.light-theme .ps-row.nobox .ps-to{color:#47556b!important}
 body.light-theme #proof-scan .ps-tick{color:#0c5f52!important}
 body.light-theme #proof-scan .ps-row.on .ps-tick{background-color:#d4f7f5!important;color:#0d604d!important}
 body.light-theme #proof-scan .ps-tick[disabled]{border-color:#c2cad6!important}
@@ -4170,7 +4174,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.76.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.76.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4180,7 +4184,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.76.1', stamp: '2026-11-29 14:34:11', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.76.2', stamp: '2026-11-29 15:26:14', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8857,7 +8861,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.76.1';
+  const PROOF_VERSION = '0.76.2';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -8943,6 +8947,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'scan.kind.tag': ['Data tag', 'Scan: what is it'], 'scan.kind.joblink': ['Job Link screen', 'Scan: what is it'], 'scan.kind.other': ['Other', 'Scan: what is it'],
     'scan.kind.wo': ['Work order', '0.74.0 Scan: a work-order screen'], 'scan.kind.daylist': ['Day list', '0.75.0 Scan: a day list / customer list'], 'scan.covered': ['under the status pill: check it', '0.74.0 a value the pill covers'],
     'scan.own': ['our own company: not the customer', '0.74.0'], 'scan.copy': ['Copy the read', '0.74.0 the raw lines'], 'scan.copied': ['The read is copied.', '0.74.0'],
+    'follow.rm': ['Remove', '0.76.2 Follow-ups: the button beside an entry'], 'follow.rmq': ['Remove {n} from this list? (this phone only; the sheet keeps its Follow-up)', '0.76.2'], 'follow.rmyes': ['Remove', '0.76.2'], 'follow.keep': ['Keep', '0.76.2'], 'follow.rmdone': ['{n}: removed from the Follow-ups list.', '0.76.2'],
     'test.off': ['Test mode: off', '0.76.0 F4 Sign in box button'], 'test.on': ['Test mode: ON', '0.76.0 F4'], 'test.what': ['On = scans and calls work but nothing is saved to the sheet (this phone only).', '0.76.0 F4'],
     'test.bar': ['TEST MODE: not saving', '0.76.0 F4 the strip at the top'], 'test.chip': ['Test mode · not saving', '0.76.0 F4 Save chip'], 'test.nowon': ['Test mode on: nothing from this call is saved to the sheet.', '0.76.0 F4'],
     'test.nowoff': ['Test mode off. A call touched in test mode is still not saved: tap New for a call that saves.', '0.76.0 F4'], 'test.offq': ['Turn test mode off?', '0.76.0 F4'], 'test.offyes': ['Turn off', '0.76.0 F4'], 'test.keep': ['Keep it on', '0.76.0 F4'],
@@ -9680,10 +9685,12 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // number and name equal and the type (or the direction) missing on one side ('1827 Oak' and '1827 Oak Street'); else no match.
   const ST_TYPES = Object.keys(ABBR).concat(['way', 'loop', 'square', 'path', 'pike', 'alley', 'cove', 'pass', 'ridge', 'bend', 'crossing', 'point', 'plaza']);
   const DIRS = { n: 'north', s: 'south', e: 'east', w: 'west', ne: 'northeast', nw: 'northwest', se: 'southeast', sw: 'southwest' };
-  const unitOf = a => { const m = String(a || '').split(/[,\n]/)[0].match(/(?:#|\b(?:apt|apartment|unit|ste|suite)\b\.?)\s*([a-z0-9-]+)/i); return m ? m[1].toLowerCase().replace(/^0+(?=\w)/, '') : ''; };   // 0.26.0 (R6): '#0405' = '405'
+  // 0.76.2 (no. 242 P3): '#301' first; a unit WORD only when a number follows ('Unit 4', 'Suite 200', 'PH1'), so a street named '... Unit Hwy' is not a unit
+  const unitTok = t => { const s0 = String(t || ''), h = /#\s*([a-z0-9-]+)/i.exec(s0); if (h) return h[1]; const w = /\b(?:apt|apartment|unit|ste|suite)\b\.?\s*#?\s*([a-z]{0,2}\d[a-z0-9-]*)/i.exec(s0); return w ? w[1] : ''; };
+  const unitOf = a => { const u = unitTok(String(a || '').split(/[,\n]/)[0]); return u ? u.toLowerCase().replace(/^0+(?=\w)/, '') : ''; };   // 0.26.0 (R6): '#0405' = '405'   // 0.26.0 (R6): '#0405' = '405'
   function addrParts(a) {
     const unit = unitOf(a);
-    let w = words(String(a || '').split(/[#,\n]/)[0]); const cut = w.findIndex((x, i) => i >= 2 && /^(apt|apartment|unit|ste|suite)$/.test(x)); if (cut > 0) w = w.slice(0, cut);
+    let w = words(String(a || '').split(/[#,\n]/)[0]); const cut = w.findIndex((x, i) => i >= 2 && /^(apt|apartment|unit|ste|suite)$/.test(x) && /\d/.test(w[i + 1] || ''));   /* 0.76.2: only before a number */ if (cut > 0) w = w.slice(0, cut);
     w = w.map(x => LONG[x] || (x === 'av' ? 'avenue' : x === 'str' ? 'street' : x === 'terr' ? 'terrace' : x));
     if (w.length > 2 && /^\d{5}$/.test(w[w.length - 1])) w.pop();
     if (!/^\d+[a-z]?$/.test(w[0] || '')) return null;
@@ -10369,6 +10376,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function paintTest() { let el = document.getElementById('proof-testbar'); if (!testMode) { if (el) el.remove(); document.documentElement.classList.remove('proof-test'); return; }
     if (!el) { el = document.createElement('div'); el.id = 'proof-testbar'; el.setAttribute('role', 'button'); el.addEventListener('click', e => { e.stopPropagation(); ask(T('test.offq'), [[T('test.offyes'), () => setTest(false)], [T('test.keep'), () => {}]]); }); document.body.appendChild(el); }
     el.textContent = T('test.bar'); document.documentElement.classList.add('proof-test'); }
+  const paintTest0 = paintTest; paintTest = function () { paintTest0(); try { paintLine(); } catch (e) {} };   // 0.76.2 (P2): the page moves down / up with the strip
+  const TEST_BAR_H = 24;   // 0.76.2 (P2): the strip's row (px), under the message line, above the page
   const testBlock = () => { if (!testMode) return false; say(T('test.blocked'), 'warn', 8000); return true; };
   window.EngineActions['test-mode'] = () => setTest(!testMode);
   // ---------- 0.66.0 (Prompts no. 224 S2, plan D): the TEMPLATES screen (Tools > Templates) ----------
@@ -10978,7 +10987,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const w = m[1].trim(), k = w.toLowerCase(), L = knownCities(); if (w.length < 6 || L.some(c => c.toLowerCase() === k)) return a;
     const near = L.filter(c => { const d = lev(k, c.toLowerCase()); return d > 0 && d <= 2; }); if (near.length !== 1) return a;
     woCity.spelled = w + ' -> ' + near[0]; return a.slice(0, i + 1) + seg.replace(w, near[0]); }
-  const woUnitOf = a => { const m = /(?:#|\b(?:unit|apt|apartment|ste|suite)\b\.?)\s*#?\s*([a-z0-9-]+)/i.exec(String(a || '').replace(/,\s*(?=(?:#|unit\b|apt\b|apartment\b|ste\b|suite\b))/i, ' ').split(',')[0]); return m ? m[1] : ''; };   // 0.76.1 (R8): ', Suite 200' too
+  const woUnitOf = a => unitTok(String(a || '').replace(/,\s*(?=(?:#|unit\b|apt\b|apartment\b|ste\b|suite\b))/i, ' ').split(',')[0]);   // 0.76.1 (R8): ', Suite 200' too; 0.76.2: unitTok (a number must follow a unit word)
   const fieldByCol = (tab, col) => (FCTL || []).find(F => F.saveTab === tab && (F.saveCols || []).indexOf(col) >= 0) || null;
   function ctOf(v) { const k = scanNorm(String(v || '').replace(/\(\s*\d+:\d+\s*\)/g, '')); if (!k) return null;
     return (CALL_TYPES || []).filter(t => t.active).find(t => scanNorm(t.type) === k || (t.aliases || []).some(a => scanNorm(a) === k)) || (CALL_TYPES || []).filter(t => t.active).find(t => (t.aliases || []).concat([t.type]).some(a => { const n = scanNorm(a); return n && (k.indexOf(n) >= 0 && n.length > 3); })) || null; }
@@ -10989,7 +10998,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     rows.forEach(r => { if (typeof r.val === 'string' && /\[covered\]\s*$/i.test(r.val)) { r.val = r.val.replace(/\s*\[covered\]\s*$/i, ''); r.covered = true; } });
     rows.forEach(r => { if (isF(r, cust)) { if (isOwnCo(r.val)) { r.own = true; r.t = null; return; } const n = woName(r.val); r.val = n.name; if (n.unit) unitFromName = n.unit; } });
     rows.forEach(r => { if (!isF(r, addr)) return; let a = woCity(String(r.val)); if (unitFromName && !woUnitOf(a)) a = a.replace(/^([^,]+)/, '$1 #' + unitFromName); r.val = a; const u = woUnitOf(a);
-      if (u && unitF && !rows.some(x => x.t && x.t.k === 'f' && x.t.id === unitF.id)) out.push({ read: r.read, lab: 'Unit', val: u, t: { k: 'f', id: unitF.id } }); });
+      const own = u && unitF && rows.find(x => x.t && x.t.k === 'f' && x.t.id === unitF.id);   // 0.76.2 (no. 242 P3, Q3): a BLANK Unit line of the read takes the address's unit
+      if (own && !String(own.val || '').trim()) own.val = u; else if (u && unitF && !own) out.push({ read: r.read, lab: 'Unit', val: u, t: { k: 'f', id: unitF.id } }); });
     // phones and emails: the pairs in their order, the same number / a broken email once, then renumbered onto Phone 1-4 / Email 1-3
     const pairs = (kind, max) => { const num = [], nam = []; for (let n = 1; n <= max; n++) { num.push(idOf('Places', kind + ' ' + n)); nam.push(idOf('Places', kind + ' ' + n + ' name')); }
       const list = []; rows.forEach(r => { const i = num.findIndex(id => isF(r, id)); if (i >= 0) (list[i] = list[i] || { n: i })._r = r; const j = nam.findIndex(id => isF(r, id)); if (j >= 0) (list[j] = list[j] || { n: j })._nm = r; });
@@ -13517,7 +13527,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     e.classList.toggle('mirror', top); if (top) e.setAttribute('aria-hidden', 'true'); else e.removeAttribute('aria-hidden'); e.setAttribute('role', top ? 'none' : 'status');
     if (!m || barOpen) e.style.display = 'none';
     else { e.textContent = m.text; e.className = (m.kind === 'warn' ? 'warn' : m.kind === 'done' ? 'done' : '') + (top ? ' mirror' : ''); e.style.display = 'block'; }
-    if (!top) { const g = document.getElementById('proof-msg'); if (g) g.remove(); setPad(0); placeLine(); return; }
+    if (!top) { const g = document.getElementById('proof-msg'); if (g) g.remove(); document.documentElement.style.setProperty('--pline', '0px'); setPad(testMode ? TEST_BAR_H : 0); placeLine(); return; }
     const g = msgEl(); g.style.setProperty('--ml', String(msgLines()));
     if (!m || barOpen) { msgOpen = false; g.textContent = ''; g.className = 'empty'; }
     else { g.textContent = m.text; g.className = (m.kind === 'warn' ? 'warn' : m.kind === 'done' ? 'done' : ''); g.title = m.text;
@@ -13526,7 +13536,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     // the slot: the closed line's height (one line when empty), measured with the open class off
     const wasOpen = g.classList.contains('open'); if (wasOpen) g.classList.remove('open');
     const r = g.getBoundingClientRect(), px = Math.round(r.bottom + 2); if (wasOpen) g.classList.add('open');
-    setPad(px);
+    document.documentElement.style.setProperty('--pline', px + 'px'); setPad(px + (testMode ? TEST_BAR_H : 0));   // 0.76.2 (no. 242 P2): the test strip gets its own row under the line
   }
   function placeLine() {
     const e = document.getElementById('proof-status'); if (!e || e.style.display === 'none' || msgTop()) return;
@@ -14233,8 +14243,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function openFollowList() {
     let el = document.getElementById('proof-follow'); if (!el) { el = document.createElement('div'); el.id = 'proof-follow'; document.body.appendChild(el); }
     const l = followList();
-    el.innerHTML = '<div class="pf-title">Follow-ups on this phone</div>' + (l.length ? l.map((x, i) => '<button type="button" class="pf-item" data-i="' + i + '"><b>' + esc(x.name) + '</b> · ' + esc(x.date) + '<br>' +
-      x.qs.map(q => esc(q.name + ': on file ' + q.file + ', entered ' + q.entered) + (q.note ? '<br><i>' + esc(q.note) + '</i>' : '')).join('<br>') + '</button>').join('') : '<div class="pf-none">No open follow-ups.</div>') + '<button type="button" class="pf-close">Close</button>';
+    el.innerHTML = '<div class="pf-title">Follow-ups on this phone</div>' + (l.length ? l.map((x, i) => '<div class="pf-row"><button type="button" class="pf-item" data-i="' + i + '"><b>' + esc(x.name) + '</b> · ' + esc(x.date) + '<br>' +
+      x.qs.map(q => esc(q.name + ': on file ' + q.file + ', entered ' + q.entered) + (q.note ? '<br><i>' + esc(q.note) + '</i>' : '')).join('<br>') + '</button><button type="button" class="pf-rm" data-frm="' + i + '">' + esc(T('follow.rm')) + '</button></div>').join('') : '<div class="pf-none">No open follow-ups.</div>') + '<button type="button" class="pf-close">Close</button>';
     el.style.display = '';
   }
   function closeFollowList() { const el = document.getElementById('proof-follow'); if (el) el.style.display = 'none'; }
@@ -14253,6 +14263,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (t.closest('.proof-followline') && isLiveInteraction) { e.stopPropagation(); if (followList().length) openFollowList(); return; }
     const box = t.closest('#proof-follow'); if (!box) return; e.preventDefault(); e.stopPropagation();
     if (t.closest('.pf-close')) { closeFollowList(); return; }
+    const rmb = t.closest('.pf-rm'); if (rmb) { const x = followList()[Number(rmb.dataset.frm)]; if (!x) return;   // 0.76.2 (no. 242 P1): Remove from this phone's list (asks once)
+      ask(T('follow.rmq', { n: x.name }), [[T('follow.rmyes'), () => { lsSet(K_FOLLOW, followList().filter(y => y.vid !== x.vid)); paintFollow(); openFollowList(); say(T('follow.rmdone', { n: x.name }), 'done', 5000); }], [T('follow.keep'), () => {}]]); return; }
     const it = t.closest('.pf-item'); if (it) { const x = followList()[Number(it.dataset.i)]; closeFollowList(); if (x) reopenFollow(x); }
   }, true);
   function followNote() {   // picking a place with an open follow-up: an amber note on Entry before the call starts
@@ -14333,8 +14345,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     try { silentLoc(); } catch (e) {}   // 0.38.0 (C7e): 'Silent read at save if I did not use GPS'
     if (!call.__visit && !callHasContent()) return;
     if (testMode && !call.__test) { call.__test = true; lsSet(K.call, call); }   // 0.76.0 (F4): a call touched in test mode is never saved
-    if (call.__test) { saveSt = { st: 'test', why: '', at: '', missing: [] }; paintChip(); return; }
-    try { if (call.__visit) syncFollow(); } catch (e) {}   // 0.29.0 (C7c-3)
+    try { if (call.__visit) syncFollow(); } catch (e) {}   // 0.76.2 (no. 242 P1): the phone's Follow-ups list first (nothing is sent), so a settled follow-up leaves it in test mode too
+    if (call.__test) { saveSt = { st: 'test', why: '', at: '', missing: [] }; paintChip(); return; }   // 0.29.0 (C7c-3)
     if (!scriptUrl()) { saveSt = { st: 'off', why: '', at: '', missing: [] }; paintChip(); return; }
     const last = lsGet(K_SAVED, {}) || {}; let ob = null;
     // 0.41.0 (B3): the 30 s timer never sends the box being typed in: that box goes with the value it had when the tech entered it; the new
@@ -14761,7 +14773,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // 0.12.2 (R12): the tray shows the active View and template (their buttons look pressed)
   // 0.57.1 (T4): a header button's small name (the engine's sub label) that does not fit its button shrinks (letter spacing first, then the
   // size, down to 7 px) instead of ending in '...' (HISTORY at 375 px on an iPhone)
-  function fitSubs() { watchFrame(); document.querySelectorAll('#viewport-canvas-frame .grid-split-partition span.font-mono.text-cyan-400').forEach(sp => {
+  function fitSubs() { watchFrame(); const subs = Array.from(document.querySelectorAll('#viewport-canvas-frame .grid-split-partition span.font-mono.text-cyan-400')); watchSubs(subs); subs.forEach(sp => {
     if (!sp.getClientRects().length) return; if (sp.dataset.fs0 == null) sp.dataset.fs0 = parseFloat(getComputedStyle(sp).fontSize) || 9; let fs = Number(sp.dataset.fs0);
     sp.style.letterSpacing = ''; sp.style.fontSize = fs + 'px'; if (sp.scrollWidth <= sp.clientWidth + 0.5) return; sp.style.letterSpacing = '0';
     while (sp.scrollWidth > sp.clientWidth + 0.5 && fs > 7) { fs -= 0.5; sp.style.fontSize = fs + 'px'; } });
@@ -14775,6 +14787,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // 0.58.2 (tester B2): the frame can get narrower with no window resize (a scrollbar once History's visits arrive): watch the frame's width too
   function watchFrame() { try { const f = document.getElementById('viewport-canvas-frame'); if (!f || f === fsFrame || !window.ResizeObserver) return; fsFrame = f;
     if (!fsRO) fsRO = new ResizeObserver(es => { const w = Math.round(es[es.length - 1].contentRect.width); if (w !== fsW) { fsW = w; reFit(); } }); fsRO.disconnect(); fsRO.observe(f); } catch (e) {} }
+  // 0.76.2 (Suite B B5): a header button can get 1 px narrower with no frame change (WebKit, dark History at 375): watch the small names themselves
+  let fsRO2 = null; const fsSeen = new WeakSet();
+  function watchSubs(list) { try { if (!window.ResizeObserver) return; if (!fsRO2) fsRO2 = new ResizeObserver(() => reFit()); list.forEach(sp => { if (!fsSeen.has(sp)) { fsSeen.add(sp); fsRO2.observe(sp.parentElement || sp); } }); } catch (e) {} }
   const BOLT_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
   function markActive() { document.querySelectorAll('#viewport-canvas-frame .grid-split-partition').forEach(part => { const c = cellOfPart(part), a = c && c.clickAction || '', btn = part.querySelector('button.rounded-lg'); if (!btn) return;
     if (a === 'toggle-live') { btn.classList.toggle('ctl-on', !isLiveInteraction);   /* 0.57.1 (T3): the engine's ⚡ / 🛠 emoji (faint in light) = a drawn bolt that takes the text colour */

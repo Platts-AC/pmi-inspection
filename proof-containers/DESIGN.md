@@ -864,3 +864,16 @@
 - F8: the test sheet's Call types = the main app's 31 names (37b CT_NAMES) with the work-order problem codes as Aliases on their own rows;
   Template PMI for PMI / Agreement inspection, NoCool for No cool, Repair for the rest; the old fake 'Repair' row Active no. Fixture S72.
 - Test r106 (7); r103 D3 (the whole address, no WO in the place).
+
+## 0.76.2 (Prompts no. 242: Danny's 0.76.1 phone test + Suite B no. 233)
+- P1: saveCall updates the phone's Follow-ups list (syncFollow) BEFORE the test-mode return, so a reopened follow-up settled in test mode
+  leaves the list. Tools > Follow-ups: a 'Remove' button beside each entry asks once ('this phone only; the sheet keeps its Follow-up').
+- P2: the test strip has its own row under the message line (--pline = the line's bottom; the page moves down 24 px while test mode is on).
+- P3: a unit comes from '#301' first; a unit WORD (Unit / Apt / Suite) only before a number, so a street with 'Unit' in its name is not a
+  unit (unitOf, woUnitOf, addrParts); a blank Unit line of a read takes the address's unit. The Day list arrow is hidden only when the
+  problem text and the type differ only in capitals (by design).
+- Suite B: B1 the message-line arrows (a Python octal escape in make.py: now '\\25BE' / '\\25B4'); B2 Report row buttons in the 44 x 44
+  tap-ring list, gap 14 px; B3 Scan 'no box' rows: no opacity, #9aa8bc (light #475569); B4 the hidden #proof-status mirror sits off screen
+  (no clip / opacity: WebKit gives innerText); B5 the header small names are watched themselves (ResizeObserver) and fitted again; B6 r92 U8
+  / r93 R3 wait for the read and the question; B7 r78 limits x3 in WebKit; B8 r87 P6 taps a spot found free at run time.
+- Test r107 (8); r105 T1 (the strip under the line).
