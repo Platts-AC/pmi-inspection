@@ -730,3 +730,41 @@
   of height (a phone on its side) its top scrolls away (not sticky, smaller buttons); N2 door-18 reads the column once (R6); N3 a newly
   saved row goes into the phone's copy of the tab (TPLTAB.list + the bundle's Templates rows); N4 a stale phone pin on an In report = no
   Field is sent as show. door-18 reads the Settings switch once a minute (script cache). Test r95 (3).
+
+## 0.69.0 (Prompts no. 229 S1: security + identity = the email; Task no. 228, CARRY 66 (4) (5), CARRY 67) (script: test-door-19)
+- test-door-19: every POST op except 'session' and 'history' is a write (READ_OPS_) and goes through the sign-in gate (Tweaks replace /
+  clear and whereAmI too; tplSave always needs a sign-in). The verified EMAIL is the only identity: Template owner = emails only (no
+  Person, no phone name); scan counts + the read-id store keyed by the email (b.techKey); Visits 'Tech email' and Changes 'Who email'
+  (made when missing; Tech / Who stay the Access Person = the label). An idToken always mints a fresh 30-day pass; a pass that fails falls
+  back to the token sent with it; the pass signature compared in constant time (sameStr_).
+- Page: getPass sends only Google's token; authRefused(): a needSignIn answer (save, scan, Save to sheet, tweaks) drops the pass and the
+  token (chip 'Sign in with Google first (N waiting)', no retries); a refused pass drops them too. isOwner() = the signed-in email in
+  Settings 'Template owner'. Save tweaks / Clear mine carry the sign-in and wait for it. techName() in newSite / editSite; gWait gone.
+  The Sign in box shows the Access Person (never the Google name). A layout read that failed while online is tried again (4 s, 15 s).
+- Tests r96 (7), door19 (5); door17 / door18 / r92 / r93 / r94 / r95 owner checks now sign in (stubbed Google) as danny@example.com.
+
+## 0.70.0 (Prompts no. 229 S2: one message line at the top; the top space; landscape Templates)
+- #proof-msg: ONE fixed message line at the very top (safe area + 2 px, z-index above every pop-up). say() writes there. Up to Settings
+  'Message lines' (1-3, start 2) lines, wrapped (no '...'); longer = ▾ and a tap opens all of it (a tap again closes). The page starts below
+  the line's slot (frame padding-top = --pmsg; the frozen header rows stack from it): one line when empty, it grows while a longer message
+  shows, so the line never covers the page. Bottom pop-ups (Templates, Scan, Sign in) and Follow-up stay below it. Settings 'Message line'
+  = off = the 0.69.0 line under the top buttons. #proof-status stays one round as a hidden mirror (same text, class, display).
+- The top space: the frame's 20 px top margin is gone (the header starts at 27 px, was 35).
+- Templates: two blocks, .pt-top (title, x, chips: sticky) and .pt-mid (status + buttons: sticky under it upright, scroll away under
+  max-height 500 px). Test r97 (7); r95 N1 reads .pt-mid.
+
+## 0.71.0 (Prompts no. 229 S3: the Pending look; the Theme 'Animation' column; Settings Animations / speed)
+- Report Pending = the main app look (bridge/02-styles.js 46-48, 67; 14-reports.js 59): the row light amber rgba(245,158,11,.09) (light
+  #fffbeb), a solid amber tag #f59e0b with text #1c1203, bold mono 10 px, upper case. The tag is a span inside the line's text, so the text
+  is still '►Label: Pending' (copy, old readers).
+- Theme rows 'Pending tag' (bg), 'Pending tag text' (fg), 'Pending row' (bg; dark = 9 % of the colour, light = the colour itself); the pair
+  Pending tag text / Pending tag is contrast-checked.
+- Theme 'Animation' column (Lists 'Animation': none, pulse, glow, blink, shake once, bounce once, fade in). Roles with an element of their
+  own (Pending tag, Pending row, Save chip, Version badge, Header names, Header background, Footer background, Button on, Pop-up
+  background, Compare amber) animate it; the others: 'Animation not used for this row' (sheet Notes + a footer note when set). Start:
+  Pending tag = pulse (1.6 s, forever). <style id="proof-anim">. Settings 'Animations' = follow phone (start; inside
+  prefers-reduced-motion: no-preference) / always / never; 'Animation speed' 0.5-3 (duration / speed; a bad value = a footer note, 1).
+- tools/convert-to-0710.js (fixture S69): Settings Message line / Message lines / Animations / Animation speed, Theme Animation column
+  (Pending tag pulse) + the 3 rows, Colors 'Today: ...' names. A sheet not converted works (start values).
+- S2 follow-up: the storage banner sits under the message line; the geometry test helpers (test-lib-b1 / b2 / ra, r3, r15) measure from
+  the page's own top (frame top + padding), so the 8 px top trim is not a layout change in the old-build comparisons. Test r98 (7).

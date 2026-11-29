@@ -1,5 +1,10 @@
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
+// test-door-19 (proof 0.69.0, Prompts no. 229 S1, Task no. 228 S1-S7, CARRY 67): the verified EMAIL is the only identity. Every POST op but
+// 'session' and 'history' is a write and goes through the sign-in gate (Tweaks replace / clear and whereAmI too). Template owner = emails
+// only (no Person, no phone name). Scan counts and the read-id store are keyed by the email; Visits get 'Tech email' and Changes 'Who email'
+// (columns made when missing; Tech / Who stay the Access Person as the label). An idToken always mints a fresh 30-day pass; a pass that
+// fails falls back to the idToken sent with it; the signature is compared in constant time. No new permission: paste + deploy.
 // test-door-18 (proof 0.68.0, Prompts no. 226 S2): GOOGLE SIGN-IN like the main app (PMI-sheet-door.gs v4 + v15): a request may carry
 // idToken (Google's one-hour proof, checked with tokeninfo: aud / iss / email_verified / exp, cached 1 h by its SHA-256) or session (a
 // 30-day pass from op 'session': email|expiry|HMAC, secret PMI_SESSION_SECRET made in Script properties the first time); the email must be
@@ -84,10 +89,10 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-18';
+var SCRIPT_VERSION = 'test-door-19';
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
-var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text'];   // test-door-11: + Report text
+var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email'];   // test-door-11: + Report text
 var LEGACY_TAB = 'Visits (legacy)', HISTORY_MAX = 100;
 var MAX_VISIT_BODY = 80000;    // characters in one Visits save
 var MAX_AI_BODY = 7500000;     // test-door-13: an 'ai' request (a picture or a recording, base64)
@@ -209,7 +214,7 @@ function tweaksPost_(b, body) {
 
 // ---------- test-door-18 (proof 0.68.0, no. 226 S2): who is asking (Google sign-in / 30-day pass + the Access tab) ----------
 var GOOGLE_CLIENT_ID = '749216554812-9ilhkbahknb1b9eiil025ao27mb1n6u7.apps.googleusercontent.com', SESSION_DAYS = 30, SESSION_PROP = 'PMI_SESSION_SECRET';
-var WRITE_OPS_ = { saveVisit: 1, ai: 1, newSite: 1, editSite: 1, tplSave: 1 };
+var READ_OPS_ = { session: 1, history: 1 }, CUR_EMAIL_ = '';   // test-door-19: every other POST op is a write
 function accessMap_() { var T = tabOf_(SpreadsheetApp.getActiveSpreadsheet(), 'Access'), out = {}; if (!T) return out; var ce = T.col('Email'), cp = T.col('Person'); if (ce < 0) return out;
   T.all().forEach(function (r) { var e = normC_(r[ce]); if (e.indexOf('@') > 0) out[e] = String(cp >= 0 ? r[cp] : '').trim() || String(r[ce]).trim(); }); return out; }
 function verifyGoogleToken_(tok) {
@@ -228,16 +233,17 @@ function sessionSig_(email, exp, secret) { return Utilities.base64EncodeWebSafe(
 function checkSession_(tok) { var parts = String(tok).split('|'), secret = sessionSecret_(false);
   if (parts.length !== 3 || !secret) return { error: 'The saved sign-in is not valid. Sign in with Google again.' };
   var exp = Number(parts[1]); if (!(exp > Date.now())) return { error: 'The saved sign-in has expired. Sign in with Google again.' };
-  if (sessionSig_(parts[0], exp, secret) !== parts[2]) return { error: 'The saved sign-in is not valid. Sign in with Google again.' }; return { email: parts[0] }; }
+  if (!sameStr_(sessionSig_(parts[0], exp, secret), parts[2])) return { error: 'The saved sign-in is not valid. Sign in with Google again.' }; return { email: parts[0] }; }
+function sameStr_(a, b) { a = String(a); b = String(b); var d = a.length ^ b.length; for (var i = 0; i < Math.max(a.length, b.length); i++) d |= (a.charCodeAt(i % (a.length || 1)) || 0) ^ (b.charCodeAt(i % (b.length || 1)) || 0); return d === 0; }   // test-door-19 (Task S5): constant time
 // null = nothing sent; { error } = sent but refused; { email, person, viaSession } = signed in and on the Access tab
-function ident_(b) { var ses = String(b.session || '').trim(), tok = String(b.idToken || '').trim(), v = null;
-  if (ses) v = checkSession_(ses); else if (tok) v = verifyGoogleToken_(tok); else return null;
+function ident_(b) { var ses = String(b.session || '').trim(), tok = String(b.idToken || '').trim(), v = null, via = false;
+  if (ses) { v = checkSession_(ses); via = !v.error; } if ((!v || v.error) && tok) { v = verifyGoogleToken_(tok); via = false; } if (!v) return null;   // test-door-19 (Task S3): a failed pass falls back to the token
   if (v.error) return v; var A = accessMap_(), e = normC_(v.email); if (!(e in A)) return { error: 'The Google account ' + v.email + ' is not on the Access tab.' };
-  return { email: v.email, person: A[e], viaSession: !!ses }; }
+  return { email: v.email, person: A[e], viaSession: via }; }
 function signRequired_() { var c = CacheService.getScriptCache(), v = c.get('set-signreq'); if (v == null) { v = /^yes$/i.test(settingOf_(SpreadsheetApp.getActiveSpreadsheet(), 'Sign-in required for writes')) ? 'yes' : 'no'; c.put('set-signreq', v, 60); } return v === 'yes'; }   // read once a minute
 function actionSession_(b) { var who = ident_(b);
   if (!who) return { ok: false, error: 'Sign in with Google first.', needSignIn: true }; if (who.error) return { ok: false, error: who.error, needSignIn: true };
-  if (who.viaSession) return { ok: true, version: SCRIPT_VERSION, email: who.email, person: who.person, session: String(b.session), expires: Number(String(b.session).split('|')[1]) };
+  if (who.viaSession && !String(b.idToken || '').trim()) return { ok: true, version: SCRIPT_VERSION, email: who.email, person: who.person, session: String(b.session), expires: Number(String(b.session).split('|')[1]) };
   var secret = sessionSecret_(true), exp = Date.now() + SESSION_DAYS * 86400000;
   return { ok: true, version: SCRIPT_VERSION, email: who.email, person: who.person, session: who.email + '|' + exp + '|' + sessionSig_(who.email, exp, secret), expires: exp, days: SESSION_DAYS }; }
 
@@ -249,8 +255,9 @@ function tplSave_(b) {
   var lock = LockService.getScriptLock(); try { lock.waitLock(15000); } catch (e) { return out_({ ok: false, error: 'busy, try again' }); }
   try {
     var ss = SpreadsheetApp.getActiveSpreadsheet(), dev = String(b.device || '').trim(), owners = settingOf_(ss, 'Template owner').split(',').map(normC_).filter(function (x) { return x; }), w = b.who || null;
-    var isOwner = (w && (owners.indexOf(normC_(w.email)) >= 0 || owners.indexOf(normC_(w.person)) >= 0)) || (dev && owners.indexOf(normC_(dev)) >= 0);   // test-door-18: email or Person (the phone name this round too)
-    if (!isOwner) return out_({ ok: false, error: (w ? w.email : 'this phone (' + dev + ')') + ' is not the template owner (Settings Template owner)' });
+    var isOwner = !!(w && owners.indexOf(normC_(w.email)) >= 0);   // test-door-19 (CARRY 67): the verified email only (no Person, no phone name)
+    if (!w) return out_({ ok: false, error: 'Sign in with Google first.', needSignIn: true });
+    if (!isOwner) return out_({ ok: false, error: w.email + ' is not the template owner (Settings Template owner)' });
     var name = String(b.tpl || '').trim(); if (!/^[A-Za-z0-9][A-Za-z0-9 _.-]{0,29}$/.test(name) || TPL_FIXED_.indexOf(normC_(name)) >= 0) return out_({ ok: false, error: 'not a template name' });
     var cells = b.cells && typeof b.cells === 'object' ? b.cells : null, names = b.names && typeof b.names === 'object' ? b.names : {}, secs = b.sections && typeof b.sections === 'object' ? b.sections : {}, base = b.base && typeof b.base === 'object' ? b.base : null; if (!cells) return out_({ ok: false, error: 'cells missing' });
     var ids = Object.keys(cells); if (!ids.length || ids.length > 800) return out_({ ok: false, error: 'from 1 to 800 Fields' });
@@ -305,6 +312,7 @@ function visitsSave_(b, body) {
     var lastCol = sh.getLastColumn(), head = sh.getRange(1, 1, 1, lastCol).getDisplayValues()[0], notes = sh.getRange(1, 1, 1, lastCol).getNotes()[0];
     var byHead = {}, byNote = {}; head.forEach(function (h, i) { h = String(h).trim(); if (h && byHead[h] == null) byHead[h] = i; var n = String(notes[i] || '').trim(); if (n) byNote[n] = i; });
     var vcol = byHead['Visit Id']; if (vcol == null) return out_({ ok: false, error: 'the Visits tab has no Visit Id column' });
+    if (byHead['Tech email'] == null && String(fixed['Tech email'] || '').trim()) { if (sh.getMaxColumns && sh.insertColumnAfter && sh.getMaxColumns() <= lastCol) sh.insertColumnAfter(lastCol); sh.getRange(1, lastCol + 1).setValues([['Tech email']]); byHead['Tech email'] = lastCol; head.push('Tech email'); lastCol++; }   // test-door-19: the column, once
     if (byHead['Report text'] == null && String(fixed['Report text'] || '').trim()) { if (sh.getMaxColumns && sh.insertColumnAfter && sh.getMaxColumns() <= lastCol) sh.insertColumnAfter(lastCol); sh.getRange(1, lastCol + 1).setValues([['Report text']]); byHead['Report text'] = lastCol; head.push('Report text'); lastCol++; }   // test-door-11: the column, once
     var lastRow = sh.getLastRow(), row = 0;
     if (lastRow > 1) { var ids = sh.getRange(2, vcol + 1, lastRow - 1, 1).getDisplayValues(); for (var i = 0; i < ids.length; i++) if (String(ids[i][0]).trim() === vid) { row = i + 2; break; } }
@@ -361,7 +369,8 @@ function tabOf_(ss, name) {
   var nums = NUM_COLS[name] || [], isNum = function (h) { return nums.indexOf(h) >= 0; };   // test-door-3 (R5): by column, never by the old cell
   var cellOf = function (h, v) { var t2 = String(v == null ? '' : v).trim(); return isNum(h) && /^-?\d+(\.\d+)?$/.test(t2) ? { v: Number(t2), f: NUM_FMT } : { v: noFormula_(t2, isNum(h)), f: isNum(h) && t2 === '' ? NUM_FMT : '@' }; };   // test-door-4: trimmed, General
   t.set = function (r, n, v) { var c = head.indexOf(n); if (c < 0) return false; var rg = sh.getRange(r, c + 1), x = cellOf(n, v); rg.setNumberFormat(x.f); rg.setValues([[x.v]]); return true; };
-  t.append = function (o) { var r = Math.max(sh.getLastRow(), 1) + 1, xs = head.map(function (h) { return cellOf(h, o[h] == null ? '' : o[h]); });
+  t.append = function (o) { if (name === CHANGES_TAB && CUR_EMAIL_ && !('Who email' in o)) { o['Who email'] = CUR_EMAIL_; if (head.indexOf('Who email') < 0) { sh.getRange(1, head.length + 1).setValues([['Who email']]); head.push('Who email'); } }   // test-door-19
+    var r = Math.max(sh.getLastRow(), 1) + 1, xs = head.map(function (h) { return cellOf(h, o[h] == null ? '' : o[h]); });
     var rg = sh.getRange(r, 1, 1, head.length); rg.setNumberFormats([xs.map(function (x) { return x.f; })]); rg.setValues([xs.map(function (x) { return x.v; })]); return r; };
   t.all = function () { var lr = sh.getLastRow(); return lr < 2 ? [] : sh.getRange(2, 1, lr - 1, head.length).getDisplayValues(); };
   return t;
@@ -700,9 +709,9 @@ function doPost(e) {
     if (b.token !== TOKEN) return out_({ ok: false, error: 'bad token' });
     book_();   // test-door-14 (R5): op 'ai' too (only checks this is the test sheet; no lock)
     if (b.op === 'session') return out_(actionSession_(b));   // test-door-18: the 30-day pass (and who is signed in)
-    if (WRITE_OPS_[b.op]) { var who = ident_(b), req = signRequired_();   // test-door-18: the signed-in Person is the tech
-      if (req && (!who || who.error)) return out_({ ok: false, error: who && who.error ? who.error : 'Sign in with Google first.', needSignIn: true });
-      if (who && !who.error) { b.who = who; b.tech = who.person; if (b.fixed && typeof b.fixed === 'object') b.fixed['Tech'] = who.person; } else b.who = null; }
+    if (!READ_OPS_[b.op]) { var who = ident_(b), req = signRequired_();   // test-door-18: the signed-in Person is the tech; test-door-19: every write, the email is the key
+      if ((req || b.op === 'tplSave') && (!who || who.error)) return out_({ ok: false, error: who && who.error ? who.error : 'Sign in with Google first.', needSignIn: true });
+      if (who && !who.error) { b.who = who; b.tech = who.person; b.techKey = who.email; CUR_EMAIL_ = who.email; if (b.fixed && typeof b.fixed === 'object') { b.fixed['Tech'] = who.person; b.fixed['Tech email'] = who.email; } } else b.who = null; }
     if (b.op === 'ai') return out_(actionAi_(b));   // test-door-13: reads only, never the sheet
     if (body.length > MAX_VISIT_BODY) return out_({ ok: false, error: 'too big' });
     if (b.op === 'saveVisit') return visitsSave_(b, body);
@@ -820,7 +829,7 @@ function actionAi_(b) {
     if (!data || data.length > 7000000 || !/^[A-Za-z0-9+\/=]+$/.test(data)) return { ok: false, error: 'The file is empty, too large, or damaged.' };
     parts.push({ inline_data: { mime_type: mime === 'audio/x-m4a' ? 'audio/mp4' : mime, data: data } });
   }
-  var who = b.tech || b.device || 'tech', id = aiIdOf_(b);
+  var who = b.techKey || b.tech || b.device || 'tech', id = aiIdOf_(b);   // test-door-19: the signed-in email
   // test-door-15 (Task no. 219 R1): the store is keyed by the tech AND the read id, so another tech can never get this answer or skip the count
   var sid = id ? aiKeys_(who).me.replace(/^ai-\d{4}-\d\d-\d\d-/, '') + '-' + id : '';
   if (sid) { var got = aiIdClaim_(sid);   // test-door-14 (R3): a repeat of a read never calls Gemini again
