@@ -692,3 +692,41 @@
   column into its copy of the tab (memory + the bundle cache) and clears the phone's changes for it. Unknown op = 'needs test-door-17'.
 - The one-time question after the pins moved (owner only): 'Save them to the sheet?' / Keep on this phone.
 - Tests: r92 (12), door17 (4).
+
+## 0.67.0 (Prompts no. 226 S1: C7 CARRY 63 + Task no. 225) (script unchanged: test-door-17)
+- Templates screen: Fields in ENTRY order (tplFields: the Entry rows in Structure order, each box in Items order; a Field's Section is
+  the one it sits in on Entry, so Email is under Job details; then the other screens; then Fields the tab / Fields list that are on no
+  screen = Other). Fields the Templates tab lacks are listed too (from the Fields tab). The tab's own row order is not used.
+- Section headings are buttons: closed by default, tap = open / close (proofc-tplsec.v1, per phone); a heading says '1 pinned · 2 hidden'
+  (or 'N fields') and is lit with 'mine' when a row under it differs from the sheet. The top (title, x, chips, status, buttons) is a
+  sticky .pt-top (CSS only; the Panels tab does not drive this screen).
+- R1 In report = no is never pinned: hold-to-pin says why, the field menu has no Pin, movePins skips it. R2 reportItems never lists a
+  Field the template hides as an empty Pending line (Show All excepted). R3 pinsAsk checks the owner before it clears the question.
+  R4 Save to sheet sends only this phone's changed cells + their sheet value as 'base' (door-17 keeps every cell it is not sent; door-18
+  refuses when the base no longer matches). R5 new rows carry their Section. R7 deleting the copy the call uses puts the call back on
+  its call type's template.
+- Test r93 (9; fails on 0.66.0); r92 opens every Section first.
+
+## 0.68.0 (Prompts no. 226 S2: Google sign-in) (script: test-door-18)
+- As the main app (22-sheet-sync.js + 22b-session.js, PMI-sheet-door.gs v4 + v15): Tools > Sign in (Items tools.signin, action
+  google-signin; tools/convert-to-0680.js) shows who is signed in, the 30-day pass date (or why there is none), 'This device: iPhone /
+  Android / Desktop', the Google button (google.accounts.id, the main app's public Client ID, loaded only there), 'Ask for the 30-day pass
+  again' and 'Sign out on this phone'. Google's one-hour token stays in memory; proofc-auth.v1 keeps the email, the Person and the pass.
+- getPass(): right after a Google sign-in the page asks the door (op 'session') for the 30-day pass (email|expiry|HMAC; again when under 7
+  days are left). authB(): every door call carries the pass (else the token); background calls (the outbox) never ask Google.
+- Settings 'Sign-in required for writes' (yes / no; a sheet without the row = no): yes = saves wait in the outbox ('Sign in with Google
+  first (N waiting)' on the save chip) and go by themselves after a sign-in; a Scan read, a site save and Save to sheet say 'Sign in with
+  Google first'. A door answer needSignIn keeps the save on the phone.
+- The tech is the signed-in Person (Visits Tech, scan counts, location prefs); not signed in = Settings Tech name, else the device label,
+  and the footer says 'not signed in (tech ...)'. The footer shows the device label (iPhone / Android / Desktop) and the Person; the old
+  random device name stays only as the hidden key of the Tweaks rows and the comment defaults.
+- Template owner: the email or the Person of the signed-in user (the phone name still works this round).
+- test-door-18: ident_() (session or idToken; tokeninfo aud / iss / email_verified / exp, cached 1 h by SHA-256; the email must be on
+  the Access tab every call), op 'session', WRITE_OPS gate when Settings says yes, b.tech / fixed Tech = the Person; tplSave R1 (In report
+  = no pin -> show), R4 (base check: { changed }, 'The sheet changed: Reload first', nothing written), R5 (a new column copies the first
+  template column's dropdown + format; a new row gets its Section), R6 (Field Id with . -; the column read once).
+- Tests r94 (14; stubbed google.accounts.id + fake JWT, test-harness fakeJwt / fake tokeninfo), door18 (10).
+- Task no. 227 (review of 0.67.0), folded in: N1 the Templates screen is 92dvh high with the safe-area bottom padding, and under 500 px
+  of height (a phone on its side) its top scrolls away (not sticky, smaller buttons); N2 door-18 reads the column once (R6); N3 a newly
+  saved row goes into the phone's copy of the tab (TPLTAB.list + the bundle's Templates rows); N4 a stale phone pin on an In report = no
+  Field is sent as show. door-18 reads the Settings switch once a minute (script cache). Test r95 (3).

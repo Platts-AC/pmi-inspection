@@ -1047,14 +1047,22 @@ body.proof-autofill-mode > *:not(#proof-autofill){display:none !important}
 #proof-bar .pb-dot i{display:block;width:12px;height:12px;border-radius:50%;background:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.25)}
 /* 0.61.0 (no. 213): the Scan sheet */
 #proof-scan{position:fixed;left:0;right:0;bottom:0;z-index:2147483001;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0b1220;color:#e5e7eb;border-top:2px solid #5eead4;border-radius:14px 14px 0 0;padding:12px 12px 0;font:15px system-ui,sans-serif;box-shadow:0 -8px 24px rgba(0,0,0,.5)}
-#proof-tpl{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#0b1220;color:#e5e7eb;border-top:2px solid #5eead4;border-radius:14px 14px 0 0;padding:12px 12px 16px;font:15px system-ui,sans-serif;box-shadow:0 -8px 24px rgba(0,0,0,.5)}
+#proof-tpl{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;max-height:92vh;max-height:92dvh;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px)) !important;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#0b1220;color:#e5e7eb;border-top:2px solid #5eead4;border-radius:14px 14px 0 0;padding:12px 12px 16px;font:15px system-ui,sans-serif;box-shadow:0 -8px 24px rgba(0,0,0,.5)}
 #proof-tpl .pt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}#proof-tpl .pt-head b{font-size:16px}#proof-tpl .pt-head button{min-width:44px;min-height:44px;font-size:22px;background:transparent;border:0;color:#94a3b8}
 #proof-tpl .pt-pick,#proof-tpl .pt-acts,#proof-tpl .pt-copyrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 #proof-tpl .pt-pick button,#proof-tpl .pt-acts button,#proof-tpl .pt-copyrow button,#proof-tpl .pt-own button{min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid #334155;background:#1f2937;color:#e5e7eb;font:600 14px system-ui,sans-serif}
 #proof-tpl .pt-pick button.on{border-color:#5eead4;background:#0f766e;color:#f0fdfa}#proof-tpl button[disabled]{opacity:.45}
 #proof-tpl .pt-info,#proof-tpl .pt-own{margin:4px 0;color:#94a3b8;font-size:13px}
 #proof-tpl .pt-newname{flex:1 1 140px;min-height:44px;box-sizing:border-box;padding:6px 10px;border-radius:8px;border:1px solid #334155;background:#07111f;color:#e5e7eb;font:16px system-ui,sans-serif}
-#proof-tpl .pt-sec{margin:12px 0 4px;color:#5eead4;font:700 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+#proof-signin{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;max-height:80vh;overflow-y:auto;background:#0b1220;color:#e5e7eb;border-top:2px solid #5eead4;border-radius:14px 14px 0 0;padding:12px 12px 18px;font:15px system-ui,sans-serif;box-shadow:0 -8px 24px rgba(0,0,0,.5)}
+#proof-signin .pt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}#proof-signin .pt-head b{font-size:16px}#proof-signin .pt-head button{min-width:44px;min-height:44px;font-size:22px;background:transparent;border:0;color:#94a3b8}
+#proof-signin .ps-who{margin:6px 0;font-size:14px}#proof-signin .ps-dev,#proof-signin .ps-gmsg{margin:4px 0;color:#94a3b8;font-size:13px}#proof-signin .ps-gbtn{min-height:44px;margin:10px 0}
+#proof-signin .ps-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#proof-signin .ps-acts button{min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid #334155;background:#1f2937;color:#e5e7eb;font:600 14px system-ui,sans-serif}
+#proof-tpl .pt-top{position:sticky;top:-12px;z-index:2;margin:-12px -12px 0;padding:12px 12px 6px;background:#0b1220;border-bottom:1px solid #1e293b}
+@media (max-height:500px){#proof-tpl .pt-top{position:static;margin-bottom:4px}#proof-tpl .pt-pick button,#proof-tpl .pt-acts button{min-height:40px;padding:4px 10px}}   /* 0.68.0 (Task no. 227 N1): landscape: the top scrolls away (no room to keep it) */
+#proof-tpl .pt-sec{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;margin:6px 0 2px;padding:6px 8px;box-sizing:border-box;border-radius:10px;border:1px solid #1e293b;background:#111827;color:#5eead4;text-align:left;font:700 13px system-ui,sans-serif}
+#proof-tpl .pt-sec .pt-sname{flex:1 1 auto;min-width:0;text-transform:uppercase;letter-spacing:.04em}#proof-tpl .pt-sec .pt-sum{flex:0 1 auto;color:#94a3b8;font-weight:500;font-size:12px;text-align:right}#proof-tpl .pt-sec .pt-sum i{font-style:normal;color:#fbbf24}
+#proof-tpl .pt-sec.lit{border-color:#fbbf24}#proof-tpl .pt-caret{flex:0 0 auto;width:14px}
 #proof-tpl .pt-row{display:flex;align-items:center;gap:8px;min-height:48px;padding:2px 6px;border-radius:8px;border:1px solid transparent}
 #proof-tpl .pt-row.lit{border-color:#fbbf24;background:#1f1a0e}#proof-tpl .pt-row .pt-name{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}#proof-tpl .pt-row .pt-name i{font-style:normal;font-size:11px;color:#fbbf24}
 #proof-tpl .pt-seg{display:flex;flex:0 0 auto;border:1px solid #334155;border-radius:10px;overflow:hidden}
@@ -1325,7 +1333,14 @@ body.light-theme #proof-tpl .pt-pick button,body.light-theme #proof-tpl .pt-acts
 body.light-theme #proof-tpl .pt-pick button.on{background-color:#d4f7f5!important;color:#0d604d!important}
 body.light-theme #proof-tpl .pt-info,body.light-theme #proof-tpl .pt-own{color:#47556a!important}
 body.light-theme #proof-tpl .pt-newname{border:1px solid #bfcad9!important;background-color:#f0f5fc!important;color:#4d5564!important}
-body.light-theme #proof-tpl .pt-sec{color:#0c5f52!important}
+body.light-theme #proof-signin{background-color:#f1f4fa!important;color:#4d5564!important;box-shadow:0 -8px 24px rgba(0,0,0,0.17)!important}
+body.light-theme #proof-signin .pt-head button{color:#47556a!important}
+body.light-theme #proof-signin .ps-dev,body.light-theme #proof-signin .ps-gmsg{color:#47556a!important}
+body.light-theme #proof-signin .ps-acts button{border:1px solid #bfcad9!important;background-color:#eff2f6!important;color:#4d5564!important}
+body.light-theme #proof-tpl .pt-top{background-color:#f1f4fa!important;border-bottom:1px solid #bbc8dd!important}
+body.light-theme #proof-tpl .pt-sec{border:1px solid #bbc8dd!important;background-color:#f0f3f9!important;color:#0c5f52!important}
+body.light-theme #proof-tpl .pt-sec .pt-sum{color:#47556a!important}
+body.light-theme #proof-tpl .pt-sec .pt-sum i{color:#6d4f02!important}
 body.light-theme #proof-tpl .pt-row.lit{background-color:#f9f7f2!important}
 body.light-theme #proof-tpl .pt-row .pt-name i{color:#6d4f02!important}
 body.light-theme #proof-tpl .pt-seg{border:1px solid #bfcad9!important}
@@ -4107,7 +4122,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.66.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.68.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4117,7 +4132,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.66.0', stamp: '2026-11-29 05:47:48', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.68.0', stamp: '2026-11-29 07:40:41', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8794,7 +8809,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.66.0';
+  const PROOF_VERSION = '0.68.0';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -8813,7 +8828,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const findFillOf = p => p.proofField ? (p.proofField.find || '') : (FIND_BOX_FILL[p.proofKey] || FIND_FILL_FALLBACK[p.proofKey] || '');
   const TYPES = { button: 1, text: 1, logo: 1, badge: 1, picture: 1 };   // picture: 0.50.0 (no. 195, PART B)
   const TOOL_ACTIONS = { 'reload-layout': 1, 'proof-save-tweaks': 1, 'proof-clear-tweaks': 1, 'proof-profile': 1, 'toggle-tray': 1, 'proof-adjust': 1, 'refresh-page': 1 };
-  const ACTIONS = Object.assign({ 'proof-scan': 1, /* 0.61.0 */ 'open-templates': 1, /* 0.66.0 */ 'toggle-theme': 1, 'ph-minus': 1,   /* 0.54.0 (D, Q5): 'hist-copy' removed (copy from the Report page) */ 'ph-plus': 1, /* 0.51.0 */ /* 0.50.0 (PARTS E, L) */ 'proof-badge': 1, 'proof-find': 1, 'proof-cancel': 1, 'toggle-inspector': 1, 'toggle-live': 1, 'new-call': 1, 'reveal-hidden': 1, 'start-new-customer': 1, 'save-new-customer': 1, 'open-call-type': 1, 'call-type-back': 1, 'condo-back': 1, 'history-back': 1, 'open-history': 1, 'site-back': 1, 'save-site': 1, 'use-location': 1, 'location-menu': 1, 'near-me': 1, 'copy-report': 1, 'open-followups': 1 },   /* 0.29.0: open-followups */ TOOL_ACTIONS);   // C2b: copy-report   // 0.14.1: call-type-back   // C1b: open-call-type   // C1a: Blueprint P8 (Stage C)
+  const ACTIONS = Object.assign({ 'proof-scan': 1, /* 0.61.0 */ 'open-templates': 1, /* 0.66.0 */ 'google-signin': 1, /* 0.68.0 */ 'toggle-theme': 1, 'ph-minus': 1,   /* 0.54.0 (D, Q5): 'hist-copy' removed (copy from the Report page) */ 'ph-plus': 1, /* 0.51.0 */ /* 0.50.0 (PARTS E, L) */ 'proof-badge': 1, 'proof-find': 1, 'proof-cancel': 1, 'toggle-inspector': 1, 'toggle-live': 1, 'new-call': 1, 'reveal-hidden': 1, 'start-new-customer': 1, 'save-new-customer': 1, 'open-call-type': 1, 'call-type-back': 1, 'condo-back': 1, 'history-back': 1, 'open-history': 1, 'site-back': 1, 'save-site': 1, 'use-location': 1, 'location-menu': 1, 'near-me': 1, 'copy-report': 1, 'open-followups': 1 },   /* 0.29.0: open-followups */ TOOL_ACTIONS);   // C2b: copy-report   // 0.14.1: call-type-back   // C1b: open-call-type   // C1a: Blueprint P8 (Stage C)
   const tplName = x => { const t = String(x == null ? '' : x).trim(); return /^pm$/i.test(t) ? 'PMI' : t; };   // 0.53.0 (no. 198 stage 2, PART N): the template PM is called PMI now; an old 'PM' (phone, old rows) reads as PMI
   const TPL_NAME = /^[A-Za-z0-9][A-Za-z0-9 _.-]{0,29}$/, TPL_ACTION = /^set-template:([A-Za-z0-9][A-Za-z0-9 _.-]{0,29})?$/;   // round B2: set-template:<name> (set-template: alone = no template)
   // What a tweak can change (DESIGN.md). Each rule turns a value into its normal text form, or returns an error.
@@ -8952,7 +8967,15 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'menu.pin': ['Pin for future reports', 'The ⋯ menu: pin'],
     'menu.unpin': ['Unpin from future reports', 'The ⋯ menu: unpin'],
     'menu.tpl': ['Template: {t}', 'The ⋯ menu: under the pin button'],
-    'tpl.nopin': ['Pick a call type first: pins belong to its template', '0.65.0: press and hold a label with no template'],
+    'tpl.nopin': ['Pick a call type first: pins belong to its template', '0.65.0: press and hold a label with no template'], 'tpl.npin': ['{n} pinned', 'Templates screen: a Section heading count'], 'tpl.nhide': ['{n} hidden', 'Templates screen: a Section heading count'], 'tpl.nfields': ['{n} fields', 'Templates screen: a Section heading with nothing pinned or hidden'], 'tpl.nopinrep': ['This one is never in the report (Fields In report = no), so it cannot be pinned', '0.67.0: hold on an In report = no label'],
+    'tpl.changedsheet': ['The sheet changed since this phone read it ({f}): tap Reload first. Nothing was written.', '0.67.0: Save to sheet refused (the base check)'],
+    'auth.title': ['Sign in', '0.68.0 Sign in screen: title'], 'auth.first': ['Sign in with Google first (Tools > Sign in): nothing was sent; it waits on this phone.', 'a write while not signed in'],
+    'auth.noacct': ['Google sign-in did not return an account. Try again.', 'sign-in failed'], 'auth.https': ['Google sign-in works on the hosted page (https://platts-ac.github.io/...), not on a downloaded file.', 'not https'],
+    'auth.nosignal': ['Could not reach Google sign-in. It needs a signal.', 'no signal'], 'auth.nodoor': ['the test script did not answer', 'pass: no answer'], 'auth.olddoor': ['the test script is older than test-door-18 (paste it)', 'pass: old door'],
+    'auth.pass': ['30-day pass: kept on this phone until {d}.', 'the pass line'], 'auth.nopass': ['No 30-day pass yet.', 'no pass'], 'auth.nopasswhy': ['No 30-day pass yet: {why}.', 'no pass + why'],
+    'auth.as': ['Signed in as {e} ({p}).', 'signed in'], 'auth.before': ['Signed in before as {e}: tap the Google button to sign in again.', 'remembered, no pass'], 'auth.out': ['Not signed in.', 'not signed in'],
+    'auth.needed': ['Saving to the sheet needs a sign-in (Settings: Sign-in required for writes).', 'not signed, writes need it'], 'auth.device': ['This device: {d}', 'the device label'], 'auth.askpass': ['Ask for the 30-day pass again', 'button'],
+    'auth.signout': ['Sign out on this phone', 'button'], 'auth.signedout': ['Signed out on this phone.', 'after sign out'], 'auth.asking': ['Asking the sheet for the pass…', 'asking'], 'auth.chip': ['Sign in with Google first ({n} waiting)', 'the save chip while not signed in'], 'auth.footout': ['not signed in (tech {t})', 'footer when not signed in'],
     'tpl.title': ['Templates', '0.66.0 Templates screen: title'], 'tpl.close': ['Close', 'Templates screen: the x'], 'tpl.notab': ['This sheet has no Templates tab yet: Templates come from Items / Structure Templates.', 'Templates screen: no tab'],
     'tpl.same': ['Same as the sheet', 'Templates screen: no changes on this phone'], 'tpl.changed': ['{n} change(s) on this phone (lit)', 'Templates screen: changes kept on this phone'], 'tpl.local': ['{n} is a copy kept on this phone (not on the sheet yet)', 'Templates screen: a copy not saved'],
     'tpl.oncall': ['on this call', 'Templates screen: the template the call uses'], 'tpl.use': ['Use on this call', 'Templates screen: switch this call'], 'tpl.copy': ['Copy template', 'Templates screen: copy'], 'tpl.reset': ['Reset to sheet default', 'Templates screen: drop this phone\'s changes'],
@@ -9232,7 +9255,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // Customer required: no / remind (start value: blank or missing) / yes
   let SETTINGS = {};
   const SETTING_VALUES = { 'undo seconds': '*', 'ai model': ['gemini-2.5-flash', 'gemini-3.5-flash'], 'history default view': '*', 'source tag pattern': '*', 'gear text step': '*', 'gear width step': '*', 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
-    'script url': '*', 'save chip': '*', 'tech name': '*', 'location at save': ['only when i used gps on the call', 'silent read at save if i did not use gps', 'off'], 'reveal chip': '*', 'template owner': '*',
+    'script url': '*', 'save chip': '*', 'tech name': '*', 'location at save': ['only when i used gps on the call', 'silent read at save if i did not use gps', 'off'], 'reveal chip': '*', 'template owner': '*', 'sign-in required for writes': ['yes', 'no'],
     'section gear': ['on', 'off'], 'placeholder lightness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'placeholder boldness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'system label': '*', 'compare equipment columns': '*', 'area temp compare tolerance': '*', 'report bullet': '*', 'report section style': ['upper', 'as typed'], 'report empty text': '*', 'capacitor in range word': '*', 'capacitor default method': ['live', 'under load', 'bench', 'bench test'], 'capacitor default tolerance': '*', 'capacitor tolerances': '*', 'capacitor report details': ['yes', 'no'], 'filter default size': '*', 'filter widths': '*', 'filter thicknesses': '*', 'outdoor types': '*', 'indoor 1 types': '*', 'indoor 2 types': '*',   /* 0.56.0 (no. 202 H3, H5, H9, H10) */ 'find card main': '*', 'find card lines': '*', 'history card lines': '*' };   // 0.51.0 (no. 195 stage 3, PARTS G, I, K)   // 0.47.0 (no. 192, CARRY 45 (2)): Reveal chip   // 0.38.0 (C7e): Location at save   // '*' = free text, kept as typed (C7b, 0.25.0)   // Debug boxes: 0.22.4; Report format: 0.24.0 (C7a)
   const SETTING_START = { 'undo seconds': '30', 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '' };
   // 0.56.0 (no. 202 H9, H10, H5): checks for the free-text settings (a bad value = a footer note + the built-in value)
@@ -9984,7 +10007,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const pinned = isPinned(F.id), el = document.createElement('div'); el.id = 'proof-fmenu'; el.setAttribute('role', 'dialog');
     const groups = [F, nameOfLine(F)].filter(Boolean).map(G => ({ G, o: preOptions(G), cur: (call.__pre || {})[G.id] })).filter(g => g.o.length);   // 0.31.0 (CT-28): the line's choices, before or while typing
     const fr = fromOf(F.id), frHtml = fr ? '<div class="pp-sub">Brought in</div><div class="pp-from">' + esc(fromCardText(fr)) + '</div>' + (fr.vid && fr.place ? '<button type="button" data-m="openvisit">Open that visit<small>That visit in History (read only); Back returns here</small></button>' : '') : '';   // 0.49.0 (PART M)
-    el.innerHTML = '<div class="pp-title">' + esc(fieldName(F.id)) + '</div>' + frHtml + groups.map(g => (groups.length > 1 || g.G !== F ? '<div class="pp-sub">' + esc(g.G.name) + '</div>' : '') + g.o.map(o => '<button type="button" data-m="pc:' + esc(g.G.id) + ':' + o[0] + '"' + (g.cur === o[0] ? ' class="on"' : '') + '>' + (g.cur === o[0] ? '\u2713 ' : '') + esc(o[1]) + '<small>' + esc(o[2]) + '</small></button>').join('')).join('') + '<button type="button" data-m="pin">' + esc(pinned ? T('menu.unpin') : T('menu.pin')) + '<small>' + esc(T('menu.tpl', { t: tplKey() || 'none' })) + '</small></button>' +
+    el.innerHTML = '<div class="pp-title">' + esc(fieldName(F.id)) + '</div>' + frHtml + groups.map(g => (groups.length > 1 || g.G !== F ? '<div class="pp-sub">' + esc(g.G.name) + '</div>' : '') + g.o.map(o => '<button type="button" data-m="pc:' + esc(g.G.id) + ':' + o[0] + '"' + (g.cur === o[0] ? ' class="on"' : '') + '>' + (g.cur === o[0] ? '\u2713 ' : '') + esc(o[1]) + '<small>' + esc(o[2]) + '</small></button>').join('')).join('') + (F.inReport === 'no' ? '' : '<button type="button" data-m="pin">' + esc(pinned ? T('menu.unpin') : T('menu.pin')) + '<small>' + esc(T('menu.tpl', { t: tplKey() || 'none' })) + '</small></button>') +   /* 0.67.0 (Task no. 225 R1): no pin for In report = no */
       (call.__sys && call.__sys.order.length > 1 ? '<button type="button" data-m="incall">Include on all systems<small>This line in every system\'s report</small></button><button type="button" data-m="excall">Remove from all systems<small>This line out of every system\'s report</small></button>' : '') +   /* 0.34.0 (B1) */
       '<button type="button" data-m="close">Close</button>';
     el.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; e.stopPropagation(); if (b.dataset.m === 'pin') { togglePin(F.id); try { paintInc(); paintReport(); } catch (x) {} }
@@ -10023,7 +10046,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     (engineState.rows || []).forEach(row => { if (row.isTray) return;
       (row.containers || []).forEach(c => (c.stacks || []).forEach(st => (st.splits || []).forEach(p => {
         const F = p.proofField; if (p.slot !== 'box' || !F || isDraft(p.proofKey) || seen[F.id]) return; seen[F.id] = 1; n++;
-        if (!isIncluded(F.id) || F.inReport === 'no') return; const v = String(call[F.id] == null ? '' : call[F.id]).trim();   // C7a: Fields 'In report' no = never in the report
+        if (!isIncluded(F.id) || F.inReport === 'no') return; const v = String(call[F.id] == null ? '' : call[F.id]).trim();
+        if (!v && callView.view !== 'all' && !fieldShown(F.id)) return;   // 0.67.0 (Task no. 225 R2): a Field the template hides is never an empty Pending line   // C7a: Fields 'In report' no = never in the report
         out.push({ id: F.id, F, label: p.proofLabel || F.name, v, pending: !v || (!!commentOf(F) && !okOf(F.id)), at: n }); }))); });
     const ord = callView.order || [], rank = x => { const i = ord.indexOf(x.id); return i >= 0 ? i : 10000 + x.at; };
     return out.sort((a, b) => rank(a) - rank(b));
@@ -10096,7 +10120,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const isPinned = id => { if (!tabOn()) return !!pinsNow()[id]; const n = tplKey(); return !!n && tMode(id, n) === 'pin'; };
   const isIncluded = id => { const m = callView.included || {}; return id in m ? !!m[id] : isPinned(id) && fieldShown(id); };
   function setIncluded(id, v) { callView.included = callView.included || {}; callView.included[id] = !!v; saveView(); }
+  const noReport = id => { const F = (FCTL || []).find(x => x.id === id) || (typeof fieldById === 'function' ? fieldById(id) : null); return !!(F && F.inReport === 'no'); };
   function togglePin(id) {
+    if (noReport(id) && !isPinned(id)) { say(T('tpl.nopinrep'), 'warn', 4000); return; }   // 0.67.0 (Task no. 225 R1): In report = no is never pinned
     if (tabOn()) { const n = tplKey(); if (!n) { say(T('tpl.nopin'), 'warn', 4000); return; } ovSet(n, id, tMode(id, n) === 'pin' ? 'show' : 'pin');
       callView.included = callView.included || {}; delete callView.included[id]; saveView(); return; }
     const all = pinsAll(), k = 't:' + tplKey(), o = Object.assign({}, pinsNow()); if (o[id]) delete o[id]; else o[id] = true; all[k] = o; if (k === 't:') all[''] = o; lsSet(K.pins, all);
@@ -10113,16 +10139,83 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function movePins() { if (!tabOn()) return 0; const o = ovAll(); o.__meta = o.__meta || {}; if (o.__meta.pinsMoved) return 0;
     const p = lsGet(K.pins, null); let n = 0; const moved = {};
     if (p && typeof p === 'object') Object.keys(p).forEach(k => { if (!/^t:./.test(k) || !p[k] || typeof p[k] !== 'object') return; const t = tplName(k.slice(2));
-      Object.keys(p[k]).forEach(fid => { if (p[k][fid] !== true || sheetMode(fid, t) === 'hide' || tMode(fid, t) === 'pin') return; ovSet(t, fid, 'pin'); n++; moved[t] = (moved[t] || 0) + 1; }); });
+      Object.keys(p[k]).forEach(fid => { if (p[k][fid] !== true || noReport(fid) || sheetMode(fid, t) === 'hide' || tMode(fid, t) === 'pin') return; ovSet(t, fid, 'pin'); n++; moved[t] = (moved[t] || 0) + 1; }); });
     const o2 = ovAll(); o2.__meta = Object.assign(o2.__meta || {}, { pinsMoved: Date.now(), moved, ask: n ? 1 : 0 }); lsSet(K_TPLOV, o2); return n; }
+  // ---------- 0.68.0 (Prompts no. 226 S2): GOOGLE SIGN-IN, as the main app (22-sheet-sync.js + 22b-session.js) ----------
+  // The sign-in email is THE identity; the device is only a label (iPhone / Android / Desktop). Google's one-hour token stays in memory;
+  // the phone keeps only the email, the Person the door found for it on the Access tab, and the door's 30-day pass (op 'session'). Every
+  // door call carries the pass (or the token); background calls never ask Google (no pop-up); Tools > Sign in is the only place that does.
+  // Settings 'Sign-in required for writes' = yes: saves, scans, sites and Save to sheet wait for a sign-in ('Sign in with Google first').
+  const GOOGLE_CLIENT_ID = '749216554812-9ilhkbahknb1b9eiil025ao27mb1n6u7.apps.googleusercontent.com';   // public by design (the main app's)
+  const K_AUTH = 'proofc-auth.v1';
+  let gTok = null, gInited = false, gWait = [];
+  const authGet = () => { const a = lsGet(K_AUTH, {}); return a && typeof a === 'object' ? a : {}; };
+  const authSave = a => lsSet(K_AUTH, a);
+  const gValid = () => !!(gTok && gTok.exp - Date.now() > 60000);
+  const passOk = a => !!(a && a.session && a.session.exp - Date.now() > 60000);
+  const signedIn = () => passOk(authGet()) || gValid();
+  const personNow = () => { if (!signedIn()) return ''; const a = authGet(); return a.person || (gTok && gTok.name) || a.who || ''; };
+  const needSign = () => String(SETTINGS['sign-in required for writes'] || '').toLowerCase() === 'yes';
+  const authB = () => { const a = authGet(), o = { token: TOKEN }; if (passOk(a)) o.session = a.session.t; else if (gValid()) o.idToken = gTok.jwt; return o; };
+  const DEVICE_LABEL = (() => { const ua = navigator.userAgent || ''; return /iPhone|iPad|iPod/.test(ua) ? 'iPhone' : /Android/.test(ua) ? 'Android' : 'Desktop'; })();
+  const techName = () => personNow() || String(SETTINGS['tech name'] || '').trim() || DEVICE_LABEL;
+  function writeOk() { if (!needSign() || signedIn()) return true; say(T('auth.first'), 'warn', 9000); return false; }
+  function jwtInfo(j) { try { let p = String(j).split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); p += '='.repeat((4 - p.length % 4) % 4); return JSON.parse(decodeURIComponent(escape(atob(p)))); } catch (e) { return null; } }
+  function gOnCredential(resp) { const jwt = resp && resp.credential, o = jwt && jwtInfo(jwt);
+    if (!o || !o.email || !o.exp) { gWait.splice(0).forEach(w => w.no(new Error(T('auth.noacct')))); return; }
+    gTok = { jwt, exp: o.exp * 1000, email: String(o.email), name: String(o.given_name || o.name || '') };
+    const a = authGet(); if (String(a.who || '').toLowerCase() !== gTok.email.toLowerCase()) { a.session = null; a.person = ''; } a.who = gTok.email; authSave(a);
+    gWait.splice(0).forEach(w => w.ok(gTok)); getPass(true).then(() => { try { paintSignin(); paintNotes(); flushOutbox(); } catch (e) {} }); try { paintSignin(); } catch (e) {} }
+  function gLoad() { if (window.google && google.accounts && google.accounts.id) return Promise.resolve();
+    if (location.protocol !== 'https:') return Promise.reject(new Error(T('auth.https')));
+    return new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+      const t = setTimeout(() => no(new Error(T('auth.nosignal'))), 12000); sc.onload = () => { clearTimeout(t); ok(); }; sc.onerror = () => { clearTimeout(t); no(new Error(T('auth.nosignal'))); }; document.head.appendChild(sc); }); }
+  function gInit() { if (gInited) return; google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: gOnCredential, auto_select: true, cancel_on_tap_outside: false }); gInited = true; }
+  // the door's 30-day pass: asked right after a Google sign-in (and again when it has under 7 days left); the answer is kept and shown
+  let passTry = 0, passBusy = false;
+  async function getPass(force) { const url = scriptUrl(); if (!gValid() || !url) return false; const a0 = authGet(); if (passOk(a0) && a0.session.exp - Date.now() > 7 * 86400000 && !force) return true;
+    if (!force && Date.now() - passTry < 600000) return false; passTry = Date.now(); let r = null; passBusy = true; try { paintSignin(); } catch (e) {}
+    try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...authB(), op: 'session', idToken: gTok.jwt }) }).then(x => x.json()), 20000); } catch (e) { r = null; } passBusy = false;
+    const a = authGet(); if (r && r.version) try { noteDoor(r.version); } catch (e) {}
+    if (r && r.ok && typeof r.session === 'string' && Number(r.expires) > Date.now()) { a.session = { t: r.session, exp: Number(r.expires) }; a.person = String(r.person || ''); a.last = { at: Date.now(), ok: true }; authSave(a); return true; }
+    a.last = { at: Date.now(), ok: false, why: !r ? T('auth.nodoor') : r.error === 'unknown op' ? T('auth.olddoor') : String(r.error || 'no pass').slice(0, 120) }; authSave(a); return false; }
+  function gSignOut() { gTok = null; authSave({}); try { google.accounts.id.disableAutoSelect(); } catch (e) {} }
+  const whenTxt = t => { const d = new Date(t); return d.toLocaleDateString() + ' ' + hhmm(d); };
+  function whoLine() { const a = authGet(), pass = passBusy ? T('auth.asking') : passOk(a) ? T('auth.pass', { d: whenTxt(a.session.exp) }) : a.last && !a.last.ok ? T('auth.nopasswhy', { why: a.last.why }) : T('auth.nopass');
+    if (signedIn()) return T('auth.as', { e: a.who || (gTok && gTok.email) || '', p: personNow() }) + ' ' + pass;
+    return (a.who ? T('auth.before', { e: a.who }) : T('auth.out')) + (needSign() ? ' ' + T('auth.needed') : ''); }
+  function closeSignin() { const o = document.getElementById('proof-signin'); if (o) o.remove(); }
+  function openSignin() { closeSignin(); try { if (document.body.classList.contains('proof-tray-open')) toggleTray(); } catch (e) {}
+    const el = document.createElement('div'); el.id = 'proof-signin'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('auth.title')); document.body.appendChild(el); paintSignin();
+    gLoad().then(() => { gInit(); const box = el.querySelector('.ps-gbtn'); if (box && !box.children.length) google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill' }); }, e => { const m = el.querySelector('.ps-gmsg'); if (m) m.textContent = e.message; }); }
+  function paintSignin() { const el = document.getElementById('proof-signin'); if (!el) return; const a = authGet(), keep = el.querySelector('.ps-gbtn');
+    el.innerHTML = '<div class="pt-head"><b>' + esc(T('auth.title')) + '</b><button type="button" data-g="close" aria-label="' + esc(T('tpl.close')) + '">×</button></div><div class="ps-who">' + esc(whoLine()) + '</div>' +
+      '<div class="ps-dev">' + esc(T('auth.device', { d: DEVICE_LABEL })) + '</div><div class="ps-gmsg"></div><div class="ps-gslot"></div><div class="ps-acts">' +
+      (gValid() && !passOk(a) ? '<button type="button" data-g="pass">' + esc(T('auth.askpass')) + '</button>' : '') + (a.who || gValid() ? '<button type="button" data-g="out">' + esc(T('auth.signout')) + '</button>' : '') + '</div>';
+    const slot = el.querySelector('.ps-gslot'); if (keep) slot.replaceWith(keep); else slot.outerHTML = '<div class="ps-gbtn"></div>'; }
+  document.addEventListener('click', e => { const el = document.getElementById('proof-signin'); if (!el || !el.contains(e.target)) return; const b = e.target.closest('[data-g]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+    if (b.dataset.g === 'close') closeSignin(); else if (b.dataset.g === 'out') { gSignOut(); paintSignin(); paintNotes(); say(T('auth.signedout'), 'done', 4000); }
+    else if (b.dataset.g === 'pass') { say(T('auth.asking'), 'info', 6000); getPass(true).then(() => { paintSignin(); paintNotes(); }); } }, true);
+  window.EngineActions['google-signin'] = () => openSignin();
   // ---------- 0.66.0 (Prompts no. 224 S2, plan D): the TEMPLATES screen (Tools > Templates) ----------
   // Pick a template; every Field by Section with Hide / Show / Pin (a changed one is lit: it differs from the sheet). Use on this call,
   // Copy template (a new name, kept on this phone until it is saved), Reset to sheet default, Save to sheet (only a phone named in
   // Settings 'Template owner'; the test door writes that template's column on the Templates tab, test-door-17). Changes act at once.
   let tplSel = '', tplCopyOpen = false, tplBusy = false;
   const ownerList = () => String(SETTINGS['template owner'] || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
-  const isOwner = () => ownerList().indexOf(String(DEVICE || '').trim().toLowerCase()) >= 0;
-  const tplFields = () => { if (TPLTAB && TPLTAB.list && TPLTAB.list.length) return TPLTAB.list; return (FCTL || []).map(F => ({ id: F.id, name: F.name || F.id, section: '', noReport: F.inReport === 'no' })); };
+  const isOwner = () => { const L0 = ownerList(), a = authGet(), me = signedIn() ? [a.who, personNow()] : []; return me.concat(DEVICE).some(x => x && L0.indexOf(String(x).trim().toLowerCase()) >= 0); };   // 0.68.0: the email or Person (the phone name this round too)
+  // 0.67.0 (Task no. 225 O2 / O3, R5): the Fields in ENTRY order (Sections as Structure has them, Fields as the Entry Items have them; a
+  // Field's Section is the one it sits in on Entry); then the other screens (Long test, New customer ...), then the rest (Other). Fields the
+  // Templates tab does not list yet are on it too (from the Fields tab).
+  let TPLF = null, TPLF_FOR = null, TPLF_N = -1;
+  function tplFields() { if (TPLF && TPLF_FOR === engineState && TPLF_N === (TPLTAB && TPLTAB.list ? TPLTAB.list.length : 0)) return TPLF;
+    const out = [], seen = {}, info = {}; (TPLTAB && TPLTAB.list || []).forEach(x => { info[x.id] = x; }); (FCTL || []).forEach(F => { if (!info[F.id]) info[F.id] = { id: F.id, name: F.name || F.id, section: '', noReport: F.inReport === 'no' }; });
+    const add = (id, sec) => { if (seen[id] || !info[id]) return; seen[id] = 1; out.push(Object.assign({}, info[id], { section: sec || '' })); };
+    const rows = (engineState && engineState.rows || []).filter(r => !r.isTray), walk = r => (r.containers || []).forEach(c => (c.stacks || []).forEach(st => (st.splits || []).forEach(p => { if (p.slot === 'box' && p.proofField && !isDraft(p.proofKey)) add(p.proofField.id, r.name || ''); })));
+    rows.filter(r => r.view === 'entry').forEach(walk); rows.filter(r => r.view !== 'entry').forEach(walk);
+    (TPLTAB && TPLTAB.list || []).concat(Object.keys(info).map(k => info[k])).forEach(x => add(x.id, ''));
+    TPLF_FOR = engineState; TPLF_N = TPLTAB && TPLTAB.list ? TPLTAB.list.length : 0; TPLF = out; return out; }
+  const K_TPLSEC = 'proofc-tplsec.v1', secOpen = () => { const o = lsGet(K_TPLSEC, {}); return o && typeof o === 'object' ? o : {}; };
   const tplChanged = n => { const ov = ovOf(n) || {}; return Object.keys(ov).filter(k => ov[k] !== sheetMode(k, n)).length; };
   const isLocal = n => localTpls().some(k => sameName(k, n));
   function closeTpl() { const o = document.getElementById('proof-tpl'); if (o) o.remove(); tplCopyOpen = false; }
@@ -10130,24 +10223,31 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const names = tplNames(); if (!tplSel || !names.some(x => sameName(x, tplSel))) tplSel = tplKey() || names[0] || '';
     const el = document.createElement('div'); el.id = 'proof-tpl'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('tpl.title')); document.body.appendChild(el); paintTpl(); }
   function paintTpl() { const el = document.getElementById('proof-tpl'); if (!el) return; const names = tplNames(), n = tplSel, own = isOwner(), ch = n ? tplChanged(n) : 0, loc = n && isLocal(n);
-    let h = '<div class="pt-head"><b>' + esc(T('tpl.title')) + '</b><button type="button" data-t="close" aria-label="' + esc(T('tpl.close')) + '">×</button></div>';
-    if (!tabOn()) { el.innerHTML = h + '<div class="pt-info">' + esc(T('tpl.notab')) + '</div>'; return; }
+    let h = '<div class="pt-top"><div class="pt-head"><b>' + esc(T('tpl.title')) + '</b><button type="button" data-t="close" aria-label="' + esc(T('tpl.close')) + '">×</button></div>';
+    if (!tabOn()) { el.innerHTML = h + '<div class="pt-info">' + esc(T('tpl.notab')) + '</div></div>'; return; }
     h += '<div class="pt-pick" role="group">' + names.map(x => '<button type="button" data-tp="' + esc(x) + '"' + (sameName(x, n) ? ' class="on"' : '') + '>' + esc(x) + (tplChanged(x) || isLocal(x) ? ' •' : '') + '</button>').join('') + '</div>';
     h += '<div class="pt-info">' + esc(loc ? T('tpl.local', { n }) : ch ? T('tpl.changed', { n: ch }) : T('tpl.same')) + (sameName(n, tplKey()) ? ' · ' + esc(T('tpl.oncall')) : '') + '</div>';
     h += '<div class="pt-acts"><button type="button" data-t="use"' + (sameName(n, tplKey()) ? ' disabled' : '') + '>' + esc(T('tpl.use')) + '</button><button type="button" data-t="copy">' + esc(T('tpl.copy')) + '</button><button type="button" data-t="reset"' + (ch || loc ? '' : ' disabled') + '>' + esc(T(loc ? 'tpl.drop' : 'tpl.reset')) + '</button>' +
       (own ? '<button type="button" data-t="save"' + (ch || loc ? '' : ' disabled') + (tplBusy ? ' disabled' : '') + '>' + esc(T('tpl.save')) + '</button>' : '') + '</div>';
-    if (!own) h += '<div class="pt-own">' + esc(T('tpl.notowner', { d: DEVICE })) + ' <button type="button" data-t="myname">' + esc(T('tpl.copyname')) + '</button></div>';
+    if (!own) h += '<div class="pt-own">' + esc(T('tpl.notowner', { d: signedIn() ? authGet().who : DEVICE })) + ' <button type="button" data-t="myname">' + esc(T('tpl.copyname')) + '</button></div>';
     if (tplCopyOpen) h += '<div class="pt-copyrow"><input type="text" class="pt-newname" maxlength="30" placeholder="' + esc(T('tpl.newname')) + '"><button type="button" data-t="docopy">' + esc(T('tpl.makecopy')) + '</button><button type="button" data-t="nocopy">' + esc(T('tpl.cancel')) + '</button></div>';
-    let sec = null; h += '<div class="pt-list">';
-    tplFields().forEach(F => { const sc = F.section || T('tpl.other'); if (sc !== sec) { sec = sc; h += '<div class="pt-sec">' + esc(sc) + '</div>'; }
-      const m = tMode(F.id, n), lit = m !== sheetMode(F.id, n) || loc;
-      h += '<div class="pt-row' + (lit ? ' lit' : '') + '" data-f="' + esc(F.id) + '"><span class="pt-name">' + esc(F.name || F.id) + (lit ? ' <i>' + esc(T('tpl.mine')) + '</i>' : '') + '</span><span class="pt-seg" role="group">' +
-        ['hide', 'show', 'pin'].map(k => '<button type="button" data-m="' + k + '"' + (m === k ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + (k === 'pin' && F.noReport ? ' disabled' : '') + '>' + esc(T('tpl.' + k)) + '</button>').join('') + '</span></div>'; });
-    el.innerHTML = h + '</div>'; }
+    h += '</div>';   // 0.67.0 (CARRY 63): everything above stays at the top while the list scrolls
+    // 0.67.0: one heading per Section (tap = open / close, kept on this phone); a closed one says what it holds
+    const groups = [], gi = {}; tplFields().forEach(F => { const sc = F.section || T('tpl.other'); if (!(sc in gi)) { gi[sc] = groups.length; groups.push({ sc, rows: [] }); } groups[gi[sc]].rows.push(F); });
+    const op = secOpen(); h += '<div class="pt-list">';
+    groups.forEach(G => { const st = { pin: 0, hide: 0, mine: 0 }; G.rows.forEach(F => { const m = tMode(F.id, n); if (m === 'pin') st.pin++; if (m === 'hide') st.hide++; if (m !== sheetMode(F.id, n) || loc) st.mine++; });
+      const open = !!op[G.sc], sum = [st.pin ? T('tpl.npin', { n: st.pin }) : '', st.hide ? T('tpl.nhide', { n: st.hide }) : ''].filter(Boolean).join(' · ');
+      h += '<button type="button" class="pt-sec' + (open ? ' open' : '') + (st.mine ? ' lit' : '') + '" data-sec="' + esc(G.sc) + '" aria-expanded="' + open + '"><span class="pt-caret">' + (open ? '▾' : '▸') + '</span><span class="pt-sname">' + esc(G.sc) + '</span><span class="pt-sum">' + esc(sum || T('tpl.nfields', { n: G.rows.length })) + (st.mine ? ' · <i>' + esc(T('tpl.mine')) + '</i>' : '') + '</span></button>';
+      if (!open) return;
+      G.rows.forEach(F => { const m = tMode(F.id, n), lit = m !== sheetMode(F.id, n) || loc;
+        h += '<div class="pt-row' + (lit ? ' lit' : '') + '" data-f="' + esc(F.id) + '"><span class="pt-name">' + esc(F.name || F.id) + (lit ? ' <i>' + esc(T('tpl.mine')) + '</i>' : '') + '</span><span class="pt-seg" role="group">' +
+          ['hide', 'show', 'pin'].map(k => '<button type="button" data-m="' + k + '"' + (m === k ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + (k === 'pin' && F.noReport ? ' disabled' : '') + '>' + esc(T('tpl.' + k)) + '</button>').join('') + '</span></div>'; }); });
+    const keep = el.scrollTop; el.innerHTML = h + '</div>'; el.scrollTop = keep; }
   function tplApplyNow() { try { applyVis(); paintInc(); paintReport(); paintNotes(); } catch (e) {} }
   document.addEventListener('click', e => { const el = document.getElementById('proof-tpl'); if (!el || !el.contains(e.target)) return; const b = e.target.closest('button'); if (!b || b.disabled) return; e.preventDefault(); e.stopPropagation();
     const n = tplSel, t = b.dataset.t;
     if (b.dataset.tp) { tplSel = b.dataset.tp; tplCopyOpen = false; paintTpl(); return; }
+    if (b.dataset.sec != null) { const o = secOpen(); if (o[b.dataset.sec]) delete o[b.dataset.sec]; else o[b.dataset.sec] = 1; lsSet(K_TPLSEC, o); paintTpl(); return; }
     if (b.dataset.m) { const row = b.closest('[data-f]'); if (!row || !n) return; ovSet(n, row.dataset.f, b.dataset.m); if (isLocal(n)) { const o = ovAll(), k = ovKey(o, n); if (k) { o[k][row.dataset.f] = b.dataset.m; lsSet(K_TPLOV, o); } }
       if (sameName(n, tplKey())) { callView.included = callView.included || {}; delete callView.included[row.dataset.f]; saveView(); tplApplyNow(); } paintTpl(); return; }
     if (t === 'close') { closeTpl(); return; }
@@ -10159,27 +10259,33 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       const o = ovAll(), m = {}; tplFields().forEach(F => { const v = tMode(F.id, n); if (v !== 'show') m[F.id] = v; }); o[nm] = m; o.__meta = o.__meta || {}; o.__meta.local = Object.assign({}, o.__meta.local, { [nm]: 1 }); lsSet(K_TPLOV, o);
       tplSel = nm; tplCopyOpen = false; paintTpl(); say(T('tpl.copied', { a: n, n: nm }), 'done', 4000); return; }
     if (t === 'reset') { closeTpl(); ask(T(isLocal(n) ? 'tpl.dropask' : 'tpl.resetask', { n }), [[T(isLocal(n) ? 'tpl.drop' : 'tpl.reset'), () => { const o = ovAll(), k = ovKey(o, n); if (k) delete o[k]; if (o.__meta && o.__meta.local) Object.keys(o.__meta.local).forEach(x => { if (sameName(x, n)) delete o.__meta.local[x]; });
-      lsSet(K_TPLOV, o); if (sameName(n, tplKey())) tplApplyNow(); openTpl(); }], [T('tpl.cancel'), () => openTpl()]]); return; }   // the question shows with the screen put away, then the screen comes back
-    if (t === 'myname') { copyText(DEVICE).then(ok => say(ok ? T('tpl.namecopied', { d: DEVICE }) : DEVICE, 'done', 5000)); return; }
+      lsSet(K_TPLOV, o); if (sameName(n, tplKey())) { if (!tplCol(n)) { const ct = (CALL_TYPES || []).find(x => x.type === callView.callType); switchTpl(ct && ct.template || ''); saveView(); } tplApplyNow(); } openTpl(); }], [T('tpl.cancel'), () => openTpl()]]); return; }   // 0.67.0 (R7): the dropped copy was this call's: back to its call type's template   // the question shows with the screen put away, then the screen comes back
+    if (t === 'myname') { const nm = signedIn() ? authGet().who : DEVICE; copyText(nm).then(ok => say(ok ? T('tpl.namecopied', { d: nm }) : nm, 'done', 5000)); return; }
     if (t === 'save') { tplSave(n); return; }
   }, true);
-  async function tplSave(n) { if (!isOwner()) { say(T('tpl.notowner', { d: DEVICE }), 'warn', 8000); return false; } const url = scriptUrl(); if (!url) { say(T('tpl.nourl'), 'warn', 8000); return false; }
-    const cells = {}, names = {}; tplFields().forEach(F => { cells[F.id] = tMode(F.id, n); names[F.id] = F.name || ''; });
+  async function tplSave(n) { if (!writeOk()) return false; if (!isOwner()) { say(T('tpl.notowner', { d: signedIn() ? authGet().who : DEVICE }), 'warn', 8000); return false; } const url = scriptUrl(); if (!url) { say(T('tpl.nourl'), 'warn', 8000); return false; }
+    // 0.67.0 (Task no. 225 R4 / R5): only this phone's changed cells go (with the sheet value this phone read as the base, so a door-18
+    // refuses when the sheet changed meanwhile); a copy not on the sheet yet goes whole; each new row also gets its Name and Section
+    const whole = !tplCol(n), cells = {}, names = {}, sections = {}, base = {};
+    tplFields().forEach(F => { let m = tMode(F.id, n); if (m === 'pin' && (F.noReport || noReport(F.id))) m = 'show';   /* 0.68.0 (Task no. 227 N4): a stale pin on In report = no goes as show */ if (!whole && m === (sheetMode(F.id, n) === 'pin' && (F.noReport || noReport(F.id)) ? 'show' : sheetMode(F.id, n))) return; cells[F.id] = m; names[F.id] = F.name || ''; sections[F.id] = F.section || ''; if (!whole) base[F.id] = sheetMode(F.id, n); });
+    if (!Object.keys(cells).length) { say(T('tpl.same'), 'info', 3000); return true; }
     tplBusy = true; paintTpl(); say(T('tpl.saving', { n }), 'info', 30000); let r = null;
-    try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: TOKEN, op: 'tplSave', device: DEVICE, tpl: n, cells, names }) }).then(a => a.json()), 30000); }
+    try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...authB(), op: 'tplSave', device: DEVICE, tpl: n, cells, names, sections, base }) }).then(a => a.json()), 30000); }
     catch (e) { tplBusy = false; paintTpl(); say(T('tpl.noanswer'), 'warn', 10000); return false; }
     tplBusy = false; if (r && r.version) noteDoor(r.version);
     if (r && r.error === 'unknown op') { paintTpl(); say(T('tpl.olddoor'), 'warn', 12000); return false; }
+    if (r && r.changed) { paintTpl(); say(T('tpl.changedsheet', { f: [].concat(r.changed).slice(0, 3).join(', ') }), 'warn', 12000); return false; }
     if (!r || !r.ok) { paintTpl(); say(T('tpl.refused', { why: (r && r.error) || 'no answer' }), 'warn', 10000); return false; }
     // the sheet now holds it: the phone's copy of the tab takes the column and this phone's changes for it are cleared
-    const c = tplCol(n) || tplName(n); if (!tplCol(n)) TPLTAB.names.push(c); TPLTAB.cell[c] = {}; Object.keys(cells).forEach(k => { TPLTAB.cell[c][k] = cells[k]; });
+    const c = tplCol(n) || tplName(n); if (!tplCol(n)) TPLTAB.names.push(c); TPLTAB.cell[c] = TPLTAB.cell[c] || {}; Object.keys(cells).forEach(k => { TPLTAB.cell[c][k] = cells[k]; }); TPLTAB.list = TPLTAB.list || []; Object.keys(cells).forEach(k => { if (!TPLTAB.list.some(x => x.id === k)) TPLTAB.list.push({ id: k, name: names[k] || k, section: sections[k] || '', noReport: noReport(k) }); }); TPLF = null;   // 0.68.0 (N3): new rows are on this phone's copy of the tab too
     try { const B = lsGet(K.bundle, null); if (B && B.templates && Array.isArray(B.templates.labels)) { const L0 = B.templates.labels; if (!L0.some(x => sameName(x, c))) { const at = L0.indexOf('Notes'); if (at >= 0) L0.splice(at, 0, c); else L0.push(c); }
-      const col = L0.find(x => sameName(x, c)); B.templates.rows.forEach(r0 => { const id = g2(r0, 'Field Id'); if (id in cells) r0[col] = cells[id]; }); lsSet(K.bundle, B); } } catch (e) {}
+      const col = L0.find(x => sameName(x, c)); B.templates.rows.forEach(r0 => { const id = g2(r0, 'Field Id'); if (id in cells) r0[col] = cells[id]; });
+      Object.keys(cells).forEach(k => { if (!B.templates.rows.some(r0 => g2(r0, 'Field Id') === k)) B.templates.rows.push({ 'Field Id': k, 'Name': names[k] || '', 'Section': sections[k] || '', [col]: cells[k] }); }); lsSet(K.bundle, B); } } catch (e) {}   // 0.68.0 (N3)
     const o = ovAll(), k = ovKey(o, n); if (k) delete o[k]; if (o.__meta && o.__meta.local) Object.keys(o.__meta.local).forEach(x => { if (sameName(x, n)) delete o.__meta.local[x]; }); lsSet(K_TPLOV, o);
     paintTpl(); say(T('tpl.saved', { n, k: r.saved || Object.keys(cells).length }), 'done', 6000); return true; }
   window.EngineActions['open-templates'] = () => { try { if (document.body.classList.contains('proof-tray-open')) toggleTray(); } catch (e) {} openTpl(); };   // the tray closes behind it
   // the pins moved from pins.v1 (0.65.0): the owner is asked once whether to save them to the sheet; anyone else keeps them on the phone
-  function pinsAsk() { const o = ovAll(), m = o.__meta || {}; if (!m.ask || !tabOn()) return; m.ask = 0; o.__meta = m; lsSet(K_TPLOV, o); if (!isOwner()) return;
+  function pinsAsk() { const o = ovAll(), m = o.__meta || {}; if (!m.ask || !tabOn() || !isOwner()) return; m.ask = 0; o.__meta = m; lsSet(K_TPLOV, o);   /* 0.67.0 (R3): asked once the owner sees it */
     const parts = Object.keys(m.moved || {}).map(t => t + ': ' + m.moved[t]); if (!parts.length) return;
     ask(T('tpl.pinsask', { list: parts.join(', ') }), [[T('tpl.save'), async () => { for (const t of Object.keys(m.moved)) { if (!(await tplSave(t))) break; } }], [T('tpl.keep'), () => {}]]); }
   function paintInc() {
@@ -10432,7 +10538,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (!hist) return; const key = hist.places.join('|') + '#' + (hist.sys || ''), url = scriptUrl();   // 0.44.0 (R7): the answer is for these places AND this system
     if (!url) { histNet = { key, st: 'off', rows: null, at: '', err: 'no Script URL' }; paintHist(); return; }
     histNet = { key, st: 'loading', rows: null, at: '', err: '' }; paintHist(); let r = null;
-    try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: TOKEN, op: 'history', places: hist.places, system: hist.sys || '', limit: 100 }) }).then(a => a.json()), 20000); } catch (e) { r = null; }
+    try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...authB(), op: 'history', places: hist.places, system: hist.sys || '', limit: 100 }) }).then(a => a.json()), 20000); } catch (e) { r = null; }
     if (!hist || hist.places.join('|') + '#' + (hist.sys || '') !== key) return;
     if (r && r.version) { try { noteDoor(r.version); } catch (e) {} }
     if (r && r.ok && Array.isArray(r.rows)) { histKeep(r.rows, false); histNet = { key, st: 'ok', rows: r.rows, at: r.at || '', err: '', total: r.total }; }
@@ -10816,8 +10922,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const scanWaitMs = () => { try { const t = Number(localStorage.getItem('proofc-scan-wait')); if (t > 0) return t; } catch (e) {} return 60000; };   // the tests shorten it
   function scanAi(mode, extra, kind, meta, again) {
     const S0 = scanState(), url = scriptUrl(); if (!url || (typeof navigator !== 'undefined' && navigator.onLine === false)) { S0.status = T('scan.offline'); S0.paint && S0.paint(); return Promise.resolve(false); }
+    if (needSign() && !signedIn()) { S0.status = T('auth.first'); S0.paint && S0.paint(); return Promise.resolve(false); }   // 0.68.0
     const V = scanVocab(), hint = kind === 'other' ? String(S0.hint || '').trim() : SCAN_KINDS[kind] || '', readId = (again && again.readId) || ('R' + Date.now().toString(36) + Math.random().toString(36).slice(2, 9)), gen = S0.gen;
-    const body = JSON.stringify(Object.assign({ token: TOKEN, op: 'ai', mode, labels: V.labels, hint, model: setOf('ai model'), tech: setOf('tech name') || '', readId }, extra));
+    const body = JSON.stringify(Object.assign(authB(), { op: 'ai', mode, labels: V.labels, hint, model: setOf('ai model'), tech: techName(), readId }, extra));
     S0.pend = null; S0.busy++; S0.paint && S0.paint();
     const go = () => { const ac = typeof AbortController !== 'undefined' ? new AbortController() : null; if (ac) S0.ctrls.push(ac); let tm = null;
       const p = fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, signal: ac ? ac.signal : undefined }).then(a => a.json());
@@ -11088,7 +11195,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // 0.49.0 (no. 195, PART D): PRESS AND HOLD any button = a small bubble with its name (the Label, else the action's plain name); a normal
   // tap still does the button's job; after a hold the tap that follows the release is swallowed (the hold was only a look). No iPhone
   // copy / select menu on buttons (CSS -webkit-touch-callout / user-select, plus contextmenu).
-  const HOLD_MS = 520, ACT_NAMES = { 'open-templates': 'Templates', 'set-view:entry': 'Entry', 'set-view:report': 'Report', 'set-view:find': 'Find', 'reload-layout': 'Reload the layout', 'toggle-tray': 'Tools', 'new-call': 'New call', 'open-history': 'History', 'toggle-live': 'Live / edit', 'toggle-theme': 'Light / dark', 'proof-badge': 'Version', 'toggle-inspector': 'Advanced' };
+  const HOLD_MS = 520, ACT_NAMES = { 'google-signin': 'Sign in', 'open-templates': 'Templates', 'set-view:entry': 'Entry', 'set-view:report': 'Report', 'set-view:find': 'Find', 'reload-layout': 'Reload the layout', 'toggle-tray': 'Tools', 'new-call': 'New call', 'open-history': 'History', 'toggle-live': 'Live / edit', 'toggle-theme': 'Light / dark', 'proof-badge': 'Version', 'toggle-inspector': 'Advanced' };
   const plainAct = a => ACT_NAMES[a] || String(a || '').replace(/^set-view:/, '').replace(/^set-template:/, 'Template ').replace(/[-_:]+/g, ' ').replace(/^./, c => c.toUpperCase());
   function holdName(el) { const part = el.closest('[data-pid]'); let p = null; if (part) eachCell(engineState, q => { if (!p && q.proofId === part.dataset.pid) p = q; });
     const lab = String((p && p.label) || '').trim() || String(el.getAttribute('aria-label') || '').trim() || String(el.innerText || '').replace(/\s+/g, ' ').trim();
@@ -11238,12 +11345,12 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (d.edit) return saveEdit(d, sure);   // 0.40.0 (no. 180 stage 2): a saved site's changes
     const why = sbCheck(d); if (why.length) { say(why.slice(0, 3).join(' '), 'warn', 9000); return; }
     const cw = sbCountWarn(d); if (cw.length && sure !== true) { ask(cw.join(' ') + ' Save with the list?', [['Save with the list', () => window.EngineActions['save-site'](true)], ['Back', () => {}]]); return; }   // 0.39.0 (6a)
-    const url = scriptUrl(); if (!url) { say('Saving a site needs the test script (Script URL on the Settings tab). Nothing saved; the site stays on this phone.', 'warn', 9000); return; }
+    const url = scriptUrl(); if (!url) { say('Saving a site needs the test script (Script URL on the Settings tab). Nothing saved; the site stays on this phone.', 'warn', 9000); return; } if (!writeOk()) return;   // 0.68.0
     const site = { id: d.id, name: d.name.trim(), access: String(d.access || '').trim(), buildings: d.buildings.map(x => { const ff = String(x.floorFrom || '').trim(), nl = ff ? expandNums(x.numbers, x.units) : [];   // 0.39.0 (6a): the full list goes to the sheet ('01' + 10 = 01 .. 10)
         return { name: x.name.trim(), address: x.address.trim(), floorFrom: ff, floorTo: String((x.floorTo === '' ? x.floorFrom : x.floorTo) || '').trim(), units: nl.length ? String(nl.length) : String(x.units || '').trim(), numbers: String(x.numbers || '').trim() && nl.length ? nl.join(', ') : '', prefix: String(x.prefix || '').trim() }; }),
       rooms: d.rooms.map(r => ({ label: String(r.label).trim(), building: Number(r.building), floor: String(r.floor || '').trim() })) };
     sbBusy = true; say('Saving the site…', 'info', 30000); let r = null;
-    try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: TOKEN, op: 'newSite', tech: String(SETTINGS['tech name'] || '').trim() || DEVICE, site }) }).then(a => a.json()), 30000); }
+    try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...authB(), op: 'newSite', tech: String(SETTINGS['tech name'] || '').trim() || DEVICE, site }) }).then(a => a.json()), 30000); }
     catch (e) { sbBusy = false; say('No answer from the sheet (no signal, or the sheet is slow). It may have saved: tap Save site again (nothing is doubled; it says what it finds).', 'warn', 12000); return; }
     sbBusy = false; if (r && r.version) noteDoor(r.version);
     if (r && r.error === 'unknown op') { say('Saving a site needs the newer test script (test-door-' + DOOR_NEED + ': paste it, then New version). Nothing saved; the site stays on this phone.', 'warn', 12000); return; }
@@ -11280,13 +11387,13 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (!remove) { if (!ch.length) { say('No changes to save.', 'info', 4000); return; }
       const why = sbCheck(d); if (why.length) { say(why.slice(0, 3).join(' '), 'warn', 9000); return; }
       const cw = sbCountWarn(d); if (cw.length && how !== true) { ask(cw.join(' ') + ' Save with the list?', [['Save with the list', () => saveEdit(d, true)], ['Back', () => {}]]); return; } }
-    const url = scriptUrl(); if (!url) { say('Changing a site needs the test script (Script URL on the Settings tab). Nothing changed.', 'warn', 9000); return; }
+    const url = scriptUrl(); if (!url) { say('Changing a site needs the test script (Script URL on the Settings tab). Nothing changed.', 'warn', 9000); return; } if (!writeOk()) return;
     const site = { id: d.edit, name: String(d.name || '').trim(), access: String(d.access || '').trim(), remove,
       buildings: d.buildings.map(x => { const ff = String(x.floorFrom || '').trim(), nl = ff ? expandNums(x.numbers, x.units) : [], typed = String(x.numbers || '').trim();
         return { id: x.id || '', remove: !!x.remove, name: String(x.name || '').trim(), address: String(x.address || '').trim(), floorFrom: ff, floorTo: String((x.floorTo === '' ? x.floorFrom : x.floorTo) || '').trim(), units: nl.length ? String(nl.length) : String(x.units || '').trim(), numbers: typed && nl.length ? nl.join(', ') : '', prefix: String(x.prefix || '').trim() }; }),
       rooms: d.rooms.map(r => ({ ruleId: r.ruleId || '', remove: !!r.remove, label: String(r.label || '').trim(), building: Number(r.building), floor: String(r.floor == null ? '' : r.floor).trim() })) };
     sbBusy = true; say(remove ? 'Removing the site…' : 'Saving the changes…', 'info', 30000); let r = null;
-    try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: TOKEN, op: 'editSite', tech: String(SETTINGS['tech name'] || '').trim() || DEVICE, site }) }).then(a => a.json()), 30000); }
+    try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...authB(), op: 'editSite', tech: String(SETTINGS['tech name'] || '').trim() || DEVICE, site }) }).then(a => a.json()), 30000); }
     catch (e) { sbBusy = false; say('No answer from the sheet (no signal, or the sheet is slow). It may have changed: tap Reload, then Edit site to see.', 'warn', 12000); return; }
     sbBusy = false; if (r && r.version) noteDoor(r.version);
     if (r && r.error === 'unknown op') { say('Changing a site needs the newer test script (test-door-' + DOOR_NEED + ': paste it, then New version). Nothing changed; your changes stay on this phone.', 'warn', 12000); return; }
@@ -11315,7 +11422,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const LOC_MSG = { signal: 'Use my location needs signal. Typing the address still works.', denied: 'This phone does not let the page see where you are. On an iPhone: Settings > Privacy & Security > Location Services: on, then Safari Websites: While Using the App. Then try again.',
     gps: 'The phone could not find where you are. Try again in a moment, or type the address.', script: 'The address lookup needs the test script (Script URL on the Settings tab). Near me works without it.', old: 'Use my location needs the newer test script (test-door-8).' };
   let locBusy = false, silentBusy = false;
-  const techKey = () => String(SETTINGS['tech name'] || '').trim() || DEVICE;
+  const techKey = () => techName();
   const locStore = () => { const m = lsGet(K_LOC, {}); return m && typeof m === 'object' ? m : {}; };
   const locPref = () => { const m = locStore(), t = (m.byTech || {})[techKey()] || {}; return { parts: t.parts === 'full' ? 'full' : 'street', atSave: LAS_LABEL[t.atSave] ? t.atSave : '' }; };
   const setLocPref = (k, v) => { const m = locStore(); m.byTech = m.byTech || {}; const t = m.byTech[techKey()] = m.byTech[techKey()] || {}; t[k] = v; lsSet(K_LOC, m); };
@@ -11343,7 +11450,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     try { f = await here('lookup'); } catch (e) { locBusy = false; say(e.message, 'warn', 12000); return; }
     keepLoc(f, 'used');
     if (!url) { locBusy = false; say(LOC_MSG.script, 'warn', 9000); return; }
-    let r = null; try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: TOKEN, op: 'whereAmI', tech: techKey(), lat: f.lat, lng: f.lng }) }).then(a => a.json()), 20000); }
+    let r = null; try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...authB(), op: 'whereAmI', tech: techKey(), lat: f.lat, lng: f.lng }) }).then(a => a.json()), 20000); }
     catch (e) { locBusy = false; say(LOC_MSG.signal, 'warn', 9000); return; }
     locBusy = false; if (r && r.version) noteDoor(r.version);
     if (!r || !r.ok || !r.parts) { say(r && (/^test-door-[1-6]$/.test(String(r.version || '')) || r.error === 'unknown op') ? LOC_MSG.old : ((r && r.error) || LOC_MSG.gps), 'warn', 12000); return; }
@@ -12243,7 +12350,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   let visitsAskedFor = '', visitsInfl = null;
   function visitsInBackground(pid) { const url = scriptUrl(); if (!pid || !url || pid === visitsAskedFor || (typeof navigator !== 'undefined' && navigator.onLine === false)) return; visitsAskedFor = pid;
     let fin = null; const me = visitsInfl = { pid, open: true, late: null, p: new Promise(res => { fin = res; }) };
-    setTimeout(async () => { try { const r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: TOKEN, op: 'history', places: [pid], system: '', limit: 100 }) }).then(a => a.json()), 15000);
+    setTimeout(async () => { try { const r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...authB(), op: 'history', places: [pid], system: '', limit: 100 }) }).then(a => a.json()), 15000);
       if (r && r.ok && Array.isArray(r.rows)) histKeep(r.rows, false); } catch (e) { visitsAskedFor = ''; }
       me.open = false; try { fin(); } catch (e) {} if (me.late) { try { lateSysCheck(me.late); } catch (e) {} } }, 0); }
   function prefillPlace(P) {   // 0.32.0 (C7d): the house part here; each system's part in prefillSystem() (System 1 now, the others on a tap)
@@ -13726,7 +13833,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function visitBody() {   // the whole row (no client id: that is added per send)
     const V = visitOf(), file = call.__file || {}, fixed = {}, values = [];
     const sys = file.system || (call.__sys && call.__sys.cur) || 'A', piece = (ONFILE && ONFILE.pieces || []).find(x => x.place === file.place && x.system === sys && x.label);
-    fixed['Call token'] = V.token; fixed['Date'] = valText(call['f:date']).trim() || V.date; fixed['Time'] = V.time; fixed['Tech'] = String(SETTINGS['tech name'] || '').trim() || DEVICE;
+    fixed['Call token'] = V.token; fixed['Date'] = valText(call['f:date']).trim() || V.date; fixed['Time'] = V.time; fixed['Tech'] = techName();   // 0.68.0: the signed-in Person (the door sets it too)
     fixed['Call type'] = callView.callType || valText(call['f:callType']); fixed['Template'] = callView.tpl || ''; fixed['Place Id'] = file.place || call.__placeId || '';
     fixed['System Id'] = sys; fixed['System label'] = (call.__sys && call.__sys.labels[sys]) || (piece ? piece.label : ''); /* 0.32.0 (C7d) */ fixed['Status'] = V.done ? 'Done' : 'In progress'; fixed['Created'] = V.created;
     fixed['Follow-up'] = followText();   // 0.27.0 (C7c-1): the open question(s), blank when none
@@ -13774,16 +13881,18 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   async function flushOutbox(keep) {
     if (sending || TAB.passive) return; const url = scriptUrl(); if (!url) return;
     let ob = outbox(); if (!ob.length) { paintChip(); return; }
+    if (needSign() && !signedIn()) { saveSt = { st: 'wait', why: T('auth.first'), at: saveSt.at, missing: saveSt.missing }; paintChip(); return; }   // 0.68.0: kept on the phone until a sign-in (never asks Google in the background)
     sending = true; saveSt.st = 'saving'; paintChip();
     try {
       while ((ob = outbox()).length) {
         const x = ob[0]; x.inFlight = true; lsSet(K_OUTBOX, ob);
         let r = null, sentNp = null;
-        try { const b = Object.assign(JSON.parse(x.body), { token: TOKEN, clientId: x.cid }); sentNp = b.newPlace || null;
+        try { const b = Object.assign(JSON.parse(x.body), authB(), { clientId: x.cid }); sentNp = b.newPlace || null;
           r = await withTimeout(fetch(url, { method: 'POST', keepalive: !!keep, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(b) }).then(a => a.json()), 60000);   // 0.30.2: a big save can take the script over 20 s
         } catch (e) { const o2 = outbox(); if (o2[0]) delete o2[0].inFlight; lsSet(K_OUTBOX, o2);
           const slow = navigator.onLine !== false && /no answer/.test(String(e && e.message));   // 0.30.2: online but the sheet is slow = not 'no signal'; try again in 5 s
           saveSt = { st: slow ? 'slow' : 'wait', why: '', at: saveSt.at, missing: saveSt.missing }; if (slow) setTimeout(() => { try { flushOutbox(); } catch (x) {} }, 5000); return; }
+        if (r && r.needSignIn) { const o4 = outbox(); if (o4[0]) delete o4[0].inFlight; lsSet(K_OUTBOX, o4); saveSt = { st: 'wait', why: String(r.error || T('auth.first')), at: saveSt.at, missing: saveSt.missing }; return; }   // 0.68.0: kept, sent after a sign-in
         const o3 = outbox().filter(y => y.cid !== x.cid); lsSet(K_OUTBOX, o3);
         if (r && r.ok) try { noteDoor(r.version); if (sentNp) r.__np = sentNp; settleReply(x.vid, r); } catch (e) {}   // 0.39.0: + what this save sent as the new place
         if (r && r.ok) saveSt = { st: 'saved', why: '', at: String(r.at || '').slice(-8) || hms(new Date()), row: r.row, missing: r.missing || [] };
@@ -13795,6 +13904,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (!scriptUrl()) return 'Saving off';
     const n = outbox().length;
     if (saveSt.st === 'saving') return 'Saving…';
+    if (n && !sending && needSign() && !signedIn()) return T('auth.chip', { n });   // 0.68.0
     if (n && !sending) return saveSt.st === 'slow' && navigator.onLine !== false ? 'Sheet is slow, trying again (' + n + ')' : 'Waiting for signal (' + n + ')';
     if (saveSt.st === 'error') return 'Not saved: ' + saveSt.why;
     if (saveSt.st === 'saved') return String(SETTINGS['save chip'] || 'Saved {time}').replace('{time}', saveSt.at);
@@ -14291,7 +14401,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       n.classList.toggle('small'); footRoom(n); }); document.body.appendChild(n); }
     const viewFirst = usesB2 && !document.querySelector('#viewport-canvas-frame .proof-viewcell') ? viewText() + ' · ' : '';   // 0.22.3: no view-line row = the view starts the footer
     const hl = HIDDEN.lost, hf = HIDDEN.fixed;   // 0.22.4: cells Google sent empty: not read = a warning first on the line; read anyway = said after the refused count
-    const head = (hl ? '\u26a0 ' + hl + ' sheet cell' + (hl > 1 ? 's' : '') + ' not read (tap) · ' : '') + viewFirst + 'proof ' + PROOF_VERSION + ' · profile ' + (info.profile || '?') + (chosenProfile() === 'auto' ? ' (auto)' : '') + ' · ' + DEVICE +
+    const head = (hl ? '\u26a0 ' + hl + ' sheet cell' + (hl > 1 ? 's' : '') + ' not read (tap) · ' : '') + viewFirst + 'proof ' + PROOF_VERSION + ' · profile ' + (info.profile || '?') + (chosenProfile() === 'auto' ? ' (auto)' : '') + ' · ' + DEVICE_LABEL + ' · ' + (signedIn() ? personNow() || authGet().who : T('auth.footout', { t: String(SETTINGS['tech name'] || '').trim() || DEVICE_LABEL })) +
       (info.offline ? ' · sheet not read (offline) ' + hhmm(info.readAt) : ' · read ' + (info.readAt ? hhmm(info.readAt) : '-')) + ' · ' + info.rows + ' rows, ' + (info.refused + (notes || []).filter(x => /^(Sites|Call types|Comments) row \d+ refused/.test(String(x && x._note || x))).length) + ' refused' + (hf ? ' · ' + hf + ' text cell' + (hf > 1 ? 's' : '') + ' read' : '') + ' · ' + info.tweaks + ' tweaks applied' + (info.pending ? ' (not saved yet)' : '') + (usesB2 ? ' · view ' + viewWord() + ', template ' + (callView.tpl || 'none') + (callView.callType ? ', call type ' + callView.callType : '') : '');   // C1b: the call type
     const unsaved = info.readAt ? changedFrom(applied).length : 0;
     const lost = info.readAt && structChanged();
