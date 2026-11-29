@@ -644,3 +644,11 @@
   by hand = unticked 'was ...') and is dropped after 18 h (call.__scan.at). R2 NOT REPRODUCED (f.spec is {} not missing; a box with a tag
   is never offered): unchanged (r88 B1 guard).
 - Tests: test-proof-door15.js (2), r88 (7: B1 / D3 guards); r85 A2 uses the scoped key; r87 P4 sets Start at last place.
+
+## 0.64.0 (Prompts no. 220 E, CARRY 59: push a panel off screen, tuck) (script unchanged: test-door-15)
+- Panels tab columns 'Off screen' (yes / no) and 'Keep visible px' (24-200, blank = 48), before Notes (tools/convert-to-0640.js, fixture
+  S65; the test sheet has Off screen = yes on every row: it only acts when that row's Drag is on, so Drag off = today).
+- pBounds(): Off screen yes + Drag on = a dragged panel may go partly off the left / right (Keep visible px stay on screen; same width) and
+  down to where only its bar shows; never above the top. Dropped at the bottom (bar only) = mode 'tucked' (back = where it was before the
+  drag); a tap on the bar of a tucked panel (any part, grip-only too) = back there. pClamp keeps the loose bounds on resize / keyboard.
+- Test r89 (9; fails on 0.63.1 except the G0 / E3 / UPG guards).

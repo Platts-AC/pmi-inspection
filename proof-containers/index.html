@@ -4075,7 +4075,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.63.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.64.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4085,7 +4085,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.63.1', stamp: '2026-11-28 21:17:45', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.64.0', stamp: '2026-11-28 21:23:37', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8762,7 +8762,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.63.1';
+  const PROOF_VERSION = '0.64.0';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -13651,7 +13651,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     ['scan', 'proof-scan', 'the Scan sheet and its review', { scroll: 'yes', outside: 'no' }, () => closeScan()]];
   const PANEL_BASE = { drag: 'off', start: 'bottom', h: '', remember: 'no', collapse: 'no', expand: 'no', hExp: '100', hCol: '30', scroll: 'no', snap: 'no', dim: 'no', outside: 'yes', off: 'no', keep: '48' };
   const PANEL_COLS = [['Drag', 'drag', ['title bar', 'grip', 'off']], ['Start at', 'start', ['top', 'middle', 'bottom', 'last place']], ['Height %', 'h', [10, 100]], ['Remember place', 'remember', 'yn'], ['Collapse', 'collapse', 'yn'],
-    ['Expand', 'expand', 'yn'], ['Height % expanded', 'hExp', [30, 100]], ['Height % collapsed', 'hCol', [10, 90]], ['Scroll inside', 'scroll', 'yn'], ['Snap to edge', 'snap', 'yn'], ['Dim behind', 'dim', 'yn'], ['Close on outside tap', 'outside', 'yn']];
+    ['Expand', 'expand', 'yn'], ['Height % expanded', 'hExp', [30, 100]], ['Height % collapsed', 'hCol', [10, 90]], ['Scroll inside', 'scroll', 'yn'], ['Snap to edge', 'snap', 'yn'], ['Dim behind', 'dim', 'yn'], ['Close on outside tap', 'outside', 'yn'], ['Off screen', 'off', 'yn'], ['Keep visible px', 'keep', [24, 200]]];   // the last 2: 0.64.0 (no. 220 E, CARRY 59)
   let PANELS = {};
   const pDef = k => PANEL_DEFS.find(d => d[0] === k);
   const pToday = k => Object.assign({}, PANEL_BASE, (pDef(k) || [])[3] || {});
@@ -13686,7 +13686,15 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function pView() { const vv = window.visualViewport, sf = pSafe(); const top = (vv ? vv.offsetTop : 0) + sf.t, left = (vv ? vv.offsetLeft : 0) + sf.l, w = (vv ? vv.width : innerWidth) - sf.l - sf.r, h = (vv ? vv.height : innerHeight) - sf.t - sf.b; return { top, left, w, h, bottom: top + h, right: left + w }; }
   const P_PROPS = ['top', 'bottom', 'left', 'right', 'width', 'height', 'maxHeight', 'overflowY', 'overscrollBehavior'];
   function pClear(el) { if (!el.dataset.pg) return; P_PROPS.forEach(p => { el.style[p] = ''; }); delete el.dataset.pg; }
-  function pClamp(el) { const v = pView(), r = el.getBoundingClientRect(); let x = r.left, y = r.top; const w = Math.min(r.width, v.w), h = Math.min(r.height, v.h);
+  // 0.64.0 (no. 220 E, CARRY 59): with Off screen = yes a dragged panel may go partly off the left, right and bottom (it keeps its width) as
+  // long as 'Keep visible px' (48) of it stays on the screen sideways and its bar stays at the bottom; dropped down there = TUCKED (only the
+  // bar shows; a tap on the bar = back where it was). Off screen = no: kept whole on the screen (today).
+  const pOff = k => { const s = pSet(k); return s.off === 'yes' && s.drag !== 'off'; };
+  function pBarH(el) { const b = el.querySelector(':scope > .proof-pbar'); return b ? Math.max(24, Math.round(b.getBoundingClientRect().bottom - el.getBoundingClientRect().top)) : 48; }
+  function pBounds(el, k, w, h) { const v = pView(); if (k && pOff(k)) { const keep = Number(pSet(k).keep) || 48; return { x0: v.left - (w - keep), x1: v.right - keep, y0: v.top, y1: v.bottom - pBarH(el) }; }
+    return { x0: v.left, x1: v.right - Math.min(w, v.w), y0: v.top, y1: v.bottom - Math.min(h, v.h) }; }
+  function pClamp(el) { const v = pView(), r = el.getBoundingClientRect(), k = el.dataset.panel; let x = r.left, y = r.top; const w = Math.min(r.width, v.w), h = Math.min(r.height, v.h), B = pBounds(el, k, w, h);
+    if (k && pOff(k) && r.height <= v.h) { x = Math.max(B.x0, Math.min(x, B.x1)); y = Math.max(B.y0, Math.min(y, B.y1)); if (Math.abs(x - r.left) > .5 || Math.abs(y - r.top) > .5) { el.dataset.pg = '1'; Object.assign(el.style, { left: x + 'px', top: y + 'px', right: 'auto', bottom: 'auto', width: r.width + 'px' }); } return; }
     x = Math.max(v.left, Math.min(x, v.right - w)); y = Math.max(v.top, Math.min(y, v.bottom - h));
     if (Math.abs(x - r.left) > .5 || Math.abs(y - r.top) > .5 || r.height > v.h) { el.dataset.pg = '1'; el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.width = w + 'px'; if (r.height > v.h) { el.style.maxHeight = v.h + 'px'; el.style.overflowY = 'auto'; } } }
   function pGeom(el, k) { const s = pSet(k), t = pToday(k), g = pGet(k) || {}, mode = g.mode || 'normal', v = pView();
@@ -13731,22 +13739,27 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   let pDrag = null, pHold = null;
   const pKeyOf = el => el && el.closest && el.closest('[data-panel]');
   const pNoDrag = t => !!(t.closest && t.closest('button, input, select, textarea, a, [role=checkbox], .ps-row, .pw-list'));
-  function pStart(e, el, k) { const r = el.getBoundingClientRect(); pDrag = { el, k, dx: e.clientX - r.left, dy: e.clientY - r.top, id: e.pointerId, moved: false };
+  function pStart(e, el, k) { const r = el.getBoundingClientRect(), v = pView(); pDrag = { el, k, dx: e.clientX - r.left, dy: e.clientY - r.top, id: e.pointerId, moved: false, sx: e.clientX, sy: e.clientY, from: { x: Math.round((r.left - v.left) / v.w * 1000) / 10, y: Math.round((r.top - v.top) / v.h * 1000) / 10 }, onBar: !!(e.target.closest && e.target.closest('.proof-pbar')) };
     el.dataset.pg = '1'; Object.assign(el.style, { left: r.left + 'px', top: r.top + 'px', right: 'auto', bottom: 'auto', width: r.width + 'px' }); el.classList.add('proof-pdragging'); try { el.setPointerCapture(e.pointerId); } catch (x) {} }
   document.addEventListener('pointerdown', e => { const pe = pKeyOf(e.target); if (!pe) return; const k = pe.dataset.panel, s = pSet(k); if (s.drag === 'off') return;
     const bar = e.target.closest('.proof-pbar'), grip = e.target.closest('.pg-grip');
-    if (bar && !e.target.closest('button') && (grip || s.drag === 'title bar')) { e.preventDefault(); pStart(e, pe, k); return; }
+    if (bar && !e.target.closest('button') && (grip || s.drag === 'title bar' || (pGet(k) || {}).mode === 'tucked')) { e.preventDefault(); pStart(e, pe, k); return; }   // 0.64.0: a tucked bar always takes the tap
     const head = bar || (pe.querySelector(':scope > .proof-pbar') ? pe.children[1] : pe.firstElementChild);
     if (!head || !head.contains(e.target) || pNoDrag(e.target)) return;
     clearTimeout(pHold && pHold.t); pHold = { x: e.clientX, y: e.clientY, t: setTimeout(() => { pStart(e, pe, k); pHold = null; }, 450) }; }, true);
   document.addEventListener('pointermove', e => { if (pHold && Math.hypot(e.clientX - pHold.x, e.clientY - pHold.y) > 8) { clearTimeout(pHold.t); pHold = null; }
-    if (!pDrag || e.pointerId !== pDrag.id) return; e.preventDefault(); pDrag.moved = true; const v = pView(), el = pDrag.el, r = el.getBoundingClientRect();
-    const x = Math.max(v.left, Math.min(e.clientX - pDrag.dx, v.right - Math.min(r.width, v.w))), y = Math.max(v.top, Math.min(e.clientY - pDrag.dy, v.bottom - Math.min(r.height, v.h)));
+    if (!pDrag || e.pointerId !== pDrag.id) return; e.preventDefault(); if (Math.hypot(e.clientX - pDrag.sx, e.clientY - pDrag.sy) > 4) pDrag.moved = true; const el = pDrag.el, r = el.getBoundingClientRect(), B = pBounds(el, pDrag.k, r.width, r.height);
+    const x = Math.max(B.x0, Math.min(e.clientX - pDrag.dx, B.x1)), y = Math.max(B.y0, Math.min(e.clientY - pDrag.dy, B.y1));
     el.style.left = x + 'px'; el.style.top = y + 'px'; }, { passive: false, capture: true });
   const pEnd = e => { if (pHold) { clearTimeout(pHold.t); pHold = null; } if (!pDrag || (e && e.pointerId !== pDrag.id)) return; const d = pDrag; pDrag = null; d.el.classList.remove('proof-pdragging');
     const v = pView(), r = d.el.getBoundingClientRect(), s = pSet(d.k); let y = r.top;
     if (s.snap === 'yes') { if (r.top - v.top < 40) y = v.top; else if (v.bottom - r.bottom < 40) y = v.bottom - r.height; d.el.style.top = y + 'px'; }
-    if (d.moved) pPut(d.k, { x: Math.round((r.left - v.left) / v.w * 1000) / 10, y: Math.round((y - v.top) / v.h * 1000) / 10, moved: true }); };
+    const pc = (a, b) => ({ x: Math.round((a - v.left) / v.w * 1000) / 10, y: Math.round((b - v.top) / v.h * 1000) / 10 }), g = pGet(d.k) || {};
+    if (!d.moved && d.onBar && g.mode === 'tucked') {   // 0.64.0: a tap on a tucked panel's bar = back where it was
+      const bk = g.back || d.from; Object.assign(d.el.style, { left: (v.left + bk.x * v.w / 100) + 'px', top: (v.top + bk.y * v.h / 100) + 'px' }); pClamp(d.el); const r2 = d.el.getBoundingClientRect(); pPut(d.k, Object.assign(pc(r2.left, r2.top), { mode: 'normal', back: null })); return; }
+    if (!d.moved) return;
+    if (pOff(d.k) && r.top >= v.bottom - pBarH(d.el) - 2) { pPut(d.k, Object.assign(pc(r.left, r.top), { mode: 'tucked', back: g.mode === 'tucked' ? g.back : d.from })); return; }   // dropped at the bottom = tucked
+    pPut(d.k, Object.assign(pc(r.left, y), g.mode === 'tucked' ? { mode: 'normal', back: null } : {})); };
   document.addEventListener('pointerup', pEnd, true); document.addEventListener('pointercancel', pEnd, true);
   document.addEventListener('touchmove', e => { if (pDrag || pHold) e.preventDefault(); }, { passive: false, capture: true });   // a long press that turns into a drag never scrolls the page (0.63.1: Task R4 part 1 not reproduced: a swipe still scrolls, r88 D3)
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.proof-pbar button[data-pg]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const pe = pKeyOf(b); if (!pe) return; const k = pe.dataset.panel, g = pGet(k) || {}, cur = g.mode || 'normal', a = b.dataset.pg;
