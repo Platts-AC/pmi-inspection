@@ -1,5 +1,8 @@
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
+// test-door-15 (proof 0.63.1, Prompts no. 220, Task no. 219 R1 + R3): the read-id store is keyed by tech + read id (one tech can never get
+// another's answer or skip the count); a new piece (New equipment / a new system) also takes Product no., MCA, Factory charge, Blower HP,
+// Motor type, Heat kit, Heat kit kW / MCA / MOCP from the page (PIECE_IDENT). No new permission: paste + deploy a new version.
 // test-door-14 (proof 0.61.1, Prompts no. 217, the AI fix round, Task no. 215 R1-R5): (R1) the daily reads are counted in Script properties
 // keyed by the Eastern day: 150 per tech AND 300 for the whole door (the tech name comes from the page, so the total is the real ceiling);
 // a read is reserved under the lock for a moment (never during the Gemini call) and given back when the call fails (failed reads do not
@@ -67,7 +70,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-14';
+var SCRIPT_VERSION = 'test-door-15';
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text'];   // test-door-11: + Report text
@@ -81,7 +84,8 @@ var CHANGE_TABS = { 'Places': 'Place Id', 'Equipment': 'Piece Id' };   // the ta
 var CHANGES_TAB = 'Changes';
 var MAX_CHANGES = 60;          // file changes in one save
 var PIECE_COPY = ['Place Id', 'System Id', 'System label', 'Service area', 'Slot', 'Type'];   // a new piece keeps these from the one it replaces; ratings start BLANK (CT-19)
-var PIECE_IDENT = ['Brand', 'Model', 'Serial', 'Mfg date', 'Refrigerant', 'Metering', 'Notes', 'Place Id', 'System Id', 'System label', 'Service area', 'Slot', 'Type'];   // test-door-6 (R9): the ONLY columns a new piece takes from the page (never ratings)
+var PIECE_IDENT = ['Brand', 'Model', 'Serial', 'Mfg date', 'Refrigerant', 'Metering', 'Notes', 'Place Id', 'System Id', 'System label', 'Service area', 'Slot', 'Type',
+  'Product no.', 'MCA', 'Factory charge', 'Blower HP', 'Motor type', 'Heat kit', 'Heat kit kW', 'Heat kit MCA', 'Heat kit MOCP'];   // test-door-15 (Task no. 219 R3): the data-tag facts of a piece (proof 0.62.0 Fields) too; still never a rating   // test-door-6 (R9): the ONLY columns a new piece takes from the page (never ratings)
 var FOLLOW_COLOR = '#fde68a';  // the Visits 'Follow-up' column's color when it holds a question
 // test-door-3 (R5): the ONLY columns of Places / Equipment that hold numbers; every other column is Plain text, whatever its old cell held
 // (so '0405', '0012345', '1/12' keep their form). A number column gets a number only when the value is a plain number.
@@ -726,13 +730,15 @@ function actionAi_(b) {
     parts.push({ inline_data: { mime_type: mime === 'audio/x-m4a' ? 'audio/mp4' : mime, data: data } });
   }
   var who = b.tech || b.device || 'tech', id = aiIdOf_(b);
-  if (id) { var got = aiIdClaim_(id);   // test-door-14 (R3): a repeat of a read never calls Gemini again
-    if (got === 'wait') { got = aiIdWait_(id); if (!got) return { ok: false, busy: true, readId: id, error: 'Still reading. Tap Try again in a moment.' }; }
+  // test-door-15 (Task no. 219 R1): the store is keyed by the tech AND the read id, so another tech can never get this answer or skip the count
+  var sid = id ? aiKeys_(who).me.replace(/^ai-\d{4}-\d\d-\d\d-/, '') + '-' + id : '';
+  if (sid) { var got = aiIdClaim_(sid);   // test-door-14 (R3): a repeat of a read never calls Gemini again
+    if (got === 'wait') { got = aiIdWait_(sid); if (!got) return { ok: false, busy: true, readId: id, error: 'Still reading. Tap Try again in a moment.' }; }
     if (got) { got.repeat = true; return got; } }
-  var why = aiReserve_(who); if (why) { if (id) aiIdDone_(id, null); return { ok: false, error: why, limit: /limit/.test(why) }; }
+  var why = aiReserve_(who); if (why) { if (sid) aiIdDone_(sid, null); return { ok: false, error: why, limit: /limit/.test(why) }; }
   var res = aiCall_(b, key, parts);
   if (!res.ok) aiGiveBack_(who);   // test-door-14 (R1): a failed read does not count
-  if (id) { res.readId = id; aiIdDone_(id, res); }
+  if (sid) { res.readId = id; aiIdDone_(sid, res); }
   return res;
 }
 function aiCall_(b, key, parts) {

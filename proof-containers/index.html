@@ -4075,7 +4075,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.63.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.63.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4085,7 +4085,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.63.0', stamp: '2026-11-28 19:15:59', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.63.1', stamp: '2026-11-28 21:17:45', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8762,7 +8762,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.63.0';
+  const PROOF_VERSION = '0.63.1';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -10512,8 +10512,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const scanFieldOf = id => (FCTL || []).find(F => F.id === id) || null;
   const scanNum = v => { const m = /^\s*(-?\d+(?:[.,]\d+)?)\s*[a-z°%µ/ ]*$/i.exec(String(v)); return m ? m[1].replace(',', '.') : null; };
   // 0.62.0 (no. 217 F): the Lists tab's words for these two (the sheet's dropdowns): a read 'TXU' / 'X13' becomes TXV / ECM
-  const SCAN_LISTS = [[/metering/i, [[/^(txv|txu|tev)$|thermo|expansion valve|^tx/i, 'TXV'], [/^exv$|electronic/i, 'EXV'], [/piston|accurator/i, 'Piston'], [/fixed|orifice|cap(illary)? tube/i, 'Fixed']]],
-    [/motor type/i, [[/ecm|x13|variable|constant|eon/i, 'ECM'], [/psc|split capacitor/i, 'PSC'], [/unknown/i, 'Unknown']]]];
+  const SCAN_LISTS = [[/metering/i, [[/^(txv|txu|tev)$|thermo(static)?|expansion valve/i, 'TXV'], [/^exv$|electronic/i, 'EXV'], [/piston|accurator/i, 'Piston'], [/fixed|orifice|cap(illary)? tube/i, 'Fixed']]],
+    [/motor type/i, [[/\becm\b|x13|variable[- ]speed|constant[- ]torque|\beon\b/i, 'ECM'], [/psc|split capacitor/i, 'PSC'], [/unknown/i, 'Unknown']]]];
   function scanListVal(F, v) { const L0 = F && SCAN_LISTS.find(x => x[0].test(F.name || '')); if (!L0) return v; const t = String(v).trim(), hit = L0[1].find(x => x[0].test(t)); return hit ? hit[1] : t; }
   const scanCur = () => (call.__sys && call.__sys.cur) || 'A';
   const scanSysOf = k => k === scanCur() ? scanSys() : sysShow((call.__sys && call.__sys.labels && call.__sys.labels[k]) || 'System 1');
@@ -10522,11 +10522,12 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // 0.61.1 (no. 217 E): the review belongs to the CALL (kept in call.__scan, so a reload or the x keeps it) and to ONE system (scanS.sys)
   function scanState() {
     if (scanS && scanS.callRef === call) return scanS;
-    const k = call.__scan || {}, undo = scanS && scanS.undo && scanS.undo.callRef === call ? scanS.undo : null;
+    let k = call.__scan || {}; if (k.at && Date.now() - k.at > 18 * 3600000) { k = {}; delete call.__scan; }   // 0.63.1 (Task no. 219 R7): a kept review is dropped after 18 h
+    const undo = scanS && scanS.undo && scanS.undo.callRef === call ? scanS.undo : null;
     scanS = { callRef: call, sys: k.sys || '', reads: (k.reads || []).slice(), rows: (k.rows || []).map(r => Object.assign({}, r)), oldPick: Object.assign({}, k.oldPick || {}), busy: 0, gen: 1, ctrls: [], pend: null, errs: [], undo, status: '' };
     return scanS; }
   function scanKeep() { const S0 = scanS; if (!S0 || S0.callRef !== call) return;
-    if (S0.rows.length || S0.reads.some(x => x.stale)) call.__scan = { sys: S0.sys, rows: S0.rows.map(r => Object.assign({}, r)), reads: S0.reads.map(x => { const o = Object.assign({}, x); delete o.thumb; return o; }), oldPick: S0.oldPick };
+    if (S0.rows.length || S0.reads.some(x => x.stale)) call.__scan = { at: (call.__scan && call.__scan.at) || Date.now(), sys: S0.sys, rows: S0.rows.map(r => Object.assign({}, r)), reads: S0.reads.map(x => { const o = Object.assign({}, x); delete o.thumb; return o; }), oldPick: S0.oldPick };
     else delete call.__scan;
     lsSet(K.call, call); }
   function scanRows(text, read, V) {   // one read's answer -> review rows
@@ -10594,7 +10595,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const inp = cam => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.hidden = true; if (cam) i.setAttribute('capture', 'environment'); else i.multiple = true; i.className = cam ? 'ps-cam' : 'ps-album'; return i; };
     const paint = () => {
       if (!document.body.contains(el)) return;
-      if (scanS.sys && scanS.sys === scanCur()) scanRebuild();
+      if (scanS.sys && scanS.sys === scanCur()) { scanRebuild(); scanRecheck(); }
       const R = scanS.rows, O = scanOld(), n = R.filter(r => r.on && r.t).length + O.filter(o => o.on).length, reads = scanS.reads, busy = scanBusy(), other = scanS.sys && scanS.sys !== scanCur(), dis = busy ? ' disabled' : '';
       const undoOn = scanS.undo && scanS.undo.until > Date.now();
       el.innerHTML = '<div class="ps-head"><b>' + esc(T('scan.title', { sys: scanSysOf(scanS.sys || scanCur()) })) + '</b><button type="button" data-s="close" aria-label="' + esc(T('scan.close')) + '">×</button></div>' +
@@ -10642,6 +10643,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function scanStart() { scanState(); if (scanBusy()) return false;
     if (scanS.rows.length && scanS.sys && scanS.sys !== scanCur()) { scanS.status = T('scan.wrongsys', { sys: scanSysOf(scanS.sys) }); scanS.paint && scanS.paint(); return false; }
     if (!scanS.rows.length) { scanS.sys = scanCur(); scanS.errs = []; } return true; }
+  // 0.63.1 (Task no. 219 R7): a box changed by hand after the review was made: that row is checked again (same = unticked, other = 'was ...')
+  function scanRecheck() { let ch = 0; scanS.rows.forEach(r => { if (!r.t || r.t.k !== 'f') return; const cur = String(call[r.t.id] == null ? '' : call[r.t.id]).trim(); if (cur === String(r.cur == null ? '' : r.cur)) return;
+      r.cur = cur; ch++; if (!cur) { r.why = ''; r.on = true; } else if (cmpTrim(cur) === cmpTrim(r.val)) { r.why = 'same'; r.on = false; } else { r.why = 'was'; r.on = false; } }); if (ch) scanKeep(); }
   function scanRebuild() { const V = scanVocab(); let n = 0; scanS.reads.forEach(rd => { if (!rd.stale) return; rd.stale = false; const rows = scanRows(rd.text, rd, V); scanS.rows = scanS.rows.concat(rows); n += rows.length; }); if (n) scanKeep(); return n; }
   function scanAdd(text, meta) { const S0 = scanState(), read = Object.assign({ id: meta.readId || ('R' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)), at: hhmm(), text: String(text || '').slice(0, 4000), sys: S0.sys || scanCur() }, meta); delete read.readId;
     if (!S0.sys) S0.sys = read.sys;
@@ -13645,7 +13649,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     ['question', 'proof-ask', 'a yes / no question', {}, () => closeAsk()],
     ['add system', 'proof-addsys', '+ Add system / New equipment', { outside: 'no' }, () => flowClose()],
     ['scan', 'proof-scan', 'the Scan sheet and its review', { scroll: 'yes', outside: 'no' }, () => closeScan()]];
-  const PANEL_BASE = { drag: 'off', start: 'bottom', h: '', remember: 'no', collapse: 'no', expand: 'no', hExp: '100', hCol: '30', scroll: 'no', snap: 'no', dim: 'no', outside: 'yes' };
+  const PANEL_BASE = { drag: 'off', start: 'bottom', h: '', remember: 'no', collapse: 'no', expand: 'no', hExp: '100', hCol: '30', scroll: 'no', snap: 'no', dim: 'no', outside: 'yes', off: 'no', keep: '48' };
   const PANEL_COLS = [['Drag', 'drag', ['title bar', 'grip', 'off']], ['Start at', 'start', ['top', 'middle', 'bottom', 'last place']], ['Height %', 'h', [10, 100]], ['Remember place', 'remember', 'yn'], ['Collapse', 'collapse', 'yn'],
     ['Expand', 'expand', 'yn'], ['Height % expanded', 'hExp', [30, 100]], ['Height % collapsed', 'hCol', [10, 90]], ['Scroll inside', 'scroll', 'yn'], ['Snap to edge', 'snap', 'yn'], ['Dim behind', 'dim', 'yn'], ['Close on outside tap', 'outside', 'yn']];
   let PANELS = {};
@@ -13663,12 +13667,19 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       out[k] = o; });
     return out; }
   // places: per phone + profile + panel, as % of the screen
-  const K_PANELS = 'proofc-panels.v1', pMem = {};
+  const K_PANELS = 'proofc-panels.v1', pMem = {};   // pMem: unused since 0.63.1 (kept for the tests' mem())
   const pProf = () => String((typeof info !== 'undefined' && info && info.profile) || 'default');
-  function pGet(k) { const s = pSet(k); let g = null; if (s.remember === 'yes') { try { const all = JSON.parse(localStorage.getItem(K_PANELS) || '{}'); g = (all[pProf()] || {})[k] || null; } catch (e) {} } g = g || pMem[k] || null; if (!g) return null;
-    // a place / state only counts while the tab still allows it (Drag off = today's place; Collapse / Expand no = normal)
-    return { x: s.drag !== 'off' ? g.x : null, y: s.drag !== 'off' ? g.y : null, moved: s.drag !== 'off' && !!g.moved, mode: (g.mode === 'collapsed' && s.collapse === 'yes') || (g.mode === 'expanded' && s.expand === 'yes') ? g.mode : 'normal' }; }
-  function pPut(k, o) { pMem[k] = Object.assign({}, pMem[k] || {}, o); if (pSet(k).remember !== 'yes') return; try { const all = JSON.parse(localStorage.getItem(K_PANELS) || '{}'); all[pProf()] = all[pProf()] || {}; all[pProf()][k] = Object.assign({}, all[pProf()][k] || {}, o); localStorage.setItem(K_PANELS, JSON.stringify(all)); } catch (e) {} }
+  // 0.63.1 (Task no. 219 R5): while a panel is open it keeps where it was dragged and its collapse / expand (pOpen[k].cur / .mode); when it
+  // opens again: Start at decides; only 'last place' uses a kept place, and only with Remember place = yes; a kept place / state is dropped
+  // when that Panels row changes (sig).
+  const pSig = k => { const s = pSet(k); return [s.drag, s.start, s.h, s.remember, s.collapse, s.expand, s.hExp, s.hCol, s.off, s.keep].join('|'); };
+  function pKept(k) { const s = pSet(k); if (s.remember !== 'yes') return null; try { const all = JSON.parse(localStorage.getItem(K_PANELS) || '{}'), g = (all[pProf()] || {})[k]; return g && g.sig === pSig(k) ? g : null; } catch (e) { return null; } }
+  const pOkMode = (k, m) => { const s = pSet(k); return (m === 'collapsed' && s.collapse === 'yes') || (m === 'expanded' && s.expand === 'yes') || (m === 'tucked' && s.off === 'yes' && s.drag !== 'off') ? m : 'normal'; };
+  function pGet(k) { const s = pSet(k), o = pOpen[k] || {}, kept = pKept(k) || {};
+    const cur = s.drag !== 'off' ? (o.cur || (s.start === 'last place' && kept.x != null ? { x: kept.x, y: kept.y } : null)) : null;
+    return { x: cur ? cur.x : null, y: cur ? cur.y : null, moved: !!cur, mode: pOkMode(k, o.mode || kept.mode || 'normal'), back: o.back || kept.back || null }; }
+  function pPut(k, o) { const po = pOpen[k]; if (po) { if (o.x != null) po.cur = { x: o.x, y: o.y }; if (o.mode) po.mode = o.mode; if ('back' in o) po.back = o.back; }
+    if (pSet(k).remember !== 'yes') return; try { const all = JSON.parse(localStorage.getItem(K_PANELS) || '{}'); all[pProf()] = all[pProf()] || {}; all[pProf()][k] = Object.assign({}, (all[pProf()][k] || {}).sig === pSig(k) ? all[pProf()][k] : {}, o, { sig: pSig(k) }); localStorage.setItem(K_PANELS, JSON.stringify(all)); } catch (e) {} }
   let pSafeC = null;
   function pSafe() { if (!pSafeC) { pSafeC = document.createElement('div'); pSafeC.style.cssText = 'position:fixed;top:0;left:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)'; document.body.appendChild(pSafeC); }
     const cs = getComputedStyle(pSafeC), n = x => parseFloat(x) || 0; return { t: n(cs.paddingTop), r: n(cs.paddingRight), b: n(cs.paddingBottom), l: n(cs.paddingLeft) }; }
@@ -13687,7 +13698,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const hp = mode === 'collapsed' ? Number(s.hCol) : mode === 'expanded' ? Number(s.hExp) : s.h ? Number(s.h) : 0;
     if (hp) { el.style.maxHeight = Math.round(v.h * hp / 100) + 'px'; if (mode !== 'normal') el.style.height = Math.round(v.h * hp / 100) + 'px'; el.style.overflowY = 'auto'; el.style.overscrollBehavior = 'contain'; }   // a set height always scrolls inside (nothing is cut off)
     const r = el.getBoundingClientRect(), w = r.width, h = r.height;
-    if (g.x != null && (s.start === 'last place' || g.moved)) { Object.assign(el.style, { left: (v.left + g.x * v.w / 100) + 'px', top: (v.top + g.y * v.h / 100) + 'px', right: 'auto', bottom: 'auto', width: w + 'px' }); }
+    if (g.x != null) { Object.assign(el.style, { left: (v.left + g.x * v.w / 100) + 'px', top: (v.top + g.y * v.h / 100) + 'px', right: 'auto', bottom: 'auto', width: w + 'px' }); }
     else if (s.start === 'top') Object.assign(el.style, { top: (v.top + 8) + 'px', bottom: 'auto' });
     else if (s.start === 'middle') Object.assign(el.style, { top: Math.max(v.top, v.top + (v.h - h) / 2) + 'px', bottom: 'auto' });
     pClamp(el); }
@@ -13702,14 +13713,14 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (!want.length) { if (d) d.remove(); return; }
     if (!d) { d = document.createElement('div'); d.id = 'proof-pdim'; d.addEventListener('pointerdown', e => { const top = Object.keys(pOpen).filter(x => pSet(x).dim === 'yes' && pVisible(pOpen[x].el)).pop(); if (top && pOut(top)) { const def = pDef(top); try { def[4](); } catch (x) {} setTimeout(panelsScan, 0); } e.preventDefault(); e.stopPropagation(); }); document.body.appendChild(d); }
     const el = pOpen[want[want.length - 1]].el, z = Number(getComputedStyle(el).zIndex) || 80; d.style.zIndex = String(Math.max(1, z - 1)); }
-  const pVisible = el => !!(el && el.isConnected && getComputedStyle(el).display !== 'none');
+  const pVisible = el => { if (!el || !el.isConnected || el.hidden) return false; const cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden'; };
   function pApply(k, el) { const s = pSet(k), want = s.drag !== 'off' || s.collapse === 'yes' || s.expand === 'yes';
     let b = el.querySelector(':scope > .proof-pbar'); if (b) b.remove(); if (want) el.insertBefore(pBar(el, k), el.firstChild);
     el.dataset.panel = k; pGeom(el, k); pDim(k); }
   function panelOn(k, el) { if (!pOpen[k] || pOpen[k].el !== el) { if (pOpen[k] && pOpen[k].mo) pOpen[k].mo.disconnect();
       const mo = new MutationObserver(() => { if (!pVisible(el)) { panelsScan(); return; } if (pOpen[k] && pOpen[k].el === el && !pOpen[k].shown) { panelOn(k, el); return; } const s = pSet(k), want = s.drag !== 'off' || s.collapse === 'yes' || s.expand === 'yes'; if (want && !el.querySelector(':scope > .proof-pbar')) { el.insertBefore(pBar(el, k), el.firstChild); } });
-      mo.observe(el, { childList: true, attributes: true, attributeFilter: ['style'] }); pOpen[k] = { el, mo, shown: false }; }
-    if (!pVisible(el)) { pOpen[k].shown = false; pDim(k); return; }
+      mo.observe(el, { childList: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] }); pOpen[k] = { el, mo, shown: false }; }   // 0.63.1 (R4): class / hidden too
+    if (!pVisible(el)) { pOpen[k].shown = false; pOpen[k].cur = null; pOpen[k].mode = null; pOpen[k].back = null; pDim(k); return; }
     if (!pOpen[k].shown) { pOpen[k].shown = true; pApply(k, el); } }
   function panelsScan() { PANEL_DEFS.forEach(([k, id]) => { const el = document.getElementById(id); if (el) panelOn(k, el); else if (pOpen[k]) { if (pOpen[k].mo) pOpen[k].mo.disconnect(); delete pOpen[k]; } }); pDim(); }
   function panelsRefresh() { Object.keys(pOpen).forEach(k => { const o = pOpen[k]; if (pVisible(o.el)) pApply(k, o.el); }); pDim(); }
@@ -13737,7 +13748,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (s.snap === 'yes') { if (r.top - v.top < 40) y = v.top; else if (v.bottom - r.bottom < 40) y = v.bottom - r.height; d.el.style.top = y + 'px'; }
     if (d.moved) pPut(d.k, { x: Math.round((r.left - v.left) / v.w * 1000) / 10, y: Math.round((y - v.top) / v.h * 1000) / 10, moved: true }); };
   document.addEventListener('pointerup', pEnd, true); document.addEventListener('pointercancel', pEnd, true);
-  document.addEventListener('touchmove', e => { if (pDrag || pHold) e.preventDefault(); }, { passive: false, capture: true });   // a long press that turns into a drag never scrolls the page
+  document.addEventListener('touchmove', e => { if (pDrag || pHold) e.preventDefault(); }, { passive: false, capture: true });   // a long press that turns into a drag never scrolls the page (0.63.1: Task R4 part 1 not reproduced: a swipe still scrolls, r88 D3)
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.proof-pbar button[data-pg]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const pe = pKeyOf(b); if (!pe) return; const k = pe.dataset.panel, g = pGet(k) || {}, cur = g.mode || 'normal', a = b.dataset.pg;
     pPut(k, { mode: cur === (a === 'collapse' ? 'collapsed' : 'expanded') ? 'normal' : (a === 'collapse' ? 'collapsed' : 'expanded') }); pApply(k, pe); }, true);
   // Close on outside tap for the panels that stay open today (file card, add system, scan): only when the tab says yes

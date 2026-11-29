@@ -631,3 +631,16 @@
   file card / add system / scan get a listener that closes them only when the tab says yes.
 - Inspector + phone Adjust bar (the engine's own window and drag handle) join the tab with the inspector overhaul (not this round).
 - Test r87 (12; fails on 0.62.0 except the P0 / UPG guards). r21 / r26 / r34 G guards: 'New customer' may shrink since 0.59.1 (as r28 / r29).
+
+## 0.63.1 (Prompts no. 220 stage 1, Task no. 219) + test-door-15
+- Door: the read-id store key is 'aiid-<tech>-<read id>' (R1: another tech never gets the answer or skips the count; not fixed: a crash in
+  the middle of a read keeps that one read counted for the day). PIECE_IDENT + Product no., MCA, Factory charge, Blower HP, Motor type,
+  Heat kit, Heat kit kW / MCA / MOCP (R3: New equipment / addPiece write them on the new piece; still never a rating).
+- Panels (R5): while open a panel keeps its dragged place / state (pOpen[k].cur / .mode); when it opens again Start at decides; only
+  'last place' uses a kept place, and only with Remember place = yes; a kept place carries the row's signature (pSig) and is dropped when
+  that Panels row changes. R4: the panel watcher also follows class / hidden (the dim layer clears). R4 part 1 (the long-press wait blocks
+  a scroll) NOT REPRODUCED in Chromium (r88 D3 guard): unchanged (holding it keeps the iPhone long-press drag working).
+- Scan: R6 Motor type 'constant speed' / Metering 'TX123' no longer snapped; R7 a kept review re-checks rows against the boxes (a box changed
+  by hand = unticked 'was ...') and is dropped after 18 h (call.__scan.at). R2 NOT REPRODUCED (f.spec is {} not missing; a box with a tag
+  is never offered): unchanged (r88 B1 guard).
+- Tests: test-proof-door15.js (2), r88 (7: B1 / D3 guards); r85 A2 uses the scoped key; r87 P4 sets Start at last place.
