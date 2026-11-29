@@ -661,3 +661,34 @@
 - R4 scanRecheck() checks rating rows (call.__file.spec) and the capacitor row too (cap never 'same'; empty + guessed side = 'guess');
   the 18 h review count runs from the LAST read (scanS.lastRead).
 - Tests: test-proof-r90.js (7; R1b guard), test-proof-door16.js (2).
+
+## 0.65.0 (Prompts no. 224 S1, plan L225: templates by call type) (script unchanged: test-door-16)
+- New sheet tab **Templates**: Field Id | Name | Section | one column per template | Notes. Cell pin / show / hide (blank = show; Lists
+  'Template cell'). A template = the Fields SHOWN; its pins = the Fields that START TICKED for the report on a call of that template.
+  tools/convert-to-0650.js makes it from Items / Structure 'Templates' (same look), drops the tray template buttons and Settings 'Reveal
+  chip'. No tab = 0.64.1 exactly (Items / Structure Templates + the phone's pins.v1).
+- The phone keeps its own changes on top (localStorage proofc-tpl.v1: per template only what differs from the sheet; a copy lives
+  there whole until saved). movePins(): the old pins.v1 move once into it (only Fields the sheet template shows; pins.v1 is left).
+- isIncluded = a hand tick / untick on this call, else (pinned AND shown in the template): A6, no 'Pending' for a Field the template
+  hides (also without the tab). switchTpl(): a mid-call switch keeps a Field that was in through the old pin and has a value (a hand
+  tick is written), an empty one follows the new template; hand ticks stay. A filled Field never hides (as before); with the tab an
+  untouched default comment does not count as filled. A Section whose Field Lines are all hidden hides its title too (with the tab).
+- Structure 'Templates' still hides Lines with no Field; with the tab, a Line with a Field follows the tab.
+- No '+N hidden' / 'Hide N' chip any more (the Reveal chip setting is ignored, no note); Show All on one call adds lines (New resets).
+- Tester no. 222: N5 dark Compare units / empty Report text / Find hint #94a3b8 (the 'Faint text' role, 7.4 : 1); N6 an invisible
+  44 x 44 tap ring on the History tick + pill, field buttons (their cell lets it out), Scan tick, system pills (the list has 6 px room),
+  History chips / bars; capacitor + filter buttons 40 tall; N7 the Scan status counts the whole review ('1 line read', 'N lines read').
+- Tests: r91 (16); N1-N4 stale tests updated (r22-r25, r27, r30-r33 find.newcust, r63 D2 any door, r87 P1 / P8 35 %, r87-r90 SKIP on
+  WebKit (no CDP finger; test-lib safe() prints SKIP), r79 A2 visible only); the old chip checks (r14b RB2-05 / 09, r16 R2 / R3, r17
+  F3 / F4 / G chip, r20 RC1-15) SKIP from 0.65.0 on (r91 X1 checks no chip shows).
+
+## 0.66.0 (Prompts no. 224 S2, plan D: the Templates screen) (script: test-door-17)
+- Tools > Templates (Items tools.templates, action open-templates; tools/convert-to-0660.js; Settings 'Template owner'): pick a
+  template; every Field by Section with Hide / Show / Pin (Pin disabled for In report = no); a row that differs from the sheet is lit
+  'mine'. Use on this call (switchTpl), Copy template (a new name, kept on this phone), Reset to sheet default / Delete this copy
+  (asks), Save to sheet (only a phone named in Settings 'Template owner'; others see their phone name + 'Copy this phone's name').
+- test-door-17 op 'tplSave' {device, tpl, cells, names}: the script checks the device against Settings 'Template owner', writes that
+  template's column (a new name = a new column before Notes; a missing Field Id = a new row), text format. The page then takes the
+  column into its copy of the tab (memory + the bundle cache) and clears the phone's changes for it. Unknown op = 'needs test-door-17'.
+- The one-time question after the pins moved (owner only): 'Save them to the sheet?' / Keep on this phone.
+- Tests: r92 (12), door17 (4).

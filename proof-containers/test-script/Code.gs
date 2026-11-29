@@ -1,5 +1,8 @@
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
+// test-door-17 (proof 0.66.0, Prompts no. 224 S2): op 'tplSave' = write ONE template's column on the Templates tab (pin / show / hide per Field
+// Id; a new template name = a new column before Notes; a Field Id the tab lacks = a new row). Only a phone named in Settings 'Template owner'
+// (comma list) may; anything else is refused. No new permission: paste + deploy a new version.
 // test-door-16 (proof 0.64.1, Prompts no. 223, Task no. 221 R3): Heat kit kW / MCA / MOCP are number columns (written as numbers, not text).
 // test-door-15 (proof 0.63.1, Prompts no. 220, Task no. 219 R1 + R3): the read-id store is keyed by tech + read id (one tech can never get
 // another's answer or skip the count); a new piece (New equipment / a new system) also takes Product no., MCA, Factory charge, Blower HP,
@@ -71,7 +74,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-16';
+var SCRIPT_VERSION = 'test-door-17';
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text'];   // test-door-11: + Report text
@@ -192,6 +195,33 @@ function tweaksPost_(b, body) {
   } finally {
     try { lock.releaseLock(); } catch (x) {}
   }
+}
+
+// ---------- test-door-17 (proof 0.66.0, no. 224 S2): Templates tab, one column per template ----------
+var TPL_FIXED_ = ['field id', 'name', 'section', 'notes'], TPL_MODES_ = { pin: 1, show: 1, hide: 1 };
+function settingOf_(ss, name) { var S = tabOf_(ss, 'Settings'); if (!S) return ''; var cs = S.col('Setting'), cv = S.col('Value'); if (cs < 0 || cv < 0) return '';
+  var rows = S.all(); for (var i = 0; i < rows.length; i++) if (normC_(rows[i][cs]) === normC_(name)) return String(rows[i][cv] || '').trim(); return ''; }
+function tplSave_(b) {
+  var lock = LockService.getScriptLock(); try { lock.waitLock(15000); } catch (e) { return out_({ ok: false, error: 'busy, try again' }); }
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet(), dev = String(b.device || '').trim(), owners = settingOf_(ss, 'Template owner').split(',').map(normC_).filter(function (x) { return x; });
+    if (!dev || owners.indexOf(normC_(dev)) < 0) return out_({ ok: false, error: 'this phone (' + dev + ') is not the template owner (Settings Template owner)' });
+    var name = String(b.tpl || '').trim(); if (!/^[A-Za-z0-9][A-Za-z0-9 _.-]{0,29}$/.test(name) || TPL_FIXED_.indexOf(normC_(name)) >= 0) return out_({ ok: false, error: 'not a template name' });
+    var cells = b.cells && typeof b.cells === 'object' ? b.cells : null, names = b.names && typeof b.names === 'object' ? b.names : {}; if (!cells) return out_({ ok: false, error: 'cells missing' });
+    var ids = Object.keys(cells); if (!ids.length || ids.length > 800) return out_({ ok: false, error: 'from 1 to 800 Fields' });
+    for (var i = 0; i < ids.length; i++) { if (!/^f:[A-Za-z0-9_]{1,60}$/.test(ids[i])) return out_({ ok: false, error: 'bad Field Id ' + ids[i] }); if (!TPL_MODES_[String(cells[ids[i]])]) return out_({ ok: false, error: ids[i] + ' must be pin, show or hide' }); }
+    var T = tabOf_(ss, 'Templates'); if (!T) return out_({ ok: false, error: 'the sheet has no Templates tab' });
+    var cid = T.col('Field Id'); if (cid < 0) return out_({ ok: false, error: 'the Templates tab has no Field Id column' });
+    var c = -1; T.head.forEach(function (h, j) { if (c < 0 && normC_(h) === normC_(name)) c = j; });
+    var added = false; if (c < 0) { var cn = T.col('Notes'); if (cn >= 0) { T.sh.insertColumnBefore(cn + 1); c = cn; } else c = T.head.length; T.sh.getRange(1, c + 1).setValues([[name]]); added = true; T = tabOf_(ss, 'Templates'); cid = T.col('Field Id'); }
+    var lr = T.sh.getLastRow(), have = {}, col = [];
+    if (lr > 1) { var idv = T.sh.getRange(2, cid + 1, lr - 1, 1).getDisplayValues(); for (var r = 0; r < idv.length; r++) { var id = String(idv[r][0]).trim(); have[id] = 1; col.push([id && (id in cells) ? String(cells[id]) : T.sh.getRange(r + 2, c + 1).getDisplayValues()[0][0]]); }
+      var rg = T.sh.getRange(2, c + 1, lr - 1, 1); rg.setNumberFormat('@'); rg.setValues(col); }
+    var nNew = 0; ids.forEach(function (id) { if (have[id]) return; var o = { 'Field Id': id, 'Name': String(names[id] || '').slice(0, 80) }; o[T.head[c]] = String(cells[id]); T.append(o); nNew++; });
+    SpreadsheetApp.flush();
+    return out_({ ok: true, version: SCRIPT_VERSION, tpl: name, column: added ? 'new' : 'same', saved: ids.length, rowsAdded: nNew, at: now_() });
+  } catch (err) { return out_({ ok: false, error: String(err && err.message || err) }); }
+  finally { try { lock.releaseLock(); } catch (x) {} }
 }
 
 // ===================================== VISITS SAVER =================================================
@@ -620,6 +650,7 @@ function doPost(e) {
     if (b.op === 'newSite') return newSite_(b);   // test-door-7 part 2 (proof 0.37.0): the site builder
     if (b.op === 'editSite') return editSite_(b);   // test-door-9 (proof 0.40.0): change a saved site
     if (b.op === 'history') return history_(b);   // test-door-11 (proof 0.42.0): past visits, read only
+    if (b.op === 'tplSave') return tplSave_(b);   // test-door-17 (proof 0.66.0): the Templates screen's Save to sheet
     if (b.op === 'whereAmI') return out_(whereAmI_(b));   // test-door-7 part 3 (proof 0.38.0): Use my location
     return tweaksPost_(b, body);
   } catch (err) { return out_({ ok: false, error: String(err && err.message || err) }); }
