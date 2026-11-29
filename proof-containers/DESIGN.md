@@ -809,3 +809,21 @@
   count only for Save to sheet (roleOk_ / tplSave_), never as the Role; S4 / R4 newSite, editSite, whereAmI, tplSave and Scan drop a
   refused pass and keep a Role refusal; R5 a viewer stays refused after Reload (no doomed retry); R6 a one-shot Save chip animation plays
   again when the chip text changes. Tests door21 T1-T3; door20 R4 (the session says tech).
+
+## 0.74.0 (Prompts no. 236 S1: the WORK ORDER reader) (script: test-door-22)
+- Scan kinds: Data tag / Job Link / Work order / Day list / Other. Work order and Day list send kind to the door; test-door-22 adds their
+  prompt rules (labels as printed, phones with their names, the problem code, the RSA badge, [covered] items, every line kept).
+- Page cleaning (woFix, before the ticks): 'Last, First' flipped (a company never: built-in words LLC / Inc / Realty ... + Settings
+  'Company words'), a '-101' suffix and a condo unit moved to Unit, phones de-duplicated and renumbered (Phone 1, 2 ... with the name),
+  joined e-mails split, city words from the new Aliases tab (Kind city | Short | Long), the problem code -> a Call type (Call types
+  Aliases), our own company (Settings 'Our company', default Platt's AC) never the customer, [covered] rows unticked.
+- After Fill: the place match (On file / Maybe / New) with Find / New place buttons; never automatic.
+- Scan extras: the whole read is kept on the call and saved to the Visits column 'Scan extras' (never in the report). 'Copy the read'.
+- New columns Places Agreement, Visits WO number, Equipment Location + Fields f:agreement / f:woNumber / f:outdoorLocation
+  (converter tools/convert-to-0740.js). Tests r102 (7), door22 (5).
+
+## 0.75.0 (Prompts no. 236 S2: the Day list CHECK screen)
+- A Day list scan opens the Check screen (parseDay: List date year, 'Card: N', the same cleaning as a work order). Buckets: New (Add
+  place / Add all new), Already on file (Skip / Start call), Maybe (Same place / New place), our own company (skipped).
+- Nothing is saved without a tap. Add = test-door-22 op addPlaces (tech; statuses added / already / refused; Changes 'New customer from
+  Day list'), then Places re-read. Test r103 (5).

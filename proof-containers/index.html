@@ -1043,6 +1043,9 @@ body.proof-autofill-mode > *:not(#proof-autofill){display:none !important}
 #viewport-canvas-frame .grid-split-partition.proof-nosee{visibility:hidden !important;pointer-events:none !important}#viewport-canvas-frame .grid-row-band.proof-nosee-band{display:none !important}   /* 0.72.0: Who can see */
 .proof-logo-text{font:800 13px/1.1 system-ui,sans-serif;color:#5eead4;letter-spacing:.04em;white-space:nowrap}#proof-signin .ps-look{margin:4px 0 6px;font:13px system-ui,sans-serif;color:#fbbf24}   /* 0.73.0 */
 #proof-signin .ps-gbtn.ps-hide{display:none}#proof-signin .ps-switch{display:block;margin:8px 0;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #5eead4;background:#0f213a;color:#e2e8f0;font:600 15px system-ui,sans-serif}   /* 0.73.1 */
+#proof-scan .ps-match{margin:8px 0;padding:8px;border:1px solid #2b4f7e;border-radius:8px;background:#0f213a}#proof-scan .ps-mline{margin:4px 0;font:14px/1.35 system-ui,sans-serif;color:#e2e8f0}#proof-scan .ps-mline.ok{color:#6ee7b7}#proof-scan .ps-mline.maybe{color:#fbbf24}#proof-scan .ps-mline button{margin-left:6px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#e2e8f0;font:600 13px system-ui,sans-serif}#proof-scan .ps-warn{color:#fbbf24}   /* 0.74.0 */
+#proof-check{position:fixed;left:0;right:0;bottom:0;z-index:2147483001;max-height:92vh;max-height:min(92dvh,calc(100dvh - var(--pmsg,0px)));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#0b1220;color:#e5e7eb;border-top:2px solid #5eead4;border-radius:14px 14px 0 0;padding:12px 12px calc(16px + env(safe-area-inset-bottom,0px));font:15px system-ui,sans-serif;box-shadow:0 -8px 24px rgba(0,0,0,.5)}#proof-check .pt-head{display:flex;justify-content:space-between;align-items:center}#proof-check .pt-head button{min-width:44px;min-height:44px;border:0;background:transparent;color:#e2e8f0;font-size:24px}#proof-check .pc-h{margin:12px 0 6px;font-weight:700;color:#5eead4}#proof-check .pc-row{margin:6px 0;padding:8px;border:1px solid #2b4f7e;border-radius:8px;background:#0f213a}#proof-check .pc-sub,#proof-check .pc-on,#proof-check .pc-st{font-size:13px;color:#94a3b8;margin-top:2px}#proof-check .pc-on{color:#6ee7b7}#proof-check .pc-st{color:#fbbf24}#proof-check .pc-btns{display:flex;gap:8px;margin-top:6px}#proof-check button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#e2e8f0;font:600 14px system-ui,sans-serif}#proof-check button:disabled{opacity:.45}#proof-check .pc-side{display:flex;gap:8px;margin-top:6px;font-size:13px}#proof-check .pc-side>div{flex:1;padding:6px;border-radius:6px;background:#0b1220}#proof-check .pc-r{color:#fbbf24}   /* 0.75.0 the Day list Check screen */
+#proof-check ~ #proof-ask,#proof-scan ~ #proof-ask{z-index:2147483002}   /* 0.75.0: a question over the Check / Scan screen */
 #proof-msg.empty{background:transparent;border-color:transparent;pointer-events:none}
 #proof-msg.done{color:#6ee7b7;border-color:#065f46}
 #proof-msg.warn{color:#fde68a;border-color:#b45309}
@@ -1346,6 +1349,22 @@ body.light-theme #proof-msg{background-color:#eff2f9!important;border:1px solid 
 body.light-theme .proof-logo-text{color:#0c5f52!important}
 body.light-theme #proof-signin .ps-look{color:#6d4f02!important}
 body.light-theme #proof-signin .ps-switch{background-color:#ecf2fa!important;color:#3d5677!important}
+body.light-theme #proof-scan .ps-match{border:1px solid #bacade!important;background-color:#ecf2fa!important}
+body.light-theme #proof-scan .ps-mline{color:#3d5677!important}
+body.light-theme #proof-scan .ps-mline.ok{color:#106041!important}
+body.light-theme #proof-scan .ps-mline.maybe{color:#6d4f02!important}
+body.light-theme #proof-scan .ps-mline button{border:1px solid #bacade!important;background-color:#f1f4fa!important;color:#3d5677!important}
+body.light-theme #proof-scan .ps-warn{color:#6d4f02!important}
+body.light-theme #proof-check{background-color:#f1f4fa!important;color:#4d5564!important;box-shadow:0 -8px 24px rgba(0,0,0,0.17)!important}
+body.light-theme #proof-check .pt-head button{color:#3d5677!important}
+body.light-theme #proof-check .pc-h{color:#0c5f52!important}
+body.light-theme #proof-check .pc-row{border:1px solid #bacade!important;background-color:#ecf2fa!important}
+body.light-theme #proof-check .pc-sub,body.light-theme #proof-check .pc-on,body.light-theme #proof-check .pc-st{color:#47556a!important}
+body.light-theme #proof-check .pc-on{color:#106041!important}
+body.light-theme #proof-check .pc-st{color:#6d4f02!important}
+body.light-theme #proof-check button{border:1px solid #bacade!important;background-color:#f1f4fa!important;color:#3d5677!important}
+body.light-theme #proof-check .pc-side>div{background-color:#f1f4fa!important}
+body.light-theme #proof-check .pc-r{color:#6d4f02!important}
 body.light-theme #proof-msg.done{color:#106041!important;border-color:#baded4!important}
 body.light-theme #proof-msg.warn{color:#675202!important}
 body.light-theme #proof-msg.more::after{color:#47556a!important}
@@ -4150,7 +4169,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.73.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.75.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4160,7 +4179,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.73.1', stamp: '2026-11-29 11:59:33', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.75.0', stamp: '2026-11-29 12:20:31', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8837,7 +8856,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.73.1';
+  const PROOF_VERSION = '0.75.0';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -8921,6 +8940,14 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'hist.v.all': ['Everything', 'History visit: view chip'],
     'scan.title': ['Scan into this call ({sys})', 'Scan: the title ({sys} = the system the values go to)'],
     'scan.kind.tag': ['Data tag', 'Scan: what is it'], 'scan.kind.joblink': ['Job Link screen', 'Scan: what is it'], 'scan.kind.other': ['Other', 'Scan: what is it'],
+    'scan.kind.wo': ['Work order', '0.74.0 Scan: a work-order screen'], 'scan.kind.daylist': ['Day list', '0.75.0 Scan: a day list / customer list'], 'scan.covered': ['under the status pill: check it', '0.74.0 a value the pill covers'],
+    'scan.own': ['our own company: not the customer', '0.74.0'], 'scan.copy': ['Copy the read', '0.74.0 the raw lines'], 'scan.copied': ['The read is copied.', '0.74.0'],
+    'wo.file': ['On file: {p} (same street and unit).', '0.74.0 match'], 'wo.maybe': ['Maybe the same: {p} ({why}).', '0.74.0 match'], 'wo.new': ['Not on file yet.', '0.74.0 match'],
+    'day.title': ['Day list: {n} cards', '0.75.0 the Check screen'], 'day.new': ['New ({n})', '0.75.0'], 'day.file': ['Already on file ({n})', '0.75.0'], 'day.maybe': ['Maybe the same ({n})', '0.75.0'], 'day.own': ['Our own company ({n}, never added)', '0.75.0'],
+    'day.add': ['Add place', '0.75.0'], 'day.addall': ['Add all {n} new', '0.75.0'], 'day.allq': ['Add {n} new places to the sheet?', '0.75.0'], 'day.skip': ['Skip', '0.75.0'], 'day.start': ['Start call', '0.75.0'], 'day.same': ['Same place', '0.75.0'], 'day.newp': ['New place', '0.75.0'],
+    'day.onfile': ['On file: {p}', '0.75.0'], 'day.onfile0': ['On file', '0.75.0'], 'day.fromlist': ['From the list', '0.75.0'], 'day.adding': ['Adding to the sheet…', '0.75.0'], 'day.added': ['{n} place(s) added to the sheet.', '0.75.0'],
+    'day.notadded': ['Not added: {why}', '0.75.0'], 'day.olddoor': ['Adding places needs the newer test script (test-door-22).', '0.75.0'], 'day.st.added': ['Added', '0.75.0'], 'day.st.already': ['Already on the sheet', '0.75.0'], 'day.st.refused': ['Not added (needs a customer and an address with a number)', '0.75.0'], 'day.st.skipped': ['Skipped', '0.75.0'], 'day.st.started': ['Call started', '0.75.0'],
+    'wo.findit': ['Find it', '0.74.0 button'], 'wo.newplace': ['New place', '0.74.0 button'], 'wo.why.unit': ['same street, another unit', ''], 'wo.why.phone': ['same phone', ''], 'wo.why.name': ['same name, another address', ''], 'wo.why.street': ['same street', ''], 'wo.why.many': ['more than one place there', ''],
     'scan.hint': ['What is in the photo?', 'Scan: Other (a hint for the reader)'],
     'scan.photo': ['Take photo', 'Scan: button'], 'scan.album': ['From album', 'Scan: button (up to 6)'], 'scan.speak': ['Speak', 'Scan: button'], 'scan.stop': ['Stop', 'Scan: recording'],
     'scan.paste': ['Paste text', 'Scan: button'], 'scan.pastehint': ['Label: value, one per line (or loose text, then Tidy up)', 'Scan: the text box'],
@@ -9317,9 +9344,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // Customer required: no / remind (start value: blank or missing) / yes
   let SETTINGS = {};
   const SETTING_VALUES = { 'undo seconds': '*', 'ai model': ['gemini-2.5-flash', 'gemini-3.5-flash'], 'history default view': '*', 'source tag pattern': '*', 'gear text step': '*', 'gear width step': '*', 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
-    'script url': '*', 'save chip': '*', 'tech name': '*', 'location at save': ['only when i used gps on the call', 'silent read at save if i did not use gps', 'off'], 'reveal chip': '*', 'template owner': '*', 'sign-in required for writes': ['yes', 'no'], 'message line': ['top', 'off'], 'message lines': ['1', '2', '3'], 'animations': ['follow phone', 'always', 'never'], 'animation speed': '*', 'logo': '*', 'accent color': '*', 'theme': ['phone', 'dark', 'light'], 'header height': '*',
+    'script url': '*', 'save chip': '*', 'tech name': '*', 'location at save': ['only when i used gps on the call', 'silent read at save if i did not use gps', 'off'], 'reveal chip': '*', 'template owner': '*', 'sign-in required for writes': ['yes', 'no'], 'message line': ['top', 'off'], 'message lines': ['1', '2', '3'], 'animations': ['follow phone', 'always', 'never'], 'animation speed': '*', 'logo': '*', 'accent color': '*', 'theme': ['phone', 'dark', 'light'], 'header height': '*', 'our company': '*', 'company words': '*',
     'section gear': ['on', 'off'], 'placeholder lightness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'placeholder boldness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'system label': '*', 'compare equipment columns': '*', 'area temp compare tolerance': '*', 'report bullet': '*', 'report section style': ['upper', 'as typed'], 'report empty text': '*', 'capacitor in range word': '*', 'capacitor default method': ['live', 'under load', 'bench', 'bench test'], 'capacitor default tolerance': '*', 'capacitor tolerances': '*', 'capacitor report details': ['yes', 'no'], 'filter default size': '*', 'filter widths': '*', 'filter thicknesses': '*', 'outdoor types': '*', 'indoor 1 types': '*', 'indoor 2 types': '*',   /* 0.56.0 (no. 202 H3, H5, H9, H10) */ 'find card main': '*', 'find card lines': '*', 'history card lines': '*' };   // 0.51.0 (no. 195 stage 3, PARTS G, I, K)   // 0.47.0 (no. 192, CARRY 45 (2)): Reveal chip   // 0.38.0 (C7e): Location at save   // '*' = free text, kept as typed (C7b, 0.25.0)   // Debug boxes: 0.22.4; Report format: 0.24.0 (C7a)
-  const SETTING_START = { 'undo seconds': '30', 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '', 'message line': 'top', 'message lines': '2', 'animations': 'follow phone', 'animation speed': '1', 'logo': '', 'accent color': '', 'theme': 'phone', 'header height': '100' };
+  const SETTING_START = { 'undo seconds': '30', 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '', 'message line': 'top', 'message lines': '2', 'animations': 'follow phone', 'animation speed': '1', 'logo': '', 'accent color': '', 'theme': 'phone', 'header height': '100', 'our company': "Platt's AC", 'company words': '' };
   // 0.56.0 (no. 202 H9, H10, H5): checks for the free-text settings (a bad value = a footer note + the built-in value)
   const numList = t => String(t).split(',').map(x => x.trim()).filter(Boolean);
   const SETTING_CHECK = {
@@ -9629,6 +9656,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const words = t => String(t || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
   const short = w => ABBR[w] || w;
   const digits = t => String(t || '').replace(/\D/g, '');
+  let ALIASES = [];   // 0.74.0 (no. 236): the Aliases tab (Kind | Short | Long): city words for work-order reads
+  const parseAliases = rows => (rows || []).map(r => ({ kind: String(r['Kind'] || '').trim().toLowerCase(), short: String(r['Short'] || '').trim(), long: String(r['Long'] || '').trim() })).filter(x => x.kind && x.short && x.long);
   let SITES = null;   // round C1a: the Sites tab (null = no tab: the built-in HOUSES)
   let houseFields = null;   // 0.13.1 (R6): the house-Scope Fields [{ id, find }] of the layout that won (null = old tabs)
   const phoneSites = () => { const a = lsGet(K.sites, []); return Array.isArray(a) ? a.filter(x => x && (x.name || x.address)) : []; };
@@ -10686,7 +10715,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const shortName = F => String(F.card || F.short || F.name || F.visitsCol).replace(/\s*\(.*\)\s*$/, '');   // 0.53.0 (PART J): Fields 'Card label' first (SH / SC / SUC)
   // 0.54.0 (no. 202 A, Task 0.53 R1): a History card column is checked against the Visits HEADER, not one row (the script leaves blank cells
   // out of a row): the fixed Visits columns + every Fields 'Visits column' / Name + the ratings + any column seen on a loaded visit.
-  const VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email'];
+  const VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras'];
   const visitsHas = k => { const n = String(k).trim().toLowerCase(), eq = x => String(x || '').trim().toLowerCase() === n; if (VISITS_FIXED.some(eq) || /^rated |^target |cap rated$|^max /i.test(k)) return true;
     if (FCTL.some(F => eq(F.visitsCol) || eq(F.name))) return true; const c = histCache(); return Object.keys(c.rows || {}).some(id => Object.keys(c.rows[id] || {}).some(eq)) || !!(histNet.rows || []).some(r => Object.keys(r).some(eq)); };
   const lateNote = t => { if (notes.indexOf(t) >= 0) return; notes.push(t); try { paintNotes(); } catch (e) {} };   // 0.53.0 (R7): a note found while drawing
@@ -10739,7 +10768,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     return why + (rows.length ? ' Saved on this phone, as of ' + as + '.' : ' Nothing saved on this phone for this place yet.');
   }
   function histOneRow() { return histRows().find(r => hg(r, 'Visit Id') === hist.vid) || (histCache().rows[hist.vid] || null); }
-  const HIST_JOB = ['Date', 'Time', 'Tech', 'Call type', 'Template', 'System label', 'Status', 'Follow-up', 'Area temp'], HIST_SKIP = ['Visit Id', 'Call token', 'Place Id', 'System Id', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Merged into', 'Revision of', 'Team tag', '_legacy', '_mine', '_cached', 'Tech email'];
+  const HIST_JOB = ['Date', 'Time', 'Tech', 'Call type', 'Template', 'System label', 'Status', 'Follow-up', 'Area temp'], HIST_SKIP = ['Visit Id', 'Call token', 'Place Id', 'System Id', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Scan extras', 'Merged into', 'Revision of', 'Team tag', '_legacy', '_mine', '_cached', 'Tech email'];
   const HIST_PLACE = ['Customer Name', 'Address', 'Phone', 'Phone 1 name', 'Phone 2', 'Phone 2 name', 'Phone 3', 'Phone 3 name', 'Phone 4', 'Phone 4 name', 'Email', 'Email 1 name', 'Email 2', 'Email 2 name', 'Email 3', 'Email 3 name', 'Access codes', 'Site notes', 'Site', 'Building', 'System', 'Unit'];
   function histReport(r) {   // the text the customer got; an older visit: rebuilt from its saved values with the sheet's In report lines
     const t = hg(r, 'Report text'); if (t) return { text: t, rebuilt: false };
@@ -10888,10 +10917,53 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // 0.61.1 (no. 217 B, F): a label that goes to ONE unit's Field: the unit whose Model / Serial came just before it on the same read (else the
   // read's first unit, else Outdoor). The per-unit names (Condenser Mfg date, Air handler Product no. ...) are sent too and win.
   const SCAN_GEN = [['Manufactured date', 'mfg', F => /mfg|manufact/i.test(F.name || '')], ['Product No.', 'pn', F => /product\s*(no|number)/i.test(F.name || '')], ['MCA', 'mca', F => /(^|\s)mca$/i.test(String(F.name || '').trim()) && !/heat\s*kit/i.test(F.name || '')]];
-  const SCAN_KINDS = { tag: 'This is an equipment data tag or nameplate: model, serial, RLA, FLA, capacitor, refrigerant, charge.', joblink: 'This is a screenshot of the Fieldpiece Job Link app: capacitor under load, refrigerant side, air side (dry bulb, wet bulb), electrical or refrigerant diagnostics.', other: '' };
+  const SCAN_KINDS = { tag: 'This is an equipment data tag or nameplate: model, serial, RLA, FLA, capacitor, refrigerant, charge.', joblink: 'This is a screenshot of the Fieldpiece Job Link app: capacitor under load, refrigerant side, air side (dry bulb, wet bulb), electrical or refrigerant diagnostics.',
+    wo: 'This is a screenshot of a service work order: customer, address, contacts, problem code, site note, equipment.', daylist: 'This is a screenshot of a day list or a customer list: one card per customer.', other: '' };   // 0.74.0 (no. 236): wo, daylist
+  // 0.74.0 (no. 236 S1, Task no. 230 W1-W7): a WORK ORDER read. The door adds the work-order rules (kind 'wo'); the page then cleans the lines
+  // (testable, Q3): 'Last, First' -> 'First Last' (a comma and no company word), '-Main' / '-101' after the name -> the unit, a condo unit in
+  // the address, the same 10 digits twice = one phone (renumbered with their names), a broken email joined, city words from the Aliases tab,
+  // the problem code -> a Call type (Call types Aliases), our own company (Settings 'Our company') never the customer, [covered] unticked.
+  const WO_LABELS = ['Problem code', 'Scheduled', 'WO number', 'Agreement', 'Model year', 'Equipment ID', 'Location', 'Brand'];
+  const CO_WORDS = ['llc', 'inc', 'realty', 'development', 'drilling', 'stays', 'built', 'office', 'corp', 'corporation', 'company', 'co', 'hoa', 'condo', 'condominium', 'association', 'management', 'properties', 'property', 'homes', 'builders', 'group', 'trust', 'church', 'school', 'llp', 'ltd'];
+  const ownCo = () => String(SETTINGS['our company'] || "Platt's AC").split(',').map(x => scanNorm(x).replace(/\s/g, '')).filter(Boolean);
+  const isOwnCo = v => { const k = scanNorm(v).replace(/\s/g, ''); return !!k && ownCo().some(o => k.indexOf(o) >= 0 || (o.length > 4 && k.indexOf(o.replace(/s$/, '')) === 0)); };
+  const isCompany = v => { const extra = String(SETTINGS['company words'] || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean), w = words(v);
+    return w.some(x => CO_WORDS.indexOf(x) >= 0 || extra.indexOf(x) >= 0) || /-\s*office\b/i.test(v); };
+  function woName(v) {   // -> { name, unit }
+    let t = String(v || '').trim(), unit = ''; const suf = /\s*-\s*(main|[a-z]?\d+[a-z]?)\s*$/i.exec(t); if (suf) { if (!/^main$/i.test(suf[1])) unit = suf[1]; t = t.slice(0, suf.index).trim(); }
+    if (t.indexOf(',') > 0 && !isCompany(t)) { const i = t.indexOf(','), last = t.slice(0, i).trim(), first = t.slice(i + 1).trim(); if (last && first && !/,/.test(first)) t = first + ' ' + last; }
+    return { name: t.replace(/\s+/g, ' '), unit }; }
+  function woCity(a) { const al = (ALIASES || []).filter(x => x.kind === 'city'); if (!al.length) return a; const i = String(a).indexOf(','); if (i < 0) return a;
+    let rest = a.slice(i); al.forEach(x => { rest = rest.replace(new RegExp('(^|[,\\s])' + x.short.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=$|[,\\s])', 'gi'), (m, p1) => p1 + x.long); }); return a.slice(0, i) + rest; }
+  const woUnitOf = a => { const m = /(?:#|\b(?:unit|apt|apartment|ste|suite)\b\.?)\s*([a-z0-9-]+)/i.exec(String(a || '').split(',')[0]); return m ? m[1] : ''; };
+  const fieldByCol = (tab, col) => (FCTL || []).find(F => F.saveTab === tab && (F.saveCols || []).indexOf(col) >= 0) || null;
+  function ctOf(v) { const k = scanNorm(String(v || '').replace(/\(\s*\d+:\d+\s*\)/g, '')); if (!k) return null;
+    return (CALL_TYPES || []).filter(t => t.active).find(t => scanNorm(t.type) === k || (t.aliases || []).some(a => scanNorm(a) === k)) || (CALL_TYPES || []).filter(t => t.active).find(t => (t.aliases || []).concat([t.type]).some(a => { const n = scanNorm(a); return n && (k.indexOf(n) >= 0 && n.length > 3); })) || null; }
+  function woFix(rows, read) {   // before the ticks: the same row objects, cleaned / renumbered
+    const idOf = (tab, col) => { const F = fieldByCol(tab, col); return F ? F.id : ''; }, isF = (r, id) => id && r.t && r.t.k === 'f' && r.t.id === id;
+    const cust = idOf('Places', 'Customer'), addr = idOf('Places', 'Address'), unitF = (FCTL || []).find(F => /^unit$/i.test(F.name || '')), out = [];
+    let unitFromName = '';
+    rows.forEach(r => { if (typeof r.val === 'string' && /\[covered\]\s*$/i.test(r.val)) { r.val = r.val.replace(/\s*\[covered\]\s*$/i, ''); r.covered = true; } });
+    rows.forEach(r => { if (isF(r, cust)) { if (isOwnCo(r.val)) { r.own = true; r.t = null; return; } const n = woName(r.val); r.val = n.name; if (n.unit) unitFromName = n.unit; } });
+    rows.forEach(r => { if (!isF(r, addr)) return; let a = woCity(String(r.val)); if (unitFromName && !woUnitOf(a)) a = a.replace(/^([^,]+)/, '$1 #' + unitFromName); r.val = a; const u = woUnitOf(a);
+      if (u && unitF && !rows.some(x => x.t && x.t.k === 'f' && x.t.id === unitF.id)) out.push({ read: r.read, lab: 'Unit', val: u, t: { k: 'f', id: unitF.id } }); });
+    // phones and emails: the pairs in their order, the same number / a broken email once, then renumbered onto Phone 1-4 / Email 1-3
+    const pairs = (kind, max) => { const num = [], nam = []; for (let n = 1; n <= max; n++) { num.push(idOf('Places', kind + ' ' + n)); nam.push(idOf('Places', kind + ' ' + n + ' name')); }
+      const list = []; rows.forEach(r => { const i = num.findIndex(id => isF(r, id)); if (i >= 0) (list[i] = list[i] || { n: i })._r = r; const j = nam.findIndex(id => isF(r, id)); if (j >= 0) (list[j] = list[j] || { n: j })._nm = r; });
+      return { num, nam, list: list.filter(Boolean).sort((a, b) => a.n - b.n) }; };
+    const P = pairs('Phone', 4), seen = {}, keepP = []; P.list.forEach(x => { const d = String(x._r ? x._r.val : '').replace(/\D/g, '').slice(-10); if (x._r && d.length >= 7 && seen[d]) { const k = seen[d]; if (x._nm && !k._nm) k._nm = x._nm; return; } if (x._r && d.length >= 7) seen[d] = x; keepP.push(x); });
+    const E = pairs('Email', 3), keepE = []; E.list.forEach((x, i) => { if (!x._r) { keepE.push(x); return; } const v = String(x._r.val).trim(), nx = E.list[i + 1];
+      if (!/@[^@\s]+\.[a-z]{2,}$/i.test(v) && /@/.test(v) && nx && nx._r && !/@/.test(nx._r.val)) { x._r.val = v + String(nx._r.val).trim(); nx._gone = true; if (nx._nm && !x._nm) x._nm = nx._nm; } if (!x._gone) keepE.push(x); });
+    const drop = new Set(); P.list.concat(E.list).forEach(x => { if (x._r) drop.add(x._r); if (x._nm) drop.add(x._nm); });
+    const re = (keep, D, lab) => keep.forEach((x, i) => { if (x._gone) return; if (x._r && D.num[i]) { x._r.t = { k: 'f', id: D.num[i] }; x._r.lab = i ? lab + ' ' + (i + 1) : lab; drop.delete(x._r); }
+      if (x._nm && D.nam[i]) { x._nm.t = { k: 'f', id: D.nam[i] }; x._nm.lab = lab + ' ' + (i + 1) + ' name'; drop.delete(x._nm); } });
+    re(keepP.filter(x => !x._gone), P, 'Phone'); re(keepE.filter(x => !x._gone), E, 'Email');
+    const kept = rows.filter(r => !drop.has(r)).concat(out);
+    kept.forEach(r => { if (scanNorm(r.lab) === 'problem code') { const ct = ctOf(r.val); r.src = r.val; if (ct) { r.lab = 'Call type'; r.val = ct.type; r.t = { k: 'ct', type: ct.type, label: 'Call type' }; } } });
+    return kept; }
   const scanNorm = t => String(t == null ? '' : t).toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
   const capFieldOf = () => { let id = ''; try { eachCell(engineState, p => { if (!id && p.proofField && edOf(p) === 'capacitor') id = p.proofField.id; }); } catch (e) {} return id ? (FCTL || []).find(F => F.id === id) || { id, name: 'Capacitor test', unit: '' } : null; };
-  function scanVocab() {   // label -> target: { k: 'f', id } | { k: 'r', c, Fid } | { k: 'cap', w } | { k: 'gen', g }
+  function scanVocab(kind) {   // label -> target: { k: 'f', id } | { k: 'r', c, Fid } | { k: 'cap', w } | { k: 'gen', g }
     const map = {}, labels = [], add = (l, t, show) => { const k = scanNorm(l); if (!k || k in map) return; map[k] = Object.assign({ label: l }, t); if (show) labels.push(l); };
     const skip = F => F.kind === 'calculated' || F.kind === 'readonly' || /^report text$/i.test(F.visitsCol || '');
     // the capacitor-test, rating and unit names first (they win over a Field of the same name, e.g. 'Capacitor volts', 'Max fuse')
@@ -10899,6 +10971,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     SCAN_RATES.forEach(([l, c]) => { const F = (FCTL || []).find(x => x.prefill === 'spec' && (x.saveCols || []).indexOf(c) >= 0); if (!F) return; add(l, { k: 'r', c, Fid: F.id }, true); if (RATING_HEAD[c]) add(RATING_HEAD[c], { k: 'r', c, Fid: F.id }, false); });
     SCAN_GEN.forEach(([l, g, is]) => { if (g === 'pn' || (FCTL || []).some(F => F.equip && is(F))) add(l, { k: 'gen', g }, true); });   // B: 'Product No.' always (its own line, even with no box)
     (FCTL || []).forEach(F => { if (skip(F)) return; add(F.name, { k: 'f', id: F.id }, true); [F.short].concat(String(F.aliases || '').split(/[,;]/)).forEach(a => { a = String(a || '').trim(); if (a) add(a, { k: 'f', id: F.id }, true); }); });
+    if (kind === 'wo') WO_LABELS.forEach(l => { if (!(scanNorm(l) in map)) { labels.push(l); } });   // 0.74.0: no box = kept in Scan extras (Problem code -> the Call type)
     return { map, labels }; }
   const scanFieldOf = id => (FCTL || []).find(F => F.id === id) || null;
   const scanNum = v => { const m = /^\s*(-?\d+(?:[.,]\d+)?)\s*[a-z°%µ/ ]*$/i.exec(String(v)); return m ? m[1].replace(',', '.') : null; };
@@ -10936,15 +11009,19 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       const r0 = String(cap.rated || ''), dual = /^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/.exec(r0), rn = Number(scanNum(r0) || (dual ? dual[1] : ''));
       if (!side) side = dual ? 'HERM' : rn && rn < 15 ? 'FAN' : 'HERM';
       rows.push({ read: read.id, lab: 'Capacitor test', cap: { rated: r0, var: cap.var || '', volts: cap.volts || '', amps: cap.amps || '', side, dual: dual ? [dual[1], dual[2]] : null }, guessed, t: CF ? { k: 'cap', id: CF.id, label: CF.name } : null }); }
+    if (read.kind === 'wo') { const k = woFix(rows, read); rows.length = 0; k.forEach(x => rows.push(x)); }   // 0.74.0
     rows.forEach(r => { r.on = !!r.t; r.why = ''; r.sys = scanCur();
+      if (r.own) { r.on = false; r.why = 'own'; return; }
       if (!r.t) { r.why = 'nobox'; return; }
+      if (r.t.k === 'ct') { if (callView.callType && scanNorm(callView.callType) === scanNorm(r.t.type)) { r.on = false; r.why = 'same'; } if (r.covered) { r.on = false; r.why = 'covered'; } return; }
       // a value from the FILE (pre-filled, not typed or brought in) stays ticked: the new one is shown against it ('file: ...') and the
       // different-from-file card still asks on save; a typed / brought-in value starts unticked ('was ...')
       if (r.t.k === 'f') { const F = scanFieldOf(r.t.id); const num = F && F.unit ? scanNum(r.val) : null; if (num != null) r.val = num; r.val = scanListVal(F, r.val); const cur = String(call[r.t.id] == null ? '' : call[r.t.id]).trim(), fv = String(((f && f.values) || {})[r.t.id] == null ? '' : f.values[r.t.id]).trim(); r.cur = cur;
         if (cur && cmpTrim(cur) === cmpTrim(r.val)) { r.on = false; r.why = 'same'; } else if (cur && cmpTrim(cur) === cmpTrim(fv) && !srcOf(r.t.id)) { r.why = 'file'; } else if (cur) { r.on = false; r.why = 'was'; } }
       else if (r.t.k === 'r') { const n = scanNum(r.val); if (n != null && !/filter/i.test(r.t.c)) r.val = n; const cols = (((f && f.spec) || {})[r.t.Fid] || {}).cols || {}, cur = cols[r.t.c] == null ? '' : String(cols[r.t.c]).trim(), brought = !!(call.__from || {})[scanCur() + ':' + r.t.Fid + '#' + r.t.c]; r.cur = cur;
         if (!f) { r.on = false; r.why = 'noplace'; } else if (cur && cmpTrim(cur) === cmpTrim(r.val)) { r.on = false; r.why = 'same'; } else if (cur && !brought) { r.why = 'file'; } else if (cur) { r.on = false; r.why = 'was'; } }
-      else if (r.t.k === 'cap') { const cur = String(call[r.t.id] == null ? '' : call[r.t.id]).trim(); r.cur = cur; if (cur) { r.on = false; r.why = 'was'; } else if (r.guessed) { r.on = false; r.why = 'guess'; } } });
+      else if (r.t.k === 'cap') { const cur = String(call[r.t.id] == null ? '' : call[r.t.id]).trim(); r.cur = cur; if (cur) { r.on = false; r.why = 'was'; } else if (r.guessed) { r.on = false; r.why = 'guess'; } }
+      if (r.covered) { r.on = false; r.why = 'covered'; } });   // 0.74.0: under the status pill: you check it
     return rows; }
   // 0.61.1 (no. 217 C, Task R4): a ticked row that CHANGES a unit's Model (or Serial) from the file: that unit's ratings on file that this scan
   // did not read are offered for clearing ('from the old unit (AH-24B)'); Model changed = ticked (clear), Serial only = unticked (keep).
@@ -10971,13 +11048,13 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       const v = String(call[F.id] == null ? '' : call[F.id]).trim(), fv = String(((f.values || {})[F.id]) == null ? '' : f.values[F.id]).trim(); if (!v || cmpTrim(v) !== cmpTrim(fv) || srcOf(F.id)) return;
       const key = 'v:' + F.id; out.push({ key, Fid: F.id, col: '', box: true, name: F.name, v, slot: F.equip, old: u.old, on: key in S0.oldPick ? !!S0.oldPick[key] : u.model, unit: unitText(F.unit || '').trim() }); });
     return out; }
-  const scanTarget = r => !r.t ? T('scan.nobox') : r.t.k === 'r' ? ((scanFieldOf(r.t.Fid) || {}).name || r.t.Fid) + ' · ' + (RATING_HEAD[r.t.c] || r.t.c) : r.t.k === 'cap' ? (r.t.label || 'Capacitor test') : ((scanFieldOf(r.t.id) || {}).name || r.t.id);
+  const scanTarget = r => !r.t ? T('scan.nobox') : r.t.k === 'ct' ? 'Call type' + (r.src ? ' (' + String(r.src).replace(/\s*\(\s*\d+:\d+\s*\)/g, '') + ')' : '') : r.t.k === 'r' ? ((scanFieldOf(r.t.Fid) || {}).name || r.t.Fid) + ' · ' + (RATING_HEAD[r.t.c] || r.t.c) : r.t.k === 'cap' ? (r.t.label || 'Capacitor test') : ((scanFieldOf(r.t.id) || {}).name || r.t.id);
   // R9 (Task no. 215): a dual 35/5 shows the side's own rated µF
   const scanCapText = c => [c.rated && ((c.dual ? (c.side === 'FAN' ? c.dual[1] : c.dual[0]) + ' µF rated (' + c.rated + ')' : c.rated + ' µF rated')), c.var && (c.var + ' %'), c.volts && (c.volts + ' V'), c.amps && (c.amps + ' A')].filter(Boolean).join(', ');
   function scanSys() { return sysShow(sysLabelNow()); }
   function closeScan() { const e = document.getElementById('proof-scan'); if (e) e.remove(); try { undoChip(); } catch (x) {} }   // 0.61.1 (E): the x keeps the review (and a read still running)
   function scanDiscard() { const S0 = scanS; if (!S0) return; S0.gen++; (S0.ctrls || []).forEach(c => { try { c.abort(); } catch (e) {} }); S0.ctrls = []; if (S0.rec) { S0.recCancel = true; try { S0.rec.stop(); } catch (e) {} }
-    S0.busy = 0; S0.rows = []; S0.reads = []; S0.oldPick = {}; S0.status = ''; S0.pend = null; S0.errs = []; S0.sys = ''; scanKeep(); }
+    S0.busy = 0; S0.rows = []; S0.reads = []; S0.oldPick = {}; S0.status = ''; S0.pend = null; S0.errs = []; S0.sys = ''; S0.match = null; scanKeep(); }
   const scanBusy = () => !!(scanS && (scanS.busy > 0 || scanS.rec));
   function openScan() { closeScan(); try { blurNow(); closeCard(); closeFMenu(); } catch (e) {}
     scanState();
@@ -11000,9 +11077,11 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         (R.length && !other ? '<div class="ps-list">' + R.map((r, i) => '<div class="ps-row' + (r.on ? ' on' : '') + (r.t ? '' : ' nobox') + '" data-i="' + i + '"><button type="button" class="ps-tick" role="checkbox" aria-checked="' + r.on + '" data-tick="' + i + '"' + (r.t ? '' : ' disabled') + '>' + (r.on ? '✓' : '') + '</button>' +
           '<div class="ps-mid"><div class="ps-lab">' + esc(r.lab) + '</div>' + (r.cap ? '<div class="ps-val">' + esc(scanCapText(r.cap)) + '</div><div class="ps-sides">' + ['HERM', 'FAN', 'IDF'].map(sd => '<button type="button" data-side="' + i + ':' + sd + '"' + (r.cap.side === sd ? ' class="on"' : '') + '>' + sd + '</button>').join('') + '</div>'
             : '<input class="ps-val" data-val="' + i + '" value="' + esc(r.val) + '" aria-label="' + esc(r.lab) + '">') +
-          '<div class="ps-to">→ ' + esc(scanTarget(r)) + (r.why === 'was' ? ' <span class="ps-was">(' + esc(T('scan.was', { v: r.cur })) + ')</span>' : r.why === 'file' ? ' <span class="ps-was">(' + esc(T('scan.file', { v: r.cur })) + ')</span>' : r.why === 'same' ? ' <span class="ps-was">(' + esc(T('scan.same')) + ')</span>' : r.why === 'guess' ? ' <span class="ps-was">(' + esc(T('scan.guess')) + ')</span>' : r.why === 'noplace' ? ' <span class="ps-was">(' + esc(T('use.noplace')) + ')</span>' : '') + '</div></div></div>').join('') +
+          '<div class="ps-to">→ ' + esc(scanTarget(r)) + (r.why === 'covered' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.covered')) + ')</span>' : r.why === 'own' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.own')) + ')</span>' : '') + (r.why === 'was' ? ' <span class="ps-was">(' + esc(T('scan.was', { v: r.cur })) + ')</span>' : r.why === 'file' ? ' <span class="ps-was">(' + esc(T('scan.file', { v: r.cur })) + ')</span>' : r.why === 'same' ? ' <span class="ps-was">(' + esc(T('scan.same')) + ')</span>' : r.why === 'guess' ? ' <span class="ps-was">(' + esc(T('scan.guess')) + ')</span>' : r.why === 'noplace' ? ' <span class="ps-was">(' + esc(T('use.noplace')) + ')</span>' : '') + '</div></div></div>').join('') +
           (O.length ? '<div class="ps-oldhead">' + esc(T('scan.oldunit', { model: O[0].old || '?' })) + '</div>' + O.map(o => '<div class="ps-row ps-old' + (o.on ? ' on' : '') + '"><button type="button" class="ps-tick" role="checkbox" aria-checked="' + o.on + '" data-old="' + esc(o.key) + '">' + (o.on ? '✓' : '') + '</button>' +
             '<div class="ps-mid"><div class="ps-val">' + esc((o.box ? o.name : (RATING_HEAD[o.col] || o.col)) + ' ' + o.v + (o.unit && /^-?[\d.]+$/.test(o.v) ? ' ' + o.unit : '')) + '</div><div class="ps-to">' + esc(o.on ? T('scan.clear') : T('scan.keep')) + '</div></div></div>').join('') : '') + '</div>' : '') +
+        (scanS.match && !R.length ? woMatchHtml(scanS.match) : '') +   // 0.74.0
+        (reads.length ? '<div class="ps-btns ps-copyrow"><button type="button" data-s="copyread">' + esc(T('scan.copy')) + '</button></div>' : '') +
         '<div class="ps-foot">' + (undoOn ? '<button type="button" data-s="undo">' + esc(T('scan.undo')) + '</button>' : '') + '<button type="button" data-s="cancel">' + esc(R.length || busy ? T('scan.cancel') : T('scan.close')) + '</button>' +
         (R.length && !other ? '<button type="button" data-s="fill" class="ps-primary"' + (n ? '' : ' disabled') + '>' + esc(T('scan.fill', { n })) + '</button>' : '') + '</div>';
       el.appendChild(inp(true)); el.appendChild(inp(false));
@@ -11027,7 +11106,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (a === 'speak') { scanSpeak(kind); return; }
       if (a === 'retry') { scanRetry(); return; }
       if (a === 'fill') { scanFill(); paint(); return; }
-      if (a === 'undo') { scanUndo(); paint(); return; } });
+      if (a === 'undo') { scanUndo(); paint(); return; }
+      if (a === 'copyread') { const t = scanS.reads.map(x => '[' + (x.at || '') + ' ' + (x.kind || '') + ' ' + (x.mode || '') + ']\n' + String(x.text || '')).join('\n\n'); copyText(t).then(ok => say(ok ? T('scan.copied') : 'Copy failed', ok ? 'done' : 'warn', 4000)); return; } });
+    el.addEventListener('click', e => { const b = e.target.closest('[data-wo]'); if (!b || !scanS.match) return; e.stopPropagation(); if (b.dataset.wo === 'find') woGoFind(scanS.match, Number(b.dataset.woi)); else woNewPlace(scanS.match); }, true);
     document.body.appendChild(el); paint(); }
   window.EngineActions['proof-scan'] = () => openScan();
   // 0.61.1 (E): a new read only for the review's own system (or when there is no review yet); one read at a time
@@ -11038,9 +11119,11 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function scanRecheck() { let ch = 0; scanS.rows.forEach(r => { if (!r.t) return; const f0 = call.__file || {}; const cur = r.t.k === 'r' ? String(((((f0.spec || {})[r.t.Fid] || {}).cols || {})[r.t.c]) == null ? '' : f0.spec[r.t.Fid].cols[r.t.c]).trim() : String(call[r.t.id] == null ? '' : call[r.t.id]).trim();   /* 0.64.1 (Task no. 221 R4): ratings + the capacitor too */ if (cur === String(r.cur == null ? '' : r.cur)) return;
       r.cur = cur; ch++; if (!cur) { r.why = r.guessed ? 'guess' : ''; r.on = !r.guessed; } else if (r.t.k !== 'cap' && cmpTrim(cur) === cmpTrim(r.val)) { r.why = 'same'; r.on = false; } else { r.why = 'was'; r.on = false; } }); if (ch) scanKeep(); }
   function scanRebuild() { const V = scanVocab(); let n = 0; scanS.reads.forEach(rd => { if (!rd.stale) return; rd.stale = false; const rows = scanRows(rd.text, rd, V); scanS.rows = scanS.rows.concat(rows); n += rows.length; }); if (n) scanKeep(); return n; }
-  function scanAdd(text, meta) { const S0 = scanState(), read = Object.assign({ id: meta.readId || ('R' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)), at: hhmm(), text: String(text || '').slice(0, 4000), sys: S0.sys || scanCur() }, meta); delete read.readId;
+  function scanAdd(text, meta) { if (meta && meta.kind === 'daylist') return dayAdd(text, meta);   // 0.75.0: a day list goes to the Check screen, never into the call's boxes
+    const S0 = scanState(), read = Object.assign({ id: meta.readId || ('R' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)), at: hhmm(), text: String(text || '').slice(0, 4000), sys: S0.sys || scanCur() }, meta); delete read.readId;
     if (!S0.sys) S0.sys = read.sys; S0.lastRead = Date.now();   // 0.64.1 (R4): the 18 h count from the LAST read
     S0.reads.push(read); let n;
+    try { const xt = String(text || '').trim(); if (xt) { call.__extras = (call.__extras || []).concat([{ at: (d => d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + ' ' + hhmm(d))(new Date()), kind: read.kind || '', mode: read.mode || '', text: xt.slice(0, 4000) }]).slice(-20); } } catch (e) {}   // 0.74.0: Scan extras (the whole read, kept on the visit)
     if (S0.sys !== scanCur()) { read.stale = true; n = String(text || '').split(/\n/).filter(x => /:\s*\S/.test(x)).length; S0.status = T('scan.wrongsys', { sys: scanSysOf(S0.sys) }); }   // built when the tech is back on that system
     else { const rows = scanRows(text, read, scanVocab()); S0.rows = S0.rows.concat(rows); n = rows.length; const all = S0.rows.length; S0.status = n ? T(all === 1 ? 'scan.read1' : 'scan.read', { n: all }) : all ? T('scan.more0', { n: all }) : T('scan.nothing'); }   // 0.65.0 (tester no. 222 N7): the count of the WHOLE review
     scanKeep(); if (!document.getElementById('proof-scan') && n) say(T('scan.waiting', { n }), 'done', 8000);
@@ -11051,8 +11134,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function scanAi(mode, extra, kind, meta, again) {
     const S0 = scanState(), url = scriptUrl(); if (!url || (typeof navigator !== 'undefined' && navigator.onLine === false)) { S0.status = T('scan.offline'); S0.paint && S0.paint(); return Promise.resolve(false); }
     if (needSign() && !signedIn()) { S0.status = T('auth.first'); S0.paint && S0.paint(); return Promise.resolve(false); }   // 0.68.0
-    const V = scanVocab(), hint = kind === 'other' ? String(S0.hint || '').trim() : SCAN_KINDS[kind] || '', readId = (again && again.readId) || ('R' + Date.now().toString(36) + Math.random().toString(36).slice(2, 9)), gen = S0.gen;
-    const body = JSON.stringify(Object.assign(authB(), { op: 'ai', mode, labels: V.labels, hint, model: setOf('ai model'), tech: techName(), readId }, extra));
+    const V = scanVocab(kind), hint = kind === 'other' ? String(S0.hint || '').trim() : SCAN_KINDS[kind] || '', readId = (again && again.readId) || ('R' + Date.now().toString(36) + Math.random().toString(36).slice(2, 9)), gen = S0.gen;
+    const body = JSON.stringify(Object.assign(authB(), { op: 'ai', mode, labels: V.labels, hint, kind: kind === 'wo' || kind === 'daylist' ? kind : '', model: setOf('ai model'), tech: techName(), readId }, extra));
     S0.pend = null; S0.busy++; S0.paint && S0.paint();
     const go = () => { const ac = typeof AbortController !== 'undefined' ? new AbortController() : null; if (ac) S0.ctrls.push(ac); let tm = null;
       const p = fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, signal: ac ? ac.signal : undefined }).then(a => a.json()).then(j => { try { authRefused(j); roleRefused(j); } catch (e) {} return j; });
@@ -11063,7 +11146,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (S0.gen !== gen || S0.callRef !== call) return false;   // E: cancelled / another call: the late answer is dropped
       if (d && !d.ok && d.busy) { S0.pend = { mode, extra, kind, meta, readId }; S0.status = d.error || T('scan.noanswer'); return false; }
       if (!d || !d.ok) { S0.status = (d && d.error) || T('scan.nothing'); return false; }
-      scanAdd(d.text, Object.assign({ model: d.model, readId }, meta)); return true; },
+      scanAdd(d.text, Object.assign({ model: d.model, readId, kind }, meta)); return true; },
       e => { if (S0.gen !== gen || S0.callRef !== call) return false; S0.pend = { mode, extra, kind, meta, readId }; S0.status = T('scan.noanswer'); return false; })
       .then(x => { S0.busy = Math.max(0, S0.busy - 1); S0.paint && S0.paint(); return x; }); }
   function scanRetry() { const S0 = scanState(), p = S0.pend; if (!p || scanBusy()) return; scanAi(p.mode, p.extra, p.kind, p.meta, { readId: p.readId }); }
@@ -11092,8 +11175,10 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const S0 = scanState(); if (S0.sys && S0.sys !== scanCur()) { S0.status = T('scan.wrongsys', { sys: scanSysOf(S0.sys) }); say(S0.status, 'warn', 5000); return; }   // E: never into another system
     const R = S0.rows.filter(r => r.on && r.t), O = scanOld().filter(o => o.on); if (!R.length && !O.length) return; const sk = scanCur(), f = call.__file;
     const snap = { callRef: call, sys: sk, call: {}, src: JSON.parse(JSON.stringify(call.__src || {})), from: JSON.parse(JSON.stringify(call.__from || {})), spec: f ? JSON.parse(JSON.stringify(f.spec || {})) : null, cap: JSON.parse(JSON.stringify(call.__cap || {})), until: Date.now() + undoMs() };
-    call.__from = call.__from || {}; let n = 0;
+    call.__from = call.__from || {}; let n = 0, ctPick = null; snap.ct = callView.callType || '';
+    const woAddr = S0.reads.some(x => x.kind === 'wo') ? woQuery(R) : null;   // 0.74.0: the place match after Fill
     R.forEach(r => { const rd = S0.reads.find(x => x.id === r.read) || {}, tag = T('scan.tag.' + (rd.mode || 'photo'), { time: rd.at || hhmm() });
+      if (r.t.k === 'ct') { ctPick = r.t.type; n++; return; }   // 0.74.0: the call type from the problem code
       if (r.t.k === 'f') { const id = r.t.id, v = String(r.val).trim(); if (!v) return; if (!(id in snap.call)) snap.call[id] = call[id]; call[id] = v; setSrc(id, 'history'); call.__from[sk + ':' + id] = { text: tag, v, scan: rd.mode || 'photo' }; try { refreshDiff(id); } catch (e) {} n++; return; }
       if (r.t.k === 'r') { const F = scanFieldOf(r.t.Fid); if (!f || !F) return; f.spec = f.spec || {}; const cols = Object.assign({}, ((f.spec[F.id] || {}).cols) || {}); cols[r.t.c] = String(r.val).trim(); const col = F.saveCols.find(k => cols[k]) || r.t.c;
         f.spec[F.id] = { cols, v: cols[col], word: /^target/i.test(col) ? 'target' : 'rated', unit: unitText(F.unit).trim() }; delete call.__from[sk + ':' + F.id]; call.__from[sk + ':' + F.id + '#' + r.t.c] = { text: tag, v: String(r.val).trim(), rate: r.t.c, scan: rd.mode || 'photo' }; n++; return; }
@@ -11112,12 +11197,91 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (sd && !sd.volts && !sd.amps && !sd.uf && cmpTrim(sd.rating) === cmpTrim(o.v)) sd.rating = '';
       n++; });
     try { runCalcs(); } catch (e) {} lsSet(K.call, call); try { refreshEd(); paintFromTags(); } catch (e) {}
+    if (ctPick) { const t = activeTypes().find(x => x.type === ctPick); if (t && callView.callType !== t.type) { try { pickCallType(t); } catch (e) {} } }
+    S0.match = woAddr ? placeMatch(woAddr) : null;   // 0.74.0
     S0.undo = n ? snap : null; S0.rows = []; S0.reads = []; S0.oldPick = {}; S0.sys = ''; S0.pend = null; scanKeep(); S0.status = n ? T('scan.filled', { n, sys: scanSys() }) : T('scan.nothing'); say(S0.status, n ? 'done' : '', 6000);
     undoChip(); }
+  // 0.74.0 (no. 236 S1, Task W4): the PLACE MATCH after a work-order Fill (and the Day list Check screen). Never automatic: street + house
+  // number + unit the same = On file; the same street with another unit, the same phone or the same name = Maybe (you pick); else New.
+  function woQuery(R) { const val = col => { const F = fieldByCol('Places', col), r = F && R.find(x => x.t && x.t.k === 'f' && x.t.id === F.id); return r ? String(r.val).trim() : String((F && call[F.id]) || '').trim(); };
+    const address = val('Address'); if (!address) return null; const phones = ['Phone 1', 'Phone 2', 'Phone 3', 'Phone 4'].map(val).filter(Boolean);
+    return { address, unit: woUnitOf(address), name: val('Customer'), phones }; }
+  function placeMatch(q) { const hits = [], ka = addrParts(q.address), ph = (q.phones || []).map(x => digits(x).slice(-10)).filter(x => x.length >= 7), nm = words(q.name || '').join(' '), myU = String(q.unit || (ka && ka.unit) || '').toLowerCase().replace(/^0+(?=\w)/, '');
+    allSites().forEach(h => { const hp = addrParts(h.address), hu = String((hp && hp.unit) || (h.place && h.place.cols && h.place.cols['Unit label']) || '').toLowerCase().replace(/^#/, '').replace(/^0+(?=\w)/, ''); let why = '';
+      if (ka && hp && ka.num === hp.num && ka.name === hp.name && !(ka.dir && hp.dir && ka.dir !== hp.dir)) why = hu === myU ? 'file' : (myU && !hu && h.place && h.place.level === 'building') ? 'street' : 'unit';
+      if (!why && ph.length && (h.phonesAll || [h.phone]).some(x => ph.indexOf(digits(x).slice(-10)) >= 0)) why = 'phone';
+      if (!why && nm && words(h.name || '').join(' ') === nm) why = 'name';
+      if (why) hits.push({ h, why, title: (h.name || '') + (h.address ? ' · ' + h.address : '') + (hu ? ' #' + hu : '') }); });
+    const files = hits.filter(x => x.why === 'file');
+    if (files.length === 1) return { bucket: 'file', hit: files[0], maybe: hits.filter(x => x !== files[0]), q };
+    if (files.length > 1) files.forEach(x => { x.why = 'many'; });
+    return { bucket: hits.length ? 'maybe' : 'new', maybe: hits, q }; }
+  function woMatchHtml(m) { if (!m) return ''; const b = (a, t, i) => '<button type="button" data-wo="' + a + '"' + (i != null ? ' data-woi="' + i + '"' : '') + '>' + esc(T(t)) + '</button>';
+    let h = '<div class="ps-match">';
+    if (m.bucket === 'file') h += '<div class="ps-mline ok">' + esc(T('wo.file', { p: m.hit.title })) + ' ' + b('find', 'wo.findit', -1) + '</div>';
+    (m.maybe || []).slice(0, 4).forEach((x, i) => { h += '<div class="ps-mline maybe">' + esc(T('wo.maybe', { p: x.title, why: T('wo.why.' + x.why) })) + ' ' + b('find', 'wo.findit', i) + '</div>'; });
+    if (m.bucket !== 'file') h += '<div class="ps-mline">' + esc(T(m.bucket === 'new' ? 'wo.new' : 'wo.new')) + ' ' + b('new', 'wo.newplace') + '</div>';
+    return h + '</div>'; }
+  function woGoFind(m, i) { const x = i < 0 ? m.hit : (m.maybe || [])[i]; closeScan(); try { goView('find'); } catch (e) {} fillFindAddr(String((x && x.h.address) || m.q.address).split(',')[0]); }
+  function woNewPlace(m) { closeScan(); const q = m.q; try { goView('find'); } catch (e) {} find['find.name'] = q.name || ''; find['find.address'] = q.address || ''; find['find.phone'] = (q.phones || [])[0] || '';
+    document.querySelectorAll('.proof-box[data-key^="find."]').forEach(b => { const k = b.dataset.key; if (k in find) b.value = find[k]; }); try { paintResults(); } catch (e) {} try { window.EngineActions['start-new-customer'](); } catch (e) {} }
+  // 0.75.0 (no. 236 S2, Task W5): a DAY LIST (or a Customer Search list) read -> cards -> the CHECK screen: New (Add place, one tap per card or
+  // 'Add all new' with one question), Already on file (street + unit the same: Skip or Start call), Maybe the same (another unit, the same
+  // name at another address ...: side by side, Same place or New place). Nothing is saved without a tap; the read goes to Scan extras only
+  // when the call is at a place.
+  let DAY = null;   // { year, cards: [{ i, wo, name, address, unit, problem, when, agreement, own, m, st }] }
+  function parseDay(text) { const out = { year: '', cards: [] }; let cur = null;
+    String(text || '').split(/\n/).map(x => x.trim()).filter(Boolean).forEach(l => { const i = l.indexOf(':'); if (i < 1) return; const k = scanNorm(l.slice(0, i)), v = l.slice(i + 1).trim().replace(/\.$/, '');
+      if (k === 'list date') { const y = /(\d{4})/.exec(v); if (y) out.year = y[1]; return; }
+      if (k === 'card') { cur = { raw: {} }; out.cards.push(cur); return; }
+      if (!cur) { cur = { raw: {} }; out.cards.push(cur); } if (v) cur.raw[k] = v; });
+    const yr = out.year || String(new Date().getFullYear());
+    out.cards = out.cards.map((c, i) => { const r = c.raw, n = woName(r['customer'] || ''), unit = String(r['unit'] || n.unit || '').replace(/^#\s*|^(unit|apt|suite|ste)\s*/i, '');
+      let a = String(r['address'] || '').trim(); if (unit && !woUnitOf(a)) a = a.replace(/^([^,]+)/, '$1 #' + unit); const city = [r['city'], r['zip']].filter(Boolean).join(' ');
+      if (city && a.indexOf(',') < 0) a = a + ', ' + city; a = woCity(a);
+      const when = String(r['scheduled'] || '').replace(/^(\d{1,2}\/\d{1,2})(?!\/)/, '$1/' + yr), prob = String(r['problem code'] || '').replace(/\s*\(\s*\d+:\d+\s*\)/g, ''), ct = ctOf(prob);
+      return { i, wo: r['wo number'] || '', name: n.name, address: a, unit, problem: prob, ct: ct ? ct.type : '', when, agreement: r['agreement'] || '', own: isOwnCo(r['customer'] || ''), st: '' }; }).filter(c => c.name || c.address);
+    out.cards.forEach(c => { c.m = c.own ? null : placeMatch({ address: c.address, unit: c.unit, name: c.name, phones: [] }); });
+    return out; }
+  function dayAdd(text, meta) { const d = parseDay(text); if (!d.cards.length) { const S0 = scanState(); S0.status = T('scan.nothing'); S0.paint && S0.paint(); return 0; }
+    try { if (call.__file || call.__placeId) call.__extras = (call.__extras || []).concat([{ at: (x => x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2) + ' ' + hhmm(x))(new Date()), kind: 'daylist', mode: (meta && meta.mode) || '', text: String(text).slice(0, 4000) }]).slice(-20); lsSet(K.call, call); } catch (e) {}
+    DAY = { year: d.year, cards: (DAY && DAY.cards ? DAY.cards.filter(c => c.st) : []).concat(d.cards) }; DAY.cards.forEach((c, i) => { c.i = i; }); openCheck(); return d.cards.length; }
+  const dayBucket = c => c.own ? 'own' : !c.m ? 'new' : c.m.bucket;
+  function closeCheck() { const e = document.getElementById('proof-check'); if (e) e.remove(); }
+  function openCheck() { closeCheck(); if (!DAY) return; const el = document.createElement('div'); el.id = 'proof-check'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('day.title', { n: DAY.cards.length })); document.body.appendChild(el); paintCheck();
+    el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); const c = DAY.cards[Number(b.dataset.i)];
+      if (b.dataset.d === 'close') { closeCheck(); return; }
+      if (b.dataset.d === 'all') { const L = DAY.cards.filter(x => !x.st && dayBucket(x) === 'new'); if (!L.length) return; ask(T('day.allq', { n: L.length }), [[T('day.addall', { n: L.length }), () => dayPlaces(L)], [T('tpl.cancel'), () => {}]]); return; }
+      if (!c) return;
+      if (b.dataset.d === 'add') { dayPlaces([c]); return; }
+      if (b.dataset.d === 'skip') { c.st = 'skipped'; paintCheck(); return; }
+      if (b.dataset.d === 'start') { closeCheck(); closeScan(); try { goView('find'); } catch (x) {} const hit = (c.m && (c.m.hit || (c.m.maybe || [])[Number(b.dataset.h || 0)])) || null; fillFindAddr(String((hit && hit.h.address) || c.address).split(',')[0]); c.st = 'started'; return; }
+      if (b.dataset.d === 'same') { c.m = { bucket: 'file', hit: (c.m.maybe || [])[Number(b.dataset.h || 0)], maybe: [], q: c.m.q }; paintCheck(); return; }
+      if (b.dataset.d === 'newp') { c.m = { bucket: 'new', maybe: [], q: c.m.q }; paintCheck(); return; } }); }
+  function paintCheck() { const el = document.getElementById('proof-check'); if (!el || !DAY) return; const C = DAY.cards, by = k => C.filter(c => dayBucket(c) === k);
+    const line = c => '<div class="pc-card"><b>' + esc(c.name || '?') + '</b> · ' + esc(c.address || '?') + '<div class="pc-sub">' + esc([c.wo, c.problem + (c.ct && scanNorm(c.ct) !== scanNorm(c.problem) ? ' → ' + c.ct : ''), c.when, c.agreement].filter(Boolean).join(' · ')) + '</div>';
+    const st = c => c.st ? '<div class="pc-st">' + esc(T('day.st.' + c.st)) + '</div>' : '';
+    const btn = (d, c, t, h) => '<button type="button" data-d="' + d + '" data-i="' + c.i + '"' + (h != null ? ' data-h="' + h + '"' : '') + (c.st && d !== 'close' ? ' disabled' : '') + '>' + esc(T(t)) + '</button>';
+    let h = '<div class="pt-head"><b>' + esc(T('day.title', { n: C.length })) + '</b><button type="button" data-d="close" aria-label="' + esc(T('tpl.close')) + '">×</button></div>' + (dayBusy ? '<div class="pc-info">' + esc(T('day.adding')) + '</div>' : '');
+    const nw = by('new'), fl = by('file'), mb = by('maybe'), ow = by('own');
+    h += '<div class="pc-sec"><div class="pc-h">' + esc(T('day.new', { n: nw.length })) + (nw.some(c => !c.st) ? ' <button type="button" data-d="all" class="pc-all">' + esc(T('day.addall', { n: nw.filter(c => !c.st).length })) + '</button>' : '') + '</div>' + nw.map(c => '<div class="pc-row" data-b="new">' + line(c) + st(c) + '<div class="pc-btns">' + btn('add', c, 'day.add') + '</div></div></div>').join('') + '</div>';
+    h += '<div class="pc-sec"><div class="pc-h">' + esc(T('day.file', { n: fl.length })) + '</div>' + fl.map(c => '<div class="pc-row" data-b="file">' + line(c) + '<div class="pc-on">' + esc(T('day.onfile', { p: c.m.hit.title })) + '</div>' + st(c) + '<div class="pc-btns">' + btn('skip', c, 'day.skip') + btn('start', c, 'day.start') + '</div></div></div>').join('') + '</div>';
+    h += '<div class="pc-sec"><div class="pc-h">' + esc(T('day.maybe', { n: mb.length })) + '</div>' + mb.map(c => '<div class="pc-row" data-b="maybe">' + line(c) + (c.m.maybe || []).slice(0, 3).map((x, k) => '<div class="pc-side"><div class="pc-l">' + esc(T('day.fromlist')) + '<br>' + esc(c.name) + '<br>' + esc(c.address) + '</div><div class="pc-r">' + esc(T('day.onfile0')) + '<br>' + esc(x.title) + '<br><i>' + esc(T('wo.why.' + x.why)) + '</i></div></div>' + st(c) + '<div class="pc-btns">' + btn('same', c, 'day.same', k) + btn('newp', c, 'day.newp', k) + '</div>').join('') + '</div></div>').join('') + '</div>';
+    if (ow.length) h += '<div class="pc-sec"><div class="pc-h">' + esc(T('day.own', { n: ow.length })) + '</div>' + ow.map(c => '<div class="pc-row" data-b="own">' + line(c) + '</div></div>').join('') + '</div>';
+    const keep = el.scrollTop; el.innerHTML = h; el.scrollTop = keep; }
+  let dayBusy = false;
+  async function dayPlaces(L) { const url = scriptUrl(); if (!url || dayBusy) return; if (needSign() && !signedIn()) { say(T('auth.first'), 'warn', 8000); return; } dayBusy = true; paintCheck(); let r = null;
+    try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign(authB(), { op: 'addPlaces', tech: techName(), places: L.map(c => ({ customer: c.name, address: c.address.split(',')[0], unit: c.unit, agreement: c.agreement, notes: [c.wo && ('from ' + c.wo), c.problem].filter(Boolean).join(' · ') })) })) }).then(x => x.json()), 30000); } catch (e) { r = null; }
+    dayBusy = false; try { authRefused(r); roleRefused(r); } catch (e) {}
+    if (!r || !r.ok) { say(r && r.error === 'unknown op' ? T('day.olddoor') : T('day.notadded', { why: (r && r.error) || T('scan.noanswer') }), 'warn', 10000); paintCheck(); return; }
+    let n = 0; (r.results || []).forEach(x => { const c = L[x.i]; if (!c) return; c.st = x.status === 'added' ? 'added' : x.status === 'already' ? 'already' : 'refused'; if (c.st === 'added') n++; });
+    paintCheck(); say(T('day.added', { n }), 'done', 6000); if (n) { try { load('places'); } catch (e) {} } }
+  window.__proofDay = { state: () => DAY, open: () => openCheck(), parse: t => parseDay(t) };
   function scanUndo() { const u = scanS && scanS.undo; if (!u || u.until < Date.now() || u.callRef !== call) return; const cur = scanCur();
     if (u.sys !== cur) { say(T('use.switch', { sys: (call.__sys && call.__sys.labels && call.__sys.labels[u.sys]) || u.sys }), 'warn', 5000); return; }
     Object.keys(u.call).forEach(id => { const v = u.call[id]; if (v == null || v === '') delete call[id]; else call[id] = v; try { refreshDiff(id); } catch (e) {} });
     call.__src = u.src; call.__from = u.from; call.__cap = u.cap; if (u.spec && call.__file) call.__file.spec = u.spec;
+    if (u.ct != null && callView.callType !== u.ct) { const t0 = activeTypes().find(x => x.type === u.ct); if (t0) { try { pickCallType(t0); } catch (e) {} } else { callView.callType = u.ct; saveView(); } }   // 0.74.0
     try { runCalcs(); } catch (e) {} lsSet(K.call, call); try { refreshEd(); paintFromTags(); } catch (e) {} scanS.undo = null; scanS.status = T('use.undone'); say(T('use.undone'), 'done', 5000); undoChip(); }
   // G (Task R8): after Fill an Undo chip at the bottom of the screen stays until the Undo time is up, after the Scan sheet is closed too (the
   // sheet has its own Undo while open). Use in this call keeps its Undo in the History page (both last 'Undo seconds').
@@ -11128,7 +11292,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (open) { if (e) e.remove(); return; }
     if (!e) { e = document.createElement('button'); e.type = 'button'; e.id = 'proof-undo'; e.addEventListener('click', ev => { ev.stopPropagation(); scanUndo(); undoChip(); }); document.body.appendChild(e); }
     e.textContent = T('scan.undofoot', { s: Math.max(1, Math.ceil((u.until - Date.now()) / 1000)) }); }
-  window.__proofScan = { vocab: () => scanVocab(), rows: () => scanS ? scanS.rows : [], old: () => scanOld(), state: () => scanS, add: (t, m) => { if (!document.getElementById('proof-scan')) openScan(); scanStart(); const n = scanAdd(t, m || { mode: 'text' }); scanS.paint && scanS.paint(); return n; } };   // the tests
+  window.__proofScan = { woName: v => woName(v), match: q => placeMatch(q), ct: v => { const t = ctOf(v); return t ? t.type : ''; }, vocab: k => scanVocab(k), rows: () => scanS ? scanS.rows : [], old: () => scanOld(), state: () => scanS, add: (t, m) => { if (!document.getElementById('proof-scan')) openScan(); scanStart(); const n = scanAdd(t, m || { mode: 'text' }); scanS.paint && scanS.paint(); return n; } };   // the tests
   function openTagVisit(f) {   // 0.48.0 (PART B (6)); 0.49.0: from the line's ⋯ menu (the tag itself is not tappable)
     const P = f.place && placeById(f.place); openHistory([f.place].filter(Boolean), (P ? placeTitle(P) : f.place) + ' · ' + f.date); if (!hist) return;
     hist.mode = 'one'; hist.vid = f.vid; hist.show = histDefault(); hist.only = true; lsSet(K_HISTNAV, hist); paintHist(); }
@@ -12315,7 +12479,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   async function readBundle(notes, profile) {
     let st, it, fl, ps, si = null;
     let ct = null, cm = null, sg = null, pl = null, pr = null, eq = null;
-    const icP = gviz('Icons').catch(() => null), lbP = gviz('Labels').catch(() => null), thP = gviz('Theme').catch(() => null), coP = gviz('Colors').catch(() => null), pnP = gviz('Panels').catch(() => null), tpP = gviz('Templates').catch(() => null);   /* 0.65.0: + the Templates tab (missing = 0.64.1) */   /* 0.63.0: + the Panels tab (missing = today) */   // 0.59.0: + the Theme tab (missing = today's colours)   // 0.57.0: + the Labels tab (missing = the built-in words)   // 0.50.0 (PART A): a missing tab = the built-in icons
+    const icP = gviz('Icons').catch(() => null), lbP = gviz('Labels').catch(() => null), thP = gviz('Theme').catch(() => null), coP = gviz('Colors').catch(() => null), pnP = gviz('Panels').catch(() => null), tpP = gviz('Templates').catch(() => null), alP = gviz('Aliases').catch(() => null);   /* 0.65.0: + the Templates tab (missing = 0.64.1) */   /* 0.63.0: + the Panels tab (missing = today) */   // 0.59.0: + the Theme tab (missing = today's colours)   // 0.57.0: + the Labels tab (missing = the built-in words)   // 0.50.0 (PART A): a missing tab = the built-in icons
     const onFile = Promise.all([gviz('Places').catch(() => null), gviz('Place rules').catch(() => null), gviz('Equipment').catch(() => null)]);   // C7a (a missing tab = null); 0.26.0 (R12): started together with the layout tabs below
     try { [st, it, fl, ps, si, ct, cm, sg, [pl, pr, eq]] = await Promise.all([gviz('Structure'), gviz('Items'), gviz('Fields'), gviz('Profile sizes'), gviz('Sites').catch(() => null), gviz('Call types').catch(() => null), gviz('Comments', 0, true).catch(() => null), gviz('Settings').catch(() => null), onFile.catch(() => [null, null, null])]); }   // Settings: 0.22.3
     catch (e) { return { failed: true, why: e.message }; }
@@ -12338,7 +12502,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const th = await thP, thRows = th && hasCols(th, ['Role', 'Dark']) ? th.rows : null, co = await coP, coRows = co && hasCols(co, ['Name', 'Hex']) ? co.rows : null;
     const pn = await pnP, pnRows = pn && hasCols(pn, ['Panel']) ? pn.rows : null;
     const tp = await tpP, tpTab = tp && hasCols(tp, ['Field Id']) ? { labels: tp.labels.slice(), rows: tp.rows } : null;
-    const rows = bundleRows(st.rows, items.rows, opt); rows._icons = parseIcons(icRows, notes); rows._labels = parseLabels(lbRows, notes); rows._colors = parseColors(coRows, notes); rows._theme = parseTheme(thRows, notes, rows._colors); rows._panels = parsePanels(pnRows, notes); rows._tpls = parseTemplates(tpTab, opt.fields, notes);
+    const al = await alP, alRows = al && hasCols(al, ['Kind', 'Short', 'Long']) ? al.rows : null;   // 0.74.0
+    const rows = bundleRows(st.rows, items.rows, opt); rows._icons = parseIcons(icRows, notes); rows._labels = parseLabels(lbRows, notes); rows._colors = parseColors(coRows, notes); rows._theme = parseTheme(thRows, notes, rows._colors); rows._panels = parsePanels(pnRows, notes); rows._tpls = parseTemplates(tpTab, opt.fields, notes); rows._aliases = parseAliases(alRows);
     if (!build(rows).used) return { failed: true, why: 'nothing on Structure + Items could be drawn' };
     const knownS = STRUCTURE_COLS.concat(['Templates', 'Who can see']), knownI = ['Id', 'Line', 'Cell'].concat(ITEM_B1_COLS, ['Input style', 'Wheel', 'Templates', 'Who can see'], COLS.slice(6), Object.keys(COLPROP), ['Icon', 'Press style', 'Min size', 'Max size']);   // no Weight: widths live on Structure
     const unknown = st.labels.filter(l => l && knownS.indexOf(l) < 0).map(l => 'Structure: ' + l).concat(items.labels.filter(l => l && knownI.indexOf(l) < 0).map(l => itemsTab + ': ' + l),
@@ -12355,7 +12520,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     rows._places = plRows ? parsePlaces(plRows, prRows, eqRows, notes) : null;   // C7a: travels with this copy (offline after one load)
     const cmTab = cm && fl && cm.grid && cm.grid.some(r => r.some(l => l && fl.rows.some(x => cmNf(g2(x, 'Name')) === cmNf(l)))) ? { grid: cm.grid } : null;   // C3b / C3c (a wrong-tab answer matches no Field Name)
     rows._comments = cmTab ? parseComments(cmTab, fl.rows, notes) : null;
-    lsSet(K.bundle, { at: Date.now(), structure: st.rows, items: items.rows, itemsTab, fields: opt.fields, sizes: opt.sizes, sites: sitesRows, ctypes: ctRows, comments: cmTab, settings: sgRows, places: plRows, rules: prRows, equip: eqRows, icons: icRows, labels: lbRows, theme: thRows, colors: coRows, panels: pnRows, templates: tpTab });
+    lsSet(K.bundle, { at: Date.now(), structure: st.rows, items: items.rows, itemsTab, fields: opt.fields, sizes: opt.sizes, sites: sitesRows, ctypes: ctRows, comments: cmTab, settings: sgRows, places: plRows, rules: prRows, equip: eqRows, icons: icRows, labels: lbRows, theme: thRows, colors: coRows, panels: pnRows, templates: tpTab, aliases: alRows });
     return { rows, source: 'bundle', sourceText: bundleText(opt, itemsTab, 'Layout read from ') };
   }
   function bundleText(opt, itemsTab, lead) {
@@ -12375,6 +12540,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     rows._labels = parseLabels(Array.isArray(c.labels) ? c.labels : null, siteNotes);   // 0.57.0
     rows._panels = parsePanels(Array.isArray(c.panels) ? c.panels : null, siteNotes);   // 0.63.0
     rows._tpls = parseTemplates(c.templates && Array.isArray(c.templates.rows) ? c.templates : null, opt.fields, siteNotes);   // 0.65.0
+    rows._aliases = parseAliases(Array.isArray(c.aliases) ? c.aliases : null);   // 0.74.0
     rows._colors = parseColors(Array.isArray(c.colors) ? c.colors : null, siteNotes); rows._theme = parseTheme(Array.isArray(c.theme) ? c.theme : null, siteNotes, rows._colors);   // 0.59.0; 0.60.0 + Colors
     rows._places = Array.isArray(c.places) ? parsePlaces(c.places, Array.isArray(c.rules) ? c.rules : null, Array.isArray(c.equip) ? c.equip : null, siteNotes) : null;   // C7a
     return build(rows).used ? { rows, at: c.at, notes: siteNotes, text: bundleText(opt, c.itemsTab || 'Items', 'Layout from the last good copy of ') } : null;
@@ -12853,6 +13019,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     try { lookTop(b.state); } catch (e) {}   // 0.73.0: Theme dark / light, Header height
     try { paintLine(); } catch (e) {}   // 0.70.0: the message line follows Settings 'Message line' / 'Message lines'
     setTimeout(() => { try { roleRefresh(); } catch (e) {} }, 0);   // 0.72.0: the Role and the look, quietly (signed in only)
+    ALIASES = Array.isArray(L.rows._aliases) ? L.rows._aliases : [];   // 0.74.0
     SHEET_ICONS = L.rows._icons || {}; LABELS = L.rows._labels || {}; PANELS = L.rows._panels || {}; try { panelsRefresh(); } catch (e) {} TPLTAB = L.rows._tpls || null; FTPL = null; try { movePins(); setTimeout(() => { try { pinsAsk(); } catch (e) {} }, 900); } catch (e) {} if (tabOn()) (CALL_TYPES || []).forEach(t => { const x = 'Call types row ' + t.row + ': template "' + t.template + '" is not a column on the Templates tab (every Field shown, no pins).'; if (t.template && !tplCol(t.template) && !localTpls().some(k => sameName(k, t.template)) && n.indexOf(x) < 0) n.push(x); }); THEME = lookTheme(L.rows._theme || {}, L.rows._colors || null); { const hv = SETTINGS['history default view']; if (hv && !histViewKey(hv)) n.push('Settings: History default view "' + hv + '" is not one of the History view chips (' + HIST_VIEWS.map(x => LBT(x[1])).join(', ') + '); Report is used.'); }   // 0.60.1 (B): checked here, with the Labels names
     try { applyTheme(); thNotes.forEach(x => { if (n.indexOf(x) < 0) n.push(x); }); } catch (e) {} try { applyAnim(); } catch (e) {}   // 0.59.0; 0.71.0 applyAnim   // 0.57.0   // 0.50.0 (PART A): from the copy that won (none = the built-in icons)
     ONFILE = L.rows._places || null; FCTL = Array.isArray(L.rows._fctl) ? L.rows._fctl : []; SCOPE = L.rows._scope && typeof L.rows._scope === 'object' ? L.rows._scope : {};   // C7a; 0.32.0 SCOPE
@@ -14023,7 +14190,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // Saves: every 30 s when changed, Copy report (Status Done, kept Done), New (before clearing), page hidden / closed, a tap on the chip.
   // The chip (Slot save-chip): Saving… / Saved hh:mm:ss / Waiting for signal (N) / Not saved: why / Saving off. Never a pop-up.
   const RATING_HEAD = { 'RLA': 'Rated RLA', 'ODF FLA': 'Rated ODF FLA', 'IDF FLA': 'Rated IDF FLA', 'Herm cap': 'Herm cap rated', 'ODF cap': 'ODF cap rated', 'IDF cap': 'IDF cap rated', 'Target SC': 'Target SC', 'Filter size': 'Rated filter size', 'LRA': 'Rated LRA', 'ODF HP': 'Rated ODF HP', 'Max fuse': 'Max fuse', 'Max breaker': 'Max breaker' };   // the last 4: 0.28.0 (CT-26 tag)
-  const VISIT_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Tech email'];
+  const VISIT_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Tech email', 'Scan extras'];
   const K_OUTBOX = 'proof-containers.outbox.v1', K_SAVED = 'proof-containers.visitSaved.v1';
   const rand = (n, abc) => { abc = abc || 'ABCDEFGHJKLMNPQRSTUVWXYZ'; let t = ''; const a = new Uint32Array(n); try { crypto.getRandomValues(a); } catch (e) { for (let i = 0; i < n; i++) a[i] = Math.floor(Math.random() * 1e9); } for (let i = 0; i < n; i++) t += abc[a[i] % abc.length]; return t; };
   const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -14045,6 +14212,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     fixed['Call type'] = callView.callType || valText(call['f:callType']); fixed['Template'] = callView.tpl || ''; fixed['Place Id'] = file.place || call.__placeId || '';
     fixed['System Id'] = sys; fixed['System label'] = (call.__sys && call.__sys.labels[sys]) || (piece ? piece.label : ''); /* 0.32.0 (C7d) */ fixed['Status'] = V.done ? 'Done' : 'In progress'; fixed['Created'] = V.created;
     fixed['Follow-up'] = followText();   // 0.27.0 (C7c-1): the open question(s), blank when none
+    { const xs = (call.__extras || []).map(x => '[' + x.at + ' ' + [x.kind, x.mode].filter(Boolean).join(' ') + ']\n' + x.text).join('\n\n'); if (xs) fixed['Scan extras'] = xs.length > 49000 ? xs.slice(-49000) : xs; }   // 0.74.0 (Danny 09:41): nothing the reader got is lost; never in the report
     try { const rt = String(reportBody() || ''); if (rt.trim()) fixed['Report text'] = rt.length > 49000 ? rt.slice(0, 48980) + '\n… (cut)' : rt; } catch (e) {}   // 0.44.0 (R5): a blank report is never sent (a saved one stays), under the 50,000 cell limit   // 0.42.0 (C7f): the report text of this system, kept on Visits (test-door-11)
     (FCTL || []).forEach(F => { if (!F.visitsCol || VISIT_FIXED.indexOf(F.visitsCol) >= 0) return; values.push({ id: F.id, col: F.visitsCol, v: valText(call[F.id]).trim(), num: F.kind === 'number' || F.kind === 'calculated' }); });   // 0.30.2: trimmed
     const spec = file.spec || {}, seen = {};   // ratings: one column each, from the file snapshot (never typed)

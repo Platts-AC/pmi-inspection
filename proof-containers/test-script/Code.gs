@@ -1,5 +1,10 @@
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
+// test-door-22 (proof 0.74.0, Prompts no. 236): WORK ORDERS. op 'ai' takes a kind: 'wo' (a work-order screen) adds the work-order rules
+// (contacts paired with their names, wrapped emails joined, problem code, WO number, agreement, equipment cards, text under the status pill
+// marked [covered], our own company never the customer); 'daylist' (a day list / customer list) answers card by card. Every other kind reads
+// exactly as before. Visits 'Scan extras' (the raw reads of the call, made when missing). op 'addPlaces' (tech and up): houses from a day
+// list into Places (an address already there = 'already', nothing written twice). No new permission: paste + deploy.
 // test-door-21 (proof 0.73.1, C7 CARRY 69): op 'readTabs' (a read, no sign-in): the layout tabs as display text, for the page when its quick
 // reads from Google fail (Danny's iPhone after his first Google sign-in). Never the Access tab or an 'undo ...' copy; at most 40 tabs per
 // call. Task no. 234: the 'Who email' column on an old Changes tab (R1), a token sent to op session is always checked with Google (R2),
@@ -98,10 +103,10 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-21';
+var SCRIPT_VERSION = 'test-door-22';
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
-var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email'];   // test-door-11: + Report text
+var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras'];   // test-door-11: + Report text
 var LEGACY_TAB = 'Visits (legacy)', HISTORY_MAX = 100;
 var MAX_VISIT_BODY = 80000;    // characters in one Visits save
 var MAX_AI_BODY = 7500000;     // test-door-13: an 'ai' request (a picture or a recording, base64)
@@ -231,7 +236,7 @@ function accessMap_() { var T = tabOf_(SpreadsheetApp.getActiveSpreadsheet(), 'A
     T.head.forEach(function (h, j) { var v = String(r[j] == null ? '' : r[j]).trim(); if (h && !ACCESS_FIXED_[normC_(h)] && v) look[h] = v.slice(0, 2000); });
     out[e] = { person: String(cp >= 0 ? r[cp] : '').trim() || String(r[ce]).trim(), role: ROLE_RANK_.hasOwnProperty(ro) ? ro : 'tech', look: look }; }); return out; }
 function ownerFallback_(email) { var o = settingOf_(SpreadsheetApp.getActiveSpreadsheet(), 'Template owner').split(',').map(normC_).filter(function (x) { return x; }); return o.indexOf(normC_(email)) >= 0; }   // test-door-20: one round only
-var NEED_ = { tplSave: 'owner', saveVisit: 'tech', newSite: 'tech', editSite: 'tech', ai: 'tech', whereAmI: 'tech', replace: 'tech', clear: 'tech' };
+var NEED_ = { tplSave: 'owner', addPlaces: 'tech', saveVisit: 'tech', newSite: 'tech', editSite: 'tech', ai: 'tech', whereAmI: 'tech', replace: 'tech', clear: 'tech' };
 function roleOk_(who, op) { var need = NEED_[op] || 'tech'; if (op === 'tplSave' && who.role !== 'viewer' && ownerFallback_(who.email)) return true;   // test-door-21 (R3): B37 here only
   return ROLE_RANK_[who.role] >= ROLE_RANK_[need]; }
 function verifyGoogleToken_(tok) {
@@ -338,6 +343,7 @@ function visitsSave_(b, body) {
     var byHead = {}, byNote = {}; head.forEach(function (h, i) { h = String(h).trim(); if (h && byHead[h] == null) byHead[h] = i; var n = String(notes[i] || '').trim(); if (n) byNote[n] = i; });
     var vcol = byHead['Visit Id']; if (vcol == null) return out_({ ok: false, error: 'the Visits tab has no Visit Id column' });
     if (byHead['Tech email'] == null && String(fixed['Tech email'] || '').trim()) { if (sh.getMaxColumns && sh.insertColumnAfter && sh.getMaxColumns() <= lastCol) sh.insertColumnAfter(lastCol); sh.getRange(1, lastCol + 1).setValues([['Tech email']]); byHead['Tech email'] = lastCol; head.push('Tech email'); lastCol++; }   // test-door-19: the column, once
+    if (byHead['Scan extras'] == null && String(fixed['Scan extras'] || '').trim()) { if (sh.getMaxColumns && sh.insertColumnAfter && sh.getMaxColumns() <= lastCol) sh.insertColumnAfter(lastCol); sh.getRange(1, lastCol + 1).setValues([['Scan extras']]); byHead['Scan extras'] = lastCol; head.push('Scan extras'); lastCol++; }   // test-door-22: the column, once
     if (byHead['Report text'] == null && String(fixed['Report text'] || '').trim()) { if (sh.getMaxColumns && sh.insertColumnAfter && sh.getMaxColumns() <= lastCol) sh.insertColumnAfter(lastCol); sh.getRange(1, lastCol + 1).setValues([['Report text']]); byHead['Report text'] = lastCol; head.push('Report text'); lastCol++; }   // test-door-11: the column, once
     var lastRow = sh.getLastRow(), row = 0;
     if (lastRow > 1) { var ids = sh.getRange(2, vcol + 1, lastRow - 1, 1).getDisplayValues(); for (var i = 0; i < ids.length; i++) if (String(ids[i][0]).trim() === vid) { row = i + 2; break; } }
@@ -745,7 +751,8 @@ function doPost(e) {
     if (b.op === 'newSite') return newSite_(b);   // test-door-7 part 2 (proof 0.37.0): the site builder
     if (b.op === 'editSite') return editSite_(b);   // test-door-9 (proof 0.40.0): change a saved site
     if (b.op === 'history') return history_(b);   // test-door-11 (proof 0.42.0): past visits, read only
-    if (b.op === 'tplSave') return tplSave_(b);   // test-door-17 (proof 0.66.0): the Templates screen's Save to sheet
+    if (b.op === 'tplSave') return tplSave_(b);
+    if (b.op === 'addPlaces') return addPlaces_(b);   // test-door-22 (proof 0.75.0): the Day list Check screen   // test-door-17 (proof 0.66.0): the Templates screen's Save to sheet
     if (b.op === 'whereAmI') return out_(whereAmI_(b));   // test-door-7 part 3 (proof 0.38.0): Use my location
     return tweaksPost_(b, body);
   } catch (err) { return out_({ ok: false, error: String(err && err.message || err) }); }
@@ -753,7 +760,8 @@ function doPost(e) {
 
 // ---------- test-door-13 (proof 0.61.0, no. 213): the AI reader (copied from the main app's script, PMI-sheet-door.gs v63) ----------
 function aiClip_(v, n) { v = String(v == null ? '' : v); return v.length > n ? v.slice(0, n) : v; }
-function aiPrompt_(mode, labels, hint) {
+function aiPrompt_(mode, labels, hint, kind) {
+  if (kind === 'daylist') return aiDayList_(mode, hint);   // test-door-22
   var has = function (l) { l = String(l).toLowerCase(); return labels.some(function (x) { return String(x).toLowerCase() === l; }); };   // test-door-14 (F): a rule only for the labels the page sends
   return 'You help an HVAC technician fill an inspection form. ' +
     (mode === 'photo' ? 'The image is a photo or screenshot of an equipment data plate, a gauge, a meter or a controller screen. Read it. '
@@ -792,7 +800,55 @@ function aiPrompt_(mode, labels, hint) {
     'Tonnage only when the tag prints it (as tons or a size); do not decode it from the model number. ' + (has('Heat kit kW') ? '' : 'Never give heater kW. ') +
     'Include a line only when you can read or hear it clearly. If unsure, leave it out. Never guess or invent a value. ' +
     'When a capacitor screen also shows the VOLTS and the AMPS of the test, give them as Capacitor Volts and Capacitor Amps (numbers only). ' +
+    (kind === 'wo' ? AI_WO_RULES_ : '') +   // test-door-22
     (hint ? 'Note from the technician: ' + hint + '. ' : '');
+}
+// test-door-22 (Prompts no. 236, Task no. 230 W1-W7): the work-order rules (kind 'wo') and the day list reader (kind 'daylist')
+var AI_WO_RULES_ = 'WORK ORDER SCREEN (the service app): Customer Name is the account name EXACTLY as printed (keep "Last, First" as it is; a company name as it is). ' +
+  'Never give Platt\'s AC (or any name with Platts / Platt\'s) as the customer: it is our own company. ' +
+  'Address is the service street address with its unit (#101, Unit 202) and the city and zip when shown; write the unit inside the Address as printed. ' +
+  'CONTACTS: pair every phone and email with the person it belongs to. First the open Call list (each number with the name on the line under it, such as "<name> - Maint."), then the contact grid (the Person icon name owns the email, mobile and phone beside it), then numbers or emails written inside the Site Note with a name or company beside them. ' +
+  'Give them as Phone (the first number), Phone 1 name, Phone 2, Phone 2 name, Phone 3, Phone 3 name, Phone 4, Phone 4 name, Email, Email 1 name, Email 2, Email 2 name, Email 3, Email 3 name. The same number shown as Mobile and as Phone is ONE number. ' +
+  'An email broken over two lines ("name@domain." then "com", or "name@hotmai" then "l.com") is one email: join it with no space. ' +
+  'Problem code is the problem code line as printed (with the time in brackets left off, such as "(01:00)"). Problem reported is the longer job description. Site notes is the Site Note text (lasting facts about the place). ' +
+  'WO number is the work order number (WO-12345). Scheduled is the scheduled date and time as printed. Agreement is RSA when the RSA badge shows. ' +
+  'An equipment card gives Brand, the unit Model and Serial (use the matching Model / Serial label of that unit type), Model year, Equipment ID, Service area and Location. ' +
+  'A floating status pill (Working, Completed, Paused, Pending) may cover text: write what you can read and end that value with " [covered]". ' +
+  'Labels you may also use here: Problem code | Scheduled | WO number | Agreement | Model year | Equipment ID | Location | Brand. ';
+function aiDayList_(mode, hint) {
+  return 'You help an HVAC technician add customers from a screenshot of a DAY LIST (scheduled work-order cards) or a CUSTOMER SEARCH list (customer cards). ' +
+    (mode === 'photo' ? 'The image is that screenshot. ' : 'The text is copied from such a list. ') +
+    'Reply with ONLY lines, nothing else (no headings, no commentary, no markdown). First the list header date if one shows, as: List date: MM/DD/YYYY. ' +
+    'Then for EACH card from the top, a line "Card: N" (1, 2, 3 ...) followed by its lines in the form "Label: value": WO number | Status | Customer | Address | Unit | City | ZIP | Problem code | Scheduled | Agreement. ' +
+    'Customer EXACTLY as printed ("Last, First" stays as it is; a company as it is). Address = the street with the house number; Unit = #101, Unit 202 or Apt 3 when shown (also a "-101" after the customer name). ' +
+    'Problem code without the time in brackets. Scheduled as printed (MM/DD HH:MM AM/PM). Agreement = RSA when the RSA badge shows. The card colour is the schedule (past, today, future), never the status: leave it out. ' +
+    'Never give Platt\'s AC as a customer. Include a line only when you can read it; never guess. If the same card shows twice, give it once. ' +
+    (hint ? 'Note from the technician: ' + hint + '. ' : '');
+}
+// test-door-22: houses from a day list into Places (tech and up). places = [{ customer, address, unit, notes, phone }]; an Address key already
+// on Places = 'already' (its Place Id); nothing is written twice; every new row is logged on Changes ('New customer from Day list').
+function addPlaces_(b) {
+  var lock = LockService.getScriptLock(); try { lock.waitLock(20000); } catch (e) { return out_({ ok: false, error: 'busy, try again' }); }
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet(), at = now_(), who = String(b.tech || ''), L = Array.isArray(b.places) ? b.places.slice(0, 30) : [];
+    if (!L.length) return out_({ ok: false, error: 'no places sent' });
+    var P = tabOf_(ss, 'Places'); if (!P) return out_({ ok: false, error: 'the sheet has no Places tab' });
+    var ic = P.col('Place Id'), kc = P.col('Address key'), ac = P.col('Address'), lc = P.col('Level'), act = P.col('Active'), keys = {}, ids = {};
+    P.all().forEach(function (x) { ids[String(x[ic]).trim()] = 1; if (act >= 0 && normC_(x[act]) === 'no') return; var lv = lc < 0 ? '' : String(x[lc]).trim(); if (lv === 'site') return;
+      var k = kc >= 0 && String(x[kc]).trim() ? String(x[kc]).trim().toLowerCase() : addrKey_(ac >= 0 ? x[ac] : ''); if (k && !keys[k]) keys[k] = String(x[ic]).trim(); });
+    var C = tabOf_(ss, CHANGES_TAB), res = [];
+    L.forEach(function (q, i) { var cu = String(q.customer || '').trim().slice(0, 80), ad0 = String(q.address || '').trim().slice(0, 160), un = String(q.unit || '').trim().replace(/^#\s*/, '').slice(0, 20);
+      var ad = un && ad0.indexOf('#') < 0 && !/\b(unit|apt|suite|ste)\b/i.test(ad0) ? ad0.replace(/^([^,]+)/, '$1 #' + un) : ad0, key = addrKey_(ad).toLowerCase();
+      if (!cu || !ad || !/^\d/.test(key)) { res.push({ i: i, status: 'refused', error: 'a customer and an address with a house number are needed' }); return; }
+      if (keys[key]) { res.push({ i: i, status: 'already', placeId: keys[key] }); return; }
+      var pid = 'P-' + at.replace(/\D/g, '').slice(0, 12) + '-' + ('0' + (i + 1)).slice(-2); while (ids[pid]) pid += 'x'; ids[pid] = 1; keys[key] = pid;
+      var o = { 'Place Id': pid, 'Level': 'house', 'Active': 'yes', 'Created by': who, 'Created at': at, 'Name': cu, 'Customer': cu, 'Address': ad, 'Address key': key };
+      if (P.col('Unit label') >= 0 && un) o['Unit label'] = un; if (q.phone && P.col('Phone 1') >= 0) o['Phone 1'] = String(q.phone).trim().slice(0, 30); if (q.notes && P.col('Site notes') >= 0) o['Site notes'] = String(q.notes).trim().slice(0, 300);
+      if (q.agreement && P.col('Agreement') >= 0) o['Agreement'] = String(q.agreement).trim().slice(0, 20);
+      P.append(o); if (C) C.append({ 'When': at, 'Who': who, 'Visit Id': '', 'Tab': 'Places', 'Record Id': pid, 'Field': 'Place', 'Old': '', 'New': pid + ' (' + cu + ')', 'Reason': 'New customer from Day list' });
+      res.push({ i: i, status: 'added', placeId: pid }); });
+    return out_({ ok: true, version: SCRIPT_VERSION, results: res, at: at });
+  } finally { try { lock.releaseLock(); } catch (x) {} }
 }
 // test-door-14 (R1): the reads of the day, in Script properties keyed by the Eastern day ('ai-2026-11-28-dan' per tech, 'ai-2026-11-28-*' for
 // the door); old days are cleared. aiReserve_ takes one read under the lock (a few ms) or says why not; aiGiveBack_ returns it when the read failed.
@@ -844,7 +900,8 @@ function actionAi_(b) {
   if (['photo', 'voice', 'text'].indexOf(mode) < 0) return { ok: false, error: 'Unknown mode.' };
   var labels = (Array.isArray(b.labels) ? b.labels : []).slice(0, 300).map(function (x) { return aiClip_(String(x).replace(/[|\n\r]/g, ' '), 60); }).filter(String);
   if (!labels.length) return { ok: false, error: 'No labels were sent.' };
-  var parts = [{ text: aiPrompt_(mode, labels, aiClip_(String(b.hint || '').replace(/[\n\r]+/g, ' '), 200)) }];
+  var kind = String(b.kind || ''); if (kind !== 'wo' && kind !== 'daylist') kind = '';   // test-door-22
+  var parts = [{ text: aiPrompt_(mode, labels, aiClip_(String(b.hint || '').replace(/[\n\r]+/g, ' '), 200), kind) }];
   if (mode === 'text') {
     var tx = String(b.text || '').trim();
     if (!tx) return { ok: false, error: 'There is no text.' };
