@@ -1042,6 +1042,7 @@ body.proof-autofill-mode > *:not(#proof-autofill){display:none !important}
 #proof-msg{position:fixed;left:6px;right:6px;top:calc(env(safe-area-inset-top,0px) + 2px);z-index:2147483647;box-sizing:content-box;font:600 12px/16px system-ui,sans-serif;min-height:16px;max-height:calc(var(--ml,2) * 16px);padding:2px 8px;border-radius:6px;background:rgba(15,23,42,.94);border:1px solid #334155;color:#cbd5e1;white-space:normal;overflow:hidden;overflow-wrap:anywhere;cursor:pointer;-webkit-user-select:none;user-select:none}
 #viewport-canvas-frame .grid-split-partition.proof-nosee{visibility:hidden !important;pointer-events:none !important}#viewport-canvas-frame .grid-row-band.proof-nosee-band{display:none !important}   /* 0.72.0: Who can see */
 .proof-logo-text{font:800 13px/1.1 system-ui,sans-serif;color:#5eead4;letter-spacing:.04em;white-space:nowrap}#proof-signin .ps-look{margin:4px 0 6px;font:13px system-ui,sans-serif;color:#fbbf24}   /* 0.73.0 */
+#proof-signin .ps-gbtn.ps-hide{display:none}#proof-signin .ps-switch{display:block;margin:8px 0;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #5eead4;background:#0f213a;color:#e2e8f0;font:600 15px system-ui,sans-serif}   /* 0.73.1 */
 #proof-msg.empty{background:transparent;border-color:transparent;pointer-events:none}
 #proof-msg.done{color:#6ee7b7;border-color:#065f46}
 #proof-msg.warn{color:#fde68a;border-color:#b45309}
@@ -1344,6 +1345,7 @@ body.light-theme #proof-status.warn{color:#675202!important}
 body.light-theme #proof-msg{background-color:#eff2f9!important;border:1px solid #bfcad9!important;color:#415670!important}
 body.light-theme .proof-logo-text{color:#0c5f52!important}
 body.light-theme #proof-signin .ps-look{color:#6d4f02!important}
+body.light-theme #proof-signin .ps-switch{background-color:#ecf2fa!important;color:#3d5677!important}
 body.light-theme #proof-msg.done{color:#106041!important;border-color:#baded4!important}
 body.light-theme #proof-msg.warn{color:#675202!important}
 body.light-theme #proof-msg.more::after{color:#47556a!important}
@@ -4148,7 +4150,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.73.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.73.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4158,7 +4160,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.73.0', stamp: '2026-11-29 10:49:31', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.73.1', stamp: '2026-11-29 11:59:33', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8835,7 +8837,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.73.0';
+  const PROOF_VERSION = '0.73.1';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -8999,7 +9001,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'auth.noacct': ['Google sign-in did not return an account. Try again.', 'sign-in failed'], 'auth.https': ['Google sign-in works on the hosted page (https://platts-ac.github.io/...), not on a downloaded file.', 'not https'],
     'auth.nosignal': ['Could not reach Google sign-in. It needs a signal.', 'no signal'], 'auth.nodoor': ['the test script did not answer', 'pass: no answer'], 'auth.olddoor': ['the test script is older than test-door-18 (paste it)', 'pass: old door'],
     'auth.pass': ['30-day pass: kept on this phone until {d}.', 'the pass line'], 'auth.nopass': ['No 30-day pass yet.', 'no pass'], 'auth.nopasswhy': ['No 30-day pass yet: {why}.', 'no pass + why'],
-    'auth.as': ['Signed in as {e} ({p}).', 'signed in'], 'look.on': ['Your look: {v}.', '0.73.0 the Sign in box: the personal values used'], 'look.never': ['Access column {h}: never personal (not used).', '0.73.0'],
+    'auth.as': ['Signed in as {e} ({p}).', 'signed in'], 'auth.switch': ['Switch account', '0.73.1 the Sign in box when signed in (Google\'s own button is behind it)'],
+    'read.fetch': ['The sheet was read without Google cookies (the other way failed: {why}).', '0.73.1 (CARRY 69)'], 'read.door': ['The sheet was read through the script (the cookie-free read failed: {why}).', '0.73.1 (CARRY 69)'], 'read.gviz': ['The sheet was read the old way (script tag; the others failed: {why}).', '0.73.1 (CARRY 69)'], 'look.on': ['Your look: {v}.', '0.73.0 the Sign in box: the personal values used'], 'look.never': ['Access column {h}: never personal (not used).', '0.73.0'],
     'look.bad': ['Access column {h}: "{v}" is not a value that setting takes (not used).', '0.73.0'], 'look.none': ['Access column {h}: no Settings or Theme row has that name (not used).', '0.73.0'], 'look.color': ['Access column {h}: "{v}" is not a colour (#abc or a Colors name; not used).', '0.73.0'], 'role.chip': ['{r}: cannot save ({n} waiting)', '0.72.0 the save chip when the Role may not save'], 'role.no': ['Your role ({r}) may not save this; it stays on this phone.', '0.72.0 a refused write'], 'auth.before': ['Signed in before as {e}: tap the Google button to sign in again.', 'remembered, no pass'], 'auth.out': ['Not signed in.', 'not signed in'],
     'auth.needed': ['Saving to the sheet needs a sign-in (Settings: Sign-in required for writes).', 'not signed, writes need it'], 'auth.device': ['This device: {d}', 'the device label'], 'auth.askpass': ['Ask for the 30-day pass again', 'button'],
     'auth.signout': ['Sign out on this phone', 'button'], 'auth.signedout': ['Signed out on this phone.', 'after sign out'], 'auth.asking': ['Asking the sheet for the pass…', 'asking'], 'tpl.signfirst': ['Sign in with Google first (Tools > Sign in): the template owner is an email (Settings Template owner).', '0.69.0: Templates screen, not signed in'], 'auth.chip': ['Sign in with Google first ({n} waiting)', 'the save chip while not signed in'], 'auth.footout': ['not signed in (tech {t})', 'footer when not signed in'],
@@ -10285,7 +10288,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (first && !Object.keys(lookNow()).length) return;   // nothing personal: the page as drawn
     if (lastShow) { const { L, T: TT, n, wanted } = lastShow; try { show(L, TT, n.slice(), 'look', wanted); } catch (e) {} } }
   const lookLine = () => (LOOK_ON.length ? T('look.on', { v: LOOK_ON.join(', ') }) : '') + (LOOK_NOTES.length ? (LOOK_ON.length ? ' ' : '') + LOOK_NOTES.join(' ') : '');
-  function roleApply() { roleNo = ''; try { applyLook(); } catch (e) {} try { applyVis(); paintNotes(); paintChip(); paintSignin(); } catch (e) {} }
+  function roleApply() { roleNo = myRole() === 'viewer' ? 'viewer' : '';   // 0.73.1 (Task no. 234 R5): a viewer stays a viewer (no doomed retry)
+    try { applyLook(); } catch (e) {} try { applyVis(); paintNotes(); paintChip(); paintSignin(); } catch (e) {} }
   function roleRefused(r) { if (!r || !r.needRole) return false; roleNo = String(r.role || myRole() || 'viewer'); const a = authGet(); if (r.role && ROLES[r.role] != null && a.role !== r.role) { a.role = r.role; authSave(a); } try { paintChip(); paintNotes(); } catch (e) {} return true; }
   function seeNeed(v) { const k = String(v == null ? '' : v).trim().toLowerCase().replace(/\s+/g, ' '); return k in SEE ? SEE[k] : null; }
   const NEVER_HIDE = a => a === 'proof-badge' || a === 'toggle-tray' || a === 'google-signin';
@@ -10300,16 +10304,21 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (signedIn()) return T('auth.as', { e: a.who || (gTok && gTok.email) || '', p: personNow() + ', ' + myRole() }) + ' ' + pass;   // 0.72.0: + the Role
     return (a.who ? T('auth.before', { e: a.who }) : T('auth.out')) + (needSign() ? ' ' + T('auth.needed') : ''); }
   function closeSignin() { const o = document.getElementById('proof-signin'); if (o) o.remove(); }
-  function openSignin() { closeSignin(); try { if (document.body.classList.contains('proof-tray-open')) toggleTray(); } catch (e) {}
+  function openSignin() { closeSignin(); switchOpen = false; try { if (document.body.classList.contains('proof-tray-open')) toggleTray(); } catch (e) {}
     const el = document.createElement('div'); el.id = 'proof-signin'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('auth.title')); document.body.appendChild(el); paintSignin();
     gLoad().then(() => { gInit(); const box = el.querySelector('.ps-gbtn'); if (box && !box.children.length) google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill' }); }, e => { const m = el.querySelector('.ps-gmsg'); if (m) m.textContent = e.message; }); }
   function paintSignin() { const el = document.getElementById('proof-signin'); if (!el) return; const a = authGet(), keep = el.querySelector('.ps-gbtn');
     el.innerHTML = '<div class="pt-head"><b>' + esc(T('auth.title')) + '</b><button type="button" data-g="close" aria-label="' + esc(T('tpl.close')) + '">×</button></div><div class="ps-who">' + esc(whoLine()) + '</div>' + (signedIn() && lookLine() ? '<div class="ps-look">' + esc(lookLine()) + '</div>' : '') +
       '<div class="ps-dev">' + esc(T('auth.device', { d: DEVICE_LABEL })) + '</div><div class="ps-gmsg"></div><div class="ps-gslot"></div><div class="ps-acts">' +
       (gValid() && !passOk(a) ? '<button type="button" data-g="pass">' + esc(T('auth.askpass')) + '</button>' : '') + (a.who || gValid() ? '<button type="button" data-g="out">' + esc(T('auth.signout')) + '</button>' : '') + '</div>';
-    const slot = el.querySelector('.ps-gslot'); if (keep) slot.replaceWith(keep); else slot.outerHTML = '<div class="ps-gbtn"></div>'; }
+    const slot = el.querySelector('.ps-gslot'); if (keep) slot.replaceWith(keep); else slot.outerHTML = '<div class="ps-gbtn"></div>';
+    // 0.73.1 (Danny 11:29): signed in = a 'Switch account' button; Google's own button shows after it is tapped (Google's button text cannot be changed)
+    const gb = el.querySelector('.ps-gbtn'), on = signedIn() && !switchOpen; if (gb) gb.classList.toggle('ps-hide', on);
+    if (on && gb) gb.insertAdjacentHTML('beforebegin', '<button type="button" class="ps-switch" data-g="switch">' + esc(T('auth.switch')) + '</button>'); }
+  let switchOpen = false;
   document.addEventListener('click', e => { const el = document.getElementById('proof-signin'); if (!el || !el.contains(e.target)) return; const b = e.target.closest('[data-g]'); if (!b) return; e.preventDefault(); e.stopPropagation();
-    if (b.dataset.g === 'close') closeSignin(); else if (b.dataset.g === 'out') { gSignOut(); try { roleApply(); } catch (x) {} paintSignin(); paintNotes(); say(T('auth.signedout'), 'done', 4000); }
+    if (b.dataset.g === 'switch') { switchOpen = true; paintSignin(); return; }   // 0.73.1
+    if (b.dataset.g === 'close') { switchOpen = false; closeSignin(); } else if (b.dataset.g === 'out') { gSignOut(); try { roleApply(); } catch (x) {} paintSignin(); paintNotes(); say(T('auth.signedout'), 'done', 4000); }
     else if (b.dataset.g === 'pass') { say(T('auth.asking'), 'info', 6000); getPass(true).then(() => { paintSignin(); paintNotes(); }); } }, true);
   window.EngineActions['google-signin'] = () => openSignin();
   // ---------- 0.66.0 (Prompts no. 224 S2, plan D): the TEMPLATES screen (Tools > Templates) ----------
@@ -10392,6 +10401,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     tplBusy = false; if (r && r.version) noteDoor(r.version);
     if (r && r.error === 'unknown op') { paintTpl(); say(T('tpl.olddoor'), 'warn', 12000); return false; }
     if (authRefused(r)) { paintTpl(); say(String(r.error || T('auth.first')), 'warn', 9000); return false; }
+    if (roleRefused(r)) { paintTpl(); say(String(r.error), 'warn', 9000); return false; }   // 0.73.1 (R4)
     if (r && r.changed) { paintTpl(); say(T('tpl.changedsheet', { f: [].concat(r.changed).slice(0, 3).join(', ') }), 'warn', 12000); return false; }
     if (!r || !r.ok) { paintTpl(); say(T('tpl.refused', { why: (r && r.error) || 'no answer' }), 'warn', 10000); return false; }
     // the sheet now holds it: the phone's copy of the tab takes the column and this phone's changes for it are cleared
@@ -11045,7 +11055,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const body = JSON.stringify(Object.assign(authB(), { op: 'ai', mode, labels: V.labels, hint, model: setOf('ai model'), tech: techName(), readId }, extra));
     S0.pend = null; S0.busy++; S0.paint && S0.paint();
     const go = () => { const ac = typeof AbortController !== 'undefined' ? new AbortController() : null; if (ac) S0.ctrls.push(ac); let tm = null;
-      const p = fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, signal: ac ? ac.signal : undefined }).then(a => a.json()).then(j => { try { authRefused(j); } catch (e) {} return j; });
+      const p = fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, signal: ac ? ac.signal : undefined }).then(a => a.json()).then(j => { try { authRefused(j); roleRefused(j); } catch (e) {} return j; });
       const t = new Promise((_, no) => { tm = setTimeout(() => { if (ac) { try { ac.abort(); } catch (e) {} } no(Object.assign(new Error('time-out'), { timeout: true })); }, scanWaitMs()); });
       return Promise.race([p, t]).finally(() => { clearTimeout(tm); S0.ctrls = S0.ctrls.filter(x => x !== ac); }); };
     const retry = (e) => { if (e && e.timeout) throw e; if (S0.gen !== gen) throw e; return new Promise(r => setTimeout(r, 1500)).then(go); };   // a network error: once more, the SAME read id
@@ -11470,6 +11480,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     sbBusy = true; say('Saving the site…', 'info', 30000); let r = null;
     try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...authB(), op: 'newSite', tech: techName(), site }) }).then(a => a.json()), 30000); }
     catch (e) { sbBusy = false; say('No answer from the sheet (no signal, or the sheet is slow). It may have saved: tap Save site again (nothing is doubled; it says what it finds).', 'warn', 12000); return; }
+    try { authRefused(r); roleRefused(r); } catch (e) {}   /* 0.73.1 (Task no. 234 S4 / R4) */
     sbBusy = false; if (r && r.version) noteDoor(r.version);
     if (r && r.error === 'unknown op') { say('Saving a site needs the newer test script (test-door-' + DOOR_NEED + ': paste it, then New version). Nothing saved; the site stays on this phone.', 'warn', 12000); return; }
     if (r && !r.ok && r.taken === d.id) { d.id = sbStamp(); sbKeep(); say('Nothing was written: ' + r.error + '. Tap Save site again to save ' + site.name + ' as a new site.', 'warn', 15000); return; }   // 0.40.0 (test-door-9): the id is another site's
@@ -11513,6 +11524,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     sbBusy = true; say(remove ? 'Removing the site…' : 'Saving the changes…', 'info', 30000); let r = null;
     try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...authB(), op: 'editSite', tech: techName(), site }) }).then(a => a.json()), 30000); }
     catch (e) { sbBusy = false; say('No answer from the sheet (no signal, or the sheet is slow). It may have changed: tap Reload, then Edit site to see.', 'warn', 12000); return; }
+    try { authRefused(r); roleRefused(r); } catch (e) {}   /* 0.73.1 (Task no. 234 S4 / R4) */
     sbBusy = false; if (r && r.version) noteDoor(r.version);
     if (r && r.error === 'unknown op') { say('Changing a site needs the newer test script (test-door-' + DOOR_NEED + ': paste it, then New version). Nothing changed; your changes stay on this phone.', 'warn', 12000); return; }
     if (!r || !r.ok) { say('The sheet refused the changes: ' + ((r && r.error) || 'no answer') + '. Nothing changed.', 'warn', 12000); return; }
@@ -11570,6 +11582,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (!url) { locBusy = false; say(LOC_MSG.script, 'warn', 9000); return; }
     let r = null; try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...authB(), op: 'whereAmI', tech: techKey(), lat: f.lat, lng: f.lng }) }).then(a => a.json()), 20000); }
     catch (e) { locBusy = false; say(LOC_MSG.signal, 'warn', 9000); return; }
+    try { authRefused(r); roleRefused(r); } catch (e) {}   /* 0.73.1 (R4) */
     locBusy = false; if (r && r.version) noteDoor(r.version);
     if (!r || !r.ok || !r.parts) { say(r && (/^test-door-[1-6]$/.test(String(r.version || '')) || r.error === 'unknown op') ? LOC_MSG.old : ((r && r.error) || LOC_MSG.gps), 'warn', 12000); return; }
     const m = locStore(); m.last = { parts: r.parts, full: r.full || '', at: Date.now() }; lsSet(K_LOC, m);
@@ -12566,7 +12579,47 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // 0.22.1 (no. 149, fix 4): an empty cell can come as null or as {v:null} (real Google): both are '' (never the word 'null')
   function cellText(c, str) { if (c == null) return ''; const v = c.f != null && typeof c.v !== 'number' ? c.f : c.v; return v == null ? '' : (str ? String(v) : v); }
   // 0.22.4: one gviz call (JSONP); extra = more URL parameters (headers=, range=); answers Google's table
-  function gvizCall(tab, extra, timeoutMs) {
+  // 0.73.1 (C7 CARRY 69, confirmed by Danny 11:38: a Safari Private tab reads fine): every sheet read on Danny's iPhone failed since 08:21
+  // ('could not load', online, saves fine), signed in or out. 08:21 = his first Sign in with Google on that phone: Safari is now logged in to
+  // Google (2 accounts) and sends those cookies with the page's script-tag reads (gviz), and Google answers them with an account page, not
+  // data. Signing out of the proof page does not log Safari out of Google. Reads now go COOKIE-FREE first (fetch, credentials omit), then
+  // through the door (op readTabs, display text), and the old script tag (gviz) only last; the way that worked is kept on the phone and
+  // tried first next time. Every way's error is kept, so the footer says the real reason (never 'no signal' while the phone is online).
+  const NET_ERR = /could not load|failed to fetch|load failed|networkerror|no answer|time-?out|abort|no signal|no script address/i;
+  const offWhy = () => (typeof navigator !== 'undefined' && navigator.onLine === false) || !readErrs.length ? 'offline' : readErrs.slice(-3).every(x => NET_ERR.test(x)) ? 'offline? no answer: ' + readWhy() : 'online; ' + readWhy();   // 0.73.1: the real reason, never a bare 'no signal' while the phone is online
+  const K_READVIA = 'proofc-readvia.v1', READ_WAYS = ['fetch', 'door', 'gviz'];
+  let readVia = (() => { try { const v = localStorage.getItem(K_READVIA); return READ_WAYS.indexOf(v) >= 0 ? v : 'fetch'; } catch (e) { return 'fetch'; } })(), readErrs = [];
+  window.__proofReadVia = () => readVia; window.__proofReadErrs = () => readErrs.slice();
+  const readWhy = () => readErrs.slice(-3).join('; ');
+  function gvizCall(tab, extra, timeoutMs) { const ways = [readVia].concat(READ_WAYS.filter(w => w !== readVia));
+    let i = 0; const errs = [];
+    const next = () => { const w = ways[i++]; if (!w) { readErrs = readErrs.concat(errs).slice(-12); return Promise.reject(new Error(errs.join('; ') || 'could not load')); }
+      if (w === 'door' && !scriptUrl()) return next();
+      const p = w === 'gviz' ? gvizJsonp(tab, extra, timeoutMs) : w === 'fetch' ? gvizFetch(tab, extra, timeoutMs) : doorTab(tab, extra);
+      return p.then(t => { if (readVia !== w) { readVia = w; try { localStorage.setItem(K_READVIA, w); } catch (e) {} } if (errs.length) lastAction = T('read.' + w, { why: errs.join('; ') }); return t; },
+        e => { errs.push(w + ': ' + String((e && e.message) || e).slice(0, 120)); if (typeof navigator !== 'undefined' && navigator.onLine === false) { readErrs = readErrs.concat(errs).slice(-12); throw new Error('no signal'); } return next(); }); };
+    return next(); }
+  const gvizUrl = (tab, extra, out) => 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?' + extra + '&sheet=' + encodeURIComponent(tab) + '&tqx=' + out + '&t=' + Date.now();
+  function gvizFetch(tab, extra, timeoutMs) {   // no cookies: Google answers as to anyone with the link
+    return withTimeout(fetch(gvizUrl(tab, extra, 'out:json'), { credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' }).then(async r => {
+      if (!r.ok) throw new Error('HTTP ' + r.status); const t = await r.text(), a = t.indexOf('('), z = t.lastIndexOf(')');
+      if (a < 0 || z < a) throw new Error(/<html/i.test(t) ? 'Google answered with a web page, not data' : 'not data'); const d = JSON.parse(t.slice(a + 1, z));
+      if (!(d && d.status === 'ok' && d.table)) throw new Error((d && d.errors && d.errors[0] && d.errors[0].detailed_message) || 'the sheet refused'); return d.table; }), timeoutMs || 10000); }
+  let doorQ = null;
+  function doorTab(tab, extra) { const url = scriptUrl(); if (!url) return Promise.reject(new Error('no script address'));
+    if (!doorQ) { const q = doorQ = { tabs: {}, p: null }; q.p = new Promise(r => setTimeout(r, 40)).then(() => { doorQ = null;
+      return withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: TOKEN, op: 'readTabs', tabs: Object.keys(q.tabs) }) }).then(x => x.json()), 25000); }); }
+    const q = doorQ; q.tabs[tab] = 1;
+    return q.p.then(d => { if (d && d.version) try { noteDoor(d.version); } catch (e) {} if (d && d.error === 'unknown op') throw new Error('the script is older than test-door-21');
+      const g = d && d.ok && d.tabs && d.tabs[tab]; if (!Array.isArray(g)) throw new Error((d && d.error) || 'no such tab'); return gridTable(g, extra); }); }
+  function gridTable(g, extra) {   // a tab as display text -> Google's table shape for this read (headers=N, range=A:B)
+    const ex = {}; String(extra || '').split('&').forEach(x => { const i = x.indexOf('='); if (i > 0) ex[x.slice(0, i)] = x.slice(i + 1); });
+    let rows = g.map(r => (r || []).map(v => String(v == null ? '' : v))); const rg = /^(\d+):(\d+)$/.exec(ex.range || ''); if (rg) rows = rows.slice(Number(rg[1]) - 1, Number(rg[2]));
+    while (rows.length && rows[rows.length - 1].every(v => v === '')) rows.pop();
+    const w = Math.max(0, ...rows.map(r => r.length)), n = Math.min(Number(ex.headers == null ? 1 : ex.headers) || 0, rows.length), head = rows.slice(0, n), body = rows.slice(n);
+    const cols = Array.from({ length: w }, (_, i) => ({ id: String.fromCharCode(65 + (i % 26)), label: head.map(r => r[i] || '').filter(Boolean).join(' ') }));
+    return { cols, rows: body.map(r => ({ c: Array.from({ length: w }, (_, i) => (r[i] == null || r[i] === '' ? null : { v: r[i], f: r[i] })) })) }; }
+  function gvizJsonp(tab, extra, timeoutMs) {
     return new Promise((res, rej) => {
       const cb = '__proofCb' + Date.now() + Math.floor(Math.random() * 1e6), s = document.createElement('script');
       const t = setTimeout(() => { cleanup(); rej(new Error('no answer')); }, timeoutMs || 8000);
@@ -12817,7 +12870,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     notes = n.concat(b.refused, b.warned || []);
     if (T.pending && T.rows.length) notes.push(T.rows.length + ' tweak(s) on this device are not saved to the sheet yet: press Save tweaks.');
     // round B1 (Danny's iPhone, U79): 'Reloaded' only when the sheet was really read; offline the line says what happened
-    if (reason === 'reload') lastAction = (L.offline ? 'The sheet could not be read at ' + hhmm() + ' (no signal): showing the saved layout, ' : 'Reloaded ' + hhmm() + ', ') + b.used + ' rows, ' + b.refused.length + ' refused, ' + nt + ' tweaks.';
+    if (reason === 'reload') lastAction = (L.offline ? 'The sheet could not be read at ' + hhmm() + ' (' + offWhy() + '): showing the saved layout, ' : 'Reloaded ' + hhmm() + ', ') + b.used + ' rows, ' + b.refused.length + ' refused, ' + nt + ' tweaks.';
     paintNotes(); if (barOpen) barSync();
     return true;
   }
@@ -12841,7 +12894,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   }
   function reload() {
     const lost = changedFrom(applied).length;
-    return load('reload').then(() => { lastShort = (info.offline ? 'Offline: showing the saved layout' : 'Reloaded ' + hhmm()) + (lost ? ' · ' + lost + ' unsaved dropped' : ''); /* round A.2: offline = the saved layout */ if (lost) { lastAction += ' ' + lost + ' unsaved inspector change(s) dropped.'; paintNotes(); } });
+    return load('reload').then(() => { lastShort = (info.offline ? (/^offline/.test(offWhy()) ? 'Offline: showing the saved layout' : 'Sheet not read (' + offWhy() + '): showing the saved layout') : 'Reloaded ' + hhmm()) + (lost ? ' · ' + lost + ' unsaved dropped' : ''); /* round A.2: offline = the saved layout */ if (lost) { lastAction += ' ' + lost + ' unsaved inspector change(s) dropped.'; paintNotes(); } });
   }
 
   async function post(body) {
@@ -14069,7 +14122,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     return call.__visit ? 'Not saved yet' : '';
   }
   function paintChip() { const t = chipText(), k = !scriptUrl() ? 'off' : saveSt.st === 'error' ? 'err' : outbox().length && !sending ? 'wait' : saveSt.st;
-    document.querySelectorAll('#viewport-canvas-frame .proof-savechip').forEach(c => { if (c.textContent !== t) c.textContent = t; c.setAttribute('data-st', k || ''); }); }
+    document.querySelectorAll('#viewport-canvas-frame .proof-savechip').forEach(c => { if (c.textContent !== t) { c.textContent = t; c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; } c.setAttribute('data-st', k || ''); }); }   // 0.73.1 (Task no. 234 R6): a one-shot animation plays again on a new chip text
   const visitNote = () => !savingOn() ? '' : !scriptUrl() ? 'Saving to the sheet is off (no script address)' : saveSt.missing && saveSt.missing.length ? 'The Visits tab has no column for: ' + saveSt.missing.join(', ') : '';
   window.EngineSlots['save-chip'] = { render(p) { return '<div class="proof-cell proof-savechip" role="button" tabindex="0" style="font-size:' + Math.min(11, p.fontSize || 10) + 'px">' + esc(chipText()) + '</div>'; } };
   document.addEventListener('click', e => { const c = e.target && e.target.closest && e.target.closest('.proof-savechip'); if (!c || !isLiveInteraction) return; e.stopPropagation(); if (histQuiet()) { say('History is read only: nothing to save here.', 'info', 4000); return; } /* 0.49.0 (R1 (3)) */ saveCall('tap'); flushOutbox(); }, true);
@@ -14561,7 +14614,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const viewFirst = usesB2 && !document.querySelector('#viewport-canvas-frame .proof-viewcell') ? viewText() + ' · ' : '';   // 0.22.3: no view-line row = the view starts the footer
     const hl = HIDDEN.lost, hf = HIDDEN.fixed;   // 0.22.4: cells Google sent empty: not read = a warning first on the line; read anyway = said after the refused count
     const head = (hl ? '\u26a0 ' + hl + ' sheet cell' + (hl > 1 ? 's' : '') + ' not read (tap) · ' : '') + viewFirst + 'proof ' + PROOF_VERSION + ' · profile ' + (info.profile || '?') + (chosenProfile() === 'auto' ? ' (auto)' : '') + ' · ' + DEVICE_LABEL + ' · ' + (signedIn() ? personNow() || authGet().who : T('auth.footout', { t: String(SETTINGS['tech name'] || '').trim() || DEVICE_LABEL })) +
-      (info.offline ? ' · sheet not read (offline) ' + hhmm(info.readAt) : ' · read ' + (info.readAt ? hhmm(info.readAt) : '-')) + ' · ' + info.rows + ' rows, ' + (info.refused + (notes || []).filter(x => /^(Sites|Call types|Comments) row \d+ refused/.test(String(x && x._note || x))).length) + ' refused' + (hf ? ' · ' + hf + ' text cell' + (hf > 1 ? 's' : '') + ' read' : '') + ' · ' + info.tweaks + ' tweaks applied' + (info.pending ? ' (not saved yet)' : '') + (usesB2 ? ' · view ' + viewWord() + ', template ' + (callView.tpl || 'none') + (callView.callType ? ', call type ' + callView.callType : '') : '');   // C1b: the call type
+      (info.offline ? ' · sheet not read (' + offWhy() + ') ' + hhmm(info.readAt) : ' · read ' + (info.readAt ? hhmm(info.readAt) : '-')) + ' · ' + info.rows + ' rows, ' + (info.refused + (notes || []).filter(x => /^(Sites|Call types|Comments) row \d+ refused/.test(String(x && x._note || x))).length) + ' refused' + (hf ? ' · ' + hf + ' text cell' + (hf > 1 ? 's' : '') + ' read' : '') + ' · ' + info.tweaks + ' tweaks applied' + (info.pending ? ' (not saved yet)' : '') + (usesB2 ? ' · view ' + viewWord() + ', template ' + (callView.tpl || 'none') + (callView.callType ? ', call type ' + callView.callType : '') : '');   // C1b: the call type
     const unsaved = info.readAt ? changedFrom(applied).length : 0;
     const lost = info.readAt && structChanged();
     n.innerHTML = '<b>' + esc(head) + '</b>' + (unsaved ? '<br><span class="proof-last">' + unsaved + ' change(s) not saved yet.</span> <button type="button" id="proof-save-now">Save tweaks</button>' : '') + (lost ? '<br><span class="proof-warn">' + esc(NOT_KEPT) + '</span>' : '') + (info.sourceText ? '<br>' + esc(info.sourceText) : '') + (lastAction ? '<br><span class="proof-last">' + esc(lastAction) + '</span>' : '') + (visitNote() ? '<br><span class="proof-warn">' + esc(visitNote()) + '</span>' : '') + notes.map(x => '<br>' + esc(x)).join('');

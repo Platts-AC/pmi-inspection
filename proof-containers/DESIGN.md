@@ -793,3 +793,19 @@
   (70-150 % of the frozen top rows' heightPx).
 - A new look (sign-in as another person, the Role / look answer on open) redraws from the same read (show(..., 'look'), no network).
   The Sign in box: 'Your look: Accent color cyan, Logo DALTON.' + the notes. Test r100 (7).
+
+## 0.73.1 (C7 CARRY 69: the sheet reads after a Google sign-in) (script: test-door-21)
+- Cause (confirmed by Danny 11:38, a Safari Private tab reads fine): since his first Sign in with Google (08:21) Safari is logged in to
+  Google (2 accounts) and sends those cookies with the page's gviz script tags; Google answers with an account page, not data, so every
+  read failed ('could not load') while saves (the door) worked. Signing out of the page does not log Safari out of Google.
+- gvizCall now tries the ways in order: fetch (credentials omit, tqx=out:json: no cookies), the door (test-door-21 op readTabs: one batched
+  call, every tab but Access / 'undo ...' copies, display text -> gridTable() = Google's table shape for headers=N / range), the old script
+  tag last. The way that worked is kept on the phone (proofc-readvia.v1) and tried first next time. Every failed way's error is kept: the
+  footer / Reload message say 'sheet not read (online; fetch: ...; door: ...; gviz: ...)', 'offline' only when the phone is offline.
+- Sign in box: signed in = a 'Switch account' button; Google's own button (its text cannot be changed) shows after a tap.
+- Harness: gvizDown / cookieBlock options, readAll (every fixture tab for readTabs), CORS header on fetch reads. Tests r101 (5), door21 (4).
+- Task no. 234 (folded in): R1 the 'Who email' column on a Changes tab with no spare column gets a column first (insertColumnAfter); R2
+  op session checks a sent token with Google before minting a pass (a valid pass + a dummy token = refused); R3 the Template owner emails
+  count only for Save to sheet (roleOk_ / tplSave_), never as the Role; S4 / R4 newSite, editSite, whereAmI, tplSave and Scan drop a
+  refused pass and keep a Role refusal; R5 a viewer stays refused after Reload (no doomed retry); R6 a one-shot Save chip animation plays
+  again when the chip text changes. Tests door21 T1-T3; door20 R4 (the session says tech).
