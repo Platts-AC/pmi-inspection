@@ -1040,6 +1040,8 @@ body.proof-autofill-mode > *:not(#proof-autofill){display:none !important}
 #proof-status.warn{color:#fde68a;border-color:#b45309}
 #proof-status.mirror{position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}   /* 0.70.0: the old line, kept one round as a hidden mirror */
 #proof-msg{position:fixed;left:6px;right:6px;top:calc(env(safe-area-inset-top,0px) + 2px);z-index:2147483647;box-sizing:content-box;font:600 12px/16px system-ui,sans-serif;min-height:16px;max-height:calc(var(--ml,2) * 16px);padding:2px 8px;border-radius:6px;background:rgba(15,23,42,.94);border:1px solid #334155;color:#cbd5e1;white-space:normal;overflow:hidden;overflow-wrap:anywhere;cursor:pointer;-webkit-user-select:none;user-select:none}
+#viewport-canvas-frame .grid-split-partition.proof-nosee{visibility:hidden !important;pointer-events:none !important}#viewport-canvas-frame .grid-row-band.proof-nosee-band{display:none !important}   /* 0.72.0: Who can see */
+.proof-logo-text{font:800 13px/1.1 system-ui,sans-serif;color:#5eead4;letter-spacing:.04em;white-space:nowrap}#proof-signin .ps-look{margin:4px 0 6px;font:13px system-ui,sans-serif;color:#fbbf24}   /* 0.73.0 */
 #proof-msg.empty{background:transparent;border-color:transparent;pointer-events:none}
 #proof-msg.done{color:#6ee7b7;border-color:#065f46}
 #proof-msg.warn{color:#fde68a;border-color:#b45309}
@@ -1340,6 +1342,8 @@ body.light-theme #proof-status{background-color:#eff2f9!important;border:1px sol
 body.light-theme #proof-status.done{color:#106041!important;border-color:#baded4!important}
 body.light-theme #proof-status.warn{color:#675202!important}
 body.light-theme #proof-msg{background-color:#eff2f9!important;border:1px solid #bfcad9!important;color:#415670!important}
+body.light-theme .proof-logo-text{color:#0c5f52!important}
+body.light-theme #proof-signin .ps-look{color:#6d4f02!important}
 body.light-theme #proof-msg.done{color:#106041!important;border-color:#baded4!important}
 body.light-theme #proof-msg.warn{color:#675202!important}
 body.light-theme #proof-msg.more::after{color:#47556a!important}
@@ -4144,7 +4148,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.71.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.73.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4154,7 +4158,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.71.0', stamp: '2026-11-29 09:34:21', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.73.0', stamp: '2026-11-29 10:49:31', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8831,7 +8835,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.71.0';
+  const PROOF_VERSION = '0.73.0';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -8995,7 +8999,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'auth.noacct': ['Google sign-in did not return an account. Try again.', 'sign-in failed'], 'auth.https': ['Google sign-in works on the hosted page (https://platts-ac.github.io/...), not on a downloaded file.', 'not https'],
     'auth.nosignal': ['Could not reach Google sign-in. It needs a signal.', 'no signal'], 'auth.nodoor': ['the test script did not answer', 'pass: no answer'], 'auth.olddoor': ['the test script is older than test-door-18 (paste it)', 'pass: old door'],
     'auth.pass': ['30-day pass: kept on this phone until {d}.', 'the pass line'], 'auth.nopass': ['No 30-day pass yet.', 'no pass'], 'auth.nopasswhy': ['No 30-day pass yet: {why}.', 'no pass + why'],
-    'auth.as': ['Signed in as {e} ({p}).', 'signed in'], 'auth.before': ['Signed in before as {e}: tap the Google button to sign in again.', 'remembered, no pass'], 'auth.out': ['Not signed in.', 'not signed in'],
+    'auth.as': ['Signed in as {e} ({p}).', 'signed in'], 'look.on': ['Your look: {v}.', '0.73.0 the Sign in box: the personal values used'], 'look.never': ['Access column {h}: never personal (not used).', '0.73.0'],
+    'look.bad': ['Access column {h}: "{v}" is not a value that setting takes (not used).', '0.73.0'], 'look.none': ['Access column {h}: no Settings or Theme row has that name (not used).', '0.73.0'], 'look.color': ['Access column {h}: "{v}" is not a colour (#abc or a Colors name; not used).', '0.73.0'], 'role.chip': ['{r}: cannot save ({n} waiting)', '0.72.0 the save chip when the Role may not save'], 'role.no': ['Your role ({r}) may not save this; it stays on this phone.', '0.72.0 a refused write'], 'auth.before': ['Signed in before as {e}: tap the Google button to sign in again.', 'remembered, no pass'], 'auth.out': ['Not signed in.', 'not signed in'],
     'auth.needed': ['Saving to the sheet needs a sign-in (Settings: Sign-in required for writes).', 'not signed, writes need it'], 'auth.device': ['This device: {d}', 'the device label'], 'auth.askpass': ['Ask for the 30-day pass again', 'button'],
     'auth.signout': ['Sign out on this phone', 'button'], 'auth.signedout': ['Signed out on this phone.', 'after sign out'], 'auth.asking': ['Asking the sheet for the pass…', 'asking'], 'tpl.signfirst': ['Sign in with Google first (Tools > Sign in): the template owner is an email (Settings Template owner).', '0.69.0: Templates screen, not signed in'], 'auth.chip': ['Sign in with Google first ({n} waiting)', 'the save chip while not signed in'], 'auth.footout': ['not signed in (tech {t})', 'footer when not signed in'],
     'tpl.title': ['Templates', '0.66.0 Templates screen: title'], 'tpl.close': ['Close', 'Templates screen: the x'], 'tpl.notab': ['This sheet has no Templates tab yet: Templates come from Items / Structure Templates.', 'Templates screen: no tab'],
@@ -9226,7 +9231,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         if (sv) b.insertAdjacentHTML('afterbegin', svgSized(sv, 'w-4 h-4 proof-icon'));
         else if (ICONS[name]) { try { b.insertAdjacentHTML('afterbegin', getActionIconSvg(name, 'w-4 h-4')); } catch (e) {} }
         else b.insertAdjacentHTML('afterbegin', '<span class="proof-iclab">' + esc(p.label || name) + '</span>'); }); }); }   // no such icon: the Label shows
-  window.EngineSlots['picture'] = { render(p) { const c = String(p.proofPic || '').trim(), sv = /^<svg[\s>]/i.test(c) ? cleanSvg(c) : '', u = sv ? '' : picUrl(c);
+  window.EngineSlots['picture'] = { render(p) { const lg = /(^|\.)logo$/i.test(String(p.proofId || '')) ? String(SETTINGS['logo'] || '').trim() : '';   // 0.73.0: Settings / personal Logo
+    if (lg && !/^<svg[\s>]/i.test(lg) && !picUrl(lg)) return '<div class="proof-cell proof-pic proof-logo-text" role="img" aria-label="' + esc(lg) + '" style="' + cellStyle(p) + ';display:flex;align-items:center;justify-content:center;height:100%;overflow:hidden">' + esc(lg.slice(0, 40)) + '</div>';
+    const c = String(lg || p.proofPic || '').trim(), sv = /^<svg[\s>]/i.test(c) ? cleanSvg(c) : '', u = sv ? '' : picUrl(c);
     const inner = sv ? svgSized(sv, 'proof-pic-svg') : u ? '<img class="proof-pic-img" src="' + esc(u) + '" alt="' + esc(p.label || 'Picture') + '" loading="lazy" referrerpolicy="no-referrer">' : '';
     return '<div class="proof-cell proof-pic" role="img" aria-label="' + esc(p.label || 'Picture') + '" style="' + cellStyle(p) + ';display:flex;align-items:center;height:100%;overflow:hidden">' + inner + '</div>'; } };
   const num = (lo, hi, what) => v => { const n = Number(v); return (String(v).trim() !== '' && isFinite(n) && n >= lo && n <= hi) ? { v: String(n) } : { err: what + ' must be a number from ' + lo + ' to ' + hi }; };
@@ -9307,9 +9314,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // Customer required: no / remind (start value: blank or missing) / yes
   let SETTINGS = {};
   const SETTING_VALUES = { 'undo seconds': '*', 'ai model': ['gemini-2.5-flash', 'gemini-3.5-flash'], 'history default view': '*', 'source tag pattern': '*', 'gear text step': '*', 'gear width step': '*', 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
-    'script url': '*', 'save chip': '*', 'tech name': '*', 'location at save': ['only when i used gps on the call', 'silent read at save if i did not use gps', 'off'], 'reveal chip': '*', 'template owner': '*', 'sign-in required for writes': ['yes', 'no'], 'message line': ['top', 'off'], 'message lines': ['1', '2', '3'], 'animations': ['follow phone', 'always', 'never'], 'animation speed': '*',
+    'script url': '*', 'save chip': '*', 'tech name': '*', 'location at save': ['only when i used gps on the call', 'silent read at save if i did not use gps', 'off'], 'reveal chip': '*', 'template owner': '*', 'sign-in required for writes': ['yes', 'no'], 'message line': ['top', 'off'], 'message lines': ['1', '2', '3'], 'animations': ['follow phone', 'always', 'never'], 'animation speed': '*', 'logo': '*', 'accent color': '*', 'theme': ['phone', 'dark', 'light'], 'header height': '*',
     'section gear': ['on', 'off'], 'placeholder lightness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'placeholder boldness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'system label': '*', 'compare equipment columns': '*', 'area temp compare tolerance': '*', 'report bullet': '*', 'report section style': ['upper', 'as typed'], 'report empty text': '*', 'capacitor in range word': '*', 'capacitor default method': ['live', 'under load', 'bench', 'bench test'], 'capacitor default tolerance': '*', 'capacitor tolerances': '*', 'capacitor report details': ['yes', 'no'], 'filter default size': '*', 'filter widths': '*', 'filter thicknesses': '*', 'outdoor types': '*', 'indoor 1 types': '*', 'indoor 2 types': '*',   /* 0.56.0 (no. 202 H3, H5, H9, H10) */ 'find card main': '*', 'find card lines': '*', 'history card lines': '*' };   // 0.51.0 (no. 195 stage 3, PARTS G, I, K)   // 0.47.0 (no. 192, CARRY 45 (2)): Reveal chip   // 0.38.0 (C7e): Location at save   // '*' = free text, kept as typed (C7b, 0.25.0)   // Debug boxes: 0.22.4; Report format: 0.24.0 (C7a)
-  const SETTING_START = { 'undo seconds': '30', 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '', 'message line': 'top', 'message lines': '2', 'animations': 'follow phone', 'animation speed': '1' };
+  const SETTING_START = { 'undo seconds': '30', 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '', 'message line': 'top', 'message lines': '2', 'animations': 'follow phone', 'animation speed': '1', 'logo': '', 'accent color': '', 'theme': 'phone', 'header height': '100' };
   // 0.56.0 (no. 202 H9, H10, H5): checks for the free-text settings (a bad value = a footer note + the built-in value)
   const numList = t => String(t).split(',').map(x => x.trim()).filter(Boolean);
   const SETTING_CHECK = {
@@ -9319,6 +9326,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'gear width step': v => { const n = Number(String(v).replace(',', '.')); return isFinite(n) ? '' : 'must be a whole number (1 to 5)'; },
     'undo seconds': v => { const n = Number(String(v).replace(',', '.')); return isFinite(n) ? '' : 'must be a whole number of seconds (5 to 120)'; },   // 0.61.1 (no. 217 G)
     'area temp compare tolerance': v => { const n = Number(v.replace(',', '.')); return isFinite(n) && n >= 0 ? '' : 'must be a number (°F)'; },
+    'header height': v => { const n = Number(String(v).replace('%', '').replace(',', '.')); return isFinite(n) && n >= 70 && n <= 150 ? '' : 'must be a number from 70 to 150 (% of today)'; },   // 0.73.0
     'animation speed': v => { const n = Number(String(v).replace(',', '.')); return isFinite(n) && n >= 0.5 && n <= 3 ? '' : 'must be a number from 0.5 to 3 (1 = normal)'; },   // 0.71.0
     'capacitor default tolerance': v => { const n = Number(v.replace('%', '')); return isFinite(n) && n >= 1 && n <= 50 ? '' : 'must be a number from 1 to 50'; },
     'capacitor tolerances': v => { const l = numList(v.replace(/%/g, '')); return l.length && l.length <= 8 && l.every(x => isFinite(Number(x)) && Number(x) >= 1 && Number(x) <= 50) ? '' : 'must be 1 to 8 numbers from 1 to 50 (e.g. 5, 6, 10)'; },
@@ -10230,27 +10238,78 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (!force && Date.now() - passTry < 600000) return false; passTry = Date.now(); let r = null; passBusy = true; try { paintSignin(); } catch (e) {}
     try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: TOKEN, op: 'session', idToken: gTok.jwt })   /* 0.69.0 (Task no. 228 S3): only Google's token: always a fresh pass */ }).then(x => x.json()), 20000); } catch (e) { r = null; } passBusy = false;
     const a = authGet(); if (r && r.version) try { noteDoor(r.version); } catch (e) {}
-    if (r && r.ok && typeof r.session === 'string' && Number(r.expires) > Date.now()) { a.session = { t: r.session, exp: Number(r.expires) }; a.person = String(r.person || ''); a.last = { at: Date.now(), ok: true }; authSave(a); return true; }
+    if (r && r.ok && typeof r.session === 'string' && Number(r.expires) > Date.now()) { a.session = { t: r.session, exp: Number(r.expires) }; a.person = String(r.person || ''); a.role = ROLES[String(r.role || '')] != null ? String(r.role) : ''; a.look = r.look && typeof r.look === 'object' ? r.look : {}; a.last = { at: Date.now(), ok: true }; authSave(a); try { roleApply(); } catch (e) {} return true; }
     a.last = { at: Date.now(), ok: false, why: !r ? T('auth.nodoor') : r.error === 'unknown op' ? T('auth.olddoor') : String(r.error || 'no pass').slice(0, 120) };
     if (r && r.needSignIn) { a.session = null; a.person = ''; gTok = null; }   // 0.69.0 (Task S4): refused (not on Access, a bad token): nothing of it is kept
     authSave(a); return false; }
+  // 0.72.0 (no. 235 S1): ROLES from the Access tab (owner > admin > tech > viewer; blank = tech). The door decides every write; the page only
+  // hides what the Role may not see (Items / Structure 'Who can see') and keeps a refused write on the phone. The role and the person's look
+  // come with the pass and again, quietly, on every open / Reload (op 'session' with the pass: a read, never a Google pop-up).
+  const ROLES = { viewer: 0, tech: 1, admin: 2, owner: 3 }, SEE = { '': -1, everyone: -1, 'tech and up': 1, 'admin and up': 2, 'owner only': 3 };
+  const myRole = () => { if (!signedIn()) return ''; const r = String(authGet().role || ''); return ROLES[r] != null ? r : 'tech'; };   // signed in, not told yet = tech
+  const myRank = () => { const r = myRole(); return r ? ROLES[r] : -1; };
+  let roleAsked = 0, roleNo = '';
+  async function roleRefresh() { const url = scriptUrl(), a0 = authGet(); if (!url || !passOk(a0) || Date.now() - roleAsked < 3000) return false; roleAsked = Date.now(); let r = null;
+    try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: TOKEN, op: 'session', session: a0.session.t }) }).then(x => x.json()), 15000); } catch (e) { return false; }   // offline: the last answer stays
+    if (!r) return false; if (r.needSignIn) { authRefused(r); return false; } if (!r.ok) return false;
+    const a = authGet(); if (String(a.who || '').toLowerCase() !== String(r.email || '').toLowerCase()) return false;
+    a.person = String(r.person || a.person || ''); if (r.role != null) a.role = ROLES[String(r.role)] != null ? String(r.role) : ''; if (r.look && typeof r.look === 'object') a.look = r.look; authSave(a); roleApply(); return true; }
+  // 0.73.0 (no. 235 S2): the PERSONAL LOOK. Every Access column that is not Email / Person / Role / Notes is personal (the door sends only the
+  // signed-in person's own row): a header that matches a Settings row overrides it for that person; a header that matches a Theme row
+  // overrides its Dark colour (a Colors name or #hex; '<row> light' = its Light); blank = the normal tab. Never personal: the sign-in and
+  // owner settings and the script address. Settings rows Logo, Accent color, Theme, Header height (sheet-wide and personal).
+  const LOOK_NAMED = { cyan: '#22d3ee', teal: '#2dd4bf', blue: '#38bdf8', green: '#4ade80', emerald: '#34d399', lime: '#a3e635', yellow: '#facc15', amber: '#fbbf24', orange: '#fb923c', red: '#f87171', rose: '#fb7185', pink: '#f472b6', purple: '#c084fc', violet: '#a78bfa', white: '#ffffff', gray: '#94a3b8', grey: '#94a3b8' };   // plain names (after the Colors tab)
+  const LOOK_NO = { 'sign-in required for writes': 1, 'template owner': 1, 'script url': 1 };
+  let lastShow = null, lookSig = '', LOOK_ON = [], LOOK_NOTES = [];
+  const lookNow = () => { if (!signedIn()) return {}; const l = authGet().look; return l && typeof l === 'object' ? l : {}; };
+  function lookSettings(sheet) { const out = Object.assign({}, sheet), L0 = lookNow(); LOOK_ON = []; LOOK_NOTES = [];
+    Object.keys(L0).forEach(h => { const k = String(h).trim().toLowerCase().replace(/\s+/g, ' '), v = String(L0[h] == null ? '' : L0[h]).trim(); if (!v) return;
+      if (LOOK_NO[k]) { LOOK_NOTES.push(T('look.never', { h })); return; }
+      if (k in SETTING_VALUES || k in SETTING_START) { const chk = SETTING_CHECK[k] && SETTING_CHECK[k](v), list = SETTING_VALUES[k];
+        if (chk || (Array.isArray(list) && list.indexOf(v.toLowerCase()) < 0)) { LOOK_NOTES.push(T('look.bad', { h, v })); return; }
+        out[k] = Array.isArray(list) ? v.toLowerCase() : v; LOOK_ON.push(h + ' ' + (v.length > 24 ? v.slice(0, 24) + '…' : v)); return; }
+      const th = k.replace(/ light$/, ''); if (TH_ROLES.some(r => r[1].toLowerCase() === th)) return;   // a Theme row: lookTheme
+      LOOK_NOTES.push(T('look.none', { h })); });
+    return out; }
+  function lookTheme(base, colors) { const out = {}; Object.keys(base).forEach(k => { out[k] = Object.assign({}, base[k]); }); Object.defineProperty(out, '__anim', { value: base.__anim || {}, enumerable: false });
+    const col = v => { v = String(v || '').trim(); const nm = v[0] !== '#' ? (colors && colors[thName(v)]) || LOOK_NAMED[thName(v)] : null, c = thHex(nm || v); return c ? thFmt(c) : null; };
+    const put = (R, dark, light, h, v) => { const c = col(v); if (!c) { LOOK_NOTES.push(T('look.color', { h, v })); return; } const e = out[R[0]] = out[R[0]] || { dark: null, light: null }; if (dark) e.dark = c; if (light) e.light = c; LOOK_ON.push(h + ' ' + v); };
+    const acc = String(SETTINGS['accent color'] || '').trim(); if (acc) put(TH_ROLES.find(r => r[0] === 'hi'), true, false, 'Accent color', acc);   // Q4: Highlight only
+    const L0 = lookNow(); Object.keys(L0).forEach(h => { const k = String(h).trim().toLowerCase().replace(/\s+/g, ' '), v = String(L0[h] == null ? '' : L0[h]).trim(); if (!v) return;
+      const lt = / light$/.test(k), R = TH_ROLES.find(r => r[1].toLowerCase() === k.replace(/ light$/, '')); if (R) put(R, !lt, lt, h, v); });
+    LOOK_ON = LOOK_ON.filter((x, i, a) => a.indexOf(x) === i); return out; }
+  function lookTop(state) { const th = String(SETTINGS['theme'] || 'phone').trim().toLowerCase(); if (th === 'dark') document.body.classList.remove('light-theme'); else if (th === 'light') document.body.classList.add('light-theme');
+    const hh = Number(String(SETTINGS['header height'] == null || SETTINGS['header height'] === '' ? '100' : SETTINGS['header height']).replace('%', '')), f = isFinite(hh) && hh >= 70 && hh <= 150 ? hh / 100 : 1;
+    if (f !== 1) (state.rows || []).forEach(r => { if (r.sticky && Number(r.heightPx) > 0) r.heightPx = Math.round(Number(r.heightPx) * f); }); }
+  function applyLook() { const sig = JSON.stringify([signedIn() ? authGet().who : '', lookNow()]); if (sig === lookSig) return; const first = !lookSig; lookSig = sig;
+    if (first && !Object.keys(lookNow()).length) return;   // nothing personal: the page as drawn
+    if (lastShow) { const { L, T: TT, n, wanted } = lastShow; try { show(L, TT, n.slice(), 'look', wanted); } catch (e) {} } }
+  const lookLine = () => (LOOK_ON.length ? T('look.on', { v: LOOK_ON.join(', ') }) : '') + (LOOK_NOTES.length ? (LOOK_ON.length ? ' ' : '') + LOOK_NOTES.join(' ') : '');
+  function roleApply() { roleNo = ''; try { applyLook(); } catch (e) {} try { applyVis(); paintNotes(); paintChip(); paintSignin(); } catch (e) {} }
+  function roleRefused(r) { if (!r || !r.needRole) return false; roleNo = String(r.role || myRole() || 'viewer'); const a = authGet(); if (r.role && ROLES[r.role] != null && a.role !== r.role) { a.role = r.role; authSave(a); } try { paintChip(); paintNotes(); } catch (e) {} return true; }
+  function seeNeed(v) { const k = String(v == null ? '' : v).trim().toLowerCase().replace(/\s+/g, ' '); return k in SEE ? SEE[k] : null; }
+  const NEVER_HIDE = a => a === 'proof-badge' || a === 'toggle-tray' || a === 'google-signin';
+  function paintSee() { const rk = myRank(), frame = document.getElementById('viewport-canvas-frame'); if (!frame) return;
+    frame.querySelectorAll('.grid-split-partition').forEach(part => { const c = cellOfPart(part); const hid = !!(c && c.proofSee > rk && !NEVER_HIDE(c.clickAction || '')); if (part.classList.contains('proof-nosee') !== hid) part.classList.toggle('proof-nosee', hid); });
+    frame.querySelectorAll('.grid-row-band').forEach(b => { const ps = Array.from(b.querySelectorAll('.grid-split-partition')), all = ps.length && ps.every(p => p.classList.contains('proof-nosee') || p.classList.contains('proof-blank'));
+      const sec = all && ps.some(p => p.classList.contains('proof-nosee')); if (b.classList.contains('proof-nosee-band') !== sec) b.classList.toggle('proof-nosee-band', sec); }); }
   function authRefused(r) { if (!r || !r.needSignIn) return false; const a = authGet(); a.session = null; authSave(a); gTok = null; try { paintNotes(); paintChip(); } catch (e) {} return true; }   // 0.69.0 (Task S4): the door said no: the pass and the token go
   function gSignOut() { gTok = null; authSave({}); try { google.accounts.id.disableAutoSelect(); } catch (e) {} }
   const whenTxt = t => { const d = new Date(t); return d.toLocaleDateString() + ' ' + hhmm(d); };
   function whoLine() { const a = authGet(), pass = passBusy ? T('auth.asking') : passOk(a) ? T('auth.pass', { d: whenTxt(a.session.exp) }) : a.last && !a.last.ok ? T('auth.nopasswhy', { why: a.last.why }) : T('auth.nopass');
-    if (signedIn()) return T('auth.as', { e: a.who || (gTok && gTok.email) || '', p: personNow() }) + ' ' + pass;
+    if (signedIn()) return T('auth.as', { e: a.who || (gTok && gTok.email) || '', p: personNow() + ', ' + myRole() }) + ' ' + pass;   // 0.72.0: + the Role
     return (a.who ? T('auth.before', { e: a.who }) : T('auth.out')) + (needSign() ? ' ' + T('auth.needed') : ''); }
   function closeSignin() { const o = document.getElementById('proof-signin'); if (o) o.remove(); }
   function openSignin() { closeSignin(); try { if (document.body.classList.contains('proof-tray-open')) toggleTray(); } catch (e) {}
     const el = document.createElement('div'); el.id = 'proof-signin'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('auth.title')); document.body.appendChild(el); paintSignin();
     gLoad().then(() => { gInit(); const box = el.querySelector('.ps-gbtn'); if (box && !box.children.length) google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill' }); }, e => { const m = el.querySelector('.ps-gmsg'); if (m) m.textContent = e.message; }); }
   function paintSignin() { const el = document.getElementById('proof-signin'); if (!el) return; const a = authGet(), keep = el.querySelector('.ps-gbtn');
-    el.innerHTML = '<div class="pt-head"><b>' + esc(T('auth.title')) + '</b><button type="button" data-g="close" aria-label="' + esc(T('tpl.close')) + '">×</button></div><div class="ps-who">' + esc(whoLine()) + '</div>' +
+    el.innerHTML = '<div class="pt-head"><b>' + esc(T('auth.title')) + '</b><button type="button" data-g="close" aria-label="' + esc(T('tpl.close')) + '">×</button></div><div class="ps-who">' + esc(whoLine()) + '</div>' + (signedIn() && lookLine() ? '<div class="ps-look">' + esc(lookLine()) + '</div>' : '') +
       '<div class="ps-dev">' + esc(T('auth.device', { d: DEVICE_LABEL })) + '</div><div class="ps-gmsg"></div><div class="ps-gslot"></div><div class="ps-acts">' +
       (gValid() && !passOk(a) ? '<button type="button" data-g="pass">' + esc(T('auth.askpass')) + '</button>' : '') + (a.who || gValid() ? '<button type="button" data-g="out">' + esc(T('auth.signout')) + '</button>' : '') + '</div>';
     const slot = el.querySelector('.ps-gslot'); if (keep) slot.replaceWith(keep); else slot.outerHTML = '<div class="ps-gbtn"></div>'; }
   document.addEventListener('click', e => { const el = document.getElementById('proof-signin'); if (!el || !el.contains(e.target)) return; const b = e.target.closest('[data-g]'); if (!b) return; e.preventDefault(); e.stopPropagation();
-    if (b.dataset.g === 'close') closeSignin(); else if (b.dataset.g === 'out') { gSignOut(); paintSignin(); paintNotes(); say(T('auth.signedout'), 'done', 4000); }
+    if (b.dataset.g === 'close') closeSignin(); else if (b.dataset.g === 'out') { gSignOut(); try { roleApply(); } catch (x) {} paintSignin(); paintNotes(); say(T('auth.signedout'), 'done', 4000); }
     else if (b.dataset.g === 'pass') { say(T('auth.asking'), 'info', 6000); getPass(true).then(() => { paintSignin(); paintNotes(); }); } }, true);
   window.EngineActions['google-signin'] = () => openSignin();
   // ---------- 0.66.0 (Prompts no. 224 S2, plan D): the TEMPLATES screen (Tools > Templates) ----------
@@ -10259,7 +10318,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // Settings 'Template owner'; the test door writes that template's column on the Templates tab, test-door-17). Changes act at once.
   let tplSel = '', tplCopyOpen = false, tplBusy = false;
   const ownerList = () => String(SETTINGS['template owner'] || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
-  const isOwner = () => { const a = authGet(); return signedIn() && !!a.who && ownerList().indexOf(String(a.who).trim().toLowerCase()) >= 0; };   // 0.69.0 (CARRY 67): the signed-in EMAIL only
+  const isOwner = () => { const a = authGet(); return signedIn() && !!a.who && (myRole() === 'owner' || ownerList().indexOf(String(a.who).trim().toLowerCase()) >= 0); };   // 0.72.0: Role owner (the Template owner emails: one more round)   // 0.69.0 (CARRY 67): the signed-in EMAIL only
   // 0.67.0 (Task no. 225 O2 / O3, R5): the Fields in ENTRY order (Sections as Structure has them, Fields as the Entry Items have them; a
   // Field's Section is the one it sits in on Entry); then the other screens (Long test, New customer ...), then the rest (Other). Fields the
   // Templates tab does not list yet are on it too (from the Fields tab).
@@ -11816,6 +11875,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (r._labelOf) cell.proofLabelOf = r._labelOf;   // C3a
       if (r._clamp) cell.proofClamp = r._clamp;   // 0.22.2 (F16)
       if (r._ct) cell.proofCt = r._ct;   // 0.23.0 (B)
+      { const sv = g('Who can see'), nd = seeNeed(sv); if (nd == null) warned.push(where + ': Who can see "' + sv + '" must be blank (everyone), tech and up, admin and up or owner only; everyone used.');   // 0.72.0 (no. 235)
+        const all = Math.max(nd == null ? -1 : nd, r._secSee == null ? -1 : r._secSee); if (all >= 0) { if (NEVER_HIDE(content) || type === 'badge') warned.push(where + ': ' + (g('Label') || content || id) + ' is always shown (Who can see not used).'); else cell.proofSee = all; } }
       if (r._ph) cell.proofPh = r._ph;   // 0.26.0 (C4): the name box's placeholder
       if (r._lines > 1) cell.proofLines = r._lines;   // C3c: a 2- or 3-row value box
       if (r._lines) cell.proofLinesRaw = r._lines;   // 0.22.4: what the sheet said (the debug line)
@@ -12016,7 +12077,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // opt: { fields: rows or null (null = Round A: no Fields tab), sizes: rows or null, profile }. Refused rows come back as {_refuse}, notes as {_note}.
   function bundleRows(structure, items, opt) {
     opt = opt || {};
-    const out = [], lines = {}, order = [], firstOfSection = {}, firstOfColumn = {}, colIndex = {}, lineCount = {};
+    const out = [], lines = {}, order = [], firstOfSection = {}, firstOfColumn = {}, colIndex = {}, lineCount = {}, secSee = {};
     const g = g2, missing = {};   // 0.26.1: refused Lines that had Items on them (shown in amber at the top of Entry)
     const okNum = (v, lo, hi) => v === '' || (isFinite(Number(v)) && Number(v) >= lo && Number(v) <= hi);
     const wsOf = {}; structure.forEach(r => { const n = g(r, 'Line name'); if (n && !(n in wsOf)) wsOf[n] = { ws: g(r, 'Cell widths'), cells: g(r, 'Cells') }; });   // 0.51.0 (PART H): 'Widths like' = take another Line's Cell widths
@@ -12054,7 +12115,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       const sk = screen + '\u0001' + sec, ck = sk + '\u0002' + col;
       if (colIndex[ck] == null) colIndex[ck] = Object.keys(colIndex).filter(k => k.indexOf(sk + '\u0002') === 0).length + 1;
       lineCount[ck] = (lineCount[ck] || 0) + 1;
-      const L = lines[name] = { where, screen, sec, ci: colIndex[ck], si: lineCount[ck], cells: Number(cells), lh, cw: '', frz: '', fold: '', items: {}, widths: ws.map(Number), tpl: ltp.tpl || null };
+      const L = lines[name] = { where, screen, sec, ci: colIndex[ck], si: lineCount[ck], cells: Number(cells), lh, cw: '', frz: '', fold: '', items: {}, widths: ws.map(Number), tpl: ltp.tpl || null, sk };
+      { const sv = g(r, 'Who can see'), nd = seeNeed(sv); if (nd == null) out.push({ _note: where + ': Who can see "' + sv + '" must be blank, tech and up, admin and up or owner only; everyone used.' }); else if (nd >= 0) secSee[sk] = Math.max(secSee[sk] == null ? -1 : secSee[sk], nd); }   // 0.72.0: one Line's value = the whole Section
       // Cell widths: one share per cell (empty = all equal). Fewer numbers than cells: the rest are 1; more: the extra are not used (a note says so)
       if (ws.length && ws.length !== L.cells) out.push({ _note: where + ': Cell widths "' + wsRaw + '" has ' + ws.length + ' number(s) for ' + L.cells + ' cell(s): ' + (ws.length < L.cells ? 'the rest are 1.' : 'the extra are not used.') });
       // one home each (Danny 19:46): Column width on the FIRST line of its Column, Freeze on the FIRST line of its Section
@@ -12184,6 +12246,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
           if (String(o['Visible when'] || '').trim().toLowerCase() === 'never' && !isBadgeRow(o)) { o['Type'] = 'text'; o['Content'] = ''; o['Slot'] = ''; o['Visible when'] = 'always'; o['Sub label'] = ''; ['_fieldDef', '_tpl', '_join', '_label', '_input', '_wheel'].forEach(k => { delete o[k]; }); } }   // hidden = an empty cell, nothing moves (0.12.2, R5: no Templates, no unit)
         else { o['Type'] = 'text'; o['Content'] = ''; o['Weight'] = wv; o['Visible when'] = 'always'; o['Id'] = locId(name, c); o._where = L.where; o._blank = true; }
         o._loc = locId(name, c); o._line = name; if (L.tpl) o._ltpl = L.tpl;   // round B2
+        if (secSee[L.sk] != null) o._secSee = secSee[L.sk];   // 0.72.0
         const own = { min: o['Min size'], max: o['Max size'] }, from = {};
         [SZ['*'], SZ.line[name], SZ.item[o['Id']]].forEach(S => { if (S) sizeCols.forEach(k => { if (S[k] != null) { o[k] = S[k]; if (S._where) from[k] = S._where[k]; } }); });
         // 0.12.1 (BT-44): Profile sizes that end with Min above Max on one item are not used for it (the item keeps its own)
@@ -12262,9 +12325,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const th = await thP, thRows = th && hasCols(th, ['Role', 'Dark']) ? th.rows : null, co = await coP, coRows = co && hasCols(co, ['Name', 'Hex']) ? co.rows : null;
     const pn = await pnP, pnRows = pn && hasCols(pn, ['Panel']) ? pn.rows : null;
     const tp = await tpP, tpTab = tp && hasCols(tp, ['Field Id']) ? { labels: tp.labels.slice(), rows: tp.rows } : null;
-    const rows = bundleRows(st.rows, items.rows, opt); rows._icons = parseIcons(icRows, notes); rows._labels = parseLabels(lbRows, notes); rows._theme = parseTheme(thRows, notes, parseColors(coRows, notes)); rows._panels = parsePanels(pnRows, notes); rows._tpls = parseTemplates(tpTab, opt.fields, notes);
+    const rows = bundleRows(st.rows, items.rows, opt); rows._icons = parseIcons(icRows, notes); rows._labels = parseLabels(lbRows, notes); rows._colors = parseColors(coRows, notes); rows._theme = parseTheme(thRows, notes, rows._colors); rows._panels = parsePanels(pnRows, notes); rows._tpls = parseTemplates(tpTab, opt.fields, notes);
     if (!build(rows).used) return { failed: true, why: 'nothing on Structure + Items could be drawn' };
-    const knownS = STRUCTURE_COLS.concat(['Templates']), knownI = ['Id', 'Line', 'Cell'].concat(ITEM_B1_COLS, ['Input style', 'Wheel', 'Templates'], COLS.slice(6), Object.keys(COLPROP), ['Icon', 'Press style', 'Min size', 'Max size']);   // no Weight: widths live on Structure
+    const knownS = STRUCTURE_COLS.concat(['Templates', 'Who can see']), knownI = ['Id', 'Line', 'Cell'].concat(ITEM_B1_COLS, ['Input style', 'Wheel', 'Templates', 'Who can see'], COLS.slice(6), Object.keys(COLPROP), ['Icon', 'Press style', 'Min size', 'Max size']);   // no Weight: widths live on Structure
     const unknown = st.labels.filter(l => l && knownS.indexOf(l) < 0).map(l => 'Structure: ' + l).concat(items.labels.filter(l => l && knownI.indexOf(l) < 0).map(l => itemsTab + ': ' + l),
       hasF ? fl.labels.filter(l => l && FIELDS_COLS.indexOf(l) < 0).map(l => 'Fields: ' + l) : [], hasF && hasP ? ps.labels.filter(l => l && SIZES_COLS.indexOf(l) < 0).map(l => 'Profile sizes: ' + l) : []);
     if (sitesRows) unknown.push(...si.labels.filter(l => l && SITES_COLS.indexOf(l) < 0).map(l => 'Sites: ' + l));
@@ -12299,7 +12362,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     rows._labels = parseLabels(Array.isArray(c.labels) ? c.labels : null, siteNotes);   // 0.57.0
     rows._panels = parsePanels(Array.isArray(c.panels) ? c.panels : null, siteNotes);   // 0.63.0
     rows._tpls = parseTemplates(c.templates && Array.isArray(c.templates.rows) ? c.templates : null, opt.fields, siteNotes);   // 0.65.0
-    rows._theme = parseTheme(Array.isArray(c.theme) ? c.theme : null, siteNotes, parseColors(Array.isArray(c.colors) ? c.colors : null, siteNotes));   // 0.59.0; 0.60.0 + Colors
+    rows._colors = parseColors(Array.isArray(c.colors) ? c.colors : null, siteNotes); rows._theme = parseTheme(Array.isArray(c.theme) ? c.theme : null, siteNotes, rows._colors);   // 0.59.0; 0.60.0 + Colors
     rows._places = Array.isArray(c.places) ? parsePlaces(c.places, Array.isArray(c.rules) ? c.rules : null, Array.isArray(c.equip) ? c.equip : null, siteNotes) : null;   // C7a
     return build(rows).used ? { rows, at: c.at, notes: siteNotes, text: bundleText(opt, c.itemsTab || 'Items', 'Layout from the last good copy of ') } : null;
   }
@@ -12631,7 +12694,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (!isRightTab(g.labels, tab)) throw Object.assign(new Error('missing'), { missing: true });
       try { await hiddenCheck([[tab, g]], notes); } catch (e) {}   // 0.26.1 (no. 163): the old Layout tabs get the hidden-text check too (every tab the page reads)
       if (!build(g.rows).used) throw Object.assign(new Error('empty'), { missing: true });
-      const known = COLS.concat(Object.keys(COLPROP), ['Icon', 'Press style', 'Min size', 'Max size', 'Column width', 'Freeze', 'Line height']);   // round 4: say so when the tab is newer than this page
+      const known = COLS.concat(Object.keys(COLPROP), ['Icon', 'Press style', 'Min size', 'Max size', 'Column width', 'Freeze', 'Line height', 'Who can see']);   // round 4: say so when the tab is newer than this page
       const unknown = g.labels.filter(l => l && known.indexOf(l) < 0 && !/^Layout /i.test(l));
       if (unknown.length) notes.push('The tab has column(s) this page does not know: ' + unknown.join(', ') + '. This page may be out of date: tap Reload, or refresh the browser.');
       lsSet(K.layout(profile), { at: Date.now(), rows: g.rows });
@@ -12718,6 +12781,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function selectedId() { const sel = engineState.activeSelection; if (!sel || sel.tier !== 'split') return ''; const p = engineState.rows[sel.rowIndex]?.containers[sel.containerIndex]?.stacks[sel.stackIndex]?.splits[sel.splitIndex]; return (p && p.proofId) || ''; }
   function reselect(id) { if (!id) return; engineState.rows.forEach((r, ri) => r.containers.forEach((c, ci) => c.stacks.forEach((st, si) => st.splits.forEach((x, pi) => { if (x.proofId === id) engineState.activeSelection = { rowIndex: ri, containerIndex: ci, stackIndex: si, splitIndex: pi, tier: 'split' }; })))); }
   function show(L, T, n, reason, wanted) {   // build the page from a layout read + tweak rows and draw it (no network)
+    if (reason !== 'look') lastShow = { L, T, n: n.slice(), wanted };   // 0.73.0: a new personal look redraws from the same read
     if (T.from === 'sheet' || T.from === 'script') savedMap[L.profile] = keyMap(T.rows);
     else if (reason === 'clear') savedMap[L.profile] = {};
     const b = build(L.rows);
@@ -12732,9 +12796,11 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     newView = b.state.proofNewView || ''; ctView = b.state.proofCtView || ''; condoView = b.state.proofCondoView || ''; siteView = b.state.proofSiteView || ''; histView = b.state.proofHistView || '';   // 0.13.1 (R8); C1b
     CALL_TYPES = Array.isArray(L.rows._ctypes) ? L.rows._ctypes : null;   // C1b: from the copy that won
     COMMENTS = L.rows._comments || null; try { applyDefaults(); } catch (e) {}   // C3b
-    SETTINGS = L.rows._settings || {};   // 0.22.3
+    SETTINGS = lookSettings(L.rows._settings || {});   // 0.22.3; 0.73.0: + the signed-in person's own Access columns
+    try { lookTop(b.state); } catch (e) {}   // 0.73.0: Theme dark / light, Header height
     try { paintLine(); } catch (e) {}   // 0.70.0: the message line follows Settings 'Message line' / 'Message lines'
-    SHEET_ICONS = L.rows._icons || {}; LABELS = L.rows._labels || {}; PANELS = L.rows._panels || {}; try { panelsRefresh(); } catch (e) {} TPLTAB = L.rows._tpls || null; FTPL = null; try { movePins(); setTimeout(() => { try { pinsAsk(); } catch (e) {} }, 900); } catch (e) {} if (tabOn()) (CALL_TYPES || []).forEach(t => { const x = 'Call types row ' + t.row + ': template "' + t.template + '" is not a column on the Templates tab (every Field shown, no pins).'; if (t.template && !tplCol(t.template) && !localTpls().some(k => sameName(k, t.template)) && n.indexOf(x) < 0) n.push(x); }); THEME = L.rows._theme || {}; { const hv = SETTINGS['history default view']; if (hv && !histViewKey(hv)) n.push('Settings: History default view "' + hv + '" is not one of the History view chips (' + HIST_VIEWS.map(x => LBT(x[1])).join(', ') + '); Report is used.'); }   // 0.60.1 (B): checked here, with the Labels names
+    setTimeout(() => { try { roleRefresh(); } catch (e) {} }, 0);   // 0.72.0: the Role and the look, quietly (signed in only)
+    SHEET_ICONS = L.rows._icons || {}; LABELS = L.rows._labels || {}; PANELS = L.rows._panels || {}; try { panelsRefresh(); } catch (e) {} TPLTAB = L.rows._tpls || null; FTPL = null; try { movePins(); setTimeout(() => { try { pinsAsk(); } catch (e) {} }, 900); } catch (e) {} if (tabOn()) (CALL_TYPES || []).forEach(t => { const x = 'Call types row ' + t.row + ': template "' + t.template + '" is not a column on the Templates tab (every Field shown, no pins).'; if (t.template && !tplCol(t.template) && !localTpls().some(k => sameName(k, t.template)) && n.indexOf(x) < 0) n.push(x); }); THEME = lookTheme(L.rows._theme || {}, L.rows._colors || null); { const hv = SETTINGS['history default view']; if (hv && !histViewKey(hv)) n.push('Settings: History default view "' + hv + '" is not one of the History view chips (' + HIST_VIEWS.map(x => LBT(x[1])).join(', ') + '); Report is used.'); }   // 0.60.1 (B): checked here, with the Labels names
     try { applyTheme(); thNotes.forEach(x => { if (n.indexOf(x) < 0) n.push(x); }); } catch (e) {} try { applyAnim(); } catch (e) {}   // 0.59.0; 0.71.0 applyAnim   // 0.57.0   // 0.50.0 (PART A): from the copy that won (none = the built-in icons)
     ONFILE = L.rows._places || null; FCTL = Array.isArray(L.rows._fctl) ? L.rows._fctl : []; SCOPE = L.rows._scope && typeof L.rows._scope === 'object' ? L.rows._scope : {};   // C7a; 0.32.0 SCOPE
     MISSING = Array.isArray(L.rows._missing) ? L.rows._missing : [];   // 0.26.1
@@ -12783,7 +12849,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (needSign() && !signedIn()) throw new Error(T('auth.first'));
     const r = await withTimeout(fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign(authB(), { device: DEVICE, profile: info.profile }, body)) }), 15000);   // 0.69.0 (Task no. 228 S1): Tweaks writes are signed in too
     let d; try { d = JSON.parse(await r.text()); } catch (e) { throw new Error('the script gave no clear answer'); }
-    if (d && d.needSignIn) authRefused(d);
+    if (d && d.needSignIn) authRefused(d); if (d && d.needRole) roleRefused(d);
     if (!d || !d.ok) throw new Error((d && d.error) || 'refused');
     try { noteDoor(d.version); } catch (e) {} return d;
   }
@@ -13970,6 +14036,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   async function flushOutbox(keep) {
     if (sending || TAB.passive) return; const url = scriptUrl(); if (!url) return;
     let ob = outbox(); if (!ob.length) { paintChip(); return; }
+    if (roleNo) { paintChip(); return; }   // 0.72.0: refused by Role: no retries until Reload (or a new sign-in) asks again
     if (needSign() && !signedIn()) { saveSt = { st: 'wait', why: T('auth.first'), at: saveSt.at, missing: saveSt.missing }; paintChip(); return; }   // 0.68.0: kept on the phone until a sign-in (never asks Google in the background)
     sending = true; saveSt.st = 'saving'; paintChip();
     try {
@@ -13981,6 +14048,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         } catch (e) { const o2 = outbox(); if (o2[0]) delete o2[0].inFlight; lsSet(K_OUTBOX, o2);
           const slow = navigator.onLine !== false && /no answer/.test(String(e && e.message));   // 0.30.2: online but the sheet is slow = not 'no signal'; try again in 5 s
           saveSt = { st: slow ? 'slow' : 'wait', why: '', at: saveSt.at, missing: saveSt.missing }; if (slow) setTimeout(() => { try { flushOutbox(); } catch (x) {} }, 5000); return; }
+        if (r && r.needRole) { roleRefused(r); const o5 = outbox(); if (o5[0]) delete o5[0].inFlight; lsSet(K_OUTBOX, o5); saveSt = { st: 'wait', why: T('role.no', { r: roleNo }), at: saveSt.at, missing: saveSt.missing }; return; }   // 0.72.0: kept, no retries until the Role changes (Reload)
         if (r && r.needSignIn) { authRefused(r); const o4 = outbox(); if (o4[0]) delete o4[0].inFlight; lsSet(K_OUTBOX, o4); saveSt = { st: 'wait', why: String(r.error || T('auth.first')), at: saveSt.at, missing: saveSt.missing }; return; }   // 0.68.0: kept, sent after a sign-in
         const o3 = outbox().filter(y => y.cid !== x.cid); lsSet(K_OUTBOX, o3);
         if (r && r.ok) try { noteDoor(r.version); if (sentNp) r.__np = sentNp; settleReply(x.vid, r); } catch (e) {}   // 0.39.0: + what this save sent as the new place
@@ -13994,6 +14062,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const n = outbox().length;
     if (saveSt.st === 'saving') return 'Saving…';
     if (n && !sending && needSign() && !signedIn()) return T('auth.chip', { n });   // 0.68.0
+    if (n && !sending && roleNo) return T('role.chip', { r: roleNo.charAt(0).toUpperCase() + roleNo.slice(1), n });   // 0.72.0
     if (n && !sending) return saveSt.st === 'slow' && navigator.onLine !== false ? 'Sheet is slow, trying again (' + n + ')' : 'Waiting for signal (' + n + ')';
     if (saveSt.st === 'error') return 'Not saved: ' + saveSt.why;
     if (saveSt.st === 'saved') return String(SETTINGS['save chip'] || 'Saved {time}').replace('{time}', saveSt.at);
@@ -14287,6 +14356,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const partIdx = part => { const m = /handleSplitClick\((\d+), (\d+), (\d+), (\d+)/.exec(part.getAttribute('onclick') || ''); return m ? m.slice(1, 5).map(Number) : null; };
   let visBusy = false;
   function applyVis() {
+    try { paintSee(); } catch (e) {}   // 0.72.0: Who can see
     try { paintFindMode(); paintFromTags(); } catch (e) {}   // 0.45.0; 0.46.0 (PART 5)
     try { paintIcons(); } catch (e) {}   // 0.50.0
     try { paintGears(); phApply(); fitTexts(); } catch (e) {}   // 0.51.0 (PARTS G, I, J)

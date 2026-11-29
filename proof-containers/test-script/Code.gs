@@ -1,5 +1,10 @@
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
+// test-door-20 (proof 0.72.0, Prompts no. 235): ROLES. The Access tab gets 'Role' (owner / admin / tech / viewer; blank = tech). Every write
+// is decided by the verified email's Role: tplSave = owner (Settings 'Template owner' emails also count as owner for ONE round); saveVisit,
+// newSite, editSite, ai, whereAmI, Tweaks replace / clear = tech and up; a viewer writes nothing ({ needRole }). The session answer (op
+// 'session', a read) also gives the Role and the person's LOOK: every other Access column (not Email / Person / Role / Notes) with a value,
+// for that person only. No new permission: paste + deploy.
 // test-door-19 (proof 0.69.0, Prompts no. 229 S1, Task no. 228 S1-S7, CARRY 67): the verified EMAIL is the only identity. Every POST op but
 // 'session' and 'history' is a write and goes through the sign-in gate (Tweaks replace / clear and whereAmI too). Template owner = emails
 // only (no Person, no phone name). Scan counts and the read-id store are keyed by the email; Visits get 'Tech email' and Changes 'Who email'
@@ -89,7 +94,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-19';
+var SCRIPT_VERSION = 'test-door-20';
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email'];   // test-door-11: + Report text
@@ -215,8 +220,15 @@ function tweaksPost_(b, body) {
 // ---------- test-door-18 (proof 0.68.0, no. 226 S2): who is asking (Google sign-in / 30-day pass + the Access tab) ----------
 var GOOGLE_CLIENT_ID = '749216554812-9ilhkbahknb1b9eiil025ao27mb1n6u7.apps.googleusercontent.com', SESSION_DAYS = 30, SESSION_PROP = 'PMI_SESSION_SECRET';
 var READ_OPS_ = { session: 1, history: 1 }, CUR_EMAIL_ = '';   // test-door-19: every other POST op is a write
-function accessMap_() { var T = tabOf_(SpreadsheetApp.getActiveSpreadsheet(), 'Access'), out = {}; if (!T) return out; var ce = T.col('Email'), cp = T.col('Person'); if (ce < 0) return out;
-  T.all().forEach(function (r) { var e = normC_(r[ce]); if (e.indexOf('@') > 0) out[e] = String(cp >= 0 ? r[cp] : '').trim() || String(r[ce]).trim(); }); return out; }
+// test-door-20: email -> { person, role, look } (look = the person's own extra Access columns with a value)
+var ROLE_RANK_ = { viewer: 0, tech: 1, admin: 2, owner: 3 }, ACCESS_FIXED_ = { email: 1, person: 1, role: 1, notes: 1 };
+function accessMap_() { var T = tabOf_(SpreadsheetApp.getActiveSpreadsheet(), 'Access'), out = {}; if (!T) return out; var ce = T.col('Email'), cp = T.col('Person'), cr = T.col('Role'); if (ce < 0) return out;
+  T.all().forEach(function (r) { var e = normC_(r[ce]); if (e.indexOf('@') <= 0 || e in out) return; var ro = normC_(cr >= 0 ? r[cr] : ''), look = {};
+    T.head.forEach(function (h, j) { var v = String(r[j] == null ? '' : r[j]).trim(); if (h && !ACCESS_FIXED_[normC_(h)] && v) look[h] = v.slice(0, 2000); });
+    out[e] = { person: String(cp >= 0 ? r[cp] : '').trim() || String(r[ce]).trim(), role: ROLE_RANK_.hasOwnProperty(ro) ? ro : 'tech', look: look }; }); return out; }
+function ownerFallback_(email) { var o = settingOf_(SpreadsheetApp.getActiveSpreadsheet(), 'Template owner').split(',').map(normC_).filter(function (x) { return x; }); return o.indexOf(normC_(email)) >= 0; }   // test-door-20: one round only
+var NEED_ = { tplSave: 'owner', saveVisit: 'tech', newSite: 'tech', editSite: 'tech', ai: 'tech', whereAmI: 'tech', replace: 'tech', clear: 'tech' };
+function roleOk_(who, op) { var need = NEED_[op] || 'tech'; return ROLE_RANK_[who.role] >= ROLE_RANK_[need]; }
 function verifyGoogleToken_(tok) {
   var cache = CacheService.getScriptCache(), ck = 'tok_' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, tok)), hit = cache.get(ck);
   if (hit) return { email: hit };
@@ -239,13 +251,14 @@ function sameStr_(a, b) { a = String(a); b = String(b); var d = a.length ^ b.len
 function ident_(b) { var ses = String(b.session || '').trim(), tok = String(b.idToken || '').trim(), v = null, via = false;
   if (ses) { v = checkSession_(ses); via = !v.error; } if ((!v || v.error) && tok) { v = verifyGoogleToken_(tok); via = false; } if (!v) return null;   // test-door-19 (Task S3): a failed pass falls back to the token
   if (v.error) return v; var A = accessMap_(), e = normC_(v.email); if (!(e in A)) return { error: 'The Google account ' + v.email + ' is not on the Access tab.' };
-  return { email: v.email, person: A[e], viaSession: via }; }
+  var role = A[e].role; if (role !== 'owner' && ownerFallback_(v.email)) role = 'owner';   // test-door-20 (Q1): the Template owner emails = owner this round
+  return { email: v.email, person: A[e].person, role: role, look: A[e].look, viaSession: via }; }
 function signRequired_() { var c = CacheService.getScriptCache(), v = c.get('set-signreq'); if (v == null) { v = /^yes$/i.test(settingOf_(SpreadsheetApp.getActiveSpreadsheet(), 'Sign-in required for writes')) ? 'yes' : 'no'; c.put('set-signreq', v, 60); } return v === 'yes'; }   // read once a minute
 function actionSession_(b) { var who = ident_(b);
   if (!who) return { ok: false, error: 'Sign in with Google first.', needSignIn: true }; if (who.error) return { ok: false, error: who.error, needSignIn: true };
-  if (who.viaSession && !String(b.idToken || '').trim()) return { ok: true, version: SCRIPT_VERSION, email: who.email, person: who.person, session: String(b.session), expires: Number(String(b.session).split('|')[1]) };
+  if (who.viaSession && !String(b.idToken || '').trim()) return { ok: true, version: SCRIPT_VERSION, email: who.email, person: who.person, role: who.role, look: who.look, session: String(b.session), expires: Number(String(b.session).split('|')[1]) };
   var secret = sessionSecret_(true), exp = Date.now() + SESSION_DAYS * 86400000;
-  return { ok: true, version: SCRIPT_VERSION, email: who.email, person: who.person, session: who.email + '|' + exp + '|' + sessionSig_(who.email, exp, secret), expires: exp, days: SESSION_DAYS }; }
+  return { ok: true, version: SCRIPT_VERSION, email: who.email, person: who.person, role: who.role, look: who.look, session: who.email + '|' + exp + '|' + sessionSig_(who.email, exp, secret), expires: exp, days: SESSION_DAYS }; }
 
 // ---------- test-door-17 (proof 0.66.0, no. 224 S2): Templates tab, one column per template ----------
 var TPL_FIXED_ = ['field id', 'name', 'section', 'notes'], TPL_MODES_ = { pin: 1, show: 1, hide: 1 };
@@ -255,7 +268,7 @@ function tplSave_(b) {
   var lock = LockService.getScriptLock(); try { lock.waitLock(15000); } catch (e) { return out_({ ok: false, error: 'busy, try again' }); }
   try {
     var ss = SpreadsheetApp.getActiveSpreadsheet(), dev = String(b.device || '').trim(), owners = settingOf_(ss, 'Template owner').split(',').map(normC_).filter(function (x) { return x; }), w = b.who || null;
-    var isOwner = !!(w && owners.indexOf(normC_(w.email)) >= 0);   // test-door-19 (CARRY 67): the verified email only (no Person, no phone name)
+    var isOwner = !!(w && (w.role === 'owner' || owners.indexOf(normC_(w.email)) >= 0));   // test-door-19 (CARRY 67): the verified email only; test-door-20: Role owner
     if (!w) return out_({ ok: false, error: 'Sign in with Google first.', needSignIn: true });
     if (!isOwner) return out_({ ok: false, error: w.email + ' is not the template owner (Settings Template owner)' });
     var name = String(b.tpl || '').trim(); if (!/^[A-Za-z0-9][A-Za-z0-9 _.-]{0,29}$/.test(name) || TPL_FIXED_.indexOf(normC_(name)) >= 0) return out_({ ok: false, error: 'not a template name' });
@@ -711,6 +724,7 @@ function doPost(e) {
     if (b.op === 'session') return out_(actionSession_(b));   // test-door-18: the 30-day pass (and who is signed in)
     if (!READ_OPS_[b.op]) { var who = ident_(b), req = signRequired_();   // test-door-18: the signed-in Person is the tech; test-door-19: every write, the email is the key
       if ((req || b.op === 'tplSave') && (!who || who.error)) return out_({ ok: false, error: who && who.error ? who.error : 'Sign in with Google first.', needSignIn: true });
+      if (who && !who.error && !roleOk_(who, b.op)) return out_({ ok: false, version: SCRIPT_VERSION, error: who.email + ' (' + who.role + ') may not ' + (b.op === 'tplSave' ? 'save templates (owner only)' : 'save (tech and up)') + '.', needRole: NEED_[b.op] || 'tech', role: who.role });   // test-door-20
       if (who && !who.error) { b.who = who; b.tech = who.person; b.techKey = who.email; CUR_EMAIL_ = who.email; if (b.fixed && typeof b.fixed === 'object') { b.fixed['Tech'] = who.person; b.fixed['Tech email'] = who.email; } } else b.who = null; }
     if (b.op === 'ai') return out_(actionAi_(b));   // test-door-13: reads only, never the sheet
     if (body.length > MAX_VISIT_BODY) return out_({ ok: false, error: 'too big' });

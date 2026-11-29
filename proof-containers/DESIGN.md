@@ -768,3 +768,28 @@
   (Pending tag pulse) + the 3 rows, Colors 'Today: ...' names. A sheet not converted works (start values).
 - S2 follow-up: the storage banner sits under the message line; the geometry test helpers (test-lib-b1 / b2 / ra, r3, r15) measure from
   the page's own top (frame top + padding), so the 8 px top trim is not a layout change in the old-build comparisons. Test r98 (7).
+
+## 0.72.0 (Prompts no. 235 S1: ROLES + Who can see) (script: test-door-20)
+- Access 'Role' (owner > admin > tech > viewer; blank = tech). test-door-20 decides every write by the verified email's Role: tplSave =
+  owner (Settings 'Template owner' emails also count as owner for ONE round); saveVisit, newSite, editSite, ai, whereAmI, Tweaks replace /
+  clear = tech and up; a viewer writes nothing ({ needRole, role }). Not signed in + Sign-in required no = as before (no Role asked).
+- The session answer adds role + look (the person's OWN extra Access columns with a value). The page asks it quietly on every open /
+  Reload with the pass (roleRefresh, a read; offline = the last answer). K_AUTH gains role / look; signed in but not told yet = tech.
+  The Sign in box: '(Danny, owner)'. isOwner() = Role owner or the Template owner emails.
+- Items 'Who can see' (blank / everyone, tech and up, admin and up, owner only) and Structure 'Who can see' (a value on one Line = the
+  whole Section). cell.proofSee at build; paintSee() at the start of applyVis: .proof-nosee (space kept, Q3), a band with nothing left to
+  see = .proof-nosee-band (display none). Never hidden: the badge, Tools, Sign in (footer note). A bad value = a footer note, everyone.
+- A refused write (needRole): the outbox keeps it, chip '<Role>: cannot save (N waiting)', no retries until Reload / a new sign-in.
+- tools/convert-to-0720.js (fixture S70: Access Role, Items Who can see on Templates / Edit, Settings Logo / Accent color / Theme / Header
+  height). Tests r99 (7), door20 (7); door17 / door18 / r94 / r96 read the Role refusal and '(Danny, role)'.
+
+## 0.73.0 (Prompts no. 235 S2: the PERSONAL LOOK)
+- Every Access column that is not Email / Person / Role / Notes is personal (test-door-20 sends only the signed-in person's own row). A
+  header that matches a Settings row overrides it for that person (lookSettings; the value checked like the sheet's; a bad value = a
+  note); a header that matches a Theme row overrides its Dark colour, '<row> light' its Light (lookTheme; Colors names, plain names like
+  cyan, #hex). Never personal: Sign-in required for writes, Template owner, Script url. No match = a note. Blank = the normal tab.
+- New Settings rows (sheet-wide and personal): Logo (the Items cell with Id *.logo: text, a Drive picture link or <svg>), Accent color
+  (drives Theme Highlight only, Q4), Theme (phone / dark / light: at each draw; the theme button switches until Reload, Q6), Header height
+  (70-150 % of the frozen top rows' heightPx).
+- A new look (sign-in as another person, the Role / look answer on open) redraws from the same read (show(..., 'look'), no network).
+  The Sign in box: 'Your look: Accent color cyan, Logo DALTON.' + the notes. Test r100 (7).
