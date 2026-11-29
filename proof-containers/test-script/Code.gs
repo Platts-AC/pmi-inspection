@@ -1,5 +1,6 @@
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
+// test-door-16 (proof 0.64.1, Prompts no. 223, Task no. 221 R3): Heat kit kW / MCA / MOCP are number columns (written as numbers, not text).
 // test-door-15 (proof 0.63.1, Prompts no. 220, Task no. 219 R1 + R3): the read-id store is keyed by tech + read id (one tech can never get
 // another's answer or skip the count); a new piece (New equipment / a new system) also takes Product no., MCA, Factory charge, Blower HP,
 // Motor type, Heat kit, Heat kit kW / MCA / MOCP from the page (PIECE_IDENT). No new permission: paste + deploy a new version.
@@ -70,7 +71,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-15';
+var SCRIPT_VERSION = 'test-door-16';
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text'];   // test-door-11: + Report text
@@ -89,7 +90,7 @@ var PIECE_IDENT = ['Brand', 'Model', 'Serial', 'Mfg date', 'Refrigerant', 'Meter
 var FOLLOW_COLOR = '#fde68a';  // the Visits 'Follow-up' column's color when it holds a question
 // test-door-3 (R5): the ONLY columns of Places / Equipment that hold numbers; every other column is Plain text, whatever its old cell held
 // (so '0405', '0012345', '1/12' keep their form). A number column gets a number only when the value is a plain number.
-var NUM_COLS = { 'Places': ['Lat', 'Lng'], 'Place rules': ['Floor from', 'Floor to', 'Units per floor'], 'Equipment': ['Tons', 'RLA', 'LRA', 'ODF FLA', 'IDF FLA', 'Herm cap', 'ODF cap', 'IDF cap', 'Target SC', 'Rated static', 'Factory charge', 'MCA', 'Max breaker', 'Max fuse'] };
+var NUM_COLS = { 'Places': ['Lat', 'Lng'], 'Place rules': ['Floor from', 'Floor to', 'Units per floor'], 'Equipment': ['Tons', 'RLA', 'LRA', 'ODF FLA', 'IDF FLA', 'Herm cap', 'ODF cap', 'IDF cap', 'Target SC', 'Rated static', 'Factory charge', 'MCA', 'Max breaker', 'Max fuse', 'Heat kit kW', 'Heat kit MCA', 'Heat kit MOCP'] };   // the last 3: test-door-16 (Task no. 221 R3)
 var STREET_WORDS = { st: 1, street: 1, dr: 1, drive: 1, ave: 1, avenue: 1, rd: 1, road: 1, blvd: 1, ln: 1, lane: 1, ct: 1, court: 1, way: 1, pl: 1, place: 1, cir: 1, circle: 1, ter: 1, pkwy: 1, hwy: 1, trl: 1 };
 
 // ===================================== SHARED HELPERS ===============================================

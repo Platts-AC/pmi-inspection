@@ -4075,7 +4075,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.64.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.64.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4085,7 +4085,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.64.0', stamp: '2026-11-28 21:23:37', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.64.1', stamp: '2026-11-28 22:22:34', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8762,7 +8762,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.64.0';
+  const PROOF_VERSION = '0.64.1';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -10527,7 +10527,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     scanS = { callRef: call, sys: k.sys || '', reads: (k.reads || []).slice(), rows: (k.rows || []).map(r => Object.assign({}, r)), oldPick: Object.assign({}, k.oldPick || {}), busy: 0, gen: 1, ctrls: [], pend: null, errs: [], undo, status: '' };
     return scanS; }
   function scanKeep() { const S0 = scanS; if (!S0 || S0.callRef !== call) return;
-    if (S0.rows.length || S0.reads.some(x => x.stale)) call.__scan = { at: (call.__scan && call.__scan.at) || Date.now(), sys: S0.sys, rows: S0.rows.map(r => Object.assign({}, r)), reads: S0.reads.map(x => { const o = Object.assign({}, x); delete o.thumb; return o; }), oldPick: S0.oldPick };
+    if (S0.rows.length || S0.reads.some(x => x.stale)) call.__scan = { at: S0.lastRead || (call.__scan && call.__scan.at) || Date.now(), sys: S0.sys, rows: S0.rows.map(r => Object.assign({}, r)), reads: S0.reads.map(x => { const o = Object.assign({}, x); delete o.thumb; return o; }), oldPick: S0.oldPick };
     else delete call.__scan;
     lsSet(K.call, call); }
   function scanRows(text, read, V) {   // one read's answer -> review rows
@@ -10644,11 +10644,11 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (scanS.rows.length && scanS.sys && scanS.sys !== scanCur()) { scanS.status = T('scan.wrongsys', { sys: scanSysOf(scanS.sys) }); scanS.paint && scanS.paint(); return false; }
     if (!scanS.rows.length) { scanS.sys = scanCur(); scanS.errs = []; } return true; }
   // 0.63.1 (Task no. 219 R7): a box changed by hand after the review was made: that row is checked again (same = unticked, other = 'was ...')
-  function scanRecheck() { let ch = 0; scanS.rows.forEach(r => { if (!r.t || r.t.k !== 'f') return; const cur = String(call[r.t.id] == null ? '' : call[r.t.id]).trim(); if (cur === String(r.cur == null ? '' : r.cur)) return;
-      r.cur = cur; ch++; if (!cur) { r.why = ''; r.on = true; } else if (cmpTrim(cur) === cmpTrim(r.val)) { r.why = 'same'; r.on = false; } else { r.why = 'was'; r.on = false; } }); if (ch) scanKeep(); }
+  function scanRecheck() { let ch = 0; scanS.rows.forEach(r => { if (!r.t) return; const f0 = call.__file || {}; const cur = r.t.k === 'r' ? String(((((f0.spec || {})[r.t.Fid] || {}).cols || {})[r.t.c]) == null ? '' : f0.spec[r.t.Fid].cols[r.t.c]).trim() : String(call[r.t.id] == null ? '' : call[r.t.id]).trim();   /* 0.64.1 (Task no. 221 R4): ratings + the capacitor too */ if (cur === String(r.cur == null ? '' : r.cur)) return;
+      r.cur = cur; ch++; if (!cur) { r.why = r.guessed ? 'guess' : ''; r.on = !r.guessed; } else if (r.t.k !== 'cap' && cmpTrim(cur) === cmpTrim(r.val)) { r.why = 'same'; r.on = false; } else { r.why = 'was'; r.on = false; } }); if (ch) scanKeep(); }
   function scanRebuild() { const V = scanVocab(); let n = 0; scanS.reads.forEach(rd => { if (!rd.stale) return; rd.stale = false; const rows = scanRows(rd.text, rd, V); scanS.rows = scanS.rows.concat(rows); n += rows.length; }); if (n) scanKeep(); return n; }
   function scanAdd(text, meta) { const S0 = scanState(), read = Object.assign({ id: meta.readId || ('R' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)), at: hhmm(), text: String(text || '').slice(0, 4000), sys: S0.sys || scanCur() }, meta); delete read.readId;
-    if (!S0.sys) S0.sys = read.sys;
+    if (!S0.sys) S0.sys = read.sys; S0.lastRead = Date.now();   // 0.64.1 (R4): the 18 h count from the LAST read
     S0.reads.push(read); let n;
     if (S0.sys !== scanCur()) { read.stale = true; n = String(text || '').split(/\n/).filter(x => /:\s*\S/.test(x)).length; S0.status = T('scan.wrongsys', { sys: scanSysOf(S0.sys) }); }   // built when the tech is back on that system
     else { const rows = scanRows(text, read, scanVocab()); S0.rows = S0.rows.concat(rows); n = rows.length; S0.status = n ? T('scan.read', { n }) : T('scan.nothing'); }
@@ -13677,7 +13677,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const pOkMode = (k, m) => { const s = pSet(k); return (m === 'collapsed' && s.collapse === 'yes') || (m === 'expanded' && s.expand === 'yes') || (m === 'tucked' && s.off === 'yes' && s.drag !== 'off') ? m : 'normal'; };
   function pGet(k) { const s = pSet(k), o = pOpen[k] || {}, kept = pKept(k) || {};
     const cur = s.drag !== 'off' ? (o.cur || (s.start === 'last place' && kept.x != null ? { x: kept.x, y: kept.y } : null)) : null;
-    return { x: cur ? cur.x : null, y: cur ? cur.y : null, moved: !!cur, mode: pOkMode(k, o.mode || kept.mode || 'normal'), back: o.back || kept.back || null }; }
+    let mode = pOkMode(k, o.mode || kept.mode || 'normal'), back = o.back || kept.back || null;
+    if (mode === 'tucked' && !cur) { mode = 'normal'; back = null; }   // 0.64.1 (Task no. 221 R1): tucked only where it was tucked (opened at its Start at = not tucked)
+    return { x: cur ? cur.x : null, y: cur ? cur.y : null, moved: !!cur, mode, back }; }
   function pPut(k, o) { const po = pOpen[k]; if (po) { if (o.x != null) po.cur = { x: o.x, y: o.y }; if (o.mode) po.mode = o.mode; if ('back' in o) po.back = o.back; }
     if (pSet(k).remember !== 'yes') return; try { const all = JSON.parse(localStorage.getItem(K_PANELS) || '{}'); all[pProf()] = all[pProf()] || {}; all[pProf()][k] = Object.assign({}, (all[pProf()][k] || {}).sig === pSig(k) ? all[pProf()][k] : {}, o, { sig: pSig(k) }); localStorage.setItem(K_PANELS, JSON.stringify(all)); } catch (e) {} }
   let pSafeC = null;
@@ -13691,10 +13693,11 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // bar shows; a tap on the bar = back where it was). Off screen = no: kept whole on the screen (today).
   const pOff = k => { const s = pSet(k); return s.off === 'yes' && s.drag !== 'off'; };
   function pBarH(el) { const b = el.querySelector(':scope > .proof-pbar'); return b ? Math.max(24, Math.round(b.getBoundingClientRect().bottom - el.getBoundingClientRect().top)) : 48; }
-  function pBounds(el, k, w, h) { const v = pView(); if (k && pOff(k)) { const keep = Number(pSet(k).keep) || 48; return { x0: v.left - (w - keep), x1: v.right - keep, y0: v.top, y1: v.bottom - pBarH(el) }; }
+  function pBounds(el, k, w, h) { const v = pView(); if (k && pOff(k)) { w = Math.min(w, v.w); const keep = Math.min(Number(pSet(k).keep) || 48, Math.floor(w / 2));   // 0.64.1 (R2): never more than half the panel (no inverted bounds)
+      return { x0: v.left - (w - keep), x1: v.right - keep, y0: v.top, y1: v.bottom - pBarH(el) }; }
     return { x0: v.left, x1: v.right - Math.min(w, v.w), y0: v.top, y1: v.bottom - Math.min(h, v.h) }; }
   function pClamp(el) { const v = pView(), r = el.getBoundingClientRect(), k = el.dataset.panel; let x = r.left, y = r.top; const w = Math.min(r.width, v.w), h = Math.min(r.height, v.h), B = pBounds(el, k, w, h);
-    if (k && pOff(k) && r.height <= v.h) { x = Math.max(B.x0, Math.min(x, B.x1)); y = Math.max(B.y0, Math.min(y, B.y1)); if (Math.abs(x - r.left) > .5 || Math.abs(y - r.top) > .5) { el.dataset.pg = '1'; Object.assign(el.style, { left: x + 'px', top: y + 'px', right: 'auto', bottom: 'auto', width: r.width + 'px' }); } return; }
+    if (k && pOff(k) && r.height <= v.h) { x = Math.max(B.x0, Math.min(x, B.x1)); y = Math.max(B.y0, Math.min(y, B.y1)); if (Math.abs(x - r.left) > .5 || Math.abs(y - r.top) > .5) { el.dataset.pg = '1'; Object.assign(el.style, { left: x + 'px', top: y + 'px', right: 'auto', bottom: 'auto', width: w + 'px' }); } else if (r.width > v.w + .5) { el.dataset.pg = '1'; el.style.width = w + 'px'; } return; }   // 0.64.1 (R2): the clamped width
     x = Math.max(v.left, Math.min(x, v.right - w)); y = Math.max(v.top, Math.min(y, v.bottom - h));
     if (Math.abs(x - r.left) > .5 || Math.abs(y - r.top) > .5 || r.height > v.h) { el.dataset.pg = '1'; el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.width = w + 'px'; if (r.height > v.h) { el.style.maxHeight = v.h + 'px'; el.style.overflowY = 'auto'; } } }
   function pGeom(el, k) { const s = pSet(k), t = pToday(k), g = pGet(k) || {}, mode = g.mode || 'normal', v = pView();
@@ -13706,7 +13709,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const hp = mode === 'collapsed' ? Number(s.hCol) : mode === 'expanded' ? Number(s.hExp) : s.h ? Number(s.h) : 0;
     if (hp) { el.style.maxHeight = Math.round(v.h * hp / 100) + 'px'; if (mode !== 'normal') el.style.height = Math.round(v.h * hp / 100) + 'px'; el.style.overflowY = 'auto'; el.style.overscrollBehavior = 'contain'; }   // a set height always scrolls inside (nothing is cut off)
     const r = el.getBoundingClientRect(), w = r.width, h = r.height;
-    if (g.x != null) { Object.assign(el.style, { left: (v.left + g.x * v.w / 100) + 'px', top: (v.top + g.y * v.h / 100) + 'px', right: 'auto', bottom: 'auto', width: w + 'px' }); }
+    if (g.x != null) { Object.assign(el.style, { left: (v.left + g.x * v.w / 100) + 'px', top: (mode === 'tucked' ? v.bottom - pBarH(el) : v.top + g.y * v.h / 100) + 'px', right: 'auto', bottom: 'auto', width: Math.min(w, v.w) + 'px' }); }   // 0.64.1 (R1): a tucked panel sits on the bottom whatever the screen
     else if (s.start === 'top') Object.assign(el.style, { top: (v.top + 8) + 'px', bottom: 'auto' });
     else if (s.start === 'middle') Object.assign(el.style, { top: Math.max(v.top, v.top + (v.h - h) / 2) + 'px', bottom: 'auto' });
     pClamp(el); }

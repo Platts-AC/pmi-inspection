@@ -652,3 +652,12 @@
   down to where only its bar shows; never above the top. Dropped at the bottom (bar only) = mode 'tucked' (back = where it was before the
   drag); a tap on the bar of a tucked panel (any part, grip-only too) = back there. pClamp keeps the loose bounds on resize / keyboard.
 - Test r89 (9; fails on 0.63.1 except the G0 / E3 / UPG guards).
+
+## 0.64.1 (Prompts no. 223 part 1, CARRY 61 = Task no. 221 R1-R4) (script: test-door-16)
+- R1 pGet(): 'tucked' only with a place (cur); a panel opened at its Start at is never tucked (no jump on a bar tap). pGeom(): a tucked
+  panel with a place sits with its bar on the bottom of the CURRENT screen (a Reload on a smaller phone keeps it tucked, not lost).
+- R2 pBounds(): width capped at the screen, Keep visible px capped at half the panel (no inverted bounds); pClamp() writes the clamped width.
+- R3 door-16: Equipment Heat kit kW / Heat kit MCA / Heat kit MOCP are number columns (NUM_COLS), written as numbers.
+- R4 scanRecheck() checks rating rows (call.__file.spec) and the capacitor row too (cap never 'same'; empty + guessed side = 'guess');
+  the 18 h review count runs from the LAST read (scanS.lastRead).
+- Tests: test-proof-r90.js (7; R1b guard), test-proof-door16.js (2).
