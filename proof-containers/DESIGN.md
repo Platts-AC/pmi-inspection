@@ -877,3 +877,19 @@
   (no clip / opacity: WebKit gives innerText); B5 the header small names are watched themselves (ResizeObserver) and fitted again; B6 r92 U8
   / r93 R3 wait for the read and the question; B7 r78 limits x3 in WebKit; B8 r87 P6 taps a spot found free at run time.
 - Test r107 (8); r105 T1 (the strip under the line).
+
+## 0.77.0 (Prompts no. 246: Sign in box + Task no. 245 S2-S8) (script: test-door-24)
+- S1: every test-mode change repaints the Sign in box too. A question (#proof-ask) now sits above the Sign in box and Templates (it was under).
+- S2: Sign in, Templates, Follow-ups and the Day list are Panels rows ('sign in', 'templates' close on an outside tap by default; 'follow-ups',
+  'day list' do not). A screen change (goView) closes Sign in, Templates and the Day list; opening a bottom box closes the others (one at a
+  time). An outside tap on Sign in / Templates closes it and the tapped button still works. Scan keeps its review (unchanged).
+- C1: the Scan sheet shows 'Day list (N cards)' while a Day list is on the phone (until the page reloads): it opens the Check screen again.
+- Task 245 S2: any change of a call while test mode is on marks it a test call (in lsSet of the call), so Fill / a typed box / Use before the
+  save tick can never leak after test mode is off. S3: Save tweaks / Clear mine (post) and Templates Save to sheet refuse in test mode; the
+  door write ops are saveVisit (+ file changes / newPlace), replace / clear, tplSave, newSite, editSite, addPlaces: all guarded now. S4: another
+  customer's EQUIPMENT lines are held too (no piece change / card / quiet add), and the unit newPlace path skips held boxes. S5: a REAL
+  follow-up reopened in test mode stays in the list ('Test mode: this follow-up stays open ...'); a test call's follow-up shows '(test call)'.
+  S6: the door's 'too big' is an error (the next read way is tried), a cut tab says 'only the first 5,000 rows were read' in the footer.
+  S7: Day list cards keep street + unit + city apart (sent as 'street, city' + unit); a comma-less city typo after the street type is fixed;
+  test-door-24: the same street in another city is another place (a blank city on either side = the same). S8: Remove deletes that one entry.
+- Tests r108 (9), door24 (2); r107 P1 = the real follow-up stays (S5). Harness: makeScript o.ctxSet (a door constant for a test).

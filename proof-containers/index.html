@@ -1043,10 +1043,10 @@ body.proof-autofill-mode > *:not(#proof-autofill){display:none !important}
 #proof-msg{position:fixed;left:6px;right:6px;top:calc(env(safe-area-inset-top,0px) + 2px);z-index:2147483647;box-sizing:content-box;font:600 12px/16px system-ui,sans-serif;min-height:16px;max-height:calc(var(--ml,2) * 16px);padding:2px 8px;border-radius:6px;background:rgba(15,23,42,.94);border:1px solid #334155;color:#cbd5e1;white-space:normal;overflow:hidden;overflow-wrap:anywhere;cursor:pointer;-webkit-user-select:none;user-select:none}
 #viewport-canvas-frame .grid-split-partition.proof-nosee{visibility:hidden !important;pointer-events:none !important}#viewport-canvas-frame .grid-row-band.proof-nosee-band{display:none !important}   /* 0.72.0: Who can see */
 .proof-logo-text{font:800 13px/1.1 system-ui,sans-serif;color:#5eead4;letter-spacing:.04em;white-space:nowrap}#proof-signin .ps-look{margin:4px 0 6px;font:13px system-ui,sans-serif;color:#fbbf24}   /* 0.73.0 */
-#proof-signin .ps-gbtn.ps-hide{display:none}#proof-signin .ps-test{margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,.3);display:flex;gap:10px;align-items:center;font-size:12px;opacity:.95}#proof-signin .ps-test button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #f59e0b;background:transparent;color:inherit;font-weight:700;flex:none}#proof-signin .ps-test button.on{background:#f59e0b;color:#1c1203}#proof-testbar{position:fixed;top:var(--pline,0px);right:6px;z-index:2147483646;border-radius:0 0 8px 8px;height:22px;box-sizing:border-box;line-height:22px !important;padding-top:0 !important;padding-bottom:0 !important;background:#f59e0b;color:#1c1203;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.04em;padding:5px 10px;border-radius:0 0 0 8px;cursor:pointer;pointer-events:auto}#proof-scan .ps-mline.held{color:#f59e0b}#proof-signin .ps-switch{display:block;margin:8px 0;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #5eead4;background:#0f213a;color:#e2e8f0;font:600 15px system-ui,sans-serif}   /* 0.73.1 */
+#proof-signin .ps-gbtn.ps-hide{display:none}#proof-signin .ps-test{margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,.3);display:flex;gap:10px;align-items:center;font-size:12px;opacity:.95}#proof-signin .ps-test button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #f59e0b;background:transparent;color:inherit;font-weight:700;flex:none}#proof-signin .ps-test button.on{background:#f59e0b;color:#1c1203}#proof-testbar{position:fixed;top:var(--pline,0px);right:6px;z-index:2147483646;height:22px;box-sizing:border-box;padding:0 10px;border-radius:0 0 8px 8px;background:#f59e0b;color:#1c1203;font:700 11px/22px system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;pointer-events:auto}   /* 0.77.0 (S8): one declaration each */#proof-scan .ps-mline.held{color:#f59e0b}#proof-signin .ps-switch{display:block;margin:8px 0;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #5eead4;background:#0f213a;color:#e2e8f0;font:600 15px system-ui,sans-serif}   /* 0.73.1 */
 #proof-scan .ps-match{margin:8px 0;padding:8px;border:1px solid #2b4f7e;border-radius:8px;background:#0f213a}#proof-scan .ps-mline{margin:4px 0;font:14px/1.35 system-ui,sans-serif;color:#e2e8f0}#proof-scan .ps-mline.ok{color:#6ee7b7}#proof-scan .ps-mline.maybe{color:#fbbf24}#proof-scan .ps-mline button{margin-left:6px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#e2e8f0;font:600 13px system-ui,sans-serif}#proof-scan .ps-warn{color:#fbbf24}   /* 0.74.0 */
 #proof-check{position:fixed;left:0;right:0;bottom:0;z-index:2147483001;max-height:92vh;max-height:min(92dvh,calc(100dvh - var(--pmsg,0px)));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#0b1220;color:#e5e7eb;border-top:2px solid #5eead4;border-radius:14px 14px 0 0;padding:12px 12px calc(16px + env(safe-area-inset-bottom,0px));font:15px system-ui,sans-serif;box-shadow:0 -8px 24px rgba(0,0,0,.5)}#proof-check .pt-head{display:flex;justify-content:space-between;align-items:center}#proof-check .pt-head button{min-width:44px;min-height:44px;border:0;background:transparent;color:#e2e8f0;font-size:24px}#proof-check .pc-h{margin:12px 0 6px;font-weight:700;color:#5eead4}#proof-check .pc-row{margin:6px 0;padding:8px;border:1px solid #2b4f7e;border-radius:8px;background:#0f213a}#proof-check .pc-sub,#proof-check .pc-on,#proof-check .pc-st{font-size:13px;color:#94a3b8;margin-top:2px}#proof-check .pc-on{color:#6ee7b7}#proof-check .pc-st{color:#fbbf24}#proof-check .pc-btns{display:flex;gap:8px;margin-top:6px}#proof-check button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#e2e8f0;font:600 14px system-ui,sans-serif}#proof-check button:disabled{opacity:.45}#proof-check .pc-side{display:flex;gap:8px;margin-top:6px;font-size:13px}#proof-check .pc-side>div{flex:1;padding:6px;border-radius:6px;background:#0b1220}#proof-check .pc-r{color:#fbbf24}   /* 0.75.0 the Day list Check screen */
-#proof-check ~ #proof-ask,#proof-scan ~ #proof-ask,#proof-follow ~ #proof-ask{z-index:2147483002}   /* 0.75.0: a question over the Check / Scan screen */
+#proof-check ~ #proof-ask,#proof-scan ~ #proof-ask,#proof-follow ~ #proof-ask,#proof-signin ~ #proof-ask,#proof-tpl ~ #proof-ask{z-index:2147483002}   /* 0.75.0: a question over the Check / Scan screen */
 #proof-msg.empty{background:transparent;border-color:transparent;pointer-events:none}
 #proof-msg.done{color:#6ee7b7;border-color:#065f46}
 #proof-msg.warn{color:#fde68a;border-color:#b45309}
@@ -4174,7 +4174,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.76.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.77.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4184,7 +4184,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.76.2', stamp: '2026-11-29 15:26:14', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.77.0', stamp: '2026-11-29 17:07:26', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8861,7 +8861,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.76.2';
+  const PROOF_VERSION = '0.77.0';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -8947,6 +8947,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'scan.kind.tag': ['Data tag', 'Scan: what is it'], 'scan.kind.joblink': ['Job Link screen', 'Scan: what is it'], 'scan.kind.other': ['Other', 'Scan: what is it'],
     'scan.kind.wo': ['Work order', '0.74.0 Scan: a work-order screen'], 'scan.kind.daylist': ['Day list', '0.75.0 Scan: a day list / customer list'], 'scan.covered': ['under the status pill: check it', '0.74.0 a value the pill covers'],
     'scan.own': ['our own company: not the customer', '0.74.0'], 'scan.copy': ['Copy the read', '0.74.0 the raw lines'], 'scan.copied': ['The read is copied.', '0.74.0'],
+    'follow.staysopen': ['Test mode: this follow-up stays open. Turn test mode off and open it again to settle it.', '0.77.0 S5'], 'follow.test': ['(test call)', '0.77.0 S5: a follow-up made in test mode'],
+    'read.cut': ['{t}: only the first 5,000 rows were read (the script\'s cap); rows after that are not on this phone.', '0.77.0 S6'],
+    'day.reopen': ['Day list ({n} cards)', '0.77.0 C1 the Scan sheet button that opens the Check screen again'],
     'follow.rm': ['Remove', '0.76.2 Follow-ups: the button beside an entry'], 'follow.rmq': ['Remove {n} from this list? (this phone only; the sheet keeps its Follow-up)', '0.76.2'], 'follow.rmyes': ['Remove', '0.76.2'], 'follow.keep': ['Keep', '0.76.2'], 'follow.rmdone': ['{n}: removed from the Follow-ups list.', '0.76.2'],
     'test.off': ['Test mode: off', '0.76.0 F4 Sign in box button'], 'test.on': ['Test mode: ON', '0.76.0 F4'], 'test.what': ['On = scans and calls work but nothing is saved to the sheet (this phone only).', '0.76.0 F4'],
     'test.bar': ['TEST MODE: not saving', '0.76.0 F4 the strip at the top'], 'test.chip': ['Test mode · not saving', '0.76.0 F4 Save chip'], 'test.nowon': ['Test mode on: nothing from this call is saved to the sheet.', '0.76.0 F4'],
@@ -9543,6 +9546,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // 0.22.1 (fix 3): a tab that is not the active one saves nothing.
   const lsSet = (k, v) => {
     if (TAB.passive) return false;
+    try { if (testMode && k === 'proof-containers.call.v1' && v && typeof v === 'object' && !v.__test && Object.keys(v).some(x => x.indexOf('__') !== 0 && String(v[x] == null ? '' : v[x]).trim())) v.__test = true; } catch (e) {}   // 0.77.0 (Task no. 245 S2): ANY change of a call while test mode is on marks it a test call (Fill, a typed box, Use ...), not only the save tick
     let json; try { json = JSON.stringify(v); } catch (e) { return false; }
     STORE.mem[k] = json; const ls = storeLsWrite(k, json), lsH = ls ? storeHash(json) : lsNowH(k);
     if (!STORE.booted) { STORE.pending[k] = { json, lsH }; return ls; }
@@ -10348,7 +10352,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (signedIn()) return T('auth.as', { e: a.who || (gTok && gTok.email) || '', p: personNow() + ', ' + myRole() }) + ' ' + pass;   // 0.72.0: + the Role
     return (a.who ? T('auth.before', { e: a.who }) : T('auth.out')) + (needSign() ? ' ' + T('auth.needed') : ''); }
   function closeSignin() { const o = document.getElementById('proof-signin'); if (o) o.remove(); }
-  function openSignin() { closeSignin(); switchOpen = false; try { if (document.body.classList.contains('proof-tray-open')) toggleTray(); } catch (e) {}
+  function openSignin() { closeSignin(); try { closeTpl(); closeScan(); closeCheck(); } catch (e) {} switchOpen = false;   /* 0.77.0 (no. 246 S2): one bottom box at a time */ try { if (document.body.classList.contains('proof-tray-open')) toggleTray(); } catch (e) {}
     const el = document.createElement('div'); el.id = 'proof-signin'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('auth.title')); document.body.appendChild(el); paintSignin();
     gLoad().then(() => { gInit(); const box = el.querySelector('.ps-gbtn'); if (box && !box.children.length) google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill' }); }, e => { const m = el.querySelector('.ps-gmsg'); if (m) m.textContent = e.message; }); }
   function paintSignin() { const el = document.getElementById('proof-signin'); if (!el) return; const a = authGet(), keep = el.querySelector('.ps-gbtn');
@@ -10367,12 +10371,16 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (b.dataset.g === 'close') { switchOpen = false; closeSignin(); } else if (b.dataset.g === 'out') { gSignOut(); try { roleApply(); } catch (x) {} paintSignin(); paintNotes(); say(T('auth.signedout'), 'done', 4000); }
     else if (b.dataset.g === 'pass') { say(T('auth.asking'), 'info', 6000); getPass(true).then(() => { paintSignin(); paintNotes(); }); } }, true);
   window.EngineActions['google-signin'] = () => openSignin();
+  // 0.77.0 (no. 246 S2): a tap outside the Sign in box / the Templates screen closes it (Panels 'Close on outside tap', yes by default); the tap
+  // itself still works (Find, Entry ... open at once); never on the message line, the test strip, a question or a card
+  document.addEventListener('pointerdown', e => { const t = e.target; if (!t || !t.closest || t.closest('#proof-msg, #proof-testbar, #proof-ask, #proof-diff, #proof-pdim')) return;
+    [['sign in', 'proof-signin', () => closeSignin()], ['templates', 'proof-tpl', () => closeTpl()]].forEach(([k, id, close]) => { const o = document.getElementById(id); if (o && !o.contains(t) && pOut(k)) close(); }); }, true);
   // ---------- 0.76.0 (Prompts no. 238 F4): TEST MODE (per phone, Tools > Sign in > Test mode). Scan, review, Fill, the match, Find and the
   // Report work; NOTHING of a call touched in test mode goes to the sheet (never queued, even after test mode is off; New starts clean);
   // Add place / new site / edit site are refused. An amber strip at the very top says so (tap = turn it off). Already queued rows still send.
   const K_TEST = 'proofc-testmode.v1'; var testMode = (() => { try { return lsGet(K_TEST, false) === true; } catch (e) { return false; } })();
   function setTest(on) { testMode = !!on; lsSet(K_TEST, testMode); if (testMode && call && callHasContent()) { call.__test = true; lsSet(K.call, call); }
-    paintTest(); try { paintChip(); } catch (e) {} say(T(testMode ? 'test.nowon' : 'test.nowoff'), testMode ? 'warn' : 'done', 6000); }
+    paintTest(); try { paintChip(); } catch (e) {} try { paintSignin(); } catch (e) {} say(T(testMode ? 'test.nowon' : 'test.nowoff'), testMode ? 'warn' : 'done', 6000); }   // 0.77.0 (no. 246 S1): the box's button follows
   function paintTest() { let el = document.getElementById('proof-testbar'); if (!testMode) { if (el) el.remove(); document.documentElement.classList.remove('proof-test'); return; }
     if (!el) { el = document.createElement('div'); el.id = 'proof-testbar'; el.setAttribute('role', 'button'); el.addEventListener('click', e => { e.stopPropagation(); ask(T('test.offq'), [[T('test.offyes'), () => setTest(false)], [T('test.keep'), () => {}]]); }); document.body.appendChild(el); }
     el.textContent = T('test.bar'); document.documentElement.classList.add('proof-test'); }
@@ -10402,7 +10410,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const tplChanged = n => { const ov = ovOf(n) || {}; return Object.keys(ov).filter(k => ov[k] !== sheetMode(k, n)).length; };
   const isLocal = n => localTpls().some(k => sameName(k, n));
   function closeTpl() { const o = document.getElementById('proof-tpl'); if (o) o.remove(); tplCopyOpen = false; }
-  function openTpl() { closeTpl(); try { blurNow(); closeCard(); closeFMenu(); } catch (e) {}
+  function openTpl() { closeTpl(); try { blurNow(); closeCard(); closeFMenu(); closeSignin(); closeScan(); closeCheck(); } catch (e) {}   /* 0.77.0 (no. 246 S2): one bottom box at a time */
     const names = tplNames(); if (!tplSel || !names.some(x => sameName(x, tplSel))) tplSel = tplKey() || names[0] || '';
     const el = document.createElement('div'); el.id = 'proof-tpl'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('tpl.title')); document.body.appendChild(el); paintTpl(); }
   function paintTpl() { const el = document.getElementById('proof-tpl'); if (!el) return; const names = tplNames(), n = tplSel, own = isOwner(), ch = n ? tplChanged(n) : 0, loc = n && isLocal(n);
@@ -10448,7 +10456,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (t === 'myname') { if (!signedIn()) { openSignin(); return; } const nm = authGet().who; copyText(nm).then(ok => say(ok ? T('tpl.namecopied', { d: nm }) : nm, 'done', 5000)); return; }
     if (t === 'save') { tplSave(n); return; }
   }, true);
-  async function tplSave(n) { if (!writeOk()) return false; if (!isOwner()) { say(signedIn() ? T('tpl.notowner', { d: authGet().who }) : T('tpl.signfirst'), 'warn', 8000); return false; } const url = scriptUrl(); if (!url) { say(T('tpl.nourl'), 'warn', 8000); return false; }
+  async function tplSave(n) { if (testBlock()) return false;   /* 0.77.0 (S3) */ if (!writeOk()) return false; if (!isOwner()) { say(signedIn() ? T('tpl.notowner', { d: authGet().who }) : T('tpl.signfirst'), 'warn', 8000); return false; } const url = scriptUrl(); if (!url) { say(T('tpl.nourl'), 'warn', 8000); return false; }
     // 0.67.0 (Task no. 225 R4 / R5): only this phone's changed cells go (with the sheet value this phone read as the base, so a door-18
     // refuses when the sheet changed meanwhile); a copy not on the sheet yet goes whole; each new row also gets its Name and Section
     const whole = !tplCol(n), cells = {}, names = {}, sections = {}, base = {};
@@ -10983,7 +10991,15 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     cityAt = ONFILE; return (cityList = Object.keys(set)); };
   const lev = (x, y) => { const m = x.length, n = y.length; if (Math.abs(m - n) > 2) return 9; let p = Array.from({ length: n + 1 }, (_, j) => j);
     for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1)); p = c; } return p[n]; };
-  function cityFix(a) { woCity.spelled = ''; const i = a.indexOf(','); if (i < 0) return a; const seg = a.slice(i + 1), m = /^\s*([A-Za-z][A-Za-z .'-]*?[A-Za-z])(?=\s*(?:,|\b(?:FL|Florida)\b|\d{5}|$))/.exec(seg); if (!m) return a;
+  // 0.77.0 (Task no. 245 S7): no comma ('123 Main St Indialntic 32903'): the 1-3 words after the street type (St, Ave, Hwy ...) or the unit
+  function cityFixBare(a) { const ws = String(a).trim().split(/\s+/), T0 = ST_TYPES.concat(Object.values(ABBR)); let k = -1;
+    ws.forEach((w, n) => { if (n >= 2 && T0.indexOf(w.toLowerCase().replace(/\.$/, '')) >= 0) k = n; }); if (k < 0) return a;
+    let st = k + 1; if (ws[st] && (/^#/.test(ws[st]) || /^(apt|unit|ste|suite)\.?$/i.test(ws[st]))) st += /^#/.test(ws[st]) && ws[st].length > 1 ? 1 : 2;
+    let en = ws.length; while (en > st && /^(\d{5}(-\d{4})?|fl|florida)$/i.test(ws[en - 1])) en--; if (en - st < 1 || en - st > 3) return a;
+    const w = ws.slice(st, en).join(' '); if (!/^[A-Za-z][A-Za-z .'-]*$/.test(w)) return a;
+    const fixed = cityFix(ws.slice(0, st).join(' ') + ', ' + w + (en < ws.length ? ' ' + ws.slice(en).join(' ') : ''));
+    return woCity.spelled ? fixed.replace(', ', ' ') : a; }
+  function cityFix(a) { woCity.spelled = ''; const i = a.indexOf(','); if (i < 0) return cityFixBare(a); const seg = a.slice(i + 1), m = /^\s*([A-Za-z][A-Za-z .'-]*?[A-Za-z])(?=\s*(?:,|\b(?:FL|Florida)\b|\d{5}|$))/.exec(seg); if (!m) return a;
     const w = m[1].trim(), k = w.toLowerCase(), L = knownCities(); if (w.length < 6 || L.some(c => c.toLowerCase() === k)) return a;
     const near = L.filter(c => { const d = lev(k, c.toLowerCase()); return d > 0 && d <= 2; }); if (near.length !== 1) return a;
     woCity.spelled = w + ' -> ' + near[0]; return a.slice(0, i + 1) + seg.replace(w, near[0]); }
@@ -11112,7 +11128,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function scanDiscard() { const S0 = scanS; if (!S0) return; S0.gen++; (S0.ctrls || []).forEach(c => { try { c.abort(); } catch (e) {} }); S0.ctrls = []; if (S0.rec) { S0.recCancel = true; try { S0.rec.stop(); } catch (e) {} }
     S0.busy = 0; S0.rows = []; S0.reads = []; S0.oldPick = {}; S0.status = ''; S0.pend = null; S0.errs = []; S0.sys = ''; S0.match = null; scanKeep(); }
   const scanBusy = () => !!(scanS && (scanS.busy > 0 || scanS.rec));
-  function openScan() { closeScan(); try { blurNow(); closeCard(); closeFMenu(); } catch (e) {}
+  function openScan() { closeScan(); try { blurNow(); closeCard(); closeFMenu(); closeSignin(); closeTpl(); closeCheck(); } catch (e) {}   /* 0.77.0 (no. 246 S2): one bottom box at a time */
     scanState();
     const el = document.createElement('div'); el.id = 'proof-scan'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('scan.title', { sys: scanSysOf(scanS.sys || scanCur()) }));
     let kind = 'tag'; try { const k = localStorage.getItem('proofc-scan-kind'); if (k && k in SCAN_KINDS) kind = k; } catch (e) {}
@@ -11138,6 +11154,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
             '<div class="ps-mid"><div class="ps-val">' + esc((o.box ? o.name : (RATING_HEAD[o.col] || o.col)) + ' ' + o.v + (o.unit && /^-?[\d.]+$/.test(o.v) ? ' ' + o.unit : '')) + '</div><div class="ps-to">' + esc(o.on ? T('scan.clear') : T('scan.keep')) + '</div></div></div>').join('') : '') + '</div>' : '') +
         (scanS.match && !R.length ? woMatchHtml(scanS.match) : '') +   // 0.74.0
         (reads.length ? '<div class="ps-btns ps-copyrow"><button type="button" data-s="copyread">' + esc(T('scan.copy')) + '</button></div>' : '') +
+        (DAY && DAY.cards && DAY.cards.length ? '<div class="ps-btns ps-dayrow"><button type="button" data-s="dayopen">' + esc(T('day.reopen', { n: DAY.cards.length })) + '</button></div>' : '') +   // 0.77.0 (no. 246 C1): the Day list again
         '<div class="ps-foot">' + (undoOn ? '<button type="button" data-s="undo">' + esc(T('scan.undo')) + '</button>' : '') + '<button type="button" data-s="cancel">' + esc(R.length || busy ? T('scan.cancel') : T('scan.close')) + '</button>' +
         (R.length && !other ? '<button type="button" data-s="fill" class="ps-primary"' + (n ? '' : ' disabled') + '>' + esc(T('scan.fill', { n })) + '</button>' : '') + '</div>';
       el.appendChild(inp(true)); el.appendChild(inp(false));
@@ -11163,6 +11180,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (a === 'retry') { scanRetry(); return; }
       if (a === 'fill') { scanFill(); paint(); return; }
       if (a === 'undo') { scanUndo(); paint(); return; }
+      if (a === 'dayopen') { openCheck(); return; }   // 0.77.0 (C1)
       if (a === 'copyread') { const t = scanS.reads.map(x => '[' + (x.at || '') + ' ' + (x.kind || '') + ' ' + (x.mode || '') + ']\n' + String(x.text || '')).join('\n\n'); copyText(t).then(ok => say(ok ? T('scan.copied') : 'Copy failed', ok ? 'done' : 'warn', 4000)); return; } });
     el.addEventListener('click', e => { const b = e.target.closest('[data-wo]'); if (!b || !scanS.match) return; e.stopPropagation(); if (b.dataset.wo === 'find') woGoFind(scanS.match, Number(b.dataset.woi)); else if (b.dataset.wo === 'same') { woSame(); paint(); } else woNewPlace(scanS.match); }, true);
     document.body.appendChild(el); paint(); }
@@ -11242,7 +11260,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (other) { const o = call.__scanOther && call.__scanOther.place === placeKey() ? call.__scanOther : { place: placeKey(), ids: {}, extras: [] }; o.q = S0.match.q; call.__scanOther = o; }
     R.forEach(r => { const rd = S0.reads.find(x => x.id === r.read) || {}, tag = T('scan.tag.' + (rd.mode || 'photo'), { time: rd.at || hhmm() });
       if (r.t.k === 'ct') { const v0 = String(r.val || '').trim(); ctPick = activeTypes().find(x => scanNorm(x.type) === scanNorm(v0)) || ctOf(v0) || null; if (!ctPick) ctPick = { type: v0, missing: true }; return; }   // 0.74.0: the call type from the problem code; 0.76.0 (R5): the edited value, counted only when it switched
-      if (r.t.k === 'f') { const id = r.t.id, v = String(r.val).trim(); if (!v) return; if (!(id in snap.call)) snap.call[id] = call[id]; call[id] = v; setSrc(id, 'history'); call.__from[sk + ':' + id] = { text: tag, v, scan: rd.mode || 'photo' }; if (other) { const F = scanFieldOf(id); if (F && F.saveTab === 'Places') call.__scanOther.ids[id] = 1; } try { refreshDiff(id); } catch (e) {} n++; return; }
+      if (r.t.k === 'f') { const id = r.t.id, v = String(r.val).trim(); if (!v) return; if (!(id in snap.call)) snap.call[id] = call[id]; call[id] = v; setSrc(id, 'history'); call.__from[sk + ':' + id] = { text: tag, v, scan: rd.mode || 'photo' }; if (other) { const F = scanFieldOf(id); if (F && (F.saveTab === 'Places' || F.saveTab === 'Equipment')) call.__scanOther.ids[id] = 1; }   /* 0.77.0 (Task no. 245 S4): the equipment of another customer too */ try { refreshDiff(id); } catch (e) {} n++; return; }
       if (r.t.k === 'r') { const F = scanFieldOf(r.t.Fid); if (!f || !F) return; f.spec = f.spec || {}; const cols = Object.assign({}, ((f.spec[F.id] || {}).cols) || {}); cols[r.t.c] = String(r.val).trim(); const col = F.saveCols.find(k => cols[k]) || r.t.c;
         f.spec[F.id] = { cols, v: cols[col], word: /^target/i.test(col) ? 'target' : 'rated', unit: unitText(F.unit).trim() }; delete call.__from[sk + ':' + F.id]; call.__from[sk + ':' + F.id + '#' + r.t.c] = { text: tag, v: String(r.val).trim(), rate: r.t.c, scan: rd.mode || 'photo' }; n++; return; }
       if (r.t.k === 'cap') { const id = r.t.id, c = r.cap, d = (call.__cap && call.__cap[id]) ? JSON.parse(JSON.stringify(call.__cap[id])) : capBlank(), side = c.side;
@@ -11323,7 +11341,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       const cw = r['city'] ? woCity(', ' + r['city']).slice(2) : '', sp1 = woCity.spelled || '', city = [cw, r['zip']].filter(Boolean).join(' ');
       if (city && scanNorm(a).indexOf(scanNorm(cw || r['zip'] || '')) < 0) a = a + ', ' + city; a = woCity(a); const spelled = woCity.spelled || sp1;
       const when = String(r['scheduled'] || '').replace(/^(\d{1,2}\/\d{1,2})(?!\/)/, '$1/' + yr), prob = String(r['problem code'] || '').replace(/\s*\(\s*\d+:\d+\s*\)/g, ''), ct = ctOf(prob);
-      return { i, wo: r['wo number'] || '', name: n.name, address: a, unit: String(u2 || '').replace(/^#\s*/, ''), spelled, problem: prob, ct: ct ? ct.type : '', when, agreement: r['agreement'] || '', own: isOwnCo(r['customer'] || ''), st: '' }; }).filter(c => c.name || c.address);
+      const seg0 = a.split(',')[0], street = seg0.replace(/\s*(?:#\s*[a-z0-9-]+|\b(?:apt|apartment|unit|ste|suite)\b\.?\s*#?\s*[a-z]{0,2}\d[a-z0-9-]*)\s*$/i, '').trim(), cityPart = a.indexOf(',') >= 0 ? a.slice(a.indexOf(',') + 1).trim() : '';   // 0.77.0 (Task no. 245 S7): stored as Address + Unit + City
+      return { i, wo: r['wo number'] || '', name: n.name, address: a, street, city: cityPart, unit: String(u2 || '').replace(/^#\s*/, ''), spelled, problem: prob, ct: ct ? ct.type : '', when, agreement: r['agreement'] || '', own: isOwnCo(r['customer'] || ''), st: '' }; }).filter(c => c.name || c.address);
     out.cards.forEach(c => { c.m = c.own ? null : placeMatch({ address: c.address, unit: c.unit, name: c.name, phones: [] }); });
     return out; }
   function dayAdd(text, meta) { const d = parseDay(text); if (!d.cards.length) { const S0 = scanState(); S0.status = T('scan.nothing'); S0.paint && S0.paint(); return 0; }
@@ -11334,7 +11353,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     DAY = { year: d.year || (DAY && DAY.year) || '', cards: old.concat(d.cards.filter(c => { const k = kOf(c); if (seen[k]) return false; seen[k] = 1; return true; })) }; DAY.cards.forEach((c, i) => { c.i = i; }); openCheck(); return d.cards.length; }
   const dayBucket = c => c.own ? 'own' : !c.m ? 'new' : c.m.bucket;
   function closeCheck() { const e = document.getElementById('proof-check'); if (e) e.remove(); }
-  function openCheck() { closeCheck(); if (!DAY) return; const el = document.createElement('div'); el.id = 'proof-check'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('day.title', { n: DAY.cards.length })); document.body.appendChild(el); paintCheck();
+  function openCheck() { closeCheck(); try { closeSignin(); closeTpl(); } catch (e) {} if (!DAY) return;   /* 0.77.0 (no. 246 S2): one bottom box at a time */ const el = document.createElement('div'); el.id = 'proof-check'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('day.title', { n: DAY.cards.length })); document.body.appendChild(el); paintCheck();
     el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); const c = DAY.cards[Number(b.dataset.i)];
       if (b.dataset.d === 'close') { closeCheck(); return; }
       if (b.dataset.d === 'all') { const L = DAY.cards.filter(x => !x.st && dayBucket(x) === 'new'); if (!L.length) return; ask(T('day.allq', { n: L.length }), [[T('day.addall', { n: L.length }), () => dayPlaces(L)], [T('tpl.cancel'), () => {}]]); return; }
@@ -11359,7 +11378,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   async function dayPlaces(L) { const url = scriptUrl(); if (!url || dayBusy) return; if (testBlock()) return;   // 0.76.0 (F4)
     if (needSign() && !signedIn()) { say(T('auth.first'), 'warn', 8000); return; } dayBusy = true; paintCheck();
     // 0.76.1 (Task no. 239 R6): the whole address (City + ZIP kept) + the unit; no WO / problem into the place; every card, 30 a call
-    const card = c => ({ customer: c.name, address: c.address, unit: c.unit, agreement: c.agreement });
+    const card = c => ({ customer: c.name, address: (c.street || c.address.split(',')[0]) + (c.city ? ', ' + c.city : ''), unit: c.unit, city: c.city || '', agreement: c.agreement });   // 0.77.0 (S7): the street without the unit, the unit, the city
     let n = 0, bad = '', notes = 0;
     for (let k = 0; k < L.length; k += 30) { const part = L.slice(k, k + 30); let r = null;
       try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign(authB(), { op: 'addPlaces', tech: techName(), places: part.map(card) })) }).then(x => x.json()), 30000); } catch (e) { r = null; }
@@ -11367,7 +11386,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (!r || !r.ok) { bad = r && r.error === 'unknown op' ? T('day.olddoor') : T('day.notadded', { why: (r && r.error) || T('scan.noanswer') }); break; }
       (r.results || []).forEach(x => { const c = part[x.i]; if (!c) return; c.st = x.status === 'added' ? 'added' : x.status === 'already' ? 'already' : 'refused'; c.note = x.note || x.error || ''; if (x.note) notes++; if (c.st === 'added') n++; }); }
     dayBusy = false; paintCheck(); if (bad) say(bad, 'warn', 10000); else say(T('day.added', { n }) + (notes ? ' ' + T('day.nobld', { n: notes }) : ''), 'done', 6000); if (n) { try { load('places'); } catch (e) {} } }
-  window.__proofDay = { state: () => DAY, open: () => openCheck(), parse: t => parseDay(t), grid: (g, e) => gridTable(g, e), city: a => woCity(a), phone10: v => phone10(v) };   // 0.76.1: + test hooks
+  window.__proofDay = { state: () => DAY, open: () => openCheck(), go: v => goView(v), parse: t => parseDay(t), grid: (g, e) => gridTable(g, e), city: a => woCity(a), phone10: v => phone10(v) };   // 0.76.1: + test hooks
   function scanUndo() { const u = scanS && scanS.undo; if (!u || u.until < Date.now() || u.callRef !== call) return; const cur = scanCur();
     if (u.sys !== cur) { say(T('use.switch', { sys: (call.__sys && call.__sys.labels && call.__sys.labels[u.sys]) || u.sys }), 'warn', 5000); return; }
     Object.keys(u.call).forEach(id => { const v = u.call[id]; if (v == null || v === '') delete call[id]; else call[id] = v; try { refreshDiff(id); } catch (e) {} });
@@ -12003,7 +12022,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   window.__proofTapReady = () => Date.now() >= tapGuardUntil;   // 0.33.1 (C4): for the tests only (wait for the guard instead of a fixed time)
   function clearFind() { Object.keys(find).forEach(k => { find[k] = ''; }); nearMe = null; }
   function blurNow() { try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {} }
-  function goView(v) { blurNow(); resetTypingOrder(); if (findHist && v !== 'find' && v !== condoView && v !== histView) { findHist = false; try { paintFindMode(); } catch (e) {} } /* 0.49.0 (R1 (2)) */ setView(v); try { closeCard(); } catch (e) {} try { flowClose(); addsysFor = null; } catch (e) {} }   /* 0.33.1 (R7): the Add system sheet too */   // 0.30.1 (R7): an open card never floats over another screen
+  function goView(v) { blurNow(); resetTypingOrder(); if (findHist && v !== 'find' && v !== condoView && v !== histView) { findHist = false; try { paintFindMode(); } catch (e) {} } /* 0.49.0 (R1 (2)) */ setView(v); try { closeCard(); } catch (e) {} try { flowClose(); addsysFor = null; } catch (e) {} try { closeSignin(); closeTpl(); closeCheck(); } catch (e) {}   /* 0.77.0 (no. 246 S2): another screen closes the bottom boxes (the Day list reopens from Scan) */ }   /* 0.33.1 (R7): the Add system sheet too */   // 0.30.1 (R7): an open card never floats over another screen
 
   // ---------- round 8: the tapped value box stays in view (replaces round 2's 'results under the box', which moved the list
   // between the boxes with CSS order and left it there while the box kept focus after the keyboard closed: Danny's 13:00 screenshot).
@@ -12871,7 +12890,11 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       return withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: TOKEN, op: 'readTabs', tabs: Object.keys(q.tabs) }) }).then(x => x.json()), 25000); }); }
     const q = doorQ; q.tabs[tab] = 1;
     return q.p.then(d => { if (d && d.version) try { noteDoor(d.version); } catch (e) {} if (d && d.error === 'unknown op') throw new Error('the script is older than test-door-21');
-      const g = d && d.ok && d.tabs && d.tabs[tab]; if (!Array.isArray(g)) { const e = new Error((d && d.error) || 'no such tab'); if (d && d.ok) e.missing = true; throw e; } return gridTable(g, extra); }); }   // 0.76.1 (R9): a tab the sheet does not have is MISSING, not a broken way
+      // 0.77.0 (Task no. 245 S6): 'too big' is an error (the next way is tried), only a tab the door says is MISSING is missing; a cut tab says so
+      const g = d && d.ok && d.tabs && d.tabs[tab]; if (!Array.isArray(g)) { const big = d && (d.refused || []).some(x => String(x) === tab + ' (too big)'); const e = new Error(big ? tab + ' is too big for the script read' : (d && d.error) || 'no such tab');
+        if (d && d.ok && !big && (!d.missing || d.missing.indexOf(tab) >= 0)) e.missing = true; throw e; }
+      if (d.cut && d.cut.indexOf(tab) >= 0) readCut[tab] = 1; return gridTable(g, extra); }); }
+  let readCut = {};   // 0.77.0 (S6): the tabs the door cut at its row cap on this read (said in the footer)   // 0.76.1 (R9): a tab the sheet does not have is MISSING, not a broken way
   const colId = i => { let s = '', n = i + 1; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };   // 0.76.1 (R9): AA, AB ... past Z
   function gridTable(g, extra) {   // a tab as display text -> Google's table shape for this read (headers=N, range=A:B)
     const ex = {}; String(extra || '').split('&').forEach(x => { const i = x.indexOf('='); if (i > 0) ex[x.slice(0, i)] = x.slice(i + 1); });
@@ -13138,7 +13161,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   }
   let readTries = 0;   // 0.69.0 (CARRY 66 (5)): a read that failed while the phone is online is tried again by itself (4 s, then 15 s)
   async function load(reason) {
-    if (!isTyping()) { readErrs = []; if (reason === 'reload' && readVia !== 'fetch') readVia = 'fetch'; }   // 0.76.1 (R9): a fresh load starts with no old errors; a Reload tries the cookie-free read first again
+    if (!isTyping()) { readErrs = []; readCut = {}; if (reason === 'reload' && readVia !== 'fetch') readVia = 'fetch'; }   // 0.76.1 (R9): a fresh load starts with no old errors; a Reload tries the cookie-free read first again
     if (isTyping()) {   // never redraw while a box has focus (the keyboard would close): do it once the box is left
       if (!waitingForBlur) { waitingForBlur = () => { document.removeEventListener('focusout', waitingForBlur); waitingForBlur = null; setTimeout(() => load(reason), 0); }; document.addEventListener('focusout', waitingForBlur); }
       return;
@@ -13161,6 +13184,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   }
 
   async function post(body) {
+    if (testMode) throw new Error(T('test.blocked'));   // 0.77.0 (Task no. 245 S3): Save tweaks / Clear mine send nothing in test mode
     if (!endpoint) throw new Error('the sheet has no save address yet (Tweaks tab, cell H2)');
     if (needSign() && !signedIn()) throw new Error(T('auth.first'));
     const r = await withTimeout(fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign(authB(), { device: DEVICE, profile: info.profile }, body)) }), 15000);   // 0.69.0 (Task no. 228 S1): Tweaks writes are signed in too
@@ -13891,7 +13915,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   }
   function newPlaceOf() {   // 0.28.0: a phone customer (PH-...) or a call with no place: the Places row the door makes (Customer + Address needed, CT-3)
     const nu = call.__newUnit; if (nu && /^NU-/.test(call.__placeId || '')) { const cols = { 'Unit label': nu.label, 'Floor': String(nu.floor == null ? '' : nu.floor) }, fl = call.__file || {}, recs = fl.records || {};   // 0.36.0 (C7e): a unit / special not on file yet
-      FCTL.forEach(F => { if (F.saveTab !== 'Places' || !F.saveCols[0]) return; const rec = recs[F.id]; if (!rec || rec.id !== nu.id) return;   // only the unit's own columns (the building's Address / codes stay the building's)
+      FCTL.forEach(F => { if (F.saveTab !== 'Places' || !F.saveCols[0] || scanOtherOn(F.id)) return; const rec = recs[F.id]; if (!rec || rec.id !== nu.id) return;   /* 0.77.0 (S4): the unit path too */   // only the unit's own columns (the building's Address / codes stay the building's)
         let v = String(call[F.id] == null ? '' : call[F.id]).trim(); if (!v || v === String((fl.values || {})[F.id] || '').trim()) return; if (rec.inh) v = ownPartOf(rec, v); if (v) cols[F.saveCols[0]] = v; });
       return { level: nu.level, parent: nu.parent, from: call.__placeId, cols }; }
     const f = call.__file || {}; if (f.place || /^P-/.test(call.__placeId || '')) return null; const cols = {};
@@ -14183,11 +14207,11 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     // 0.58.3 (no. 209 R2, tester no. 208): (1) the bare Outdoor row of an added system is REUSED (same call, Q3) for the first Indoor piece typed
     // while nothing is typed for Outdoor: Slot and Type set on that row, the piece's lines written to it; an Outdoor piece typed after that gets
     // its own row ('-outdoor2'). (2) a piece this call made (the bare one too) follows its Type when the Type is changed later in the call.
-    const typedIn = sl => slotFields(sl).filter(F => F.prefill === 'yes' && F.saveCols.length && String(call[F.id] == null ? '' : call[F.id]).trim());
+    const typedIn = sl => slotFields(sl).filter(F => F.prefill === 'yes' && F.saveCols.length && !scanOtherOn(F.id) && String(call[F.id] == null ? '' : call[F.id]).trim());   // 0.77.0 (S4): never another customer's scan
     let reuse = pl.kind === 'add' && pl.bare && (pl.done || {}).outdoor && !pl.reused && !typedIn('outdoor').length ? (allSlots().find(sl => sl !== 'outdoor' && !(pl.done || {})[sl] && typedIn(sl).length) || '') : '';
     allSlots().forEach(slot => {
       if (pl.kind === 'replace' && !(pl.slots === 'all' || pl.slots.indexOf(slot) >= 0)) return;
-      const fs = slotFields(slot).filter(F => F.prefill === 'yes' && F.saveCols.length), typed = fs.filter(F => String(call[F.id] == null ? '' : call[F.id]).trim());
+      const fs = slotFields(slot).filter(F => F.prefill === 'yes' && F.saveCols.length && !scanOtherOn(F.id)), typed = fs.filter(F => String(call[F.id] == null ? '' : call[F.id]).trim());
       let nid = (pl.done || {})[slot] || ('EQ-' + V.id.replace(/^V-/, '') + '-' + s.cur + '-' + slot.replace(/[^A-Za-z0-9]/g, ''));
       if (slot === reuse) nid = pl.done.outdoor; else if (!(pl.done || {})[slot] && pl.reused && nid === pl.reused) nid += '2';
       const meta = { 'Place Id': place, 'System Id': s.cur, 'System label': s.labels[s.cur] || '', 'Service area': s.areas[s.cur] || '', 'Slot': SLOT_SHEET[slot] || slot, 'Type': (call.__equip || {})[slot] || (EQUIP_TYPES[slot] || [''])[0] };
@@ -14240,17 +14264,17 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function paintFollow() { const n = followList().length, t = n ? n + ' open follow-up' + (n > 1 ? 's' : '') + ' · tap to see' : '';
     document.querySelectorAll('#viewport-canvas-frame .proof-followline').forEach(e => { if (e.textContent !== t) e.textContent = t; }); }
   window.EngineSlots['follow-line'] = { render(p) { return '<div class="proof-cell proof-followline" role="button" tabindex="0" style="font-size:' + (p.fontSize || 12) + 'px"></div>'; } };
-  function openFollowList() {
+  function openFollowList() { try { closeSignin(); closeTpl(); closeScan(); closeCheck(); } catch (e) {}   /* 0.77.0 (no. 246 S2): one bottom box at a time */
     let el = document.getElementById('proof-follow'); if (!el) { el = document.createElement('div'); el.id = 'proof-follow'; document.body.appendChild(el); }
     const l = followList();
-    el.innerHTML = '<div class="pf-title">Follow-ups on this phone</div>' + (l.length ? l.map((x, i) => '<div class="pf-row"><button type="button" class="pf-item" data-i="' + i + '"><b>' + esc(x.name) + '</b> · ' + esc(x.date) + '<br>' +
+    el.innerHTML = '<div class="pf-title">Follow-ups on this phone</div>' + (l.length ? l.map((x, i) => '<div class="pf-row"><button type="button" class="pf-item" data-i="' + i + '"><b>' + esc(x.name) + '</b> · ' + esc(x.date) + (x.call && x.call.__test ? ' · ' + esc(T('follow.test')) : '') + '<br>' +
       x.qs.map(q => esc(q.name + ': on file ' + q.file + ', entered ' + q.entered) + (q.note ? '<br><i>' + esc(q.note) + '</i>' : '')).join('<br>') + '</button><button type="button" class="pf-rm" data-frm="' + i + '">' + esc(T('follow.rm')) + '</button></div>').join('') : '<div class="pf-none">No open follow-ups.</div>') + '<button type="button" class="pf-close">Close</button>';
     el.style.display = '';
   }
   function closeFollowList() { const el = document.getElementById('proof-follow'); if (el) el.style.display = 'none'; }
   function reopenFollow(x) {   // the call on screen is saved first (as New); the old call comes back with its own Visit Id = the same Visits row
     const go = () => { try { saveCall('switch'); } catch (e) {}
-      call = JSON.parse(JSON.stringify(x.call)); call.__followIds = {}; followOf(call).forEach(d => { d.followup = true; call.__followIds[d.id] = 1; if (d.choice === 'follow') d.choice = 'later'; });
+      call = JSON.parse(JSON.stringify(x.call)); call.__followIds = {}; call.__followReal = !x.call.__test; delete call.__followSaid;   /* 0.77.0 (S5) */ followOf(call).forEach(d => { d.followup = true; call.__followIds[d.id] = 1; if (d.choice === 'follow') d.choice = 'later'; });
       callView = Object.assign(VIEW_DEFAULT(), x.view || {}, { needCust: false }); lsSet(K.call, call); saveView(); try { applyFolds(engineState); } catch (e) {}
       goView('entry'); say('Follow-up opened: ' + x.name + ' (same Visits row)', 'done'); try { paintDiffs(); } catch (e) {}
       setTimeout(() => { try { const d = followOf(call).find(y => y.choice === 'later' || y.choice === 'open'); if (!d) return;   // 0.31.0 (no. 169): straight to its field and its card
@@ -14264,7 +14288,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const box = t.closest('#proof-follow'); if (!box) return; e.preventDefault(); e.stopPropagation();
     if (t.closest('.pf-close')) { closeFollowList(); return; }
     const rmb = t.closest('.pf-rm'); if (rmb) { const x = followList()[Number(rmb.dataset.frm)]; if (!x) return;   // 0.76.2 (no. 242 P1): Remove from this phone's list (asks once)
-      ask(T('follow.rmq', { n: x.name }), [[T('follow.rmyes'), () => { lsSet(K_FOLLOW, followList().filter(y => y.vid !== x.vid)); paintFollow(); openFollowList(); say(T('follow.rmdone', { n: x.name }), 'done', 5000); }], [T('follow.keep'), () => {}]]); return; }
+      const ri = Number(rmb.dataset.frm); ask(T('follow.rmq', { n: x.name }), [[T('follow.rmyes'), () => { const L0 = followList(); lsSet(K_FOLLOW, L0.filter((y, j) => !(j === ri && y.vid === x.vid && y.at === x.at)));   /* 0.77.0 (S8): this one entry only */ paintFollow(); openFollowList(); say(T('follow.rmdone', { n: x.name }), 'done', 5000); }], [T('follow.keep'), () => {}]]); return; }
     const it = t.closest('.pf-item'); if (it) { const x = followList()[Number(it.dataset.i)]; closeFollowList(); if (x) reopenFollow(x); }
   }, true);
   function followNote() {   // picking a place with an open follow-up: an amber note on Entry before the call starts
@@ -14345,7 +14369,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     try { silentLoc(); } catch (e) {}   // 0.38.0 (C7e): 'Silent read at save if I did not use GPS'
     if (!call.__visit && !callHasContent()) return;
     if (testMode && !call.__test) { call.__test = true; lsSet(K.call, call); }   // 0.76.0 (F4): a call touched in test mode is never saved
-    try { if (call.__visit) syncFollow(); } catch (e) {}   // 0.76.2 (no. 242 P1): the phone's Follow-ups list first (nothing is sent), so a settled follow-up leaves it in test mode too
+    // 0.76.2 (no. 242 P1): the phone's Follow-ups list first (nothing is sent), so a TEST call's settled follow-up leaves it in test mode too;
+    // 0.77.0 (Task no. 245 S5): a REAL follow-up reopened in test mode stays in the list (its answer can never reach the sheet from a test call)
+    try { if (call.__visit) { if (call.__test && call.__followReal) { if (!call.__followSaid) { call.__followSaid = 1; say(T('follow.staysopen'), 'warn', 9000); } } else syncFollow(); } } catch (e) {}
     if (call.__test) { saveSt = { st: 'test', why: '', at: '', missing: [] }; paintChip(); return; }   // 0.29.0 (C7c-3)
     if (!scriptUrl()) { saveSt = { st: 'off', why: '', at: '', missing: [] }; paintChip(); return; }
     const last = lsGet(K_SAVED, {}) || {}; let ob = null;
@@ -14424,7 +14450,12 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     ['number wheel', 'proof-wheel', 'the wheel under a number box', {}, () => closeWheel()],
     ['question', 'proof-ask', 'a yes / no question', {}, () => closeAsk()],
     ['add system', 'proof-addsys', '+ Add system / New equipment', { outside: 'no' }, () => flowClose()],
-    ['scan', 'proof-scan', 'the Scan sheet and its review', { scroll: 'yes', outside: 'no' }, () => closeScan()]];
+    ['scan', 'proof-scan', 'the Scan sheet and its review', { scroll: 'yes', outside: 'no' }, () => closeScan()],
+    // 0.77.0 (no. 246 S2 / C2): the other bottom boxes are Panels rows too (Close on outside tap: Sign in / Templates yes; Follow-ups / Day list no)
+    ['sign in', 'proof-signin', 'the Sign in box (Tools > Sign in)', { scroll: 'yes' }, () => closeSignin()],
+    ['templates', 'proof-tpl', 'the Templates screen (Tools > Templates)', { scroll: 'yes' }, () => closeTpl()],
+    ['follow-ups', 'proof-follow', 'the Follow-ups list (Tools > Follow-ups)', { scroll: 'yes', outside: 'no' }, () => closeFollowList()],
+    ['day list', 'proof-check', 'the Day list Check screen', { scroll: 'yes', outside: 'no' }, () => closeCheck()]];
   const PANEL_BASE = { drag: 'off', start: 'bottom', h: '', remember: 'no', collapse: 'no', expand: 'no', hExp: '100', hCol: '30', scroll: 'no', snap: 'no', dim: 'no', outside: 'yes', off: 'no', keep: '48' };
   const PANEL_COLS = [['Drag', 'drag', ['title bar', 'grip', 'off']], ['Start at', 'start', ['top', 'middle', 'bottom', 'last place']], ['Height %', 'h', [10, 100]], ['Remember place', 'remember', 'yn'], ['Collapse', 'collapse', 'yn'],
     ['Expand', 'expand', 'yn'], ['Height % expanded', 'hExp', [30, 100]], ['Height % collapsed', 'hCol', [10, 90]], ['Scroll inside', 'scroll', 'yn'], ['Snap to edge', 'snap', 'yn'], ['Dim behind', 'dim', 'yn'], ['Close on outside tap', 'outside', 'yn'], ['Off screen', 'off', 'yn'], ['Keep visible px', 'keep', [24, 200]]];   // the last 2: 0.64.0 (no. 220 E, CARRY 59)
@@ -14899,10 +14930,11 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       (info.offline ? ' · sheet not read (' + offWhy() + ') ' + hhmm(info.readAt) : ' · read ' + (info.readAt ? hhmm(info.readAt) : '-')) + ' · ' + info.rows + ' rows, ' + (info.refused + (notes || []).filter(x => /^(Sites|Call types|Comments) row \d+ refused/.test(String(x && x._note || x))).length) + ' refused' + (hf ? ' · ' + hf + ' text cell' + (hf > 1 ? 's' : '') + ' read' : '') + ' · ' + info.tweaks + ' tweaks applied' + (info.pending ? ' (not saved yet)' : '') + (usesB2 ? ' · view ' + viewWord() + ', template ' + (callView.tpl || 'none') + (callView.callType ? ', call type ' + callView.callType : '') : '');   // C1b: the call type
     const unsaved = info.readAt ? changedFrom(applied).length : 0;
     const lost = info.readAt && structChanged();
-    n.innerHTML = '<b>' + esc(head) + '</b>' + (unsaved ? '<br><span class="proof-last">' + unsaved + ' change(s) not saved yet.</span> <button type="button" id="proof-save-now">Save tweaks</button>' : '') + (lost ? '<br><span class="proof-warn">' + esc(NOT_KEPT) + '</span>' : '') + (info.sourceText ? '<br>' + esc(info.sourceText) : '') + (lastAction ? '<br><span class="proof-last">' + esc(lastAction) + '</span>' : '') + (visitNote() ? '<br><span class="proof-warn">' + esc(visitNote()) + '</span>' : '') + notes.map(x => '<br>' + esc(x)).join('');
+    n.innerHTML = '<b>' + esc(head) + '</b>' + (unsaved ? '<br><span class="proof-last">' + unsaved + ' change(s) not saved yet.</span> <button type="button" id="proof-save-now">Save tweaks</button>' : '') + (lost ? '<br><span class="proof-warn">' + esc(NOT_KEPT) + '</span>' : '') + (info.sourceText ? '<br>' + esc(info.sourceText) : '') + (Object.keys(readCut).length ? '<br><span class="proof-warn">' + esc(Object.keys(readCut).map(t => T('read.cut', { t })).join(' ')) + '</span>' : '') + (lastAction ? '<br><span class="proof-last">' + esc(lastAction) + '</span>' : '') + (visitNote() ? '<br><span class="proof-warn">' + esc(visitNote()) + '</span>' : '') + notes.map(x => '<br>' + esc(x)).join('');
     footRoom(n);
   }
 
+  window.__proofTpl = { save: n => tplSave(n) };   // 0.77.0: tests only (test mode blocks Save to sheet)
   window.PMIProof = { say: (t, k, ms) => say(t, k, ms), build, fromCsv, load, reload, saveTweaks, clearTweaks, nextProfile, changedFrom: () => changedFrom(base), info: () => info, get device() { return DEVICE; }, PROFILES, HOUSES, version: PROOF_VERSION,
     openBar, closeBar, structChanged, propsOf, checkVersion, say, barSync: () => barSync(),
     c1: { matchCallType: q => matchCallType(q).map(x => ({ type: x.type, tier: x.tier, via: x.via })), saveNow: why => saveCall(why || 'timer') },   // 0.41.0: tests (the 30 s timer)   // C1b (tests; the photo reader later)
