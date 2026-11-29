@@ -614,3 +614,20 @@
 - Known gap (door): 'New equipment' on the card makes the new piece with the identity columns only (PIECE_IDENT): Product no., MCA, Blower HP,
   Motor type, Heat kit ... of a NEW piece reach Visits but not the Equipment row (a next door number can add them).
 - Test r86 (8; fails on 0.61.1 except the touch guards).
+
+## 0.63.0 (Prompts no. 216, Task inventory H2: PANELS) (no script change)
+- New test-sheet tab 'Panels' (tools/convert-to-0630.js, fixture S64), one row per pop-up: gear, field menu, pick list, file card, capacitor,
+  filter, call type wheel, number wheel, question, add system, scan. Columns: Drag (title bar / grip / off), Start at (top / middle / bottom
+  / last place), Height % (normal; blank = today; a set height always scrolls inside), Remember place, Collapse, Expand, Height % expanded
+  (100 = full screen), Height % collapsed (30), Scroll inside, Snap to edge, Dim behind, Close on outside tap, Notes. Filled with TODAY's
+  behaviour = nothing changes; blank = today; a bad value / unknown panel = today + a footer note; no tab = today. Cached offline (bundle).
+- The bar (only when Drag is not off or Collapse / Expand yes): grip + empty middle + collapse / expand buttons, 44 px. Drag: 'title bar' =
+  the grip or the empty bar, 'grip' = only the grip; a long press (0.45 s) on the bar or the panel's first row (never a button / box / review
+  row) also drags (touchmove is held so the page does not scroll). Clamped to the visible screen (visualViewport + safe areas; again on
+  resize / keyboard). Snap: within 40 px of the top / bottom. Dim: #proof-pdim one z-index under the panel (a tap = an outside tap).
+- Places: localStorage 'proofc-panels.v1' per profile + panel, as % of the screen (x, y) + mode (normal / collapsed / expanded); kept only
+  with Remember place (else for this session). A place / state counts only while the row allows it (Drag off = today's place again).
+- Outside taps: the existing listeners (pick, field menu, capacitor / filter, call-type wheel, gear, question, number wheel) read the tab;
+  file card / add system / scan get a listener that closes them only when the tab says yes.
+- Inspector + phone Adjust bar (the engine's own window and drag handle) join the tab with the inspector overhaul (not this round).
+- Test r87 (12; fails on 0.62.0 except the P0 / UPG guards). r21 / r26 / r34 G guards: 'New customer' may shrink since 0.59.1 (as r28 / r29).

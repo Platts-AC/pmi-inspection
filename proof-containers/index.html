@@ -1062,6 +1062,14 @@ body.proof-autofill-mode > *:not(#proof-autofill){display:none !important}
 #proof-scan div.ps-val{font:600 15px system-ui,sans-serif;margin:2px 0}#proof-scan .ps-to{font-size:12px;color:#93c5fd;overflow-wrap:anywhere}#proof-scan .ps-was{color:#fbbf24}
 #proof-scan .ps-foot{position:sticky;bottom:0;display:flex;gap:8px;justify-content:flex-end;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:#0b1220;border-top:1px solid #1f2937;margin-top:6px}
 #proof-scan .ps-foot .ps-primary{background:#0f766e;border-color:#5eead4;color:#f0fdfa}#proof-scan .ps-foot button[disabled]{opacity:.5}
+/* 0.63.0 (no. 216): Panels: the drag / collapse / expand bar, the dim layer */
+.proof-pbar{display:flex;align-items:center;gap:4px;min-height:44px;margin:-6px -6px 6px;padding:0 4px;touch-action:none;cursor:grab;border-bottom:1px solid #2b4f7e;user-select:none;-webkit-user-select:none}
+.proof-pbar.grip-only,.proof-pbar.no-drag{cursor:default}.proof-pbar .pg-fill{flex:1;align-self:stretch}
+.proof-pbar .pg-grip{display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#94a3b8;font:20px system-ui,sans-serif;cursor:grab;touch-action:none}
+.proof-pbar button{min-width:44px;min-height:40px;border-radius:8px;border:1px solid #2b4f7e;background:#0f213a;color:#e2e8f0;font:700 16px system-ui,sans-serif;padding:0 8px}
+.proof-pdragging{opacity:.92;box-shadow:0 12px 32px rgba(0,0,0,.7)!important}
+#proof-pdim{position:fixed;inset:0;background:rgba(2,6,23,.55)}
+[data-pg]>*{flex-shrink:0}
 /* 0.61.1 (no. 217): the old unit's ratings, the picture errors, Try again, the Undo chip */
 #proof-scan .ps-oldhead{margin:12px 0 2px;font-size:13px;font-weight:700;color:#fbbf24}#proof-scan .ps-row.ps-old{background:#1f1a0e;border-color:#78350f}#proof-scan .ps-errs{margin-top:4px;color:#fbbf24}
 #proof-undo{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483002;min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid #5eead4;background:#0f766e;color:#f0fdfa;font:700 14px system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.4)}
@@ -1307,6 +1315,10 @@ body.light-theme #proof-scan .ps-to{color:#0352ab!important}
 body.light-theme #proof-scan .ps-was{color:#6d4f02!important}
 body.light-theme #proof-scan .ps-foot{background-color:#f1f4fa!important;border-top:1px solid #becada!important}
 body.light-theme #proof-scan .ps-foot .ps-primary{background-color:#d4f7f5!important;color:#0d604d!important}
+body.light-theme .proof-pbar{border-bottom:1px solid #bacade!important}
+body.light-theme .proof-pbar .pg-grip{color:#47556a!important}
+body.light-theme .proof-pbar button{border:1px solid #bacade!important;background-color:#ecf2fa!important;color:#3d5677!important}
+body.light-theme .proof-pdragging{box-shadow:0 12px 32px rgba(0,0,0,0.24)!important}
 body.light-theme #proof-scan .ps-oldhead{color:#6d4f02!important}
 body.light-theme #proof-scan .ps-row.ps-old{background-color:#f9f7f2!important;border-color:#dec7ba!important}
 body.light-theme #proof-scan .ps-errs{color:#6d4f02!important}
@@ -4063,7 +4075,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.62.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.63.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4073,7 +4085,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.62.0', stamp: '2026-11-28 18:39:35', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.63.0', stamp: '2026-11-28 19:15:59', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8750,7 +8762,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.62.0';
+  const PROOF_VERSION = '0.63.0';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -9684,7 +9696,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     e.preventDefault(); e.stopPropagation(); b.blur(); const id = p.proofField.id;
     if (ed || !String(call[id] || '').trim()) { openPick(p.proofField); return; }
     call.__ok = call.__ok || {}; if (call.__ok[id]) delete call.__ok[id]; else call.__ok[id] = true; lsSet(K.call, call); paintCm(); try { paintReport(); } catch (x) {} }, true);
-  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-pick'); if (o && !o.contains(e.target)) { e.preventDefault(); e.stopPropagation(); closePick(); } }, true);
+  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-pick'); if (o && !o.contains(e.target) && pOut('pick list')) { e.preventDefault(); e.stopPropagation(); closePick(); } }, true);
   // ---------- Round C4a: cap-editor and filter-picker (the main app 01.12.00 tools/capacitor.js and tools/filter-size.js) ----------
   // Chosen ONLY by the Items 'Input style' of the value box (capacitor, filter): the box is read-only and a tap opens the editor.
   // Wheels: one scroll list of 44 px rows, 3 rows shown (the main app's default, I-176), the middle row is the value; highest on top.
@@ -9943,7 +9955,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     else if (b.dataset.fact === 'menu') openFMenu(F);
     else if (b.dataset.fact === 'ct') { let st = 'list'; eachCell(engineState, q => { if (q.slot === 'box' && q.proofField && q.proofField.id === F.id && q.proofCt) st = q.proofCt; }); openCallType(st); }
     else if (b.dataset.fact === 'equip') { const sl = F.equip, l = EQUIP_TYPES[sl], i = l.indexOf(equipNow(sl)); call.__equip = call.__equip || {}; call.__equip[sl] = l[(i + 1) % l.length]; lsSet(K.call, call); renderCanvas(); } }, true);
-  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-fmenu'); if (o && !o.contains(e.target)) { e.preventDefault(); e.stopPropagation(); closeFMenu(); } }, true);
+  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-fmenu'); if (o && !o.contains(e.target) && pOut('field menu')) { e.preventDefault(); e.stopPropagation(); closeFMenu(); } }, true);
   // 0.22.1 (no. 149, fix 7 + Danny b): every editable box is 16 px while it is being typed in (iPhone zooms in on a box under 16 px),
   // set the moment it is touched (before the keyboard) and back to the sheet's size when it is left
   function bigFont(b) { if (!b || b.readOnly || !b.classList || !b.classList.contains('proof-box')) return; if (b.dataset.fs == null) b.dataset.fs = b.style.fontSize || ''; b.style.fontSize = '16px'; }
@@ -9959,7 +9971,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (p && p.proofField && p.proofField.find === 'calltype' && !isDraft(p.proofKey)) { e.preventDefault(); e.stopPropagation(); b.blur(); openCallType(p.proofCt); return; }   // 0.23.0 (B)
     const st = edOf(p); if (!st || !p.proofField || isDraft(p.proofKey)) return;
     e.preventDefault(); e.stopPropagation(); b.blur(); if (st === 'capacitor') openCap(p.proofField); else openFilter(p.proofField); }, true);
-  document.addEventListener('pointerdown', e => { ['proof-cap', 'proof-filter'].forEach(id => { const o = document.getElementById(id); if (o && !o.contains(e.target) && !(e.target.closest && e.target.closest('.proof-box'))) { e.preventDefault(); e.stopPropagation(); if (id === 'proof-cap') closeCap(); else closeFilter(); } }); }, true);
+  document.addEventListener('pointerdown', e => { ['proof-cap', 'proof-filter'].forEach(id => { const o = document.getElementById(id); if (o && !o.contains(e.target) && pOut(id === 'proof-cap' ? 'capacitor' : 'filter') && !(e.target.closest && e.target.closest('.proof-box'))) { e.preventDefault(); e.stopPropagation(); if (id === 'proof-cap') closeCap(); else closeFilter(); } }); }, true);
   // Pending (the main app 37h / report.js): an included Field that is empty, or a comment not ticked yet, is 'Pending' on the Report page
   // and is left out of the copied text. The Report page order is Entry order unless arrows changed it (callView.order, per call).
   function reportItems() {
@@ -10131,7 +10143,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     el.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; e.stopPropagation();
       if (b.dataset.w === 'use') { const t = list.find(x => x.type === wheelAt(l)); closeCtWheel(); if (t) pickCallType(t); } else closeCtWheel(); });
   }
-  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-ctwheel'); if (o && !o.contains(e.target)) { e.preventDefault(); e.stopPropagation(); closeCtWheel(); } }, true);
+  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-ctwheel'); if (o && !o.contains(e.target) && pOut('call type wheel')) { e.preventDefault(); e.stopPropagation(); closeCtWheel(); } }, true);
   window.EngineActions['open-call-type'] = () => {
     if (!ctView || !activeTypes().length) { say(T('ct.noscreen'), 'warn'); return; }
     ctFilter = ''; ctFrom = currentView !== ctView ? currentView : ctFrom; goView(ctView);   // 0.14.1: Back returns here
@@ -10842,7 +10854,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       el.querySelector('.pg-now').textContent = r.n ? (row.name || 'Section') + ': ' + r.now + ' (this phone; Save tweaks keeps it).' : 'At its limit.'; });
     document.body.appendChild(el); }
   document.addEventListener('click', e => { const g = e.target && e.target.closest && e.target.closest('#viewport-canvas-frame .proof-gear'); if (!g) return; e.preventDefault(); e.stopPropagation(); if (Date.now() < tapGuardUntil) return; blurNow(); openGMenu(Number(g.dataset.row)); }, true);
-  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-gmenu'); if (o && !o.contains(e.target) && !(e.target.closest && e.target.closest('.proof-gear'))) { e.preventDefault(); e.stopPropagation(); closeGMenu(); } }, true);
+  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-gmenu'); if (o && !o.contains(e.target) && pOut('gear') && !(e.target.closest && e.target.closest('.proof-gear'))) { e.preventDefault(); e.stopPropagation(); closeGMenu(); } }, true);
   // 0.51.0 (PART I): how light the grey placeholder text is: Settings 'Placeholder lightness' (0 = dark, 100 = very light; blank = 50), changed on
   // this phone in steps of 10 with the tray's - / + (kept on the phone; blank on the phone = the sheet's value). No slider.
   // 0.53.0 (no. 198 stage 2, PART L): it is 'Placeholder boldness' now (0 = faint ... 100 = bold; + = bolder; blank = 50). An old 'Placeholder
@@ -11325,7 +11337,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function closeAsk() { const o = document.getElementById('proof-ask'); if (o) o.remove(); }
   // 0.14.1 (C1B-52): Escape or a tap outside the question = Cancel (nothing happens, the screen stays)
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('proof-ask')) { e.preventDefault(); closeAsk(); } }, true);
-  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-ask'); if (o && !o.contains(e.target)) { e.preventDefault(); e.stopPropagation(); closeAsk(); } }, true);
+  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-ask'); if (o && !o.contains(e.target) && pOut('question')) { e.preventDefault(); e.stopPropagation(); closeAsk(); } }, true);
   // 0.14.1 (C1B-43): after EVERY screen change, taps on buttons and list items are ignored for a moment, so the second tap of a
   // double tap cannot land on whatever the new screen shows at that place. Typing boxes are never blocked.
   const TAP_GUARD_MS = 300; let tapGuardUntil = 0;
@@ -11883,7 +11895,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   async function readBundle(notes, profile) {
     let st, it, fl, ps, si = null;
     let ct = null, cm = null, sg = null, pl = null, pr = null, eq = null;
-    const icP = gviz('Icons').catch(() => null), lbP = gviz('Labels').catch(() => null), thP = gviz('Theme').catch(() => null), coP = gviz('Colors').catch(() => null);   // 0.59.0: + the Theme tab (missing = today's colours)   // 0.57.0: + the Labels tab (missing = the built-in words)   // 0.50.0 (PART A): a missing tab = the built-in icons
+    const icP = gviz('Icons').catch(() => null), lbP = gviz('Labels').catch(() => null), thP = gviz('Theme').catch(() => null), coP = gviz('Colors').catch(() => null), pnP = gviz('Panels').catch(() => null);   /* 0.63.0: + the Panels tab (missing = today) */   // 0.59.0: + the Theme tab (missing = today's colours)   // 0.57.0: + the Labels tab (missing = the built-in words)   // 0.50.0 (PART A): a missing tab = the built-in icons
     const onFile = Promise.all([gviz('Places').catch(() => null), gviz('Place rules').catch(() => null), gviz('Equipment').catch(() => null)]);   // C7a (a missing tab = null); 0.26.0 (R12): started together with the layout tabs below
     try { [st, it, fl, ps, si, ct, cm, sg, [pl, pr, eq]] = await Promise.all([gviz('Structure'), gviz('Items'), gviz('Fields'), gviz('Profile sizes'), gviz('Sites').catch(() => null), gviz('Call types').catch(() => null), gviz('Comments', 0, true).catch(() => null), gviz('Settings').catch(() => null), onFile.catch(() => [null, null, null])]); }   // Settings: 0.22.3
     catch (e) { return { failed: true, why: e.message }; }
@@ -11904,7 +11916,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const ic = await icP, icRows = ic && hasCols(ic, ['Name', 'SVG text']) ? ic.rows : null;
     const lb = await lbP, lbRows = lb && hasCols(lb, ['Key', 'Text']) ? lb.rows : null;
     const th = await thP, thRows = th && hasCols(th, ['Role', 'Dark']) ? th.rows : null, co = await coP, coRows = co && hasCols(co, ['Name', 'Hex']) ? co.rows : null;
-    const rows = bundleRows(st.rows, items.rows, opt); rows._icons = parseIcons(icRows, notes); rows._labels = parseLabels(lbRows, notes); rows._theme = parseTheme(thRows, notes, parseColors(coRows, notes));
+    const pn = await pnP, pnRows = pn && hasCols(pn, ['Panel']) ? pn.rows : null;
+    const rows = bundleRows(st.rows, items.rows, opt); rows._icons = parseIcons(icRows, notes); rows._labels = parseLabels(lbRows, notes); rows._theme = parseTheme(thRows, notes, parseColors(coRows, notes)); rows._panels = parsePanels(pnRows, notes);
     if (!build(rows).used) return { failed: true, why: 'nothing on Structure + Items could be drawn' };
     const knownS = STRUCTURE_COLS.concat(['Templates']), knownI = ['Id', 'Line', 'Cell'].concat(ITEM_B1_COLS, ['Input style', 'Wheel', 'Templates'], COLS.slice(6), Object.keys(COLPROP), ['Icon', 'Press style', 'Min size', 'Max size']);   // no Weight: widths live on Structure
     const unknown = st.labels.filter(l => l && knownS.indexOf(l) < 0).map(l => 'Structure: ' + l).concat(items.labels.filter(l => l && knownI.indexOf(l) < 0).map(l => itemsTab + ': ' + l),
@@ -11921,7 +11934,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     rows._places = plRows ? parsePlaces(plRows, prRows, eqRows, notes) : null;   // C7a: travels with this copy (offline after one load)
     const cmTab = cm && fl && cm.grid && cm.grid.some(r => r.some(l => l && fl.rows.some(x => cmNf(g2(x, 'Name')) === cmNf(l)))) ? { grid: cm.grid } : null;   // C3b / C3c (a wrong-tab answer matches no Field Name)
     rows._comments = cmTab ? parseComments(cmTab, fl.rows, notes) : null;
-    lsSet(K.bundle, { at: Date.now(), structure: st.rows, items: items.rows, itemsTab, fields: opt.fields, sizes: opt.sizes, sites: sitesRows, ctypes: ctRows, comments: cmTab, settings: sgRows, places: plRows, rules: prRows, equip: eqRows, icons: icRows, labels: lbRows, theme: thRows, colors: coRows });
+    lsSet(K.bundle, { at: Date.now(), structure: st.rows, items: items.rows, itemsTab, fields: opt.fields, sizes: opt.sizes, sites: sitesRows, ctypes: ctRows, comments: cmTab, settings: sgRows, places: plRows, rules: prRows, equip: eqRows, icons: icRows, labels: lbRows, theme: thRows, colors: coRows, panels: pnRows });
     return { rows, source: 'bundle', sourceText: bundleText(opt, itemsTab, 'Layout read from ') };
   }
   function bundleText(opt, itemsTab, lead) {
@@ -11939,6 +11952,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     rows._settings = parseSettings(Array.isArray(c.settings) ? c.settings : null, siteNotes);   // 0.22.3
     rows._icons = parseIcons(Array.isArray(c.icons) ? c.icons : null, siteNotes);   // 0.50.0
     rows._labels = parseLabels(Array.isArray(c.labels) ? c.labels : null, siteNotes);   // 0.57.0
+    rows._panels = parsePanels(Array.isArray(c.panels) ? c.panels : null, siteNotes);   // 0.63.0
     rows._theme = parseTheme(Array.isArray(c.theme) ? c.theme : null, siteNotes, parseColors(Array.isArray(c.colors) ? c.colors : null, siteNotes));   // 0.59.0; 0.60.0 + Colors
     rows._places = Array.isArray(c.places) ? parsePlaces(c.places, Array.isArray(c.rules) ? c.rules : null, Array.isArray(c.equip) ? c.equip : null, siteNotes) : null;   // C7a
     return build(rows).used ? { rows, at: c.at, notes: siteNotes, text: bundleText(opt, c.itemsTab || 'Items', 'Layout from the last good copy of ') } : null;
@@ -12373,7 +12387,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     CALL_TYPES = Array.isArray(L.rows._ctypes) ? L.rows._ctypes : null;   // C1b: from the copy that won
     COMMENTS = L.rows._comments || null; try { applyDefaults(); } catch (e) {}   // C3b
     SETTINGS = L.rows._settings || {};   // 0.22.3
-    SHEET_ICONS = L.rows._icons || {}; LABELS = L.rows._labels || {}; THEME = L.rows._theme || {}; { const hv = SETTINGS['history default view']; if (hv && !histViewKey(hv)) n.push('Settings: History default view "' + hv + '" is not one of the History view chips (' + HIST_VIEWS.map(x => LBT(x[1])).join(', ') + '); Report is used.'); }   // 0.60.1 (B): checked here, with the Labels names
+    SHEET_ICONS = L.rows._icons || {}; LABELS = L.rows._labels || {}; PANELS = L.rows._panels || {}; try { panelsRefresh(); } catch (e) {} THEME = L.rows._theme || {}; { const hv = SETTINGS['history default view']; if (hv && !histViewKey(hv)) n.push('Settings: History default view "' + hv + '" is not one of the History view chips (' + HIST_VIEWS.map(x => LBT(x[1])).join(', ') + '); Report is used.'); }   // 0.60.1 (B): checked here, with the Labels names
     try { applyTheme(); thNotes.forEach(x => { if (n.indexOf(x) < 0) n.push(x); }); } catch (e) {}   // 0.59.0   // 0.57.0   // 0.50.0 (PART A): from the copy that won (none = the built-in icons)
     ONFILE = L.rows._places || null; FCTL = Array.isArray(L.rows._fctl) ? L.rows._fctl : []; SCOPE = L.rows._scope && typeof L.rows._scope === 'object' ? L.rows._scope : {};   // C7a; 0.32.0 SCOPE
     MISSING = Array.isArray(L.rows._missing) ? L.rows._missing : [];   // 0.26.1
@@ -13616,6 +13630,119 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   window.addEventListener('online', () => flushOutbox());
   document.addEventListener('visibilitychange', () => { try { if (document.hidden) saveCall('hidden'); else flushOutbox(); } catch (e) {} });
   window.addEventListener('pagehide', () => { try { saveCall('hidden'); } catch (e) {} });
+  // ---------- 0.63.0 (Prompts no. 216, Task inventory H2): PANELS. One row per pop-up on the sheet's 'Panels' tab: drag (title bar / grip /
+  // off), where it starts, its height, remember the place (this phone, per profile, as % of the screen), collapse / expand, scroll inside,
+  // snap to an edge, dim behind, close on an outside tap. A blank cell = today's behaviour; a row as filled with today's values changes nothing.
+  const PANEL_DEFS = [   // key, element, where, today's differences, close
+    ['gear', 'proof-gmenu', 'the gear on a section heading', {}, () => closeGMenu()],
+    ['field menu', 'proof-fmenu', 'a field\'s menu (Pin ...)', {}, () => closeFMenu()],
+    ['pick list', 'proof-pick', 'the ... comments list of a comment box', { scroll: 'yes' }, () => closePick()],
+    ['file card', 'proof-diff', 'the different-from-file card', { scroll: 'yes', outside: 'no' }, () => closeCard()],
+    ['capacitor', 'proof-cap', 'the capacitor editor', { scroll: 'yes' }, () => closeCap()],
+    ['filter', 'proof-filter', 'the filter size editor', { scroll: 'yes' }, () => closeFilter()],
+    ['call type wheel', 'proof-ctwheel', 'the call-type wheel', { scroll: 'yes' }, () => closeCtWheel()],
+    ['number wheel', 'proof-wheel', 'the wheel under a number box', {}, () => closeWheel()],
+    ['question', 'proof-ask', 'a yes / no question', {}, () => closeAsk()],
+    ['add system', 'proof-addsys', '+ Add system / New equipment', { outside: 'no' }, () => flowClose()],
+    ['scan', 'proof-scan', 'the Scan sheet and its review', { scroll: 'yes', outside: 'no' }, () => closeScan()]];
+  const PANEL_BASE = { drag: 'off', start: 'bottom', h: '', remember: 'no', collapse: 'no', expand: 'no', hExp: '100', hCol: '30', scroll: 'no', snap: 'no', dim: 'no', outside: 'yes' };
+  const PANEL_COLS = [['Drag', 'drag', ['title bar', 'grip', 'off']], ['Start at', 'start', ['top', 'middle', 'bottom', 'last place']], ['Height %', 'h', [10, 100]], ['Remember place', 'remember', 'yn'], ['Collapse', 'collapse', 'yn'],
+    ['Expand', 'expand', 'yn'], ['Height % expanded', 'hExp', [30, 100]], ['Height % collapsed', 'hCol', [10, 90]], ['Scroll inside', 'scroll', 'yn'], ['Snap to edge', 'snap', 'yn'], ['Dim behind', 'dim', 'yn'], ['Close on outside tap', 'outside', 'yn']];
+  let PANELS = {};
+  const pDef = k => PANEL_DEFS.find(d => d[0] === k);
+  const pToday = k => Object.assign({}, PANEL_BASE, (pDef(k) || [])[3] || {});
+  const pSet = k => Object.assign(pToday(k), PANELS[k] || {});
+  const pOut = k => pSet(k).outside === 'yes';
+  function parsePanels(rows, notes) { const out = {}; if (!rows) return out;
+    rows.forEach((r, i) => { const name = String(r['Panel'] == null ? '' : r['Panel']).trim(), k = name.toLowerCase().replace(/\s+/g, ' '); if (!name) return;
+      if (!pDef(k)) { notes.push('Panels row ' + (i + 2) + ': "' + name + '" is not a panel this page knows (' + PANEL_DEFS.map(d => d[0]).join(', ') + '); not used.'); return; }
+      const o = {}; PANEL_COLS.forEach(([col, key, ok]) => { if (!(col in r)) return; const v0 = String(r[col] == null ? '' : r[col]).trim(), v = v0.toLowerCase().replace(/\s*%$/, ''); if (!v) return;
+        let good = false; if (ok === 'yn') good = v === 'yes' || v === 'no'; else if (Array.isArray(ok) && typeof ok[0] === 'number') { const n = Number(v); good = isFinite(n) && n >= ok[0] && n <= ok[1]; } else good = ok.indexOf(v) >= 0;
+        if (!good) { notes.push('Panels row ' + (i + 2) + ' (' + name + '): ' + col + ' "' + v0 + '" must be ' + (ok === 'yn' ? 'yes or no' : typeof ok[0] === 'number' ? ok[0] + ' to ' + ok[1] : ok.join(', ')) + '; today\'s is used.'); return; }
+        o[key] = typeof ok[0] === 'number' ? String(Math.round(Number(v))) : v; });
+      out[k] = o; });
+    return out; }
+  // places: per phone + profile + panel, as % of the screen
+  const K_PANELS = 'proofc-panels.v1', pMem = {};
+  const pProf = () => String((typeof info !== 'undefined' && info && info.profile) || 'default');
+  function pGet(k) { const s = pSet(k); let g = null; if (s.remember === 'yes') { try { const all = JSON.parse(localStorage.getItem(K_PANELS) || '{}'); g = (all[pProf()] || {})[k] || null; } catch (e) {} } g = g || pMem[k] || null; if (!g) return null;
+    // a place / state only counts while the tab still allows it (Drag off = today's place; Collapse / Expand no = normal)
+    return { x: s.drag !== 'off' ? g.x : null, y: s.drag !== 'off' ? g.y : null, moved: s.drag !== 'off' && !!g.moved, mode: (g.mode === 'collapsed' && s.collapse === 'yes') || (g.mode === 'expanded' && s.expand === 'yes') ? g.mode : 'normal' }; }
+  function pPut(k, o) { pMem[k] = Object.assign({}, pMem[k] || {}, o); if (pSet(k).remember !== 'yes') return; try { const all = JSON.parse(localStorage.getItem(K_PANELS) || '{}'); all[pProf()] = all[pProf()] || {}; all[pProf()][k] = Object.assign({}, all[pProf()][k] || {}, o); localStorage.setItem(K_PANELS, JSON.stringify(all)); } catch (e) {} }
+  let pSafeC = null;
+  function pSafe() { if (!pSafeC) { pSafeC = document.createElement('div'); pSafeC.style.cssText = 'position:fixed;top:0;left:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)'; document.body.appendChild(pSafeC); }
+    const cs = getComputedStyle(pSafeC), n = x => parseFloat(x) || 0; return { t: n(cs.paddingTop), r: n(cs.paddingRight), b: n(cs.paddingBottom), l: n(cs.paddingLeft) }; }
+  function pView() { const vv = window.visualViewport, sf = pSafe(); const top = (vv ? vv.offsetTop : 0) + sf.t, left = (vv ? vv.offsetLeft : 0) + sf.l, w = (vv ? vv.width : innerWidth) - sf.l - sf.r, h = (vv ? vv.height : innerHeight) - sf.t - sf.b; return { top, left, w, h, bottom: top + h, right: left + w }; }
+  const P_PROPS = ['top', 'bottom', 'left', 'right', 'width', 'height', 'maxHeight', 'overflowY', 'overscrollBehavior'];
+  function pClear(el) { if (!el.dataset.pg) return; P_PROPS.forEach(p => { el.style[p] = ''; }); delete el.dataset.pg; }
+  function pClamp(el) { const v = pView(), r = el.getBoundingClientRect(); let x = r.left, y = r.top; const w = Math.min(r.width, v.w), h = Math.min(r.height, v.h);
+    x = Math.max(v.left, Math.min(x, v.right - w)); y = Math.max(v.top, Math.min(y, v.bottom - h));
+    if (Math.abs(x - r.left) > .5 || Math.abs(y - r.top) > .5 || r.height > v.h) { el.dataset.pg = '1'; el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.width = w + 'px'; if (r.height > v.h) { el.style.maxHeight = v.h + 'px'; el.style.overflowY = 'auto'; } } }
+  function pGeom(el, k) { const s = pSet(k), t = pToday(k), g = pGet(k) || {}, mode = g.mode || 'normal', v = pView();
+    const plain = mode === 'normal' && !s.h && s.scroll === t.scroll && !g.moved && (s.start === 'bottom' || (s.start === 'last place' && g.x == null));
+    pClear(el); if (plain) return;
+    el.dataset.pg = '1';
+    if (s.scroll !== t.scroll) { el.style.overflowY = s.scroll === 'yes' ? 'auto' : 'visible'; if (s.scroll === 'yes') el.style.overscrollBehavior = 'contain'; }
+    if (mode === 'expanded' && Number(s.hExp) >= 100) { Object.assign(el.style, { top: v.top + 'px', left: v.left + 'px', right: 'auto', bottom: 'auto', width: v.w + 'px', height: v.h + 'px', maxHeight: v.h + 'px', overflowY: 'auto', overscrollBehavior: 'contain' }); return; }
+    const hp = mode === 'collapsed' ? Number(s.hCol) : mode === 'expanded' ? Number(s.hExp) : s.h ? Number(s.h) : 0;
+    if (hp) { el.style.maxHeight = Math.round(v.h * hp / 100) + 'px'; if (mode !== 'normal') el.style.height = Math.round(v.h * hp / 100) + 'px'; el.style.overflowY = 'auto'; el.style.overscrollBehavior = 'contain'; }   // a set height always scrolls inside (nothing is cut off)
+    const r = el.getBoundingClientRect(), w = r.width, h = r.height;
+    if (g.x != null && (s.start === 'last place' || g.moved)) { Object.assign(el.style, { left: (v.left + g.x * v.w / 100) + 'px', top: (v.top + g.y * v.h / 100) + 'px', right: 'auto', bottom: 'auto', width: w + 'px' }); }
+    else if (s.start === 'top') Object.assign(el.style, { top: (v.top + 8) + 'px', bottom: 'auto' });
+    else if (s.start === 'middle') Object.assign(el.style, { top: Math.max(v.top, v.top + (v.h - h) / 2) + 'px', bottom: 'auto' });
+    pClamp(el); }
+  function pBar(el, k) { const s = pSet(k), b = document.createElement('div'); b.className = 'proof-pbar' + (s.drag === 'grip' ? ' grip-only' : s.drag === 'off' ? ' no-drag' : ''); b.dataset.panelbar = k;
+    const g = pGet(k) || {}, mode = g.mode || 'normal';
+    b.innerHTML = (s.drag !== 'off' ? '<span class="pg-grip" aria-label="Drag" title="Drag">⠿</span>' : '') + '<span class="pg-fill"></span>' +
+      (s.collapse === 'yes' ? '<button type="button" data-pg="collapse" aria-label="' + (mode === 'collapsed' ? 'Back to normal' : 'Collapse') + '">' + (mode === 'collapsed' ? '▴' : '▾') + '</button>' : '') +
+      (s.expand === 'yes' ? '<button type="button" data-pg="expand" aria-label="' + (mode === 'expanded' ? 'Back to normal' : 'Expand') + '">' + (mode === 'expanded' ? '⤡' : '⤢') + '</button>' : '');
+    return b; }
+  const pOpen = {};   // key -> { el, mo }
+  function pDim(k, on) { let d = document.getElementById('proof-pdim'); const want = Object.keys(pOpen).filter(x => pSet(x).dim === 'yes' && pVisible(pOpen[x].el));
+    if (!want.length) { if (d) d.remove(); return; }
+    if (!d) { d = document.createElement('div'); d.id = 'proof-pdim'; d.addEventListener('pointerdown', e => { const top = Object.keys(pOpen).filter(x => pSet(x).dim === 'yes' && pVisible(pOpen[x].el)).pop(); if (top && pOut(top)) { const def = pDef(top); try { def[4](); } catch (x) {} setTimeout(panelsScan, 0); } e.preventDefault(); e.stopPropagation(); }); document.body.appendChild(d); }
+    const el = pOpen[want[want.length - 1]].el, z = Number(getComputedStyle(el).zIndex) || 80; d.style.zIndex = String(Math.max(1, z - 1)); }
+  const pVisible = el => !!(el && el.isConnected && getComputedStyle(el).display !== 'none');
+  function pApply(k, el) { const s = pSet(k), want = s.drag !== 'off' || s.collapse === 'yes' || s.expand === 'yes';
+    let b = el.querySelector(':scope > .proof-pbar'); if (b) b.remove(); if (want) el.insertBefore(pBar(el, k), el.firstChild);
+    el.dataset.panel = k; pGeom(el, k); pDim(k); }
+  function panelOn(k, el) { if (!pOpen[k] || pOpen[k].el !== el) { if (pOpen[k] && pOpen[k].mo) pOpen[k].mo.disconnect();
+      const mo = new MutationObserver(() => { if (!pVisible(el)) { panelsScan(); return; } if (pOpen[k] && pOpen[k].el === el && !pOpen[k].shown) { panelOn(k, el); return; } const s = pSet(k), want = s.drag !== 'off' || s.collapse === 'yes' || s.expand === 'yes'; if (want && !el.querySelector(':scope > .proof-pbar')) { el.insertBefore(pBar(el, k), el.firstChild); } });
+      mo.observe(el, { childList: true, attributes: true, attributeFilter: ['style'] }); pOpen[k] = { el, mo, shown: false }; }
+    if (!pVisible(el)) { pOpen[k].shown = false; pDim(k); return; }
+    if (!pOpen[k].shown) { pOpen[k].shown = true; pApply(k, el); } }
+  function panelsScan() { PANEL_DEFS.forEach(([k, id]) => { const el = document.getElementById(id); if (el) panelOn(k, el); else if (pOpen[k]) { if (pOpen[k].mo) pOpen[k].mo.disconnect(); delete pOpen[k]; } }); pDim(); }
+  function panelsRefresh() { Object.keys(pOpen).forEach(k => { const o = pOpen[k]; if (pVisible(o.el)) pApply(k, o.el); }); pDim(); }
+  try { new MutationObserver(() => panelsScan()).observe(document.body, { childList: true }); } catch (e) {}
+  window.addEventListener('resize', () => { Object.keys(pOpen).forEach(k => { const o = pOpen[k]; if (pVisible(o.el)) pApply(k, o.el); }); });
+  try { window.visualViewport && window.visualViewport.addEventListener('resize', () => { Object.keys(pOpen).forEach(k => { const o = pOpen[k]; if (pVisible(o.el) && o.el.dataset.pg) pClamp(o.el); }); }); } catch (e) {}
+  // drag: the grip, an empty part of the bar ('title bar'), or a long press on the bar / the panel's first row (never on a button or a box)
+  let pDrag = null, pHold = null;
+  const pKeyOf = el => el && el.closest && el.closest('[data-panel]');
+  const pNoDrag = t => !!(t.closest && t.closest('button, input, select, textarea, a, [role=checkbox], .ps-row, .pw-list'));
+  function pStart(e, el, k) { const r = el.getBoundingClientRect(); pDrag = { el, k, dx: e.clientX - r.left, dy: e.clientY - r.top, id: e.pointerId, moved: false };
+    el.dataset.pg = '1'; Object.assign(el.style, { left: r.left + 'px', top: r.top + 'px', right: 'auto', bottom: 'auto', width: r.width + 'px' }); el.classList.add('proof-pdragging'); try { el.setPointerCapture(e.pointerId); } catch (x) {} }
+  document.addEventListener('pointerdown', e => { const pe = pKeyOf(e.target); if (!pe) return; const k = pe.dataset.panel, s = pSet(k); if (s.drag === 'off') return;
+    const bar = e.target.closest('.proof-pbar'), grip = e.target.closest('.pg-grip');
+    if (bar && !e.target.closest('button') && (grip || s.drag === 'title bar')) { e.preventDefault(); pStart(e, pe, k); return; }
+    const head = bar || (pe.querySelector(':scope > .proof-pbar') ? pe.children[1] : pe.firstElementChild);
+    if (!head || !head.contains(e.target) || pNoDrag(e.target)) return;
+    clearTimeout(pHold && pHold.t); pHold = { x: e.clientX, y: e.clientY, t: setTimeout(() => { pStart(e, pe, k); pHold = null; }, 450) }; }, true);
+  document.addEventListener('pointermove', e => { if (pHold && Math.hypot(e.clientX - pHold.x, e.clientY - pHold.y) > 8) { clearTimeout(pHold.t); pHold = null; }
+    if (!pDrag || e.pointerId !== pDrag.id) return; e.preventDefault(); pDrag.moved = true; const v = pView(), el = pDrag.el, r = el.getBoundingClientRect();
+    const x = Math.max(v.left, Math.min(e.clientX - pDrag.dx, v.right - Math.min(r.width, v.w))), y = Math.max(v.top, Math.min(e.clientY - pDrag.dy, v.bottom - Math.min(r.height, v.h)));
+    el.style.left = x + 'px'; el.style.top = y + 'px'; }, { passive: false, capture: true });
+  const pEnd = e => { if (pHold) { clearTimeout(pHold.t); pHold = null; } if (!pDrag || (e && e.pointerId !== pDrag.id)) return; const d = pDrag; pDrag = null; d.el.classList.remove('proof-pdragging');
+    const v = pView(), r = d.el.getBoundingClientRect(), s = pSet(d.k); let y = r.top;
+    if (s.snap === 'yes') { if (r.top - v.top < 40) y = v.top; else if (v.bottom - r.bottom < 40) y = v.bottom - r.height; d.el.style.top = y + 'px'; }
+    if (d.moved) pPut(d.k, { x: Math.round((r.left - v.left) / v.w * 1000) / 10, y: Math.round((y - v.top) / v.h * 1000) / 10, moved: true }); };
+  document.addEventListener('pointerup', pEnd, true); document.addEventListener('pointercancel', pEnd, true);
+  document.addEventListener('touchmove', e => { if (pDrag || pHold) e.preventDefault(); }, { passive: false, capture: true });   // a long press that turns into a drag never scrolls the page
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.proof-pbar button[data-pg]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const pe = pKeyOf(b); if (!pe) return; const k = pe.dataset.panel, g = pGet(k) || {}, cur = g.mode || 'normal', a = b.dataset.pg;
+    pPut(k, { mode: cur === (a === 'collapse' ? 'collapsed' : 'expanded') ? 'normal' : (a === 'collapse' ? 'collapsed' : 'expanded') }); pApply(k, pe); }, true);
+  // Close on outside tap for the panels that stay open today (file card, add system, scan): only when the tab says yes
+  document.addEventListener('pointerdown', e => { ['file card', 'add system', 'scan'].forEach(k => { const o = pOpen[k]; if (!o || !pVisible(o.el) || pSet(k).outside !== 'yes' || o.el.contains(e.target) || (e.target.closest && e.target.closest('#proof-pdim'))) return; try { pDef(k)[4](); } catch (x) {} setTimeout(panelsScan, 0); }); }, true);
+  window.__proofPanels = { set: k => pSet(k), today: k => pToday(k), parsed: () => PANELS, open: () => Object.keys(pOpen).filter(k => pVisible(pOpen[k].el)), mem: () => pMem };   // the tests
   window.__proofSave = { now: why => saveCall(why || 'test'), flush: () => flushOutbox(), outbox, state: () => saveSt, fctl: () => FCTL, rows: () => rowBodies() };   // for the tests only
 
   function reloadTo(v) { say('Reloading the newer version (' + v + ')...', 'warn'); location.replace(location.pathname + '?v=' + encodeURIComponent(v) + '&t=' + Date.now()); }
@@ -13890,7 +14017,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function closeWheel() { if (wheel) { const padded = wheel.padded; wheel.el.remove(); wheel = null; document.body.classList.remove('proof-wheel-open'); if (padded && !isTyping()) kbPad(0); } }
   // 0.12.2 (R6): the wheel closes on any screen change, a redraw, Adjust / Advanced and a tap outside it
   { const sv = setView; setView = function () { closeWheel(); closeAsk(); closePick(); try { flowClose(); addsysFor = null; } catch (e) {} /* 0.33.1 (R7) */ tapGuardUntil = Date.now() + TAP_GUARD_MS; return sv.apply(this, arguments); }; }   // 0.14.1: C1B-43, C1B-52
-  document.addEventListener('pointerdown', e => { if (wheel && !wheel.el.contains(e.target)) closeWheel(); }, true);
+  document.addEventListener('pointerdown', e => { if (wheel && !wheel.el.contains(e.target) && pOut('number wheel')) closeWheel(); }, true);
   function openWheel(box) {
     const p = boxCell(box); if (!p || !p.proofWheel) return;
     closeWheel(); blurNow();
