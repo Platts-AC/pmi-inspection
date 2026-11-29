@@ -1,5 +1,8 @@
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
+// test-door-23 (proof 0.76.0, Prompts no. 238 + Task no. 239): readTabs = an ALLOWLIST of the tabs the page reads (never Access, Changes, Visits,
+//   undo copies) with row / cell caps; a big body refused before session / readTabs; a new piece takes Location, a new unit Agreement; addPlaces puts
+//   a unit under its building on file, compares units as 0405 = 405, refuses (never drops) cards past 30, never writes WO / problem into the place.
 // test-door-22 (proof 0.74.0, Prompts no. 236): WORK ORDERS. op 'ai' takes a kind: 'wo' (a work-order screen) adds the work-order rules
 // (contacts paired with their names, wrapped emails joined, problem code, WO number, agreement, equipment cards, text under the status pill
 // marked [covered], our own company never the customer); 'daylist' (a day list / customer list) answers card by card. Every other kind reads
@@ -103,7 +106,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-22';
+var SCRIPT_VERSION = 'test-door-23';
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras'];   // test-door-11: + Report text
@@ -118,7 +121,7 @@ var CHANGES_TAB = 'Changes';
 var MAX_CHANGES = 60;          // file changes in one save
 var PIECE_COPY = ['Place Id', 'System Id', 'System label', 'Service area', 'Slot', 'Type'];   // a new piece keeps these from the one it replaces; ratings start BLANK (CT-19)
 var PIECE_IDENT = ['Brand', 'Model', 'Serial', 'Mfg date', 'Refrigerant', 'Metering', 'Notes', 'Place Id', 'System Id', 'System label', 'Service area', 'Slot', 'Type',
-  'Product no.', 'MCA', 'Factory charge', 'Blower HP', 'Motor type', 'Heat kit', 'Heat kit kW', 'Heat kit MCA', 'Heat kit MOCP'];   // test-door-15 (Task no. 219 R3): the data-tag facts of a piece (proof 0.62.0 Fields) too; still never a rating   // test-door-6 (R9): the ONLY columns a new piece takes from the page (never ratings)
+  'Product no.', 'MCA', 'Factory charge', 'Blower HP', 'Motor type', 'Heat kit', 'Heat kit kW', 'Heat kit MCA', 'Heat kit MOCP', 'Location'];   // test-door-23 (Task no. 239 R4): + Location   // test-door-15 (Task no. 219 R3): the data-tag facts of a piece (proof 0.62.0 Fields) too; still never a rating   // test-door-6 (R9): the ONLY columns a new piece takes from the page (never ratings)
 var FOLLOW_COLOR = '#fde68a';  // the Visits 'Follow-up' column's color when it holds a question
 // test-door-3 (R5): the ONLY columns of Places / Equipment that hold numbers; every other column is Plain text, whatever its old cell held
 // (so '0405', '0012345', '1/12' keep their form). A number column gets a number only when the value is a plain number.
@@ -140,7 +143,7 @@ function noFormula_(v, num) {   // a typed '=' never becomes a formula; test-doo
   return /^[=+@]/.test(t) || (/^-/.test(t) && !(num && /^-\d+(\.\d+)?$/.test(t.trim()))) ? "'" + t : t;
 }
 function addrKey_(a) {   // test-door-3 (R4): '123 Test St' -> '123 test', '400 Sample Ave #12' -> '400 sample #12' (the sheet's Address key)
-  var s = String(a == null ? '' : a).toLowerCase().split(',')[0], unit = '';
+  var s = String(a == null ? '' : a).toLowerCase().replace(/,\s*(?=(?:#|apt\b|unit\b|ste\b|suite\b))/, ' ').split(',')[0], unit = '';   // test-door-23 (R8): '123 Main St, Suite 200' keeps its unit
   var m = s.match(/(?:#|\b(?:apt|unit|ste|suite)\.?\s*#?)\s*([a-z0-9-]+)/); if (m) { unit = m[1]; s = s.slice(0, m.index); }
   var w = s.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(function (x) { return x; });
   while (w.length > 2 && STREET_WORDS[w[w.length - 1]]) w.pop();
@@ -271,11 +274,17 @@ function actionSession_(b) { var tok = String(b.idToken || '').trim();
   var secret = sessionSecret_(true), exp = Date.now() + SESSION_DAYS * 86400000;
   return { ok: true, version: SCRIPT_VERSION, email: who.email, person: who.person, role: who.role, look: who.look, session: who.email + '|' + exp + '|' + sessionSig_(who.email, exp, secret), expires: exp, days: SESSION_DAYS }; }
 
-var READ_DENY_ = { access: 1 };
-function readTabs_(b) { var ss = SpreadsheetApp.getActiveSpreadsheet(), L = Array.isArray(b.tabs) ? b.tabs.slice(0, 40) : [], out = {}, refused = [];
-  L.forEach(function (n) { n = String(n || '').trim(); if (!n) return; if (READ_DENY_[normC_(n)] || /^undo /i.test(n)) { refused.push(n); return; } var sh = ss.getSheetByName(n); if (!sh) return;
-    var lr = sh.getLastRow(), lc = sh.getLastColumn(); out[n] = lr && lc ? sh.getRange(1, 1, lr, lc).getDisplayValues() : []; });
-  return { ok: true, version: SCRIPT_VERSION, tabs: out, refused: refused }; }
+// test-door-23 (Task no. 239 R1): an ALLOWLIST: only the tabs the page reads (layout, look, Fields, the place tabs Find needs before a sign-in),
+// never Access, Changes, Visits, Visits (legacy), Lists or an 'undo ...' copy. Caps: 40 tabs, 5,000 rows a tab, 400,000 cells in one answer.
+var READ_ALLOW_ = { 'structure': 1, 'items': 1, 'items (round a)': 1, 'fields': 1, 'profile sizes': 1, 'settings': 1, 'sites': 1, 'call types': 1, 'places': 1, 'place rules': 1,
+  'equipment': 1, 'templates': 1, 'theme': 1, 'colors': 1, 'labels': 1, 'icons': 1, 'comments': 1, 'panels': 1, 'aliases': 1, 'tweaks': 1 };
+var READ_MAX_ROWS_ = 5000, READ_MAX_CELLS_ = 400000;
+function readOk_(n) { var k = normC_(n); return !!READ_ALLOW_[k] || /^layout [a-z0-9 _-]{1,40}$/.test(k); }
+function readTabs_(b) { var ss = SpreadsheetApp.getActiveSpreadsheet(), L = Array.isArray(b.tabs) ? b.tabs.slice(0, 40) : [], out = {}, refused = [], missing = [], cells = 0, cut = [];
+  L.forEach(function (n) { n = String(n || '').trim(); if (!n) return; if (!readOk_(n)) { refused.push(n); return; } var sh = ss.getSheetByName(n); if (!sh) { missing.push(n); return; }
+    var lr = Math.min(sh.getLastRow(), READ_MAX_ROWS_), lc = sh.getLastColumn(); if (sh.getLastRow() > READ_MAX_ROWS_) cut.push(n);
+    if (lr && lc && cells + lr * lc > READ_MAX_CELLS_) { refused.push(n + ' (too big)'); return; } cells += lr * lc; out[n] = lr && lc ? sh.getRange(1, 1, lr, lc).getDisplayValues() : []; });
+  return { ok: true, version: SCRIPT_VERSION, tabs: out, refused: refused, missing: missing, cut: cut }; }
 
 // ---------- test-door-17 (proof 0.66.0, no. 224 S2): Templates tab, one column per template ----------
 var TPL_FIXED_ = ['field id', 'name', 'section', 'notes'], TPL_MODES_ = { pin: 1, show: 1, hide: 1 };
@@ -406,7 +415,7 @@ function tabOf_(ss, name) {
   t.all = function () { var lr = sh.getLastRow(); return lr < 2 ? [] : sh.getRange(2, 1, lr - 1, head.length).getDisplayValues(); };
   return t;
 }
-var UNIT_COLS_ = ['Customer', 'Phone 1', 'Phone 1 name', 'Phone 2', 'Phone 2 name', 'Phone 3', 'Phone 3 name', 'Phone 4', 'Phone 4 name', 'Email 1', 'Email 1 name', 'Email 2', 'Email 2 name', 'Email 3', 'Email 3 name', 'Access codes', 'Site notes'];   // test-door-7: what a new unit row may take from the call
+var UNIT_COLS_ = ['Customer', 'Phone 1', 'Phone 1 name', 'Phone 2', 'Phone 2 name', 'Phone 3', 'Phone 3 name', 'Phone 4', 'Phone 4 name', 'Email 1', 'Email 1 name', 'Email 2', 'Email 2 name', 'Email 3', 'Email 3 name', 'Access codes', 'Site notes', 'Agreement'];   // test-door-23 (R4): + Agreement   // test-door-7: what a new unit row may take from the call
 var META_COLS_ = ['Place Id', 'System Id', 'System label', 'Service area', 'Slot', 'Type'];   // test-door-6: a new piece's place / system words (the 'Piece' Changes row says them)
 var normC_ = function (v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().toLowerCase(); };
 function fileChanges_(ss, b, fixed, at) {
@@ -737,6 +746,7 @@ function doPost(e) {
     var body = (e && e.postData && e.postData.contents) || '';
     if (body.length > MAX_AI_BODY || (body.length > MAX_VISIT_BODY && body.indexOf('"op":"ai"') < 0)) return out_({ ok: false, error: 'too big' });   // test-door-13: an 'ai' read may be bigger (a picture)
     var b = JSON.parse(body || '{}');
+    if (body.length > MAX_VISIT_BODY && b.op !== 'ai') return out_({ ok: false, error: 'too big' });   // test-door-23 (R11): before session / readTabs too
     if (b.token !== TOKEN) return out_({ ok: false, error: 'bad token' });
     book_();   // test-door-14 (R5): op 'ai' too (only checks this is the test sheet; no lock)
     if (b.op === 'session') return out_(actionSession_(b));
@@ -827,26 +837,49 @@ function aiDayList_(mode, hint) {
 }
 // test-door-22: houses from a day list into Places (tech and up). places = [{ customer, address, unit, notes, phone }]; an Address key already
 // on Places = 'already' (its Place Id); nothing is written twice; every new row is logged on Changes ('New customer from Day list').
-function addPlaces_(b) {
+function addPlaces_(b) {   // test-door-22 (proof 0.75.0): the Day list Check screen's Add place / Add all new
+  // test-door-23 (no. 238 F6, Task no. 239 R6): a card with a unit at a street where a BUILDING is on file = a unit row under it (Level unit,
+  // Parent Id, Unit label); no building = a house row (address with #unit + Unit label, 'no building on file'). Units compare as 0405 = 405 =
+  // N-405 (the building's Prefix). 30 cards a call; more = refused by name (the page sends them in turns). A bad card is refused, never thrown.
+  // WO number / problem code never go into the place (they belong to the visit).
   var lock = LockService.getScriptLock(); try { lock.waitLock(20000); } catch (e) { return out_({ ok: false, error: 'busy, try again' }); }
   try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet(), at = now_(), who = String(b.tech || ''), L = Array.isArray(b.places) ? b.places.slice(0, 30) : [];
+    var ss = SpreadsheetApp.getActiveSpreadsheet(), at = now_(), who = String(b.tech || ''), A = Array.isArray(b.places) ? b.places : [], L = A.slice(0, 30);
     if (!L.length) return out_({ ok: false, error: 'no places sent' });
     var P = tabOf_(ss, 'Places'); if (!P) return out_({ ok: false, error: 'the sheet has no Places tab' });
-    var ic = P.col('Place Id'), kc = P.col('Address key'), ac = P.col('Address'), lc = P.col('Level'), act = P.col('Active'), keys = {}, ids = {};
-    P.all().forEach(function (x) { ids[String(x[ic]).trim()] = 1; if (act >= 0 && normC_(x[act]) === 'no') return; var lv = lc < 0 ? '' : String(x[lc]).trim(); if (lv === 'site') return;
-      var k = kc >= 0 && String(x[kc]).trim() ? String(x[kc]).trim().toLowerCase() : addrKey_(ac >= 0 ? x[ac] : ''); if (k && !keys[k]) keys[k] = String(x[ic]).trim(); });
+    var ic = P.col('Place Id'), kc = P.col('Address key'), ac = P.col('Address'), lc = P.col('Level'), act = P.col('Active'), pc = P.col('Parent Id'), ulc = P.col('Unit label');
+    var keyN = function (k) { return String(k || '').toLowerCase().replace(/#\s*0+(?=\w)/, '#'); }, keys = {}, ids = {}, blds = {}, units = {};
+    P.all().forEach(function (x) { var id = String(x[ic]).trim(); ids[id] = 1; if (act >= 0 && normC_(x[act]) === 'no') return; var lv = lc < 0 ? '' : normC_(x[lc]); if (lv === 'site') return;
+      var k = keyN(kc >= 0 && String(x[kc]).trim() ? String(x[kc]).trim() : addrKey_(ac >= 0 ? x[ac] : ''));
+      if (lv === 'building') { var bk = keyN(addrKey_(ac >= 0 ? x[ac] : '')) || k; if (bk && !blds[bk]) blds[bk] = id; return; }
+      if ((lv === 'unit' || lv === 'special') && pc >= 0) { var par = String(x[pc]).trim(); (units[par] = units[par] || []).push({ id: id, lab: ulc >= 0 ? String(x[ulc]) : '' }); }
+      if (k && !keys[k]) keys[k] = id; });
     var C = tabOf_(ss, CHANGES_TAB), res = [];
-    L.forEach(function (q, i) { var cu = String(q.customer || '').trim().slice(0, 80), ad0 = String(q.address || '').trim().slice(0, 160), un = String(q.unit || '').trim().replace(/^#\s*/, '').slice(0, 20);
-      var ad = un && ad0.indexOf('#') < 0 && !/\b(unit|apt|suite|ste)\b/i.test(ad0) ? ad0.replace(/^([^,]+)/, '$1 #' + un) : ad0, key = addrKey_(ad).toLowerCase();
-      if (!cu || !ad || !/^\d/.test(key)) { res.push({ i: i, status: 'refused', error: 'a customer and an address with a house number are needed' }); return; }
+    L.forEach(function (q, i) { if (!q || typeof q !== 'object') { res.push({ i: i, status: 'refused', error: 'not a card' }); return; }
+      var cu = String(q.customer || '').trim().slice(0, 80), ad0 = String(q.address || '').trim().slice(0, 160), un = String(q.unit || '').trim().replace(/^#\s*/, '').slice(0, 20);
+      if (!un) { var mu = addrKey_(ad0).match(/ #(\S+)$/); if (mu) un = mu[1].toUpperCase(); }   // a unit inside the address ('#2', ', Suite 200')
+      if (un && !/^[A-Za-z0-9 ._-]{1,20}$/.test(un)) un = '';
+      var street = ad0.replace(/,\s*(?=(?:#|apt\b|unit\b|ste\b|suite\b))/i, ' ').split(',')[0].replace(/\s*(?:#|\b(?:apt|unit|ste|suite)\b\.?\s*#?)\s*[A-Za-z0-9-]+\s*$/i, '').trim();
+      var bkey = keyN(addrKey_(street));
+      if (!cu || !street || !/^\d/.test(bkey)) { res.push({ i: i, status: 'refused', error: 'a customer and an address with a house number are needed' }); return; }
+      var ag = q.agreement && P.col('Agreement') >= 0 ? String(q.agreement).trim().slice(0, 20) : '';
+      if (un && blds[bkey]) {   // a unit of a building on file
+        var bid = blds[bkey], pres = prefixesOf_(ss, bid), me = unitNorm_(un, pres), hit = (units[bid] || []).filter(function (u) { return unitNorm_(String(u.lab).replace(/^'/, ''), pres) === me; })[0];
+        if (hit) { res.push({ i: i, status: 'already', placeId: hit.id }); return; }
+        var uid = 'U-' + at.replace(/\D/g, '').slice(0, 12) + '-' + ('0' + (i + 1)).slice(-2); while (ids[uid]) uid += 'x'; ids[uid] = 1;
+        var ou = { 'Place Id': uid, 'Level': 'unit', 'Parent Id': bid, 'Unit label': un, 'Address key': bkey + ' #' + un.toLowerCase(), 'Active': 'yes', 'Created by': who, 'Created at': at, 'Customer': cu };
+        if (q.phone && P.col('Phone 1') >= 0) ou['Phone 1'] = String(q.phone).trim().slice(0, 30); if (ag) ou['Agreement'] = ag;
+        P.append(ou); (units[bid] = units[bid] || []).push({ id: uid, lab: un });
+        if (C) C.append({ 'When': at, 'Who': who, 'Visit Id': '', 'Tab': 'Places', 'Record Id': uid, 'Field': 'Place', 'Old': '', 'New': uid + ' (' + cu + ', unit ' + un + ' of ' + bid + ')', 'Reason': 'New customer from Day list' });
+        res.push({ i: i, status: 'added', placeId: uid, level: 'unit', parent: bid }); return; }
+      var ad = un && !/#|\b(unit|apt|suite|ste)\b/i.test(ad0.split(',')[0]) ? ad0.replace(/^([^,]+)/, '$1 #' + un) : ad0, key = keyN(addrKey_(ad));
       if (keys[key]) { res.push({ i: i, status: 'already', placeId: keys[key] }); return; }
       var pid = 'P-' + at.replace(/\D/g, '').slice(0, 12) + '-' + ('0' + (i + 1)).slice(-2); while (ids[pid]) pid += 'x'; ids[pid] = 1; keys[key] = pid;
       var o = { 'Place Id': pid, 'Level': 'house', 'Active': 'yes', 'Created by': who, 'Created at': at, 'Name': cu, 'Customer': cu, 'Address': ad, 'Address key': key };
-      if (P.col('Unit label') >= 0 && un) o['Unit label'] = un; if (q.phone && P.col('Phone 1') >= 0) o['Phone 1'] = String(q.phone).trim().slice(0, 30); if (q.notes && P.col('Site notes') >= 0) o['Site notes'] = String(q.notes).trim().slice(0, 300);
-      if (q.agreement && P.col('Agreement') >= 0) o['Agreement'] = String(q.agreement).trim().slice(0, 20);
+      if (ulc >= 0 && un) o['Unit label'] = un; if (q.phone && P.col('Phone 1') >= 0) o['Phone 1'] = String(q.phone).trim().slice(0, 30); if (ag) o['Agreement'] = ag;
       P.append(o); if (C) C.append({ 'When': at, 'Who': who, 'Visit Id': '', 'Tab': 'Places', 'Record Id': pid, 'Field': 'Place', 'Old': '', 'New': pid + ' (' + cu + ')', 'Reason': 'New customer from Day list' });
-      res.push({ i: i, status: 'added', placeId: pid }); });
+      res.push({ i: i, status: 'added', placeId: pid, level: 'house', note: un ? 'no building on file' : '' }); });
+    for (var j = L.length; j < A.length; j++) res.push({ i: j, status: 'refused', error: 'more than 30 in one call (send the rest again)' });
     return out_({ ok: true, version: SCRIPT_VERSION, results: res, at: at });
   } finally { try { lock.releaseLock(); } catch (x) {} }
 }

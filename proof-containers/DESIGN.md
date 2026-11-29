@@ -827,3 +827,40 @@
   place / Add all new), Already on file (Skip / Start call), Maybe (Same place / New place), our own company (skipped).
 - Nothing is saved without a tap. Add = test-door-22 op addPlaces (tech; statuses added / already / refused; Changes 'New customer from
   Day list'), then Places re-read. Test r103 (5).
+
+## 0.76.0 (Prompts no. 238 S1: the 0.75.0 phone-test fixes + Task no. 239 R1-R5, R7) (script: test-door-23)
+- F3 / R2 (serious): Fill now finds the place match FIRST, from the scanned values only (never the open call's). A work order of another
+  customer (Not on file / Maybe / another place) fills the boxes for this visit, but every box that Saves to Places is marked: no quiet add,
+  no 'different from file' card, no new place, no Scan extras for this place. The match line says 'Not saved to this place (another
+  customer)' with Same place (= unmark: the normal compare runs, the read goes to Scan extras), Find it, New place. Undo restores the mark.
+  The match = the open place: 'This is the open place: ... Saved as usual.'
+- F1 / R5: the call type line uses the (edited) value; it counts only when the switch took; the message says 'Call type now X' or 'Call
+  type not changed (X: why)'; pickCallType errors are reported, never swallowed; the re-check reads the call type (not call[undefined]).
+  Not reproduced on the fixtures (PMI -> Repair switched); the message makes any repeat visible.
+- F2: PLACES_COLS + Agreement, EQUIP_COLS + Location (r104 P1 checks the footer now; r102 never did).
+- R3: Scan extras only at Fill, only for the call they belong to (Cancel keeps nothing; a Day list read never goes into the call).
+- R7: ONE budget for the whole save (76,000 of the door's 80,000): Scan extras cut first at a line ('(older lines cut)'), then the Report end.
+- F4 TEST MODE (per phone, Tools > Sign in > Test mode): an amber strip 'TEST MODE: not saving' at the top (tap = turn off), the Save chip
+  'Test mode · not saving'. A call touched in test mode is marked and never queued (even after test mode is off; New starts clean);
+  Add place / new site / edit site refused. Rows queued before test mode still send. Scan reads still go to the door (op ai).
+- test-door-23: readTabs = an allowlist (layout / look / Fields / place tabs; never Access, Changes, Visits, Lists, undo copies), 5,000 rows
+  a tab, 400,000 cells; a big body refused before session / readTabs (R11); PIECE_IDENT + Location, UNIT_COLS_ + Agreement (R4); addPlaces:
+  a unit under its building on file (0405 = 405, the building's Prefix), a unit inside the address, no building = a house + note, cards past
+  30 refused by name, a null card refused, no WO / problem into Site notes (F6, R6).
+- Tests r104 (7), r105 (5), door23 (6); r102 O5 taps Same place (another customer); door21 D1 the private tabs refused; r83 A1 the 5 kinds.
+
+## 0.76.1 (Prompts no. 238 S2: F6-F8 + Task no. 239 R6, R8-R10)
+- F6 / R8: Day list cards take the unit from the address too ('#1205', ', Suite 200'), shown with the address, stored as Address + Unit;
+  City / ZIP kept when the address has a comma; the city word goes through the Aliases. F7: a city 1-2 letters off ONE known city (Aliases
+  Long + the cities on Places) is fixed and the card says 'spelling: X -> Y'. Test sheet Aliases + 11 misspellings (converter 0761).
+- R6: Add place sends the whole address (City + ZIP) + the unit, never WO / problem; Add all = every card, 30 a call; a 2nd screenshot
+  ADDS its cards (same name + street + unit once).
+- R9: a tab the sheet does not have is 'missing' (the door says so): it never flips the read way nor counts as an error; a fresh load clears
+  old read errors; a Reload tries the cookie-free read first again; column ids past Z (AA, AB ...).
+- R10: suffixes (Jr., Sr., II ...) kept at the end; '7-11' is a name; '-PH1' a unit; more company words (Associates, Services, Apartments,
+  Medical, Hotel, Resort, PA, PC ...); Settings 'Our company' may list several names, 'X AC' also matches 'X Air Conditioning', whole
+  words only ('Platt, Robert' is a customer); phone extensions kept apart from the 10 digits; a wrapped email joined only when the halves make
+  one valid address (a wrap before or after the @).
+- F8: the test sheet's Call types = the main app's 31 names (37b CT_NAMES) with the work-order problem codes as Aliases on their own rows;
+  Template PMI for PMI / Agreement inspection, NoCool for No cool, Repair for the rest; the old fake 'Repair' row Active no. Fixture S72.
+- Test r106 (7); r103 D3 (the whole address, no WO in the place).

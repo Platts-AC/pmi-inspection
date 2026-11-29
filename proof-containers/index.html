@@ -1042,7 +1042,7 @@ body.proof-autofill-mode > *:not(#proof-autofill){display:none !important}
 #proof-msg{position:fixed;left:6px;right:6px;top:calc(env(safe-area-inset-top,0px) + 2px);z-index:2147483647;box-sizing:content-box;font:600 12px/16px system-ui,sans-serif;min-height:16px;max-height:calc(var(--ml,2) * 16px);padding:2px 8px;border-radius:6px;background:rgba(15,23,42,.94);border:1px solid #334155;color:#cbd5e1;white-space:normal;overflow:hidden;overflow-wrap:anywhere;cursor:pointer;-webkit-user-select:none;user-select:none}
 #viewport-canvas-frame .grid-split-partition.proof-nosee{visibility:hidden !important;pointer-events:none !important}#viewport-canvas-frame .grid-row-band.proof-nosee-band{display:none !important}   /* 0.72.0: Who can see */
 .proof-logo-text{font:800 13px/1.1 system-ui,sans-serif;color:#5eead4;letter-spacing:.04em;white-space:nowrap}#proof-signin .ps-look{margin:4px 0 6px;font:13px system-ui,sans-serif;color:#fbbf24}   /* 0.73.0 */
-#proof-signin .ps-gbtn.ps-hide{display:none}#proof-signin .ps-switch{display:block;margin:8px 0;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #5eead4;background:#0f213a;color:#e2e8f0;font:600 15px system-ui,sans-serif}   /* 0.73.1 */
+#proof-signin .ps-gbtn.ps-hide{display:none}#proof-signin .ps-test{margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,.3);display:flex;gap:10px;align-items:center;font-size:12px;opacity:.95}#proof-signin .ps-test button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #f59e0b;background:transparent;color:inherit;font-weight:700;flex:none}#proof-signin .ps-test button.on{background:#f59e0b;color:#1c1203}#proof-testbar{position:fixed;top:0;right:0;z-index:2147483003;background:#f59e0b;color:#1c1203;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.04em;padding:5px 10px;border-radius:0 0 0 8px;cursor:pointer;pointer-events:auto}#proof-scan .ps-mline.held{color:#f59e0b}#proof-signin .ps-switch{display:block;margin:8px 0;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #5eead4;background:#0f213a;color:#e2e8f0;font:600 15px system-ui,sans-serif}   /* 0.73.1 */
 #proof-scan .ps-match{margin:8px 0;padding:8px;border:1px solid #2b4f7e;border-radius:8px;background:#0f213a}#proof-scan .ps-mline{margin:4px 0;font:14px/1.35 system-ui,sans-serif;color:#e2e8f0}#proof-scan .ps-mline.ok{color:#6ee7b7}#proof-scan .ps-mline.maybe{color:#fbbf24}#proof-scan .ps-mline button{margin-left:6px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#e2e8f0;font:600 13px system-ui,sans-serif}#proof-scan .ps-warn{color:#fbbf24}   /* 0.74.0 */
 #proof-check{position:fixed;left:0;right:0;bottom:0;z-index:2147483001;max-height:92vh;max-height:min(92dvh,calc(100dvh - var(--pmsg,0px)));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#0b1220;color:#e5e7eb;border-top:2px solid #5eead4;border-radius:14px 14px 0 0;padding:12px 12px calc(16px + env(safe-area-inset-bottom,0px));font:15px system-ui,sans-serif;box-shadow:0 -8px 24px rgba(0,0,0,.5)}#proof-check .pt-head{display:flex;justify-content:space-between;align-items:center}#proof-check .pt-head button{min-width:44px;min-height:44px;border:0;background:transparent;color:#e2e8f0;font-size:24px}#proof-check .pc-h{margin:12px 0 6px;font-weight:700;color:#5eead4}#proof-check .pc-row{margin:6px 0;padding:8px;border:1px solid #2b4f7e;border-radius:8px;background:#0f213a}#proof-check .pc-sub,#proof-check .pc-on,#proof-check .pc-st{font-size:13px;color:#94a3b8;margin-top:2px}#proof-check .pc-on{color:#6ee7b7}#proof-check .pc-st{color:#fbbf24}#proof-check .pc-btns{display:flex;gap:8px;margin-top:6px}#proof-check button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#e2e8f0;font:600 14px system-ui,sans-serif}#proof-check button:disabled{opacity:.45}#proof-check .pc-side{display:flex;gap:8px;margin-top:6px;font-size:13px}#proof-check .pc-side>div{flex:1;padding:6px;border-radius:6px;background:#0b1220}#proof-check .pc-r{color:#fbbf24}   /* 0.75.0 the Day list Check screen */
 #proof-check ~ #proof-ask,#proof-scan ~ #proof-ask{z-index:2147483002}   /* 0.75.0: a question over the Check / Scan screen */
@@ -1348,6 +1348,7 @@ body.light-theme #proof-status.warn{color:#675202!important}
 body.light-theme #proof-msg{background-color:#eff2f9!important;border:1px solid #bfcad9!important;color:#415670!important}
 body.light-theme .proof-logo-text{color:#0c5f52!important}
 body.light-theme #proof-signin .ps-look{color:#6d4f02!important}
+body.light-theme #proof-scan .ps-mline.held{color:#754c05!important}
 body.light-theme #proof-signin .ps-switch{background-color:#ecf2fa!important;color:#3d5677!important}
 body.light-theme #proof-scan .ps-match{border:1px solid #bacade!important;background-color:#ecf2fa!important}
 body.light-theme #proof-scan .ps-mline{color:#3d5677!important}
@@ -4169,7 +4170,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.75.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.76.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4179,7 +4180,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.75.0', stamp: '2026-11-29 12:20:31', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.76.1', stamp: '2026-11-29 14:34:11', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8856,7 +8857,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.75.0';
+  const PROOF_VERSION = '0.76.1';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -8942,10 +8943,17 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'scan.kind.tag': ['Data tag', 'Scan: what is it'], 'scan.kind.joblink': ['Job Link screen', 'Scan: what is it'], 'scan.kind.other': ['Other', 'Scan: what is it'],
     'scan.kind.wo': ['Work order', '0.74.0 Scan: a work-order screen'], 'scan.kind.daylist': ['Day list', '0.75.0 Scan: a day list / customer list'], 'scan.covered': ['under the status pill: check it', '0.74.0 a value the pill covers'],
     'scan.own': ['our own company: not the customer', '0.74.0'], 'scan.copy': ['Copy the read', '0.74.0 the raw lines'], 'scan.copied': ['The read is copied.', '0.74.0'],
+    'test.off': ['Test mode: off', '0.76.0 F4 Sign in box button'], 'test.on': ['Test mode: ON', '0.76.0 F4'], 'test.what': ['On = scans and calls work but nothing is saved to the sheet (this phone only).', '0.76.0 F4'],
+    'test.bar': ['TEST MODE: not saving', '0.76.0 F4 the strip at the top'], 'test.chip': ['Test mode · not saving', '0.76.0 F4 Save chip'], 'test.nowon': ['Test mode on: nothing from this call is saved to the sheet.', '0.76.0 F4'],
+    'test.nowoff': ['Test mode off. A call touched in test mode is still not saved: tap New for a call that saves.', '0.76.0 F4'], 'test.offq': ['Turn test mode off?', '0.76.0 F4'], 'test.offyes': ['Turn off', '0.76.0 F4'], 'test.keep': ['Keep it on', '0.76.0 F4'],
+    'test.blocked': ['Test mode: not sent to the sheet.', '0.76.0 F4 Add place / site'],
+    'wo.here': ['This is the open place: {p}. Saved as usual.', '0.76.0 match = the open place'], 'wo.held': ['Another customer: kept on this visit only, not saved to this place.', '0.76.0 F3 after Fill'],
+    'wo.heldline': ['Not saved to this place (another customer). The same customer after all?', '0.76.0 F3 the match line'], 'wo.same': ['Same place', '0.76.0 F3 button'], 'wo.samedone': ['Same place: the scanned values now count for this place.', '0.76.0 F3'],
+    'scan.ctnow': ['Call type now {t}.', '0.76.0 F1 after Fill'], 'scan.ctno': ['Call type not changed ({t}: {why}).', '0.76.0 F1 after Fill'], 'scan.ct.none': ['not an active type on Call types', '0.76.0 F1'], 'scan.ct.stuck': ['the switch did not take', '0.76.0 F1'],
     'wo.file': ['On file: {p} (same street and unit).', '0.74.0 match'], 'wo.maybe': ['Maybe the same: {p} ({why}).', '0.74.0 match'], 'wo.new': ['Not on file yet.', '0.74.0 match'],
     'day.title': ['Day list: {n} cards', '0.75.0 the Check screen'], 'day.new': ['New ({n})', '0.75.0'], 'day.file': ['Already on file ({n})', '0.75.0'], 'day.maybe': ['Maybe the same ({n})', '0.75.0'], 'day.own': ['Our own company ({n}, never added)', '0.75.0'],
     'day.add': ['Add place', '0.75.0'], 'day.addall': ['Add all {n} new', '0.75.0'], 'day.allq': ['Add {n} new places to the sheet?', '0.75.0'], 'day.skip': ['Skip', '0.75.0'], 'day.start': ['Start call', '0.75.0'], 'day.same': ['Same place', '0.75.0'], 'day.newp': ['New place', '0.75.0'],
-    'day.onfile': ['On file: {p}', '0.75.0'], 'day.onfile0': ['On file', '0.75.0'], 'day.fromlist': ['From the list', '0.75.0'], 'day.adding': ['Adding to the sheet…', '0.75.0'], 'day.added': ['{n} place(s) added to the sheet.', '0.75.0'],
+    'day.onfile': ['On file: {p}', '0.75.0'], 'day.onfile0': ['On file', '0.75.0'], 'day.fromlist': ['From the list', '0.75.0'], 'day.adding': ['Adding to the sheet…', '0.75.0'], 'day.added': ['{n} place(s) added to the sheet.', '0.75.0'], 'day.nobld': ['{n} with a unit but no building on file: added as a house.', '0.76.1 F6'],
     'day.notadded': ['Not added: {why}', '0.75.0'], 'day.olddoor': ['Adding places needs the newer test script (test-door-22).', '0.75.0'], 'day.st.added': ['Added', '0.75.0'], 'day.st.already': ['Already on the sheet', '0.75.0'], 'day.st.refused': ['Not added (needs a customer and an address with a number)', '0.75.0'], 'day.st.skipped': ['Skipped', '0.75.0'], 'day.st.started': ['Call started', '0.75.0'],
     'wo.findit': ['Find it', '0.74.0 button'], 'wo.newplace': ['New place', '0.74.0 button'], 'wo.why.unit': ['same street, another unit', ''], 'wo.why.phone': ['same phone', ''], 'wo.why.name': ['same name, another address', ''], 'wo.why.street': ['same street', ''], 'wo.why.many': ['more than one place there', ''],
     'scan.hint': ['What is in the photo?', 'Scan: Other (a hint for the reader)'],
@@ -10339,7 +10347,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function paintSignin() { const el = document.getElementById('proof-signin'); if (!el) return; const a = authGet(), keep = el.querySelector('.ps-gbtn');
     el.innerHTML = '<div class="pt-head"><b>' + esc(T('auth.title')) + '</b><button type="button" data-g="close" aria-label="' + esc(T('tpl.close')) + '">×</button></div><div class="ps-who">' + esc(whoLine()) + '</div>' + (signedIn() && lookLine() ? '<div class="ps-look">' + esc(lookLine()) + '</div>' : '') +
       '<div class="ps-dev">' + esc(T('auth.device', { d: DEVICE_LABEL })) + '</div><div class="ps-gmsg"></div><div class="ps-gslot"></div><div class="ps-acts">' +
-      (gValid() && !passOk(a) ? '<button type="button" data-g="pass">' + esc(T('auth.askpass')) + '</button>' : '') + (a.who || gValid() ? '<button type="button" data-g="out">' + esc(T('auth.signout')) + '</button>' : '') + '</div>';
+      (gValid() && !passOk(a) ? '<button type="button" data-g="pass">' + esc(T('auth.askpass')) + '</button>' : '') + (a.who || gValid() ? '<button type="button" data-g="out">' + esc(T('auth.signout')) + '</button>' : '') + '</div>' +
+      '<div class="ps-test"><button type="button" data-g="test" class="' + (testMode ? 'on' : '') + '">' + esc(T(testMode ? 'test.on' : 'test.off')) + '</button><span>' + esc(T('test.what')) + '</span></div>';   // 0.76.0 (no. 238 F4)
     const slot = el.querySelector('.ps-gslot'); if (keep) slot.replaceWith(keep); else slot.outerHTML = '<div class="ps-gbtn"></div>';
     // 0.73.1 (Danny 11:29): signed in = a 'Switch account' button; Google's own button shows after it is tapped (Google's button text cannot be changed)
     const gb = el.querySelector('.ps-gbtn'), on = signedIn() && !switchOpen; if (gb) gb.classList.toggle('ps-hide', on);
@@ -10347,9 +10356,21 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   let switchOpen = false;
   document.addEventListener('click', e => { const el = document.getElementById('proof-signin'); if (!el || !el.contains(e.target)) return; const b = e.target.closest('[data-g]'); if (!b) return; e.preventDefault(); e.stopPropagation();
     if (b.dataset.g === 'switch') { switchOpen = true; paintSignin(); return; }   // 0.73.1
+    if (b.dataset.g === 'test') { setTest(!testMode); paintSignin(); return; }   // 0.76.0 (F4)
     if (b.dataset.g === 'close') { switchOpen = false; closeSignin(); } else if (b.dataset.g === 'out') { gSignOut(); try { roleApply(); } catch (x) {} paintSignin(); paintNotes(); say(T('auth.signedout'), 'done', 4000); }
     else if (b.dataset.g === 'pass') { say(T('auth.asking'), 'info', 6000); getPass(true).then(() => { paintSignin(); paintNotes(); }); } }, true);
   window.EngineActions['google-signin'] = () => openSignin();
+  // ---------- 0.76.0 (Prompts no. 238 F4): TEST MODE (per phone, Tools > Sign in > Test mode). Scan, review, Fill, the match, Find and the
+  // Report work; NOTHING of a call touched in test mode goes to the sheet (never queued, even after test mode is off; New starts clean);
+  // Add place / new site / edit site are refused. An amber strip at the very top says so (tap = turn it off). Already queued rows still send.
+  const K_TEST = 'proofc-testmode.v1'; var testMode = (() => { try { return lsGet(K_TEST, false) === true; } catch (e) { return false; } })();
+  function setTest(on) { testMode = !!on; lsSet(K_TEST, testMode); if (testMode && call && callHasContent()) { call.__test = true; lsSet(K.call, call); }
+    paintTest(); try { paintChip(); } catch (e) {} say(T(testMode ? 'test.nowon' : 'test.nowoff'), testMode ? 'warn' : 'done', 6000); }
+  function paintTest() { let el = document.getElementById('proof-testbar'); if (!testMode) { if (el) el.remove(); document.documentElement.classList.remove('proof-test'); return; }
+    if (!el) { el = document.createElement('div'); el.id = 'proof-testbar'; el.setAttribute('role', 'button'); el.addEventListener('click', e => { e.stopPropagation(); ask(T('test.offq'), [[T('test.offyes'), () => setTest(false)], [T('test.keep'), () => {}]]); }); document.body.appendChild(el); }
+    el.textContent = T('test.bar'); document.documentElement.classList.add('proof-test'); }
+  const testBlock = () => { if (!testMode) return false; say(T('test.blocked'), 'warn', 8000); return true; };
+  window.EngineActions['test-mode'] = () => setTest(!testMode);
   // ---------- 0.66.0 (Prompts no. 224 S2, plan D): the TEMPLATES screen (Tools > Templates) ----------
   // Pick a template; every Field by Section with Hide / Show / Pin (a changed one is lit: it differs from the sheet). Use on this call,
   // Copy template (a new name, kept on this phone until it is saved), Reset to sheet default, Save to sheet (only a phone named in
@@ -10924,18 +10945,40 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // the address, the same 10 digits twice = one phone (renumbered with their names), a broken email joined, city words from the Aliases tab,
   // the problem code -> a Call type (Call types Aliases), our own company (Settings 'Our company') never the customer, [covered] unticked.
   const WO_LABELS = ['Problem code', 'Scheduled', 'WO number', 'Agreement', 'Model year', 'Equipment ID', 'Location', 'Brand'];
-  const CO_WORDS = ['llc', 'inc', 'realty', 'development', 'drilling', 'stays', 'built', 'office', 'corp', 'corporation', 'company', 'co', 'hoa', 'condo', 'condominium', 'association', 'management', 'properties', 'property', 'homes', 'builders', 'group', 'trust', 'church', 'school', 'llp', 'ltd'];
-  const ownCo = () => String(SETTINGS['our company'] || "Platt's AC").split(',').map(x => scanNorm(x).replace(/\s/g, '')).filter(Boolean);
-  const isOwnCo = v => { const k = scanNorm(v).replace(/\s/g, ''); return !!k && ownCo().some(o => k.indexOf(o) >= 0 || (o.length > 4 && k.indexOf(o.replace(/s$/, '')) === 0)); };
+  const CO_WORDS = ['llc', 'inc', 'realty', 'development', 'drilling', 'stays', 'built', 'office', 'corp', 'corporation', 'company', 'co', 'hoa', 'condo', 'condominium', 'association', 'management', 'properties', 'property', 'homes', 'builders', 'group', 'trust', 'church', 'school', 'llp', 'ltd', 'associates', 'services', 'apartments', 'medical', 'hotel', 'resort', 'pa', 'pc', 'pllc', 'plaza', 'center', 'clinic'];   // 0.76.1 (R10): + Associates ... PA, PC
+  // 0.76.1 (Task no. 239 R10): Settings 'Our company' may list several names (comma separated); 'X AC' also matches 'X Air Conditioning';
+  // whole words only, so a customer 'Platt, Robert' is never our company
+  const ownCo = () => { const L = String(SETTINGS['our company'] || "Platt's AC").split(',').map(x => scanNorm(x.replace(/['\u2019]/g, ''))).filter(Boolean), out = [];
+    L.forEach(o => { out.push(o); if (/ ac$/.test(o)) { out.push(o.replace(/ ac$/, ' air conditioning')); out.push(o.replace(/ ac$/, ' a c')); } }); return out; };
+  const isOwnCo = v => { const k = ' ' + scanNorm(String(v || '').replace(/['\u2019]/g, '')) + ' '; return k.trim().length > 0 && ownCo().some(o => k.indexOf(' ' + o + ' ') >= 0); };
   const isCompany = v => { const extra = String(SETTINGS['company words'] || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean), w = words(v);
     return w.some(x => CO_WORDS.indexOf(x) >= 0 || extra.indexOf(x) >= 0) || /-\s*office\b/i.test(v); };
   function woName(v) {   // -> { name, unit }
-    let t = String(v || '').trim(), unit = ''; const suf = /\s*-\s*(main|[a-z]?\d+[a-z]?)\s*$/i.exec(t); if (suf) { if (!/^main$/i.test(suf[1])) unit = suf[1]; t = t.slice(0, suf.index).trim(); }
-    if (t.indexOf(',') > 0 && !isCompany(t)) { const i = t.indexOf(','), last = t.slice(0, i).trim(), first = t.slice(i + 1).trim(); if (last && first && !/,/.test(first)) t = first + ' ' + last; }
+    let t = String(v || '').trim(), unit = ''; const suf = /(\S)\s*-\s*(main|ph\s?\d+[a-z]?|[a-z]?\d+[a-z]?)\s*$/i.exec(t);
+    // 0.76.1 (R10): '-101' / '-PH1' = the unit; never a name that is only digits around the dash ('7-11')
+    if (suf && !(/^\d+$/.test(t.slice(0, suf.index + 1).trim()) && /^\d+$/.test(suf[2]))) { if (!/^main$/i.test(suf[2])) unit = suf[2].replace(/\s/g, '').toUpperCase(); t = t.slice(0, suf.index + 1).trim(); }
+    if (t.indexOf(',') > 0 && !isCompany(t)) { let i = t.indexOf(','), last = t.slice(0, i).trim(), first = t.slice(i + 1).trim(), sx = '';
+      const SX = /^(jr|sr|ii|iii|iv)\.?$/i;   // 0.76.1 (R10): 'Smith, John, Jr.' / 'Smith Jr, John' / 'John Smith, Jr.' keep the suffix at the end
+      if (SX.test(first)) { t = last + ', ' + first; } else {
+        const fp = first.split(/\s*,\s*/); if (fp.length === 2 && SX.test(fp[1])) { first = fp[0]; sx = fp[1]; }
+        const lw = last.split(/\s+/); if (!sx && lw.length > 1 && SX.test(lw[lw.length - 1])) { sx = lw.pop(); last = lw.join(' '); }
+        if (last && first && !/,/.test(first)) t = first + ' ' + last + (sx ? ' ' + sx.replace(/^(jr|sr)$/i, m => m.charAt(0).toUpperCase() + m.slice(1).toLowerCase() + '.') : ''); } }
     return { name: t.replace(/\s+/g, ' '), unit }; }
-  function woCity(a) { const al = (ALIASES || []).filter(x => x.kind === 'city'); if (!al.length) return a; const i = String(a).indexOf(','); if (i < 0) return a;
-    let rest = a.slice(i); al.forEach(x => { rest = rest.replace(new RegExp('(^|[,\\s])' + x.short.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=$|[,\\s])', 'gi'), (m, p1) => p1 + x.long); }); return a.slice(0, i) + rest; }
-  const woUnitOf = a => { const m = /(?:#|\b(?:unit|apt|apartment|ste|suite)\b\.?)\s*([a-z0-9-]+)/i.exec(String(a || '').split(',')[0]); return m ? m[1] : ''; };
+  function woCity(a) { a = String(a == null ? '' : a); const al = (ALIASES || []).filter(x => x.kind === 'city'); const i0 = a.indexOf(','), i = i0 < 0 ? 0 : i0;   // 0.76.1 (R8): no comma = the whole text
+    let rest = a.slice(i); al.forEach(x => { rest = rest.replace(new RegExp('(^|[,\\s])' + x.short.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=$|[,\\s])', 'gi'), (m, p1) => p1 + x.long); });
+    return cityFix(a.slice(0, i) + rest); }
+  // 0.76.1 (no. 238 F7): a city word 1-2 letters off ONE known city (Aliases Long + the cities on Places) is fixed; woCity.spelled says so
+  let cityList = null, cityAt = null;
+  const knownCities = () => { if (cityList && cityAt === ONFILE) return cityList; const set = {}; (ALIASES || []).filter(x => x.kind === 'city').forEach(x => { set[x.long] = 1; });
+    try { (ONFILE && ONFILE.list || []).forEach(P => { const ad = String((P.cols && P.cols['Address']) || ''), j = ad.indexOf(','); if (j < 0) return; const c = ad.slice(j + 1).replace(/\b(fl|florida)\b.*$/i, '').replace(/\d{5}.*$/, '').replace(/,/g, ' ').trim(); if (c && c.length >= 4 && !/\d/.test(c)) set[c.replace(/\s+/g, ' ')] = 1; }); } catch (e) {}
+    cityAt = ONFILE; return (cityList = Object.keys(set)); };
+  const lev = (x, y) => { const m = x.length, n = y.length; if (Math.abs(m - n) > 2) return 9; let p = Array.from({ length: n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1)); p = c; } return p[n]; };
+  function cityFix(a) { woCity.spelled = ''; const i = a.indexOf(','); if (i < 0) return a; const seg = a.slice(i + 1), m = /^\s*([A-Za-z][A-Za-z .'-]*?[A-Za-z])(?=\s*(?:,|\b(?:FL|Florida)\b|\d{5}|$))/.exec(seg); if (!m) return a;
+    const w = m[1].trim(), k = w.toLowerCase(), L = knownCities(); if (w.length < 6 || L.some(c => c.toLowerCase() === k)) return a;
+    const near = L.filter(c => { const d = lev(k, c.toLowerCase()); return d > 0 && d <= 2; }); if (near.length !== 1) return a;
+    woCity.spelled = w + ' -> ' + near[0]; return a.slice(0, i + 1) + seg.replace(w, near[0]); }
+  const woUnitOf = a => { const m = /(?:#|\b(?:unit|apt|apartment|ste|suite)\b\.?)\s*#?\s*([a-z0-9-]+)/i.exec(String(a || '').replace(/,\s*(?=(?:#|unit\b|apt\b|apartment\b|ste\b|suite\b))/i, ' ').split(',')[0]); return m ? m[1] : ''; };   // 0.76.1 (R8): ', Suite 200' too
   const fieldByCol = (tab, col) => (FCTL || []).find(F => F.saveTab === tab && (F.saveCols || []).indexOf(col) >= 0) || null;
   function ctOf(v) { const k = scanNorm(String(v || '').replace(/\(\s*\d+:\d+\s*\)/g, '')); if (!k) return null;
     return (CALL_TYPES || []).filter(t => t.active).find(t => scanNorm(t.type) === k || (t.aliases || []).some(a => scanNorm(a) === k)) || (CALL_TYPES || []).filter(t => t.active).find(t => (t.aliases || []).concat([t.type]).some(a => { const n = scanNorm(a); return n && (k.indexOf(n) >= 0 && n.length > 3); })) || null; }
@@ -10951,9 +10994,12 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const pairs = (kind, max) => { const num = [], nam = []; for (let n = 1; n <= max; n++) { num.push(idOf('Places', kind + ' ' + n)); nam.push(idOf('Places', kind + ' ' + n + ' name')); }
       const list = []; rows.forEach(r => { const i = num.findIndex(id => isF(r, id)); if (i >= 0) (list[i] = list[i] || { n: i })._r = r; const j = nam.findIndex(id => isF(r, id)); if (j >= 0) (list[j] = list[j] || { n: j })._nm = r; });
       return { num, nam, list: list.filter(Boolean).sort((a, b) => a.n - b.n) }; };
-    const P = pairs('Phone', 4), seen = {}, keepP = []; P.list.forEach(x => { const d = String(x._r ? x._r.val : '').replace(/\D/g, '').slice(-10); if (x._r && d.length >= 7 && seen[d]) { const k = seen[d]; if (x._nm && !k._nm) k._nm = x._nm; return; } if (x._r && d.length >= 7) seen[d] = x; keepP.push(x); });
-    const E = pairs('Email', 3), keepE = []; E.list.forEach((x, i) => { if (!x._r) { keepE.push(x); return; } const v = String(x._r.val).trim(), nx = E.list[i + 1];
-      if (!/@[^@\s]+\.[a-z]{2,}$/i.test(v) && /@/.test(v) && nx && nx._r && !/@/.test(nx._r.val)) { x._r.val = v + String(nx._r.val).trim(); nx._gone = true; if (nx._nm && !x._nm) x._nm = nx._nm; } if (!x._gone) keepE.push(x); });
+    const P = pairs('Phone', 4), seen = {}, keepP = []; P.list.forEach(x => { const d = phone10(x._r ? x._r.val : '');   /* 0.76.1 (R10): an extension stays apart */ if (x._r && d.length >= 7 && seen[d]) { const k = seen[d]; if (x._nm && !k._nm) k._nm = x._nm; return; } if (x._r && d.length >= 7) seen[d] = x; keepP.push(x); });
+    // 0.76.1 (R10): a wrapped email is joined only when the two halves make ONE valid address (a wrap before or after the @); never other text
+    const EM = /^[a-z0-9._%+'-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i, half = t => /^[a-z0-9._%+'@-]+$/i.test(t) && !/\s/.test(t);
+    const E = pairs('Email', 3), keepE = []; E.list.forEach((x, i) => { if (!x._r || x._gone) { if (!x._gone) keepE.push(x); return; } const v = String(x._r.val).trim(), nx = E.list[i + 1], w = nx && nx._r ? String(nx._r.val).trim() : '';
+      if (!EM.test(v) && w && half(v) && half(w) && ((v.match(/@/g) || []).length + (w.match(/@/g) || []).length) === 1 && EM.test(v + w) && (/@/.test(v) ? !EM.test(w) : /[._\d]/.test(v))) { x._r.val = v + w; nx._gone = true; if (nx._nm && !x._nm) x._nm = nx._nm; }
+      keepE.push(x); });
     const drop = new Set(); P.list.concat(E.list).forEach(x => { if (x._r) drop.add(x._r); if (x._nm) drop.add(x._nm); });
     const re = (keep, D, lab) => keep.forEach((x, i) => { if (x._gone) return; if (x._r && D.num[i]) { x._r.t = { k: 'f', id: D.num[i] }; x._r.lab = i ? lab + ' ' + (i + 1) : lab; drop.delete(x._r); }
       if (x._nm && D.nam[i]) { x._nm.t = { k: 'f', id: D.nam[i] }; x._nm.lab = lab + ' ' + (i + 1) + ' name'; drop.delete(x._nm); } });
@@ -11108,7 +11154,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (a === 'fill') { scanFill(); paint(); return; }
       if (a === 'undo') { scanUndo(); paint(); return; }
       if (a === 'copyread') { const t = scanS.reads.map(x => '[' + (x.at || '') + ' ' + (x.kind || '') + ' ' + (x.mode || '') + ']\n' + String(x.text || '')).join('\n\n'); copyText(t).then(ok => say(ok ? T('scan.copied') : 'Copy failed', ok ? 'done' : 'warn', 4000)); return; } });
-    el.addEventListener('click', e => { const b = e.target.closest('[data-wo]'); if (!b || !scanS.match) return; e.stopPropagation(); if (b.dataset.wo === 'find') woGoFind(scanS.match, Number(b.dataset.woi)); else woNewPlace(scanS.match); }, true);
+    el.addEventListener('click', e => { const b = e.target.closest('[data-wo]'); if (!b || !scanS.match) return; e.stopPropagation(); if (b.dataset.wo === 'find') woGoFind(scanS.match, Number(b.dataset.woi)); else if (b.dataset.wo === 'same') { woSame(); paint(); } else woNewPlace(scanS.match); }, true);
     document.body.appendChild(el); paint(); }
   window.EngineActions['proof-scan'] = () => openScan();
   // 0.61.1 (E): a new read only for the review's own system (or when there is no review yet); one read at a time
@@ -11116,14 +11162,17 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (scanS.rows.length && scanS.sys && scanS.sys !== scanCur()) { scanS.status = T('scan.wrongsys', { sys: scanSysOf(scanS.sys) }); scanS.paint && scanS.paint(); return false; }
     if (!scanS.rows.length) { scanS.sys = scanCur(); scanS.errs = []; } return true; }
   // 0.63.1 (Task no. 219 R7): a box changed by hand after the review was made: that row is checked again (same = unticked, other = 'was ...')
-  function scanRecheck() { let ch = 0; scanS.rows.forEach(r => { if (!r.t) return; const f0 = call.__file || {}; const cur = r.t.k === 'r' ? String(((((f0.spec || {})[r.t.Fid] || {}).cols || {})[r.t.c]) == null ? '' : f0.spec[r.t.Fid].cols[r.t.c]).trim() : String(call[r.t.id] == null ? '' : call[r.t.id]).trim();   /* 0.64.1 (Task no. 221 R4): ratings + the capacitor too */ if (cur === String(r.cur == null ? '' : r.cur)) return;
+  function scanRecheck() { let ch = 0; scanS.rows.forEach(r => { if (!r.t) return;
+    if (r.t.k === 'ct') { const cur = String(callView.callType || '').trim(); if (r.cur == null) { r.cur = cur; return; } if (cur === r.cur) return; r.cur = cur; ch++;   // 0.76.0 (Task no. 239 R5): the call type, not call[undefined]
+      if (scanNorm(cur) === scanNorm(r.val)) { r.why = 'same'; r.on = false; } else { r.why = r.covered ? 'covered' : ''; r.on = !r.covered; } return; }
+    const f0 = call.__file || {}; const cur = r.t.k === 'r' ? String(((((f0.spec || {})[r.t.Fid] || {}).cols || {})[r.t.c]) == null ? '' : f0.spec[r.t.Fid].cols[r.t.c]).trim() : r.t.k === 'ct' ? String(callView.callType || '').trim() : String(call[r.t.id] == null ? '' : call[r.t.id]).trim();   /* 0.76.0 (Task no. 239 R5): the call type */ /* 0.64.1 (Task no. 221 R4): ratings + the capacitor too */ if (cur === String(r.cur == null ? '' : r.cur)) return;
       r.cur = cur; ch++; if (!cur) { r.why = r.guessed ? 'guess' : ''; r.on = !r.guessed; } else if (r.t.k !== 'cap' && cmpTrim(cur) === cmpTrim(r.val)) { r.why = 'same'; r.on = false; } else { r.why = 'was'; r.on = false; } }); if (ch) scanKeep(); }
   function scanRebuild() { const V = scanVocab(); let n = 0; scanS.reads.forEach(rd => { if (!rd.stale) return; rd.stale = false; const rows = scanRows(rd.text, rd, V); scanS.rows = scanS.rows.concat(rows); n += rows.length; }); if (n) scanKeep(); return n; }
   function scanAdd(text, meta) { if (meta && meta.kind === 'daylist') return dayAdd(text, meta);   // 0.75.0: a day list goes to the Check screen, never into the call's boxes
     const S0 = scanState(), read = Object.assign({ id: meta.readId || ('R' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)), at: hhmm(), text: String(text || '').slice(0, 4000), sys: S0.sys || scanCur() }, meta); delete read.readId;
     if (!S0.sys) S0.sys = read.sys; S0.lastRead = Date.now();   // 0.64.1 (R4): the 18 h count from the LAST read
     S0.reads.push(read); let n;
-    try { const xt = String(text || '').trim(); if (xt) { call.__extras = (call.__extras || []).concat([{ at: (d => d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + ' ' + hhmm(d))(new Date()), kind: read.kind || '', mode: read.mode || '', text: xt.slice(0, 4000) }]).slice(-20); } } catch (e) {}   // 0.74.0: Scan extras (the whole read, kept on the visit)
+    // 0.76.0 (Task no. 239 R3): the read goes to Scan extras only at Fill (scanFill), never at read time; Cancel keeps nothing
     if (S0.sys !== scanCur()) { read.stale = true; n = String(text || '').split(/\n/).filter(x => /:\s*\S/.test(x)).length; S0.status = T('scan.wrongsys', { sys: scanSysOf(S0.sys) }); }   // built when the tech is back on that system
     else { const rows = scanRows(text, read, scanVocab()); S0.rows = S0.rows.concat(rows); n = rows.length; const all = S0.rows.length; S0.status = n ? T(all === 1 ? 'scan.read1' : 'scan.read', { n: all }) : all ? T('scan.more0', { n: all }) : T('scan.nothing'); }   // 0.65.0 (tester no. 222 N7): the count of the WHOLE review
     scanKeep(); if (!document.getElementById('proof-scan') && n) say(T('scan.waiting', { n }), 'done', 8000);
@@ -11176,10 +11225,14 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const R = S0.rows.filter(r => r.on && r.t), O = scanOld().filter(o => o.on); if (!R.length && !O.length) return; const sk = scanCur(), f = call.__file;
     const snap = { callRef: call, sys: sk, call: {}, src: JSON.parse(JSON.stringify(call.__src || {})), from: JSON.parse(JSON.stringify(call.__from || {})), spec: f ? JSON.parse(JSON.stringify(f.spec || {})) : null, cap: JSON.parse(JSON.stringify(call.__cap || {})), until: Date.now() + undoMs() };
     call.__from = call.__from || {}; let n = 0, ctPick = null; snap.ct = callView.callType || '';
-    const woAddr = S0.reads.some(x => x.kind === 'wo') ? woQuery(R) : null;   // 0.74.0: the place match after Fill
+    const woAddr = S0.reads.some(x => x.kind === 'wo') ? woQuery(S0.rows.filter(r => r.t)) : null;   /* 0.76.0 (R2): every scanned row (an unticked 'same as file' one too), never the open call's values */   // 0.74.0: the place match after Fill
+    // 0.76.0 (no. 238 F3, Task no. 239 R2): the match BEFORE the boxes change; a work order of ANOTHER customer (not on file / maybe / another
+    // place) fills the boxes for this visit but nothing of it goes to the open place's Places row (no quiet add, no card, no new place) until Same place
+    S0.match = woAddr ? placeMatch(woAddr) : null; const here = scanHere(S0.match), other = !!S0.match && !here; snap.other = call.__scanOther ? JSON.parse(JSON.stringify(call.__scanOther)) : null;
+    if (other) { const o = call.__scanOther && call.__scanOther.place === placeKey() ? call.__scanOther : { place: placeKey(), ids: {}, extras: [] }; o.q = S0.match.q; call.__scanOther = o; }
     R.forEach(r => { const rd = S0.reads.find(x => x.id === r.read) || {}, tag = T('scan.tag.' + (rd.mode || 'photo'), { time: rd.at || hhmm() });
-      if (r.t.k === 'ct') { ctPick = r.t.type; n++; return; }   // 0.74.0: the call type from the problem code
-      if (r.t.k === 'f') { const id = r.t.id, v = String(r.val).trim(); if (!v) return; if (!(id in snap.call)) snap.call[id] = call[id]; call[id] = v; setSrc(id, 'history'); call.__from[sk + ':' + id] = { text: tag, v, scan: rd.mode || 'photo' }; try { refreshDiff(id); } catch (e) {} n++; return; }
+      if (r.t.k === 'ct') { const v0 = String(r.val || '').trim(); ctPick = activeTypes().find(x => scanNorm(x.type) === scanNorm(v0)) || ctOf(v0) || null; if (!ctPick) ctPick = { type: v0, missing: true }; return; }   // 0.74.0: the call type from the problem code; 0.76.0 (R5): the edited value, counted only when it switched
+      if (r.t.k === 'f') { const id = r.t.id, v = String(r.val).trim(); if (!v) return; if (!(id in snap.call)) snap.call[id] = call[id]; call[id] = v; setSrc(id, 'history'); call.__from[sk + ':' + id] = { text: tag, v, scan: rd.mode || 'photo' }; if (other) { const F = scanFieldOf(id); if (F && F.saveTab === 'Places') call.__scanOther.ids[id] = 1; } try { refreshDiff(id); } catch (e) {} n++; return; }
       if (r.t.k === 'r') { const F = scanFieldOf(r.t.Fid); if (!f || !F) return; f.spec = f.spec || {}; const cols = Object.assign({}, ((f.spec[F.id] || {}).cols) || {}); cols[r.t.c] = String(r.val).trim(); const col = F.saveCols.find(k => cols[k]) || r.t.c;
         f.spec[F.id] = { cols, v: cols[col], word: /^target/i.test(col) ? 'target' : 'rated', unit: unitText(F.unit).trim() }; delete call.__from[sk + ':' + F.id]; call.__from[sk + ':' + F.id + '#' + r.t.c] = { text: tag, v: String(r.val).trim(), rate: r.t.c, scan: rd.mode || 'photo' }; n++; return; }
       if (r.t.k === 'cap') { const id = r.t.id, c = r.cap, d = (call.__cap && call.__cap[id]) ? JSON.parse(JSON.stringify(call.__cap[id])) : capBlank(), side = c.side;
@@ -11197,19 +11250,26 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (sd && !sd.volts && !sd.amps && !sd.uf && cmpTrim(sd.rating) === cmpTrim(o.v)) sd.rating = '';
       n++; });
     try { runCalcs(); } catch (e) {} lsSet(K.call, call); try { refreshEd(); paintFromTags(); } catch (e) {}
-    if (ctPick) { const t = activeTypes().find(x => x.type === ctPick); if (t && callView.callType !== t.type) { try { pickCallType(t); } catch (e) {} } }
-    S0.match = woAddr ? placeMatch(woAddr) : null;   // 0.74.0
-    S0.undo = n ? snap : null; S0.rows = []; S0.reads = []; S0.oldPick = {}; S0.sys = ''; S0.pend = null; scanKeep(); S0.status = n ? T('scan.filled', { n, sys: scanSys() }) : T('scan.nothing'); say(S0.status, n ? 'done' : '', 6000);
+    let ctMsg = '';   // 0.76.0 (no. 238 F1, Task no. 239 R5): never silent: the switch is said, or why it did not happen
+    if (ctPick) { const t = !ctPick.missing && activeTypes().find(x => x.type === ctPick.type);
+      if (!t) ctMsg = T('scan.ctno', { t: ctPick.type, why: T('scan.ct.none') });
+      else if (callView.callType !== t.type) { let err = ''; try { pickCallType(t); } catch (e) { err = String((e && e.message) || e).slice(0, 80); }
+        if (!err && callView.callType === t.type) { n++; ctMsg = T('scan.ctnow', { t: t.type }); } else ctMsg = T('scan.ctno', { t: t.type, why: err || T('scan.ct.stuck') }); } }
+    { const xs = S0.reads.map(rd => ({ at: stampNow(), kind: rd.kind || '', mode: rd.mode || '', text: String(rd.text || '').trim().slice(0, 4000) })).filter(x => x.text);   // 0.76.0 (R3): Scan extras at Fill, for THIS call only
+      if (xs.length) { if (other) call.__scanOther.extras = (call.__scanOther.extras || []).concat(xs).slice(-20); else call.__extras = (call.__extras || []).concat(xs).slice(-20); } }
+    if (other || snap.other) lsSet(K.call, call);
+    S0.undo = n ? snap : null; S0.rows = []; S0.reads = []; S0.oldPick = {}; S0.sys = ''; S0.pend = null; scanKeep(); S0.status = (n ? T('scan.filled', { n, sys: scanSys() }) : T('scan.nothing')) + (ctMsg ? ' ' + ctMsg : '') + (other ? ' ' + T('wo.held') : ''); say(S0.status, n ? 'done' : '', 6000);
     undoChip(); }
   // 0.74.0 (no. 236 S1, Task W4): the PLACE MATCH after a work-order Fill (and the Day list Check screen). Never automatic: street + house
   // number + unit the same = On file; the same street with another unit, the same phone or the same name = Maybe (you pick); else New.
-  function woQuery(R) { const val = col => { const F = fieldByCol('Places', col), r = F && R.find(x => x.t && x.t.k === 'f' && x.t.id === F.id); return r ? String(r.val).trim() : String((F && call[F.id]) || '').trim(); };
+  function woQuery(R) { const val = col => { const F = fieldByCol('Places', col), r = F && R.find(x => x.t && x.t.k === 'f' && x.t.id === F.id); return r ? String(r.val).trim() : ''; };   /* 0.76.0 (Task no. 239 R2): only the scanned values, never the open call's */
     const address = val('Address'); if (!address) return null; const phones = ['Phone 1', 'Phone 2', 'Phone 3', 'Phone 4'].map(val).filter(Boolean);
     return { address, unit: woUnitOf(address), name: val('Customer'), phones }; }
-  function placeMatch(q) { const hits = [], ka = addrParts(q.address), ph = (q.phones || []).map(x => digits(x).slice(-10)).filter(x => x.length >= 7), nm = words(q.name || '').join(' '), myU = String(q.unit || (ka && ka.unit) || '').toLowerCase().replace(/^0+(?=\w)/, '');
+  const phone10 = v => String(v == null ? '' : v).replace(/\s*(?:ext\.?|extension|x|#)\s*\d{1,6}\s*$/i, '').replace(/\D/g, '').slice(-10);   // 0.76.1 (R10)
+  function placeMatch(q) { const hits = [], ka = addrParts(q.address), ph = (q.phones || []).map(phone10).filter(x => x.length >= 7), nm = words(q.name || '').join(' '), myU = String(q.unit || (ka && ka.unit) || '').toLowerCase().replace(/^0+(?=\w)/, '');
     allSites().forEach(h => { const hp = addrParts(h.address), hu = String((hp && hp.unit) || (h.place && h.place.cols && h.place.cols['Unit label']) || '').toLowerCase().replace(/^#/, '').replace(/^0+(?=\w)/, ''); let why = '';
       if (ka && hp && ka.num === hp.num && ka.name === hp.name && !(ka.dir && hp.dir && ka.dir !== hp.dir)) why = hu === myU ? 'file' : (myU && !hu && h.place && h.place.level === 'building') ? 'street' : 'unit';
-      if (!why && ph.length && (h.phonesAll || [h.phone]).some(x => ph.indexOf(digits(x).slice(-10)) >= 0)) why = 'phone';
+      if (!why && ph.length && (h.phonesAll || [h.phone]).some(x => ph.indexOf(phone10(x)) >= 0)) why = 'phone';
       if (!why && nm && words(h.name || '').join(' ') === nm) why = 'name';
       if (why) hits.push({ h, why, title: (h.name || '') + (h.address ? ' · ' + h.address : '') + (hu ? ' #' + hu : '') }); });
     const files = hits.filter(x => x.why === 'file');
@@ -11218,10 +11278,20 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     return { bucket: hits.length ? 'maybe' : 'new', maybe: hits, q }; }
   function woMatchHtml(m) { if (!m) return ''; const b = (a, t, i) => '<button type="button" data-wo="' + a + '"' + (i != null ? ' data-woi="' + i + '"' : '') + '>' + esc(T(t)) + '</button>';
     let h = '<div class="ps-match">';
+    if (scanHere(m)) return h + '<div class="ps-mline ok">' + esc(T('wo.here', { p: m.hit.title })) + '</div></div>';   // 0.76.0 (F3): the open place: saved as usual
     if (m.bucket === 'file') h += '<div class="ps-mline ok">' + esc(T('wo.file', { p: m.hit.title })) + ' ' + b('find', 'wo.findit', -1) + '</div>';
     (m.maybe || []).slice(0, 4).forEach((x, i) => { h += '<div class="ps-mline maybe">' + esc(T('wo.maybe', { p: x.title, why: T('wo.why.' + x.why) })) + ' ' + b('find', 'wo.findit', i) + '</div>'; });
-    if (m.bucket !== 'file') h += '<div class="ps-mline">' + esc(T(m.bucket === 'new' ? 'wo.new' : 'wo.new')) + ' ' + b('new', 'wo.newplace') + '</div>';
+    if (m.bucket !== 'file') h += '<div class="ps-mline">' + esc(T('wo.new')) + ' ' + b('new', 'wo.newplace') + '</div>';
+    if (call.__scanOther && call.__scanOther.place === placeKey()) h += '<div class="ps-mline held">' + esc(T('wo.heldline')) + ' ' + b('same', 'wo.same') + '</div>';   // 0.76.0 (F3)
     return h + '</div>'; }
+  // 0.76.0 (no. 238 F3): the call's own place key; 'here' = the match is the open place itself
+  const stampNow = () => { const d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + ' ' + hhmm(d); };
+  const placeKey = () => String((call.__file && call.__file.place) || call.__placeId || '');
+  const hitId = x => String((x && x.h && ((x.h.place && x.h.place.id) || x.h.placeId || x.h.id)) || '');
+  const scanHere = m => !!(m && m.bucket === 'file' && placeKey() && hitId(m.hit) === placeKey());
+  const scanOtherOn = id => !!(call.__scanOther && call.__scanOther.place === placeKey() && call.__scanOther.ids && call.__scanOther.ids[id]);
+  function woSame() { const o = call.__scanOther; if (!o) return; const ids = Object.keys(o.ids || {}); call.__extras = (call.__extras || []).concat(o.extras || []).slice(-20); delete call.__scanOther;
+    ids.forEach(id => { try { refreshDiff(id); } catch (e) {} }); lsSet(K.call, call); if (scanS) { scanS.match = null; scanS.status = T('wo.samedone'); } say(T('wo.samedone'), 'done', 6000); try { refreshEd(); } catch (e) {} }
   function woGoFind(m, i) { const x = i < 0 ? m.hit : (m.maybe || [])[i]; closeScan(); try { goView('find'); } catch (e) {} fillFindAddr(String((x && x.h.address) || m.q.address).split(',')[0]); }
   function woNewPlace(m) { closeScan(); const q = m.q; try { goView('find'); } catch (e) {} find['find.name'] = q.name || ''; find['find.address'] = q.address || ''; find['find.phone'] = (q.phones || [])[0] || '';
     document.querySelectorAll('.proof-box[data-key^="find."]').forEach(b => { const k = b.dataset.key; if (k in find) b.value = find[k]; }); try { paintResults(); } catch (e) {} try { window.EngineActions['start-new-customer'](); } catch (e) {} }
@@ -11237,15 +11307,21 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (!cur) { cur = { raw: {} }; out.cards.push(cur); } if (v) cur.raw[k] = v; });
     const yr = out.year || String(new Date().getFullYear());
     out.cards = out.cards.map((c, i) => { const r = c.raw, n = woName(r['customer'] || ''), unit = String(r['unit'] || n.unit || '').replace(/^#\s*|^(unit|apt|suite|ste)\s*/i, '');
-      let a = String(r['address'] || '').trim(); if (unit && !woUnitOf(a)) a = a.replace(/^([^,]+)/, '$1 #' + unit); const city = [r['city'], r['zip']].filter(Boolean).join(' ');
-      if (city && a.indexOf(',') < 0) a = a + ', ' + city; a = woCity(a);
+      // 0.76.1 (no. 238 F6, Task no. 239 R8): the unit inside the address ('#1205', ', Suite 200') is the card's unit too (shown with the address,
+      // stored as Address + Unit); City / ZIP kept even when the address has a comma; the city word goes through the Aliases + the spelling fix
+      let a = String(r['address'] || '').trim(); const u2 = unit || woUnitOf(a); if (u2 && !woUnitOf(a)) a = a.replace(/^([^,]+)/, '$1 #' + u2);
+      const cw = r['city'] ? woCity(', ' + r['city']).slice(2) : '', sp1 = woCity.spelled || '', city = [cw, r['zip']].filter(Boolean).join(' ');
+      if (city && scanNorm(a).indexOf(scanNorm(cw || r['zip'] || '')) < 0) a = a + ', ' + city; a = woCity(a); const spelled = woCity.spelled || sp1;
       const when = String(r['scheduled'] || '').replace(/^(\d{1,2}\/\d{1,2})(?!\/)/, '$1/' + yr), prob = String(r['problem code'] || '').replace(/\s*\(\s*\d+:\d+\s*\)/g, ''), ct = ctOf(prob);
-      return { i, wo: r['wo number'] || '', name: n.name, address: a, unit, problem: prob, ct: ct ? ct.type : '', when, agreement: r['agreement'] || '', own: isOwnCo(r['customer'] || ''), st: '' }; }).filter(c => c.name || c.address);
+      return { i, wo: r['wo number'] || '', name: n.name, address: a, unit: String(u2 || '').replace(/^#\s*/, ''), spelled, problem: prob, ct: ct ? ct.type : '', when, agreement: r['agreement'] || '', own: isOwnCo(r['customer'] || ''), st: '' }; }).filter(c => c.name || c.address);
     out.cards.forEach(c => { c.m = c.own ? null : placeMatch({ address: c.address, unit: c.unit, name: c.name, phones: [] }); });
     return out; }
   function dayAdd(text, meta) { const d = parseDay(text); if (!d.cards.length) { const S0 = scanState(); S0.status = T('scan.nothing'); S0.paint && S0.paint(); return 0; }
-    try { if (call.__file || call.__placeId) call.__extras = (call.__extras || []).concat([{ at: (x => x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2) + ' ' + hhmm(x))(new Date()), kind: 'daylist', mode: (meta && meta.mode) || '', text: String(text).slice(0, 4000) }]).slice(-20); lsSet(K.call, call); } catch (e) {}
-    DAY = { year: d.year, cards: (DAY && DAY.cards ? DAY.cards.filter(c => c.st) : []).concat(d.cards) }; DAY.cards.forEach((c, i) => { c.i = i; }); openCheck(); return d.cards.length; }
+    // 0.76.0 (Task no. 239 R3): a day list (many customers) is NEVER kept on the open call's Scan extras
+    // 0.76.1 (Task no. 239 R6): a 2nd screenshot ADDS its cards (the first ones stay, done or not); a card already in the list (same name + street + unit) once
+    const kOf = c => scanNorm(c.name) + '|' + ((addrParts(c.address) || {}).num || '') + ' ' + ((addrParts(c.address) || {}).name || scanNorm(c.address)) + '|' + String(c.unit || '').toLowerCase().replace(/^0+(?=\w)/, '');
+    const old = DAY && DAY.cards ? DAY.cards : [], seen = {}; old.forEach(c => { seen[kOf(c)] = 1; });
+    DAY = { year: d.year || (DAY && DAY.year) || '', cards: old.concat(d.cards.filter(c => { const k = kOf(c); if (seen[k]) return false; seen[k] = 1; return true; })) }; DAY.cards.forEach((c, i) => { c.i = i; }); openCheck(); return d.cards.length; }
   const dayBucket = c => c.own ? 'own' : !c.m ? 'new' : c.m.bucket;
   function closeCheck() { const e = document.getElementById('proof-check'); if (e) e.remove(); }
   function openCheck() { closeCheck(); if (!DAY) return; const el = document.createElement('div'); el.id = 'proof-check'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('day.title', { n: DAY.cards.length })); document.body.appendChild(el); paintCheck();
@@ -11259,8 +11335,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (b.dataset.d === 'same') { c.m = { bucket: 'file', hit: (c.m.maybe || [])[Number(b.dataset.h || 0)], maybe: [], q: c.m.q }; paintCheck(); return; }
       if (b.dataset.d === 'newp') { c.m = { bucket: 'new', maybe: [], q: c.m.q }; paintCheck(); return; } }); }
   function paintCheck() { const el = document.getElementById('proof-check'); if (!el || !DAY) return; const C = DAY.cards, by = k => C.filter(c => dayBucket(c) === k);
-    const line = c => '<div class="pc-card"><b>' + esc(c.name || '?') + '</b> · ' + esc(c.address || '?') + '<div class="pc-sub">' + esc([c.wo, c.problem + (c.ct && scanNorm(c.ct) !== scanNorm(c.problem) ? ' → ' + c.ct : ''), c.when, c.agreement].filter(Boolean).join(' · ')) + '</div>';
-    const st = c => c.st ? '<div class="pc-st">' + esc(T('day.st.' + c.st)) + '</div>' : '';
+    const line = c => '<div class="pc-card"><b>' + esc(c.name || '?') + '</b> · ' + esc(c.address || '?') + '<div class="pc-sub">' + esc([c.wo, c.problem + (c.ct && scanNorm(c.ct) !== scanNorm(c.problem) ? ' → ' + c.ct : ''), c.when, c.agreement, c.spelled && ('spelling: ' + c.spelled)].filter(Boolean).join(' · ')) + '</div>';   /* 0.76.1 (F7) */
+    const st = c => c.st ? '<div class="pc-st">' + esc(T('day.st.' + c.st) + (c.note ? ' (' + c.note + ')' : '')) + '</div>' : '';   // 0.76.1: the door's note ('no building on file')
     const btn = (d, c, t, h) => '<button type="button" data-d="' + d + '" data-i="' + c.i + '"' + (h != null ? ' data-h="' + h + '"' : '') + (c.st && d !== 'close' ? ' disabled' : '') + '>' + esc(T(t)) + '</button>';
     let h = '<div class="pt-head"><b>' + esc(T('day.title', { n: C.length })) + '</b><button type="button" data-d="close" aria-label="' + esc(T('tpl.close')) + '">×</button></div>' + (dayBusy ? '<div class="pc-info">' + esc(T('day.adding')) + '</div>' : '');
     const nw = by('new'), fl = by('file'), mb = by('maybe'), ow = by('own');
@@ -11270,17 +11346,23 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (ow.length) h += '<div class="pc-sec"><div class="pc-h">' + esc(T('day.own', { n: ow.length })) + '</div>' + ow.map(c => '<div class="pc-row" data-b="own">' + line(c) + '</div></div>').join('') + '</div>';
     const keep = el.scrollTop; el.innerHTML = h; el.scrollTop = keep; }
   let dayBusy = false;
-  async function dayPlaces(L) { const url = scriptUrl(); if (!url || dayBusy) return; if (needSign() && !signedIn()) { say(T('auth.first'), 'warn', 8000); return; } dayBusy = true; paintCheck(); let r = null;
-    try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign(authB(), { op: 'addPlaces', tech: techName(), places: L.map(c => ({ customer: c.name, address: c.address.split(',')[0], unit: c.unit, agreement: c.agreement, notes: [c.wo && ('from ' + c.wo), c.problem].filter(Boolean).join(' · ') })) })) }).then(x => x.json()), 30000); } catch (e) { r = null; }
-    dayBusy = false; try { authRefused(r); roleRefused(r); } catch (e) {}
-    if (!r || !r.ok) { say(r && r.error === 'unknown op' ? T('day.olddoor') : T('day.notadded', { why: (r && r.error) || T('scan.noanswer') }), 'warn', 10000); paintCheck(); return; }
-    let n = 0; (r.results || []).forEach(x => { const c = L[x.i]; if (!c) return; c.st = x.status === 'added' ? 'added' : x.status === 'already' ? 'already' : 'refused'; if (c.st === 'added') n++; });
-    paintCheck(); say(T('day.added', { n }), 'done', 6000); if (n) { try { load('places'); } catch (e) {} } }
-  window.__proofDay = { state: () => DAY, open: () => openCheck(), parse: t => parseDay(t) };
+  async function dayPlaces(L) { const url = scriptUrl(); if (!url || dayBusy) return; if (testBlock()) return;   // 0.76.0 (F4)
+    if (needSign() && !signedIn()) { say(T('auth.first'), 'warn', 8000); return; } dayBusy = true; paintCheck();
+    // 0.76.1 (Task no. 239 R6): the whole address (City + ZIP kept) + the unit; no WO / problem into the place; every card, 30 a call
+    const card = c => ({ customer: c.name, address: c.address, unit: c.unit, agreement: c.agreement });
+    let n = 0, bad = '', notes = 0;
+    for (let k = 0; k < L.length; k += 30) { const part = L.slice(k, k + 30); let r = null;
+      try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign(authB(), { op: 'addPlaces', tech: techName(), places: part.map(card) })) }).then(x => x.json()), 30000); } catch (e) { r = null; }
+      try { authRefused(r); roleRefused(r); } catch (e) {}
+      if (!r || !r.ok) { bad = r && r.error === 'unknown op' ? T('day.olddoor') : T('day.notadded', { why: (r && r.error) || T('scan.noanswer') }); break; }
+      (r.results || []).forEach(x => { const c = part[x.i]; if (!c) return; c.st = x.status === 'added' ? 'added' : x.status === 'already' ? 'already' : 'refused'; c.note = x.note || x.error || ''; if (x.note) notes++; if (c.st === 'added') n++; }); }
+    dayBusy = false; paintCheck(); if (bad) say(bad, 'warn', 10000); else say(T('day.added', { n }) + (notes ? ' ' + T('day.nobld', { n: notes }) : ''), 'done', 6000); if (n) { try { load('places'); } catch (e) {} } }
+  window.__proofDay = { state: () => DAY, open: () => openCheck(), parse: t => parseDay(t), grid: (g, e) => gridTable(g, e), city: a => woCity(a), phone10: v => phone10(v) };   // 0.76.1: + test hooks
   function scanUndo() { const u = scanS && scanS.undo; if (!u || u.until < Date.now() || u.callRef !== call) return; const cur = scanCur();
     if (u.sys !== cur) { say(T('use.switch', { sys: (call.__sys && call.__sys.labels && call.__sys.labels[u.sys]) || u.sys }), 'warn', 5000); return; }
     Object.keys(u.call).forEach(id => { const v = u.call[id]; if (v == null || v === '') delete call[id]; else call[id] = v; try { refreshDiff(id); } catch (e) {} });
     call.__src = u.src; call.__from = u.from; call.__cap = u.cap; if (u.spec && call.__file) call.__file.spec = u.spec;
+    { const ids = Object.keys((call.__scanOther && call.__scanOther.ids) || {}); if (u.other) call.__scanOther = u.other; else delete call.__scanOther; ids.forEach(id => { try { refreshDiff(id); } catch (e) {} }); }   // 0.76.0 (F3)
     if (u.ct != null && callView.callType !== u.ct) { const t0 = activeTypes().find(x => x.type === u.ct); if (t0) { try { pickCallType(t0); } catch (e) {} } else { callView.callType = u.ct; saveView(); } }   // 0.74.0
     try { runCalcs(); } catch (e) {} lsSet(K.call, call); try { refreshEd(); paintFromTags(); } catch (e) {} scanS.undo = null; scanS.status = T('use.undone'); say(T('use.undone'), 'done', 5000); undoChip(); }
   // G (Task R8): after Fill an Undo chip at the bottom of the screen stays until the Undo time is up, after the Scan sheet is closed too (the
@@ -11641,6 +11723,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const site = { id: d.id, name: d.name.trim(), access: String(d.access || '').trim(), buildings: d.buildings.map(x => { const ff = String(x.floorFrom || '').trim(), nl = ff ? expandNums(x.numbers, x.units) : [];   // 0.39.0 (6a): the full list goes to the sheet ('01' + 10 = 01 .. 10)
         return { name: x.name.trim(), address: x.address.trim(), floorFrom: ff, floorTo: String((x.floorTo === '' ? x.floorFrom : x.floorTo) || '').trim(), units: nl.length ? String(nl.length) : String(x.units || '').trim(), numbers: String(x.numbers || '').trim() && nl.length ? nl.join(', ') : '', prefix: String(x.prefix || '').trim() }; }),
       rooms: d.rooms.map(r => ({ label: String(r.label).trim(), building: Number(r.building), floor: String(r.floor || '').trim() })) };
+    if (testBlock()) return;   // 0.76.0 (F4)
     sbBusy = true; say('Saving the site…', 'info', 30000); let r = null;
     try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...authB(), op: 'newSite', tech: techName(), site }) }).then(a => a.json()), 30000); }
     catch (e) { sbBusy = false; say('No answer from the sheet (no signal, or the sheet is slow). It may have saved: tap Save site again (nothing is doubled; it says what it finds).', 'warn', 12000); return; }
@@ -11685,6 +11768,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       buildings: d.buildings.map(x => { const ff = String(x.floorFrom || '').trim(), nl = ff ? expandNums(x.numbers, x.units) : [], typed = String(x.numbers || '').trim();
         return { id: x.id || '', remove: !!x.remove, name: String(x.name || '').trim(), address: String(x.address || '').trim(), floorFrom: ff, floorTo: String((x.floorTo === '' ? x.floorFrom : x.floorTo) || '').trim(), units: nl.length ? String(nl.length) : String(x.units || '').trim(), numbers: typed && nl.length ? nl.join(', ') : '', prefix: String(x.prefix || '').trim() }; }),
       rooms: d.rooms.map(r => ({ ruleId: r.ruleId || '', remove: !!r.remove, label: String(r.label || '').trim(), building: Number(r.building), floor: String(r.floor == null ? '' : r.floor).trim() })) };
+    if (testBlock()) return;   // 0.76.0 (F4)
     sbBusy = true; say(remove ? 'Removing the site…' : 'Saving the changes…', 'info', 30000); let r = null;
     try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...authB(), op: 'editSite', tech: techName(), site }) }).then(a => a.json()), 30000); }
     catch (e) { sbBusy = false; say('No answer from the sheet (no signal, or the sheet is slow). It may have changed: tap Reload, then Edit site to see.', 'warn', 12000); return; }
@@ -12551,11 +12635,11 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // pieces pre-fill; ratings (RLA, FLA, Target SC, caps, filter size) are SPEC: shown beside the measured box (the main app's Show spec,
   // 38d-show-spec.js), never written into it. What pre-fills and from where is decided by the Fields tab (Pre-fill, Save to); no field lists here.
   const PLACES_COLS = ['Place Id', 'Level', 'Parent Id', 'Name', 'Address', 'Address key', 'Unit label', 'Floor', 'Customer', 'Phone 1', 'Phone 1 name', 'Phone 2', 'Phone 2 name', 'Phone 3', 'Phone 3 name', 'Phone 4', 'Phone 4 name',
-    'Email 1', 'Email 1 name', 'Email 2', 'Email 2 name', 'Email 3', 'Email 3 name', 'Access codes', 'Site notes', 'Lat', 'Lng', 'Active', 'Created by', 'Created at', 'Last changed by', 'Last changed at'];
+    'Email 1', 'Email 1 name', 'Email 2', 'Email 2 name', 'Email 3', 'Email 3 name', 'Access codes', 'Site notes', 'Lat', 'Lng', 'Active', 'Created by', 'Created at', 'Last changed by', 'Last changed at', 'Agreement'];
   const RULES_COLS = ['Rule Id', 'Site Id', 'Building Id', 'Kind', 'Label', 'Floor from', 'Floor to', 'Units per floor', 'Unit numbers', 'Prefix', 'Access notes', 'Active'];
   const EQUIP_COLS = ['Piece Id', 'Place Id', 'System Id', 'System label', 'Service area', 'Slot', 'Type', 'Status', 'Since', 'Until', 'Replaced by', 'Brand', 'Model', 'Serial', 'Mfg date', 'Refrigerant', 'Tons',
     'RLA', 'ODF FLA', 'IDF FLA', 'Herm cap', 'ODF cap', 'IDF cap', 'Target SC', 'Metering', 'Filter size', 'Rated static', 'Factory charge', 'MCA', 'Max breaker', 'Voltage', 'Phase', 'Notes', 'Created at', 'Last changed at', 'LRA', 'ODF HP', 'Max fuse',
-    'Product no.', 'Blower HP', 'Motor type', 'Heat kit', 'Heat kit kW', 'Heat kit MCA', 'Heat kit MOCP'];   // the last 7: 0.62.0 (no. 217 F, the equipment library's names)
+    'Product no.', 'Blower HP', 'Motor type', 'Heat kit', 'Heat kit kW', 'Heat kit MCA', 'Heat kit MOCP', 'Location'];   // 0.76.0 (F2): + Location   // the last 7: 0.62.0 (no. 217 F, the equipment library's names)
   const LEVELS = { house: 1, site: 1, building: 1, unit: 1, special: 1 }, STATUSES = { active: 1, replaced: 1, removed: 1 };
   const CTL_PREFILL = { yes: 1, spec: 1, no: 1 }, CTL_CHECK = { alert: 1, add: 1, none: 1 }, CTL_REPORT = { yes: 1, no: 1, ask: 1 }, SAVE_TO_RE = /^(Places|Equipment)\.(.+)$/;
   const INHERIT = ['Address', 'Access codes', 'Site notes', 'Lat', 'Lng'];   // a unit / building takes these from above when its own cell is blank (KEPT, 0.26.0 R10: Places columns are not Fields; the C7 data model fixes this list)
@@ -12763,7 +12847,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (w === 'door' && !scriptUrl()) return next();
       const p = w === 'gviz' ? gvizJsonp(tab, extra, timeoutMs) : w === 'fetch' ? gvizFetch(tab, extra, timeoutMs) : doorTab(tab, extra);
       return p.then(t => { if (readVia !== w) { readVia = w; try { localStorage.setItem(K_READVIA, w); } catch (e) {} } if (errs.length) lastAction = T('read.' + w, { why: errs.join('; ') }); return t; },
-        e => { errs.push(w + ': ' + String((e && e.message) || e).slice(0, 120)); if (typeof navigator !== 'undefined' && navigator.onLine === false) { readErrs = readErrs.concat(errs).slice(-12); throw new Error('no signal'); } return next(); }); };
+        e => { if (e && e.missing) throw e;   /* 0.76.1 (R9): a missing optional tab never flips the way nor counts as an error */ errs.push(w + ': ' + String((e && e.message) || e).slice(0, 120)); if (typeof navigator !== 'undefined' && navigator.onLine === false) { readErrs = readErrs.concat(errs).slice(-12); throw new Error('no signal'); } return next(); }); };
     return next(); }
   const gvizUrl = (tab, extra, out) => 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?' + extra + '&sheet=' + encodeURIComponent(tab) + '&tqx=' + out + '&t=' + Date.now();
   function gvizFetch(tab, extra, timeoutMs) {   // no cookies: Google answers as to anyone with the link
@@ -12777,13 +12861,14 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       return withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: TOKEN, op: 'readTabs', tabs: Object.keys(q.tabs) }) }).then(x => x.json()), 25000); }); }
     const q = doorQ; q.tabs[tab] = 1;
     return q.p.then(d => { if (d && d.version) try { noteDoor(d.version); } catch (e) {} if (d && d.error === 'unknown op') throw new Error('the script is older than test-door-21');
-      const g = d && d.ok && d.tabs && d.tabs[tab]; if (!Array.isArray(g)) throw new Error((d && d.error) || 'no such tab'); return gridTable(g, extra); }); }
+      const g = d && d.ok && d.tabs && d.tabs[tab]; if (!Array.isArray(g)) { const e = new Error((d && d.error) || 'no such tab'); if (d && d.ok) e.missing = true; throw e; } return gridTable(g, extra); }); }   // 0.76.1 (R9): a tab the sheet does not have is MISSING, not a broken way
+  const colId = i => { let s = '', n = i + 1; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };   // 0.76.1 (R9): AA, AB ... past Z
   function gridTable(g, extra) {   // a tab as display text -> Google's table shape for this read (headers=N, range=A:B)
     const ex = {}; String(extra || '').split('&').forEach(x => { const i = x.indexOf('='); if (i > 0) ex[x.slice(0, i)] = x.slice(i + 1); });
     let rows = g.map(r => (r || []).map(v => String(v == null ? '' : v))); const rg = /^(\d+):(\d+)$/.exec(ex.range || ''); if (rg) rows = rows.slice(Number(rg[1]) - 1, Number(rg[2]));
     while (rows.length && rows[rows.length - 1].every(v => v === '')) rows.pop();
     const w = Math.max(0, ...rows.map(r => r.length)), n = Math.min(Number(ex.headers == null ? 1 : ex.headers) || 0, rows.length), head = rows.slice(0, n), body = rows.slice(n);
-    const cols = Array.from({ length: w }, (_, i) => ({ id: String.fromCharCode(65 + (i % 26)), label: head.map(r => r[i] || '').filter(Boolean).join(' ') }));
+    const cols = Array.from({ length: w }, (_, i) => ({ id: colId(i), label: head.map(r => r[i] || '').filter(Boolean).join(' ') }));
     return { cols, rows: body.map(r => ({ c: Array.from({ length: w }, (_, i) => (r[i] == null || r[i] === '' ? null : { v: r[i], f: r[i] })) })) }; }
   function gvizJsonp(tab, extra, timeoutMs) {
     return new Promise((res, rej) => {
@@ -13043,6 +13128,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   }
   let readTries = 0;   // 0.69.0 (CARRY 66 (5)): a read that failed while the phone is online is tried again by itself (4 s, then 15 s)
   async function load(reason) {
+    if (!isTyping()) { readErrs = []; if (reason === 'reload' && readVia !== 'fetch') readVia = 'fetch'; }   // 0.76.1 (R9): a fresh load starts with no old errors; a Reload tries the cookie-free read first again
     if (isTyping()) {   // never redraw while a box has focus (the keyboard would close): do it once the box is left
       if (!waitingForBlur) { waitingForBlur = () => { document.removeEventListener('focusout', waitingForBlur); waitingForBlur = null; setTimeout(() => load(reason), 0); }; document.addEventListener('focusout', waitingForBlur); }
       return;
@@ -13679,6 +13765,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const fileValOf = id => call.__file && call.__file.values ? call.__file.values[id] : undefined;
   function refreshDiff(id) {   // the call's verdict for one Field; a decision stays while the typed value stays the same
     const F = (FCTL || []).find(x => x.id === id); if (!F || !call.__file) return;
+    if (scanOtherOn(id)) { if (call.__adds) delete call.__adds[id]; if (call.__diffs) delete call.__diffs[id]; return; }   // 0.76.0 (no. 238 F3): another customer's scanned value: never compared with this place
     const fv = fileValOf(id), ev = call[id] == null ? '' : String(call[id]);
     { const pd = (call.__diffs || {})[id]; if (pd && pd.plan) { if (cmpTrim(ev) !== cmpTrim(pd.entered)) delete call.__diffs[id]; return; } }   // 0.33.1 (R3): a new piece's line the sheet changed: kept until retyped or settled
     if (planLine(F)) { if (call.__adds) delete call.__adds[id]; if (call.__diffs) delete call.__diffs[id]; return; }   // 0.33.1: a NEW piece's line is not compared with the file (its own changes go as addPiece)
@@ -13780,7 +13867,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function fileChanges() {   // 0.28.0 (C7c-2): the card choices (and quiet adds) as changes for the file, sent with every save until the door says applied
     ensureRecords(); const f = call.__file || {}, recs = f.records || {}, V = call.__visit || {}, out = [], list = Object.keys(call.__diffs || {}).map(k => call.__diffs[k]).filter(d => /^(typo|newEquip|newCust)$/.test(d.choice))
       .concat(Object.keys(call.__adds || {}).map(k => Object.assign({ choice: 'add' }, call.__adds[k])));
-    list.forEach(d => { if (d.applied) return; const r = recs[d.id]; if (!r || /^NU-/.test(String(r.id || ''))) return;   /* 0.36.0: a unit not on file yet takes its facts in newPlace */
+    list.forEach(d => { if (d.applied) return; if (scanOtherOn(d.id)) return;   /* 0.76.0 (F3) */ const r = recs[d.id]; if (!r || /^NU-/.test(String(r.id || ''))) return;   /* 0.36.0: a unit not on file yet takes its facts in newPlace */
       let nv = String(d.entered == null ? '' : d.entered).trim(); const fv = String(d.file == null ? '' : d.file).trim();   // 0.30.2: trimmed
       let ov = fv;
       if (r.inh && d.mine) { ov = fv; }   // 0.41.0 (R4): the unit's own part as a whole, guarded by what this call sent
@@ -13798,7 +13885,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         let v = String(call[F.id] == null ? '' : call[F.id]).trim(); if (!v || v === String((fl.values || {})[F.id] || '').trim()) return; if (rec.inh) v = ownPartOf(rec, v); if (v) cols[F.saveCols[0]] = v; });
       return { level: nu.level, parent: nu.parent, from: call.__placeId, cols }; }
     const f = call.__file || {}; if (f.place || /^P-/.test(call.__placeId || '')) return null; const cols = {};
-    FCTL.forEach(F => { if (F.saveTab === 'Places' && F.saveCols[0] && String(call[F.id] == null ? '' : call[F.id]).trim()) cols[F.saveCols[0]] = String(call[F.id]); });
+    FCTL.forEach(F => { if (F.saveTab === 'Places' && F.saveCols[0] && !scanOtherOn(F.id) && String(call[F.id] == null ? '' : call[F.id]).trim()) cols[F.saveCols[0]] = String(call[F.id]); });   // 0.76.0 (F3): never another customer's scan
     return cols['Customer'] && cols['Address'] ? { from: call.__placeId || '', cols } : null;
   }
   // 0.30.1 (R9 / R7): a call whose file changes are on their way is kept here (key pending.v1) until the door answers; an answer for a call that
@@ -14212,7 +14299,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     fixed['Call type'] = callView.callType || valText(call['f:callType']); fixed['Template'] = callView.tpl || ''; fixed['Place Id'] = file.place || call.__placeId || '';
     fixed['System Id'] = sys; fixed['System label'] = (call.__sys && call.__sys.labels[sys]) || (piece ? piece.label : ''); /* 0.32.0 (C7d) */ fixed['Status'] = V.done ? 'Done' : 'In progress'; fixed['Created'] = V.created;
     fixed['Follow-up'] = followText();   // 0.27.0 (C7c-1): the open question(s), blank when none
-    { const xs = (call.__extras || []).map(x => '[' + x.at + ' ' + [x.kind, x.mode].filter(Boolean).join(' ') + ']\n' + x.text).join('\n\n'); if (xs) fixed['Scan extras'] = xs.length > 49000 ? xs.slice(-49000) : xs; }   // 0.74.0 (Danny 09:41): nothing the reader got is lost; never in the report
+    { const xs = (call.__extras || []).map(x => '[' + x.at + ' ' + [x.kind, x.mode].filter(Boolean).join(' ') + ']\n' + x.text).join('\n\n'); if (xs) fixed['Scan extras'] = xs.length > 49000 ? cutOlder(xs, xs.length - 49000) : xs; }   // 0.74.0 (Danny 09:41): nothing the reader got is lost; never in the report
     try { const rt = String(reportBody() || ''); if (rt.trim()) fixed['Report text'] = rt.length > 49000 ? rt.slice(0, 48980) + '\n… (cut)' : rt; } catch (e) {}   // 0.44.0 (R5): a blank report is never sent (a saved one stays), under the 50,000 cell limit   // 0.42.0 (C7f): the report text of this system, kept on Visits (test-door-11)
     (FCTL || []).forEach(F => { if (!F.visitsCol || VISIT_FIXED.indexOf(F.visitsCol) >= 0) return; values.push({ id: F.id, col: F.visitsCol, v: valText(call[F.id]).trim(), num: F.kind === 'number' || F.kind === 'calculated' }); });   // 0.30.2: trimmed
     const spec = file.spec || {}, seen = {};   // ratings: one column each, from the file snapshot (never typed)
@@ -14220,8 +14307,17 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       values.push({ kind: 'rating', id: c, col: RATING_HEAD[c] || ('Rated ' + c), v: valText(cols[c]), num: c !== 'Filter size' && c !== 'ODF HP' }); }); });   // 0.30.0 (R11): ODF HP is always text ('1/12', '0.5')
     const np = newPlaceOf(); const body = { op: 'saveVisit', visitId: V.id, fixed, values, changes: fileChanges().concat(sysChanges()) };   /* 0.33.0: + the system plan */ if (np) body.newPlace = np;   // changes + newPlace: test-door-2 (C7c-2)
     let lc = null; try { lc = locForSave(); } catch (e) {} if (lc) { fixed['Lat'] = lc.lat; fixed['Lng'] = lc.lng; body.loc = { lat: lc.lat, lng: lc.lng, acc: lc.acc, how: lc.how }; if (!lc.place && fixed['Place Id']) call.__loc.place = fixed['Place Id']; }   // 0.38.0 (C7e): Location at save
-    return body;
+    fitBody(body); return body;
   }
+  // 0.76.0 (Task no. 239 R7): ONE budget for the whole save (the door refuses a body over 80,000 characters): Scan extras give way first (the
+  // oldest lines, cut at a line with '(older lines cut)'), then the end of the Report text ('… (cut)')
+  const BODY_MAX = 76000;
+  function cutOlder(t, n) { let i = t.indexOf('\n', Math.max(0, n)); if (i < 0) i = t.length; return '(older lines cut)\n' + t.slice(i + 1); }
+  function fitBody(b) { const f = b.fixed || {}; let over = JSON.stringify(b).length - BODY_MAX; if (over <= 0) return;
+    if (f['Scan extras']) { const x = f['Scan extras']; f['Scan extras'] = over >= x.length - 40 ? '(older lines cut)' : cutOlder(x, Math.ceil(over * 0.9) + 20); over = JSON.stringify(b).length - BODY_MAX; }
+    if (over > 0 && f['Report text']) { const r = f['Report text']; const keep = Math.max(0, r.length - Math.ceil(over * 0.9) - 40); f['Report text'] = r.slice(0, keep) + '\n… (cut)'; }
+    for (let k = 0; k < 12 && JSON.stringify(b).length > BODY_MAX; k++) { const x = f['Scan extras'] || '', r = f['Report text'] || '';
+      if (x.length > 20) f['Scan extras'] = cutOlder(x, Math.ceil(x.length / 2)); else if (r.length > 200) f['Report text'] = r.slice(0, Math.floor(r.length * 0.8)) + '\n… (cut)'; else break; } }
   var holdBox = null;   // 0.41.0 (B3): the call box being typed in and its value when entered
   document.addEventListener('focusin', e => { const b = e.target && e.target.closest && e.target.closest('.proof-box'); if (!b || !b.dataset.key || b.dataset.key in find || isDraft(b.dataset.key)) return; holdBox = { key: b.dataset.key, val: call[b.dataset.key] }; });
   var pendLeft = false;   // 0.52.0 (PART B (1)): a 'left box' save waiting for the next tick (saveBeforeHist sends it at once)
@@ -14236,6 +14332,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (histQuiet()) return;   // 0.47.0 (no. 192, PART A, Task R1): nothing is saved while History, Find (history) or the grid in history mode shows
     try { silentLoc(); } catch (e) {}   // 0.38.0 (C7e): 'Silent read at save if I did not use GPS'
     if (!call.__visit && !callHasContent()) return;
+    if (testMode && !call.__test) { call.__test = true; lsSet(K.call, call); }   // 0.76.0 (F4): a call touched in test mode is never saved
+    if (call.__test) { saveSt = { st: 'test', why: '', at: '', missing: [] }; paintChip(); return; }
     try { if (call.__visit) syncFollow(); } catch (e) {}   // 0.29.0 (C7c-3)
     if (!scriptUrl()) { saveSt = { st: 'off', why: '', at: '', missing: [] }; paintChip(); return; }
     const last = lsGet(K_SAVED, {}) || {}; let ob = null;
@@ -14280,6 +14378,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   }
   function chipText() {
     if (!scriptUrl()) return 'Saving off';
+    if (testMode || call.__test) return T('test.chip');   // 0.76.0 (F4)
     const n = outbox().length;
     if (saveSt.st === 'saving') return 'Saving…';
     if (n && !sending && needSign() && !signedIn()) return T('auth.chip', { n });   // 0.68.0
@@ -14806,6 +14905,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       // 0.20.0: the store has started (IndexedDB or localStorage only): read what was kept, then draw
       try { DEVICE = deviceName(); call = lsGet(K.call, {}) || {}; endpoint = lsGet(K.endpoint, '') || ''; callView = Object.assign(VIEW_DEFAULT(), lsGet(K_VIEW, {}) || {});
         if (!/^(all|template|values)$/.test(callView.view)) callView.view = 'template'; if (!callView.revealed || typeof callView.revealed !== 'object') callView.revealed = {}; } catch (e) {}
+      try { testMode = lsGet(K_TEST, false) === true; setTimeout(paintTest, 0); } catch (e) {}   // 0.76.0 (F4): the phone's own switch, after the store has started
       try { if (window.innerWidth < 700) lastOpenInspectorState = 'compact'; if (inspectorWindowState !== 'closed') closeInspectorWindow(); } catch (e) {}   // the page opens in Live with the inspector shut
       try { if (!isLiveInteraction) toggleInteractionState(); } catch (e) {}
       badge(); paintLine(); watchPlain();
