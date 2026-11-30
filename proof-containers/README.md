@@ -4,7 +4,7 @@ Proof page for Prompts no. 95 (round 1), no. 96 (round 2) no. 100 (round 3), no.
 
 - Build: `python3 proof-containers/make.py` (engine SOURCE parts + proof.js; no bridge, no customer data); it also writes version.json. Publish index.html AND version.json.
 - Test: `bash proof-containers/run-lanes.sh all` (3 lanes; or a list of files, or `area:<NAME>` from `test-areas.txt`; logs and summary in /tmp/proof-lanes). Single file: `export NODE_PATH="$(npm root -g)"; node proof-containers/test-proof-r13b.js`. Since 2026-11-22 the slow files are split by area: r10a/b, r13a/b/c, r14a/b/c (shared start code in test-lib-ra.js, test-lib-b1.js, test-lib-b2.js). Google simulated; the real Code.gs runs in Node.
-- Test sheet: https://docs.google.com/spreadsheets/d/1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8/edit (fake data only).
+- Test sheet: in Danny's Drive (fake data only). Since 0.78.0 its id is not in any public file: the page reads it only through the door (test-door-25).
 - Test script: `test-script/Code.gs` (TEST sheet only; deploy steps in the Prompts no. 96 report).
 - Page: https://platts-ac.github.io/pmi-inspection/proof-containers/ (autofill test page: add ?autofill=1)
 - Converters (not run by the page): `tools/convert-layout.js` (old Layout tab -> Structure + Items, round A), `tools/convert-to-b1.js` (Round A -> Fields, Items, Profile sizes, Items (Round A), round B1), `tools/convert-to-b2.js` (B1 -> B2 columns and the Long test page, round B2).

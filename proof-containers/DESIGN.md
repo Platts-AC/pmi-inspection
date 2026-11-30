@@ -899,3 +899,19 @@
   ::before tap area (still 22 px to look at); Follow-ups closes the Tools tray. C6 the floating Undo chip sits under the bottom boxes and hides
   while Sign in / Day list / Follow-ups / Templates is open (back within 1 s after). C7 the match list adds the unit only when the address
   does not already carry it. C8 'Call type now MISC.' (no double period). C1-C3 were fixed in 0.77.0. Test r109 (5).
+
+## 0.78.0 (Prompts no. 248 Stage 2: go-live privacy, the main app's way + Task no. 247 T1-T5) (script: test-door-25)
+- No sheet id in the page (or in any public file: README, Code.gs keeps only its SHA-256 as the guard). The hosted page reads ONLY through
+  the door: the door link is kept on the phone (Tools > Sign in > Door link, or a one-time '#door=<link>' that is wiped from the address bar);
+  a phone that already knew the door (Settings 'Script url' / Tweaks H2) keeps it by itself. A new phone without a link: 'Paste the door link
+  once ...' and the Sign in box opens. The browser read ways (fetch / gviz) run only when the TEST harness gives a sheet id
+  (window.__PROOF_TEST_SHEET, test-sheetid.js / harness noSheetId).
+- test-door-25 readTabs tiers: layout / look tabs for anyone; Places, Place rules, Equipment, Sites only with a valid pass / Google token of
+  an Access email ('X (sign in)'); Settings without one: Template owner, Script url and any row with email / key / token / secret blank.
+- No pass: the customer tabs keep the phone's LAST READ copy (dated, bundle placesAt) so Find is never empty; message + footer 'Sign in to see
+  places (Tools > Sign in). Places shown are this phone's copy from hh:mm.'; a new pass reads them at once (load('signin')).
+- The readTabs call carries the pass (authB). One call per read, as before.
+- Task 247: T1 any change of the call (also only __ parts) marks it a test call in test mode; T2 a test call never settles a follow-up (the
+  list is left alone, 'this follow-up stays open'); T3 door: the building lookup matches the city, cityOf_ keeps the city after '#unit';
+  T4 an outside tap while typing in Sign in / Templates only closes the keyboard; T5 doorMiss: a refused tab is never 'missing'.
+- Tests r110 (6), r111 (4), door25 (6); door21 D1 signs in, door23 A1 Places '(sign in)'; r3 ctx + Utilities digest.

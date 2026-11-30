@@ -1043,7 +1043,8 @@ body.proof-autofill-mode > *:not(#proof-autofill){display:none !important}
 #proof-msg{position:fixed;left:6px;right:6px;top:calc(env(safe-area-inset-top,0px) + 2px);z-index:2147483647;box-sizing:content-box;font:600 12px/16px system-ui,sans-serif;min-height:16px;max-height:calc(var(--ml,2) * 16px);padding:2px 8px;border-radius:6px;background:rgba(15,23,42,.94);border:1px solid #334155;color:#cbd5e1;white-space:normal;overflow:hidden;overflow-wrap:anywhere;cursor:pointer;-webkit-user-select:none;user-select:none}
 #viewport-canvas-frame .grid-split-partition.proof-nosee{visibility:hidden !important;pointer-events:none !important}#viewport-canvas-frame .grid-row-band.proof-nosee-band{display:none !important}   /* 0.72.0: Who can see */
 .proof-logo-text{font:800 13px/1.1 system-ui,sans-serif;color:#5eead4;letter-spacing:.04em;white-space:nowrap}#proof-signin .ps-look{margin:4px 0 6px;font:13px system-ui,sans-serif;color:#fbbf24}   /* 0.73.0 */
-#proof-signin .ps-gbtn.ps-hide{display:none}#proof-signin .ps-test{margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,.3);display:flex;gap:10px;align-items:center;font-size:12px;opacity:.95}#proof-signin .ps-test button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #f59e0b;background:transparent;color:inherit;font-weight:700;flex:none}#proof-signin .ps-test button.on{background:#f59e0b;color:#1c1203}#proof-testbar{position:fixed;top:var(--pline,0px);right:6px;z-index:2147483646;height:22px;box-sizing:border-box;padding:0 10px;border-radius:0 0 8px 8px;background:#f59e0b;color:#1c1203;font:700 11px/22px system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;pointer-events:auto}   /* 0.77.0 (S8): one declaration each */
+#proof-signin .ps-gbtn.ps-hide{display:none}#proof-signin .ps-door{margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,.3);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px}#proof-signin .ps-door label{font-weight:700}#proof-signin .ps-door input{flex:1 1 220px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid #475569;background:#0b1220;color:#e2e8f0;font:14px system-ui,sans-serif}#proof-signin .ps-door button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #64748b;background:transparent;color:inherit;font-weight:700}   /* 0.78.0 */
+#proof-signin .ps-test{margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,.3);display:flex;gap:10px;align-items:center;font-size:12px;opacity:.95}#proof-signin .ps-test button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #f59e0b;background:transparent;color:inherit;font-weight:700;flex:none}#proof-signin .ps-test button.on{background:#f59e0b;color:#1c1203}#proof-testbar{position:fixed;top:var(--pline,0px);right:6px;z-index:2147483646;height:22px;box-sizing:border-box;padding:0 10px;border-radius:0 0 8px 8px;background:#f59e0b;color:#1c1203;font:700 11px/22px system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;pointer-events:auto}   /* 0.77.0 (S8): one declaration each */
 #proof-testbar::before{content:'';position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}   /* 0.77.1 (C5): a 44 px tall tap area, the look unchanged */#proof-scan .ps-mline.held{color:#f59e0b}#proof-signin .ps-switch{display:block;margin:8px 0;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #5eead4;background:#0f213a;color:#e2e8f0;font:600 15px system-ui,sans-serif}   /* 0.73.1 */
 #proof-scan .ps-match{margin:8px 0;padding:8px;border:1px solid #2b4f7e;border-radius:8px;background:#0f213a}#proof-scan .ps-mline{margin:4px 0;font:14px/1.35 system-ui,sans-serif;color:#e2e8f0}#proof-scan .ps-mline.ok{color:#6ee7b7}#proof-scan .ps-mline.maybe{color:#fbbf24}#proof-scan .ps-mline button{margin-left:10px;margin-top:4px;margin-bottom:4px;position:relative;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#e2e8f0;font:600 13px system-ui,sans-serif}#proof-scan .ps-warn{color:#fbbf24}   /* 0.74.0 */
 #proof-check{position:fixed;left:0;right:0;bottom:0;z-index:2147483001;max-height:92vh;max-height:min(92dvh,calc(100dvh - var(--pmsg,0px)));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#0b1220;color:#e5e7eb;border-top:2px solid #5eead4;border-radius:14px 14px 0 0;padding:12px 12px calc(16px + env(safe-area-inset-bottom,0px));font:15px system-ui,sans-serif;box-shadow:0 -8px 24px rgba(0,0,0,.5)}#proof-check .pt-head{display:flex;justify-content:space-between;align-items:center}#proof-check .pt-head button{min-width:44px;min-height:44px;border:0;background:transparent;color:#e2e8f0;font-size:24px}#proof-check .pc-h{margin:12px 0 6px;font-weight:700;color:#5eead4}#proof-check .pc-row{margin:6px 0;padding:8px;border:1px solid #2b4f7e;border-radius:8px;background:#0f213a}#proof-check .pc-sub,#proof-check .pc-on,#proof-check .pc-st{font-size:13px;color:#94a3b8;margin-top:2px}#proof-check .pc-on{color:#6ee7b7}#proof-check .pc-st{color:#fbbf24}#proof-check .pc-btns{display:flex;gap:8px;margin-top:6px}#proof-check button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#e2e8f0;font:600 14px system-ui,sans-serif}#proof-check button:disabled{opacity:.45}#proof-check .pc-side{display:flex;gap:8px;margin-top:6px;font-size:13px}#proof-check .pc-side>div{flex:1;padding:6px;border-radius:6px;background:#0b1220}#proof-check .pc-r{color:#fbbf24}   /* 0.75.0 the Day list Check screen */
@@ -1352,6 +1353,7 @@ body.light-theme #proof-status.warn{color:#675202!important}
 body.light-theme #proof-msg{background-color:#eff2f9!important;border:1px solid #bfcad9!important;color:#415670!important}
 body.light-theme .proof-logo-text{color:#0c5f52!important}
 body.light-theme #proof-signin .ps-look{color:#6d4f02!important}
+body.light-theme #proof-signin .ps-door input{border:1px solid #c2cad6!important;background-color:#f1f4fa!important;color:#3d5677!important}
 body.light-theme #proof-scan .ps-mline.held{color:#754c05!important}
 body.light-theme #proof-signin .ps-switch{background-color:#ecf2fa!important;color:#3d5677!important}
 body.light-theme #proof-scan .ps-match{border:1px solid #bacade!important;background-color:#ecf2fa!important}
@@ -4175,7 +4177,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.77.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.78.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4185,7 +4187,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.77.1', stamp: '2026-11-29 19:08:12', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.78.0', stamp: '2026-11-29 19:29:12', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8862,8 +8864,16 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.77.1';
-  const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
+  const PROOF_VERSION = '0.78.0';
+  // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
+  // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
+  // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
+  const SHEET_ID = (() => { try { return String(window.__PROOF_TEST_SHEET || ''); } catch (e) { return ''; } })();
+  const K_DOORLINK = 'proofc-doorlink.v1', doorOk = u => /^https:\/\/script\.google(usercontent)?\.com\/[A-Za-z0-9_\/.?=&%-]{10,400}$/.test(String(u || ''));
+  let DOOR_LINK = (() => { try { const v = JSON.parse(localStorage.getItem(K_DOORLINK) || '""'); return doorOk(v) ? v : ''; } catch (e) { return ''; } })();
+  try { const m = /(?:^#|&)door=([^&]+)/.exec(location.hash || ''); if (m) { const u = decodeURIComponent(m[1]); if (doorOk(u)) { DOOR_LINK = u; localStorage.setItem(K_DOORLINK, JSON.stringify(u)); }
+    history.replaceState(null, '', location.pathname + location.search); } } catch (e) {}   // the one-time link: kept on the phone, wiped from the address bar
+  let readSignIn = false, placesFrom = 0;   // 0.78.0: this read was refused the customer tabs (no pass); the places shown are the phone's copy of placesFrom
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
   const TAB_OF = p => 'Layout ' + p, TWEAKS_TAB = 'Tweaks';
@@ -8948,6 +8958,10 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'scan.kind.tag': ['Data tag', 'Scan: what is it'], 'scan.kind.joblink': ['Job Link screen', 'Scan: what is it'], 'scan.kind.other': ['Other', 'Scan: what is it'],
     'scan.kind.wo': ['Work order', '0.74.0 Scan: a work-order screen'], 'scan.kind.daylist': ['Day list', '0.75.0 Scan: a day list / customer list'], 'scan.covered': ['under the status pill: check it', '0.74.0 a value the pill covers'],
     'scan.own': ['our own company: not the customer', '0.74.0'], 'scan.copy': ['Copy the read', '0.74.0 the raw lines'], 'scan.copied': ['The read is copied.', '0.74.0'],
+    'door.label': ['Door link', '0.78.0 Sign in box'], 'door.none': ['not set on this phone', '0.78.0'], 'door.set': ['set: {l}', '0.78.0'], 'door.save': ['Save link', '0.78.0'],
+    'door.bad': ['That is not a door link (it starts with https://script.google.com/).', '0.78.0'], 'door.saved': ['Door link saved on this phone. Reading the sheet...', '0.78.0'],
+    'door.first': ['Paste the door link once on this phone (Tools > Sign in > Door link) to read the sheet.', '0.78.0 first open'],
+    'read.needsign': ['{t}: sign in to read it', '0.78.0'], 'read.signin': ['Sign in to see places (Tools > Sign in). Places shown are this phone\'s copy from {t}.', '0.78.0 (c)'], 'read.signin0': ['Sign in to see places (Tools > Sign in).', '0.78.0 (c)'],
     'follow.staysopen': ['Test mode: this follow-up stays open. Turn test mode off and open it again to settle it.', '0.77.0 S5'], 'follow.test': ['(test call)', '0.77.0 S5: a follow-up made in test mode'],
     'read.cut': ['{t}: only the first 5,000 rows were read (the script\'s cap); rows after that are not on this phone.', '0.77.0 S6'],
     'day.reopen': ['Day list ({n} cards)', '0.77.0 C1 the Scan sheet button that opens the Check screen again'],
@@ -9547,7 +9561,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // 0.22.1 (fix 3): a tab that is not the active one saves nothing.
   const lsSet = (k, v) => {
     if (TAB.passive) return false;
-    try { if (testMode && k === 'proof-containers.call.v1' && v && typeof v === 'object' && !v.__test && Object.keys(v).some(x => x.indexOf('__') !== 0 && String(v[x] == null ? '' : v[x]).trim())) v.__test = true; } catch (e) {}   // 0.77.0 (Task no. 245 S2): ANY change of a call while test mode is on marks it a test call (Fill, a typed box, Use ...), not only the save tick
+    try { if (testMode && k === 'proof-containers.call.v1' && v && typeof v === 'object' && !v.__test && Object.keys(v).some(x => x !== '__test' && (x.indexOf('__') === 0 ? v[x] != null && v[x] !== '' : String(v[x] == null ? '' : v[x]).trim()))) v.__test = true;   /* 0.78.0 (Task no. 247 T1): a change of only the __ parts (__cap, __file, __sys ...) marks it too */ } catch (e) {}   // 0.77.0 (Task no. 245 S2): ANY change of a call while test mode is on marks it a test call (Fill, a typed box, Use ...), not only the save tick
     let json; try { json = JSON.stringify(v); } catch (e) { return false; }
     STORE.mem[k] = json; const ls = storeLsWrite(k, json), lsH = ls ? storeHash(json) : lsNowH(k);
     if (!STORE.booted) { STORE.pending[k] = { json, lsH }; return ls; }
@@ -10290,7 +10304,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (!force && Date.now() - passTry < 600000) return false; passTry = Date.now(); let r = null; passBusy = true; try { paintSignin(); } catch (e) {}
     try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: TOKEN, op: 'session', idToken: gTok.jwt })   /* 0.69.0 (Task no. 228 S3): only Google's token: always a fresh pass */ }).then(x => x.json()), 20000); } catch (e) { r = null; } passBusy = false;
     const a = authGet(); if (r && r.version) try { noteDoor(r.version); } catch (e) {}
-    if (r && r.ok && typeof r.session === 'string' && Number(r.expires) > Date.now()) { a.session = { t: r.session, exp: Number(r.expires) }; a.person = String(r.person || ''); a.role = ROLES[String(r.role || '')] != null ? String(r.role) : ''; a.look = r.look && typeof r.look === 'object' ? r.look : {}; a.last = { at: Date.now(), ok: true }; authSave(a); try { roleApply(); } catch (e) {} return true; }
+    if (r && r.ok && typeof r.session === 'string' && Number(r.expires) > Date.now()) { a.session = { t: r.session, exp: Number(r.expires) }; a.person = String(r.person || ''); a.role = ROLES[String(r.role || '')] != null ? String(r.role) : ''; a.look = r.look && typeof r.look === 'object' ? r.look : {}; a.last = { at: Date.now(), ok: true }; authSave(a); try { roleApply(); } catch (e) {} if (readSignIn) setTimeout(() => { try { load('signin'); } catch (e) {} }, 50); return true; }
     a.last = { at: Date.now(), ok: false, why: !r ? T('auth.nodoor') : r.error === 'unknown op' ? T('auth.olddoor') : String(r.error || 'no pass').slice(0, 120) };
     if (r && r.needSignIn) { a.session = null; a.person = ''; gTok = null; }   // 0.69.0 (Task S4): refused (not on Access, a bad token): nothing of it is kept
     authSave(a); return false; }
@@ -10360,6 +10374,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     el.innerHTML = '<div class="pt-head"><b>' + esc(T('auth.title')) + '</b><button type="button" data-g="close" aria-label="' + esc(T('tpl.close')) + '">×</button></div><div class="ps-who">' + esc(whoLine()) + '</div>' + (signedIn() && lookLine() ? '<div class="ps-look">' + esc(lookLine()) + '</div>' : '') +
       '<div class="ps-dev">' + esc(T('auth.device', { d: DEVICE_LABEL })) + '</div><div class="ps-gmsg"></div><div class="ps-gslot"></div><div class="ps-acts">' +
       (gValid() && !passOk(a) ? '<button type="button" data-g="pass">' + esc(T('auth.askpass')) + '</button>' : '') + (a.who || gValid() ? '<button type="button" data-g="out">' + esc(T('auth.signout')) + '</button>' : '') + '</div>' +
+      '<div class="ps-door"><label>' + esc(T('door.label')) + '</label><span class="ps-doornow">' + esc(DOOR_LINK ? T('door.set', { l: DOOR_LINK.replace(/^https:\/\/script\.google(usercontent)?\.com\//, '').slice(0, 14) + '…' + DOOR_LINK.slice(-10) }) : T('door.none')) + '</span>' +
+      '<input type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec" data-g="doorin"><button type="button" data-g="doorsave">' + esc(T('door.save')) + '</button></div>' +   // 0.78.0 (no. 248 (a))
       '<div class="ps-test"><button type="button" data-g="test" class="' + (testMode ? 'on' : '') + '">' + esc(T(testMode ? 'test.on' : 'test.off')) + '</button><span>' + esc(T('test.what')) + '</span></div>';   // 0.76.0 (no. 238 F4)
     const slot = el.querySelector('.ps-gslot'); if (keep) slot.replaceWith(keep); else slot.outerHTML = '<div class="ps-gbtn"></div>';
     // 0.73.1 (Danny 11:29): signed in = a 'Switch account' button; Google's own button shows after it is tapped (Google's button text cannot be changed)
@@ -10368,14 +10384,18 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   let switchOpen = false;
   document.addEventListener('click', e => { const el = document.getElementById('proof-signin'); if (!el || !el.contains(e.target)) return; const b = e.target.closest('[data-g]'); if (!b) return; e.preventDefault(); e.stopPropagation();
     if (b.dataset.g === 'switch') { switchOpen = true; paintSignin(); return; }   // 0.73.1
-    if (b.dataset.g === 'test') { setTest(!testMode); paintSignin(); return; }   // 0.76.0 (F4)
+    if (b.dataset.g === 'test') { setTest(!testMode); paintSignin(); return; }
+    if (b.dataset.g === 'doorsave') { const inp = document.querySelector('#proof-signin [data-g="doorin"]'), u = String(inp && inp.value || '').trim();   // 0.78.0: the door link, kept on this phone
+      if (!doorOk(u)) { say(T('door.bad'), 'warn', 8000); return; } DOOR_LINK = u; try { localStorage.setItem(K_DOORLINK, JSON.stringify(u)); } catch (e) {} say(T('door.saved'), 'done', 6000); paintSignin(); try { load('reload'); } catch (e) {} return; }   // 0.76.0 (F4)
     if (b.dataset.g === 'close') { switchOpen = false; closeSignin(); } else if (b.dataset.g === 'out') { gSignOut(); try { roleApply(); } catch (x) {} paintSignin(); paintNotes(); say(T('auth.signedout'), 'done', 4000); }
     else if (b.dataset.g === 'pass') { say(T('auth.asking'), 'info', 6000); getPass(true).then(() => { paintSignin(); paintNotes(); }); } }, true);
   window.EngineActions['google-signin'] = () => openSignin();
   // 0.77.0 (no. 246 S2): a tap outside the Sign in box / the Templates screen closes it (Panels 'Close on outside tap', yes by default); the tap
   // itself still works (Find, Entry ... open at once); never on the message line, the test strip, a question or a card
   document.addEventListener('pointerdown', e => { const t = e.target; if (!t || !t.closest || t.closest('#proof-msg, #proof-testbar, #proof-ask, #proof-diff, #proof-pdim')) return;
-    [['sign in', 'proof-signin', () => closeSignin()], ['templates', 'proof-tpl', () => closeTpl()]].forEach(([k, id, close]) => { const o = document.getElementById(id); if (o && !o.contains(t) && pOut(k)) close(); }); }, true);
+    [['sign in', 'proof-signin', () => closeSignin()], ['templates', 'proof-tpl', () => closeTpl()]].forEach(([k, id, close]) => { const o = document.getElementById(id), a = document.activeElement;
+      if (o && a && o.contains(a) && /^(INPUT|TEXTAREA)$/.test(a.tagName)) { try { a.blur(); } catch (x) {} return; }   // 0.78.0 (Task no. 247 T4): typing in the box: the outside tap only closes the keyboard
+      if (o && !o.contains(t) && pOut(k)) close(); }); }, true);
   // ---------- 0.76.0 (Prompts no. 238 F4): TEST MODE (per phone, Tools > Sign in > Test mode). Scan, review, Fill, the match, Find and the
   // Report work; NOTHING of a call touched in test mode goes to the sheet (never queued, even after test mode is off; New starts clean);
   // Add place / new site / edit site are refused. An amber strip at the very top says so (tap = turn it off). Already queued rows still send.
@@ -11387,7 +11407,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (!r || !r.ok) { bad = r && r.error === 'unknown op' ? T('day.olddoor') : T('day.notadded', { why: (r && r.error) || T('scan.noanswer') }); break; }
       (r.results || []).forEach(x => { const c = part[x.i]; if (!c) return; c.st = x.status === 'added' ? 'added' : x.status === 'already' ? 'already' : 'refused'; c.note = x.note || x.error || ''; if (x.note) notes++; if (c.st === 'added') n++; }); }
     dayBusy = false; paintCheck(); if (bad) say(bad, 'warn', 10000); else say(T('day.added', { n }) + (notes ? ' ' + T('day.nobld', { n: notes }) : ''), 'done', 6000); if (n) { try { load('places'); } catch (e) {} } }
-  window.__proofDay = { state: () => DAY, open: () => openCheck(), go: v => goView(v), parse: t => parseDay(t), grid: (g, e) => gridTable(g, e), city: a => woCity(a), phone10: v => phone10(v) };   // 0.76.1: + test hooks
+  window.__proofDay = { state: () => DAY, open: () => openCheck(), go: v => goView(v), doorMiss: (d, t) => doorMiss(d, t), touch: (k, v) => { call[k] = v; lsSet(K.call, call); return JSON.parse(JSON.stringify(call)); }, parse: t => parseDay(t), grid: (g, e) => gridTable(g, e), city: a => woCity(a), phone10: v => phone10(v) };   // 0.76.1: + test hooks
   function scanUndo() { const u = scanS && scanS.undo; if (!u || u.until < Date.now() || u.callRef !== call) return; const cur = scanCur();
     if (u.sys !== cur) { say(T('use.switch', { sys: (call.__sys && call.__sys.labels && call.__sys.labels[u.sys]) || u.sys }), 'warn', 5000); return; }
     Object.keys(u.call).forEach(id => { const v = u.call[id]; if (v == null || v === '') delete call[id]; else call[id] = v; try { refreshDiff(id); } catch (e) {} });
@@ -12597,10 +12617,14 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const onFile = Promise.all([gviz('Places').catch(() => null), gviz('Place rules').catch(() => null), gviz('Equipment').catch(() => null)]);   // C7a (a missing tab = null); 0.26.0 (R12): started together with the layout tabs below
     try { [st, it, fl, ps, si, ct, cm, sg, [pl, pr, eq]] = await Promise.all([gviz('Structure'), gviz('Items'), gviz('Fields'), gviz('Profile sizes'), gviz('Sites').catch(() => null), gviz('Call types').catch(() => null), gviz('Comments', 0, true).catch(() => null), gviz('Settings').catch(() => null), onFile.catch(() => [null, null, null])]); }   // Settings: 0.22.3
     catch (e) { return { failed: true, why: e.message }; }
-    const sitesRows = si && hasCols(si, ['Site Id']) ? si.rows : null;   // C1a
+    let sitesRows = si && hasCols(si, ['Site Id']) ? si.rows : null;   // C1a
     const ctRows = ct && hasCols(ct, ['Call type']) ? ct.rows : null;   // C1b
     const sgRows = sg && hasCols(sg, ['Setting', 'Value']) ? sg.rows : null;   // 0.22.3
-    const plRows = pl && hasCols(pl, ['Place Id', 'Level']) ? pl.rows : null, prRows = pr && hasCols(pr, ['Rule Id', 'Kind']) ? pr.rows : null, eqRows = eq && hasCols(eq, ['Piece Id', 'Place Id']) ? eq.rows : null;   // C7a
+    let plRows = pl && hasCols(pl, ['Place Id', 'Level']) ? pl.rows : null, prRows = pr && hasCols(pr, ['Rule Id', 'Kind']) ? pr.rows : null, eqRows = eq && hasCols(eq, ['Piece Id', 'Place Id']) ? eq.rows : null;   // C7a
+    // 0.78.0 (Prompts no. 248 (c)): no pass = the door refused the customer tabs: keep the phone's LAST READ copy (dated) so Find is never empty
+    let plAt = Date.now(); placesFrom = 0;
+    if (readSignIn) { const c0 = lsGet(K.bundle, null) || {}; if (!plRows && Array.isArray(c0.places)) { plRows = c0.places; prRows = Array.isArray(c0.rules) ? c0.rules : null; eqRows = Array.isArray(c0.equip) ? c0.equip : null; plAt = Number(c0.placesAt || c0.at) || 0; placesFrom = plAt || 1; }
+      if (!sitesRows && Array.isArray(c0.sites)) sitesRows = c0.sites; }
     const hasS = st.labels.indexOf('Line name') >= 0, hasI = it.labels.indexOf('Id') >= 0 && it.labels.indexOf('Line') >= 0;
     HIDDEN = { fixed: 0, lost: 0 };   // 0.22.4: read the cells Google sent empty (text in a column of numbers) before anything uses them
     if (hasS && hasI) await hiddenCheck([['Structure', st], ['Items', it], ['Fields', fl.labels.indexOf('Field Id') >= 0 ? fl : null], ['Profile sizes', hasCols(ps, ['Profile', 'Target']) ? ps : null], ['Sites', sitesRows ? si : null], ['Call types', ctRows ? ct : null], ['Settings', sgRows ? sg : null], ['Places', plRows ? pl : null], ['Place rules', prRows ? pr : null], ['Equipment', eqRows ? eq : null]], notes);
@@ -12622,11 +12646,11 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const knownS = STRUCTURE_COLS.concat(['Templates', 'Who can see']), knownI = ['Id', 'Line', 'Cell'].concat(ITEM_B1_COLS, ['Input style', 'Wheel', 'Templates', 'Who can see'], COLS.slice(6), Object.keys(COLPROP), ['Icon', 'Press style', 'Min size', 'Max size']);   // no Weight: widths live on Structure
     const unknown = st.labels.filter(l => l && knownS.indexOf(l) < 0).map(l => 'Structure: ' + l).concat(items.labels.filter(l => l && knownI.indexOf(l) < 0).map(l => itemsTab + ': ' + l),
       hasF ? fl.labels.filter(l => l && FIELDS_COLS.indexOf(l) < 0).map(l => 'Fields: ' + l) : [], hasF && hasP ? ps.labels.filter(l => l && SIZES_COLS.indexOf(l) < 0).map(l => 'Profile sizes: ' + l) : []);
-    if (sitesRows) unknown.push(...si.labels.filter(l => l && SITES_COLS.indexOf(l) < 0).map(l => 'Sites: ' + l));
+    if (sitesRows && si) unknown.push(...si.labels.filter(l => l && SITES_COLS.indexOf(l) < 0).map(l => 'Sites: ' + l));
     if (ctRows) unknown.push(...ct.labels.filter(l => l && CT_COLS.indexOf(l) < 0).map(l => 'Call types: ' + l));
-    if (plRows) unknown.push(...pl.labels.filter(l => l && PLACES_COLS.indexOf(l) < 0).map(l => 'Places: ' + l));   // C7a
-    if (prRows) unknown.push(...pr.labels.filter(l => l && RULES_COLS.indexOf(l) < 0).map(l => 'Place rules: ' + l));
-    if (eqRows) unknown.push(...eq.labels.filter(l => l && EQUIP_COLS.indexOf(l) < 0).map(l => 'Equipment: ' + l));
+    if (plRows && pl) unknown.push(...pl.labels.filter(l => l && PLACES_COLS.indexOf(l) < 0).map(l => 'Places: ' + l));   // C7a
+    if (prRows && pr) unknown.push(...pr.labels.filter(l => l && RULES_COLS.indexOf(l) < 0).map(l => 'Place rules: ' + l));
+    if (eqRows && eq) unknown.push(...eq.labels.filter(l => l && EQUIP_COLS.indexOf(l) < 0).map(l => 'Equipment: ' + l));
     if (unknown.length) notes.push('Column(s) this page does not know: ' + unknown.join(', ') + '. This page may be out of date: tap Reload, or refresh the browser.');
     rows._sites = sitesRows ? parseSites(sitesRows, notes) : null;   // 0.13.1 (R10): travels with this copy
     rows._ctypes = ctRows ? parseCallTypes(ctRows, notes) : null;   // C1b: the same
@@ -12634,7 +12658,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     rows._places = plRows ? parsePlaces(plRows, prRows, eqRows, notes) : null;   // C7a: travels with this copy (offline after one load)
     const cmTab = cm && fl && cm.grid && cm.grid.some(r => r.some(l => l && fl.rows.some(x => cmNf(g2(x, 'Name')) === cmNf(l)))) ? { grid: cm.grid } : null;   // C3b / C3c (a wrong-tab answer matches no Field Name)
     rows._comments = cmTab ? parseComments(cmTab, fl.rows, notes) : null;
-    lsSet(K.bundle, { at: Date.now(), structure: st.rows, items: items.rows, itemsTab, fields: opt.fields, sizes: opt.sizes, sites: sitesRows, ctypes: ctRows, comments: cmTab, settings: sgRows, places: plRows, rules: prRows, equip: eqRows, icons: icRows, labels: lbRows, theme: thRows, colors: coRows, panels: pnRows, templates: tpTab, aliases: alRows });
+    lsSet(K.bundle, { at: Date.now(), structure: st.rows, items: items.rows, itemsTab, fields: opt.fields, sizes: opt.sizes, sites: sitesRows, ctypes: ctRows, comments: cmTab, settings: sgRows, places: plRows, placesAt: plAt, rules: prRows, equip: eqRows, icons: icRows, labels: lbRows, theme: thRows, colors: coRows, panels: pnRows, templates: tpTab, aliases: alRows });
     return { rows, source: 'bundle', sourceText: bundleText(opt, itemsTab, 'Layout read from ') };
   }
   function bundleText(opt, itemsTab, lead) {
@@ -12871,13 +12895,13 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   let readVia = (() => { try { const v = localStorage.getItem(K_READVIA); return READ_WAYS.indexOf(v) >= 0 ? v : 'fetch'; } catch (e) { return 'fetch'; } })(), readErrs = [];
   window.__proofReadVia = () => readVia; window.__proofReadErrs = () => readErrs.slice();
   const readWhy = () => readErrs.slice(-3).join('; ');
-  function gvizCall(tab, extra, timeoutMs) { const ways = [readVia].concat(READ_WAYS.filter(w => w !== readVia));
+  function gvizCall(tab, extra, timeoutMs) { const ways = SHEET_ID ? [readVia].concat(READ_WAYS.filter(w => w !== readVia)) : ['door'];   /* 0.78.0: the hosted page: the door only */
     let i = 0; const errs = [];
     const next = () => { const w = ways[i++]; if (!w) { readErrs = readErrs.concat(errs).slice(-12); return Promise.reject(new Error(errs.join('; ') || 'could not load')); }
       if (w === 'door' && !scriptUrl()) return next();
       const p = w === 'gviz' ? gvizJsonp(tab, extra, timeoutMs) : w === 'fetch' ? gvizFetch(tab, extra, timeoutMs) : doorTab(tab, extra);
       return p.then(t => { if (readVia !== w) { readVia = w; try { localStorage.setItem(K_READVIA, w); } catch (e) {} } if (errs.length) lastAction = T('read.' + w, { why: errs.join('; ') }); return t; },
-        e => { if (e && e.missing) throw e;   /* 0.76.1 (R9): a missing optional tab never flips the way nor counts as an error */ errs.push(w + ': ' + String((e && e.message) || e).slice(0, 120)); if (typeof navigator !== 'undefined' && navigator.onLine === false) { readErrs = readErrs.concat(errs).slice(-12); throw new Error('no signal'); } return next(); }); };
+        e => { if (e && (e.missing || e.signin)) throw e;   /* 0.76.1 (R9): a missing optional tab never flips the way nor counts as an error */ errs.push(w + ': ' + String((e && e.message) || e).slice(0, 120)); if (typeof navigator !== 'undefined' && navigator.onLine === false) { readErrs = readErrs.concat(errs).slice(-12); throw new Error('no signal'); } return next(); }); };
     return next(); }
   const gvizUrl = (tab, extra, out) => 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?' + extra + '&sheet=' + encodeURIComponent(tab) + '&tqx=' + out + '&t=' + Date.now();
   function gvizFetch(tab, extra, timeoutMs) {   // no cookies: Google answers as to anyone with the link
@@ -12888,13 +12912,15 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   let doorQ = null;
   function doorTab(tab, extra) { const url = scriptUrl(); if (!url) return Promise.reject(new Error('no script address'));
     if (!doorQ) { const q = doorQ = { tabs: {}, p: null }; q.p = new Promise(r => setTimeout(r, 40)).then(() => { doorQ = null;
-      return withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: TOKEN, op: 'readTabs', tabs: Object.keys(q.tabs) }) }).then(x => x.json()), 25000); }); }
+      return withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign(authB(), { op: 'readTabs', tabs: Object.keys(q.tabs) })) }).then(x => x.json()), 25000); }); }   /* 0.78.0: with the pass (customer tabs) */
     const q = doorQ; q.tabs[tab] = 1;
-    return q.p.then(d => { if (d && d.version) try { noteDoor(d.version); } catch (e) {} if (d && d.error === 'unknown op') throw new Error('the script is older than test-door-21');
+    return q.p.then(d => { if (d && d.version) try { noteDoor(d.version); } catch (e) {} if (d && d.ok && !DOOR_LINK && doorOk(url)) { DOOR_LINK = url; try { localStorage.setItem(K_DOORLINK, JSON.stringify(url)); } catch (e) {} }   /* 0.78.0: a phone that already knew the door keeps it */ if (d && d.error === 'unknown op') throw new Error('the script is older than test-door-21');
       // 0.77.0 (Task no. 245 S6): 'too big' is an error (the next way is tried), only a tab the door says is MISSING is missing; a cut tab says so
+      if (d && d.ok && (d.refused || []).some(x => String(x) === tab + ' (sign in)')) { readSignIn = true; const e = new Error(T('read.needsign', { t: tab })); e.signin = true; throw e; }   // 0.78.0: a customer tab needs a sign-in
       const g = d && d.ok && d.tabs && d.tabs[tab]; if (!Array.isArray(g)) { const big = d && (d.refused || []).some(x => String(x) === tab + ' (too big)'); const e = new Error(big ? tab + ' is too big for the script read' : (d && d.error) || 'no such tab');
-        if (d && d.ok && !big && (!d.missing || d.missing.indexOf(tab) >= 0)) e.missing = true; throw e; }
+        if (doorMiss(d, tab)) e.missing = true; throw e; }   // 0.78.0 (Task no. 247 T5): a refused tab is never 'missing'
       if (d.cut && d.cut.indexOf(tab) >= 0) readCut[tab] = 1; return gridTable(g, extra); }); }
+  const doorMiss = (d, tab) => !!(d && d.ok && !(d.refused || []).some(x => String(x) === tab + ' (too big)') && (d.missing ? d.missing.indexOf(tab) >= 0 : (d.refused || []).indexOf(tab) < 0));
   let readCut = {};   // 0.77.0 (S6): the tabs the door cut at its row cap on this read (said in the footer)   // 0.76.1 (R9): a tab the sheet does not have is MISSING, not a broken way
   const colId = i => { let s = '', n = i + 1; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };   // 0.76.1 (R9): AA, AB ... past Z
   function gridTable(g, extra) {   // a tab as display text -> Google's table shape for this read (headers=N, range=A:B)
@@ -13162,7 +13188,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   }
   let readTries = 0;   // 0.69.0 (CARRY 66 (5)): a read that failed while the phone is online is tried again by itself (4 s, then 15 s)
   async function load(reason) {
-    if (!isTyping()) { readErrs = []; readCut = {}; if (reason === 'reload' && readVia !== 'fetch') readVia = 'fetch'; }   // 0.76.1 (R9): a fresh load starts with no old errors; a Reload tries the cookie-free read first again
+    if (!isTyping()) { readErrs = []; readCut = {}; readSignIn = false; if (reason === 'reload' && readVia !== 'fetch') readVia = 'fetch'; }   // 0.76.1 (R9): a fresh load starts with no old errors; a Reload tries the cookie-free read first again
     if (isTyping()) {   // never redraw while a box has focus (the keyboard would close): do it once the box is left
       if (!waitingForBlur) { waitingForBlur = () => { document.removeEventListener('focusout', waitingForBlur); waitingForBlur = null; setTimeout(() => load(reason), 0); }; document.addEventListener('focusout', waitingForBlur); }
       return;
@@ -13177,8 +13203,12 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (!build(L.rows).state.rows.length) { n.push('The layout had no usable rows.'); notes = n; paintNotes(); return; }
     const T = await readTweaks(L.profile, n);
     if (isTyping()) { setTimeout(() => load(reason), 0); return; }   // the person started typing while we were reading: wait
-    show(L, T, n, reason, wanted);
+    show(L, T, n, reason, wanted); afterRead(reason);
   }
+  // 0.78.0 (Prompts no. 248 (c)): no pass = the layout is read but the customer tabs are not: say so once; the places are this phone's copy
+  let signSaid = 0;
+  function afterRead(reason) { if (!readSignIn) return; if (Date.now() - signSaid < 60000 && reason !== 'reload') return; signSaid = Date.now();
+    say(placesFrom > 1 ? T('read.signin', { t: hhmm(new Date(placesFrom)) }) : T('read.signin0'), 'warn', 9000); }
   function reload() {
     const lost = changedFrom(applied).length;
     return load('reload').then(() => { lastShort = (info.offline ? (/^offline/.test(offWhy()) ? 'Offline: showing the saved layout' : 'Sheet not read (' + offWhy() + '): showing the saved layout') : 'Reloaded ' + hhmm()) + (lost ? ' · ' + lost + ' unsaved dropped' : ''); /* round A.2: offline = the saved layout */ if (lost) { lastAction += ' ' + lost + ' unsaved inspector change(s) dropped.'; paintNotes(); } });
@@ -14320,7 +14350,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const hms = d => [d.getHours(), d.getMinutes(), d.getSeconds()].map(x => String(x).padStart(2, '0')).join(':');
   let saveSt = { st: '', why: '', at: '', missing: [] }, sending = false;
-  const scriptUrl = () => String(SETTINGS['script url'] || '').trim() || endpoint || '';
+  const scriptUrl = () => DOOR_LINK || String(SETTINGS['script url'] || '').trim() || endpoint || '';   // 0.78.0: the phone's door link first
   const savingOn = () => (FCTL || []).some(F => F.visitsCol);   // a sheet with Visits columns (0.24.0 on); an older sheet never saves visits
   const callHasContent = () => Object.keys(call).some(k => k.indexOf('__') !== 0 && String(call[k] == null ? '' : call[k]).trim() && !untouchedDefault(k));
   const outbox = () => { const o = lsGet(K_OUTBOX, []); return Array.isArray(o) ? o : []; };
@@ -14372,7 +14402,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (testMode && !call.__test) { call.__test = true; lsSet(K.call, call); }   // 0.76.0 (F4): a call touched in test mode is never saved
     // 0.76.2 (no. 242 P1): the phone's Follow-ups list first (nothing is sent), so a TEST call's settled follow-up leaves it in test mode too;
     // 0.77.0 (Task no. 245 S5): a REAL follow-up reopened in test mode stays in the list (its answer can never reach the sheet from a test call)
-    try { if (call.__visit) { if (call.__test && call.__followReal) { if (!call.__followSaid) { call.__followSaid = 1; say(T('follow.staysopen'), 'warn', 9000); } } else syncFollow(); } } catch (e) {}
+    // 0.78.0 (Task no. 247 T2): a test call never settles a follow-up (a real one opened before test mode too): the list is left alone
+    try { if (call.__visit) { if (call.__test) { if (!call.__followSaid && (call.__followReal || followList().some(x => x.vid === (call.__visit && call.__visit.id)))) { call.__followSaid = 1; say(T('follow.staysopen'), 'warn', 9000); } } else syncFollow(); } } catch (e) {}
     if (call.__test) { saveSt = { st: 'test', why: '', at: '', missing: [] }; paintChip(); return; }   // 0.29.0 (C7c-3)
     if (!scriptUrl()) { saveSt = { st: 'off', why: '', at: '', missing: [] }; paintChip(); return; }
     const last = lsGet(K_SAVED, {}) || {}; let ob = null;
@@ -14931,7 +14962,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       (info.offline ? ' · sheet not read (' + offWhy() + ') ' + hhmm(info.readAt) : ' · read ' + (info.readAt ? hhmm(info.readAt) : '-')) + ' · ' + info.rows + ' rows, ' + (info.refused + (notes || []).filter(x => /^(Sites|Call types|Comments) row \d+ refused/.test(String(x && x._note || x))).length) + ' refused' + (hf ? ' · ' + hf + ' text cell' + (hf > 1 ? 's' : '') + ' read' : '') + ' · ' + info.tweaks + ' tweaks applied' + (info.pending ? ' (not saved yet)' : '') + (usesB2 ? ' · view ' + viewWord() + ', template ' + (callView.tpl || 'none') + (callView.callType ? ', call type ' + callView.callType : '') : '');   // C1b: the call type
     const unsaved = info.readAt ? changedFrom(applied).length : 0;
     const lost = info.readAt && structChanged();
-    n.innerHTML = '<b>' + esc(head) + '</b>' + (unsaved ? '<br><span class="proof-last">' + unsaved + ' change(s) not saved yet.</span> <button type="button" id="proof-save-now">Save tweaks</button>' : '') + (lost ? '<br><span class="proof-warn">' + esc(NOT_KEPT) + '</span>' : '') + (info.sourceText ? '<br>' + esc(info.sourceText) : '') + (Object.keys(readCut).length ? '<br><span class="proof-warn">' + esc(Object.keys(readCut).map(t => T('read.cut', { t })).join(' ')) + '</span>' : '') + (lastAction ? '<br><span class="proof-last">' + esc(lastAction) + '</span>' : '') + (visitNote() ? '<br><span class="proof-warn">' + esc(visitNote()) + '</span>' : '') + notes.map(x => '<br>' + esc(x)).join('');
+    n.innerHTML = '<b>' + esc(head) + '</b>' + (unsaved ? '<br><span class="proof-last">' + unsaved + ' change(s) not saved yet.</span> <button type="button" id="proof-save-now">Save tweaks</button>' : '') + (lost ? '<br><span class="proof-warn">' + esc(NOT_KEPT) + '</span>' : '') + (info.sourceText ? '<br>' + esc(info.sourceText) : '') + (readSignIn ? '<br><span class="proof-warn">' + esc(placesFrom > 1 ? T('read.signin', { t: hhmm(new Date(placesFrom)) }) : T('read.signin0')) + '</span>' : '') + (Object.keys(readCut).length ? '<br><span class="proof-warn">' + esc(Object.keys(readCut).map(t => T('read.cut', { t })).join(' ')) + '</span>' : '') + (lastAction ? '<br><span class="proof-last">' + esc(lastAction) + '</span>' : '') + (visitNote() ? '<br><span class="proof-warn">' + esc(visitNote()) + '</span>' : '') + notes.map(x => '<br>' + esc(x)).join('');
     footRoom(n);
   }
 
@@ -14953,7 +14984,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       // 0.20.0: the store has started (IndexedDB or localStorage only): read what was kept, then draw
       try { DEVICE = deviceName(); call = lsGet(K.call, {}) || {}; endpoint = lsGet(K.endpoint, '') || ''; callView = Object.assign(VIEW_DEFAULT(), lsGet(K_VIEW, {}) || {});
         if (!/^(all|template|values)$/.test(callView.view)) callView.view = 'template'; if (!callView.revealed || typeof callView.revealed !== 'object') callView.revealed = {}; } catch (e) {}
-      try { testMode = lsGet(K_TEST, false) === true; setTimeout(paintTest, 0); } catch (e) {}   // 0.76.0 (F4): the phone's own switch, after the store has started
+      try { testMode = lsGet(K_TEST, false) === true; setTimeout(paintTest, 0); } catch (e) {}
+      try { if (!SHEET_ID && !scriptUrl()) setTimeout(() => { if (scriptUrl()) return; say(T('door.first'), 'warn', 15000); try { openSignin(); } catch (e) {} }, 900); } catch (e) {}   // 0.78.0: a new phone: the door link first   // 0.76.0 (F4): the phone's own switch, after the store has started
       try { if (window.innerWidth < 700) lastOpenInspectorState = 'compact'; if (inspectorWindowState !== 'closed') closeInspectorWindow(); } catch (e) {}   // the page opens in Live with the inspector shut
       try { if (!isLiveInteraction) toggleInteractionState(); } catch (e) {}
       badge(); paintLine(); watchPlain();
