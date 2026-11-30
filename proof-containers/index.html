@@ -1043,6 +1043,7 @@ body.proof-autofill-mode > *:not(#proof-autofill){display:none !important}
 #proof-msg{position:fixed;left:6px;right:6px;top:calc(env(safe-area-inset-top,0px) + 2px);z-index:2147483647;box-sizing:content-box;font:600 12px/16px system-ui,sans-serif;min-height:16px;max-height:calc(var(--ml,2) * 16px);padding:2px 8px;border-radius:6px;background:rgba(15,23,42,.94);border:1px solid #334155;color:#cbd5e1;white-space:normal;overflow:hidden;overflow-wrap:anywhere;cursor:pointer;-webkit-user-select:none;user-select:none}
 #viewport-canvas-frame .grid-split-partition.proof-nosee{visibility:hidden !important;pointer-events:none !important}#viewport-canvas-frame .grid-row-band.proof-nosee-band{display:none !important}   /* 0.72.0: Who can see */
 .proof-logo-text{font:800 13px/1.1 system-ui,sans-serif;color:#5eead4;letter-spacing:.04em;white-space:nowrap}#proof-signin .ps-look{margin:4px 0 6px;font:13px system-ui,sans-serif;color:#fbbf24}
+.proof-hit .proof-testtag{display:inline-block;margin:0 6px 2px 0;padding:1px 6px;border-radius:6px;background:#f59e0b;color:#111827;font:700 11px system-ui,sans-serif;vertical-align:middle}
 #proof-signin .ps-rolebad{margin:4px 0 6px;font:600 14px system-ui,sans-serif;color:#fda4af}   /* 0.73.0 */
 #proof-signin .ps-gbtn.ps-hide{display:none}#proof-signin .ps-door{margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,.3);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px}#proof-signin .ps-door label{font-weight:700}#proof-signin .ps-door input{flex:1 1 220px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid #475569;background:#0b1220;color:#e2e8f0;font:14px system-ui,sans-serif}#proof-signin .ps-door button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #64748b;background:transparent;color:inherit;font-weight:700}   /* 0.78.0 */
 #proof-signin .ps-test{margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,.3);display:flex;gap:10px;align-items:center;font-size:12px;opacity:.95}#proof-signin .ps-test button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #f59e0b;background:transparent;color:inherit;font-weight:700;flex:none}#proof-signin .ps-test button.on{background:#f59e0b;color:#1c1203}#proof-testbar{position:fixed;top:var(--pline,0px);right:6px;z-index:2147483646;height:22px;box-sizing:border-box;padding:0 10px;border-radius:0 0 8px 8px;background:#f59e0b;color:#1c1203;font:700 11px/22px system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;pointer-events:auto}   /* 0.77.0 (S8): one declaration each */
@@ -4179,7 +4180,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.80.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.81.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4189,7 +4190,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.80.0', stamp: '2026-11-30 06:25:35', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.81.0', stamp: '2026-11-30 09:36:41', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8866,7 +8867,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.80.0';
+  const PROOF_VERSION = '0.81.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -8971,6 +8972,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'door.ask': ['This link has a NEW door link (...{n}). This phone uses ...{o}. Use the new door link?', '0.79.0 P4'], 'door.use': ['Use', '0.79.0'], 'door.keep': ['Keep', '0.79.0'],
     'door.kept': ['Kept this phone\'s door link (...{o}).', '0.79.0'], 'read.big': ['{t} not read (too big for the script): Find may be incomplete; the phone\'s copy is used.', '0.79.0 P5'],
     'read.fail': ['{t} not read ({w}): Find may be incomplete; the phone\'s copy is used.', '0.79.0 P5'], 'find.incomplete': ['The place list may be incomplete (see the footer).', '0.79.0 P5'],
+    'find.noplaces': ['No places on this sheet yet: Tools > Day list > Add all, or New customer.', '0.81.0 (no. 258)'], 'place.test': ['TEST place (fake, for troubleshooting): calls here are saved with Test = yes.', '0.81.0'],
     'hist.signin': ['Sign in to see past visits on the sheet (Tools > Sign in).', '0.79.0 P1'],
     'door.bad': ['That is not a door link (it starts with https://script.google.com/).', '0.78.0'], 'door.saved': ['Door link saved on this phone. Reading the sheet...', '0.78.0'], 'door.savedout': ['New door link saved. Signed out: sign in again for this door.', '0.80.0 (Task no. 251 Q1)'],
     'role.bad': ['Role not understood: {r} (treated as viewer). Fix the Role on the Access tab.', '0.80.0 (Task no. 251 Q3)'], 'role.badfoot': ['role not understood: {r}', '0.80.0 footer'],
@@ -10759,6 +10761,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const out = [], walk = (id, d) => { if (!id || out.indexOf(id) >= 0 || d > 4) return; out.push(id); ((ONFILE && ONFILE.list) || []).forEach(o => { if (o.parent === id) walk(o.id, d + 1); }); };
     walk(P && P.id, 0); return out;
   }
+  const isTestP = P => !!P && /^yes$/i.test(String(((P && P.cols) || {})['Test'] || '').trim());   // 0.81.0 (no. 258): a TEST place (Places 'Test' = yes)
+  const isTestPid = pid => { try { return isTestP(placeById(pid)); } catch (e) { return false; } };
   const placeTitle = P => { const c = (P && P.cols) || {}; return c['Name'] || c['Customer'] || c['Unit label'] || c['Address'] || (P && P.id) || ''; };
   function saveBeforeHist() { if (histQuiet()) return; let ch = false; if (holdBox) { ch = call[holdBox.key] !== holdBox.val; holdBox = null; try { blurNow(); } catch (e) {} } if (pendLeft) { pendLeft = false; ch = true; } if (ch) try { saveCall('left box'); } catch (e) {} }   // 0.52.0 (PART B (1)): also a box left a moment ago (its 'left box' save still waiting)   // 0.49.0 (no. 195, R1 (1)): the Entry edit is saved BEFORE History shows (History itself never saves)
   function openHistory(places, title, sys) {
@@ -11609,7 +11613,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function histQuiet() { return !!((histView && currentView === histView) || (findHist && (currentView === 'find' || (condoView && currentView === condoView)))); }   // 0.47.0 (PART A)
   const callPid = () => (call.__file && call.__file.place) || call.__placeId || '';
   function callTitle() { const pid = callPid(), P = pid && placeById(pid), nm = String(call['f:customer'] || '').trim() || (P ? placeTitle(P) : pid);   // R6: the customer Field Id
-    const u = P && (P.level === 'unit' || P.level === 'special') ? String(P.cols['Unit label'] || '').trim() : ''; return nm + (u && nm.indexOf(u) < 0 ? ' · #' + u : ''); }
+    const u = P && (P.level === 'unit' || P.level === 'special') ? String(P.cols['Unit label'] || '').trim() : ''; return (isTestP(P) && !/^TEST\b/.test(nm) ? 'TEST · ' : '') + nm + (u && nm.indexOf(u) < 0 ? ' · #' + u : ''); }
+  window.__proofCallTitle = () => callTitle();   // 0.81.0: for the tests
   function startFindHist() { saveBeforeHist(); findHist = true; try { clearFind(); } catch (e) {} goView('find'); paintFindMode(); }
   function leaveFindHist() { if (!findHist) return; findHist = false; paintFindMode(); }
   window.EngineActions['open-history'] = () => {
@@ -11928,7 +11933,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     try { const f = await here('silent'); silentBusy = false; if (((call.__file && call.__file.place) || call.__placeId) !== pid) return; keepLoc(Object.assign(f, { place: pid }), 'silent'); saveCall('location'); } catch (e) { silentBusy = false; }
   }
   const hasNewCustomer = () => { let y = false; eachCell(engineState, p => { if (p.clickAction === 'start-new-customer') y = true; }); return y; };
-  function resultsHtml() { return (custGap() && matches() ? '<div class="proof-count proof-warn">' + esc(T('find.incomplete')) + '</div>' : '') + (findHist ? '<div class="proof-fh-bar"><b>' + esc(T('findhist.bar')) + '</b> <span>' + esc(T('findhist.hint')) + '</span> <button type="button" data-fhcancel="1">' + esc(T('findhist.cancel')) + '</button></div>' : '') + resultsHtml0(); }   // 0.45.0 (PART 3)
+  function resultsHtml() { return (info.readAt && ONFILE && Array.isArray(ONFILE.list) && !ONFILE.list.length && !signNote() ? '<div class="proof-count">' + esc(T('find.noplaces')) + '</div>' : '') + (custGap() && matches() ? '<div class="proof-count proof-warn">' + esc(T('find.incomplete')) + '</div>' : '') + (findHist ? '<div class="proof-fh-bar"><b>' + esc(T('findhist.bar')) + '</b> <span>' + esc(T('findhist.hint')) + '</span> <button type="button" data-fhcancel="1">' + esc(T('findhist.cancel')) + '</button></div>' : '') + resultsHtml0(); }   // 0.45.0 (PART 3)
   function resultsHtml0() {
     const all = matches();
     if (!all) return '<div class="proof-count proof-hint">' + esc(T('find.type')) + '</div>';
@@ -11936,7 +11941,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (!all.length) return '<div class="proof-empty">' + esc(T(hasNewCustomer() ? 'find.none.new' : 'find.none')) + '</div>';
     const m = all.slice(0, LIST_MAX);
     const count = esc((nearMe && !typed().some(Boolean) ? T('find.near') + ' ' : '') + (all.length > LIST_MAX ? T('find.more', { max: LIST_MAX, n: all.length }) : all.length === 1 ? T('find.one') : T('find.many', { n: all.length })));
-    return '<div class="proof-count">' + count + '</div><div class="proof-list">' + m.map(x => '<button type="button" class="proof-hit" data-i="' + x.i + '">' + (histView && x.h.place && x.h.place.id && !/^NU-/.test(x.h.place.id) ? '<span class="proof-hist-b" role="button" data-hp="' + x.i + '">' + esc(T('find.histpill')) + '</span>' : '') + '<em class="proof-why">' + esc(T('find.matched')) + ' ' + x.why.map(w => PART_WORD[w]).join(', ') + (x.likely ? ' ' + esc(T('find.likely')) : '') + '</em><b>' + esc(cardMain(x.h)) + '</b>' + (x.h.onPhone ? ' <i>' + esc(T('find.onphone')) + '</i>' : '') +
+    return '<div class="proof-count">' + count + '</div><div class="proof-list">' + m.map(x => '<button type="button" class="proof-hit" data-i="' + x.i + '">' + (histView && x.h.place && x.h.place.id && !/^NU-/.test(x.h.place.id) ? '<span class="proof-hist-b" role="button" data-hp="' + x.i + '">' + esc(T('find.histpill')) + '</span>' : '') + (isTestP(x.h.place) ? '<span class="proof-testtag">TEST</span>' : '') + '<em class="proof-why">' + esc(T('find.matched')) + ' ' + x.why.map(w => PART_WORD[w]).join(', ') + (x.likely ? ' ' + esc(T('find.likely')) : '') + '</em><b>' + esc(cardMain(x.h)) + '</b>' + (x.h.onPhone ? ' <i>' + esc(T('find.onphone')) + '</i>' : '') +
       cardLines(x.h) + (x.dist != null ? '<em class="proof-dist">' + esc(miles(x.dist)) + '</em>' : '') + '</button>').join('') + '</div>';
   }
   const paintResults = () => document.querySelectorAll('.proof-results').forEach(el => { el.innerHTML = resultsHtml(); });
@@ -11998,6 +12003,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     call = {}; callView = Object.assign(VIEW_DEFAULT(), { view: 'all', needCust: custMode() !== 'no' }); try { applyDefaults(); stampDate(); } catch (e) {} lsSet(K.call, call); try { applyFolds(engineState); } catch (e) {} saveView();
   }
   function loadSiteNow(x, extra) {
+    try { if (x && x.place && isTestP(x.place)) say(T('place.test'), 'info', 6000); } catch (e) {}   // 0.81.0 (no. 258)
     if (x && x.nu) call.__newUnit = x.nu; else if (!(x && x.place && x.place.pending)) delete call.__newUnit;   // 0.36.0 (C7e): a unit in waiting only for its own pick
     try { const lc = call.__loc, pid = x ? pidOf(x) : ''; if (lc && ((lc.place && lc.place !== pid) || Date.now() - (lc.at || 0) > LOC_FRESH)) delete call.__loc; else if (lc && !lc.place && pid) lc.place = pid; } catch (e) {}   // 0.41.0 (R7): a fix taken before the pick belongs to the FIRST place picked   // 0.38.0: a location taken for another place, or old, is not this call's
     try { closeCard(); } catch (e) {} try { flowClose(); addsysFor = null; } catch (e) {}   // 0.30.1 (R7): a new pick closes an open card (0.33.1: and the Add system sheet)
@@ -12710,7 +12716,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // pieces pre-fill; ratings (RLA, FLA, Target SC, caps, filter size) are SPEC: shown beside the measured box (the main app's Show spec,
   // 38d-show-spec.js), never written into it. What pre-fills and from where is decided by the Fields tab (Pre-fill, Save to); no field lists here.
   const PLACES_COLS = ['Place Id', 'Level', 'Parent Id', 'Name', 'Address', 'Address key', 'Unit label', 'Floor', 'Customer', 'Phone 1', 'Phone 1 name', 'Phone 2', 'Phone 2 name', 'Phone 3', 'Phone 3 name', 'Phone 4', 'Phone 4 name',
-    'Email 1', 'Email 1 name', 'Email 2', 'Email 2 name', 'Email 3', 'Email 3 name', 'Access codes', 'Site notes', 'Lat', 'Lng', 'Active', 'Created by', 'Created at', 'Last changed by', 'Last changed at', 'Agreement'];
+    'Email 1', 'Email 1 name', 'Email 2', 'Email 2 name', 'Email 3', 'Email 3 name', 'Access codes', 'Site notes', 'Lat', 'Lng', 'Active', 'Created by', 'Created at', 'Last changed by', 'Last changed at', 'Agreement', 'Test'];   // 0.81.0 (no. 258): Test = yes = a fake place for troubleshooting
   const RULES_COLS = ['Rule Id', 'Site Id', 'Building Id', 'Kind', 'Label', 'Floor from', 'Floor to', 'Units per floor', 'Unit numbers', 'Prefix', 'Access notes', 'Active'];
   const EQUIP_COLS = ['Piece Id', 'Place Id', 'System Id', 'System label', 'Service area', 'Slot', 'Type', 'Status', 'Since', 'Until', 'Replaced by', 'Brand', 'Model', 'Serial', 'Mfg date', 'Refrigerant', 'Tons',
     'RLA', 'ODF FLA', 'IDF FLA', 'Herm cap', 'ODF cap', 'IDF cap', 'Target SC', 'Metering', 'Filter size', 'Rated static', 'Factory charge', 'MCA', 'Max breaker', 'Voltage', 'Phase', 'Notes', 'Created at', 'Last changed at', 'LRA', 'ODF HP', 'Max fuse',
@@ -13642,15 +13648,15 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // its answer to the start ping and to every save); the D part is amber when this page needs a newer script; a tap says which and gives the link
   const DOOR_NEED = 12, K_DOOR = 'proof-containers.door.v1', RAW_GS = 'https://raw.githubusercontent.com/Platts-AC/pmi-inspection/main/proof-containers/test-script/Code.gs';
   let doorSeen = String(lsGet(K_DOOR, '') || '');
-  const doorNum = v => { const m = /^test-door-(\d+)$/.exec(String(v || '')); return m ? Number(m[1]) : 0; };
-  const dd = n => 'D' + String(n).padStart(2, '0');
+  const doorNum = v => { const m = /^(?:test|live)-door-(\d+)$/.exec(String(v || '')); return m ? Number(m[1]) : 0; };   // 0.81.0: the live door too
+  const dd = n => 'D' + String(n).padStart(2, '0'), ddv = n => (/^live-/.test(doorSeen) ? 'L' : 'D') + String(n).padStart(2, '0');   // 0.81.0 (no. 258): L = the LIVE door, D = the test door
   function noteDoor(v) { v = String(v || ''); if (!doorNum(v) || v === doorSeen) return; doorSeen = v; lsSet(K_DOOR, v); badge(); }
   async function pingDoor() { const u = scriptUrl(); if (!u) return;
     try { const r = await withTimeout(fetch(u + (u.indexOf('?') >= 0 ? '&' : '?') + 'op=ping&token=' + TOKEN, { cache: 'no-store' }).then(a => a.json()), 10000); if (r && r.ok) noteDoor(r.version); } catch (e) {} }
   function doorTap() { if (!scriptUrl()) return; const n = doorNum(doorSeen);
     const t = !n ? 'The test script has not answered yet (this page needs test-door-' + DOOR_NEED + ', ' + dd(DOOR_NEED) + '). Copy it from ' + RAW_GS
       : n < DOOR_NEED ? 'The test script answering is ' + doorSeen + ' (' + dd(n) + '); this page needs test-door-' + DOOR_NEED + ' (' + dd(DOOR_NEED) + '). Copy it from ' + RAW_GS + ' then Apps Script: paste, Save, Deploy > Manage deployments > Edit > New version.'
-      : 'The test script answering is ' + doorSeen + ' (' + dd(n) + '): up to date.';
+      : 'The script answering is ' + doorSeen + ' (' + ddv(n) + '): up to date.';
     say(t, n < DOOR_NEED ? 'warn' : 'done', 15000); lastAction = t; try { paintNotes(); } catch (e) {} }
   function badgeFit(e) {   // 0.30.2 (no. 169): the whole badge always shows in portrait: the text shrinks to fit (down to 8 px), never '…'
     const d = e.querySelector('.proof-door'), lab = (d && d.parentElement !== e ? d.parentElement : null) || Array.from(e.querySelectorAll('span,div')).filter(x => !x.children.length && x.textContent.trim()).pop(); if (!lab) return;
@@ -13670,7 +13676,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     e.title = staleV ? 'A newer version (' + staleV + ') is available: tap to reload' : 'Version ' + PROOF_VERSION;
     let d = e.querySelector('.proof-door'); const n = doorNum(doorSeen); let su = ''; try { su = scriptUrl(); } catch (x) {}
     if (!su) { if (d) d.remove(); }
-    else { if (!d) { d = document.createElement('span'); d.className = 'proof-door'; const lab = Array.from(e.querySelectorAll('span,div')).filter(x => !x.children.length && x.textContent.trim()).pop(); (lab || e).appendChild(d); /* on the version's own line */ } const t = ' \u00b7 ' + (n ? dd(n) : 'D--'); if (d.textContent !== t) d.textContent = t;
+    else { if (!d) { d = document.createElement('span'); d.className = 'proof-door'; const lab = Array.from(e.querySelectorAll('span,div')).filter(x => !x.children.length && x.textContent.trim()).pop(); (lab || e).appendChild(d); /* on the version's own line */ } const t = ' \u00b7 ' + (n ? ddv(n) : 'D--'); if (d.textContent !== t) d.textContent = t;
       d.classList.toggle('old', !!n && n < DOOR_NEED); d.classList.toggle('wait', !n); d.classList.toggle('cur', n >= DOOR_NEED); if (!staleV) e.title = 'Version ' + PROOF_VERSION + ' · script ' + (doorSeen || 'not answered yet'); }
     badgeFit(e);
     try { if (window.ResizeObserver && part.__badgeRO !== e) { if (part.__ro) part.__ro.disconnect(); part.__badgeRO = e; part.__ro = new ResizeObserver(() => { try { badgeFit(e); } catch (x) {} }); part.__ro.observe(part); } } catch (x) {}   // 0.33.1 (C3): its cell's size changes later = fit again (the 375 px clip)
@@ -14388,6 +14394,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     fixed['System Id'] = sys; fixed['System label'] = (call.__sys && call.__sys.labels[sys]) || (piece ? piece.label : ''); /* 0.32.0 (C7d) */ fixed['Status'] = V.done ? 'Done' : 'In progress'; fixed['Created'] = V.created;
     fixed['Follow-up'] = followText();   // 0.27.0 (C7c-1): the open question(s), blank when none
     { const xs = (call.__extras || []).map(x => '[' + x.at + ' ' + [x.kind, x.mode].filter(Boolean).join(' ') + ']\n' + x.text).join('\n\n'); if (xs) fixed['Scan extras'] = xs.length > 49000 ? cutOlder(xs, xs.length - 49000) : xs; }   // 0.74.0 (Danny 09:41): nothing the reader got is lost; never in the report
+    if (isTestPid(callPid())) fixed['Test'] = 'yes';   // 0.81.0 (no. 258): a call at a TEST place is a Test row (the later merge and exports skip it)
     try { const rt = String(reportBody() || ''); if (rt.trim()) fixed['Report text'] = rt.length > 49000 ? rt.slice(0, 48980) + '\n… (cut)' : rt; } catch (e) {}   // 0.44.0 (R5): a blank report is never sent (a saved one stays), under the 50,000 cell limit   // 0.42.0 (C7f): the report text of this system, kept on Visits (test-door-11)
     (FCTL || []).forEach(F => { if (!F.visitsCol || VISIT_FIXED.indexOf(F.visitsCol) >= 0) return; values.push({ id: F.id, col: F.visitsCol, v: valText(call[F.id]).trim(), num: F.kind === 'number' || F.kind === 'calculated' }); });   // 0.30.2: trimmed
     const spec = file.spec || {}, seen = {};   // ratings: one column each, from the file snapshot (never typed)

@@ -948,3 +948,19 @@
   typed) in ident_ and the session answers. The page keeps a.roleBad: the Sign in box 'Role not understood: viewr (treated as viewer). Fix
   the Role on the Access tab.' (red) and the footer 'role not understood: viewr'.
 - Tests door27 (7), r113 (4).
+
+## 0.81.0 + door-28 (Prompts no. 258, go-live lite R5a): the LIVE door, prepareLive, TEST places
+- ONE Code.gs: bound to the test sheet = 'test-door-28'; a standalone project with Script property LIVE_SHEET_ID = 'live-door-28' (ss_()
+  opens that sheet by id; every former getActiveSpreadsheet() goes through ss_(); book_ accepts the test hash or LIVE_SHEET_ID only).
+  Pasting door-28 into the test door may ask to Authorize once (openById needs the full Sheets permission).
+- prepareLiveDry() / prepareLiveRun() (Run menu, live door): refused on the test sheet / without LIVE_SHEET_ID / once prepared and a real
+  (not Test) call exists. Deletes data rows (Places, Place rules, Equipment, Sites, Visits, Visits (legacy), Changes; headers kept) and every
+  'undo ...' tab, blanks Settings 'Script url', keeps every other tab (Tweaks, Access ...). 'Prepare report' tab: what it did / would do,
+  the Access rows ('check this' when Person / Notes says fake / test). Adds the TEST places (Place Id T-..., Places 'Test' = yes): T-H1 house
+  1 system (000 Test St), T-H3 house 3 systems (heat pump; furnace; split), T-C1 condo site + T-C1-B1 / B2 buildings + Place rules floors
+  1-3 x 2 + T-C1-U1 (2 systems) / T-C1-U2, T-K1 company (2 named contacts, package unit), T-N1 / T-S1 (100 N / 100 S Test Ave); fake
+  TESTCO equipment; 2 fake past visits (Test = yes).
+- Page: the badge says L28 (live door) or D28 (test door); a TEST tag on Find hits; 'TEST · ' before the call title (History title too);
+  'TEST place ...' message on pick; a call at a TEST place saves fixed Test = yes (the door makes the Visits 'Test' column). Find on an
+  empty sheet: 'No places on this sheet yet: Tools > Day list > Add all, or New customer.' The later merge and any export skip Test rows.
+- Tests door28 (9), r118 (3).

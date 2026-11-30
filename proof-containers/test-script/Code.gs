@@ -1,5 +1,10 @@
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
+// door-28 (proof 0.81.0, Prompts no. 258, go-live lite): ONE Code.gs for both doors. Bound to the test sheet = the TEST door
+//   ('test-door-28'). A STANDALONE project with the Script property LIVE_SHEET_ID = the LIVE door ('live-door-28'): it opens that sheet by
+//   id and nothing else. prepareLiveDry() / prepareLiveRun() (Run menu, live door only): clear the data rows + undo copies of a fresh copy of
+//   the test sheet, keep the layout tabs, Settings, Tweaks, Access, and add the TEST places (Places 'Test' = yes) for troubleshooting;
+//   refused on the test sheet and once a real (not Test) call is saved. A visit sent with Test = yes gets the Visits 'Test' column.
 // test-door-27 (proof 0.80.0, Prompts no. 255, Task no. 251 Q2, Q3): every allowlist / op lookup is an own-key lookup (has_), so 'toString',
 //   'constructor', '__proto__' never skip the sign-in or the allowlist; an Access Role that is not blank and not owner / admin / tech / viewer
 //   (a typo like 'viewr') counts as VIEWER and the answers carry roleBad (the text as typed); blank Role = tech as before.
@@ -118,10 +123,10 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-27';
+var SCRIPT_VERSION = 'test-door-28', DOOR_NO_ = 28;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
-var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras'];   // test-door-11: + Report text
+var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test'];   // test-door-11: + Report text; door-28: + Test
 var LEGACY_TAB = 'Visits (legacy)', HISTORY_MAX = 100;
 var MAX_VISIT_BODY = 80000;    // characters in one Visits save
 var MAX_AI_BODY = 7500000;     // test-door-13: an 'ai' request (a picture or a recording, base64)
@@ -145,9 +150,19 @@ var STREET_WORDS = { st: 1, street: 1, dr: 1, drive: 1, ave: 1, avenue: 1, rd: 1
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function now_() { return Utilities.formatDate(new Date(), 'America/New_York', 'yyyy-MM-dd HH:mm:ss'); }
 function okDevice_(d) { return typeof d === 'string' && /^[A-Za-z0-9 ._-]{3,40}$/.test(d); }
-function book_() {   // the TEST sheet, or an error (this door never works on another spreadsheet)
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  if (!ss || sheetHash_(ss.getId()) !== TEST_SHEET_HASH) throw new Error('this door only works on the test sheet');
+// door-28: the sheet this door works on. Bound to the test sheet = that sheet. Else the Script property LIVE_SHEET_ID (opened by id).
+var LIVE_PROP_ = 'LIVE_SHEET_ID';
+function liveId_() { try { return String(PropertiesService.getScriptProperties().getProperty(LIVE_PROP_) || '').trim(); } catch (e) { return ''; } }
+function bound_() { try { return SpreadsheetApp.getActiveSpreadsheet(); } catch (e) { return null; } }
+function isTestBook_(ss) { return !!ss && sheetHash_(ss.getId()) === TEST_SHEET_HASH; }
+var SS_CACHE_ = null;
+function ss_() { if (SS_CACHE_) return SS_CACHE_; var a = bound_(); if (isTestBook_(a)) return (SS_CACHE_ = a); var id = liveId_(); if (!id) return a;
+  if (a && a.getId() === id) return (SS_CACHE_ = a); return (SS_CACHE_ = SpreadsheetApp.openById(id)); }
+function isLive_() { return !isTestBook_(bound_()) && !!liveId_(); }
+function verNow_() { try { return (isLive_() ? 'live-door-' : 'test-door-') + DOOR_NO_; } catch (e) { return 'test-door-' + DOOR_NO_; } }
+function book_() {   // the TEST sheet or the LIVE_SHEET_ID sheet, or an error (this door never works on another spreadsheet)
+  var ss = null; try { ss = ss_(); } catch (e) { ss = null; }
+  if (!ss || !(isTestBook_(ss) || (liveId_() && ss.getId() === liveId_()))) throw new Error('this door only works on the test sheet or its LIVE_SHEET_ID sheet');
   return ss;
 }
 function noFormula_(v, num) {   // a typed '=' never becomes a formula; test-door-3 (R5): nor a leading '-' unless it is a plain negative number in a number column
@@ -250,12 +265,12 @@ var READ_OPS_ = { session: 1, readTabs: 1 }, CUR_EMAIL_ = '';   // test-door-19:
 // test-door-20: email -> { person, role, look } (look = the person's own extra Access columns with a value)
 function has_(o, k) { return Object.prototype.hasOwnProperty.call(o, String(k)); }   // test-door-27 (Q2)
 var ROLE_RANK_ = { viewer: 0, tech: 1, admin: 2, owner: 3 }, ACCESS_FIXED_ = { email: 1, person: 1, role: 1, notes: 1 };
-function accessMap_() { var T = tabOf_(SpreadsheetApp.getActiveSpreadsheet(), 'Access'), out = {}; if (!T) return out; var ce = T.col('Email'), cp = T.col('Person'), cr = T.col('Role'); if (ce < 0) return out;
+function accessMap_() { var T = tabOf_(ss_(), 'Access'), out = {}; if (!T) return out; var ce = T.col('Email'), cp = T.col('Person'), cr = T.col('Role'); if (ce < 0) return out;
   T.all().forEach(function (r) { var e = normC_(r[ce]); if (e.indexOf('@') <= 0 || has_(out, e)) return; var ro = normC_(cr >= 0 ? r[cr] : ''), look = {};
     T.head.forEach(function (h, j) { var v = String(r[j] == null ? '' : r[j]).trim(); if (h && !ACCESS_FIXED_[normC_(h)] && v) look[h] = v.slice(0, 2000); });
     var known = !ro || has_(ROLE_RANK_, ro);   // test-door-27 (Q3): blank = tech (old rows); a typo = viewer, never tech
     out[e] = { person: String(cp >= 0 ? r[cp] : '').trim() || String(r[ce]).trim(), role: !ro ? 'tech' : known ? ro : 'viewer', roleBad: known ? '' : String(cr >= 0 ? r[cr] : '').trim().slice(0, 40), look: look }; }); return out; }
-function ownerFallback_(email) { var o = settingOf_(SpreadsheetApp.getActiveSpreadsheet(), 'Template owner').split(',').map(normC_).filter(function (x) { return x; }); return o.indexOf(normC_(email)) >= 0; }   // test-door-20: one round only
+function ownerFallback_(email) { var o = settingOf_(ss_(), 'Template owner').split(',').map(normC_).filter(function (x) { return x; }); return o.indexOf(normC_(email)) >= 0; }   // test-door-20: one round only
 var NEED_ = { history: 'viewer', tplSave: 'owner', addPlaces: 'tech', saveVisit: 'tech', newSite: 'tech', editSite: 'tech', ai: 'tech', whereAmI: 'tech', replace: 'tech', clear: 'tech' };
 function roleOk_(who, op) { var need = has_(NEED_, op) ? NEED_[op] : 'tech'; if (op === 'tplSave' && who.role !== 'viewer' && ownerFallback_(who.email)) return true;   // test-door-21 (R3): B37 here only
   return ROLE_RANK_[who.role] >= ROLE_RANK_[need]; }
@@ -304,7 +319,7 @@ function readOk_(n) { var k = normC_(n), m = /^layout ([a-z]+)$/.exec(k); return
 var READ_CUSTOMER_ = { 'places': 1, 'place rules': 1, 'equipment': 1, 'sites': 1 };
 // test-door-26 (Task no. 249 P6): wider words; a private row keeps ONLY its Setting name (Value, Notes, every other cell blank); no Setting / Value header = Settings empty
 function privateSetting_(n) { n = normC_(n); return /owner|url|link|email|mail|key|token|secret|pass|admin|webhook|sheet/.test(n); }
-function readTabs_(b) { var ss = SpreadsheetApp.getActiveSpreadsheet(), L = Array.isArray(b.tabs) ? b.tabs.slice(0, 40) : [], out = {}, refused = [], missing = [], cells = 0, cut = [];
+function readTabs_(b) { var ss = ss_(), L = Array.isArray(b.tabs) ? b.tabs.slice(0, 40) : [], out = {}, refused = [], missing = [], cells = 0, cut = [];
   var who = null; if (b.session || b.idToken) { try { who = ident_(b); } catch (e) { who = null; } } var signed = !!(who && !who.error && who.email);
   L = L.filter(function (n) { return has_(READ_CUSTOMER_, normC_(n)); }).concat(L.filter(function (n) { return !has_(READ_CUSTOMER_, normC_(n)); }));   // test-door-26 (P5): the customer tabs first in the cell budget
   L.forEach(function (n) { n = String(n || '').trim(); if (!n) return; if (!readOk_(n)) { refused.push(n); return; } if (has_(READ_CUSTOMER_, normC_(n)) && !signed) { refused.push(n + ' (sign in)'); return; }
@@ -321,7 +336,7 @@ function settingOf_(ss, name) { var S = tabOf_(ss, 'Settings'); if (!S) return '
 function tplSave_(b) {
   var lock = LockService.getScriptLock(); try { lock.waitLock(15000); } catch (e) { return out_({ ok: false, error: 'busy, try again' }); }
   try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet(), dev = String(b.device || '').trim(), owners = settingOf_(ss, 'Template owner').split(',').map(normC_).filter(function (x) { return x; }), w = b.who || null;
+    var ss = ss_(), dev = String(b.device || '').trim(), owners = settingOf_(ss, 'Template owner').split(',').map(normC_).filter(function (x) { return x; }), w = b.who || null;
     var isOwner = !!(w && (w.role === 'owner' || owners.indexOf(normC_(w.email)) >= 0));   // test-door-19 (CARRY 67): the verified email only; test-door-20: Role owner
     if (!w) return out_({ ok: false, error: 'Sign in with Google first.', needSignIn: true });
     if (!isOwner) return out_({ ok: false, error: w.email + ' is not the template owner (Settings Template owner)' });
@@ -382,6 +397,7 @@ function visitsSave_(b, body) {
     if (byHead['Tech email'] == null && String(fixed['Tech email'] || '').trim()) { if (sh.getMaxColumns && sh.insertColumnAfter && sh.getMaxColumns() <= lastCol) sh.insertColumnAfter(lastCol); sh.getRange(1, lastCol + 1).setValues([['Tech email']]); byHead['Tech email'] = lastCol; head.push('Tech email'); lastCol++; }   // test-door-19: the column, once
     if (byHead['Scan extras'] == null && String(fixed['Scan extras'] || '').trim()) { if (sh.getMaxColumns && sh.insertColumnAfter && sh.getMaxColumns() <= lastCol) sh.insertColumnAfter(lastCol); sh.getRange(1, lastCol + 1).setValues([['Scan extras']]); byHead['Scan extras'] = lastCol; head.push('Scan extras'); lastCol++; }   // test-door-22: the column, once
     if (byHead['Report text'] == null && String(fixed['Report text'] || '').trim()) { if (sh.getMaxColumns && sh.insertColumnAfter && sh.getMaxColumns() <= lastCol) sh.insertColumnAfter(lastCol); sh.getRange(1, lastCol + 1).setValues([['Report text']]); byHead['Report text'] = lastCol; head.push('Report text'); lastCol++; }   // test-door-11: the column, once
+    if (byHead['Test'] == null && String(fixed['Test'] || '').trim().toLowerCase() === 'yes') { if (sh.getMaxColumns && sh.insertColumnAfter && sh.getMaxColumns() <= lastCol) sh.insertColumnAfter(lastCol); sh.getRange(1, lastCol + 1).setValues([['Test']]); byHead['Test'] = lastCol; head.push('Test'); lastCol++; }   // door-28: a call at a TEST place
     var lastRow = sh.getLastRow(), row = 0;
     if (lastRow > 1) { var ids = sh.getRange(2, vcol + 1, lastRow - 1, 1).getDisplayValues(); for (var i = 0; i < ids.length; i++) if (String(ids[i][0]).trim() === vid) { row = i + 2; break; } }
     var isNew = !row; if (isNew) row = Math.max(lastRow, 1) + 1;
@@ -597,7 +613,7 @@ function prefixesOf_(ss, bid) { var PR = tabOf_(ss, 'Place rules'), out = []; if
 function newSite_(b) {
   var lock = LockService.getScriptLock(); try { lock.waitLock(20000); } catch (e) { return out_({ ok: false, error: 'busy, try again' }); }
   try {
-    var S = b.site || {}, ss = SpreadsheetApp.getActiveSpreadsheet(), at = now_(), who = String(b.tech || '');
+    var S = b.site || {}, ss = ss_(), at = now_(), who = String(b.tech || '');
     var sid = String(S.id || '').trim(), name = String(S.name || '').trim(), B = Array.isArray(S.buildings) ? S.buildings : [], R = Array.isArray(S.rooms) ? S.rooms : [];
     if (!/^S-[A-Za-z0-9-]{4,40}$/.test(sid)) return out_({ ok: false, error: 'the site needs an id like S-20261126-ABCD' });
     if (!name || name.length > 80) return out_({ ok: false, error: 'the site needs a name (80 letters at most)' });
@@ -646,7 +662,7 @@ function newSite_(b) {
 function editSite_(b) {
   var lock = LockService.getScriptLock(); try { lock.waitLock(20000); } catch (e) { return out_({ ok: false, error: 'busy, try again' }); }
   try {
-    var S = b.site || {}, ss = SpreadsheetApp.getActiveSpreadsheet(), at = now_(), who = String(b.tech || '');
+    var S = b.site || {}, ss = ss_(), at = now_(), who = String(b.tech || '');
     var P = tabOf_(ss, 'Places'), PR = tabOf_(ss, 'Place rules'); if (!P || !PR) return out_({ ok: false, error: 'the sheet has no Places or Place rules tab' });
     var sid = String(S.id || '').trim(), sr = sid ? P.rowOf('Place Id', sid) : 0;
     if (!sr || normC_(P.get(sr, 'Level')) !== 'site') return out_({ ok: false, error: 'no site ' + sid + ' on the Places tab' });
@@ -764,14 +780,14 @@ function doGet(e) {
   try {
     var p = (e && e.parameter) || {};
     if (p.token !== TOKEN) return out_({ ok: false, error: 'bad token' });
-    book_();
+    SS_CACHE_ = null; SCRIPT_VERSION = verNow_(); book_();
     if (p.op === 'ping') return out_({ ok: true, version: SCRIPT_VERSION, at: now_() });
     return tweaksGet_(p);
   } catch (err) { return out_({ ok: false, error: String(err && err.message || err) }); }
 }
 function doPost(e) {
   try {
-    var body = (e && e.postData && e.postData.contents) || '';
+    var body = (e && e.postData && e.postData.contents) || ''; SS_CACHE_ = null; SCRIPT_VERSION = verNow_();
     if (body.length > MAX_AI_BODY || (body.length > MAX_VISIT_BODY && body.indexOf('"op":"ai"') < 0)) return out_({ ok: false, error: 'too big' });   // test-door-13: an 'ai' read may be bigger (a picture)
     var b = JSON.parse(body || '{}');
     if (body.length > MAX_VISIT_BODY && b.op !== 'ai') return out_({ ok: false, error: 'too big' });   // test-door-23 (R11): before session / readTabs too
@@ -872,7 +888,7 @@ function addPlaces_(b) {   // test-door-22 (proof 0.75.0): the Day list Check sc
   // WO number / problem code never go into the place (they belong to the visit).
   var lock = LockService.getScriptLock(); try { lock.waitLock(20000); } catch (e) { return out_({ ok: false, error: 'busy, try again' }); }
   try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet(), at = now_(), who = String(b.tech || ''), A = Array.isArray(b.places) ? b.places : [], L = A.slice(0, 30);
+    var ss = ss_(), at = now_(), who = String(b.tech || ''), A = Array.isArray(b.places) ? b.places : [], L = A.slice(0, 30);
     if (!L.length) return out_({ ok: false, error: 'no places sent' });
     var P = tabOf_(ss, 'Places'); if (!P) return out_({ ok: false, error: 'the sheet has no Places tab' });
     var ic = P.col('Place Id'), kc = P.col('Address key'), ac = P.col('Address'), lc = P.col('Level'), act = P.col('Active'), pc = P.col('Parent Id'), ulc = P.col('Unit label');
@@ -1011,4 +1027,69 @@ function aiCall_(b, key, parts) {
     if ([404, 500, 503].indexOf(code) < 0) return { ok: false, error: lastErr };   // test-door-14 (R3): only 'model not there / down' tries the other model
   }
   return { ok: false, error: lastErr };
+}
+
+// =====================================================================================================================================
+// door-28 (Prompts no. 258): PREPARE THE LIVE SHEET. Run from the Apps Script editor of the LIVE door (Run menu): prepareLiveDry() first
+// (writes only the 'Prepare report' tab), then prepareLiveRun(). Both refuse on the test sheet, without LIVE_SHEET_ID, and (Run) once the
+// sheet was prepared and a real (not Test) call is saved. Deletes the data rows (headers kept) of the data tabs and every 'undo ...' tab,
+// blanks Settings 'Script url', keeps every other tab (layout, look, Settings, Lists, Call types, Templates, Aliases, Tweaks, Access), and
+// adds the TEST places below (Places 'Test' = yes; their visits Test = yes) so a tech never has to open a real customer to test.
+// To remove the test places later: delete their rows (Place Id starting T-) on Places, Place rules, Equipment and Visits.
+// =====================================================================================================================================
+var PREP_DATA_ = ['Places', 'Place rules', 'Equipment', 'Sites', 'Visits', 'Visits (legacy)', 'Changes'], PREP_TAB_ = 'Prepare report';
+var TEST_PLACES_ = [
+  { 'Place Id': 'T-H1', 'Level': 'house', 'Name': 'TEST Mary Jones (fake)', 'Customer': 'TEST Mary Jones (fake)', 'Address': '000 Test St', 'Phone 1': '000-555-0100', 'Phone 1 name': 'Mary (fake)', 'Email 1': 'test.mary@example.com', 'Access codes': 'Gate 0000 (fake)', 'Site notes': 'TEST place: one system' },
+  { 'Place Id': 'T-H3', 'Level': 'house', 'Name': 'TEST Three Systems (fake)', 'Customer': 'TEST Three Systems (fake)', 'Address': '001 Test St', 'Phone 1': '000-555-0101', 'Phone 1 name': 'Owner (fake)', 'Site notes': 'TEST place: 3 systems (A heat pump, B furnace, C split)' },
+  { 'Place Id': 'T-C1', 'Level': 'site', 'Name': 'TEST Condo (fake)', 'Site notes': 'TEST condo site: 2 buildings' },
+  { 'Place Id': 'T-C1-B1', 'Level': 'building', 'Parent Id': 'T-C1', 'Name': 'TEST Condo North (fake)', 'Address': '010 Test Ocean Dr', 'Access codes': 'Lobby 0000 (fake)' },
+  { 'Place Id': 'T-C1-B2', 'Level': 'building', 'Parent Id': 'T-C1', 'Name': 'TEST Condo South (fake)', 'Address': '020 Test Ocean Dr' },
+  { 'Place Id': 'T-C1-U1', 'Level': 'unit', 'Parent Id': 'T-C1-B1', 'Key from': '010 Test Ocean Dr #101', 'Unit label': "'101", 'Floor': "'1", 'Customer': 'TEST Unit Owner A (fake)', 'Phone 1': '000-555-0110', 'Site notes': 'TEST unit: 2 systems' },
+  { 'Place Id': 'T-C1-U2', 'Level': 'unit', 'Parent Id': 'T-C1-B2', 'Key from': '020 Test Ocean Dr #202', 'Unit label': "'202", 'Floor': "'2", 'Customer': 'TEST Unit Owner B (fake)' },
+  { 'Place Id': 'T-K1', 'Level': 'house', 'Name': 'TEST Company LLC (fake)', 'Customer': 'TEST Company LLC (fake)', 'Address': '030 Test Commerce Blvd', 'Phone 1': '000-555-0130', 'Phone 1 name': 'Pat Manager (fake)', 'Phone 2': '000-555-0131', 'Phone 2 name': 'Sam Maintenance (fake)', 'Email 1': 'test.office@example.com', 'Email 1 name': 'Office (fake)', 'Site notes': 'TEST commercial: rooftop package unit' },
+  { 'Place Id': 'T-N1', 'Level': 'house', 'Name': 'TEST North Ave (fake)', 'Customer': 'TEST North Ave (fake)', 'Address': '100 N Test Ave', 'Site notes': 'TEST address pair: N vs S' },
+  { 'Place Id': 'T-S1', 'Level': 'house', 'Name': 'TEST South Ave (fake)', 'Customer': 'TEST South Ave (fake)', 'Address': '100 S Test Ave', 'Site notes': 'TEST address pair: N vs S' }];
+var TEST_RULES_ = [
+  { 'Rule Id': 'T-R1', 'Site Id': 'T-C1', 'Building Id': 'T-C1-B1', 'Kind': 'floors', 'Label': 'Floors', 'Floor from': '1', 'Floor to': '3', 'Units per floor': '2', 'Unit numbers': '01, 02', 'Active': 'yes' },
+  { 'Rule Id': 'T-R2', 'Site Id': 'T-C1', 'Building Id': 'T-C1-B2', 'Kind': 'floors', 'Label': 'Floors', 'Floor from': '1', 'Floor to': '3', 'Units per floor': '2', 'Unit numbers': '01, 02', 'Active': 'yes' }];
+var TEST_EQUIP_ = [['T-H1', 'A', 'Outdoor', 'Condenser'], ['T-H1', 'A', 'Indoor 1', 'Air handler'],
+  ['T-H3', 'A', 'Outdoor', 'Heat pump'], ['T-H3', 'A', 'Indoor 1', 'Air handler'], ['T-H3', 'B', 'Outdoor', 'Condenser'], ['T-H3', 'B', 'Indoor 1', 'Furnace'], ['T-H3', 'C', 'Outdoor', 'Condenser'], ['T-H3', 'C', 'Indoor 1', 'Air handler'],
+  ['T-C1-U1', 'A', 'Outdoor', 'Condenser'], ['T-C1-U1', 'A', 'Indoor 1', 'Air handler'], ['T-C1-U1', 'B', 'Outdoor', 'Condenser'], ['T-C1-U1', 'B', 'Indoor 1', 'Air handler'],
+  ['T-C1-U2', 'A', 'Outdoor', 'Condenser'], ['T-C1-U2', 'A', 'Indoor 1', 'Air handler'], ['T-K1', 'A', 'Outdoor', 'Package unit'], ['T-N1', 'A', 'Outdoor', 'Condenser'], ['T-S1', 'A', 'Outdoor', 'Condenser']];
+var TEST_VISITS_ = [
+  { 'Visit Id': 'V-20261001-TEST01', 'Date': '2026-10-01', 'Time': '09:00', 'Tech': 'TEST tech', 'Call type': 'PMI', 'Template': 'PMI', 'Place Id': 'T-H1', 'System Id': 'A', 'System label': 'System 1', 'Status': 'Done', 'Customer Name': 'TEST Mary Jones (fake)', 'Address': '000 Test St', 'Suction pressure': '118', 'Liquid pressure': '330', 'Recap': 'TEST visit (fake): cooling well' },
+  { 'Visit Id': 'V-20261015-TEST02', 'Date': '2026-10-15', 'Time': '13:30', 'Tech': 'TEST tech', 'Call type': 'PMI', 'Template': 'PMI', 'Place Id': 'T-K1', 'System Id': 'A', 'System label': 'System 1', 'Status': 'Done', 'Customer Name': 'TEST Company LLC (fake)', 'Address': '030 Test Commerce Blvd', 'Recap': 'TEST visit (fake): package unit checked' }];
+function prepareLiveDry() { var r = prepareLive_(true); Logger.log(r); return r; }
+function prepareLiveRun() { var r = prepareLive_(false); Logger.log(r); return r; }
+function prepRows_(ss, name) { var sh = ss.getSheetByName(name); return sh ? Math.max(0, sh.getLastRow() - 1) : -1; }
+function prepEnsureCol_(sh, name) { var lc = Math.max(sh.getLastColumn(), 1), head = sh.getRange(1, 1, 1, lc).getDisplayValues()[0].map(function (h) { return String(h).trim(); });
+  if (head.indexOf(name) >= 0) return; if (sh.getMaxColumns && sh.insertColumnAfter && sh.getMaxColumns() <= lc) sh.insertColumnAfter(lc); sh.getRange(1, lc + 1).setValues([[name]]); }
+function prepareLive_(dry) {
+  var id = liveId_(), ss = null; try { ss = ss_(); } catch (e) { return 'refused: cannot open the LIVE_SHEET_ID sheet (' + (e && e.message || e) + ')'; }
+  if (!id || !ss || isTestBook_(ss) || ss.getId() !== id) return 'refused: this is not the live sheet (run it in the LIVE door project, Script property LIVE_SHEET_ID)';
+  var rep = ss.getSheetByName(PREP_TAB_), was = rep ? rep.getRange(1, 1, Math.max(rep.getLastRow(), 1), 4).getDisplayValues() : [], prepared = was.some(function (r) { return r[0] === 'mode' && /^DONE/.test(r[1]); });
+  if (!dry && prepared) { var V0 = tabOf_(ss, 'Visits'); if (V0) { var ct = V0.col('Test'), real = V0.all().filter(function (r) { return ct < 0 || String(r[ct]).trim().toLowerCase() !== 'yes'; }).length;
+    if (real) return 'refused: this sheet is already prepared and has ' + real + ' real (not Test) call row(s); nothing deleted'; } }
+  var out = [['What', 'Tab / name', 'Rows', 'Notes'], ['mode', dry ? 'DRY RUN: nothing deleted' : 'DONE ' + now_(), '', 'door ' + verNow_()]];
+  PREP_DATA_.forEach(function (n) { var k = prepRows_(ss, n); if (k >= 0) out.push([dry ? 'would delete rows' : 'deleted rows', n, k, 'headers kept']); });
+  var undo = ss.getSheets().filter(function (sh) { return /^undo\b/i.test(sh.getName()); });
+  undo.forEach(function (sh) { out.push([dry ? 'would delete tab' : 'deleted tab', sh.getName(), Math.max(0, sh.getLastRow() - 1), 'undo copy']); });
+  var tw = prepRows_(ss, 'Tweaks'); if (tw >= 0) out.push(['kept', 'Tweaks', tw, 'your phones\' layout tuning']);
+  out.push([dry ? 'would blank' : 'blanked', 'Settings: Script url', '', 'it pointed at the test door']);
+  TEST_PLACES_.forEach(function (p) { out.push([dry ? 'would add TEST place' : 'added TEST place', p['Place Id'], '', p['Name'] || p['Customer'] || p['Address']]); });
+  var A = tabOf_(ss, 'Access'); if (A) { var ce = A.col('Email'), cp = A.col('Person'), cr = A.col('Role'), cn = A.col('Notes');
+    A.all().forEach(function (r) { var who = (cp >= 0 ? r[cp] : '') + ' ' + (cn >= 0 ? r[cn] : ''); out.push(['Access row', ce >= 0 ? r[ce] : '', cr >= 0 ? r[cr] : '', /fake|test/i.test(who) ? 'check this (says fake / test): ' + who.trim() : String(cp >= 0 ? r[cp] : '')]); }); }
+  if (!dry) {
+    PREP_DATA_.forEach(function (n) { var sh = ss.getSheetByName(n); if (sh && sh.getLastRow() > 1) sh.deleteRows(2, sh.getLastRow() - 1); });
+    undo.forEach(function (sh) { ss.deleteSheet(sh); });
+    var S0 = tabOf_(ss, 'Settings'); if (S0) { var r0 = S0.rowOf('Setting', 'Script url'); if (r0) S0.set(r0, 'Value', ''); }
+    ['Places', 'Visits'].forEach(function (n) { var sh = ss.getSheetByName(n); if (sh) prepEnsureCol_(sh, 'Test'); });
+    var P = tabOf_(ss, 'Places'); if (P) TEST_PLACES_.forEach(function (p) { var o = {}; Object.keys(p).forEach(function (k) { o[k] = p[k]; }); o['Address key'] = addrKey_(p['Address'] || p['Key from'] || ''); delete o['Key from'];   /* a unit: no Address (as the sheet keeps units), the key from the building + unit */ o['Active'] = 'yes'; o['Test'] = 'yes'; o['Created by'] = 'prepareLive (TEST)'; o['Created at'] = now_(); P.append(o); });
+    var R = tabOf_(ss, 'Place rules'); if (R) TEST_RULES_.forEach(function (x) { R.append(x); });
+    var E = tabOf_(ss, 'Equipment'); if (E) TEST_EQUIP_.forEach(function (x, i) { E.append({ 'Piece Id': 'T-E' + ('0' + (i + 1)).slice(-2), 'Place Id': x[0], 'System Id': x[1], 'System label': 'System ' + (x[1].charCodeAt(0) - 64), 'Slot': x[2], 'Type': x[3], 'Status': 'Active', 'Brand': 'TESTCO', 'Model': 'TEST-' + x[3].replace(/[^A-Za-z]/g, '').slice(0, 4).toUpperCase() + '-' + (i + 1), 'Serial': 'TEST' + ('000' + (i + 1)).slice(-4), 'Tons': x[3] === 'Package unit' ? '5' : '2', 'Notes': 'TEST equipment (fake)', 'Created at': now_() }); });
+    var V = tabOf_(ss, 'Visits'); if (V) TEST_VISITS_.forEach(function (x) { var o = {}; Object.keys(x).forEach(function (k) { o[k] = x[k]; }); o['Test'] = 'yes'; o['Created'] = x['Date'] + ' ' + x['Time'] + ':00'; o['Last saved'] = o['Created']; V.append(o); });
+  }
+  if (!rep) rep = ss.insertSheet(PREP_TAB_); else if (rep.getLastRow() > 0) rep.getRange(1, 1, rep.getLastRow(), Math.max(rep.getLastColumn(), 4)).clearContent();
+  rep.getRange(1, 1, out.length, 4).setValues(out);
+  return (dry ? 'dry run: see the Prepare report tab (' : 'prepared: see the Prepare report tab (') + (out.length - 1) + ' lines)';
 }
