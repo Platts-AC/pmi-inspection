@@ -1043,8 +1043,9 @@ body.proof-autofill-mode > *:not(#proof-autofill){display:none !important}
 #proof-msg{position:fixed;left:6px;right:6px;top:calc(env(safe-area-inset-top,0px) + 2px);z-index:2147483647;box-sizing:content-box;font:600 12px/16px system-ui,sans-serif;min-height:16px;max-height:calc(var(--ml,2) * 16px);padding:2px 8px;border-radius:6px;background:rgba(15,23,42,.94);border:1px solid #334155;color:#cbd5e1;white-space:normal;overflow:hidden;overflow-wrap:anywhere;cursor:pointer;-webkit-user-select:none;user-select:none}
 #viewport-canvas-frame .grid-split-partition.proof-nosee{visibility:hidden !important;pointer-events:none !important}#viewport-canvas-frame .grid-row-band.proof-nosee-band{display:none !important}   /* 0.72.0: Who can see */
 .proof-logo-text{font:800 13px/1.1 system-ui,sans-serif;color:#5eead4;letter-spacing:.04em;white-space:nowrap}#proof-signin .ps-look{margin:4px 0 6px;font:13px system-ui,sans-serif;color:#fbbf24}   /* 0.73.0 */
-#proof-signin .ps-gbtn.ps-hide{display:none}#proof-signin .ps-test{margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,.3);display:flex;gap:10px;align-items:center;font-size:12px;opacity:.95}#proof-signin .ps-test button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #f59e0b;background:transparent;color:inherit;font-weight:700;flex:none}#proof-signin .ps-test button.on{background:#f59e0b;color:#1c1203}#proof-testbar{position:fixed;top:var(--pline,0px);right:6px;z-index:2147483646;height:22px;box-sizing:border-box;padding:0 10px;border-radius:0 0 8px 8px;background:#f59e0b;color:#1c1203;font:700 11px/22px system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;pointer-events:auto}   /* 0.77.0 (S8): one declaration each */#proof-scan .ps-mline.held{color:#f59e0b}#proof-signin .ps-switch{display:block;margin:8px 0;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #5eead4;background:#0f213a;color:#e2e8f0;font:600 15px system-ui,sans-serif}   /* 0.73.1 */
-#proof-scan .ps-match{margin:8px 0;padding:8px;border:1px solid #2b4f7e;border-radius:8px;background:#0f213a}#proof-scan .ps-mline{margin:4px 0;font:14px/1.35 system-ui,sans-serif;color:#e2e8f0}#proof-scan .ps-mline.ok{color:#6ee7b7}#proof-scan .ps-mline.maybe{color:#fbbf24}#proof-scan .ps-mline button{margin-left:6px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#e2e8f0;font:600 13px system-ui,sans-serif}#proof-scan .ps-warn{color:#fbbf24}   /* 0.74.0 */
+#proof-signin .ps-gbtn.ps-hide{display:none}#proof-signin .ps-test{margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,.3);display:flex;gap:10px;align-items:center;font-size:12px;opacity:.95}#proof-signin .ps-test button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #f59e0b;background:transparent;color:inherit;font-weight:700;flex:none}#proof-signin .ps-test button.on{background:#f59e0b;color:#1c1203}#proof-testbar{position:fixed;top:var(--pline,0px);right:6px;z-index:2147483646;height:22px;box-sizing:border-box;padding:0 10px;border-radius:0 0 8px 8px;background:#f59e0b;color:#1c1203;font:700 11px/22px system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;pointer-events:auto}   /* 0.77.0 (S8): one declaration each */
+#proof-testbar::before{content:'';position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}   /* 0.77.1 (C5): a 44 px tall tap area, the look unchanged */#proof-scan .ps-mline.held{color:#f59e0b}#proof-signin .ps-switch{display:block;margin:8px 0;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #5eead4;background:#0f213a;color:#e2e8f0;font:600 15px system-ui,sans-serif}   /* 0.73.1 */
+#proof-scan .ps-match{margin:8px 0;padding:8px;border:1px solid #2b4f7e;border-radius:8px;background:#0f213a}#proof-scan .ps-mline{margin:4px 0;font:14px/1.35 system-ui,sans-serif;color:#e2e8f0}#proof-scan .ps-mline.ok{color:#6ee7b7}#proof-scan .ps-mline.maybe{color:#fbbf24}#proof-scan .ps-mline button{margin-left:10px;margin-top:4px;margin-bottom:4px;position:relative;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#e2e8f0;font:600 13px system-ui,sans-serif}#proof-scan .ps-warn{color:#fbbf24}   /* 0.74.0 */
 #proof-check{position:fixed;left:0;right:0;bottom:0;z-index:2147483001;max-height:92vh;max-height:min(92dvh,calc(100dvh - var(--pmsg,0px)));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#0b1220;color:#e5e7eb;border-top:2px solid #5eead4;border-radius:14px 14px 0 0;padding:12px 12px calc(16px + env(safe-area-inset-bottom,0px));font:15px system-ui,sans-serif;box-shadow:0 -8px 24px rgba(0,0,0,.5)}#proof-check .pt-head{display:flex;justify-content:space-between;align-items:center}#proof-check .pt-head button{min-width:44px;min-height:44px;border:0;background:transparent;color:#e2e8f0;font-size:24px}#proof-check .pc-h{margin:12px 0 6px;font-weight:700;color:#5eead4}#proof-check .pc-row{margin:6px 0;padding:8px;border:1px solid #2b4f7e;border-radius:8px;background:#0f213a}#proof-check .pc-sub,#proof-check .pc-on,#proof-check .pc-st{font-size:13px;color:#94a3b8;margin-top:2px}#proof-check .pc-on{color:#6ee7b7}#proof-check .pc-st{color:#fbbf24}#proof-check .pc-btns{display:flex;gap:8px;margin-top:6px}#proof-check button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#e2e8f0;font:600 14px system-ui,sans-serif}#proof-check button:disabled{opacity:.45}#proof-check .pc-side{display:flex;gap:8px;margin-top:6px;font-size:13px}#proof-check .pc-side>div{flex:1;padding:6px;border-radius:6px;background:#0b1220}#proof-check .pc-r{color:#fbbf24}   /* 0.75.0 the Day list Check screen */
 #proof-check ~ #proof-ask,#proof-scan ~ #proof-ask,#proof-follow ~ #proof-ask,#proof-signin ~ #proof-ask,#proof-tpl ~ #proof-ask{z-index:2147483002}   /* 0.75.0: a question over the Check / Scan screen */
 #proof-msg.empty{background:transparent;border-color:transparent;pointer-events:none}
@@ -1118,7 +1119,7 @@ body.light-theme .ps-row.nobox .ps-lab,body.light-theme .ps-row.nobox .ps-val,bo
 [data-pg]>*{flex-shrink:0}
 /* 0.61.1 (no. 217): the old unit's ratings, the picture errors, Try again, the Undo chip */
 #proof-scan .ps-oldhead{margin:12px 0 2px;font-size:13px;font-weight:700;color:#fbbf24}#proof-scan .ps-row.ps-old{background:#1f1a0e;border-color:#78350f}#proof-scan .ps-errs{margin-top:4px;color:#fbbf24}
-#proof-undo{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483002;min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid #5eead4;background:#0f766e;color:#f0fdfa;font:700 14px system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+#proof-undo{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147482990;   /* 0.77.1 (C6): under the bottom boxes */min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid #5eead4;background:#0f766e;color:#f0fdfa;font:700 14px system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 /* 0.55.0 (no. 202 H1): ~small~ text in a card pattern */
 #viewport-canvas-frame .proof-hi-v small,#viewport-canvas-frame .proof-hit small{font-size:.72em;opacity:.85;margin-left:1px}
 /* 0.53.0 (no. 198 stage 2, PART M): the systems strip scrolls sideways by touch; a fade shows more on that side */
@@ -1130,8 +1131,8 @@ body.light-theme .proof-face{background:#fff}
 body.light-theme .proof-box{color:#0f172a}
 /* 0.65.0 (tester no. 222 N6): small controls get an invisible tap ring of at least 44 x 44 (the look stays the same); a field button's cell lets its ring out; the capacitor / filter buttons (rows close together) are 40 tall; the systems list has room above / below for the ring */
 #viewport-canvas-frame .grid-split-partition:has(.proof-fbtn),#viewport-canvas-frame .grid-split-partition:has(.proof-fbtn) .proof-cell{overflow:visible}.proof-fbtn{z-index:1}.proof-hi-tick{z-index:1}#proof-cap button,#proof-filter button,#proof-cap .pc-add{min-height:40px}#viewport-canvas-frame .proof-sys-list{padding:6px 0}
-.proof-hist-b,.proof-fbtn,.proof-hi-sys button,.proof-hi-tog button,.proof-hi-cmpbar button,.proof-hi-usebar button,.proof-fh-bar button,#proof-scan .ps-tick,.proof-report-body .proof-rp-btns button{position:relative}
-.proof-hist-b::before,.proof-fbtn::before,.proof-hi-sys button::before,.proof-hi-tog button::before,.proof-hi-cmpbar button::before,.proof-hi-usebar button::before,.proof-fh-bar button::before,#proof-scan .ps-tick::before,.proof-hi-tick::before,#viewport-canvas-frame .proof-systems button::before,.proof-report-body .proof-rp-btns button::before{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.proof-hist-b,.proof-fbtn,.proof-hi-sys button,.proof-hi-tog button,.proof-hi-cmpbar button,.proof-hi-usebar button,.proof-fh-bar button,#proof-scan .ps-tick,.proof-report-body .proof-rp-btns button,#proof-scan .ps-mline button{position:relative}
+.proof-hist-b::before,.proof-fbtn::before,.proof-hi-sys button::before,.proof-hi-tog button::before,.proof-hi-cmpbar button::before,.proof-hi-usebar button::before,.proof-fh-bar button::before,#proof-scan .ps-tick::before,.proof-hi-tick::before,#viewport-canvas-frame .proof-systems button::before,.proof-report-body .proof-rp-btns button::before,#proof-scan .ps-mline button::before{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
 /* 0.53.0 light theme, made by lightgen.py from the rules above */
 body.light-theme #viewport-canvas-frame .proof-face{border:1px solid #bacade!important;background-color:#f0f5fc!important}
 body.light-theme #viewport-canvas-frame .proof-piece{color:#415670!important}
@@ -4174,7 +4175,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.77.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.77.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4184,7 +4185,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.77.0', stamp: '2026-11-29 17:07:26', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.77.1', stamp: '2026-11-29 19:08:12', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8861,7 +8862,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.77.0';
+  const PROOF_VERSION = '0.77.1';
   const SHEET_ID = '1VUKpTWuBC5iZw8kTxFuuRcqJphrt4mW6FGZJo1b2hB8';
   const TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';   // also in test-script/Code.gs; the sheet holds fake data only (DESIGN.md)
   const PROFILES = ['phone', 'wide', 'android', 'iphone'];
@@ -11282,7 +11283,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (ctPick) { const t = !ctPick.missing && activeTypes().find(x => x.type === ctPick.type);
       if (!t) ctMsg = T('scan.ctno', { t: ctPick.type, why: T('scan.ct.none') });
       else if (callView.callType !== t.type) { let err = ''; try { pickCallType(t); } catch (e) { err = String((e && e.message) || e).slice(0, 80); }
-        if (!err && callView.callType === t.type) { n++; ctMsg = T('scan.ctnow', { t: t.type }); } else ctMsg = T('scan.ctno', { t: t.type, why: err || T('scan.ct.stuck') }); } }
+        if (!err && callView.callType === t.type) { n++; ctMsg = T('scan.ctnow', { t: t.type }).replace(/\.\.$/, '.'); } else ctMsg = T('scan.ctno', { t: t.type, why: err || T('scan.ct.stuck') }); } }   // 0.77.1 (C8): 'MISC.' never 'MISC..'
     { const xs = S0.reads.map(rd => ({ at: stampNow(), kind: rd.kind || '', mode: rd.mode || '', text: String(rd.text || '').trim().slice(0, 4000) })).filter(x => x.text);   // 0.76.0 (R3): Scan extras at Fill, for THIS call only
       if (xs.length) { if (other) call.__scanOther.extras = (call.__scanOther.extras || []).concat(xs).slice(-20); else call.__extras = (call.__extras || []).concat(xs).slice(-20); } }
     if (other || snap.other) lsSet(K.call, call);
@@ -11299,7 +11300,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (ka && hp && ka.num === hp.num && ka.name === hp.name && !(ka.dir && hp.dir && ka.dir !== hp.dir)) why = hu === myU ? 'file' : (myU && !hu && h.place && h.place.level === 'building') ? 'street' : 'unit';
       if (!why && ph.length && (h.phonesAll || [h.phone]).some(x => ph.indexOf(phone10(x)) >= 0)) why = 'phone';
       if (!why && nm && words(h.name || '').join(' ') === nm) why = 'name';
-      if (why) hits.push({ h, why, title: (h.name || '') + (h.address ? ' · ' + h.address : '') + (hu ? ' #' + hu : '') }); });
+      if (why) hits.push({ h, why, title: (h.name || '') + (h.address ? ' · ' + h.address : '') + (hu && unitOf(h.address || '') !== hu ? ' #' + hu : '') }); });   /* 0.77.1 (C7): the unit once */
     const files = hits.filter(x => x.why === 'file');
     if (files.length === 1) return { bucket: 'file', hit: files[0], maybe: hits.filter(x => x !== files[0]), q };
     if (files.length > 1) files.forEach(x => { x.why = 'many'; });
@@ -11397,7 +11398,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // G (Task R8): after Fill an Undo chip at the bottom of the screen stays until the Undo time is up, after the Scan sheet is closed too (the
   // sheet has its own Undo while open). Use in this call keeps its Undo in the History page (both last 'Undo seconds').
   let undoTick = null;
-  function undoChip() { let e = document.getElementById('proof-undo'); const u = scanS && scanS.undo && scanS.undo.callRef === call && scanS.undo.until > Date.now() ? scanS.undo : null, open = !!document.getElementById('proof-scan');
+  function undoChip() { let e = document.getElementById('proof-undo'); const u = scanS && scanS.undo && scanS.undo.callRef === call && scanS.undo.until > Date.now() ? scanS.undo : null, open = !!document.getElementById('proof-scan') || ['proof-signin', 'proof-check', 'proof-follow', 'proof-tpl'].some(id => { const x = document.getElementById(id); return !!(x && x.getClientRects().length); });   // 0.77.1 (Suite B C6): never over a bottom box
     if (!u) { if (e) e.remove(); if (undoTick) { clearInterval(undoTick); undoTick = null; } try { if (open && scanS && scanS.paint) scanS.paint(); } catch (x) {} return; }
     if (!undoTick) undoTick = setInterval(undoChip, 1000);
     if (open) { if (e) e.remove(); return; }
@@ -14281,7 +14282,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         const b = document.querySelector('#viewport-canvas-frame .proof-box[data-key="' + d.id + '"]'); if (b) b.scrollIntoView({ block: 'center' }); openCard(d.id, 'leave'); } catch (e) {} }, 350); };
     if (openDiffs().length) askAtClose(go); else go();
   }
-  window.EngineActions['open-followups'] = () => openFollowList();
+  window.EngineActions['open-followups'] = () => { try { if (document.body.classList.contains('proof-tray-open')) toggleTray(); } catch (e) {} openFollowList(); };   // 0.77.1 (C5): the Tools tray closes behind it
   document.addEventListener('click', e => {
     const t = e.target; if (!t || !t.closest) return;
     if (t.closest('.proof-followline') && isLiveInteraction) { e.stopPropagation(); if (followList().length) openFollowList(); return; }

@@ -893,3 +893,9 @@
   S7: Day list cards keep street + unit + city apart (sent as 'street, city' + unit); a comma-less city typo after the street type is fixed;
   test-door-24: the same street in another city is another place (a blank city on either side = the same). S8: Remove deletes that one entry.
 - Tests r108 (9), door24 (2); r107 P1 = the real follow-up stays (S5). Harness: makeScript o.ctxSet (a door constant for a test).
+
+## 0.77.1 (Prompts no. 248 Stage 1: Suite B no. 244 C4-C8)
+- C4 the work-order match buttons are in the 44 x 44 tap-ring list (10 px apart, 4 px above / below). C5 the test strip has a 44 px tall
+  ::before tap area (still 22 px to look at); Follow-ups closes the Tools tray. C6 the floating Undo chip sits under the bottom boxes and hides
+  while Sign in / Day list / Follow-ups / Templates is open (back within 1 s after). C7 the match list adds the unit only when the address
+  does not already carry it. C8 'Call type now MISC.' (no double period). C1-C3 were fixed in 0.77.0. Test r109 (5).
