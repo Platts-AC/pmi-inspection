@@ -915,3 +915,25 @@
   list is left alone, 'this follow-up stays open'); T3 door: the building lookup matches the city, cityOf_ keeps the city after '#unit';
   T4 an outside tap while typing in Sign in / Templates only closes the keyboard; T5 doorMiss: a refused tab is never 'missing'.
 - Tests r110 (6), r111 (4), door25 (6); door21 D1 signs in, door23 A1 Places '(sign in)'; r3 ctx + Utilities digest.
+
+## 0.79.0 + test-door-26 (Prompts no. 250, Task no. 249 P1-P6): security fixes before the test sheet goes Restricted
+- Door op table (TOKEN is public, it is not a lock): GET ping, GET tweaks read (one device's layout tweaks), session (it is the sign-in),
+  readTabs layout tabs = open. Settings without a pass: private rows keep only their name. Places / Place rules / Equipment / Sites (readTabs)
+  and History = a valid pass of an Access email, any role. Every write (saveVisit, newSite, editSite, addPlaces, ai, whereAmI, Save tweaks /
+  Clear mine = replace / clear) = a pass + tech; tplSave = a pass + owner. An unknown op is refused for sign-in first.
+- P1 history left READ_OPS_ (NEED_ history = viewer). P2 signRequired_ is gone: the Settings row 'Sign-in required for writes' does nothing
+  (door and page; it may be deleted). The page's needSign() is always true: saves wait on the phone until a sign-in.
+- P3 the red 'Sign in to see places ... phone copy from hh:mm' note: signNote() = a refused read OR (no sheet id and no valid pass), so Sign
+  out without Reload, an offline start signed out and an expired pass all show it (date = placesFrom or the bundle's placesAt).
+- P4 a '#door=' link that differs from the saved link waits (DOOR_PENDING) for 'Use the new door link? ... Use / Keep' (asked once; a tap
+  outside = Keep). No saved link = saved at once, as before. Same link = nothing asked.
+- P5 the door serves the customer tabs FIRST in its 400,000-cell budget. A customer tab refused '(too big)' or failed (hosted page) is
+  readCut[tab] = 'big' / the error: the phone keeps its copy of that tab, the footer says '<tab> not read (too big ...): Find may be
+  incomplete', Find's top line 'The place list may be incomplete (see the footer)'. A cut at 5,000 rows counts too.
+- P6 privateSetting_ = owner, url, link, email, mail, key, token, secret, pass, admin, webhook, sheet (none of the 49 Settings names the page
+  knows match); no Setting / Value header = Settings answered empty without a pass. Layout tabs: only Layout phone / wide / android / iphone.
+- History without a pass: no door call; History shows the phone's copy + 'Sign in to see past visits on the sheet (Tools > Sign in).'
+- Tests (harness, Q3): a fixture with no Access tab gets a harness tester (Access row per tech name, 30-day pass sent with posts that carry
+  none; pages get 'harness-tester|...' via SEED_PASS / test-sheetid.js, swapped for a real pass in makeScript). The door code has no test door.
+  test-proof.js's own fake answers 'unknown op' to anything but replace / clear; r3 signs its fake door in with ident_ in its own vm.
+- Tests door26 (15), r112 (7); door / door15 / door19 / door20 / door21 / door23 updated for the new rules.
