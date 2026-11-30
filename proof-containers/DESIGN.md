@@ -964,3 +964,15 @@
   'TEST place ...' message on pick; a call at a TEST place saves fixed Test = yes (the door makes the Visits 'Test' column). Find on an
   empty sheet: 'No places on this sheet yet: Tools > Day list > Add all, or New customer.' The later merge and any export skip Test rows.
 - Tests door28 (9), r118 (3).
+
+## 0.81.1 (Prompts no. 259): iPhone go-live fixes (no door change)
+- F1 the Sign in box never repaints under a typing finger (paintSignin defers to blur: a repaint had closed the keyboard and dropped the box);
+  a text box in the Sign in / Templates box FREEZES the box (p-frozen: pinned by its top, resize / visualViewport handlers skip it) until
+  blur; the door link input is 16px (iOS Safari zooms into smaller boxes, which moved the view); 'Paste' next to Save link =
+  navigator.clipboard.readText then setDoor (refused = 'Press and hold the box > Paste, then Save link.').
+- F2 '?door=<link>' (query) works like '#door=' but stays in the address, so Add to Home Screen keeps it (a Home Screen app has its own
+  storage). No link yet = saved at once; a different link = Use / Keep, asked once per address (proofc-doorq.v1).
+- F3 the blue 'TEST' chip = the sheet's Items row hdr.logo (a fake test logo picture); not code. On the live sheet: delete that row or put
+  your logo in its Content.
+- Harness: the fake door route matches the script host only (a page address carrying ?door=<script link> is not the door).
+- Tests r119 (6).
