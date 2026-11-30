@@ -937,3 +937,14 @@
   none; pages get 'harness-tester|...' via SEED_PASS / test-sheetid.js, swapped for a real pass in makeScript). The door code has no test door.
   test-proof.js's own fake answers 'unknown op' to anything but replace / clear; r3 signs its fake door in with ident_ in its own vm.
 - Tests door26 (15), r112 (7); door / door15 / door19 / door20 / door21 / door23 updated for the new rules.
+
+## 0.80.0 + test-door-27 (Prompts no. 255, Task no. 251 Q1-Q3): small hardening
+- Q1 setDoor(u): a door link that CHANGES (Save link with another link, Use on the '#door=' question) signs the phone out first (gSignOut:
+  the pass and the Google token belong to the old door), then reads the new door with no pass: 'New door link saved. Signed out: sign in
+  again for this door.' The same link again = nothing changes. No link before = nothing to clear.
+- Q2 the door's key lookups are own-key lookups (has_): READ_OPS_, READ_ALLOW_, READ_CUSTOMER_, NEED_, the Access map. 'toString',
+  'constructor', '__proto__' as an op = needSignIn like any unknown op; as a tab = refused.
+- Q3 Access Role: blank = tech (old rows); owner / admin / tech / viewer (any case, spaces); anything else = viewer + roleBad (the text as
+  typed) in ident_ and the session answers. The page keeps a.roleBad: the Sign in box 'Role not understood: viewr (treated as viewer). Fix
+  the Role on the Access tab.' (red) and the footer 'role not understood: viewr'.
+- Tests door27 (7), r113 (4).

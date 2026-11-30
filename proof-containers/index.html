@@ -1042,7 +1042,8 @@ body.proof-autofill-mode > *:not(#proof-autofill){display:none !important}
 #proof-status.mirror{position:fixed;left:-10000px;top:0;width:300px;pointer-events:none}   /* 0.76.2 (Suite B B4): off screen, not clipped: WebKit gives innerText for it */   /* 0.70.0: the old line, kept one round as a hidden mirror */
 #proof-msg{position:fixed;left:6px;right:6px;top:calc(env(safe-area-inset-top,0px) + 2px);z-index:2147483647;box-sizing:content-box;font:600 12px/16px system-ui,sans-serif;min-height:16px;max-height:calc(var(--ml,2) * 16px);padding:2px 8px;border-radius:6px;background:rgba(15,23,42,.94);border:1px solid #334155;color:#cbd5e1;white-space:normal;overflow:hidden;overflow-wrap:anywhere;cursor:pointer;-webkit-user-select:none;user-select:none}
 #viewport-canvas-frame .grid-split-partition.proof-nosee{visibility:hidden !important;pointer-events:none !important}#viewport-canvas-frame .grid-row-band.proof-nosee-band{display:none !important}   /* 0.72.0: Who can see */
-.proof-logo-text{font:800 13px/1.1 system-ui,sans-serif;color:#5eead4;letter-spacing:.04em;white-space:nowrap}#proof-signin .ps-look{margin:4px 0 6px;font:13px system-ui,sans-serif;color:#fbbf24}   /* 0.73.0 */
+.proof-logo-text{font:800 13px/1.1 system-ui,sans-serif;color:#5eead4;letter-spacing:.04em;white-space:nowrap}#proof-signin .ps-look{margin:4px 0 6px;font:13px system-ui,sans-serif;color:#fbbf24}
+#proof-signin .ps-rolebad{margin:4px 0 6px;font:600 14px system-ui,sans-serif;color:#fda4af}   /* 0.73.0 */
 #proof-signin .ps-gbtn.ps-hide{display:none}#proof-signin .ps-door{margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,.3);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px}#proof-signin .ps-door label{font-weight:700}#proof-signin .ps-door input{flex:1 1 220px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid #475569;background:#0b1220;color:#e2e8f0;font:14px system-ui,sans-serif}#proof-signin .ps-door button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #64748b;background:transparent;color:inherit;font-weight:700}   /* 0.78.0 */
 #proof-signin .ps-test{margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,.3);display:flex;gap:10px;align-items:center;font-size:12px;opacity:.95}#proof-signin .ps-test button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #f59e0b;background:transparent;color:inherit;font-weight:700;flex:none}#proof-signin .ps-test button.on{background:#f59e0b;color:#1c1203}#proof-testbar{position:fixed;top:var(--pline,0px);right:6px;z-index:2147483646;height:22px;box-sizing:border-box;padding:0 10px;border-radius:0 0 8px 8px;background:#f59e0b;color:#1c1203;font:700 11px/22px system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;pointer-events:auto}   /* 0.77.0 (S8): one declaration each */
 #proof-testbar::before{content:'';position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}   /* 0.77.1 (C5): a 44 px tall tap area, the look unchanged */#proof-scan .ps-mline.held{color:#f59e0b}#proof-signin .ps-switch{display:block;margin:8px 0;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #5eead4;background:#0f213a;color:#e2e8f0;font:600 15px system-ui,sans-serif}   /* 0.73.1 */
@@ -1353,6 +1354,7 @@ body.light-theme #proof-status.warn{color:#675202!important}
 body.light-theme #proof-msg{background-color:#eff2f9!important;border:1px solid #bfcad9!important;color:#415670!important}
 body.light-theme .proof-logo-text{color:#0c5f52!important}
 body.light-theme #proof-signin .ps-look{color:#6d4f02!important}
+body.light-theme #proof-signin .ps-rolebad{color:#ac0419!important}
 body.light-theme #proof-signin .ps-door input{border:1px solid #c2cad6!important;background-color:#f1f4fa!important;color:#3d5677!important}
 body.light-theme #proof-scan .ps-mline.held{color:#754c05!important}
 body.light-theme #proof-signin .ps-switch{background-color:#ecf2fa!important;color:#3d5677!important}
@@ -4177,7 +4179,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.79.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.80.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4187,7 +4189,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.79.0', stamp: '2026-11-29 21:53:45', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.80.0', stamp: '2026-11-30 06:25:35', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8864,7 +8866,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.79.0';
+  const PROOF_VERSION = '0.80.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -8970,7 +8972,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'door.kept': ['Kept this phone\'s door link (...{o}).', '0.79.0'], 'read.big': ['{t} not read (too big for the script): Find may be incomplete; the phone\'s copy is used.', '0.79.0 P5'],
     'read.fail': ['{t} not read ({w}): Find may be incomplete; the phone\'s copy is used.', '0.79.0 P5'], 'find.incomplete': ['The place list may be incomplete (see the footer).', '0.79.0 P5'],
     'hist.signin': ['Sign in to see past visits on the sheet (Tools > Sign in).', '0.79.0 P1'],
-    'door.bad': ['That is not a door link (it starts with https://script.google.com/).', '0.78.0'], 'door.saved': ['Door link saved on this phone. Reading the sheet...', '0.78.0'],
+    'door.bad': ['That is not a door link (it starts with https://script.google.com/).', '0.78.0'], 'door.saved': ['Door link saved on this phone. Reading the sheet...', '0.78.0'], 'door.savedout': ['New door link saved. Signed out: sign in again for this door.', '0.80.0 (Task no. 251 Q1)'],
+    'role.bad': ['Role not understood: {r} (treated as viewer). Fix the Role on the Access tab.', '0.80.0 (Task no. 251 Q3)'], 'role.badfoot': ['role not understood: {r}', '0.80.0 footer'],
     'door.first': ['Paste the door link once on this phone (Tools > Sign in > Door link) to read the sheet.', '0.78.0 first open'],
     'read.needsign': ['{t}: sign in to read it', '0.78.0'], 'read.signin': ['Sign in to see places (Tools > Sign in). Places shown are this phone\'s copy from {t}.', '0.78.0 (c)'], 'read.signin0': ['Sign in to see places (Tools > Sign in).', '0.78.0 (c)'],
     'follow.staysopen': ['Test mode: this follow-up stays open. Turn test mode off and open it again to settle it.', '0.77.0 S5'], 'follow.test': ['(test call)', '0.77.0 S5: a follow-up made in test mode'],
@@ -10315,7 +10318,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (!force && Date.now() - passTry < 600000) return false; passTry = Date.now(); let r = null; passBusy = true; try { paintSignin(); } catch (e) {}
     try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: TOKEN, op: 'session', idToken: gTok.jwt })   /* 0.69.0 (Task no. 228 S3): only Google's token: always a fresh pass */ }).then(x => x.json()), 20000); } catch (e) { r = null; } passBusy = false;
     const a = authGet(); if (r && r.version) try { noteDoor(r.version); } catch (e) {}
-    if (r && r.ok && typeof r.session === 'string' && Number(r.expires) > Date.now()) { a.session = { t: r.session, exp: Number(r.expires) }; a.person = String(r.person || ''); a.role = ROLES[String(r.role || '')] != null ? String(r.role) : ''; a.look = r.look && typeof r.look === 'object' ? r.look : {}; a.last = { at: Date.now(), ok: true }; authSave(a); try { roleApply(); } catch (e) {} if (readSignIn) setTimeout(() => { try { load('signin'); } catch (e) {} }, 50); return true; }
+    if (r && r.ok && typeof r.session === 'string' && Number(r.expires) > Date.now()) { a.session = { t: r.session, exp: Number(r.expires) }; a.person = String(r.person || ''); a.role = ROLES[String(r.role || '')] != null ? String(r.role) : ''; a.roleBad = String(r.roleBad || '').slice(0, 40); a.look = r.look && typeof r.look === 'object' ? r.look : {}; a.last = { at: Date.now(), ok: true }; authSave(a); try { roleApply(); } catch (e) {} if (readSignIn) setTimeout(() => { try { load('signin'); } catch (e) {} }, 50); return true; }
     a.last = { at: Date.now(), ok: false, why: !r ? T('auth.nodoor') : r.error === 'unknown op' ? T('auth.olddoor') : String(r.error || 'no pass').slice(0, 120) };
     if (r && r.needSignIn) { a.session = null; a.person = ''; gTok = null; }   // 0.69.0 (Task S4): refused (not on Access, a bad token): nothing of it is kept
     authSave(a); return false; }
@@ -10330,7 +10333,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     try { r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token: TOKEN, op: 'session', session: a0.session.t }) }).then(x => x.json()), 15000); } catch (e) { return false; }   // offline: the last answer stays
     if (!r) return false; if (r.needSignIn) { authRefused(r); return false; } if (!r.ok) return false;
     const a = authGet(); if (String(a.who || '').toLowerCase() !== String(r.email || '').toLowerCase()) return false;
-    a.person = String(r.person || a.person || ''); if (r.role != null) a.role = ROLES[String(r.role)] != null ? String(r.role) : ''; if (r.look && typeof r.look === 'object') a.look = r.look; authSave(a); roleApply(); return true; }
+    a.person = String(r.person || a.person || ''); if (r.role != null) { a.role = ROLES[String(r.role)] != null ? String(r.role) : ''; a.roleBad = String(r.roleBad || '').slice(0, 40); } if (r.look && typeof r.look === 'object') a.look = r.look; authSave(a); roleApply(); return true; }
   // 0.73.0 (no. 235 S2): the PERSONAL LOOK. Every Access column that is not Email / Person / Role / Notes is personal (the door sends only the
   // signed-in person's own row): a header that matches a Settings row overrides it for that person; a header that matches a Theme row
   // overrides its Dark colour (a Colors name or #hex; '<row> light' = its Light); blank = the normal tab. Never personal: the sign-in and
@@ -10373,6 +10376,10 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       const sec = all && ps.some(p => p.classList.contains('proof-nosee')); if (b.classList.contains('proof-nosee-band') !== sec) b.classList.toggle('proof-nosee-band', sec); }); }
   function authRefused(r) { if (!r || !r.needSignIn) return false; const a = authGet(); a.session = null; authSave(a); gTok = null; try { paintNotes(); paintChip(); } catch (e) {} return true; }   // 0.69.0 (Task S4): the door said no: the pass and the token go
   function gSignOut() { gTok = null; authSave({}); try { google.accounts.id.disableAutoSelect(); } catch (e) {} }
+  // 0.80.0 (Task no. 251 Q1): a door link that CHANGES signs the phone out first (the pass and the Google token belong to the old door);
+  // the same link again changes nothing. Used by Save link and by Use on the '#door=' question.
+  function setDoor(u) { const changed = !!DOOR_LINK && DOOR_LINK !== u, a = authGet(), was = changed && !!(a.session || a.who || gTok); DOOR_LINK = u; try { localStorage.setItem(K_DOORLINK, JSON.stringify(u)); } catch (e) {}
+    if (was) { gSignOut(); try { roleApply(); } catch (e) {} } say(T(was ? 'door.savedout' : 'door.saved'), was ? 'warn' : 'done', was ? 9000 : 6000); try { paintSignin(); } catch (e) {} try { load('reload'); } catch (e) {} }
   const whenTxt = t => { const d = new Date(t); return d.toLocaleDateString() + ' ' + hhmm(d); };
   function whoLine() { const a = authGet(), pass = passBusy ? T('auth.asking') : passOk(a) ? T('auth.pass', { d: whenTxt(a.session.exp) }) : a.last && !a.last.ok ? T('auth.nopasswhy', { why: a.last.why }) : T('auth.nopass');
     if (signedIn()) return T('auth.as', { e: a.who || (gTok && gTok.email) || '', p: personNow() + ', ' + myRole() }) + ' ' + pass;   // 0.72.0: + the Role
@@ -10382,7 +10389,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const el = document.createElement('div'); el.id = 'proof-signin'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('auth.title')); document.body.appendChild(el); paintSignin();
     gLoad().then(() => { gInit(); const box = el.querySelector('.ps-gbtn'); if (box && !box.children.length) google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill' }); }, e => { const m = el.querySelector('.ps-gmsg'); if (m) m.textContent = e.message; }); }
   function paintSignin() { const el = document.getElementById('proof-signin'); if (!el) return; const a = authGet(), keep = el.querySelector('.ps-gbtn');
-    el.innerHTML = '<div class="pt-head"><b>' + esc(T('auth.title')) + '</b><button type="button" data-g="close" aria-label="' + esc(T('tpl.close')) + '">×</button></div><div class="ps-who">' + esc(whoLine()) + '</div>' + (signedIn() && lookLine() ? '<div class="ps-look">' + esc(lookLine()) + '</div>' : '') +
+    el.innerHTML = '<div class="pt-head"><b>' + esc(T('auth.title')) + '</b><button type="button" data-g="close" aria-label="' + esc(T('tpl.close')) + '">×</button></div><div class="ps-who">' + esc(whoLine()) + '</div>' + (signedIn() && a.roleBad ? '<div class="ps-rolebad">' + esc(T('role.bad', { r: a.roleBad })) + '</div>' : '') + (signedIn() && lookLine() ? '<div class="ps-look">' + esc(lookLine()) + '</div>' : '') +
       '<div class="ps-dev">' + esc(T('auth.device', { d: DEVICE_LABEL })) + '</div><div class="ps-gmsg"></div><div class="ps-gslot"></div><div class="ps-acts">' +
       (gValid() && !passOk(a) ? '<button type="button" data-g="pass">' + esc(T('auth.askpass')) + '</button>' : '') + (a.who || gValid() ? '<button type="button" data-g="out">' + esc(T('auth.signout')) + '</button>' : '') + '</div>' +
       '<div class="ps-door"><label>' + esc(T('door.label')) + '</label><span class="ps-doornow">' + esc(DOOR_LINK ? T('door.set', { l: DOOR_LINK.replace(/^https:\/\/script\.google(usercontent)?\.com\//, '').slice(0, 14) + '…' + DOOR_LINK.slice(-10) }) : T('door.none')) + '</span>' +
@@ -10397,7 +10404,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (b.dataset.g === 'switch') { switchOpen = true; paintSignin(); return; }   // 0.73.1
     if (b.dataset.g === 'test') { setTest(!testMode); paintSignin(); return; }
     if (b.dataset.g === 'doorsave') { const inp = document.querySelector('#proof-signin [data-g="doorin"]'), u = String(inp && inp.value || '').trim();   // 0.78.0: the door link, kept on this phone
-      if (!doorOk(u)) { say(T('door.bad'), 'warn', 8000); return; } DOOR_LINK = u; try { localStorage.setItem(K_DOORLINK, JSON.stringify(u)); } catch (e) {} say(T('door.saved'), 'done', 6000); paintSignin(); try { load('reload'); } catch (e) {} return; }   // 0.76.0 (F4)
+      if (!doorOk(u)) { say(T('door.bad'), 'warn', 8000); return; } setDoor(u); return; }   // 0.80.0 (Q1): setDoor signs out on a change   // 0.76.0 (F4)
     if (b.dataset.g === 'close') { switchOpen = false; closeSignin(); } else if (b.dataset.g === 'out') { gSignOut(); try { roleApply(); } catch (x) {} placesFrom = placesFrom > 1 ? placesFrom : (Number((lsGet(K.bundle, null) || {}).placesAt) || info.readAt || 0); paintSignin(); paintNotes();   /* 0.79.0 (P3): the red note at once, no Reload */ say(T('auth.signedout'), 'done', 4000); }
     else if (b.dataset.g === 'pass') { say(T('auth.asking'), 'info', 6000); getPass(true).then(() => { paintSignin(); paintNotes(); }); } }, true);
   window.EngineActions['google-signin'] = () => openSignin();
@@ -14976,7 +14983,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       (info.offline ? ' · sheet not read (' + offWhy() + ') ' + hhmm(info.readAt) : ' · read ' + (info.readAt ? hhmm(info.readAt) : '-')) + ' · ' + info.rows + ' rows, ' + (info.refused + (notes || []).filter(x => /^(Sites|Call types|Comments) row \d+ refused/.test(String(x && x._note || x))).length) + ' refused' + (hf ? ' · ' + hf + ' text cell' + (hf > 1 ? 's' : '') + ' read' : '') + ' · ' + info.tweaks + ' tweaks applied' + (info.pending ? ' (not saved yet)' : '') + (usesB2 ? ' · view ' + viewWord() + ', template ' + (callView.tpl || 'none') + (callView.callType ? ', call type ' + callView.callType : '') : '');   // C1b: the call type
     const unsaved = info.readAt ? changedFrom(applied).length : 0;
     const lost = info.readAt && structChanged();
-    n.innerHTML = '<b>' + esc(head) + '</b>' + (unsaved ? '<br><span class="proof-last">' + unsaved + ' change(s) not saved yet.</span> <button type="button" id="proof-save-now">Save tweaks</button>' : '') + (lost ? '<br><span class="proof-warn">' + esc(NOT_KEPT) + '</span>' : '') + (info.sourceText ? '<br>' + esc(info.sourceText) : '') + (signNote() ? '<br><span class="proof-warn">' + esc(signFrom() > 1 ? T('read.signin', { t: hhmm(new Date(signFrom())) }) : T('read.signin0')) + '</span>' : '') + (Object.keys(readCut).length ? '<br><span class="proof-warn">' + esc(Object.keys(readCut).map(t => readCut[t] === 'big' ? T('read.big', { t }) : readCut[t] === 1 ? T('read.cut', { t }) : T('read.fail', { t, w: String(readCut[t]).slice(0, 60) })).join(' ')) + '</span>' : '') + (lastAction ? '<br><span class="proof-last">' + esc(lastAction) + '</span>' : '') + (visitNote() ? '<br><span class="proof-warn">' + esc(visitNote()) + '</span>' : '') + notes.map(x => '<br>' + esc(x)).join('');
+    n.innerHTML = '<b>' + esc(head) + '</b>' + (unsaved ? '<br><span class="proof-last">' + unsaved + ' change(s) not saved yet.</span> <button type="button" id="proof-save-now">Save tweaks</button>' : '') + (lost ? '<br><span class="proof-warn">' + esc(NOT_KEPT) + '</span>' : '') + (info.sourceText ? '<br>' + esc(info.sourceText) : '') + (signedIn() && authGet().roleBad ? '<br><span class="proof-warn">' + esc(T('role.badfoot', { r: authGet().roleBad })) + '</span>' : '') + (signNote() ? '<br><span class="proof-warn">' + esc(signFrom() > 1 ? T('read.signin', { t: hhmm(new Date(signFrom())) }) : T('read.signin0')) + '</span>' : '') + (Object.keys(readCut).length ? '<br><span class="proof-warn">' + esc(Object.keys(readCut).map(t => readCut[t] === 'big' ? T('read.big', { t }) : readCut[t] === 1 ? T('read.cut', { t }) : T('read.fail', { t, w: String(readCut[t]).slice(0, 60) })).join(' ')) + '</span>' : '') + (lastAction ? '<br><span class="proof-last">' + esc(lastAction) + '</span>' : '') + (visitNote() ? '<br><span class="proof-warn">' + esc(visitNote()) + '</span>' : '') + notes.map(x => '<br>' + esc(x)).join('');
     footRoom(n);
   }
 
@@ -15000,7 +15007,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         if (!/^(all|template|values)$/.test(callView.view)) callView.view = 'template'; if (!callView.revealed || typeof callView.revealed !== 'object') callView.revealed = {}; } catch (e) {}
       try { testMode = lsGet(K_TEST, false) === true; setTimeout(paintTest, 0); } catch (e) {}
       try { if (DOOR_PENDING) setTimeout(() => { const n = DOOR_PENDING; if (!n) return; DOOR_PENDING = '';   // 0.79.0 (Task no. 249 P4): asked once; a tap outside = Keep
-        ask(T('door.ask', { n: doorTail(n), o: doorTail(DOOR_LINK) }), [[T('door.use'), () => { DOOR_LINK = n; try { localStorage.setItem(K_DOORLINK, JSON.stringify(n)); } catch (e) {} say(T('door.saved'), 'done', 6000); try { paintSignin(); } catch (e) {} try { load('reload'); } catch (e) {} }],
+        ask(T('door.ask', { n: doorTail(n), o: doorTail(DOOR_LINK) }), [[T('door.use'), () => setDoor(n)],   /* 0.80.0 (Q1): signs out first */
           [T('door.keep'), () => say(T('door.kept', { o: doorTail(DOOR_LINK) }), 'done', 5000)]]); }, 700); } catch (e) {}
       try { if (!SHEET_ID && !scriptUrl()) setTimeout(() => { if (scriptUrl()) return; say(T('door.first'), 'warn', 15000); try { openSignin(); } catch (e) {} }, 900); } catch (e) {}   // 0.78.0: a new phone: the door link first   // 0.76.0 (F4): the phone's own switch, after the store has started
       try { if (window.innerWidth < 700) lastOpenInspectorState = 'compact'; if (inspectorWindowState !== 'closed') closeInspectorWindow(); } catch (e) {}   // the page opens in Live with the inspector shut
