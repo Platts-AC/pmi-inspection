@@ -4215,7 +4215,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.82.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.82.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4225,7 +4225,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.82.0', stamp: '2026-11-30 19:18:09', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.82.1', stamp: '2026-11-30 21:07:53', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8902,7 +8902,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.82.0';
+  const PROOF_VERSION = '0.82.1';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -9019,7 +9019,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'ph.test': ['Test mode: photos stay on this phone (never sent).', '0.82.0'], 'ph.signin': ['Sign in to send photos (Tools > Sign in). They wait on this phone.', '0.82.0'], 'ph.noplace': ['Pick the place first (Find): the photos wait on this phone.', '0.82.0'],
     'ph.count': ['{n} photo(s){w}', '0.82.0'], 'ph.wait': [' · {n} waiting (they go when there is signal)', '0.82.0'], 'ph.full': ['30 photos wait on this phone: send them first (signal), then take more.', '0.82.0'],
     'ph.bad': ['That picture could not be read on this phone.', '0.82.0'], 'ph.close': ['Close', '0.82.0'], 'ph.delq': ['Delete this photo from the phone? It was not sent.', '0.82.0'],
-    'ph.lost': ['The phone copy is gone: getting it from Drive...', '0.82.0'], 'ph.nocall': ['Open a call first (Find or New), then add photos.', '0.82.0'],
+    'ph.retry': ['Retry', '0.82.1'], 'ph.olddoor': ['the door needs the new script (door-30): tell Danny; the photo waits', '0.82.1 (T3)'], 'ph.lost': ['The phone copy is gone: getting it from Drive...', '0.82.0'], 'ph.nocall': ['Open a call first (Find or New), then add photos.', '0.82.0'],
     'hist.signin': ['Sign in to see past visits on the sheet (Tools > Sign in).', '0.79.0 P1'],
     'door.bad': ['That is not a door link (it starts with https://script.google.com/).', '0.78.0'], 'door.saved': ['Door link saved on this phone. Reading the sheet...', '0.78.0'], 'door.savedout': ['New door link saved. Signed out: sign in again for this door.', '0.80.0 (Task no. 251 Q1)'],
     'role.bad': ['Role not understood: {r} (treated as viewer). Fix the Role on the Access tab.', '0.80.0 (Task no. 251 Q3)'], 'role.badfoot': ['role not understood: {r}', '0.80.0 footer'],
@@ -10429,6 +10429,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // the same link again changes nothing. Used by Save link and by Use on the '#door=' question.
   function doorSeenQ(u) { try { if (/[?&]door=/.test(location.search || '')) localStorage.setItem(K_DOORQ, JSON.stringify(u)); } catch (e) {} }   // 0.81.1 (F2): this address asked once
   function setDoor(u) { const changed = !!DOOR_LINK && DOOR_LINK !== u, a = authGet(), was = changed && !!(a.session || a.who || gTok); DOOR_LINK = u; try { localStorage.setItem(K_DOORLINK, JSON.stringify(u)); } catch (e) {}
+    try { endpoint = ''; lsSet(K.endpoint, ''); } catch (e) {}   // 0.82.1 (T1): the old Tweaks address goes
     if (was) { gSignOut(); try { roleApply(); } catch (e) {} } say(T(was ? 'door.savedout' : 'door.saved'), was ? 'warn' : 'done', was ? 9000 : 6000); try { paintSignin(); } catch (e) {} try { load('reload'); } catch (e) {} }
   const whenTxt = t => { const d = new Date(t); return d.toLocaleDateString() + ' ' + hhmm(d); };
   function whoLine() { const a = authGet(), pass = passBusy ? T('auth.asking') : passOk(a) ? T('auth.pass', { d: whenTxt(a.session.exp) }) : a.last && !a.last.ok ? T('auth.nopasswhy', { why: a.last.why }) : T('auth.nopass');
@@ -13165,13 +13166,14 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       const g = await gviz(TWEAKS_TAB);
       if (g.labels.indexOf('Device name') < 0) throw new Error('the tab "Tweaks" is missing');
       const a = g.rows.map(r => String(r['Save address'] || '').trim()).find(x => /^https:\/\/script\.google(usercontent)?\.com\//.test(x));
-      if (a && a !== endpoint) { endpoint = a; lsSet(K.endpoint, a); }
+      if (a && a !== endpoint && !DOOR_LINK) { endpoint = a; lsSet(K.endpoint, a); }   // 0.82.1 (Task no. 261 T1): the Tweaks 'Save address' only for a phone with NO door link (it can point at another door)
       sheetRows = g.rows.filter(r => String(r['Device name']).trim() === DEVICE).map(r => ({ profile: String(r['Profile']).trim(), cell: String(r['Cell id']).trim(), prop: String(r['Property']).trim(), value: r['Value'] == null ? '' : String(r['Value']) }));
       how = 'sheet';
     } catch (e) { notes.push('Tweaks not read from the sheet (' + e.message + ').'); }
-    if (endpoint) {   // the script's answer is fresher than Google's table, so use it when it works
+    const tu = scriptUrl();   // 0.82.1 (T1): the phone's door link first
+    if (tu) {   // the script's answer is fresher than Google's table, so use it when it works
       try {
-        const r = await withTimeout(fetch(endpoint + '?token=' + TOKEN + '&device=' + encodeURIComponent(DEVICE) + '&t=' + Date.now()), 10000);
+        const r = await withTimeout(fetch(tu + '?token=' + TOKEN + '&device=' + encodeURIComponent(DEVICE) + '&t=' + Date.now()), 10000);
         const d = JSON.parse(await r.text());
         if (d && d.ok && Array.isArray(d.rows)) { sheetRows = d.rows.map(x => ({ profile: x.profile, cell: x.cell, prop: x.prop, value: String(x.value) })); how = 'script'; }
       } catch (e) {}
@@ -13295,11 +13297,12 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     return load('reload').then(() => { lastShort = (info.offline ? (/^offline/.test(offWhy()) ? 'Offline: showing the saved layout' : 'Sheet not read (' + offWhy() + '): showing the saved layout') : 'Reloaded ' + hhmm()) + (lost ? ' · ' + lost + ' unsaved dropped' : ''); /* round A.2: offline = the saved layout */ if (lost) { lastAction += ' ' + lost + ' unsaved inspector change(s) dropped.'; paintNotes(); } });
   }
 
-  async function post(body) {
+  async function post(body, ms) {
     if (testMode) throw new Error(T('test.blocked'));   // 0.77.0 (Task no. 245 S3): Save tweaks / Clear mine send nothing in test mode
-    if (!endpoint) throw new Error('the sheet has no save address yet (Tweaks tab, cell H2)');
+    const url = scriptUrl();   // 0.82.1 (Task no. 261 T1): the phone's door link first (the Tweaks 'Save address' only without one)
+    if (!url) throw new Error('the sheet has no save address yet (Tweaks tab, cell H2)');
     if (needSign() && !signedIn()) throw new Error(T('auth.first'));
-    const r = await withTimeout(fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign(authB(), { device: DEVICE, profile: info.profile }, body)) }), 15000);   // 0.69.0 (Task no. 228 S1): Tweaks writes are signed in too
+    const r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign(authB(), { device: DEVICE, profile: info.profile }, body)) }), ms || 15000);   // 0.69.0 (Task no. 228 S1): Tweaks writes are signed in too
     let d; try { d = JSON.parse(await r.text()); } catch (e) { throw new Error('the script gave no clear answer'); }
     if (d && d.needSignIn) authRefused(d); if (d && d.needRole) roleRefused(d);
     if (!d || !d.ok) throw new Error((d && d.error) || 'refused');
@@ -14399,7 +14402,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // signal / not signed in / no place yet = it waits on the phone; test mode = never sent. A label / note changed after sending = op
   // photoEdit. A tap on a thumbnail = full screen (label + note, < >, swipe, double-tap zoom, X). The phone keeps this call's photos until
   // a new call starts (30 at most on the phone; waiting ones are never dropped).
-  const PH_DB = 'proofc-photos', PH_ST = 'p', PH_CAP = 30, PH_EDGE = 2048, PH_Q = 0.85;
+  const PH_DB = 'proofc-photos', PH_ST = 'p', PH_CAP = 30, PH_EDGE = 2048, PH_Q = 0.85, PH_WAIT = 90000;   // 0.82.1 (T3): a photo may take 90 s on LTE
+  let phStop = '';   // 0.82.1 (T3): 'door' = the door has no photo op (until a Reload); 'auth' = refused sign-in / role (until a sign-in)
   let PH = [], phDb = null, phBusy = false, phAllSys = false, phLoaded = false; const phUrl = {}, phRemote = {};
   const phOpen = () => phDb ? Promise.resolve(phDb) : new Promise((ok, no) => { try { const r = indexedDB.open(PH_DB, 1); r.onupgradeneeded = () => r.result.createObjectStore(PH_ST, { keyPath: 'id' }); r.onsuccess = () => { phDb = r.result; ok(phDb); }; r.onerror = () => no(r.error); } catch (e) { no(e); } });
   const phTx = (mode, fn) => phOpen().then(db => new Promise((ok, no) => { const tx = db.transaction(PH_ST, mode), rq = fn(tx.objectStore(PH_ST)); tx.oncomplete = () => ok(rq && rq.result); tx.onerror = () => no(tx.error); }));
@@ -14407,10 +14411,13 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const phLoad = () => phTx('readonly', st => st.getAll()).then(a => { PH = Array.isArray(a) ? a.sort((x, y) => x.at - y.at) : []; phLoaded = true; phPurge(); phPaint(); }).catch(() => { phLoaded = true; });
   const phTok = () => (call.__visit && call.__visit.token) || '';
   const phMine = () => { const t = phTok(); return t ? PH.filter(x => x.tok === t) : []; };
-  function phPurge() { const t = phTok(); PH.filter(x => x.state === 'sent' && x.tok !== t).forEach(x => { phDel(x.id); if (phUrl[x.id]) { try { URL.revokeObjectURL(phUrl[x.id]); } catch (e) {} delete phUrl[x.id]; } }); PH = PH.filter(x => !(x.state === 'sent' && x.tok !== t)); }
+  function phPurge() { const t = phTok(); if (!t) return;   /* 0.82.1 (T2): no call restored yet = nothing is purged */ PH.filter(x => x.state === 'sent' && x.tok !== t).forEach(x => { phDel(x.id); if (phUrl[x.id]) { try { URL.revokeObjectURL(phUrl[x.id]); } catch (e) {} delete phUrl[x.id]; } }); PH = PH.filter(x => !(x.state === 'sent' && x.tok !== t)); }
   const phLabels = () => String(setOf('photo labels') || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 12);
   const phSrc = x => { if (x.blob) { if (!phUrl[x.id]) { try { phUrl[x.id] = URL.createObjectURL(x.blob); } catch (e) {} } return phUrl[x.id] || ''; } return phRemote[x.id] || ''; };
-  const phShrink = file => new Promise((ok, no) => { const img = new Image(), u = URL.createObjectURL(file);
+  // 0.82.1 (T5): createImageBitmap first (less memory for a 48 MP iPhone photo), the Image way as the fallback
+  const phShrinkBm = async file => { if (typeof createImageBitmap !== 'function') throw new Error('no bitmap'); const bm = await createImageBitmap(file); try { const sc = Math.min(1, PH_EDGE / Math.max(bm.width, bm.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(bm.width * sc)); c.height = Math.max(1, Math.round(bm.height * sc)); c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+      return await new Promise((ok, no) => c.toBlob(bl => { const w = c.width, h = c.height; c.width = c.height = 0; bl ? ok({ blob: bl, w, h }) : no(new Error('no blob')); }, 'image/jpeg', PH_Q)); } finally { try { bm.close(); } catch (e) {} } };
+  const phShrinkImg = file => new Promise((ok, no) => { const img = new Image(), u = URL.createObjectURL(file);
     img.onload = () => { const sc = Math.min(1, PH_EDGE / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc)); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
       c.toBlob(bl => { const w = c.width, h = c.height; c.width = c.height = 0; bl ? ok({ blob: bl, w, h }) : no(new Error('no blob')); }, 'image/jpeg', PH_Q); };
     img.onerror = () => { URL.revokeObjectURL(u); no(new Error('could not be opened')); }; img.src = u; });
@@ -14420,7 +14427,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (!call.__visit && !callPid()) { say(T('ph.nocall'), 'warn', 7000); return; }
     for (const f of files) {
       if (PH.length >= PH_CAP) { const old = PH.filter(x => x.state === 'sent' && x.tok !== phTok()).concat(PH.filter(x => x.state === 'sent'))[0]; if (old) { phDel(old.id); PH = PH.filter(x => x !== old); } else { say(T('ph.full'), 'warn', 9000); break; } }
-      let sh = null; try { sh = await phShrink(f); } catch (e) { say(T('ph.bad'), 'warn', 7000); continue; }
+      let sh = null; try { sh = await phShrinkBm(f); } catch (e) { try { sh = await phShrinkImg(f); } catch (e2) { say(T('ph.bad'), 'warn', 7000); continue; } }
+      if (files.length > 1) await new Promise(r => setTimeout(r, 150));   // 0.82.1 (T5): a breath between album files (iPhone memory)
       const V = visitOf(), sys = (call.__sys && call.__sys.cur) || 'A', d = new Date(), P0 = placeById(callPid());
       const x = { id: 'PH-' + ymd(d).replace(/-/g, '') + '-' + rand(8), tok: V.token, visitId: rowVid(sys), placeId: callPid(), placeName: P0 ? placeTitle(P0) : String(call['f:customer'] || call['f:address'] || '').trim(), systemId: sys,
         sysLabel: (call.__sys && call.__sys.labels && call.__sys.labels[sys]) || ('SYS ' + ((call.__sys && call.__sys.order ? call.__sys.order.indexOf(sys) : 0) + 1)), label: phLabels()[0] || 'Photo', note: '', taken: phStamp(d),
@@ -14429,27 +14437,33 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     phPaint(); try { markActive(); } catch (e) {} phPump(); }
   async function phPump() { if (phBusy) return; phBusy = true;
     try { for (const x of PH.slice()) {
-        if (testMode || x.state === 'test' || x.state === 'failed' || !scriptUrl() || !signedIn()) continue;
-        if (x.state === 'waiting') { if (!x.placeId && x.tok === phTok()) { const pid = callPid(); if (!pid) continue; x.placeId = pid; const P0 = placeById(pid); if (P0) x.placeName = placeTitle(P0); x.test = isTestPid(pid) ? 'yes' : ''; }   /* a photo of an EARLIER call that never got a place goes into the 'no place' folder (never stuck on the phone) */
-          let d = null; try { d = await post({ op: 'photo', photoId: x.id, visitId: x.visitId, placeId: x.placeId, placeName: x.placeName, systemId: x.systemId, sysLabel: x.sysLabel, label: x.label, note: x.note, taken: x.taken, mime: 'image/jpeg', w: x.w, h: x.h, test: x.test, data: await phB64(x.blob) }); }
-          catch (e) { const m = String(e && e.message || e); if (/too large|not a picture/i.test(m)) { x.state = 'failed'; x.err = m; phPut(x); } else x.err = m; continue; }
+        if (testMode || x.state === 'test' || x.state === 'failed' || !scriptUrl() || !signedIn() || phStop) continue;
+        if (x.state === 'waiting') { if (x.tok === phTok() && (!x.placeId || /^NU-/.test(x.placeId))) { const pid = callPid(); if (!pid || /^NU-/.test(pid)) continue; x.placeId = pid;   /* 0.82.1 (T5): a new unit waits for its real Place Id */ const P0 = placeById(pid); if (P0) x.placeName = placeTitle(P0); x.test = isTestPid(pid) ? 'yes' : ''; }   /* a photo of an EARLIER call that never got a place goes into the 'no place' folder (never stuck on the phone) */
+          if (/^NU-/.test(x.placeId)) continue;
+          let d = null; try { d = await post({ op: 'photo', photoId: x.id, visitId: x.visitId, placeId: x.placeId, placeName: x.placeName, systemId: x.systemId, sysLabel: x.sysLabel, label: x.label, note: x.note, taken: x.taken, mime: 'image/jpeg', w: x.w, h: x.h, test: x.test, data: await phB64(x.blob) }, PH_WAIT); }
+          catch (e) { const m = String(e && e.message || e);   // 0.82.1 (Task no. 261 T3): sorted; the reason is kept on the phone
+            if (/too large|not a picture|Visit Id/i.test(m)) { x.state = 'failed'; x.err = m; phPut(x); }
+            else if (/^too big$|unknown op/i.test(m)) { x.err = T('ph.olddoor'); phPut(x); phStop = 'door'; break; }
+            else if (/sign in|may not|role|signed/i.test(m) || !signedIn()) { x.err = m; phPut(x); phStop = 'auth'; break; }
+            else { x.err = m; phPut(x); } continue; }
           x.state = 'sent'; x.fileId = d.fileId || ''; x.err = ''; x.edited = false; phPut(x); phPaint(); try { markActive(); } catch (e) {} continue; }
         if (x.state === 'sent' && x.edited) { try { await post({ op: 'photoEdit', photoId: x.id, label: x.label, note: x.note }); x.edited = false; phPut(x); } catch (e) {} } } }
     finally { phBusy = false; phPaint(); } }
   setInterval(() => { try { phPump(); } catch (e) {} }, 30000); window.addEventListener('online', () => phPump()); document.addEventListener('visibilitychange', () => { if (!document.hidden) phPump(); });
+  setInterval(() => { if (phStop === 'auth' && signedIn()) { phStop = ''; phPump(); } }, 5000);   // 0.82.1 (T3): a sign-in lets them go again
   window.__proofPhotos = { pump: () => phPump(), list: () => PH.map(x => ({ id: x.id, state: x.state, label: x.label, visitId: x.visitId })) };
   function phStatus() { const m = phMine(), w = m.filter(x => x.state === 'waiting').length;
     if (testMode) return T('ph.test'); if (w && !signedIn()) return T('ph.signin'); if (w && !callPid()) return T('ph.noplace');
     return m.length ? T('ph.count', { n: m.length, w: w ? T('ph.wait', { n: w }) : '' }) : T('ph.none'); }
   function phPaint() { const el = document.getElementById('proof-photosbox'); if (!el || el.style.display === 'none') return; const f = document.activeElement; if (f && el.contains(f) && f.tagName === 'INPUT' && f.type === 'text') return;
     const sys = (call.__sys && call.__sys.cur) || 'A', all = phMine(), list = (phAllSys ? all : all.filter(x => x.systemId === sys)).slice().reverse(), labs = phLabels();
-    const st = x => x.state === 'sent' ? T('ph.sent') : x.state === 'waiting' ? T('ph.waiting') + (x.err ? ' (' + x.err.slice(0, 60) + ')' : '') : x.state === 'test' ? 'test mode' : T('ph.notsent', { w: x.err || '?' });
+    const st = x => x.state === 'sent' ? T('ph.sent') : x.state === 'waiting' ? T('ph.waiting') + (x.err ? ' (' + x.err.slice(0, 80) + ')' : '') : x.state === 'test' ? 'test mode' : T('ph.notsent', { w: x.err || '?' });
     el.innerHTML = '<div class="pp-head"><b>' + esc(T('ph.title')) + '</b><span>' + esc(callTitle() || '') + '</span><button type="button" class="pp-x" data-p="close" aria-label="Close">×</button></div>' +
       '<div class="pp-acts"><label class="pp-btn">' + esc(T('ph.take')) + '<input type="file" accept="image/*" capture="environment" hidden data-p="cam"></label><label class="pp-btn">' + esc(T('ph.album')) + '<input type="file" accept="image/*" multiple hidden data-p="album"></label>' +
       (call.__sys && call.__sys.order && call.__sys.order.length > 1 ? '<button type="button" class="pp-btn" data-p="all">' + esc(T(phAllSys ? 'ph.this' : 'ph.all')) + '</button>' : '') + '</div>' +
       '<div class="pp-status">' + esc(phStatus()) + '</div><div class="pp-grid">' + list.map(x => '<div class="pp-item" data-st="' + x.state + '"><img alt="" data-pv="' + x.id + '" src="' + esc(phSrc(x)) + '"><div class="pp-state">' + esc(x.sysLabel + ' · ' + st(x)) + '</div>' +
         '<div class="pp-labels">' + labs.map(l => '<button type="button" class="pp-chip' + (l === x.label ? ' on' : '') + '" data-pl="' + x.id + '|' + esc(l) + '">' + esc(l) + '</button>').join('') + '</div>' +
-        '<input type="text" class="pp-note" data-pn="' + x.id + '" placeholder="' + esc(T('ph.note')) + '" value="' + esc(x.note || '') + '">' + (x.state !== 'sent' ? '<button type="button" class="pp-del" data-pd="' + x.id + '">' + esc(T('ph.del')) + '</button>' : '') + '</div>').join('') + '</div>' +
+        '<input type="text" class="pp-note" data-pn="' + x.id + '" placeholder="' + esc(T('ph.note')) + '" value="' + esc(x.note || '') + '">' + (x.state === 'failed' ? '<button type="button" class="pp-del pp-retry" data-pr="' + x.id + '">' + esc(T('ph.retry')) + '</button>' : '') + (x.state !== 'sent' ? '<button type="button" class="pp-del" data-pd="' + x.id + '">' + esc(T('ph.del')) + '</button>' : '') + '</div>').join('') + '</div>' +
       '<button type="button" class="pp-close" data-p="close">' + esc(T('ph.close')) + '</button>';
     list.forEach(x => { if (!x.blob && x.fileId && !phRemote[x.id]) phFetch(x, true); }); }
   function phFetch(x, thumb) { return post({ op: 'photoGet', fileId: x.fileId, thumb: !!thumb }).then(d => { phRemote[x.id] = 'data:' + (d.mime || 'image/jpeg') + ';base64,' + d.data; phPaint(); phViewPaint(); }).catch(() => {}); }
@@ -14460,7 +14474,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   document.addEventListener('change', e => { const t = e.target; if (!t || !t.closest || !t.closest('#proof-photosbox')) return;
     if (t.dataset.p === 'cam' || t.dataset.p === 'album') { const fs = Array.from(t.files || []); t.value = ''; phAdd(fs); return; }
     if (t.dataset.pn) { const x = PH.find(y => y.id === t.dataset.pn); if (x && x.note !== t.value) { x.note = String(t.value).slice(0, 500); if (x.state === 'sent') x.edited = true; phPut(x); phPump(); } } });
-  document.addEventListener('click', e => { const t = e.target; const box = t && t.closest && t.closest('#proof-photosbox'); if (!box) return; const b = t.closest('[data-p],[data-pl],[data-pd],[data-pv]'); if (!b) return;
+  document.addEventListener('click', e => { const t = e.target; const box = t && t.closest && t.closest('#proof-photosbox'); if (!box) return; const b = t.closest('[data-p],[data-pl],[data-pd],[data-pv],[data-pr]'); if (!b) return;
+    if (b.dataset.pr) { const x = PH.find(y => y.id === b.dataset.pr); if (x) { x.state = 'waiting'; x.err = ''; phPut(x); phStop = ''; phPaint(); phPump(); } return; }   // 0.82.1 (T3)
     if (b.dataset.p === 'close') { closePhotos(); return; } if (b.dataset.p === 'all') { phAllSys = !phAllSys; phPaint(); return; }
     if (b.dataset.pl) { const [id, l] = [b.dataset.pl.slice(0, b.dataset.pl.indexOf('|')), b.dataset.pl.slice(b.dataset.pl.indexOf('|') + 1)], x = PH.find(y => y.id === id); if (x && x.label !== l) { x.label = l; if (x.state === 'sent') x.edited = true; phPut(x); phPaint(); phPump(); } return; }
     if (b.dataset.pd) { const x = PH.find(y => y.id === b.dataset.pd); if (!x || x.state === 'sent') return; ask(T('ph.delq'), [[T('ph.del'), () => { phDel(x.id); PH = PH.filter(y => y !== x); phPaint(); try { markActive(); } catch (e2) {} }], [T('test.keep'), () => {}]]); return; }
@@ -14471,8 +14486,10 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function phView(id) { phVi = id; let v = document.getElementById('proof-photoview'); if (!v) { v = document.createElement('div'); v.id = 'proof-photoview'; document.body.appendChild(v);
       let lastStep = 0; v.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-v]'); if (!b) return; e.stopPropagation(); if (b.dataset.v === 'close') { phViewClose(); return; } if (Date.now() - lastStep < 350) return; lastStep = Date.now(); phViewStep(b.dataset.v === 'next' ? 1 : -1); });   /* one step per tap (the page's tap echo can send a second click) */
       let sx = 0, sy = 0, lastTap = 0; v.addEventListener('touchstart', e => { if (e.touches.length !== 1) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-      v.addEventListener('touchend', e => { if (v.classList.contains('zoom')) return; const t = e.changedTouches[0]; if (!t) return; const dx = t.clientX - sx, dy = t.clientY - sy; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) phViewStep(dx < 0 ? 1 : -1); }, { passive: true });
-      v.addEventListener('dblclick', e => { if (e.target.tagName === 'IMG') v.classList.toggle('zoom'); }); }
+      v.addEventListener('touchend', e => { const t = e.changedTouches[0]; if (!t) return; const dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && e.target && e.target.tagName === 'IMG') { const now = Date.now(); if (now - lastTap < 300) { v.classList.toggle('zoom'); lastTap = 0; v.dataset.tz = String(now); return; } lastTap = now; return; }   // 0.82.1 (T6): two taps = zoom (iPhone has no dblclick)
+        if (v.classList.contains('zoom')) return; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) phViewStep(dx < 0 ? 1 : -1); }, { passive: true });
+      v.addEventListener('dblclick', e => { if (e.target.tagName === 'IMG' && Date.now() - Number(v.dataset.tz || 0) > 600) v.classList.toggle('zoom'); }); }   // a touch double tap already zoomed (no second toggle)
     v.style.display = ''; v.classList.remove('zoom'); phViewPaint(); }
   function phViewPaint() { const v = document.getElementById('proof-photoview'); if (!v || v.style.display === 'none' || !phVi) return; const l = phViewList(), i = l.findIndex(x => x.id === phVi), x = l[i]; if (!x) { phViewClose(); return; }
     const src = phSrc(x); if (!src && x.fileId && !phRemote[x.id]) { say(T('ph.lost'), 'info', 4000); phFetch(x, false); }
@@ -14481,7 +14498,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       (l.length > 1 ? '<button type="button" class="pv-prev" data-v="prev" aria-label="Previous">‹</button><button type="button" class="pv-next" data-v="next" aria-label="Next">›</button>' : ''); }
   function phViewStep(n) { const l = phViewList(), i = l.findIndex(x => x.id === phVi); if (!l.length) return; phVi = l[(i + n + l.length) % l.length].id; const v = document.getElementById('proof-photoview'); if (v) v.classList.remove('zoom'); phViewPaint(); }
   function phViewClose() { const v = document.getElementById('proof-photoview'); if (v) v.style.display = 'none'; phVi = null; }
-  try { phLoad(); } catch (e) {}
+  // 0.82.1 (T2): phLoad runs after the call is restored (see the boot, after call = lsGet(K.call))
   window.EngineActions['open-followups'] = () => { try { if (document.body.classList.contains('proof-tray-open')) toggleTray(); } catch (e) {} openFollowList(); };   // 0.77.1 (C5): the Tools tray closes behind it
   document.addEventListener('click', e => {
     const t = e.target; if (!t || !t.closest) return;
@@ -15169,7 +15186,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (AUTOFILL) { document.body.classList.add('proof-ready'); setTimeout(autofillPage, 0); return; }   // the test page only: no layout read, no sheet calls
     Promise.all([STORE_READY, TAB_READY]).then(([, mine]) => { if (!mine) { tabCover('also'); return; }   // 0.22.1: another tab is open: the heads-up first
       // 0.20.0: the store has started (IndexedDB or localStorage only): read what was kept, then draw
-      try { DEVICE = deviceName(); call = lsGet(K.call, {}) || {}; endpoint = lsGet(K.endpoint, '') || ''; callView = Object.assign(VIEW_DEFAULT(), lsGet(K_VIEW, {}) || {});
+      try { DEVICE = deviceName(); call = lsGet(K.call, {}) || {}; endpoint = lsGet(K.endpoint, '') || ''; setTimeout(() => { try { phLoad(); } catch (e) {} }, 0); callView = Object.assign(VIEW_DEFAULT(), lsGet(K_VIEW, {}) || {});
         if (!/^(all|template|values)$/.test(callView.view)) callView.view = 'template'; if (!callView.revealed || typeof callView.revealed !== 'object') callView.revealed = {}; } catch (e) {}
       try { testMode = lsGet(K_TEST, false) === true; setTimeout(paintTest, 0); } catch (e) {}
       try { if (DOOR_PENDING) setTimeout(() => { const n = DOOR_PENDING; if (!n) return; DOOR_PENDING = '';   // 0.79.0 (Task no. 249 P4): asked once; a tap outside = Keep

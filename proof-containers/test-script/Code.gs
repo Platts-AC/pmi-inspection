@@ -1,5 +1,7 @@
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
+// door-30 (proof 0.82.1, Prompts no. 262, Task no. 261): a save takes the Visits 'Photos' count from the Photos tab (another phone's lower
+//   count never wins); photoEdit_ under the script lock; prepareLiveRun blanks the Tweaks 'Save address' (it pointed at the test door).
 // door-29 (proof 0.82.0, Prompts no. 260 S1): PHOTOS. op 'photo' (a pass + tech) files one picture (JPEG / PNG / HEIC / WebP by its first
 //   bytes, 4 MB at most) in this door's own private Drive root ('PMI Photos (test)' / '(live)', made once, id in Script property
 //   PHOTOS_FOLDER_ID) > a folder per place ('<name> - <Place Id>') > a folder per visit ('<date> <hhmm> - <name> - <system> - <Visit Id>');
@@ -129,7 +131,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-29', DOOR_NO_ = 29;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-30', DOOR_NO_ = 30;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
@@ -417,6 +419,7 @@ function visitsSave_(b, body) {
     if (fc.placeId) fixed['Place Id'] = fc.placeId;
     else if (/^NU-/.test(String(fixed['Place Id'] || ''))) fixed['Place Id'] = '';   // test-door-7: a unit in waiting the door could not make: no made-up Place Id on the row
     try { placeLoc_(ss, String(fixed['Place Id'] || ''), b.loc, fixed, at, vid); } catch (eL) {}   // test-door-7 part 3: Lat / Lng into EMPTY Places cells only
+    try { var pcnt = photoCount_(ss, vid); if (pcnt) fixed['Photos'] = String(pcnt); } catch (eP) {}   // door-30 (T4): the Photos tab knows every phone's photos
     VISITS_FIXED.forEach(function (c) { var i = byHead[c]; if (i == null) return;
       if (c === 'Visit Id') return put(i, vid);
       if (c === 'Last saved') return put(i, at);
@@ -1086,6 +1089,7 @@ function prepareLive_(dry) {
   undo.forEach(function (sh) { out.push([dry ? 'would delete tab' : 'deleted tab', sh.getName(), Math.max(0, sh.getLastRow() - 1), 'undo copy']); });
   var tw = prepRows_(ss, 'Tweaks'); if (tw >= 0) out.push(['kept', 'Tweaks', tw, 'your phones\' layout tuning']);
   out.push([dry ? 'would blank' : 'blanked', 'Settings: Script url', '', 'it pointed at the test door']);
+  out.push([dry ? 'would blank' : 'blanked', 'Tweaks: Save address', '', 'it pointed at the test door']);
   TEST_PLACES_.forEach(function (p) { out.push([dry ? 'would add TEST place' : 'added TEST place', p['Place Id'], '', p['Name'] || p['Customer'] || p['Address']]); });
   var A = tabOf_(ss, 'Access'); if (A) { var ce = A.col('Email'), cp = A.col('Person'), cr = A.col('Role'), cn = A.col('Notes');
     A.all().forEach(function (r) { var who = (cp >= 0 ? r[cp] : '') + ' ' + (cn >= 0 ? r[cn] : ''); out.push(['Access row', ce >= 0 ? r[ce] : '', cr >= 0 ? r[cr] : '', /fake|test/i.test(who) ? 'check this (says fake / test): ' + who.trim() : String(cp >= 0 ? r[cp] : '')]); }); }
@@ -1093,6 +1097,7 @@ function prepareLive_(dry) {
     PREP_DATA_.forEach(function (n) { var sh = ss.getSheetByName(n); if (sh && sh.getLastRow() > 1) sh.deleteRows(2, sh.getLastRow() - 1); });
     undo.forEach(function (sh) { ss.deleteSheet(sh); });
     var S0 = tabOf_(ss, 'Settings'); if (S0) { var r0 = S0.rowOf('Setting', 'Script url'); if (r0) S0.set(r0, 'Value', ''); }
+    var TW = tabOf_(ss, 'Tweaks'); if (TW && TW.col('Save address') >= 0) { for (var tr = 2, tl = ss.getSheetByName('Tweaks').getLastRow(); tr <= tl; tr++) if (String(TW.get(tr, 'Save address')).trim()) TW.set(tr, 'Save address', ''); }   // door-30 (T1): it pointed at the test door
     ['Places', 'Visits'].forEach(function (n) { var sh = ss.getSheetByName(n); if (sh) prepEnsureCol_(sh, 'Test'); });
     var P = tabOf_(ss, 'Places'); if (P) TEST_PLACES_.forEach(function (p) { var o = {}; Object.keys(p).forEach(function (k) { o[k] = p[k]; }); o['Address key'] = addrKey_(p['Address'] || p['Key from'] || ''); delete o['Key from'];   /* a unit: no Address (as the sheet keeps units), the key from the building + unit */ o['Active'] = 'yes'; o['Test'] = 'yes'; o['Created by'] = 'prepareLive (TEST)'; o['Created at'] = now_(); P.append(o); });
     var R = tabOf_(ss, 'Place rules'); if (R) TEST_RULES_.forEach(function (x) { R.append(x); });
@@ -1168,9 +1173,10 @@ function photo_(b) {
     return { ok: true, photoId: pid, fileId: file.getId(), saved: now_(), n: n };
   } finally { lock.releaseLock(); }
 }
-function photoEdit_(b) { var ss = book_(), pid = String(b.photoId || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 60), T = tabOf_(ss, PHOTO_TAB_), r = T && pid ? T.rowOf('Photo Id', pid) : 0;
-  if (!r) return { ok: false, error: 'That photo is not on the sheet yet.' };
-  if (b.label != null) T.set(r, 'Label', photoSafe_(b.label, 30)); if (b.note != null) T.set(r, 'Note', photoClip_(b.note, 500)); return { ok: true, photoId: pid }; }
+function photoEdit_(b) { var lock = LockService.getScriptLock(); lock.waitLock(20000);   // door-30 (T4): under the lock like photo_
+  try { var ss = book_(), pid = String(b.photoId || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 60), T = tabOf_(ss, PHOTO_TAB_), r = T && pid ? T.rowOf('Photo Id', pid) : 0;
+    if (!r) return { ok: false, error: 'That photo is not on the sheet yet.' };
+    if (b.label != null) T.set(r, 'Label', photoSafe_(b.label, 30)); if (b.note != null) T.set(r, 'Note', photoClip_(b.note, 500)); return { ok: true, photoId: pid }; } finally { lock.releaseLock(); } }
 function photoInRoot_(f, rootId) { var cur = f; for (var i = 0; i < 4; i++) { var it = cur.getParents(); if (!it.hasNext()) return false; cur = it.next(); if (cur.getId() === rootId) return true; } return false; }
 function photoGet_(b) { book_(); var id = String(b.fileId || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80), f = null, root = null;
   if (!id) return { ok: false, error: 'No photo was named.' };

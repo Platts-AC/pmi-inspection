@@ -993,3 +993,16 @@
   '(live)' in the door's Drive (Script property PHOTOS_FOLDER_ID), never shared; the main app's 'PMI Calls' is never touched.
 - S2 (next): History thumbnails + full view, Report line, scan 'Keep this photo', delete a sent photo (to a 'Removed' folder).
 - Tests door29 (12), r120 (6); harness fake DriveApp + Utilities blobs.
+
+## 0.82.1 + door-30 (Prompts no. 262, Task no. 261 T1-T6): photo fixes
+- T1 post() (photo, photoEdit, photoGet, Save tweaks, Clear mine) and the Tweaks read use scriptUrl() = the phone's door link first; the
+  Tweaks 'Save address' (H2) only for a phone with NO door link and never overwrites anything when one is set; setDoor() clears it; the
+  door's prepareLiveRun blanks it. No op can reach another door than the phone's link.
+- T2 phPurge does nothing before the call is restored; phLoad runs after call = lsGet(K.call) at boot.
+- T3 op photo waits 90 s; 'too large' / 'not a picture' / Visit Id = failed (reason kept) + Retry; 'too big' / 'unknown op' (a door
+  without the photo op) = waiting 'the door needs the new script', pumping stops until a Reload; a refused sign-in / role stops it until
+  a sign-in.
+- T4 door: saveVisit takes Visits 'Photos' from the Photos tab when it has rows; photoEdit_ under the script lock.
+- T5 createImageBitmap first (Image fallback), 150 ms between album files; a photo of a new unit (NU-) waits for the real Place Id.
+- T6 two taps on the full-screen photo = zoom (touchend), dblclick kept without a double toggle.
+- Tests door30 (4), r121 (4).
