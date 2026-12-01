@@ -1059,3 +1059,20 @@
   Items Id report.share); a sheet row with Content 'share-report' wins.
 - The grey placeholder of an empty box = Short label || Name (Target SC, Target SH).
 - Test r124 (9).
+
+## 0.85.0 (Prompts no. 269): scan tag off, SC / SH within range, scanned photos saved (no door change)
+- Settings 'Scan tag' off (default) / on: paintFromTags skips a tag whose entry has .scan (a History 'Use in this call' tag is drawn as
+  before); the yellow '...' (drawn with the line) and its menu 'Brought in' stay.
+- SC / SH report line (targetLine, before specLine): with Target SC / SH filled, ONE line from Settings 'SC report line' / 'SH report
+  line' (blank = 'SC: {measured} (target {target} {tol}), {result}'), placeholders {measured} {target} {tol} {result} {finding} {label};
+  result = Labels sc.within / sc.high / sc.low by |measured - target| <= tolerance; tolerance = the call's own (call.__tol, the '±N' chip
+  in the Target box, 1-5, a new call starts from Settings) or Settings 'SC tolerance' 3 / 'SH tolerance' 5. {finding} = SC Finding,
+  folded (reportItems leaves its own line out). SH has no finding field.
+- SC out of range: a 'High: pick a comment' / 'Low: pick a comment' chip under SC Finding (Labels sc.chip.*; the under-row of 0.84.0)
+  opens the same comment list with that direction first (openPick(F, dir)); never filled by itself. Direction of a comment: 'High: ' /
+  'Low: ' at the start on the Comments tab (not shown, not inserted), else its words (above / high / over, below / low / under).
+- Scanned photos: Settings 'Save scanned photos' yes (default): scanPhotos -> scanSave -> phAdd(files, { label from the kind (Labels
+  ph.scanlab.*), noPlace for a day list, keys }) before the read; a day list photo has no Place Id and its own V-<date>-DL<id> (the door's
+  'no place' folder), never tied to the open call. The review shows every picked picture (S0.pics, read or not); tap = the PHOTOS viewer
+  (phTemp list; the saved full picture when there is one, else the scan thumbnail).
+- Test r125 (11).
