@@ -4215,7 +4215,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.82.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.83.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4225,7 +4225,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.82.1', stamp: '2026-11-30 21:07:53', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.83.0', stamp: '2026-12-01 02:27:38', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8902,7 +8902,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.82.1';
+  const PROOF_VERSION = '0.83.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -12011,7 +12011,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const b = e.target && e.target.closest && e.target.closest('.proof-box'); if (!b) return;
     const k = b.dataset.key;
     if (k in find || isDraft(k)) { find[k] = b.value; if (FIND_KEYS[k]) { nearMe = null; paintResults(); } }   // 0.38.0: typing leaves Near me   // C1a: a New customer box fills the draft
-    else { call[k] = b.value; { const p = cellOfPart(b.closest('.grid-split-partition')); if (p && p.proofField && p.proofField.calc) setSrc(k, String(b.value).trim() ? 'typed' : ''); } runCalcs(); lsSet(K.call, call); try { paintLimit(b); applyVis(); paintFolds(); } catch (e) {} }   // C2a: calc values and fold status, no redraw   // round B2: Hard min / max note; when-filled Lines
+    else { call[k] = b.value; { const p = cellOfPart(b.closest('.grid-split-partition')); if (p && p.proofField && p.proofField.calc) setSrc(k, String(b.value).trim() ? 'typed' : ''); } runCalcs(); lsSet(K.call, call); try { paintLimit(b); applyVis(); paintFolds(); if (TARGET_FOR[k]) paintSpec(); } catch (e) {} }   // C2a: calc values and fold status, no redraw   // round B2: Hard min / max note; when-filled Lines
   });
   document.addEventListener('click', e => {
     const h = e.target && e.target.closest && e.target.closest('.proof-hit'); if (!h) return;
@@ -12906,9 +12906,14 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     f.system = sid; f.pieces = pieces; f.spec = spec; f.specFrom = specFrom;
   }
   const specOf = id => ((call.__file || {}).spec || {})[id] || null;
+  // 0.83.0 (Prompts no. 266): the call's own Target Subcooling / Target Superheat box (door-31 migration, Field Ids f:targetSC / f:targetSH)
+  // beats the file's rating in the grey hint beside Subcooling / Superheat (blank box = the file's rating as before)
+  const TARGET_OF = { subcooling: 'f:targetSC', superheat: 'f:targetSH' }, TARGET_FOR = { 'f:targetSC': 1, 'f:targetSH': 1 };
+  const hintOf = F => { if (!F) return null; const t = F.calc && F.calc.rule ? TARGET_OF[String(F.calc.rule.name).toLowerCase()] : '', v = t ? String(call[t] == null ? '' : call[t]).trim() : '';
+    return v ? { word: 'target', v, unit: unitText(F.unit).trim() } : specOf(F.id); };
   function paintSpec() {   // small grey 'rated 14.1 A' beside the measured box (the main app's pmi-spec); editors take their ratings inside
-    document.querySelectorAll('#viewport-canvas-frame .proof-spec').forEach(x => { const p = boxCell(x.closest('.proof-cell') && x.closest('.proof-cell').querySelector('.proof-box')); if (!p || !p.proofField || !specOf(p.proofField.id)) x.remove(); });
-    document.querySelectorAll('#viewport-canvas-frame .proof-box').forEach(bx => { const p = boxCell(bx); if (!p || !p.proofField || edOf(p)) return; const sp = specOf(p.proofField.id); if (!sp) return;
+    document.querySelectorAll('#viewport-canvas-frame .proof-spec').forEach(x => { const p = boxCell(x.closest('.proof-cell') && x.closest('.proof-cell').querySelector('.proof-box')); if (!p || !p.proofField || !hintOf(p.proofField)) x.remove(); });
+    document.querySelectorAll('#viewport-canvas-frame .proof-box').forEach(bx => { const p = boxCell(bx); if (!p || !p.proofField || edOf(p)) return; const sp = hintOf(p.proofField); if (!sp) return;
       const cell = bx.closest('.proof-cell'); if (!cell) return; let el = cell.querySelector('.proof-spec'); if (!el) { el = document.createElement('span'); el.className = 'proof-spec'; el.setAttribute('aria-label', 'from file'); cell.appendChild(el); }
       const t = sp.word + ' ' + sp.v + (sp.unit ? ' ' + sp.unit : ''); if (el.textContent !== t) el.textContent = t; bx.classList.add('has-spec');
       const part = cell.closest('.grid-split-partition'), u = part && part.querySelector('span.font-mono.text-cyan-400'), cr = cell.getBoundingClientRect();   // 0.52.0 (PART H): left of the box's own unit (the corner sub label)

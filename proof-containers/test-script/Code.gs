@@ -1,5 +1,7 @@
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
+// door-31 (proof 0.83.0, Prompts no. 266, Task no. 265 Round 1): migrateParityDry() / migrateParity() (Run menu): the main app's missing
+//   Entry boxes, 5 calcs, comment lists, wheels and Hard min / max onto this door's sheet; the Long test page removed. See the block at the end.
 // door-30 (proof 0.82.1, Prompts no. 262, Task no. 261): a save takes the Visits 'Photos' count from the Photos tab (another phone's lower
 //   count never wins); photoEdit_ under the script lock; prepareLiveRun blanks the Tweaks 'Save address' (it pointed at the test door).
 // door-29 (proof 0.82.0, Prompts no. 260 S1): PHOTOS. op 'photo' (a pass + tech) files one picture (JPEG / PNG / HEIC / WebP by its first
@@ -131,7 +133,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-30', DOOR_NO_ = 30;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-31', DOOR_NO_ = 31;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
@@ -1186,4 +1188,238 @@ function photoGet_(b) { book_(); var id = String(b.fileId || '').replace(/[^A-Za
   var bl = null; if (b.thumb) { try { bl = f.getThumbnail(); } catch (e) { bl = null; } }
   if (!bl) { if (f.getSize() > PHOTO_MAX_) return { ok: false, error: 'That photo is too large to bring over.' }; bl = f.getBlob(); }
   return { ok: true, fileId: id, mime: bl.getContentType ? String(bl.getContentType() || f.getMimeType()) : String(f.getMimeType()), thumb: !!(b.thumb && bl !== null && bl.getBytes().length !== f.getSize()), data: Utilities.base64Encode(bl.getBytes()) };
+}
+
+// =====================================================================================================================================
+// door-31 (Prompts no. 266, Task no. 265 Round 1): PARITY MIGRATION. Run from the Apps Script editor (Run menu) of the door whose sheet
+// should change: migrateParityDry() first (writes ONLY the tab 'Parity report': every row it would add / change / delete), then
+// migrateParity(). It brings the main app's (01.12.00) missing Entry boxes, the 5 calculated readings, the main app's comment lists, the
+// number wheels and Hard min / max onto the sheet, and removes the 'Long test' page. Your own values win: a wheel, a Hard min / max or a
+// template cell you set is never changed. Before it changes a tab it copies it ('undo door-31 <Tab>'). Visits: new columns at the END only.
+// A second run changes nothing. It never touches Tweaks, Settings, Places, Equipment or any call row.
+// =====================================================================================================================================
+var PAR_TAB_ = 'Parity report', PAR_UNDO_ = 'undo door-31 ', PAR_NOTE_ = 'door-31 parity (main app 01.12.00)';
+var PAR_LIQ_WHEEL_ = '100..450 step 5 start 300', PAR_OUT_WHEEL_ = 'Resolved, Return visit needed, Parts on order, Quote sent';
+// [Field Id, Name, Kind, Unit, Hard min, Hard max, Scope, Templates section, Calc, Aliases, Everything group, more columns]
+var PAR_FIELDS_ = [
+  ['f:startup', 'Run Before Readings', 'comment', '', '', '', 'visit', 'Startup & Refrigerant', '', 'Run before readings, Startup', 'Readings and checks'],
+  ['f:targetSH', 'Target Superheat', 'number', '°F', 0, 40, 'visit', 'Startup & Refrigerant', '', 'Target SH, TSH', 'Readings and checks', { 'History view': 'readings' }],
+  ['f:targetSC', 'Target Subcooling', 'number', '°F', 0, 30, 'visit', 'Startup & Refrigerant', '', 'Target SC, TSC', 'Readings and checks', { 'History view': 'readings' }],
+  ['f:scFinding', 'Subcooling Finding', 'comment', '', '', '', 'visit', 'Startup & Refrigerant', '', 'SC finding', 'Readings and checks'],
+  ['f:indoorSuctionLine', 'Indoor suction line temp', 'number', '°F', 0, 90, 'visit', 'Startup & Refrigerant', '', 'Indoor Suction Line Temperature, Indoor SLT', 'Readings and checks', { 'History view': 'readings' }],
+  ['f:indoorSH', 'Indoor Superheat', 'calculated', '°F', '', '', 'visit', 'Startup & Refrigerant', 'indoorSH: f:indoorSuctionLine, f:vaporSat', 'Indoor SH', 'Readings and checks', { 'History view': 'readings' }],
+  ['f:indoorLiquidLine', 'Indoor liquid line temp', 'number', '°F', 40, 150, 'visit', 'Startup & Refrigerant', '', 'Indoor LLT', 'Readings and checks', { 'History view': 'readings' }],
+  ['f:indoorSC', 'Indoor Subcooling', 'calculated', '°F', '', '', 'visit', 'Startup & Refrigerant', 'indoorSC: f:liquidSat, f:indoorLiquidLine', 'Indoor SC', 'Readings and checks', { 'History view': 'readings' }],
+  ['f:evapTD', 'Evap TD', 'calculated', '°F', '', '', 'visit', 'Startup & Refrigerant', 'evapTD: f:returnDB, f:vaporSat', 'Evaporator TD', 'Readings and checks', { 'History view': 'readings' }],
+  ['f:condenserTD', 'Condenser TD', 'calculated', '°F', '', '', 'visit', 'Startup & Refrigerant', 'condenserTD: f:liquidSat, f:outdoorAmbient', 'Cond TD', 'Readings and checks', { 'History view': 'readings' }],
+  ['f:returnEnthalpy', 'Return Enthalpy', 'number', 'Btu/lb', 0, 60, 'visit', 'Airside', '', 'Return enthalpy', 'Readings and checks', { 'History view': 'readings' }],
+  ['f:supplyEnthalpy', 'Supply Enthalpy', 'number', 'Btu/lb', 0, 60, 'visit', 'Airside', '', 'Supply enthalpy', 'Readings and checks', { 'History view': 'readings' }],
+  ['f:deltaDP', 'Delta Dew Point', 'calculated', '°F', '', '', 'visit', 'Airside', 'deltaDP: f:returnDP, f:supplyDP', 'Delta DP', 'Readings and checks', { 'History view': 'readings' }],
+  ['f:staticPressure', 'Static Pressure', 'number', 'in. WC', 0, 5, 'visit', 'Airside', '', 'Delta P, Total static, TESP', 'Readings and checks', { 'History view': 'readings' }],
+  ['f:airflow', 'Airflow', 'number', 'CFM', 0, 10000, 'visit', 'Airside', '', 'CFM', 'Readings and checks', { 'History view': 'readings' }],
+  ['f:capacity', 'Capacity', 'number', 'BTU/h', 0, 250000, 'visit', 'Airside', '', 'BTUH', 'Readings and checks', { 'History view': 'readings' }],
+  ['f:splitFinding', 'ΔT Finding', 'comment', '', '', '', 'visit', 'Airside', '', 'Delta T Finding', 'Readings and checks'],
+  ['f:indoorBlowerAmps', 'Indoor Blower Amps', 'number', 'A', 0, 60, 'visit', 'Electrical', '', 'Blower amps, IDF amps', 'Readings and checks',
+    { 'Equipment': 'Indoor 1', 'Pre-fill': 'spec', 'Save to': 'Equipment.IDF FLA', 'Compare as': 'rating', 'History view': 'readings', 'Compare tolerance': 0.5 }],
+  ['f:lineVoltage', 'Line Voltage', 'number', 'V', 0, 600, 'visit', 'Electrical', '', 'Line V, Supply voltage', 'Readings and checks', { 'History view': 'readings' }],
+  ['f:condenser', 'Condenser condition', 'comment', '', '', '', 'visit', 'Condition & Departure', '', '', 'Readings and checks'],
+  ['f:departure', 'Departure', 'comment', '', '', '', 'visit', 'Condition & Departure', '', '', 'Readings and checks'],
+  ['f:reportedBy', 'Reported by', 'text', '', '', '', 'call', 'Job details', '', '', 'Job'],
+  ['f:serviceArea', 'Service area', 'text', '', '', '', 'visit', 'Job details', '', 'Serves, Area served', 'Customer and place'],
+  ['f:indoor2Mfg', 'Furnace Mfg date', 'text', '', '', '', 'system', 'Job details', '', '', 'Equipment',
+    { 'Equipment': 'Indoor 2', 'Pre-fill': 'yes', 'File check': 'alert', 'Save to': 'Equipment.Mfg date', 'Compare as': 'mfg date', 'History view': 'specs' }]
+];
+// [Items Id, Field Id, after (Items Id), looks like (Items Id), Input style, Wheel, section if 'after' is missing]
+var PAR_BOXES_ = [
+  ['job.woNumber', 'f:woNumber', 'job.callType', 'job.site', '', '', 'Job details'],
+  ['job.reportedBy', 'f:reportedBy', 'job.problem', 'job.site', '', '', 'Job details'],
+  ['job.serviceArea', 'f:serviceArea', 'job.system', 'job.site', '', '', 'Job details'],
+  ['job.agreement', 'f:agreement', 'job.unit', 'job.site', '', '', 'Job details'],
+  ['eq.outdoorLocation', 'f:outdoorLocation', 'eq.outdoorMfg', 'eq.outdoorMfg', '', '', 'Job details'],
+  ['eq.indoor2Mfg', 'f:indoor2Mfg', 'eq.indoor2serial', 'eq.outdoorMfg', '', '', 'Job details'],
+  ['rd.startup', 'f:startup', 'rd.title', 'insp.coil', '', '', 'Startup & Refrigerant'],
+  ['rd.refrigerant', 'f:refrigerant', 'rd.outdoorAmbient', 'eq.outdoorMfg', 'both', 'R-410A, R-22, R-454B, R-32', 'Startup & Refrigerant'],
+  ['rd.metering', 'f:metering', 'rd.refrigerant', 'eq.outdoorMfg', 'both', 'TXV, Piston, Electronic expansion valve', 'Startup & Refrigerant'],
+  ['rd.targetSH', 'f:targetSH', 'rd.superheat', 'rd.suctionLine', 'type', '', 'Startup & Refrigerant'],
+  ['rd.targetSC', 'f:targetSC', 'rd.subcooling', 'rd.suctionLine', 'type', '', 'Startup & Refrigerant'],
+  ['rd.scFinding', 'f:scFinding', 'rd.targetSC', 'insp.coil', '', '', 'Startup & Refrigerant'],
+  ['rd.indoorSuctionLine', 'f:indoorSuctionLine', 'rd.scFinding', 'rd.suctionLine', 'both', '0..90 step 1 start 50', 'Startup & Refrigerant'],
+  ['rd.indoorSH', 'f:indoorSH', 'rd.indoorSuctionLine', 'rd.superheat', '', '', 'Startup & Refrigerant'],
+  ['rd.indoorLiquidLine', 'f:indoorLiquidLine', 'rd.indoorSH', 'rd.suctionLine', 'both', '40..150 step 1 start 85', 'Startup & Refrigerant'],
+  ['rd.indoorSC', 'f:indoorSC', 'rd.indoorLiquidLine', 'rd.superheat', '', '', 'Startup & Refrigerant'],
+  ['rd.evapTD', 'f:evapTD', 'rd.approach', 'rd.superheat', '', '', 'Startup & Refrigerant'],
+  ['rd.condenserTD', 'f:condenserTD', 'rd.evapTD', 'rd.superheat', '', '', 'Startup & Refrigerant'],
+  ['air.returnEnthalpy', 'f:returnEnthalpy', 'air.returnDP', 'rd.suctionLine', 'type', '', 'Airside'],
+  ['air.supplyEnthalpy', 'f:supplyEnthalpy', 'air.supplyDP', 'rd.suctionLine', 'type', '', 'Airside'],
+  ['air.deltaDP', 'f:deltaDP', 'rd.deltaT', 'rd.superheat', '', '', 'Airside'],
+  ['air.static', 'f:staticPressure', 'air.deltaDP', 'rd.suctionLine', 'type', '', 'Airside'],
+  ['air.airflow', 'f:airflow', 'air.static', 'rd.suctionLine', 'type', '', 'Airside'],
+  ['air.capacity', 'f:capacity', 'air.airflow', 'rd.suctionLine', 'type', '', 'Airside'],
+  ['air.splitFinding', 'f:splitFinding', 'air.capacity', 'insp.coil', '', '', 'Airside'],
+  ['el.blowerAmps', 'f:indoorBlowerAmps', 'el.ofm', 'el.ofm', '', '', 'Electrical'],
+  ['el.lineVoltage', 'f:lineVoltage', 'el.blowerAmps', 'rd.suctionLine', 'type', '', 'Electrical'],
+  ['cd.condenser', 'f:condenser', 'cd.title', 'insp.coil', '', '', 'Condition & Departure'],
+  ['cd.departure', 'f:departure', 'cd.condenser', 'insp.coil', '', '', 'Condition & Departure']
+];
+// the main app's number wheels (Min..Max, Start at), on a box that is still typed with no Wheel of its own
+var PAR_WHEELS_ = { 'f:outdoorAmbient': '0..130 step 1 start 85', 'f:vaporSat': '0..80 step 1 start 40', 'f:liquidSat': '60..160 step 1 start 100', 'f:suctionLine': '0..90 step 1 start 50',
+  'f:liquidLine': '40..150 step 1 start 85', 'f:returnDB': '50..95 step 1 start 75', 'f:returnWB': '40..80 step 1 start 63', 'f:returnRH': '20..90 step 1 start 55', 'f:returnDP': '30..75 step 1 start 58',
+  'f:supplyDB': '40..80 step 1 start 55', 'f:supplyWB': '38..70 step 1 start 50', 'f:supplyRH': '50..100 step 1 start 85', 'f:supplyDP': '35..65 step 1 start 49' };
+// the main app's Min / Max, on a field whose Hard min AND Hard max are both blank
+var PAR_LIMITS_ = { 'f:suctionPressure': [0, 300], 'f:dischargePressure': [0, 600], 'f:outdoorAmbient': [0, 130], 'f:vaporSat': [0, 80], 'f:liquidSat': [60, 160], 'f:suctionLine': [0, 90],
+  'f:liquidLine': [40, 150], 'f:returnDB': [50, 95], 'f:returnWB': [40, 80], 'f:returnRH': [20, 90], 'f:returnDP': [30, 75], 'f:supplyDB': [40, 80], 'f:supplyWB': [38, 70], 'f:supplyRH': [50, 100], 'f:supplyDP': [35, 65] };
+// the main app's Comments tab (Smart PMI, 01.12.00), word for word, by the container's Field Id (the column takes that field's Name)
+var PAR_SHARED_ = ['Discussed findings with the customer.', 'Customer opted to leave as is for the time being.', 'Customer approved.'];
+var PAR_COMMENTS_ = [
+  ['Inspection', 'f:filterStatus', ['OK.', 'Needs replacement.', 'Replaced.', 'No replacement filters available on site.', 'Customer will handle replacement.', 'Dirty.', 'No filter present.'].concat(PAR_SHARED_)],
+  ['Inspection', 'f:inspCoil', ['OK.', 'Minor buildup.', 'Dirty', 'Cleaning recommended.', 'Cleaned.', 'Not readily accessible.', 'Not inspected.', 'Slight buildup present.'].concat(PAR_SHARED_)],
+  ['Inspection', 'f:inspBlower', ['OK.', 'Minor build-up.', 'Dirty', 'Cleaning recommended.', 'Cleaned.', 'Not readily accessible.', 'Not inspected.', 'Spinning freely.', 'Slight build-up on wheel.'].concat(PAR_SHARED_)],
+  ['Inspection', 'f:inspDrain', ['Inspected and cleaned.', 'Cleared.', 'Standing water found.', 'Condition requires attention.', 'Layer of gelatinous slime along bottom of pan.', 'Cleared with shop vac.', 'Pitched Incorrectly', 'Ok.',
+    'Layer of slime beginning to form on bottom of primary pan. Suggested customer refrain from adding vinegar until next visit to see if that helps drain issues.'].concat(PAR_SHARED_)],
+  ['Inspection', 'f:drainLine', ['Cleared and flushed.', 'Draining properly.', 'Blockage found.', 'Drain treatment added.', 'Cleared with shop vac while flushing with water until flowing clear.',
+    'Flushed water from inside while Shop-Vac attached outside until flowing clear; used guzzler to break blockage.'].concat(PAR_SHARED_)],
+  ['Inspection', 'f:panTabs', ['Added pan tabs.', 'Not added.'].concat(PAR_SHARED_)],
+  ['Inspection', 'f:primaryFloat', ['Verified operational.', 'Not operational.', 'Not tested.', 'Not present.', 'Not operational. Customer opted to leave as is for the time being.'].concat(PAR_SHARED_)],
+  ['Inspection', 'f:auxFloat', ['Verified operational.', 'Not operational.', 'Not tested.', 'Not present.'].concat(PAR_SHARED_)],
+  ['Inspection', 'f:remeHalo', ['Verified indicator light on.', 'Indicator light off.', 'Not inspected.', 'Customer approved.']],
+  ['Inspection', 'f:uvLight', ['Verified operational.', 'Verified indicator light on.', 'Not operational.', 'Not inspected.', 'Customer approved.']],
+  ['Inspection', 'f:heatMode', ['Verified operational.', 'Not operational.', 'Not tested.', 'Customer approved.']],
+  ['Startup & Refrigerant', 'f:startup', ['Turned system to cool and allowed to run for 15 minutes before recording temperatures and pressures.', 'Started system and allowed to run for 15 minutes before recording pressures and temperatures.',
+    'Started system and allowed to run for 10 minutes before recording pressures and temperatures.']],
+  ['Startup & Refrigerant', 'f:scFinding', ['Within range.', 'Above target range.', 'Below target range.']],
+  ['Airside', 'f:splitFinding', ['Within range based on return RH.']],
+  ['Condition & Departure', 'f:condenser', ['OK.', 'Minor rust and corrosion, typical for age and location.', 'Rust and corrosion typical for age and location, but system cooling well upon departure.', 'OK, minor rust and corrosion, typical for age and location.']],
+  ['Condition & Departure', 'f:departure', ['System cooling and condensate draining well upon departure.', 'System cooling upon departure.']],
+  ['Condition & Departure', 'f:outcome', ['Resolved.', 'Resolved, monitor.', 'Partly resolved.', 'Return visit needed.', 'Parts on order.', 'Waiting for approval or quote.', 'Customer declined repair.', 'Could not diagnose.', 'Referred or handed off.']]
+];
+function migrateParityDry() { var r = parity_(true); Logger.log(r); return r; }
+function migrateParity() { var r = parity_(false); Logger.log(r); return r; }
+// a whole tab in memory: values + number formats; set() writes a JS number as a number (General), anything else as text (@)
+function parGrid_(ss, name) { var sh = ss.getSheetByName(name); if (!sh) return null; var lr = Math.max(sh.getLastRow(), 1), lc = Math.max(sh.getLastColumn(), 1), rg = sh.getRange(1, 1, lr, lc);
+  var f = rg.getFormulas ? rg.getFormulas() : null, hasF = !!f && f.some(function (r) { return r.some(function (x) { return String(x || '') !== ''; }); });
+  var v = rg.getValues(), fm = rg.getNumberFormats(), head = v[0].map(function (h) { return String(h == null ? '' : h).trim(); });
+  var g = { name: name, sh: sh, lr: lr, lc: lc, head: head, rows: v.slice(1).map(function (r) { return r.slice(); }), fmts: fm.slice(1).map(function (r) { return r.slice(); }), formulas: hasF, dirty: false };
+  g.col = function (n) { return head.indexOf(n); };
+  g.get = function (i, n) { var c = head.indexOf(n); return c < 0 || !g.rows[i] ? '' : String(g.rows[i][c] == null ? '' : g.rows[i][c]).trim(); };
+  g.set = function (i, n, x) { var c = head.indexOf(n); if (c < 0) return false; var num = typeof x === 'number'; g.rows[i][c] = num ? x : String(x == null ? '' : x); g.fmts[i][c] = num ? NUM_FMT : '@'; g.dirty = true; return true; };
+  g.find = function (n, val) { var c = head.indexOf(n); if (c < 0) return -1; for (var i = 0; i < g.rows.length; i++) if (String(g.rows[i][c] == null ? '' : g.rows[i][c]).trim() === val) return i; return -1; };
+  g.blank = function () { return { r: head.map(function () { return ''; }), f: head.map(function () { return '@'; }) }; };
+  g.insert = function (at, r, f) { g.rows.splice(at, 0, r); g.fmts.splice(at, 0, f); g.dirty = true; };
+  g.remove = function (i) { g.rows.splice(i, 1); g.fmts.splice(i, 1); g.dirty = true; };
+  g.used = function () { var n = 0; g.rows.forEach(function (r, i) { if (r.some(function (x) { return String(x == null ? '' : x) !== ''; })) n = i + 1; }); return n; };
+  return g; }
+function parWrite_(ss, g, stamp) {   // the undo copy first, then the whole tab (shorter = the rest cleared)
+  var u = PAR_UNDO_ + g.name; if (ss.getSheetByName(u)) u += ' ' + stamp; g.sh.copyTo(ss).setName(u);
+  var n = g.used(), lc = g.lc, rows = [g.head.slice()].concat(g.rows.slice(0, n)), fm = [g.sh.getRange(1, 1, 1, lc).getNumberFormats()[0]].concat(g.fmts.slice(0, n));
+  rows = rows.map(function (r) { r = r.slice(0, lc); while (r.length < lc) r.push(''); return r; }); fm = fm.map(function (r) { r = r.slice(0, lc); while (r.length < lc) r.push('@'); return r; });
+  if (g.sh.getMaxRows && g.sh.insertRowsAfter && g.sh.getMaxRows() < rows.length) g.sh.insertRowsAfter(g.sh.getMaxRows(), rows.length - g.sh.getMaxRows());
+  var rg = g.sh.getRange(1, 1, rows.length, lc); rg.setNumberFormats(fm); rg.setValues(rows);
+  if (g.lr > rows.length) g.sh.getRange(rows.length + 1, 1, g.lr - rows.length, lc).clearContent();
+  if (rows.length > g.lr && g.lr >= 2) { try { var dv = g.sh.getRange(2, 1, 1, lc).getDataValidations ? g.sh.getRange(2, 1, 1, lc).getDataValidations()[0] : null;   // new rows get row 2's drop-downs (pin / show / hide)
+    if (dv && dv.some(function (x) { return x; })) g.sh.getRange(g.lr + 1, 1, rows.length - g.lr, lc).setDataValidations(rows.slice(g.lr).map(function () { return dv; })); } catch (e) {} }
+  return u; }
+function parity_(dry) {
+  var ss = book_(), stamp = now_(), out = [], add = function (a, b, c, d) { out.push([a, b, c, d == null ? '' : String(d)]); };
+  var F = parGrid_(ss, 'Fields'), I = parGrid_(ss, 'Items'), S = parGrid_(ss, 'Structure'), T = parGrid_(ss, 'Templates'), shV = ss.getSheetByName('Visits');
+  if (!F || !I || !S || F.col('Field Id') < 0 || I.col('Id') < 0 || S.col('Line name') < 0) return 'refused: this sheet has no Fields / Items / Structure tabs';
+  var bad = [F, I, S, T].filter(function (g) { return g && g.formulas; }).map(function (g) { return g.name; }); if (bad.length) return 'refused: formulas on ' + bad.join(', ') + ' (this migration never rewrites a formula)';
+  if (T && T.col('Field Id') < 0) T = null;
+  var nf = function (v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().toLowerCase(); };
+  var fRow = function (id) { return F.find('Field Id', id); }, iRow = function (id) { return I.find('Id', id); }, sRow = function (line) { return S.find('Line name', line); };
+  // ---- 1. the Long test page: its Structure lines, its Items, the Fields / Templates rows only they use; the Tools button
+  var testLines = {}; S.rows.forEach(function (r, i) { if (nf(S.get(i, 'Section')) === 'long test' || nf(S.get(i, 'Screen')) === 'test') testLines[S.get(i, 'Line name')] = 1; });
+  var gone = {}, keepF = {};
+  I.rows.forEach(function (r, i) { var id = I.get(i, 'Id'), fid = I.get(i, 'Field'); if (testLines[I.get(i, 'Line')] || /^test\./.test(id)) { if (fid) gone[fid] = (gone[fid] || 0) + 1; } else if (fid) keepF[fid] = 1; });
+  var delF = Object.keys(gone).filter(function (f) { return !keepF[f]; });
+  var dl = [], flush = function () { dl.reverse().forEach(function (x) { add.apply(null, x); }); dl = []; };   // listed top to bottom
+  for (var i = I.rows.length - 1; i >= 0; i--) { var iid = I.get(i, 'Id'); if (testLines[I.get(i, 'Line')] || /^test\./.test(iid)) { dl.push(['delete row', 'Items', iid, 'Long test page (' + I.get(i, 'Line') + ')']); I.remove(i); } } flush();
+  for (i = S.rows.length - 1; i >= 0; i--) if (testLines[S.get(i, 'Line name')]) { dl.push(['delete row', 'Structure', S.get(i, 'Line name'), 'Long test page']); S.remove(i); } flush();
+  for (i = F.rows.length - 1; i >= 0; i--) if (delF.indexOf(F.get(i, 'Field Id')) >= 0) { dl.push(['delete row', 'Fields', F.get(i, 'Field Id'), F.get(i, 'Name') + ' (only on the Long test page; its old Visits column stays)']); F.remove(i); } flush();
+  if (T) { for (i = T.rows.length - 1; i >= 0; i--) if (delF.indexOf(T.get(i, 'Field Id')) >= 0 || nf(T.get(i, 'Section')) === 'long test') { dl.push(['delete row', 'Templates', T.get(i, 'Field Id'), 'Long test page']); T.remove(i); } flush(); }
+  var lt = I.find('Content', 'set-view:test');
+  if (lt >= 0) { var tl = I.get(lt, 'Line'), tc = Number(I.get(lt, 'Cell')) || 0, ts = sRow(tl); add('delete row', 'Items', I.get(lt, 'Id'), 'the Tools button "' + I.get(lt, 'Label') + '"'); I.remove(lt);
+    I.rows.forEach(function (r, j) { if (I.get(j, 'Line') === tl && Number(I.get(j, 'Cell')) > tc) { I.set(j, 'Cell', Number(I.get(j, 'Cell')) - 1); add('move', 'Items', I.get(j, 'Id'), tl + ' cell ' + (Number(I.get(j, 'Cell')) + 1) + ' -> ' + I.get(j, 'Cell')); } });
+    if (ts >= 0) { var nc = Number(S.get(ts, 'Cells')) || 0, w = S.get(ts, 'Cell widths').split(/\s+/).filter(function (x) { return x; });
+      if (nc > 1) { S.set(ts, 'Cells', nc - 1); if (w.length === nc) { w.splice(tc - 1, 1); S.set(ts, 'Cell widths', w.join(' ')); } add('change', 'Structure', tl, 'Cells ' + nc + ' -> ' + (nc - 1)); } } }
+  // ---- 2. Fields: the missing fields (never one that is there), Outcome as a comment list, Hard min / max where both are blank, PSIG -> psig
+  PAR_FIELDS_.forEach(function (x) { if (fRow(x[0]) >= 0) return; var b = F.blank(); F.rows.push(b.r); F.fmts.push(b.f); var k = F.rows.length - 1, more = x[11] || {};
+    var put = { 'Field Id': x[0], 'Name': x[1], 'Kind': x[2], 'Unit': x[3], 'Hard min': x[4], 'Hard max': x[5], 'Scope': x[6], 'Calc': x[8], 'Aliases': x[9], 'Everything group': x[10], 'Notes': PAR_NOTE_,
+      'Pre-fill': 'no', 'File check': 'none', 'Visits column': x[1], 'In report': 'yes' };
+    Object.keys(more).forEach(function (c) { put[c] = more[c]; });
+    Object.keys(put).forEach(function (c) { if (put[c] !== '') F.set(k, c, put[c]); });
+    add('add field', 'Fields', x[0], x[1] + (x[3] ? ' (' + x[3] + ')' : '') + (x[4] !== '' ? ', ' + x[4] + '..' + x[5] : '') + (x[8] ? ', calculated: ' + x[8] : '')); });
+  var oc = fRow('f:outcome'), ocI = I.find('Field', 'f:outcome'), coil = iRow('insp.coil');
+  if (oc >= 0 && nf(F.get(oc, 'Kind')) === 'choice' && ocI >= 0 && (I.get(ocI, 'Wheel') === PAR_OUT_WHEEL_ || I.get(ocI, 'Wheel') === '')) {
+    F.set(oc, 'Kind', 'comment'); I.set(ocI, 'Input style', ''); I.set(ocI, 'Wheel', ''); if (coil >= 0) I.set(ocI, 'Recipe', I.get(coil, 'Recipe'));
+    add('change', 'Fields', 'f:outcome', 'Outcome: a comment list (the main app\'s 9 choices) instead of the 4-choice wheel'); }
+  Object.keys(PAR_LIMITS_).forEach(function (id) { var k = fRow(id); if (k < 0 || F.get(k, 'Hard min') !== '' || F.get(k, 'Hard max') !== '') return;
+    F.set(k, 'Hard min', PAR_LIMITS_[id][0]); F.set(k, 'Hard max', PAR_LIMITS_[id][1]); add('Hard min / max', 'Fields', id, F.get(k, 'Name') + ': ' + PAR_LIMITS_[id][0] + '..' + PAR_LIMITS_[id][1] + ' (a reading outside shows "Outside")'); });
+  F.rows.forEach(function (r, j) { if (F.get(j, 'Unit') === 'PSIG') { F.set(j, 'Unit', 'psig'); add('change', 'Fields', F.get(j, 'Field Id'), 'Unit PSIG -> psig'); } });
+  // ---- 3. Items + Structure: one new line per new box, right under the box it follows, with the look of a box of its kind
+  var prefixOf = function (n) { return String(n).replace(/\s+\d+$/, ''); };
+  var nextName = function (pre) { var mx = 0; S.rows.forEach(function (r, j) { var n = S.get(j, 'Line name'); if (prefixOf(n) === pre) { var m = /\s(\d+)$/.exec(n); mx = Math.max(mx, m ? Number(m[1]) : 0); } }); return pre + ' ' + (mx + 1); };
+  PAR_BOXES_.forEach(function (x) {
+    if (I.find('Field', x[1]) >= 0) return;
+    if (fRow(x[1]) < 0) { add('skipped', 'Items', x[0], 'no Field ' + x[1] + ' on the Fields tab'); return; }
+    var lk = iRow(x[3]), lkS = lk >= 0 ? sRow(I.get(lk, 'Line')) : -1;
+    if (lk < 0 || lkS < 0) { add('skipped', 'Items', x[0], 'the box it copies the look of (' + x[3] + ') is not on the sheet: add ' + x[1] + ' by hand'); return; }
+    var an = iRow(x[2]), at = an >= 0 ? sRow(I.get(an, 'Line')) : -1;
+    if (at < 0) { for (var j = S.rows.length - 1; j >= 0; j--) if (S.get(j, 'Section') === x[6]) { at = j; break; } }
+    if (at < 0) { add('skipped', 'Items', x[0], 'section "' + x[6] + '" is not on the Structure tab: add ' + x[1] + ' by hand'); return; }
+    var name = nextName(an >= 0 ? prefixOf(S.get(at, 'Line name')) : x[6]);
+    var sr = S.rows[lkS].slice(), sf = S.fmts[lkS].slice(); S.insert(at + 1, sr, sf); var k = at + 1;
+    ['Screen', 'Section', 'Column'].forEach(function (c) { var cc = S.col(c); if (cc >= 0) { S.rows[k][cc] = S.rows[at][cc]; S.fmts[k][cc] = S.fmts[at][cc]; } });
+    S.set(k, 'Line name', name); ['Fold', 'Templates', 'Freeze'].forEach(function (c) { if (S.get(k, c) !== '') S.set(k, c, ''); });
+    var ir = I.rows[lk].slice(), ifm = I.fmts[lk].slice(); I.rows.push(ir); I.fmts.push(ifm); var m = I.rows.length - 1;
+    I.set(m, 'Id', x[0]); I.set(m, 'Line', name); I.set(m, 'Field', x[1]); var cc = I.col('Cell'); if (cc >= 0) { I.rows[m][cc] = typeof I.rows[lk][cc] === 'number' ? 1 : '1'; }
+    var lkIn = I.get(lk, 'Input style'); I.set(m, 'Input style', x[4] === 'type' ? (lkIn === '' ? '' : 'type') : x[4]); I.set(m, 'Wheel', x[5]);
+    ['Templates', 'Content', 'Label', 'Who can see'].forEach(function (c) { if (I.get(m, c) !== '') I.set(m, c, ''); });
+    add('add box', 'Items', x[0], F.get(fRow(x[1]), 'Name') + ' on new line "' + name + '" under "' + S.get(at, 'Line name') + '"' + (x[5] ? ', wheel ' + x[5] : '')); });
+  // ---- 4. wheels: the main app's range on a box that is still typed with no Wheel; Liquid pressure back to typed (only the shipped wheel)
+  Object.keys(PAR_WHEELS_).forEach(function (fid) { I.rows.forEach(function (r, j) { if (I.get(j, 'Field') !== fid) return; var st = nf(I.get(j, 'Input style'));
+    if ((st === '' || st === 'type') && I.get(j, 'Wheel') === '') { I.set(j, 'Input style', 'both'); I.set(j, 'Wheel', PAR_WHEELS_[fid]); add('wheel', 'Items', I.get(j, 'Id'), PAR_WHEELS_[fid] + ' (the keyboard switch stays)'); } }); });
+  I.rows.forEach(function (r, j) { if (I.get(j, 'Field') === 'f:liquidPressure' && I.get(j, 'Wheel') === PAR_LIQ_WHEEL_) { I.set(j, 'Input style', 'type'); I.set(j, 'Wheel', ''); add('change', 'Items', I.get(j, 'Id'), 'Liquid pressure: typed again (the wheel ' + PAR_LIQ_WHEEL_ + ' removed)'); } });
+  // ---- 5. Templates: a 'show' row for every field with a box and no row; Liquid pressure shown on every template; nothing else changed (no pins)
+  if (T) { var tcols = T.head.filter(function (h) { return h && ['field id', 'name', 'section', 'notes'].indexOf(nf(h)) < 0; });
+    var secOf = {}; PAR_FIELDS_.forEach(function (x) { secOf[x[0]] = x[7]; }); PAR_BOXES_.forEach(function (x) { if (!secOf[x[1]]) secOf[x[1]] = x[6]; });
+    PAR_BOXES_.forEach(function (x) { if (I.find('Field', x[1]) < 0 || fRow(x[1]) < 0) return; var k = T.find('Field Id', x[1]);
+      if (k >= 0) { if (T.get(k, 'Section') === '') { T.set(k, 'Section', secOf[x[1]]); add('change', 'Templates', x[1], 'Section "' + secOf[x[1]] + '"'); } return; }
+      var b = T.blank(); T.rows.push(b.r); T.fmts.push(b.f); k = T.rows.length - 1; T.set(k, 'Field Id', x[1]); T.set(k, 'Name', F.get(fRow(x[1]), 'Name')); T.set(k, 'Section', secOf[x[1]]); T.set(k, 'Notes', PAR_NOTE_);
+      tcols.forEach(function (c) { T.set(k, c, 'show'); }); add('add row', 'Templates', x[1], F.get(fRow(x[1]), 'Name') + ': show on ' + tcols.join(', ')); });
+    var lq = T.find('Field Id', 'f:liquidPressure'); if (lq >= 0) tcols.forEach(function (c) { if (nf(T.get(lq, c)) === 'hide') { T.set(lq, c, 'show'); add('change', 'Templates', 'f:liquidPressure', 'Liquid pressure: show on ' + c + ' (was hide)'); } }); }
+  // ---- 6. Comments: the main app's lists (container names), no per-person sample blocks
+  var C = ss.getSheetByName('Comments'), cw = null;
+  if (C) { var cols = PAR_COMMENTS_.filter(function (x) { return fRow(x[1]) >= 0; }), deep = Math.max.apply(null, cols.map(function (x) { return x[2].length; }));
+    cw = [['Section'].concat(cols.map(function (x) { return x[0]; })), ['Field'].concat(cols.map(function (x) { return F.get(fRow(x[1]), 'Name'); }))];
+    for (var d = 0; d < deep; d++) cw.push([''].concat(cols.map(function (x) { return x[2][d] || ''; })));
+    var clr = Math.max(C.getLastRow(), 1), clc = Math.max(C.getLastColumn(), 1), cur = C.getRange(1, 1, clr, clc).getDisplayValues().map(function (r) { return r.map(function (x) { return String(x).trim(); }); });
+    var norm = function (g) { return JSON.stringify(g.map(function (r) { r = r.slice(); while (r.length && r[r.length - 1] === '') r.pop(); return r; }).filter(function (r, k, a) { return a.slice(k).some(function (q) { return q.length; }); })); };
+    if (norm(cur) === norm(cw)) cw = null;
+    else { var who = cur.filter(function (r) { return r[0] && nf(r[0]) !== 'section' && nf(r[0]) !== 'field'; }).map(function (r) { return r[0]; });
+      add('replace', 'Comments', cols.length + ' lists', 'the main app\'s lists word for word: ' + cols.map(function (x) { return F.get(fRow(x[1]), 'Name') + ' (' + x[2].length + ')'; }).join(', ')
+        + (who.length ? '; removed the sample blocks ' + who.join(', ') : '')); } }
+  // ---- 7. Visits: a column at the END for every new field that has none (old columns never move)
+  var vAdd = [];
+  if (shV) { var vlc = Math.max(shV.getLastColumn(), 1), vh = shV.getRange(1, 1, 1, vlc).getDisplayValues()[0].map(function (h) { return String(h).trim(); });
+    PAR_FIELDS_.forEach(function (x) { var k = fRow(x[0]); if (k < 0) return; var vc = F.get(k, 'Visits column'); if (vc && vh.indexOf(vc) < 0 && vAdd.indexOf(vc) < 0) vAdd.push(vc); });
+    vAdd.forEach(function (c) { add('add column', 'Visits', c, 'at the end (column ' + (vlc + vAdd.indexOf(c) + 1) + ')'); }); }
+  var dirty = [F, I, S, T].filter(function (g) { return g && g.dirty; });
+  if (!dirty.length && !cw && !vAdd.length) add('nothing to change', '', '', 'this sheet already has the door-31 parity changes');
+  var undo = [];
+  if (!dry) {
+    dirty.forEach(function (g) { undo.push(parWrite_(ss, g, stamp)); });
+    if (cw) { var u = PAR_UNDO_ + 'Comments'; if (ss.getSheetByName(u)) u += ' ' + stamp; C.copyTo(ss).setName(u); undo.push(u);
+      var need = cw[0].length; while (C.getMaxColumns && C.insertColumnAfter && C.getMaxColumns() < need) C.insertColumnAfter(C.getMaxColumns());
+      C.getRange(1, 1, Math.max(C.getLastRow(), 1), Math.max(C.getLastColumn(), 1)).clearContent(); var crg = C.getRange(1, 1, cw.length, need);
+      crg.setNumberFormats(cw.map(function (r) { return r.map(function () { return '@'; }); })); crg.setValues(cw); }
+    if (vAdd.length) { var vl = Math.max(shV.getLastColumn(), 1), uh = PAR_UNDO_ + 'Visits header'; if (ss.getSheetByName(uh)) uh += ' ' + stamp;
+      var us = ss.insertSheet(uh); us.getRange(1, 1, 1, vl).setValues([shV.getRange(1, 1, 1, vl).getDisplayValues()[0]]); undo.push(uh);
+      vAdd.forEach(function (c) { var lc2 = shV.getLastColumn(); if (shV.getMaxColumns && shV.insertColumnAfter && shV.getMaxColumns() <= lc2) shV.insertColumnAfter(lc2); shV.getRange(1, lc2 + 1).setValues([[c]]); }); }
+  }
+  var head = [['What', 'Tab', 'Row / name', 'Notes'], ['mode', dry ? 'DRY RUN: nothing changed' : 'DONE ' + stamp, '', 'door ' + verNow_()]];
+  if (undo.length) head.push(['undo copies', undo.join(', '), '', 'to undo: delete the changed tab and rename its copy']);
+  out = head.concat(out);
+  var rep = ss.getSheetByName(PAR_TAB_); if (!rep) rep = ss.insertSheet(PAR_TAB_); else if (rep.getLastRow() > 0) rep.getRange(1, 1, rep.getLastRow(), Math.max(rep.getLastColumn(), 4)).clearContent();
+  var rr = rep.getRange(1, 1, out.length, 4); rr.setNumberFormats(out.map(function () { return ['@', '@', '@', '@']; })); rr.setValues(out);
+  return (dry ? 'dry run: read the Parity report tab (' : 'done: see the Parity report tab (') + (out.length - head.length) + ' lines)';
 }

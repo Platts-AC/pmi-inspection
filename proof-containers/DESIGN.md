@@ -1006,3 +1006,26 @@
 - T5 createImageBitmap first (Image fallback), 150 ms between album files; a photo of a new unit (NU-) waits for the real Place Id.
 - T6 two taps on the full-screen photo = zoom (touchend), dblclick kept without a double toggle.
 - Tests door30 (4), r121 (4).
+
+## 0.83.0 + door-31 (Prompts no. 266, Task no. 265 Round 1): PARITY MIGRATION (sheet only)
+- door-31 adds migrateParityDry() / migrateParity() (Run menu, works on the door's own sheet: test or LIVE). Dry = the 'Parity report' tab
+  only (every row it would add / change / delete). Run = undo copies 'undo door-31 <Tab>' of each tab it changes (Fields, Items, Structure,
+  Templates, Comments; 'undo door-31 Visits header'), then:
+  - Fields: 24 new fields (main app 01.12.00 names, units, Hard min / max): Run Before Readings, Target Superheat, Target Subcooling,
+    Subcooling Finding, Indoor suction line temp, Indoor Superheat (calc), Indoor liquid line temp, Indoor Subcooling (calc), Evap TD (calc),
+    Condenser TD (calc), Return / Supply Enthalpy, Delta Dew Point (calc), Static Pressure, Airflow, Capacity, ΔT Finding, Indoor Blower
+    Amps (Equipment IDF FLA rating), Line Voltage, Condenser condition, Departure, Reported by, Service area, Furnace Mfg date.
+    Outcome = a comment list (only while it still has the shipped 4-choice wheel). Hard min / max from the main app only where BOTH are
+    blank. Unit PSIG -> psig.
+  - Items + Structure: 29 boxes, each on a NEW line inserted right under the box it follows (line names = next number of that prefix, old
+    names never change, so Tweaks 'Line/cell' keys stay); look copied from a box of its kind (rd.suctionLine, rd.superheat, insp.coil,
+    job.site, eq.outdoorMfg, el.ofm). Refrigerant / Metering: 'both' + a list wheel (they stay Equipment text fields).
+  - Wheels 'both' + main range on the 13 temperature / RH / dew point boxes (only a box still typed with no Wheel); Liquid pressure typed
+    again (only the shipped 100..450 wheel).
+  - Templates: 'show' rows on every template for each new box (Danny: everything shown, he trims); Liquid pressure 'show' where 'hide'; no pins.
+  - Comments: rewritten as Section / Field rows + the main app's 17 lists word for word (container names); sample blocks gone.
+  - Long test page removed (Structure lines, Items, the Fields / Templates rows only it used, the Tools button; Follow-ups moves to cell 1).
+  - Visits: new columns at the END only. A second run changes nothing. Formulas on a tab = refused. New rows get row 2's drop-downs.
+- Page 0.83.0: the grey hint beside Subcooling / Superheat = 'target N' from the call's Target Subcooling / Target Superheat box when filled
+  (the file's rating otherwise).
+- Tests door31 (21), r122 (7). Harness: grid fixtures as tabs (o.grids), copyTo, insertRowsAfter.
