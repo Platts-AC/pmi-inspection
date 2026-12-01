@@ -1029,3 +1029,19 @@
 - Page 0.83.0: the grey hint beside Subcooling / Superheat = 'target N' from the call's Target Subcooling / Target Superheat box when filled
   (the file's rating otherwise).
 - Tests door31 (21), r122 (7). Harness: grid fixtures as tabs (o.grids), copyTo, insertRowsAfter.
+
+## 0.83.1 + door-32 (Prompts no. 267): fix round after parity Round 1
+- door-32 parWrite_: every TEXT value is written as plain text ('@'); door-31 kept each cell's old Automatic format and Sheets read the
+  Structure 'Cell widths' text '3 7 1' as a date (lines refused on the live sheet; 03B fixed it by hand). Harness: o.googleParse = Google's
+  habit (a text like '3 7 1' / '1/2' into a non-text cell becomes a date).
+- door-32 migrateFix32Dry / migrateFix32 (after migrateParity): Fields 'Short label' (box + Report label, only where blank) SC, Target SC,
+  SH, Target SH, Indoor SC, Indoor SH, SC Finding; the file's Target SC (Equipment.Target SC) moves from Subcooling (rating) to Target
+  Subcooling (Pre-fill yes, File check add); Target SC / SH In report no; Visits 'Target SC' keeps its data + note 'retired (door-32)',
+  copied only into EMPTY 'Target Subcooling' cells (each listed in the report). Undo 'undo door-32 Fields'. 2nd run nothing.
+- Page: 'Needs ...' uses the Short label; the Report line of SC / SH = 'SC: target 10 °F, measured 12.0 °F' (hintOf); a scan never ticks a
+  Target SC / SH that already has a value; units drawn as written (the engine's sub label 'uppercase' off inside value boxes); the grey hint
+  goes to the top-right corner when the box has a source tag; the engine's 'Open Inspector' floating button only in Edit mode.
+- Photos (no. 263): pictures kept as bytes (ArrayBuffer + type), 0.82.x Blob records converted on load (unreadable = no phone copy); a
+  picture that fails to show falls back to photoGet (thumbnail, then the file when the thumbnail fails); no copy anywhere = 'Picture not
+  on this phone (it is in Drive)', never a bare '?'.
+- Tests door32 (10), r123 (6).

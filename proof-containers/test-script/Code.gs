@@ -1,5 +1,7 @@
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
+// door-32 (proof 0.83.1, Prompts no. 267): migrations write text as plain text (the door-31 'Cell widths' date bug); migrateFix32Dry() /
+//   migrateFix32(): SC / SH short labels, the file's Target SC moves from Subcooling to Target Subcooling, old Visits 'Target SC' retired.
 // door-31 (proof 0.83.0, Prompts no. 266, Task no. 265 Round 1): migrateParityDry() / migrateParity() (Run menu): the main app's missing
 //   Entry boxes, 5 calcs, comment lists, wheels and Hard min / max onto this door's sheet; the Long test page removed. See the block at the end.
 // door-30 (proof 0.82.1, Prompts no. 262, Task no. 261): a save takes the Visits 'Photos' count from the Photos tab (another phone's lower
@@ -133,7 +135,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-31', DOOR_NO_ = 31;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-32', DOOR_NO_ = 32;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
@@ -1308,10 +1310,13 @@ function parGrid_(ss, name) { var sh = ss.getSheetByName(name); if (!sh) return 
   g.remove = function (i) { g.rows.splice(i, 1); g.fmts.splice(i, 1); g.dirty = true; };
   g.used = function () { var n = 0; g.rows.forEach(function (r, i) { if (r.some(function (x) { return String(x == null ? '' : x) !== ''; })) n = i + 1; }); return n; };
   return g; }
-function parWrite_(ss, g, stamp) {   // the undo copy first, then the whole tab (shorter = the rest cleared)
-  var u = PAR_UNDO_ + g.name; if (ss.getSheetByName(u)) u += ' ' + stamp; g.sh.copyTo(ss).setName(u);
+function parWrite_(ss, g, stamp, pre) {   // the undo copy first, then the whole tab (shorter = the rest cleared)
+  var u = (pre || PAR_UNDO_) + g.name; if (ss.getSheetByName(u)) u += ' ' + stamp; g.sh.copyTo(ss).setName(u);
   var n = g.used(), lc = g.lc, rows = [g.head.slice()].concat(g.rows.slice(0, n)), fm = [g.sh.getRange(1, 1, 1, lc).getNumberFormats()[0]].concat(g.fmts.slice(0, n));
   rows = rows.map(function (r) { r = r.slice(0, lc); while (r.length < lc) r.push(''); return r; }); fm = fm.map(function (r) { r = r.slice(0, lc); while (r.length < lc) r.push('@'); return r; });
+  // door-32 (Prompts no. 267, item 1): every TEXT value is written as plain text ('@'); with its old Automatic format Sheets read
+  // the Structure 'Cell widths' text '3 7 1' as a date ('3 7 2001'). Numbers keep their format.
+  rows.forEach(function (r, i) { r.forEach(function (v, j) { if (typeof v === 'string' && v !== '') fm[i][j] = '@'; }); });
   if (g.sh.getMaxRows && g.sh.insertRowsAfter && g.sh.getMaxRows() < rows.length) g.sh.insertRowsAfter(g.sh.getMaxRows(), rows.length - g.sh.getMaxRows());
   var rg = g.sh.getRange(1, 1, rows.length, lc); rg.setNumberFormats(fm); rg.setValues(rows);
   if (g.lr > rows.length) g.sh.getRange(rows.length + 1, 1, g.lr - rows.length, lc).clearContent();
@@ -1418,6 +1423,55 @@ function parity_(dry) {
   }
   var head = [['What', 'Tab', 'Row / name', 'Notes'], ['mode', dry ? 'DRY RUN: nothing changed' : 'DONE ' + stamp, '', 'door ' + verNow_()]];
   if (undo.length) head.push(['undo copies', undo.join(', '), '', 'to undo: delete the changed tab and rename its copy']);
+  out = head.concat(out);
+  var rep = ss.getSheetByName(PAR_TAB_); if (!rep) rep = ss.insertSheet(PAR_TAB_); else if (rep.getLastRow() > 0) rep.getRange(1, 1, rep.getLastRow(), Math.max(rep.getLastColumn(), 4)).clearContent();
+  var rr = rep.getRange(1, 1, out.length, 4); rr.setNumberFormats(out.map(function () { return ['@', '@', '@', '@']; })); rr.setValues(out);
+  return (dry ? 'dry run: read the Parity report tab (' : 'done: see the Parity report tab (') + (out.length - head.length) + ' lines)';
+}
+
+// =====================================================================================================================================
+// door-32 (Prompts no. 267): migrateFix32Dry() first (the 'Parity report' tab only), then migrateFix32(). Run after migrateParity.
+//  - Fields 'Short label' (the box label and the Report label; only where blank): SC, Target SC, SH, Target SH, Indoor SC, Indoor SH,
+//    SC Finding. Names, Field Ids, Visits columns, Comments headers and saved data stay.
+//  - the file's Target SC (Equipment.Target SC, from the data tag) moves from Subcooling (a grey rating) to Target Subcooling (Pre-fill
+//    yes = fills an EMPTY box; File check add = fills only an empty file cell); Target SC / SH 'In report' no (the SC / SH line says
+//    'target N'). Only while the fields still hold what door-31 / the old sheet gave them (your values win).
+//  - Visits: the old 'Target SC' column keeps its data, gets the note 'retired (door-32)'; a row with 'Target SC' and an EMPTY
+//    'Target Subcooling' gets the value copied (every cell listed in the report by Visit Id). No column is moved, hidden or deleted.
+// Undo: 'undo door-32 Fields'; Visits: the report lists every cell written. A second run changes nothing.
+// =====================================================================================================================================
+var FIX32_SHORT_ = { 'f:subcooling': 'SC', 'f:targetSC': 'Target SC', 'f:superheat': 'SH', 'f:targetSH': 'Target SH', 'f:indoorSC': 'Indoor SC', 'f:indoorSH': 'Indoor SH', 'f:scFinding': 'SC Finding' };
+var FIX32_NOTE_ = 'retired (door-32): Target Subcooling holds this value now';
+function migrateFix32Dry() { var r = fix32_(true); Logger.log(r); return r; }
+function migrateFix32() { var r = fix32_(false); Logger.log(r); return r; }
+function fix32_(dry) {
+  var ss = book_(), stamp = now_(), out = [], add = function (a, b, c, d) { out.push([a, b, c, d == null ? '' : String(d)]); };
+  var F = parGrid_(ss, 'Fields'); if (!F || F.col('Field Id') < 0) return 'refused: this sheet has no Fields tab';
+  if (F.formulas) return 'refused: formulas on Fields (this migration never rewrites a formula)';
+  var fRow = function (id) { return F.find('Field Id', id); }, nf = function (v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().toLowerCase(); };
+  if (fRow('f:targetSC') < 0) return 'refused: run migrateParity first (no Target Subcooling field yet)';
+  Object.keys(FIX32_SHORT_).forEach(function (id) { var k = fRow(id); if (k < 0 || F.col('Short label') < 0 || F.get(k, 'Short label') !== '') return;
+    F.set(k, 'Short label', FIX32_SHORT_[id]); add('short label', 'Fields', id, F.get(k, 'Name') + ' shows as "' + FIX32_SHORT_[id] + '" on screen and in the report'); });
+  var sc = fRow('f:subcooling'), t = fRow('f:targetSC');
+  if (sc >= 0 && F.get(sc, 'Save to') === 'Equipment.Target SC' && F.get(t, 'Save to') === '') {
+    F.set(t, 'Equipment', F.get(sc, 'Equipment') || 'Outdoor'); F.set(t, 'Pre-fill', 'yes'); F.set(t, 'File check', 'add'); F.set(t, 'Save to', 'Equipment.Target SC');
+    ['Equipment', 'Save to', 'Compare as'].forEach(function (c) { if (F.get(sc, c) !== '') F.set(sc, c, ''); }); F.set(sc, 'Pre-fill', 'no'); F.set(sc, 'File check', 'none');
+    add('change', 'Fields', 'f:targetSC', 'Target Subcooling now takes the file\'s Target SC (data tag): it fills an EMPTY box; a typed value wins');
+    add('change', 'Fields', 'f:subcooling', 'Subcooling no longer carries the file rating (its grey hint reads the Target SC box)'); }
+  ['f:targetSC', 'f:targetSH'].forEach(function (id) { var k = fRow(id); if (k >= 0 && nf(F.get(k, 'In report')) === 'yes' && F.get(k, 'Notes') === PAR_NOTE_) { F.set(k, 'In report', 'no'); add('change', 'Fields', id, 'not its own Report line (the ' + (id === 'f:targetSC' ? 'SC' : 'SH') + ' line says "target N")'); } });
+  var shV = ss.getSheetByName('Visits'), copies = [], noteAt = -1;
+  if (shV && shV.getLastColumn() > 0) { var vlc = shV.getLastColumn(), vh = shV.getRange(1, 1, 1, vlc).getDisplayValues()[0].map(function (h) { return String(h).trim(); }), co = vh.indexOf('Target SC'), cn = vh.indexOf('Target Subcooling'), ci = vh.indexOf('Visit Id');
+    if (co >= 0) { if (String(shV.getRange(1, co + 1).getNotes()[0][0] || '').indexOf('retired') < 0) { noteAt = co; add('note', 'Visits', 'Target SC', '"' + FIX32_NOTE_ + '" (the column and its data stay)'); }
+      if (cn >= 0 && shV.getLastRow() > 1) { var n = shV.getLastRow() - 1, vo = shV.getRange(2, co + 1, n, 1).getDisplayValues(), vn = shV.getRange(2, cn + 1, n, 1).getDisplayValues(), ids = ci >= 0 ? shV.getRange(2, ci + 1, n, 1).getDisplayValues() : null;
+        for (var i = 0; i < n; i++) { var o = String(vo[i][0]).trim(); if (o !== '' && String(vn[i][0]).trim() === '') { copies.push([i + 2, o]); add('copy', 'Visits', ids ? String(ids[i][0]) : 'row ' + (i + 2), 'row ' + (i + 2) + ': Target SC ' + o + ' -> Target Subcooling (was empty)'); } } } } }
+  if (!F.dirty && noteAt < 0 && !copies.length) add('nothing to change', '', '', 'this sheet already has the door-32 changes');
+  var undo = [];
+  if (!dry) { if (F.dirty) undo.push(parWrite_(ss, F, stamp, 'undo door-32 '));
+    if (noteAt >= 0) shV.getRange(1, noteAt + 1).setNote(FIX32_NOTE_);
+    var cn2 = shV ? shV.getRange(1, 1, 1, shV.getLastColumn()).getDisplayValues()[0].map(function (h) { return String(h).trim(); }).indexOf('Target Subcooling') : -1;
+    copies.forEach(function (c) { var num = /^-?\d+(\.\d+)?$/.test(c[1]), rg = shV.getRange(c[0], cn2 + 1); rg.setNumberFormat(num ? NUM_FMT : '@'); rg.setValues([[num ? Number(c[1]) : c[1]]]); }); }
+  var head = [['What', 'Tab', 'Row / name', 'Notes'], ['mode', dry ? 'DRY RUN: nothing changed' : 'DONE ' + stamp, 'migrateFix32', 'door ' + verNow_()]];
+  if (undo.length) head.push(['undo copies', undo.join(', '), '', 'Visits: every cell written is listed below']);
   out = head.concat(out);
   var rep = ss.getSheetByName(PAR_TAB_); if (!rep) rep = ss.insertSheet(PAR_TAB_); else if (rep.getLastRow() > 0) rep.getRange(1, 1, rep.getLastRow(), Math.max(rep.getLastColumn(), 4)).clearContent();
   var rr = rep.getRange(1, 1, out.length, 4); rr.setNumberFormats(out.map(function () { return ['@', '@', '@', '@']; })); rr.setValues(out);

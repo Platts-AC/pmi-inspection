@@ -789,6 +789,13 @@ body:not(.proof-ready) #reopen-inspector-fab{display:none!important}
 #viewport-canvas-frame .proof-ro-text{position:absolute;box-sizing:border-box;overflow-y:auto;overflow-x:hidden;white-space:normal;overflow-wrap:break-word;word-break:normal;pointer-events:none;color:#e2e8f0;margin:0}
 #viewport-canvas-frame .proof-cell:has(.proof-dbg){position:relative}
 #viewport-canvas-frame textarea.proof-ta[data-ph]:placeholder-shown:not(:focus){font-size:var(--ph-fs)!important;line-height:1.2!important;padding-top:var(--ph-pad)!important;padding-bottom:0!important}
+/* 0.83.1 (no. 267): the grey hint goes up to the top-right corner when the box has the orange source tag (bottom-right), so they never overlap */
+#viewport-canvas-frame .proof-cell:has(.proof-fromtag) > .proof-spec{top:2px;transform:none}
+/* 0.83.1 (no. 267): a box's unit is drawn as written ('psig', 'in. WC'); the engine draws sub labels in capitals (buttons keep theirs) */
+#viewport-canvas-frame .grid-split-partition:has(.proof-box) span.font-mono.uppercase{text-transform:none}
+/* 0.83.1 (no. 267): the engine's floating 'Open Inspector' button only in EDIT mode (Tools > Advanced opens the Inspector) */
+body.live-mode #reopen-inspector-fab{display:none!important}
+#proof-photosbox .pp-nopic,#proof-photoview .pp-nopic{display:flex;align-items:center;justify-content:center;text-align:center;min-height:90px;padding:8px;font:500 12px/1.3 system-ui,sans-serif;color:#94a3b8;background:#0f172a;border:1px dashed #334155;border-radius:8px}
 #viewport-canvas-frame .proof-cell:has(.proof-spec){position:relative}#viewport-canvas-frame .proof-spec{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:10px;line-height:1;color:#94a3b8;pointer-events:none;white-space:nowrap;z-index:3}
 #viewport-canvas-frame .proof-dbg{position:absolute;left:2px;right:2px;bottom:0;font:9px/1.2 system-ui,sans-serif;color:#9ca3af;background:rgba(15,23,42,.88);padding:0 3px;pointer-events:none;z-index:4;white-space:normal;overflow-wrap:break-word}
 #viewport-canvas-frame .proof-viewcell{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;line-height:1.15;color:#7dd3fc;font-weight:600;overflow-wrap:anywhere;padding:0 2px}
@@ -1195,6 +1202,7 @@ body.light-theme .proof-hit .proof-dist{color:#0c5f52!important}
 body.light-theme #proof-badge .proof-viewline{color:#035a84!important}
 body.light-theme .proof-tray-pinned{background-color:#f2f5fb!important;box-shadow:0 6px 18px rgba(0,0,0,0.19)!important}
 body.light-theme #viewport-canvas-frame .proof-ro-text{color:#3d5677!important}
+body.light-theme #proof-photosbox .pp-nopic,body.light-theme #proof-photoview .pp-nopic{color:#47556a!important;background-color:#eff2f9!important;border:1px dashed #bfcad9!important}
 body.light-theme #viewport-canvas-frame .proof-spec{color:#47556a!important}
 body.light-theme #viewport-canvas-frame .proof-dbg{color:#4e5561!important;background-color:#eff2f9!important}
 body.light-theme #viewport-canvas-frame .proof-viewcell{color:#035a84!important}
@@ -4215,7 +4223,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.83.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.83.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4225,7 +4233,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.83.0', stamp: '2026-12-01 02:27:38', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.83.1', stamp: '2026-12-01 03:28:56', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8902,7 +8910,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.83.0';
+  const PROOF_VERSION = '0.83.1';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -9019,7 +9027,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     'ph.test': ['Test mode: photos stay on this phone (never sent).', '0.82.0'], 'ph.signin': ['Sign in to send photos (Tools > Sign in). They wait on this phone.', '0.82.0'], 'ph.noplace': ['Pick the place first (Find): the photos wait on this phone.', '0.82.0'],
     'ph.count': ['{n} photo(s){w}', '0.82.0'], 'ph.wait': [' · {n} waiting (they go when there is signal)', '0.82.0'], 'ph.full': ['30 photos wait on this phone: send them first (signal), then take more.', '0.82.0'],
     'ph.bad': ['That picture could not be read on this phone.', '0.82.0'], 'ph.close': ['Close', '0.82.0'], 'ph.delq': ['Delete this photo from the phone? It was not sent.', '0.82.0'],
-    'ph.retry': ['Retry', '0.82.1'], 'ph.olddoor': ['the door needs the new script (door-30): tell Danny; the photo waits', '0.82.1 (T3)'], 'ph.lost': ['The phone copy is gone: getting it from Drive...', '0.82.0'], 'ph.nocall': ['Open a call first (Find or New), then add photos.', '0.82.0'],
+    'ph.retry': ['Retry', '0.82.1'], 'ph.olddoor': ['the door needs the new script (door-30): tell Danny; the photo waits', '0.82.1 (T3)'], 'ph.lost': ['The phone copy is gone: getting it from Drive...', '0.82.0'], 'ph.nopic': ['Picture not on this phone (it is in Drive)', '0.83.1 (no. 263): no phone copy and the door could not give it'], 'ph.getting': ['Getting the picture from Drive...', '0.83.1'], 'ph.nocopy': ['the picture was lost on this phone: take it again', '0.83.1 (no. 263)'], 'ph.nocall': ['Open a call first (Find or New), then add photos.', '0.82.0'],
     'hist.signin': ['Sign in to see past visits on the sheet (Tools > Sign in).', '0.79.0 P1'],
     'door.bad': ['That is not a door link (it starts with https://script.google.com/).', '0.78.0'], 'door.saved': ['Door link saved on this phone. Reading the sheet...', '0.78.0'], 'door.savedout': ['New door link saved. Signed out: sign in again for this door.', '0.80.0 (Task no. 251 Q1)'],
     'role.bad': ['Role not understood: {r} (treated as viewer). Fix the Role on the Access tab.', '0.80.0 (Task no. 251 Q3)'], 'role.badfoot': ['role not understood: {r}', '0.80.0 footer'],
@@ -9822,7 +9830,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // again. An empty calc box says what it still needs: 'Needs A + B' (the missing inputs, by their Field names).
   const srcOf = id => ((call.__src || {})[id] || '');
   function setSrc(id, v) { call.__src = call.__src || {}; if (v) call.__src[id] = v; else delete call.__src[id]; }
-  const fieldName = id => { let n = id; eachCell(engineState, p => { if (p.proofField && p.proofField.id === id) n = p.proofField.name; }); return n; };
+  const fieldName = id => { let n = id; eachCell(engineState, p => { if (p.proofField && p.proofField.id === id) n = p.proofField.short || p.proofField.name; }); return n; };   // 0.83.1 (no. 267): the Short label (SC, SH ...)
   const calcNeeds = F => F.calc.inputs.filter(id => numOf(call[id]) === null).map(fieldName);
   function runCalcs() {   // every calc value from the call's inputs; the boxes are updated in place (no redraw)
     calcCells().forEach(F => {
@@ -11188,7 +11196,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       // a value from the FILE (pre-filled, not typed or brought in) stays ticked: the new one is shown against it ('file: ...') and the
       // different-from-file card still asks on save; a typed / brought-in value starts unticked ('was ...')
       if (r.t.k === 'f') { const F = scanFieldOf(r.t.id); const num = F && F.unit ? scanNum(r.val) : null; if (num != null) r.val = num; r.val = scanListVal(F, r.val); const cur = String(call[r.t.id] == null ? '' : call[r.t.id]).trim(), fv = String(((f && f.values) || {})[r.t.id] == null ? '' : f.values[r.t.id]).trim(); r.cur = cur;
-        if (cur && cmpTrim(cur) === cmpTrim(r.val)) { r.on = false; r.why = 'same'; } else if (cur && cmpTrim(cur) === cmpTrim(fv) && !srcOf(r.t.id)) { r.why = 'file'; } else if (cur) { r.on = false; r.why = 'was'; } }
+        if (cur && cmpTrim(cur) === cmpTrim(r.val)) { r.on = false; r.why = 'same'; } else if (cur && TARGET_FOR[r.t.id]) { r.on = false; r.why = 'was'; }   /* 0.83.1 (no. 267): a Target SC / SH in the box is never replaced by a scan (tick it to replace) */ else if (cur && cmpTrim(cur) === cmpTrim(fv) && !srcOf(r.t.id)) { r.why = 'file'; } else if (cur) { r.on = false; r.why = 'was'; } }
       else if (r.t.k === 'r') { const n = scanNum(r.val); if (n != null && !/filter/i.test(r.t.c)) r.val = n; const cols = (((f && f.spec) || {})[r.t.Fid] || {}).cols || {}, cur = cols[r.t.c] == null ? '' : String(cols[r.t.c]).trim(), brought = !!(call.__from || {})[scanCur() + ':' + r.t.Fid + '#' + r.t.c]; r.cur = cur;
         if (!f) { r.on = false; r.why = 'noplace'; } else if (cur && cmpTrim(cur) === cmpTrim(r.val)) { r.on = false; r.why = 'same'; } else if (cur && !brought) { r.why = 'file'; } else if (cur) { r.on = false; r.why = 'was'; } }
       else if (r.t.k === 'cap') { const cur = String(call[r.t.id] == null ? '' : call[r.t.id]).trim(); r.cur = cur; if (cur) { r.on = false; r.why = 'was'; } else if (r.guessed) { r.on = false; r.why = 'guess'; } }
@@ -12920,7 +12928,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       let rt = 6; if (u && u.getClientRects().length) { const ur = u.getBoundingClientRect(); if (ur.right > cr.right - 40 && ur.width < 60) rt = Math.max(6, Math.round(cr.right - ur.left + 6)); } const rs = rt + 'px'; if (el.style.right !== rs) el.style.right = rs; });
   }
   function specLine(x) {   // the report line from rating + measured (the main app's styled(): Rated first / Within range / Measured first / Slash)
-    const sp = specOf(x.id); if (!sp || !x.v) return null;
+    const sp = hintOf(x.F) || specOf(x.id); if (!sp || !x.v) return null;   // 0.83.1 (no. 267): 'SC: target 10 °F, measured 12.0 °F' from the Target SC box
     { const F2 = (FCTL || []).find(f => f.id === x.id) || {}, ca = F2.compareAs || '';   // 0.28.0: by Compare as (a compressor may also carry LRA); without it, more than one rating = an editor
       if (ca === 'dual cap' || ca === 'filter size' || (!ca && Object.keys(sp.cols || {}).length > 1) || numOf(String(sp.v)) === null) return null; }   // 0.26.0 (R1): an editor's ratings (caps, filter size) are not one plain number: its own line
     const u = sp.unit ? ' ' + sp.unit : '', sty = SETTINGS['report format'] || 'rated first', nv = numOf(String(x.v).replace(/[^\d.\-]/g, '')), nr = numOf(sp.v), mv = x.v + unitText(x.F.unit);
@@ -14409,16 +14417,27 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // a new call starts (30 at most on the phone; waiting ones are never dropped).
   const PH_DB = 'proofc-photos', PH_ST = 'p', PH_CAP = 30, PH_EDGE = 2048, PH_Q = 0.85, PH_WAIT = 90000;   // 0.82.1 (T3): a photo may take 90 s on LTE
   let phStop = '';   // 0.82.1 (T3): 'door' = the door has no photo op (until a Reload); 'auth' = refused sign-in / role (until a sign-in)
-  let PH = [], phDb = null, phBusy = false, phAllSys = false, phLoaded = false; const phUrl = {}, phRemote = {};
+  let PH = [], phDb = null, phBusy = false, phAllSys = false, phLoaded = false; const phUrl = {}, phRemote = {}, phBad = {}, phGone = {};   // 0.83.1 (no. 263): phBad = the phone copy did not show; phGone = the door could not give it either
   const phOpen = () => phDb ? Promise.resolve(phDb) : new Promise((ok, no) => { try { const r = indexedDB.open(PH_DB, 1); r.onupgradeneeded = () => r.result.createObjectStore(PH_ST, { keyPath: 'id' }); r.onsuccess = () => { phDb = r.result; ok(phDb); }; r.onerror = () => no(r.error); } catch (e) { no(e); } });
   const phTx = (mode, fn) => phOpen().then(db => new Promise((ok, no) => { const tx = db.transaction(PH_ST, mode), rq = fn(tx.objectStore(PH_ST)); tx.oncomplete = () => ok(rq && rq.result); tx.onerror = () => no(tx.error); }));
   const phPut = x => phTx('readwrite', st => st.put(x)).catch(() => {}), phDel = id => phTx('readwrite', st => st.delete(id)).catch(() => {});
-  const phLoad = () => phTx('readonly', st => st.getAll()).then(a => { PH = Array.isArray(a) ? a.sort((x, y) => x.at - y.at) : []; phLoaded = true; phPurge(); phPaint(); }).catch(() => { phLoaded = true; });
+  // 0.83.1 (no. 263): the picture is kept as BYTES (ArrayBuffer + type): on iPhone a Blob kept in IndexedDB can come back unreadable
+  // (worst in a Home Screen app). A record from 0.82.x (a Blob) is turned into bytes once; an unreadable / empty one loses its phone copy
+  // (a sent photo then shows the door's copy; a waiting one says so).
+  const phMig = async x => { if (!x || !x.blob || x.buf) return false; let b = null; try { b = await x.blob.arrayBuffer(); } catch (e) { b = null; }
+    if (b && b.byteLength) { x.buf = b; x.mime = x.blob.type || 'image/jpeg'; } else { x.lost = 1; if (x.state === 'waiting') { x.state = 'failed'; x.err = T('ph.nocopy'); } } delete x.blob; phPut(x); return true; };
+  const phLoad = () => phTx('readonly', st => st.getAll()).then(async a => { PH = Array.isArray(a) ? a.sort((x, y) => x.at - y.at) : []; for (const x of PH) { try { await phMig(x); } catch (e) {} } phLoaded = true; phPurge(); phPaint(); }).catch(() => { phLoaded = true; });
   const phTok = () => (call.__visit && call.__visit.token) || '';
   const phMine = () => { const t = phTok(); return t ? PH.filter(x => x.tok === t) : []; };
   function phPurge() { const t = phTok(); if (!t) return;   /* 0.82.1 (T2): no call restored yet = nothing is purged */ PH.filter(x => x.state === 'sent' && x.tok !== t).forEach(x => { phDel(x.id); if (phUrl[x.id]) { try { URL.revokeObjectURL(phUrl[x.id]); } catch (e) {} delete phUrl[x.id]; } }); PH = PH.filter(x => !(x.state === 'sent' && x.tok !== t)); }
   const phLabels = () => String(setOf('photo labels') || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 12);
-  const phSrc = x => { if (x.blob) { if (!phUrl[x.id]) { try { phUrl[x.id] = URL.createObjectURL(x.blob); } catch (e) {} } return phUrl[x.id] || ''; } return phRemote[x.id] || ''; };
+  const phBlob = x => (x.buf && x.buf.byteLength ? new Blob([x.buf], { type: x.mime || 'image/jpeg' }) : x.blob && x.blob.size ? x.blob : null);
+  const phLocal = x => !phBad[x.id] && !x.lost && !!(x.buf ? x.buf.byteLength : x.blob);
+  const phSrc = x => { if (phLocal(x)) { if (!phUrl[x.id]) { try { const b = phBlob(x); if (b) phUrl[x.id] = URL.createObjectURL(b); } catch (e) {} } if (phUrl[x.id]) return phUrl[x.id]; } return phRemote[x.id] || ''; };
+  // a picture that does not show (broken phone copy): the door's copy (a thumbnail on the card, the file in full screen), never a bare '?'
+  document.addEventListener('error', e => { const im = e.target; if (!im || im.tagName !== 'IMG' || !im.dataset || !im.dataset.pv) return; const x = PH.find(y => y.id === im.dataset.pv); if (!x) return;
+    if (/^blob:/.test(im.getAttribute('src') || '')) { phBad[x.id] = 1; if (phUrl[x.id]) { try { URL.revokeObjectURL(phUrl[x.id]); } catch (e2) {} delete phUrl[x.id]; } if (x.fileId && !phRemote[x.id]) phFetch(x, !im.dataset.full); else { phPaint(); phViewPaint(); } }
+    else if (/^data:/.test(im.getAttribute('src') || '')) { delete phRemote[x.id]; if (phKind[x.id] === 't' && x.fileId) phFetch(x, false); else { phGone[x.id] = 1; phPaint(); phViewPaint(); } } }, true);   // a thumbnail Drive could not make yet: the file itself
   // 0.82.1 (T5): createImageBitmap first (less memory for a 48 MP iPhone photo), the Image way as the fallback
   const phShrinkBm = async file => { if (typeof createImageBitmap !== 'function') throw new Error('no bitmap'); const bm = await createImageBitmap(file); try { const sc = Math.min(1, PH_EDGE / Math.max(bm.width, bm.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(bm.width * sc)); c.height = Math.max(1, Math.round(bm.height * sc)); c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
       return await new Promise((ok, no) => c.toBlob(bl => { const w = c.width, h = c.height; c.width = c.height = 0; bl ? ok({ blob: bl, w, h }) : no(new Error('no blob')); }, 'image/jpeg', PH_Q)); } finally { try { bm.close(); } catch (e) {} } };
@@ -14437,7 +14456,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       const V = visitOf(), sys = (call.__sys && call.__sys.cur) || 'A', d = new Date(), P0 = placeById(callPid());
       const x = { id: 'PH-' + ymd(d).replace(/-/g, '') + '-' + rand(8), tok: V.token, visitId: rowVid(sys), placeId: callPid(), placeName: P0 ? placeTitle(P0) : String(call['f:customer'] || call['f:address'] || '').trim(), systemId: sys,
         sysLabel: (call.__sys && call.__sys.labels && call.__sys.labels[sys]) || ('SYS ' + ((call.__sys && call.__sys.order ? call.__sys.order.indexOf(sys) : 0) + 1)), label: phLabels()[0] || 'Photo', note: '', taken: phStamp(d),
-        blob: sh.blob, w: sh.w, h: sh.h, size: sh.blob.size, state: testMode ? 'test' : 'waiting', fileId: '', err: '', test: isTestPid(callPid()) ? 'yes' : '', at: Date.now() };
+        buf: await sh.blob.arrayBuffer(), mime: 'image/jpeg', w: sh.w, h: sh.h, size: sh.blob.size, state: testMode ? 'test' : 'waiting', fileId: '', err: '', test: isTestPid(callPid()) ? 'yes' : '', at: Date.now() };
       PH.push(x); phPut(x); }
     phPaint(); try { markActive(); } catch (e) {} phPump(); }
   async function phPump() { if (phBusy) return; phBusy = true;
@@ -14445,7 +14464,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         if (testMode || x.state === 'test' || x.state === 'failed' || !scriptUrl() || !signedIn() || phStop) continue;
         if (x.state === 'waiting') { if (x.tok === phTok() && (!x.placeId || /^NU-/.test(x.placeId))) { const pid = callPid(); if (!pid || /^NU-/.test(pid)) continue; x.placeId = pid;   /* 0.82.1 (T5): a new unit waits for its real Place Id */ const P0 = placeById(pid); if (P0) x.placeName = placeTitle(P0); x.test = isTestPid(pid) ? 'yes' : ''; }   /* a photo of an EARLIER call that never got a place goes into the 'no place' folder (never stuck on the phone) */
           if (/^NU-/.test(x.placeId)) continue;
-          let d = null; try { d = await post({ op: 'photo', photoId: x.id, visitId: x.visitId, placeId: x.placeId, placeName: x.placeName, systemId: x.systemId, sysLabel: x.sysLabel, label: x.label, note: x.note, taken: x.taken, mime: 'image/jpeg', w: x.w, h: x.h, test: x.test, data: await phB64(x.blob) }, PH_WAIT); }
+          let d = null; try { d = await post({ op: 'photo', photoId: x.id, visitId: x.visitId, placeId: x.placeId, placeName: x.placeName, systemId: x.systemId, sysLabel: x.sysLabel, label: x.label, note: x.note, taken: x.taken, mime: 'image/jpeg', w: x.w, h: x.h, test: x.test, data: await phB64(phBlob(x) || new Blob([])) }, PH_WAIT); }
           catch (e) { const m = String(e && e.message || e);   // 0.82.1 (Task no. 261 T3): sorted; the reason is kept on the phone
             if (/too large|not a picture|Visit Id/i.test(m)) { x.state = 'failed'; x.err = m; phPut(x); }
             else if (/^too big$|unknown op/i.test(m)) { x.err = T('ph.olddoor'); phPut(x); phStop = 'door'; break; }
@@ -14466,12 +14485,13 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     el.innerHTML = '<div class="pp-head"><b>' + esc(T('ph.title')) + '</b><span>' + esc(callTitle() || '') + '</span><button type="button" class="pp-x" data-p="close" aria-label="Close">×</button></div>' +
       '<div class="pp-acts"><label class="pp-btn">' + esc(T('ph.take')) + '<input type="file" accept="image/*" capture="environment" hidden data-p="cam"></label><label class="pp-btn">' + esc(T('ph.album')) + '<input type="file" accept="image/*" multiple hidden data-p="album"></label>' +
       (call.__sys && call.__sys.order && call.__sys.order.length > 1 ? '<button type="button" class="pp-btn" data-p="all">' + esc(T(phAllSys ? 'ph.this' : 'ph.all')) + '</button>' : '') + '</div>' +
-      '<div class="pp-status">' + esc(phStatus()) + '</div><div class="pp-grid">' + list.map(x => '<div class="pp-item" data-st="' + x.state + '"><img alt="" data-pv="' + x.id + '" src="' + esc(phSrc(x)) + '"><div class="pp-state">' + esc(x.sysLabel + ' · ' + st(x)) + '</div>' +
+      '<div class="pp-status">' + esc(phStatus()) + '</div><div class="pp-grid">' + list.map(x => '<div class="pp-item" data-st="' + x.state + '">' + (phSrc(x) ? '<img alt="" data-pv="' + x.id + '" src="' + esc(phSrc(x)) + '">' : '<div class="pp-nopic">' + esc(T(phGone[x.id] || !x.fileId ? 'ph.nopic' : 'ph.getting')) + '</div>') + '<div class="pp-state">' + esc(x.sysLabel + ' · ' + st(x)) + '</div>' +
         '<div class="pp-labels">' + labs.map(l => '<button type="button" class="pp-chip' + (l === x.label ? ' on' : '') + '" data-pl="' + x.id + '|' + esc(l) + '">' + esc(l) + '</button>').join('') + '</div>' +
         '<input type="text" class="pp-note" data-pn="' + x.id + '" placeholder="' + esc(T('ph.note')) + '" value="' + esc(x.note || '') + '">' + (x.state === 'failed' ? '<button type="button" class="pp-del pp-retry" data-pr="' + x.id + '">' + esc(T('ph.retry')) + '</button>' : '') + (x.state !== 'sent' ? '<button type="button" class="pp-del" data-pd="' + x.id + '">' + esc(T('ph.del')) + '</button>' : '') + '</div>').join('') + '</div>' +
       '<button type="button" class="pp-close" data-p="close">' + esc(T('ph.close')) + '</button>';
-    list.forEach(x => { if (!x.blob && x.fileId && !phRemote[x.id]) phFetch(x, true); }); }
-  function phFetch(x, thumb) { return post({ op: 'photoGet', fileId: x.fileId, thumb: !!thumb }).then(d => { phRemote[x.id] = 'data:' + (d.mime || 'image/jpeg') + ';base64,' + d.data; phPaint(); phViewPaint(); }).catch(() => {}); }
+    list.forEach(x => { if (!phLocal(x) && x.fileId && !phRemote[x.id] && !phGone[x.id]) phFetch(x, true); }); }
+  const phAsk = {}, phKind = {};   // 0.83.1: one photoGet at a time per photo and size; phKind = what phRemote holds (t = thumbnail, f = file)
+  function phFetch(x, thumb) { const k = x.id + (thumb ? ':t' : ':f'); if (phAsk[k]) return phAsk[k]; return (phAsk[k] = post({ op: 'photoGet', fileId: x.fileId, thumb: !!thumb }).then(d => { if (!d || !d.data) throw new Error('empty'); phRemote[x.id] = 'data:' + (d.mime || 'image/jpeg') + ';base64,' + d.data; phKind[x.id] = d.thumb ? 't' : 'f'; delete phGone[x.id]; phPaint(); phViewPaint(); }).catch(() => { phGone[x.id] = 1; phPaint(); phViewPaint(); }).then(() => { delete phAsk[k]; })); }
   function openPhotos() { try { closeSignin(); closeTpl(); closeScan(); closeCheck(); closeFollowList(); } catch (e) {} try { if (document.body.classList.contains('proof-tray-open')) toggleTray(); } catch (e) {}
     let el = document.getElementById('proof-photosbox'); if (!el) { el = document.createElement('div'); el.id = 'proof-photosbox'; document.body.appendChild(el); } el.style.display = ''; phPurge(); phPaint(); phPump(); }
   function closePhotos() { const el = document.getElementById('proof-photosbox'); if (el) el.style.display = 'none'; phViewClose(); }
@@ -14497,8 +14517,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       v.addEventListener('dblclick', e => { if (e.target.tagName === 'IMG' && Date.now() - Number(v.dataset.tz || 0) > 600) v.classList.toggle('zoom'); }); }   // a touch double tap already zoomed (no second toggle)
     v.style.display = ''; v.classList.remove('zoom'); phViewPaint(); }
   function phViewPaint() { const v = document.getElementById('proof-photoview'); if (!v || v.style.display === 'none' || !phVi) return; const l = phViewList(), i = l.findIndex(x => x.id === phVi), x = l[i]; if (!x) { phViewClose(); return; }
-    const src = phSrc(x); if (!src && x.fileId && !phRemote[x.id]) { say(T('ph.lost'), 'info', 4000); phFetch(x, false); }
-    v.innerHTML = '<div class="pv-top"><span>' + (i + 1) + ' / ' + l.length + '</span><button type="button" data-v="close" aria-label="Close">×</button></div><div class="pv-img"><img alt="" src="' + esc(src) + '"></div>' +
+    const src = phSrc(x); if (!src && x.fileId && !phRemote[x.id] && !phGone[x.id]) { say(T('ph.lost'), 'info', 4000); phFetch(x, false); }
+    v.innerHTML = '<div class="pv-top"><span>' + (i + 1) + ' / ' + l.length + '</span><button type="button" data-v="close" aria-label="Close">×</button></div><div class="pv-img">' + (src ? '<img alt="" data-pv="' + x.id + '" data-full="1" src="' + esc(src) + '">' : '<div class="pp-nopic">' + esc(T(phGone[x.id] || !x.fileId ? 'ph.nopic' : 'ph.getting')) + '</div>') + '</div>' +
       '<div class="pv-cap"><b>' + esc(x.label) + '</b>' + (x.note ? ' · ' + esc(x.note) : '') + '<br><span>' + esc(x.sysLabel + ' · ' + x.taken) + '</span></div>' +
       (l.length > 1 ? '<button type="button" class="pv-prev" data-v="prev" aria-label="Previous">‹</button><button type="button" class="pv-next" data-v="next" aria-label="Next">›</button>' : ''); }
   function phViewStep(n) { const l = phViewList(), i = l.findIndex(x => x.id === phVi); if (!l.length) return; phVi = l[(i + n + l.length) % l.length].id; const v = document.getElementById('proof-photoview'); if (v) v.classList.remove('zoom'); phViewPaint(); }
