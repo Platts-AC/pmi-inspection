@@ -4242,7 +4242,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.85.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.85.3", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4252,7 +4252,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.85.2', stamp: '2026-12-01 07:52:39', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.85.3', stamp: '2026-12-01 08:23:08', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8929,7 +8929,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.85.2';
+  const PROOF_VERSION = '0.85.3';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -9847,6 +9847,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
    ['capacitorUf', ['volts', 'amps'], (v, a) => (v > 0 && a >= 0 ? (2652 * a / v).toFixed(2) : '')]
   ].forEach(([name, inputs, fn]) => { CALC_RULES[name.toLowerCase()] = { name, inputs, fn }; });
   const numOf = v => { const t = String(v == null ? '' : v).trim(); return t !== '' && isFinite(Number(t)) ? Number(t) : null; };
+  // 0.85.3 (Task no. 272 #3): a target typed or filed with a unit or a word ('10°F', '10 F', 'target 10', '8-12' -> 8): its first number
+  const numIn = v => { const m = /-?\d+(?:[.,]\d+)?/.exec(String(v == null ? '' : v)); return m ? Number(m[0].replace(',', '.')) : null; };
   function calcCells() { const seen = {}, out = []; eachCell(engineState, p => { const F = p.proofField; if (F && F.calc && !seen[F.id]) { seen[F.id] = 1; out.push(F); } }); return out; }
   // C3a (I-199, main app 03-slots.js / calculations.js): a calc box can be typed over (the main app's 'Manual'); the call keeps where each
   // calc value came from in call.__src (typed; a later 'gauge' source will win over the calculation too); clearing it = the calculation
@@ -9959,7 +9961,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   }
   // the pick list: comments on / off, my own comment (Save to my list), Make default (this template, this phone), Clear, Cancel, Done = ticked
   function closePick() { const o = document.getElementById('proof-pick'); if (o) o.remove(); }
-  function openPick(F, dir) {   // 0.85.0: dir = 'high' / 'low' (the SC Finding chip): that direction's comments first
+  function openPick(F, dir) { try { closeWheel(); } catch (e) {}   /* 0.85.3 (Task no. 272 #5): one bottom box at a time, no touch guard left behind */   // 0.85.0: dir = 'high' / 'low' (the SC Finding chip): that direction's comments first
     closePick(); closeAsk(); if (!commentOf(F)) return;
     const cur = ((call.__cm || {})[F.id] || []).slice(), el = document.createElement('div'); el.id = 'proof-pick'; el.setAttribute('role', 'dialog');
     // 0.22.2 (F22, the main app): picks are numbered 1, 2, 3 in the order tapped and joined in that order (cur = that order)
@@ -10039,7 +10041,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const capStart = (c, side, key) => { const b = capBull(c, key); if (b !== null && b >= CAP_NUM[key].min && b <= CAP_NUM[key].max) return b;
     return key === 'volts' ? 340 : key === 'amps' ? (capKind(side) === 'HERM' ? 8 : 0.5) : (capPos(c.rating) ? Math.min(200, Number(c.rating)) : 5); };   // volts 340 (I-176, the main app's Fields capVolts)
   function closeCap() { const o = document.getElementById('proof-cap'); if (o) o.remove(); }
-  function openCap(F) {
+  function openCap(F) { try { closeWheel(); } catch (e) {}   /* 0.85.3 (Task no. 272 #5): one bottom box at a time, no touch guard left behind */
     closeCap(); closePick(); closeAsk(); closeFilter();
     const kept = (call.__cap || {})[F.id], d = kept ? JSON.parse(JSON.stringify(kept)) : capBlank();
     if (!kept) { const sp = specOf(F.id), cs = sp ? sp.cols : {}, sc = ((FCTL.find(x => x.id === F.id) || F).saveCols || []), hc = cs[sc[0]], oc = cs[sc[1]], ic = cs[sc[2]];   // C7a: the rated µF from file are pre-picked; 0.26.0 (R10): which columns = the Field's Save to (herm, outdoor fan, indoor fan)
@@ -10132,7 +10134,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const fFormat = (z, fr) => { const dd = (w, f) => w + (fr && f && f !== '0' ? ' ' + f : ''); return dd(z.w, z.wf) + 'x' + dd(z.l, z.lf) + 'x' + z.t; };
   const fSplit = t => String(t || '').split(/\s*(?:,|;|\band\b|&|\+)\s*/i).map(x => x.trim()).filter(Boolean);
   function closeFilter() { const o = document.getElementById('proof-filter'); if (o) o.remove(); }
-  function openFilter(F) {
+  function openFilter(F) { try { closeWheel(); } catch (e) {}   /* 0.85.3 (Task no. 272 #5): one bottom box at a time, no touch guard left behind */
     closeFilter(); closePick(); closeAsk(); closeCap();
     filterLists(); const have = fSplit(call[F.id]), parsed = have.map(fParse); let done = [], cur = null, startTyped = false;
     if (have.length && parsed.every(Boolean)) { done = have.slice(0, -1); cur = parsed[parsed.length - 1]; } else if (have.length) startTyped = true;
@@ -10227,7 +10229,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       let t = host.querySelector('.proof-pretag'); if (!t) { t = document.createElement('span'); t.className = 'proof-pretag'; t.dataset.key = k; host.appendChild(t); if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; }
       const w = preWord(pre[k]); if (t.textContent !== w) t.textContent = w; }); }   // 0.58.1 (B): the Labels tab
   function closeFMenu() { const o = document.getElementById('proof-fmenu'); if (o) o.remove(); }
-  function openFMenu(F) {   // the main app's field menu: Pin / Unpin for future reports (here: for this template), Close
+  function openFMenu(F) { try { closeWheel(); } catch (e) {}   /* 0.85.3 (Task no. 272 #5): one bottom box at a time, no touch guard left behind */   // the main app's field menu: Pin / Unpin for future reports (here: for this template), Close
     closeFMenu(); closePick(); closeAsk(); closeCap(); closeFilter();
     const pinned = isPinned(F.id), el = document.createElement('div'); el.id = 'proof-fmenu'; el.setAttribute('role', 'dialog');
     const groups = [F, nameOfLine(F)].filter(Boolean).map(G => ({ G, o: preOptions(G), cur: (call.__pre || {})[G.id] })).filter(g => g.o.length);   // 0.31.0 (CT-28): the line's choices, before or while typing
@@ -11081,7 +11083,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         f.spec[F.id] = { cols, v: cols[col], word: /^target/i.test(col) ? 'target' : 'rated', unit: unitText(F.unit).trim() }; });   // (5): a rating, beside the measured box (as the file's own ratings), never in it
       call.__from = call.__from || {}; filled.forEach(id => { call.__from[sk + ':' + id] = Object.assign({ text: src, v: String(call[id]) }, info.card); try { refreshDiff(id); } catch (e) {} });
       rs.forEach(x => { delete call.__from[sk + ':' + x.R.F.id]; call.__from[sk + ':' + x.R.F.id + '#' + x.R.c] = Object.assign({ text: src, v: String(x.R.v), rate: x.R.c }, info.card); });   // 0.52.0 (PART B (2)): RLA + LRA each their own   // 0.49.0 (R2 (2)): a rating brought in has the same tag + card
-      try { runCalcs(); } catch (e) {} lsSet(K.call, call); const n = filled.length + rs.length;
+      try { runCalcs(); } catch (e) {} lsSet(K.call, call); try { paintSpec(); } catch (e) {} const n = filled.length + rs.length;   // 0.85.3 (#7): hint, chips, Call / Maps at once
       histUndo = n ? { until: Date.now() + undoMs(), sys: sk, before, src: srcB, from: fromB, spec: rs.length ? specB : null, ids: filled.slice() } : null;   // (3): the system and the old sources
       hist.use = []; lsSet(K_HISTNAV, hist); paintHist(); setTimeout(() => { try { paintHist(); } catch (e) {} }, undoMs() + 100);   // 0.61.1 (G): Settings 'Undo seconds'
       say(n ? T('use.done', { n: filled.length + (rs.length ? ' + ' + rs.length + ' rating' + (rs.length > 1 ? 's' : '') : ''), sys: sysLabelNow() }) : noFile ? T('use.noplace') : T('use.nothing'), n ? 'done' : '', 6000); };
@@ -11094,7 +11096,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (histUndo.sys && cur !== histUndo.sys) { say(T('use.switch', { sys: (call.__sys && call.__sys.labels && call.__sys.labels[histUndo.sys]) || histUndo.sys }), 'warn', 5000); return; }   // 0.48.0 (PART B (3)): never into another system
     Object.keys(histUndo.before).forEach(id => { const v = histUndo.before[id]; if (v == null || v === '') delete call[id]; else call[id] = v; setSrc(id, histUndo.src[id] || ''); try { refreshDiff(id); } catch (e) {} });
     if (histUndo.spec && call.__file) call.__file.spec = histUndo.spec;
-    call.__from = histUndo.from; try { runCalcs(); } catch (e) {} lsSet(K.call, call); say(T('use.undone'), 'done', 5000); histUndo = null; paintHist(); }
+    call.__from = histUndo.from; try { runCalcs(); } catch (e) {} lsSet(K.call, call); try { paintSpec(); } catch (e) {} say(T('use.undone'), 'done', 5000); histUndo = null; paintHist(); }
   // ---------- 0.61.0 (Prompts no. 213, the AI round): SCAN. A data tag or a Fieldpiece Job Link screen (photo / album), speech or typed text ->
   // the door script's 'ai' op (test-door-13: Gemini; the key in its Script properties) -> 'Label: value' lines -> a REVIEW (a tick per line,
   // the target box, the value can be edited; a line that would replace a value, one with no box and a guessed capacitor side start unticked)
@@ -11278,10 +11280,10 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const scanCapText = c => [c.rated && ((c.dual ? (c.side === 'FAN' ? c.dual[1] : c.dual[0]) + ' µF rated (' + c.rated + ')' : c.rated + ' µF rated')), c.var && (c.var + ' %'), c.volts && (c.volts + ' V'), c.amps && (c.amps + ' A')].filter(Boolean).join(', ');
   function scanSys() { return sysShow(sysLabelNow()); }
   function closeScan() { const e = document.getElementById('proof-scan'); if (e) e.remove(); try { undoChip(); } catch (x) {} }   // 0.61.1 (E): the x keeps the review (and a read still running)
-  function scanDiscard() { const S0 = scanS; if (!S0) return; S0.gen++; (S0.ctrls || []).forEach(c => { try { c.abort(); } catch (e) {} }); S0.ctrls = []; if (S0.rec) { S0.recCancel = true; try { S0.rec.stop(); } catch (e) {} }
+  function scanDiscard() { const S0 = scanS; if (!S0) return; try { woRelease((S0.pics || []).map(p => p.phKey), { to: 'np' }); } catch (e) {}   /* 0.85.3 (#1) */ S0.gen++; (S0.ctrls || []).forEach(c => { try { c.abort(); } catch (e) {} }); S0.ctrls = []; if (S0.rec) { S0.recCancel = true; try { S0.rec.stop(); } catch (e) {} }
     S0.busy = 0; S0.rows = []; S0.reads = []; S0.pics = []; S0.oldPick = {}; S0.status = ''; S0.pend = null; S0.errs = []; S0.sys = ''; S0.match = null; scanKeep(); }
   const scanBusy = () => !!(scanS && (scanS.busy > 0 || scanS.rec));
-  function openScan() { closeScan(); try { blurNow(); closeCard(); closeFMenu(); closeSignin(); closeTpl(); closeCheck(); } catch (e) {}   /* 0.77.0 (no. 246 S2): one bottom box at a time */
+  function openScan() { closeScan(); try { closeWheel(); } catch (e) {} try { blurNow(); closeCard(); closeFMenu(); closeSignin(); closeTpl(); closeCheck(); } catch (e) {}   /* 0.77.0 (no. 246 S2): one bottom box at a time */
     scanState();
     const el = document.createElement('div'); el.id = 'proof-scan'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('scan.title', { sys: scanSysOf(scanS.sys || scanCur()) }));
     let kind = 'tag'; try { const k = localStorage.getItem('proofc-scan-kind'); if (k && k in SCAN_KINDS) kind = k; } catch (e) {}
@@ -11390,7 +11392,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // moment it is picked; the read never waits for the save and a failed / slow read never stops it (a day list = the 'no place' folder)
   function scanSave(files, kind) { if (String(setOf('save scanned photos')).toLowerCase() === 'no') return { keys: [], done: Promise.resolve([]) };
     const keys = files.map((f, i) => 'SC' + Date.now().toString(36) + '-' + i), lab = T('ph.scanlab.' + (kind || 'other')) || T('ph.scanlab.other');
-    return { keys, done: phAdd(files, { scan: 1, label: lab, noPlace: kind === 'daylist', keys }).catch(() => []) }; }
+    return { keys, done: phAdd(files, { scan: 1, label: lab, noPlace: kind === 'daylist', keys, kind }).catch(() => []) }; }
   function scanPhotos(files, kind) { files = files.slice(0, 6); if (!files.length || !scanStart()) return; const sv = scanSave(files, kind); const S0 = scanS, gen = S0.gen; S0.busy++; S0.errs = []; let i = 0, got = 0;
     const next = () => { if (S0.gen !== gen) return; if (i >= files.length) { S0.busy = Math.max(0, S0.busy - 1);
         if (S0.errs.length) S0.status = T('scan.photosdone', { n: got, m: files.length }); S0.paint && S0.paint(); return; }
@@ -11444,6 +11446,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     { const xs = S0.reads.map(rd => ({ at: stampNow(), kind: rd.kind || '', mode: rd.mode || '', text: String(rd.text || '').trim().slice(0, 4000) })).filter(x => x.text);   // 0.76.0 (R3): Scan extras at Fill, for THIS call only
       if (xs.length) { if (other) call.__scanOther.extras = (call.__scanOther.extras || []).concat(xs).slice(-20); else call.__extras = (call.__extras || []).concat(xs).slice(-20); } }
     if (other || snap.other) lsSet(K.call, call);
+    woRelease((S0.pics || []).map(p => p.phKey), other ? { to: 'next', from: callPid() } : { to: 'here' });   // 0.85.3 (#1)
     S0.undo = n ? snap : null; S0.rows = []; S0.reads = []; S0.pics = []; S0.oldPick = {}; S0.sys = ''; S0.pend = null; scanKeep(); S0.status = (n ? T('scan.filled', { n, sys: scanSys() }) : T('scan.nothing')) + (ctMsg ? ' ' + ctMsg : '') + (other ? ' ' + T('wo.held') : ''); say(S0.status, n ? 'done' : '', 6000);
     undoChip(); }
   // 0.74.0 (no. 236 S1, Task W4): the PLACE MATCH after a work-order Fill (and the Day list Check screen). Never automatic: street + house
@@ -11476,7 +11479,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const hitId = x => String((x && x.h && ((x.h.place && x.h.place.id) || x.h.placeId || x.h.id)) || '');
   const scanHere = m => !!(m && m.bucket === 'file' && placeKey() && hitId(m.hit) === placeKey());
   const scanOtherOn = id => !!(call.__scanOther && call.__scanOther.place === placeKey() && call.__scanOther.ids && call.__scanOther.ids[id]);
-  function woSame() { const o = call.__scanOther; if (!o) return; const ids = Object.keys(o.ids || {}); call.__extras = (call.__extras || []).concat(o.extras || []).slice(-20); delete call.__scanOther;
+  function woSame() { try { const pid = callPid(); PH.filter(x => x.hold === 'next' && x.holdFrom === pid).forEach(phClaim); phPump(); } catch (e) {} const o = call.__scanOther; if (!o) return;   /* 0.85.3 (#1) */ const ids = Object.keys(o.ids || {}); call.__extras = (call.__extras || []).concat(o.extras || []).slice(-20); delete call.__scanOther;
     ids.forEach(id => { try { refreshDiff(id); } catch (e) {} }); lsSet(K.call, call); if (scanS) { scanS.match = null; scanS.status = T('wo.samedone'); } say(T('wo.samedone'), 'done', 6000); try { refreshEd(); } catch (e) {} }
   function woGoFind(m, i) { const x = i < 0 ? m.hit : (m.maybe || [])[i]; closeScan(); try { goView('find'); } catch (e) {} fillFindAddr(String((x && x.h.address) || m.q.address).split(',')[0]); }
   function woNewPlace(m) { closeScan(); const q = m.q; try { goView('find'); } catch (e) {} find['find.name'] = q.name || ''; find['find.address'] = q.address || ''; find['find.phone'] = (q.phones || [])[0] || '';
@@ -12165,7 +12168,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     loadSite(site, extra);
   }
   // C1b (F10): a small question over the page (like the wheel): text + buttons; any button closes it
-  function ask(text, choices) {
+  function ask(text, choices) { try { closeWheel(); } catch (e) {}   /* 0.85.3 (Task no. 272 #5): one bottom box at a time, no touch guard left behind */
     closeAsk(); const el = document.createElement('div'); el.id = 'proof-ask'; el.setAttribute('role', 'dialog');
     el.innerHTML = '<div class="pa-text">' + esc(text) + '</div><div class="pa-btns">' + choices.map((c, i) => '<button type="button" data-i="' + i + '">' + esc(c[0]) + '</button>').join('') + '</div>';
     el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); closeAsk(); choices[+b.dataset.i][1](); });
@@ -12195,7 +12198,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     let pad = document.getElementById('proof-kbpad'); const fr = document.getElementById('viewport-canvas-frame');
     if (!px) { if (pad) pad.remove(); return; }
     if (!pad && fr) { pad = document.createElement('div'); pad.id = 'proof-kbpad'; pad.setAttribute('aria-hidden', 'true'); fr.appendChild(pad); }
-    if (pad) pad.style.height = Math.ceil(px) + 'px';
+    if (pad) { pad.style.height = Math.ceil(px) + 'px'; delete pad.dataset.wk; }   // 0.85.3: only padKeep marks its own left-over
   }
   // round 9 (Danny's rule): the page stays exactly where it is when the tapped box is fully visible (below the frozen header and
   // above the keyboard). Only a box that is partly or fully hidden is brought just into view (6 px gap), the shortest way.
@@ -12970,7 +12973,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // beats the file's rating in the grey hint beside Subcooling / Superheat (blank box = the file's rating as before)
   const TARGET_OF = { subcooling: 'f:targetSC', superheat: 'f:targetSH' }, TARGET_FOR = { 'f:targetSC': 1, 'f:targetSH': 1 };
   const hintOf = F => { if (!F) return null; const t = F.calc && F.calc.rule ? TARGET_OF[String(F.calc.rule.name).toLowerCase()] : '', v = t ? String(call[t] == null ? '' : call[t]).trim() : '';
-    return v ? { word: 'target', v, unit: unitText(F.unit).trim() } : specOf(F.id); };
+    return v ? { word: 'target', v: numIn(v) !== null ? fmtN(numIn(v)) : v, unit: unitText(F.unit).trim() } : specOf(F.id); };   // 0.85.3 (#3): 'target 10 °F' from '10°F'
   function paintSpec() {   // small grey 'rated 14.1 A' beside the measured box (the main app's pmi-spec); editors take their ratings inside
     document.querySelectorAll('#viewport-canvas-frame .proof-spec').forEach(x => { const p = boxCell(x.closest('.proof-cell') && x.closest('.proof-cell').querySelector('.proof-box')); if (!p || !p.proofField || !hintOf(p.proofField)) x.remove(); });
     document.querySelectorAll('#viewport-canvas-frame .proof-box').forEach(bx => { const p = boxCell(bx); if (!p || !p.proofField || edOf(p)) return; const sp = hintOf(p.proofField); if (!sp) return;
@@ -13015,7 +13018,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       const da = under ? '' : String(n); if ((bx.dataset.acts || '') !== da) { if (da) bx.dataset.acts = da; else delete bx.dataset.acts; } });
     growActs(); }
   document.addEventListener('click', e => { const t = e.target && e.target.closest && e.target.closest('#viewport-canvas-frame .proof-acts [data-tolr], #viewport-canvas-frame .proof-acts [data-scdir]'); if (!t) return; e.preventDefault(); e.stopPropagation();
-    if (t.dataset.tolr) { const r = t.dataset.tolr; call.__tol = call.__tol || {}; call.__tol[r] = (Math.round(tolOf(r)) % 5) + 1; lsSet(K.call, call); paintActs(); try { paintReport(); } catch (x) {} say('\u00b1' + call.__tol[r] + ' \u00b0F for this call', 'done', 2000); return; }
+    if (t.dataset.tolr) { const r = t.dataset.tolr; call.__tol = call.__tol || {}; call.__tol[r] = tolNext(r); lsSet(K.call, call); paintActs(); try { paintReport(); } catch (x) {} say('\u00b1' + fmtN(call.__tol[r]) + ' \u00b0F for this call', 'done', 2000); return; }
     const F = (FCTL || []).find(f => f.id === 'f:scFinding'), p = boxCell(t.closest('.proof-cell').querySelector('.proof-box')); openPick((p && p.proofField) || F, t.dataset.scdir); }, true);
   // the Lines with a row of buttons under the box grow by that row (the box keeps its height); undone first, so a repaint never adds up
   const ACT_ROW = 42;
@@ -13039,14 +13042,17 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const LINE_PATS = ab => [ab + ': {measured} (target {target} {tol}), {result}', ab + ' {measured} measured, {result} of target {target} {tol}', ab + ': {measured} / {target} {tol}, {result}', ab + ': {measured} (target {target} {tol}), {result}. {finding}'];
   const ruleOf = F => (F && F.calc && F.calc.rule ? String(F.calc.rule.name).toLowerCase() : '');
   const fmtN = n => String(Math.round(n * 100) / 100);
-  function tolOf(r) { const own = (call.__tol || {})[r]; if (own) return Number(own); const n = Number(String(setOf(TOL_SET[r]) || '').replace(/[±+\s]/g, '').replace(',', '.')); return isFinite(n) && n > 0 && n <= 20 ? n : (r === 'superheat' ? 5 : 3); }
+  function tolSet(r) { const n = Number(String(setOf(TOL_SET[r]) || '').replace(/[±+\s]/g, '').replace(',', '.')); return isFinite(n) && n > 0 && n <= 20 ? n : (r === 'superheat' ? 5 : 3); }
+  function tolOf(r) { const own = (call.__tol || {})[r]; if (own) return Number(own); return tolSet(r); }
+  // 0.85.3 (Task no. 272 #6): the chip steps through 1-5 AND the Settings value (sorted), so the setting (1.5, 6 ...) always comes back
+  function tolNext(r) { const cur = tolOf(r), l = [1, 2, 3, 4, 5, tolSet(r)].filter((x, i, a) => a.indexOf(x) === i).sort((a, b) => a - b); return l.find(x => x > cur + 1e-9) || l[0]; }
   const findingOf = () => String(call['f:scFinding'] == null ? '' : call['f:scFinding']).trim();
-  function rangeOf(r) { const F = calcCells().find(f => ruleOf(f) === r); const tv = numOf(String(call[TARGET_OF[r]] == null ? '' : call[TARGET_OF[r]]).trim()), mv = F ? numOf(String(call[F.id] == null ? '' : call[F.id]).trim()) : null;
+  function rangeOf(r) { const F = calcCells().find(f => ruleOf(f) === r); const tv = numIn(call[TARGET_OF[r]]), mv = F ? numIn(call[F.id]) : null;
     if (tv === null || mv === null) return ''; const tol = tolOf(r); return Math.abs(mv - tv) <= tol + 1e-9 ? 'within' : mv > tv ? 'high' : 'low'; }
   const patOf = r => setOf(LINE_SET[r]) || LINE_PATS(RULE_AB[r])[0];
-  const foldsFinding = () => /\{finding\}/.test(patOf('subcooling')) && !!rangeOf('subcooling') && !!findingOf();
-  function targetLine(x) { const r = ruleOf(x.F); if (!TOL_SET[r]) return null; const tRaw = String(call[TARGET_OF[r]] == null ? '' : call[TARGET_OF[r]]).trim(), tv = numOf(tRaw), mv = numOf(String(x.v).replace(/[^\d.\-]/g, '')); if (tv === null || mv === null) return null;
-    const tol = tolOf(r), u = unitText(x.F.unit).trim(), res = rangeOf(r), fill = { measured: x.v + unitText(x.F.unit), target: tRaw, tol: '\u00b1' + fmtN(tol) + (u ? ' ' + u : ''), result: T('sc.' + (res || 'within')), finding: r === 'subcooling' ? findingOf() : '', label: x.label };
+  const foldsFinding = () => /\{finding\}/.test(patOf('subcooling')) && /^(high|low)$/.test(rangeOf('subcooling')) && !!findingOf();   // 0.85.3 (#9): within range = the finding keeps its own line
+  function targetLine(x) { const r = ruleOf(x.F); if (!TOL_SET[r]) return null; const tRaw = String(call[TARGET_OF[r]] == null ? '' : call[TARGET_OF[r]]).trim(), tv = numIn(tRaw), mv = numIn(x.v); if (tv === null || mv === null) return null;
+    const tol = tolOf(r), u = unitText(x.F.unit).trim(), res = rangeOf(r), fill = { measured: x.v + unitText(x.F.unit), target: tRaw, tol: '\u00b1' + fmtN(tol) + (u ? ' ' + u : ''), result: T('sc.' + (res || 'within')), finding: r === 'subcooling' && (res === 'high' || res === 'low') ? findingOf() : '', label: x.label };
     const t = patOf(r).replace(/\{(\w+)\}/g, (m, k) => (k in fill ? fill[k] : m)).replace(/\s+/g, ' ').replace(/[\s.,;:\-]+$/, '').trim();
     return BUL() + t + (fill.finding && /\{finding\}/.test(patOf(r)) && !/[.!?]$/.test(t) ? '.' : ''); }
   function specLine(x) {   // the report line from rating + measured (the main app's styled(): Rated first / Within range / Measured first / Slash)
@@ -14088,7 +14094,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   window.EngineSlots['check-count'] = { render(p) { const n = allOpenCount(); return '<div class="proof-cell proof-checkcount" role="button" tabindex="0" style="font-size:' + Math.min(12, p.fontSize || 11) + 'px">' + (n ? n + ' to check' : '') + '</div>'; } };
   let cardFor = null;
   // 0.30.0 (R3b): a contact name (Phone / Email N name) gets Typo on file / Later only (no New customer)
-  function openCard(id, mode, next) {   // mode: leave (after leaving the box) / close (Copy report, New: adds Leave as is, Follow up, Back)
+  function openCard(id, mode, next) { try { closeWheel(); } catch (e) {}   /* 0.85.3 (Task no. 272 #5): one bottom box at a time, no touch guard left behind */   // mode: leave (after leaving the box) / close (Copy report, New: adds Leave as is, Follow up, Back)
     const d = (call.__diffs || {})[id]; if (!d) { if (next) next(); return; }
     let el = document.getElementById('proof-diff'); if (!el) { el = document.createElement('div'); el.id = 'proof-diff'; document.body.appendChild(el); }
     const contact = d.tab === 'Places' && /^(Phone|Email) \d+ name$/.test(String((d.cols || [])[0] || '')), house = d.tab === 'Places', btn = (c, t, cls) => '<button type="button" data-choice="' + c + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(t) + '</button>';   /* 0.58.1: the words may come from the Labels tab */
@@ -14282,7 +14288,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       ['records', 'values'].forEach(k => { const o = f[k] || {}; Object.keys(o).forEach(id => { if (!sysShared(id)) { bag.file[k][id] = o[id]; delete o[id]; } }); }); f.pieces = {}; f.spec = {}; f.specFrom = {}; }
     delete call.__equip;
     const inc = callView.included || {}; bag.incl = {}; Object.keys(inc).forEach(id => { if (!sysShared(id)) { bag.incl[id] = inc[id]; delete inc[id]; } });   // 0.34.0 (B1): each system its own report choices
-    bag.order = (callView.order || []).slice(); callView.order = []; return bag;   // and its own report order
+    bag.order = (callView.order || []).slice(); callView.order = [];   // and its own report order
+    bag.tol = call.__tol || null; delete call.__tol; return bag;   // 0.85.3 (Task no. 272 #6): each system its own \u00b1 (a new one starts from Settings)
   }
   function sysUnbag(bag) {
     Object.keys(bag.vals || {}).forEach(k => { call[k] = bag.vals[k]; });
@@ -14291,6 +14298,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (bag.equip) call.__equip = bag.equip;
     if (bag.incl) { callView.included = callView.included || {}; Object.assign(callView.included, bag.incl); }   // 0.34.0 (B1)
     if (bag.order) callView.order = bag.order.slice();
+    if (bag.tol) call.__tol = bag.tol; else delete call.__tol;   // 0.85.3 (#6)
   }
   function swapTo(to) {   // pure: no saving, no painting (the save builds every row through it)
     const s = ensureSys(); if (s.cur === to) return; const mine = s.store[s.cur] = sysBag(), bag = s.store[to]; delete s.store[to];
@@ -14515,7 +14523,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function paintFollow() { const n = followList().length, t = n ? n + ' open follow-up' + (n > 1 ? 's' : '') + ' · tap to see' : '';
     document.querySelectorAll('#viewport-canvas-frame .proof-followline').forEach(e => { if (e.textContent !== t) e.textContent = t; }); }
   window.EngineSlots['follow-line'] = { render(p) { return '<div class="proof-cell proof-followline" role="button" tabindex="0" style="font-size:' + (p.fontSize || 12) + 'px"></div>'; } };
-  function openFollowList() { try { closeSignin(); closeTpl(); closeScan(); closeCheck(); } catch (e) {}   /* 0.77.0 (no. 246 S2): one bottom box at a time */
+  function openFollowList() { try { closeWheel(); } catch (e) {} try { closeSignin(); closeTpl(); closeScan(); closeCheck(); } catch (e) {}   /* 0.77.0 (no. 246 S2): one bottom box at a time */
     let el = document.getElementById('proof-follow'); if (!el) { el = document.createElement('div'); el.id = 'proof-follow'; document.body.appendChild(el); }
     const l = followList();
     el.innerHTML = '<div class="pf-title">Follow-ups on this phone</div>' + (l.length ? l.map((x, i) => '<div class="pf-row"><button type="button" class="pf-item" data-i="' + i + '"><b>' + esc(x.name) + '</b> · ' + esc(x.date) + (x.call && x.call.__test ? ' · ' + esc(T('follow.test')) : '') + '<br>' +
@@ -14552,6 +14560,20 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const phLoad = () => phTx('readonly', st => st.getAll()).then(async a => { PH = Array.isArray(a) ? a.sort((x, y) => x.at - y.at) : []; for (const x of PH) { try { await phMig(x); } catch (e) {} } phLoaded = true; phPurge(); phPaint(); }).catch(() => { phLoaded = true; });
   const phTok = () => (call.__visit && call.__visit.token) || '';
   const phMine = () => { const t = phTok(); return t ? PH.filter(x => x.tok === t) : []; };
+  // 0.85.3 (Task no. 272 #1): a WORK ORDER photo picked while a place is open is HELD on the phone (never sent, not in this call's PHOTOS)
+  // until we know whose it is: Fill on the open place (or no address read) / 'Same place' -> the open call; another customer -> the next
+  // call at another place ('Find it' / 'New place'); the scan discarded (or 12 hours) -> the 'no place' folder. Never the wrong call.
+  const woDec = {};   // scanKey -> the decision made at Fill (a photo still being shrunk takes it when it arrives)
+  function phClaim(x) { const V = visitOf(), sys = (call.__sys && call.__sys.cur) || 'A', pid = callPid(), P0 = placeById(pid);
+    Object.assign(x, { tok: V.token, visitId: rowVid(sys), placeId: pid, placeName: P0 ? placeTitle(P0) : String(call['f:customer'] || call['f:address'] || '').trim(), systemId: sys, np: 0, test: isTestPid(pid) ? 'yes' : '',
+      sysLabel: (call.__sys && call.__sys.labels && call.__sys.labels[sys]) || ('SYS ' + ((call.__sys && call.__sys.order ? call.__sys.order.indexOf(sys) : 0) + 1)) }); delete x.hold; delete x.holdFrom; phPut(x); }
+  function phNoPlace(x) { const d = new Date(); Object.assign(x, { np: 1, tok: '', placeId: '', placeName: '', sysLabel: '', test: '', visitId: 'V-' + ymd(d).replace(/-/g, '') + '-DL' + rand(6) }); delete x.hold; delete x.holdFrom; phPut(x); }
+  function phDecide(x, d) { if (d.to === 'here') phClaim(x); else if (d.to === 'next') { x.hold = 'next'; x.holdFrom = d.from; x.tok = ''; phPut(x); } else phNoPlace(x); }
+  function phHolds() { let n = 0; const pid = callPid(); PH.forEach(x => { if (!x.hold) return;
+      if (Date.now() - (x.at || 0) > 12 * 3600000) { phNoPlace(x); n++; return; }
+      if (x.hold === 'next' && pid && pid !== x.holdFrom) { phClaim(x); n++; } });
+    if (n) { try { phPaint(); markActive(); } catch (e) {} } return n; }
+  function woRelease(keys, d) { keys.filter(Boolean).forEach(k => { woDec[k] = d; PH.filter(x => x.scanKey === k && x.hold === 'wo').forEach(x => phDecide(x, d)); }); try { phPaint(); markActive(); } catch (e) {} phPump(); }
   function phPurge() { const t = phTok(); if (!t) return;   /* 0.82.1 (T2): no call restored yet = nothing is purged */ PH.filter(x => x.state === 'sent' && x.tok !== t).forEach(x => { phDel(x.id); if (phUrl[x.id]) { try { URL.revokeObjectURL(phUrl[x.id]); } catch (e) {} delete phUrl[x.id]; } }); PH = PH.filter(x => !(x.state === 'sent' && x.tok !== t)); }
   const phLabels = () => String(setOf('photo labels') || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 12);
   const phBlob = x => (x.buf && x.buf.byteLength ? new Blob([x.buf], { type: x.mime || 'image/jpeg' }) : x.blob && x.blob.size ? x.blob : null);
@@ -14580,11 +14602,12 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       const np = !!o.noPlace, V = np ? null : visitOf(), sys = (call.__sys && call.__sys.cur) || 'A', d = new Date(), P0 = np ? null : placeById(callPid());
       const x = { id: 'PH-' + ymd(d).replace(/-/g, '') + '-' + rand(8), tok: np ? '' : V.token, visitId: np ? 'V-' + ymd(d).replace(/-/g, '') + '-DL' + rand(6) : rowVid(sys), placeId: np ? '' : callPid(), placeName: P0 ? placeTitle(P0) : np ? '' : String(call['f:customer'] || call['f:address'] || '').trim(), systemId: sys, np: np ? 1 : 0, scanKey: (o.keys || [])[fi] || '',
         sysLabel: np ? '' : (call.__sys && call.__sys.labels && call.__sys.labels[sys]) || ('SYS ' + ((call.__sys && call.__sys.order ? call.__sys.order.indexOf(sys) : 0) + 1)), label: o.label || phLabels()[0] || 'Photo', note: '', taken: phStamp(d),
-        buf: await sh.blob.arrayBuffer(), mime: 'image/jpeg', w: sh.w, h: sh.h, size: sh.blob.size, state: testMode ? 'test' : 'waiting', fileId: '', err: '', test: isTestPid(callPid()) ? 'yes' : '', at: Date.now() };
+        buf: await sh.blob.arrayBuffer(), mime: 'image/jpeg', w: sh.w, h: sh.h, size: sh.blob.size, state: testMode ? 'test' : 'waiting', fileId: '', err: '', test: np ? '' : isTestPid(callPid()) ? 'yes' : '', at: Date.now() };   // 0.85.3 (#8): a day list photo is never Test because a test place was open
+      if (!np && o.kind === 'wo' && callPid()) { const dk = woDec[x.scanKey]; if (dk) phDecide(x, dk); else { x.hold = 'wo'; x.holdFrom = callPid(); x.tok = ''; } }   // 0.85.3 (Task no. 272 #1)
       PH.push(x); phPut(x); made.push(x.id); }
     phPaint(); try { markActive(); } catch (e) {} phPump(); return made; }
-  async function phPump() { if (phBusy) return; phBusy = true;
-    try { for (const x of PH.slice()) {
+  async function phPump() { try { phHolds(); } catch (e) {} if (phBusy) return; phBusy = true;
+    try { for (const x of PH.slice()) { if (x.hold) continue;   // 0.85.3 (#1): held until the place is known
         if (testMode || x.state === 'test' || x.state === 'failed' || !scriptUrl() || !signedIn() || phStop) continue;
         if (x.state === 'waiting') { if (!x.np && x.tok === phTok() && (!x.placeId || /^NU-/.test(x.placeId))) {   /* 0.85.0: a day list photo (np) never waits for a place */ const pid = callPid(); if (!pid || /^NU-/.test(pid)) continue; x.placeId = pid;   /* 0.82.1 (T5): a new unit waits for its real Place Id */ const P0 = placeById(pid); if (P0) x.placeName = placeTitle(P0); x.test = isTestPid(pid) ? 'yes' : ''; }   /* a photo of an EARLIER call that never got a place goes into the 'no place' folder (never stuck on the phone) */
           if (/^NU-/.test(x.placeId)) continue;
@@ -14599,7 +14622,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     finally { phBusy = false; phPaint(); } }
   setInterval(() => { try { phPump(); } catch (e) {} }, 30000); window.addEventListener('online', () => phPump()); document.addEventListener('visibilitychange', () => { if (!document.hidden) phPump(); });
   setInterval(() => { if (phStop === 'auth' && signedIn()) { phStop = ''; phPump(); } }, 5000);   // 0.82.1 (T3): a sign-in lets them go again
-  window.__proofPhotos = { pump: () => phPump(), list: () => PH.map(x => ({ id: x.id, state: x.state, label: x.label, visitId: x.visitId, placeId: x.placeId, np: !!x.np, scanKey: x.scanKey || '' })) };   // 0.85.0: placeId, np, scanKey (tests)
+  window.__proofPhotos = { pump: () => phPump(), list: () => PH.map(x => ({ id: x.id, state: x.state, label: x.label, visitId: x.visitId, placeId: x.placeId, np: !!x.np, scanKey: x.scanKey || '', hold: x.hold || '', tok: x.tok || '', test: x.test || '' })), tok: () => phTok() };   // 0.85.3: hold, tok, test (tests)   // 0.85.0: placeId, np, scanKey (tests)
   function phStatus() { const m = phMine(), w = m.filter(x => x.state === 'waiting').length;
     if (testMode) return T('ph.test'); if (w && !signedIn()) return T('ph.signin'); if (w && !callPid()) return T('ph.noplace');
     return m.length ? T('ph.count', { n: m.length, w: w ? T('ph.wait', { n: w }) : '' }) : T('ph.none'); }
@@ -14616,7 +14639,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     list.forEach(x => { if (!phLocal(x) && x.fileId && !phRemote[x.id] && !phGone[x.id]) phFetch(x, true); }); }
   const phAsk = {}, phKind = {};   // 0.83.1: one photoGet at a time per photo and size; phKind = what phRemote holds (t = thumbnail, f = file)
   function phFetch(x, thumb) { const k = x.id + (thumb ? ':t' : ':f'); if (phAsk[k]) return phAsk[k]; return (phAsk[k] = post({ op: 'photoGet', fileId: x.fileId, thumb: !!thumb }).then(d => { if (!d || !d.data) throw new Error('empty'); phRemote[x.id] = 'data:' + (d.mime || 'image/jpeg') + ';base64,' + d.data; phKind[x.id] = d.thumb ? 't' : 'f'; delete phGone[x.id]; phPaint(); phViewPaint(); }).catch(() => { phGone[x.id] = 1; phPaint(); phViewPaint(); }).then(() => { delete phAsk[k]; })); }
-  function openPhotos() { try { closeSignin(); closeTpl(); closeScan(); closeCheck(); closeFollowList(); } catch (e) {} try { if (document.body.classList.contains('proof-tray-open')) toggleTray(); } catch (e) {}
+  function openPhotos() { try { closeWheel(); } catch (e) {} try { closeSignin(); closeTpl(); closeScan(); closeCheck(); closeFollowList(); } catch (e) {} try { if (document.body.classList.contains('proof-tray-open')) toggleTray(); } catch (e) {}
     let el = document.getElementById('proof-photosbox'); if (!el) { el = document.createElement('div'); el.id = 'proof-photosbox'; document.body.appendChild(el); } el.style.display = ''; phPurge(); phPaint(); phPump(); }
   function closePhotos() { const el = document.getElementById('proof-photosbox'); if (el) el.style.display = 'none'; phViewClose(); }
   window.EngineActions['proof-photos'] = () => openPhotos();
@@ -14646,7 +14669,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         if (e.touches.length === 2 && g.d) { phPinch.s = Math.max(1, Math.min(5, g.s * dist(e.touches) / g.d)); if (phPinch.s <= 1.01) { phPinch.s = 1; phPinch.x = phPinch.y = 0; } papply(); }
         else if (e.touches.length === 1 && g.px != null) { phPinch.x = g.x + e.touches[0].clientX - g.px; phPinch.y = g.y + e.touches[0].clientY - g.py; papply(); } }, { passive: false });
       v.addEventListener('touchend', e => { if (!e.touches.length) phPinch.g = null; else if (e.touches.length === 1 && phPinch.s > 1) phPinch.g = { px: e.touches[0].clientX, py: e.touches[0].clientY, x: phPinch.x, y: phPinch.y }; }, { passive: true });
-      v.addEventListener('touchend', e => { if (phPinch.moved || phPinch.s > 1) { if (!e.touches.length) phPinch.moved = false; if (phPinch.s > 1) return; } const t = e.changedTouches[0]; if (!t) return; const dx = t.clientX - sx, dy = t.clientY - sy;
+      v.addEventListener('touchend', e => { if (phPinch.moved || phPinch.s > 1) { if (!e.touches.length) phPinch.moved = false; return; }   /* 0.85.3 (#4): a pinch (back to 1x too) never turns the page */ const t = e.changedTouches[0]; if (!t) return; const dx = t.clientX - sx, dy = t.clientY - sy;
         if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && e.target && e.target.tagName === 'IMG') { const now = Date.now(); if (now - lastTap < 300) { v.classList.toggle('zoom'); lastTap = 0; v.dataset.tz = String(now); return; } lastTap = now; return; }   // 0.82.1 (T6): two taps = zoom (iPhone has no dblclick)
         if (v.classList.contains('zoom')) return; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) phViewStep(dx < 0 ? 1 : -1); }, { passive: true });
       v.addEventListener('dblclick', e => { if (e.target.tagName === 'IMG' && Date.now() - Number(v.dataset.tz || 0) > 600) v.classList.toggle('zoom'); }); }   // a touch double tap already zoomed (no second toggle)
@@ -14659,7 +14682,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       (l.length > 1 ? '<button type="button" class="pv-prev" data-v="prev" aria-label="Previous">‹</button><button type="button" class="pv-next" data-v="next" aria-label="Next">›</button>' : ''); }
   function phViewStep(n) { const l = phViewList(), i = l.findIndex(x => x.id === phVi); if (!l.length) return; phVi = l[(i + n + l.length) % l.length].id; const v = document.getElementById('proof-photoview'); if (v) v.classList.remove('zoom'); phViewPaint(); }
   document.addEventListener('click', e => { const im = e.target && e.target.closest && e.target.closest('#proof-scan img[data-scv]'); if (!im) return; e.preventDefault(); e.stopPropagation(); scanView(im.dataset.scv); }, true);   // 0.85.0
-  function phViewClose() { const v = document.getElementById('proof-photoview'); if (v) v.style.display = 'none'; phVi = null; phTemp = null; }
+  function phViewClose() { const v = document.getElementById('proof-photoview'); if (v) { v.style.display = 'none'; v.dataset.pvi = ''; v.classList.remove('pinched'); } phPinch.s = 1; phPinch.x = phPinch.y = 0; phPinch.g = null; phPinch.moved = false; phVi = null; phTemp = null; }   // 0.85.3 (#4): never reopens zoomed
   // 0.82.1 (T2): phLoad runs after the call is restored (see the boot, after call = lsGet(K.call))
   window.EngineActions['open-followups'] = () => { try { if (document.body.classList.contains('proof-tray-open')) toggleTray(); } catch (e) {} openFollowList(); };   // 0.77.1 (C5): the Tools tray closes behind it
   document.addEventListener('click', e => {
@@ -15260,9 +15283,12 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function closeWheel() { if (wheel) { const padded = wheel.padded; wheelStop(); wheel.el.remove(); wheel = null; document.body.classList.remove('proof-wheel-open'); if (padded && !isTyping()) padKeep(); } }
   // 0.85.2 (no. 271, 03B: no second shift on close): the lift's spacer shrinks only to what keeps the page exactly where it is
   function padKeep() { const pad = document.getElementById('proof-kbpad'); if (!pad) return; const ph = parseFloat(pad.style.height) || 0, e2 = scroller() || document.scrollingElement || document.documentElement;
-    const need = Math.ceil(e2.scrollTop - (e2.scrollHeight - ph - e2.clientHeight)); kbPad(need > 0 ? Math.min(ph, need) : 0); }
+    const need = Math.ceil(e2.scrollTop - (e2.scrollHeight - ph - e2.clientHeight)); kbPad(need > 0 ? Math.min(ph, need) : 0); const p2 = document.getElementById('proof-kbpad'); if (p2) p2.dataset.wk = '1'; }
+  // 0.85.3 (Task no. 272 #5c): that left-over spacer goes once it is below the screen (scrolling up): removing it then moves nothing
+  document.addEventListener('scroll', () => { const pad = document.getElementById('proof-kbpad'); if (!pad || !pad.dataset.wk || wheel || isTyping()) return; const vb = window.visualViewport ? visualViewport.offsetTop + visualViewport.height : innerHeight;
+    if (pad.getBoundingClientRect().top >= vb + 1) kbPad(0); }, true);
   // 0.12.2 (R6): the wheel closes on any screen change, a redraw, Adjust / Advanced and a tap outside it
-  { const sv = setView; setView = function () { closeWheel(); closeAsk(); closePick(); try { flowClose(); addsysFor = null; } catch (e) {} /* 0.33.1 (R7) */ tapGuardUntil = Date.now() + TAP_GUARD_MS; return sv.apply(this, arguments); }; }   // 0.14.1: C1B-43, C1B-52
+  { const sv = setView; setView = function () { closeWheel(); setTimeout(() => { try { phHolds(); } catch (e) {} }, 0); closeAsk(); closePick(); try { flowClose(); addsysFor = null; } catch (e) {} /* 0.33.1 (R7) */ tapGuardUntil = Date.now() + TAP_GUARD_MS; return sv.apply(this, arguments); }; }   // 0.14.1: C1B-43, C1B-52
   document.addEventListener('pointerdown', e => { if (wheel && !wheel.el.contains(e.target) && pOut('number wheel')) closeWheel(); }, true);
   function openWheel(box) {
     const p = boxCell(box); if (!p || !p.proofWheel) return;
@@ -15318,9 +15344,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (Math.abs(v) < 0.04 || l.scrollTop === before) { wheelAnim = 0; wheelSnap(l); return; } wheelAnim = requestAnimationFrame(step); };
     wheelAnim = requestAnimationFrame(step); }
   window.__proofWheelTouch = { stop: () => wheelStop() };
-  document.addEventListener('touchstart', e => { const w = document.getElementById('proof-wheel'); if (!w || !w.contains(e.target) || e.touches.length !== 1) { wheelT = null; return; }
+  document.addEventListener('touchstart', e => { const w = document.getElementById('proof-wheel'); if (!w || !wheel || !w.contains(e.target) || e.touches.length !== 1 || (e.target.closest && e.target.closest('[data-pw]'))) { wheelT = null; return; }   /* 0.85.3 (#5): a tap on Cancel / Done is never a swipe */
     wheelStop(); const y = e.touches[0].clientY; wheelT = { y, y0: y, s: [{ y, t: performance.now() }] }; }, { passive: true, capture: true });
-  document.addEventListener('touchmove', e => { const w = document.getElementById('proof-wheel'); if (!w) return; if (e.cancelable) e.preventDefault();   // nothing scrolls or bounces while the wheel is open
+  document.addEventListener('touchmove', e => { const w = document.getElementById('proof-wheel'); if (!w || !wheel || !w.isConnected) return; if (e.cancelable) e.preventDefault();   // nothing scrolls or bounces while the wheel is open
     const l = w.querySelector('.pw-list'); if (!l || !wheelT || e.touches.length !== 1) return; const y = e.touches[0].clientY, now = performance.now();
     l.scrollTop += wheelT.y - y; wheelT.y = y; wheelT.s.push({ y, t: now }); while (wheelT.s.length > 2 && now - wheelT.s[0].t > 100) wheelT.s.shift();
     if (Math.abs(y - wheelT.y0) > 8) wheelDragAt = Date.now(); }, { passive: false, capture: true });

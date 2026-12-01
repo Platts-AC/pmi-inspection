@@ -1,5 +1,8 @@
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
+// door-33 (proof 0.85.3, Prompts no. 273, Task no. 272 #2; built, NO paste needed until a migration runs again): migrateParity /
+//   migrateFix32 run under the script lock (never at the same moment as a save); a second migrateParity MERGES Comments (missing lists and
+//   phrases are added, nothing of yours is removed); migrateFix32 copies the Visits cells it writes to an undo tab first.
 // door-32 (proof 0.83.1, Prompts no. 267): migrations write text as plain text (the door-31 'Cell widths' date bug); migrateFix32Dry() /
 //   migrateFix32(): SC / SH short labels, the file's Target SC moves from Subcooling to Target Subcooling, old Visits 'Target SC' retired.
 // door-31 (proof 0.83.0, Prompts no. 266, Task no. 265 Round 1): migrateParityDry() / migrateParity() (Run menu): the main app's missing
@@ -135,7 +138,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-32', DOOR_NO_ = 32;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-33', DOOR_NO_ = 33;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
@@ -1294,8 +1297,11 @@ var PAR_COMMENTS_ = [
   ['Condition & Departure', 'f:departure', ['System cooling and condensate draining well upon departure.', 'System cooling upon departure.']],
   ['Condition & Departure', 'f:outcome', ['Resolved.', 'Resolved, monitor.', 'Partly resolved.', 'Return visit needed.', 'Parts on order.', 'Waiting for approval or quote.', 'Customer declined repair.', 'Could not diagnose.', 'Referred or handed off.']]
 ];
-function migrateParityDry() { var r = parity_(true); Logger.log(r); return r; }
-function migrateParity() { var r = parity_(false); Logger.log(r); return r; }
+// door-33 (Task no. 272 #2): every migration under the script lock, so it never writes at the same moment as a save from a phone
+function parLocked_(fn) { var lock = LockService.getScriptLock(); try { lock.waitLock(30000); } catch (e) { return 'busy: a save is running, try again in a minute'; }
+  try { return fn(); } finally { try { lock.releaseLock(); } catch (e) {} } }
+function migrateParityDry() { var r = parLocked_(function () { return parity_(true); }); Logger.log(r); return r; }
+function migrateParity() { var r = parLocked_(function () { return parity_(false); }); Logger.log(r); return r; }
 // a whole tab in memory: values + number formats; set() writes a JS number as a number (General), anything else as text (@)
 function parGrid_(ss, name) { var sh = ss.getSheetByName(name); if (!sh) return null; var lr = Math.max(sh.getLastRow(), 1), lc = Math.max(sh.getLastColumn(), 1), rg = sh.getRange(1, 1, lr, lc);
   var f = rg.getFormulas ? rg.getFormulas() : null, hasF = !!f && f.some(function (r) { return r.some(function (x) { return String(x || '') !== ''; }); });
@@ -1400,6 +1406,20 @@ function parity_(dry) {
     var clr = Math.max(C.getLastRow(), 1), clc = Math.max(C.getLastColumn(), 1), cur = C.getRange(1, 1, clr, clc).getDisplayValues().map(function (r) { return r.map(function (x) { return String(x).trim(); }); });
     var norm = function (g) { return JSON.stringify(g.map(function (r) { r = r.slice(); while (r.length && r[r.length - 1] === '') r.pop(); return r; }).filter(function (r, k, a) { return a.slice(k).some(function (q) { return q.length; }); })); };
     if (norm(cur) === norm(cw)) cw = null;
+    else if (cur.length >= 2 && nf(cur[0][0]) === 'section' && nf((cur[1] || [])[0]) === 'field' && cols.some(function (x) { return cur[1].indexOf(F.get(fRow(x[1]), 'Name')) > 0; })) {
+      // door-33 (Task no. 272 #2): the lists are there already (an earlier run): MERGE: a missing list gets its own column at the end, a
+      // missing phrase goes under its list; your own phrases, lists and order are never removed or moved
+      var mg = cur.map(function (r) { return r.slice(); }), wide = mg.reduce(function (m, r) { return Math.max(m, r.length); }, 0), addN = 0, lists = [];
+      mg.forEach(function (r) { while (r.length < wide) r.push(''); });
+      cols.forEach(function (x) { var nm = F.get(fRow(x[1]), 'Name'), c = mg[1].indexOf(nm), had = [];
+        if (c < 1) { c = mg[0].length; mg.forEach(function (r) { r.push(''); }); mg[0][c] = x[0]; mg[1][c] = nm; lists.push(nm + ' (new list)'); }
+        for (var k = 2; k < mg.length; k++) if (mg[k][c] !== '') had.push(nf(mg[k][c]));
+        var miss = x[2].filter(function (ph) { return had.indexOf(nf(ph)) < 0; }); if (!miss.length) return;
+        var at = mg.length; for (var k2 = mg.length - 1; k2 >= 2; k2--) { if (mg[k2][c] !== '') break; at = k2; }
+        miss.forEach(function (ph) { if (at >= mg.length) { var row = []; for (var q = 0; q < mg[0].length; q++) row.push(''); mg.push(row); } mg[at][c] = ph; at++; addN++; });
+        if (lists.indexOf(nm + ' (new list)') < 0) lists.push(nm + ' (+' + miss.length + ')'); });
+      if (!lists.length) cw = null;
+      else { cw = mg; add('merge', 'Comments', lists.length + ' lists', 'added only what was missing (' + addN + ' phrases): ' + lists.join(', ') + '; your own phrases stay'); } }
     else { var who = cur.filter(function (r) { return r[0] && nf(r[0]) !== 'section' && nf(r[0]) !== 'field'; }).map(function (r) { return r[0]; });
       add('replace', 'Comments', cols.length + ' lists', 'the main app\'s lists word for word: ' + cols.map(function (x) { return F.get(fRow(x[1]), 'Name') + ' (' + x[2].length + ')'; }).join(', ')
         + (who.length ? '; removed the sample blocks ' + who.join(', ') : '')); } }
@@ -1442,8 +1462,8 @@ function parity_(dry) {
 // =====================================================================================================================================
 var FIX32_SHORT_ = { 'f:subcooling': 'SC', 'f:targetSC': 'Target SC', 'f:superheat': 'SH', 'f:targetSH': 'Target SH', 'f:indoorSC': 'Indoor SC', 'f:indoorSH': 'Indoor SH', 'f:scFinding': 'SC Finding' };
 var FIX32_NOTE_ = 'retired (door-32): Target Subcooling holds this value now';
-function migrateFix32Dry() { var r = fix32_(true); Logger.log(r); return r; }
-function migrateFix32() { var r = fix32_(false); Logger.log(r); return r; }
+function migrateFix32Dry() { var r = parLocked_(function () { return fix32_(true); }); Logger.log(r); return r; }
+function migrateFix32() { var r = parLocked_(function () { return fix32_(false); }); Logger.log(r); return r; }
 function fix32_(dry) {
   var ss = book_(), stamp = now_(), out = [], add = function (a, b, c, d) { out.push([a, b, c, d == null ? '' : String(d)]); };
   var F = parGrid_(ss, 'Fields'); if (!F || F.col('Field Id') < 0) return 'refused: this sheet has no Fields tab';
@@ -1469,6 +1489,9 @@ function fix32_(dry) {
   if (!dry) { if (F.dirty) undo.push(parWrite_(ss, F, stamp, 'undo door-32 '));
     if (noteAt >= 0) shV.getRange(1, noteAt + 1).setNote(FIX32_NOTE_);
     var cn2 = shV ? shV.getRange(1, 1, 1, shV.getLastColumn()).getDisplayValues()[0].map(function (h) { return String(h).trim(); }).indexOf('Target Subcooling') : -1;
+    if (copies.length && cn2 >= 0) { var uv = 'undo door-33 Visits Target Subcooling'; if (ss.getSheetByName(uv)) uv += ' ' + stamp; var us = ss.insertSheet(uv), ug = [['Row', 'Visit Id', 'Target Subcooling before', 'Target SC (copied)']];   // door-33 (Task no. 272 #2): the cells as they were, first
+      copies.forEach(function (c) { ug.push([String(c[0]), ids ? String(ids[c[0] - 2][0]) : '', String(shV.getRange(c[0], cn2 + 1).getDisplayValues()[0][0]), String(c[1])]); });
+      var ur = us.getRange(1, 1, ug.length, 4); ur.setNumberFormats(ug.map(function () { return ['@', '@', '@', '@']; })); ur.setValues(ug); undo.push(uv); }
     copies.forEach(function (c) { var num = /^-?\d+(\.\d+)?$/.test(c[1]), rg = shV.getRange(c[0], cn2 + 1); rg.setNumberFormat(num ? NUM_FMT : '@'); rg.setValues([[num ? Number(c[1]) : c[1]]]); }); }
   var head = [['What', 'Tab', 'Row / name', 'Notes'], ['mode', dry ? 'DRY RUN: nothing changed' : 'DONE ' + stamp, 'migrateFix32', 'door ' + verNow_()]];
   if (undo.length) head.push(['undo copies', undo.join(', '), '', 'Visits: every cell written is listed below']);

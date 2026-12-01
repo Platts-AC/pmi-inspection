@@ -1104,3 +1104,26 @@
   move (the second pass at 120 ms is gone); on close the lift's spacer shrinks only to what keeps the page still (padKeep: no shift).
 - Test r127 (8, iPhone 390 x 664, touch). Fail-first on 0.85.1: 6 of 8 failed (K6a / K6b already held in the test browser; guards).
   The rubber-band itself can only be proven on Danny's iPhone.
+
+## 0.85.3 + door-33 (Prompts no. 273): fixes for Task no. 272's blind review (door-33 built, NO paste until a migration runs again)
+- #1 A WORK ORDER photo picked while a place is open is held on the phone (x.hold 'wo', no token: not in this call's PHOTOS, never sent)
+  until we know whose it is: Fill on the open place (or no address read) / Same place -> the open call (phClaim); another customer ->
+  hold 'next' (the next call at ANOTHER place takes it, phHolds in phPump and on a view change); the review cancelled -> 'no place'
+  (phNoPlace); 12 hours -> 'no place'. A decision made before a photo is stored waits for it (woDec). Other kinds unchanged.
+- #3 numIn: the first number of a target or measured value ('10°F', '10 F', 'target 10', '8-12' -> 8) for rangeOf, targetLine and the
+  hint ('target 10 °F'); the report shows the target as typed.
+- #6 the ± per system (sysBag / sysUnbag carry call.__tol; a new system starts from Settings); tolNext steps through 1-5 plus the Settings
+  value (sorted), so a 1.5 or 6 always comes back.
+- #7 History Use / History Undo repaint the hint, chips and one-tap links (paintSpec). Scan Fill / Undo already did (refreshEd).
+- #9 {finding} folds only when SC is High / Low; within range the SC Finding keeps its own line.
+- #4 the photo viewer forgets the zoom on close; a touch that pinched (back to 1x too) never turns the page.
+- #5 every bottom box closes the wheel first (openPick / Cap / Filter / FMenu / Card / ask / Scan / Photos / Follow-ups); the touch guard
+  acts only while the wheel is on screen; Cancel / Done never start a swipe (the rest of the top bar still does, no. 270); the lift's
+  left-over spacer (data-wk) goes once it is below the screen (scrolling up), so nothing moves.
+- #8 a day list photo is never Test = yes.
+- #2 door-33: migrateParity / migrateFix32 (+ Dry) under the script lock (busy = nothing changed); a second migrateParity MERGES Comments
+  (a missing list = a new column at the end, a missing phrase at the end of its list; Danny's own phrases / lists / order stay); the first
+  run on a sheet without the lists still replaces (undo copy); migrateFix32 writes 'undo door-33 Visits Target Subcooling' (row, Visit Id,
+  before, copied) before it writes Visits cells.
+- Tests r128 (14, iPhone 390 x 664, touch; fail-first on 0.85.2: 12 of 14 failed, D1 and F2 already held there and stay as guards;
+  H1 failed on 0.85.2 partly because its photo list had no 'test' field) and door33 (6, all failed on door-32).
