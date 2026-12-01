@@ -4242,7 +4242,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.85.3", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.89.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4252,7 +4252,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.85.3', stamp: '2026-12-01 08:23:08', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.89.2', stamp: '2026-12-01 17:05:53', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8888,6 +8888,354 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </script>
 <script>window.PROOF_BUILTIN_CSV = "Screen,Row,Container,Stack,Cell,Weight,Type,Content,Slot,Font size,Align,Visible when,Label,Id,Sub label,Sub label size,Sub label place,Wrap,Pad X,Pad Y,V align,Nudge X,Nudge Y,Accent,Icon,Press style,Min size,Max size,Column width,Freeze,Line height\nall,Header,1,1,1,1,button,set-view:entry,,11,center,always,Entry,hdr.entry,,,,no,2,,,,,,,,,,,,5\nall,Header,1,1,2,1,button,set-view:report,,11,center,always,Report,hdr.report,,,,no,2,,,,,,,,,,,,\nall,Header,1,1,3,1,button,reload-layout,,11,center,always,Reload,hdr.reload,,,,no,2,,,,,,,,,,,,\nall,Header,1,1,4,1,button,toggle-tray,,11,center,always,Tools,hdr.tools,,,,no,2,,,,,,settings,,,,,,\nall,Header,1,1,5,1,button,new-call,,11,center,always,New,hdr.newcall,,,,no,2,,,,,,,,,,,,\nall,Header,1,1,6,1,button,set-view:find,,11,center,always,Find,hdr.find,,,,no,2,,,,,,,,,,,,\nall,Header,1,2,2,1,button,proof-badge,,10,center,always,,badge,,,,no,,0,,,,,,,,,,,\ntray,Tools,1,1,1,2,button,proof-profile,,12,center,always,Profile,tools.profile,,,,no,4,,,,,,,,,,,,\ntray,Tools,1,1,2,1,button,proof-adjust,,12,center,always,Adjust,tools.adjust,,,,no,4,,,,,,,,,,,,\ntray,Tools,1,1,3,1,button,toggle-inspector,,12,center,always,Advanced,tools.inspector,,,,no,4,,,,,,,,,,,,\ntray,Tools,1,2,1,1,button,proof-save-tweaks,,12,center,always,Save tweaks,tools.save,,,,no,4,,,,,,,,,,,,\ntray,Tools,1,2,2,1,button,proof-clear-tweaks,,12,center,always,Clear mine,tools.clear,,,,no,4,,,,,,,,,,,,\ntray,Tools,1,2,3,1,button,toggle-live,,12,center,always,Edit,tools.mode,,,,no,4,,,,,,,,,,,,\nentry,Job details,1,1,1,1,text,JOB DETAILS,,13,left,always,,job.title,,,,no,,,,,,amber,,,,,,,\nentry,Job details,1,2,1,1,text,Date,,12,left,always,,job.date.label,,,,no,,,,,,,,,,,,,\nentry,Job details,1,2,2,2,text,f:date,box,14,left,always,,job.date,,,,no,,,,,,,,,,,,,\nentry,Job details,1,3,1,1,text,Customer,,12,left,always,,job.customer.label,,,,no,,,,,,,,,,,,,\nentry,Job details,1,3,2,2,text,f:customer,box,14,left,always,,job.customer,,,,no,,,,,,,,,,,,,\nentry,Job details,1,4,1,1,text,Address,,12,left,always,,job.address.label,,,,no,,,,,,,,,,,,,\nentry,Job details,1,4,2,2,text,f:address,box,14,left,always,,job.address,,,,no,,,,,,,,,,,,,\nentry,Job details,1,5,1,1,text,Phone,,12,left,always,,job.phone.label,,,,no,,,,,,,,,,,,,\nentry,Job details,1,5,2,2,text,f:phone,box,14,left,always,,job.phone,,,,no,,,,,,,,,,,,,\nentry,Job details,1,6,1,1,text,Condenser model,,12,left,always,,job.model.label,,,,yes,,,,,,,,,,,,,\nentry,Job details,1,6,2,2,text,f:outdoorModel,box,14,left,always,,job.model,,,,no,,,,,,,,,,,,,\nentry,Job details,1,7,1,1,text,Suction pressure,,12,left,always,,job.suction.label,,,,no,,,,,,,,,,,,,\nentry,Job details,1,7,2,2,text,f:suctionPressure,box,14,left,always,,job.suction,PSIG,10,middle-right,no,,,,,,,,,,,,,\nentry,Job details,1,8,1,0,text,BAD ROW on purpose (weight 0): the page refuses it and says so. Delete this row on the tab to clear the message.,,12,left,always,,job.bad,,,,yes,,,,,,,,,,,,,\nreport,Report,1,1,1,1,text,Report page (empty in this proof),,13,center,always,,report.text,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,1,1,3,text,Find the customer,,15,left,always,,find.title,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,1,2,1,button,set-view:entry,,12,center,always,Back,find.back,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,2,1,1,text,Name,,12,left,always,,find.name.label,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,2,2,3,text,find.name,box,14,left,always,,find.name,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,3,1,1,text,Address,,12,left,always,,find.address.label,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,3,2,3,text,find.address,box,14,left,always,,find.address,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,4,1,1,text,Phone,,12,left,always,,find.phone.label,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,4,2,3,text,find.phone,box,14,left,always,,find.phone,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,5,1,1,button,proof-find,,13,center,always,Find,find.find,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,5,2,1,button,proof-cancel,,13,center,always,Cancel,find.cancel,,,,no,,,,,,,,none,,,,,\nfind,Find the customer,1,6,1,1,text,houses,results,13,left,always,,find.results,,,,no,,,,,,,,,,,,,6\nfind,Find the customer,1,7,1,1,text,Each letter you type narrows the list. Tap a house to fill the call.,,11,left,always,,find.hint,,,,yes,,,,,,,,,,,,,\nall,Header,1,2,1,1,text,,,10,center,always,,hdr.spacer1,,,,no,,,,,,,,,,,,,2\nall,Header,1,2,3,1,text,,,10,center,always,,hdr.spacer2,,,,no,,,,,,,,,,,,,\ntray,Tools,1,3,1,1,button,refresh-page,,12,center,always,Refresh page,tools.refresh,,,,no,4,,,,,,,,,,,,\n";</script>
 <script>
+window.PROOF_MODULES = (() => { const defs = {}, live = {}; return { define(n, f) { defs[n] = f; }, start(core) { Object.keys(defs).forEach(n => { try { live[n] = defs[n](core) || {}; } catch (e) { console.error('module ' + n, e); live[n] = {}; } }); }, get: n => live[n] || null, names: () => Object.keys(defs) }; })();
+// ---- module file: modules/10-report-systems.js
+// =====================================================================================================================================
+// MODULE report-systems (parity stage 1, proof 0.86.0, Prompts no. 275; main app app/src/bridge/14-reports.js 'scope all').
+// CONTRACT
+//  Does:    the Report page, Copy and Share carry EVERY system of the call that has report lines, in system order, each under the heading
+//           the report already uses for that system (core.repHead, 'Report section style'), each built from that system's OWN values (so
+//           SC / SH targets, ± and findings are per system). A system with no report lines is left out. A 1-system call, or 'This
+//           system', is today's report exactly (the module answers null and proof.js does what it always did). Pending lines of ANY
+//           system count for the Copy / Share warning. The Report page gets the main app's 'All systems / This system' choice.
+//  Reads:   core.sysIds / curSys / withSystem (system order and each system's values), core.reportItems / lineOf / repHead /
+//           reportHtmlOne / reportBodyOne, core.getMeta('repScope'), core.T / esc / setOf.
+//           0.89.1: 'Systems on report' chips under All / This system (untick = that system left out of the Report, Copy and Share; kept
+//           per call in getMeta('repOff')); another system counts only when something was typed in it (core.sysIds); the Settings bullet.
+//           0.89.2: the OPEN system is left out too when nothing was typed in it and another system has something (core.sysIds).
+//  Exposes: html() -> string | null, text() -> string | null, pending() -> number | null (null = 'not mine: do as before').
+//  Never:   saves, sends or changes a value; never leaves the call on another system (withSystem always switches back); the Visits
+//           'Report text' of each row stays that row's own system (proof.js uses reportBodyOne there).
+// =====================================================================================================================================
+PROOF_MODULES.define('report-systems', core => {
+  core.addLabels({ 'rs.all': ['All systems', 'Report page: the whole call'], 'rs.this': ['This system', 'Report page: the open system only'],
+    'rs.edit': ['Open', 'Report page: the button by another system\'s heading (switches to it)'], 'rs.on': ['Systems on report', 'Report page: the line before the tick per system'] });
+  const st = document.createElement('style');
+  st.textContent = '.proof-rp-scope{display:flex;gap:6px;margin:0 0 8px}.proof-rp-scope button{flex:1;min-height:36px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#94a3b8;font:600 13px system-ui,sans-serif}'
+    + '.proof-rp-scope button.on{border-color:#22d3ee;color:#22d3ee}.proof-rp-sys{margin-top:12px}.proof-rp-syshead{display:flex;justify-content:space-between;align-items:center;gap:8px}'
+    + 'body.light-theme .proof-rp-scope button,body.light-theme .proof-rp-syshead button{background:#fff;color:#334155;border-color:#94a3b8}body.light-theme .proof-rp-scope button.on{color:#0e7490;border-color:#0e7490}'   // 0.87.0: light theme
+    + '.proof-rp-syschips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;font:600 12px system-ui,sans-serif;color:#94a3b8}.proof-rp-syschips button{min-height:34px;padding:0 10px;border-radius:17px;border:1px solid #2b4f7e;background:#0b1220;color:#64748b;font:600 13px system-ui,sans-serif;text-decoration:line-through}'
+    + '.proof-rp-syschips button.on{border-color:#22d3ee;color:#e2e8f0;text-decoration:none}body.light-theme .proof-rp-syschips button{background:#fff;color:#94a3b8;border-color:#94a3b8}body.light-theme .proof-rp-syschips button.on{color:#0f172a;border-color:#0e7490}'   // 0.89.1
+    + '.proof-rp-syshead button{min-height:32px;padding:0 10px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#e2e8f0;font:600 12px system-ui,sans-serif}.proof-rp-line{padding:4px 0}';
+  document.head.appendChild(st);
+  const scope = () => (core.getMeta('repScope') === 'this' ? 'this' : 'all');
+  const multi = () => { const ids = core.sysIds(); return ids.length > 1 || (ids.length === 1 && ids[0] !== core.curSys()); };   // 0.89.2: also when only ANOTHER system has something typed
+  const offIds = () => { const o = core.getMeta('repOff'); return Array.isArray(o) ? o : []; };   // 0.89.1 (Task S1#1): the systems unticked on the Report page (this call)
+  const onRep = id => offIds().indexOf(id) < 0;
+  // [{ id, cur, head, items }] for every system with report lines, in system order
+  function sections() { const cur = core.curSys(), out = [];
+    core.sysIds().filter(onRep).forEach(id => { const sec = core.withSystem(id, () => { const items = core.reportItems(); return items.length ? { id, cur: id === cur, head: core.repHead(), items: items.map(x => ({ pending: !!x.pending, line: x.pending ? '' : core.lineOf(x), label: x.label })) } : null; }); if (sec) out.push(sec); });
+    return out; }
+  function text() { if (!multi() || scope() === 'this') return null; const secs = sections().map(s => ({ s, lines: s.items.filter(x => !x.pending).map(x => x.line) })).filter(x => x.lines.length);
+    if (!secs.length) return ''; if (secs.length === 1 && secs[0].s.cur) return null;   // only the open system: today's text
+    return secs.map(x => (x.s.head ? x.s.head + '\n' : '') + x.lines.join('\n')).join('\n\n'); }
+  function pending() { if (!multi() || scope() === 'this') return null; return sections().reduce((n, s) => n + s.items.filter(x => x.pending).length, 0); }
+  const sysChips = () => '<div class="proof-rp-syschips"><span>' + core.esc(core.T('rs.on')) + '</span>' + core.sysIds().map(id => '<button type="button" data-rsoff="' + core.esc(id) + '"' + (onRep(id) ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + core.esc(core.withSystem(id, () => core.repHead()) || id) + '</button>').join('') + '</div>';
+  const chips = () => '<div class="proof-rp-scope">' + ['all', 'this'].map(k => '<button type="button" data-rscope="' + k + '"' + (scope() === k ? ' class="on"' : '') + '>' + core.esc(core.T('rs.' + k)) + '</button>').join('') + '</div>' + (scope() === 'all' ? sysChips() : '');
+  function html() { if (!multi()) return null;
+    if (scope() === 'this') return core.reportHtmlOne().replace('<div class="proof-report-body">', '<div class="proof-report-body">' + chips());
+    const secs = sections(); if (!secs.length) return '<div class="proof-report-body">' + chips() + '<span class="proof-report-empty">' + core.esc(core.setOf('report empty text')) + '</span></div>';
+    const inner = h => h.replace(/^<div class="proof-report-body">/, '').replace(/<\/div>$/, '');
+    return '<div class="proof-report-body">' + chips() + secs.map(s => s.cur
+      ? '<div class="proof-rp-sys" data-rsys="' + core.esc(s.id) + '">' + inner(core.reportHtmlOne()) + '</div>'   // the open system: today's rows (Pending, X, arrows, Approve / Edit)
+      : '<div class="proof-rp-sys" data-rsys="' + core.esc(s.id) + '"><div class="proof-rp-head proof-rp-syshead"><span>' + core.esc(s.head) + '</span><button type="button" data-rsysopen="' + core.esc(s.id) + '">' + core.esc(core.T('rs.edit')) + '</button></div>'
+        + s.items.map(x => '<div class="proof-rp-line">' + (x.pending ? core.esc(core.bullet() + x.label + ': ') + '<span class="proof-rp-tag">' + core.esc(core.T('rp.pending')) + '</span>' : core.esc(x.line)) + '</div>').join('') + '</div>').join('') + '</div>'; }
+  document.addEventListener('click', e => { const t = e.target && e.target.closest && e.target.closest('.proof-rp-scope [data-rscope], .proof-rp-syshead [data-rsysopen], .proof-rp-syschips [data-rsoff]'); if (!t) return; e.preventDefault(); e.stopPropagation();
+    if (t.dataset.rsoff) { const id = t.dataset.rsoff, o = offIds().filter(x => x !== id); if (onRep(id)) o.push(id); core.setMeta('repOff', o.length ? o : null); core.paintReport(); return; }
+    if (t.dataset.rscope) { core.setMeta('repScope', t.dataset.rscope === 'this' ? 'this' : null); core.paintReport(); return; }
+    core.switchSystem(t.dataset.rsysopen); }, true);
+  return { html, text, pending, sections };
+});
+
+// ---- module file: modules/20-last-hints.js
+// =====================================================================================================================================
+// MODULE last-hints (parity stage 2, proof 0.87.0, Prompts no. 276; main app app/src/bridge/34e-last-hint.js). Q1 = C (03B 09:36).
+// CONTRACT
+//  Does:    shows what was recorded at the LAST earlier visit of the same place AND system: a grey 'last: 118' by the box (readings and
+//           inspection comments; never job details / contact / equipment boxes), 'Last: 75 (Nov 15)' at the top of the number wheel, and
+//           'Last visit 118 (Nov 15)' in the box's '...' menu (a box with one) and when the grey hint is tapped. The newest earlier visit that has a value for that field wins. Settings
+//           'Last visit hints' on (default) / off (a page default: no sheet row needed). When the phone has no copy of the place's
+//           History yet it asks the door ONCE per place (the History page's read-only 'history' op, signed in only) and paints again.
+//  Reads:   core.histRows (the phone's History copy), core.placeId / curSys / ownVisitId, core.fieldOfBox / isComment, core.setOf.
+//  Exposes: paint() (after every paintSpec), wheelLine(F) -> text, menuHtml(F) -> html, lastOf(F) -> { v, date } | null.
+//           0.89.1: a failed History read is tried again after 60 s; only EARLIER visits count for 'nothing on the phone yet' (the call's
+//           own rows saved today do not stop the read); a box with no label cell gets no grey hint.
+//  Never:   fills, changes or saves a value; never shows another system's or another place's values, nor this call's own rows; no error
+//           or message when there is nothing (no history = no hint).
+// =====================================================================================================================================
+PROOF_MODULES.define('last-hints', core => {
+  core.addSettings({ 'last visit hints': 'on' }, { 'last visit hints': ['on', 'off'] });
+  core.addLabels({ 'lh.box': ['last: {v}', 'Entry: the grey hint by a box (the last visit)'], 'lh.wheel': ['Last: {v} ({d})', 'Number wheel: the line at its top'],
+    'lh.menu': ['Last visit', "The box's ... menu: the heading of the last visit's value"], 'lh.say': ['Last visit: {v} ({d})', 'The message when the grey last hint is tapped (its date)'] });
+  const st = document.createElement('style');
+  st.textContent = '#viewport-canvas-frame .proof-last{position:absolute;right:4px;bottom:1px;font:500 11px system-ui,sans-serif;color:#94a3b8;white-space:nowrap;max-width:60%;cursor:pointer;padding:2px 0 2px 6px;overflow:hidden;text-overflow:ellipsis;z-index:2}'
+    + 'body.light-theme #viewport-canvas-frame .proof-last{color:#475569}'   // light: readable on a light label (r76 contrast)
+    + '#proof-wheel .pw-last{padding:4px 12px 0;font:500 12px system-ui,sans-serif;color:#94a3b8;text-align:center}';
+  document.head.appendChild(st);
+  const on = () => String(core.setOf('last visit hints') || 'on').toLowerCase() !== 'off';
+  const g = (r, c) => String(r && r[c] != null ? r[c] : '').trim();
+  const NOT = /^(job details|contact|equipment|new customer)/i;
+  const fits = F => !!F && !!(F.visitsCol || F.name) && F.saveTab !== 'Places' && F.saveTab !== 'Equipment' && !NOT.test(String(F.section || '')) && (F.kind === 'number' || F.kind === 'calculated' || core.isComment(F));
+  let memo = { key: '', at: 0, list: [] }; const asked = {}, RETRY_MS = 60000;   // asked[pid] = 'ok' (read) or the time of the last try
+  function visits() { const pid = core.placeId(), sys = core.curSys() || 'A', own = core.ownVisitId(), key = pid + '|' + sys + '|' + own;
+    if (!pid) return []; if (memo.key === key && Date.now() - memo.at < 3000) return memo.list;
+    const all = core.histRows(), list = all.filter(r => g(r, 'Place Id') === pid && (g(r, 'System Id') || 'A') === sys && !(own && (g(r, 'Visit Id') === own || g(r, 'Visit Id').indexOf(own + '-') === 0)))
+      .sort((a, b) => (g(b, 'Date') + ' ' + g(b, 'Time')).localeCompare(g(a, 'Date') + ' ' + g(a, 'Time')));
+    // 0.89.1 (Task S2#1): ask when the copy has no EARLIER visit of this place (this call's own rows do not count); a failed read may be tried again after 60 s
+    const earlier = all.some(r => g(r, 'Place Id') === pid && !(own && (g(r, 'Visit Id') === own || g(r, 'Visit Id').indexOf(own + '-') === 0)));
+    if (!earlier && !(asked[pid] && (asked[pid] === 'ok' || Date.now() - asked[pid] < RETRY_MS))) { asked[pid] = Date.now(); core.histQuiet(pid).then(ok => { asked[pid] = ok ? 'ok' : Date.now(); if (ok) { memo.key = ''; try { core.paintSpec(); } catch (e) {} } }); }
+    memo = { key, at: Date.now(), list }; return list; }
+  const short = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || '')); if (!m) return String(d || ''); const dt = new Date(+m[1], +m[2] - 1, +m[3]);
+    return dt.toLocaleDateString('en-US', +m[1] === new Date().getFullYear() ? { month: 'short', day: 'numeric' } : { month: 'short', day: 'numeric', year: 'numeric' }); };
+  function lastOf(F) { if (!fits(F) || !on()) return null; const cols = [F.visitsCol, F.name].filter(Boolean);
+    for (const r of visits()) { const c = cols.find(k => g(r, k) !== ''); if (c) return { v: g(r, c), date: short(g(r, 'Date')) }; } return null; }
+  function paint() { const fr = document.getElementById('viewport-canvas-frame'); if (!fr) return; const keep = new Set();
+    if (on()) fr.querySelectorAll('.proof-box').forEach(bx => { const F = core.fieldOfBox(bx), L = F && lastOf(F); if (!L) return; const part = bx.closest('.grid-split-partition'); if (!part) return;
+      const host = document.querySelector('#viewport-canvas-frame [data-pid="' + part.dataset.pid + '.label"]'); if (!host) return;   // 0.89.1 (Task S2#2): no label cell = no grey hint (never over the target hint / tags); the wheel line and the menu stay
+      let el = host.querySelector(':scope > .proof-last');
+      if (!el) { el = document.createElement('span'); el.className = 'proof-last'; el.setAttribute('aria-label', 'last visit'); if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; host.appendChild(el); }
+      const t = core.T('lh.box', { v: L.v }); if (el.textContent !== t) el.textContent = t; el.title = L.date; el.dataset.lv = L.v; el.dataset.ld = L.date; keep.add(el); });
+    fr.querySelectorAll('.proof-last').forEach(el => { if (!keep.has(el)) el.remove(); }); }
+  // a tap on the grey hint says its date (it never includes the line nor opens the box: the label's own tap stays as it was)
+  window.addEventListener('click', e => { const h = e.target && e.target.closest && e.target.closest('#viewport-canvas-frame .proof-last'); if (!h) return; e.preventDefault(); e.stopImmediatePropagation();   /* window, capture: before the label's own tap */ core.say(core.T('lh.say', { v: h.dataset.lv || '', d: h.dataset.ld || '' }), 'info', 4000); }, true);
+  window.addEventListener('pointerdown', e => { if (e.target && e.target.closest && e.target.closest('#viewport-canvas-frame .proof-last')) e.stopImmediatePropagation(); }, true);   // a hold on the hint never pins the line
+  const wheelLine = F => { const L = lastOf(F); return L ? core.T('lh.wheel', { v: L.v, d: L.date }) : ''; };
+  const menuHtml = F => { const L = lastOf(F); return L ? '<div class="pp-sub">' + core.esc(core.T('lh.menu')) + '</div><div class="pp-from">' + core.esc(L.v + ' (' + L.date + ')') + '</div>' : ''; };
+  return { paint, wheelLine, menuHtml, lastOf };
+});
+
+// ---- module file: modules/30-paused-calls.js
+// =====================================================================================================================================
+// MODULE paused-calls (parity stage 3, proof 0.88.0, Prompts no. 277; main app app/src/bridge/12-paused.js, 34j-hold.js).
+// CONTRACT
+//  Does:    PAUSE the open call (a normal live save first, then the whole call is parked on this phone: every system, the view, the file,
+//           its visit token) and start or resume another; a 'Paused calls' list (customer, call type, time, systems) to resume or delete
+//           one; New asks 'Pause this call or finish it?' when the open call has entries. Resume parks the open call first (as the
+//           main app). At most MAX_PAUSED (5): a 6th pause is refused politely. Kept with lsSet (the page's own store): a reload or a
+//           restart keeps them. A paused call's photos keep its token: they never go to the open call nor to 'no place' while it waits
+//           for its own place (hasTok, used by the photo sender).
+//  Reads:   core.hasEntries / val / callType / sysCount / snapshot / visitToken / saveCall / clearCall / loadCall / armNew / ask, lsGet / lsSet.
+//           0.89.1: core.on('ready') re-reads the list once the phone store has loaded, and every change reads it again first;
+//           0.89.2: the list closes on core 'view', 'call' and 'system'; core.action also allows the actions on sheet rows.
+//           core.action / wrapAction register its actions (never window.EngineActions directly); core.closeBoxes before the list opens.
+//  Exposes: pause(), resume(id), remove(id), list(), hasTok(tok) (used by the photo sender AND phPurge: a paused call's photos are
+//           never purged), open() (the list), the actions 'pause-call' and 'open-paused' (a sheet row may use them), and wraps
+//           'new-call' (the question; 'Finish' = today's New).
+//  Never:   closes, reopens or revises a call on the sheet (that needs door ops: no. 277 hard stop); never mixes two calls' values.
+// =====================================================================================================================================
+PROOF_MODULES.define('paused-calls', core => {
+  const KEY = 'proof-containers.paused.v1', MAX_PAUSED = 5;
+  core.addLabels({ 'pc.ask': ['Pause this call or finish it?', 'New, when the open call has entries'], 'pc.pause': ['Pause it', 'New question: park the call'], 'pc.finish': ['Finish it', 'New question: today\'s New'],
+    'pc.paused': ['Paused: {t}', 'Message after a pause'], 'pc.resumed': ['Resumed: {t}', 'Message after a resume'], 'pc.full': ['{n} calls are paused already: resume or delete one first.', 'A 6th pause'],
+    'pc.title': ['Paused calls', 'The list title'], 'pc.chip': ['{n} paused', 'The small button when calls are paused'], 'pc.resume': ['Resume', 'List button'], 'pc.del': ['Delete', 'List button'],
+    'pc.delask': ['Delete the paused call {t}? What it had stays in the sheet only as far as it was saved.', 'Delete question'], 'pc.empty': ['Nothing to pause yet.', 'Pause with an empty call'],
+    'pc.systems': ['{n} systems', 'List: the system count'], 'pc.close': ['Close', 'List button'] });
+  const st = document.createElement('style');
+  st.textContent = '#proof-pausedchip{position:fixed;left:8px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:70;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #fbbf24;background:#1f1503;color:#fbbf24;font:600 13px system-ui,sans-serif}'
+    + '#proof-paused{position:fixed;left:6px;right:6px;bottom:8px;z-index:2147483000;max-height:80vh;overflow-y:auto;overscroll-behavior:contain;background:#0b1626;border:1px solid #fbbf24;border-radius:12px;padding:10px;font:15px system-ui,sans-serif;color:#e2e8f0}'
+    + '#proof-paused .pz-row{border:1px solid #2b4f7e;border-radius:8px;padding:8px;margin:6px 0}#proof-paused .pz-sub{font-size:13px;color:#94a3b8}#proof-paused .pz-btns{display:flex;gap:8px;margin-top:6px}'
+    + 'body.light-theme #proof-paused{background:#fff;color:#0f172a}body.light-theme #proof-paused .pz-sub{color:#475569}body.light-theme #proof-paused button{background:#fff;color:#0f172a;border-color:#94a3b8}body.light-theme #proof-pausedchip{background:#fffbeb;color:#92400e;border-color:#d97706}'
+    + '#proof-paused button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#e2e8f0;font:600 14px system-ui,sans-serif}#proof-paused .pz-res{border-color:#fbbf24;color:#fbbf24}';
+  document.head.appendChild(st);
+  const read = () => { const l = core.lsGet(KEY, []); return Array.isArray(l) ? l.filter(e => e && e.id && e.snap && e.snap.call) : []; };
+  let L = read(); const keep = () => { core.lsSet(KEY, L); chip(); };
+  const fresh = () => { L = read(); };   // 0.89.1 (Task S3#1): read the store again before any change, so a list it holds is never overwritten
+  core.on('ready', () => { fresh(); chip(); });
+  const titleNow = () => [core.val('f:customer') || core.val('f:address') || 'Untitled call', core.callType()].filter(Boolean).join(' · ');
+  const when = t => new Date(t).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+  function entry() { const s = core.snapshot(); return { id: 'pz' + Date.now().toString(36), at: Date.now(), title: titleNow(), type: core.callType(), systems: core.sysCount(), tok: core.visitToken() || ((s.call.__visit || {}).token || ''), snap: s }; }
+  function pause(o) { o = o || {}; fresh(); if (!core.hasEntries()) { if (!o.quiet) core.say(core.T('pc.empty'), 'warn', 4000); return null; }
+    if (L.length >= MAX_PAUSED) { core.say(core.T('pc.full', { n: L.length }), 'warn', 7000); return null; }
+    try { core.saveCall('pause'); } catch (e) {}   // the normal live save first (queued when there is no signal)
+    const e = entry(); if (!e.tok) { try { e.tok = ((core.snapshot().call.__visit) || {}).token || ''; } catch (x) {} }
+    L.unshift(e); keep(); if (!o.keepOpen) core.clearCall(); if (!o.quiet) core.say(core.T('pc.paused', { t: e.title }), 'done', 4000); return e; }
+  function resume(id) { fresh(); const i = L.findIndex(x => x.id === id); if (i < 0) return false; const e = L[i];
+    if (core.hasEntries()) { if (L.length - 1 >= MAX_PAUSED) { core.say(core.T('pc.full', { n: L.length }), 'warn', 7000); return false; } try { core.saveCall('pause'); } catch (x) {} const cur = entry(); L.splice(i, 1); L.unshift(cur); }
+    else L.splice(i, 1);
+    keep(); closeList(); core.loadCall(e.snap.call, e.snap.view); core.say(core.T('pc.resumed', { t: e.title }), 'done', 4000); return true; }
+  function remove(id) { fresh(); L = L.filter(x => x.id !== id); keep(); paintList(); }
+  const hasTok = tok => !!tok && L.some(x => x.tok === tok);
+  function chip() { let c = document.getElementById('proof-pausedchip'); if (!L.length) { if (c) c.remove(); return; }
+    if (!c) { c = document.createElement('button'); c.type = 'button'; c.id = 'proof-pausedchip'; c.addEventListener('click', e => { e.stopPropagation(); open(); }); document.body.appendChild(c); }
+    const t = '⏸ ' + core.T('pc.chip', { n: L.length }); if (c.textContent !== t) c.textContent = t; }
+  function closeList() { const e = document.getElementById('proof-paused'); if (e) e.remove(); }
+  ['view', 'call', 'system'].forEach(ev => core.on(ev, closeList));   // 0.89.2 (Task no. 284 #3): the list never stays over another screen / call / system
+  function paintList() { const el = document.getElementById('proof-paused'); if (!el) return; const esc = core.esc;
+    el.innerHTML = '<b>' + esc(core.T('pc.title')) + '</b>' + L.map(e => '<div class="pz-row" data-pz="' + esc(e.id) + '"><div>' + esc(e.title) + '</div><div class="pz-sub">' + esc(when(e.at) + (e.systems > 1 ? ' · ' + core.T('pc.systems', { n: e.systems }) : '')) + '</div>'
+      + '<div class="pz-btns"><button type="button" class="pz-res" data-pza="resume">' + esc(core.T('pc.resume')) + '</button><button type="button" data-pza="del">' + esc(core.T('pc.del')) + '</button></div></div>').join('')
+      + '<div class="pz-btns"><button type="button" data-pza="close">' + esc(core.T('pc.close')) + '</button></div>'; }
+  function open() { core.closeBoxes(); closeList(); const el = document.createElement('div'); el.id = 'proof-paused'; el.setAttribute('role', 'dialog'); document.body.appendChild(el); paintList();
+    el.addEventListener('click', e => { const b = e.target.closest('[data-pza]'); if (!b) return; e.stopPropagation(); const row = b.closest('[data-pz]'), id = row && row.dataset.pz;
+      if (b.dataset.pza === 'close') return closeList(); if (b.dataset.pza === 'resume') return resume(id);
+      const x = L.find(y => y.id === id); if (x) core.ask(core.T('pc.delask', { t: x.title }), [[core.T('pc.del'), () => remove(id)], [core.T('pc.close'), () => {}]]); }); }
+  core.action('pause-call', () => pause());   // 0.89.1 (Task S3#4): through core, never window.EngineActions directly
+  core.action('open-paused', () => open());
+  // New keeps today's two taps (the first saves and says 'Tap New again', the second clears) and, on a call with entries, also offers
+  // the question; open lines first get today's 'leave' question (no pause question then); New again while the question is up = Finish
+  let asking = false;
+  core.wrapAction('new-call', new0 => () => {
+    if (asking) { asking = false; core.closeAsk(); return new0(); }
+    if (!core.hasEntries() || core.openCount()) return new0();
+    new0(); if (!core.hasEntries()) return;   // today's first tap (saved, armed): the question comes with it
+    asking = true; core.ask(core.T('pc.ask'), [[core.T('pc.pause'), () => { asking = false; pause(); }], [core.T('pc.finish'), () => { asking = false; core.armNew(); new0(); }]]);
+    setTimeout(() => { if (!document.getElementById('proof-ask')) asking = false; }, 6000); });
+  setTimeout(chip, 0);
+  return { pause, resume, remove, list: () => L.map(e => ({ id: e.id, title: e.title, systems: e.systems, at: e.at, tok: e.tok })), hasTok, open };
+});
+
+// ---- module file: modules/40-template-sections.js
+// =====================================================================================================================================
+// MODULE template-sections (parity stage 4, proof 0.89.0, Prompts no. 278; main app app/src/bridge/37j-empty-section.js (+ 37h ttAutoOn),
+// 34c-values-note.js).
+// CONTRACT
+//  Does:    (a) TEMPLATE view: a Section whose Fields are ALL hidden by the call's template keeps its title on screen, shown folded (the
+//           arrow turned, amber) with a quiet note in place of 'N of M filled': 'Hidden in Repair · tap to open'. A tap on the title
+//           opens it (its Lines are revealed for this call: callView.revealed, the existing mechanism) and the note becomes
+//           'Not in Repair · fill to add to report'. A value typed or picked there (not a default, not the file's value) puts that line
+//           in the report (as the main app's ttAutoOn); a later untick (label tap or the Report X) stays. A tap on an opened title folds
+//           and unfolds it as any Section.
+//           (b) VALUES view: a sticky note at the top of Entry, under the frozen header: 'Showing filled fields only. Tap All or Template
+//           to see everything.' Only on Entry, only in Values.
+//  Reads:   core.rows / viewMode / tpl / tabOn / fieldShown / lineRevealed / page / live / fieldDef, core.val / realValue / ownValue / inclRaw, core.T.
+//  Uses:    core.revealSection / openFold (the tap), core.setIncluded / paintInc (autoOn).
+//  Exposes: keepTitles (true: proof.js plan B keeps the titles), beforeFolds() (paints, from paintFolds), foldText(ri) -> text | '',
+//           autoOn() -> true when it ticked a line (from reportItems and beforeFolds), state(ri) -> '' | 'closed' | 'open'.
+//  Shared:  .proof-mod-chip = the SHARED slot for a module button on a Section title (pmi-notes puts its button there): a tap on it is
+//           never a title tap here.
+//  Never:   changes the template, a pin or the sheet; never ticks a line the tech unticked, a default comment or a value from the file;
+//           never hides anything that is shown today (Values / All views and Sections with a shown Field are as before).
+// =====================================================================================================================================
+PROOF_MODULES.define('template-sections', core => {
+  core.addLabels({ 'ts.closed': ['Hidden in {t} · tap to open', "Entry, Template view: a Section the template hides (its title, folded)"],
+    'ts.open': ['Not in {t} · fill to add to report', 'Entry, Template view: that Section after a tap'],
+    'ts.values': ['Showing filled fields only. Tap All or Template to see everything.', 'Entry, Values view: the note at the top'] });
+  const st = document.createElement('style');
+  st.textContent = '#viewport-canvas-frame .proof-ts-fold{transform:rotate(-90deg);color:#fbbf24!important}'
+    + '#viewport-canvas-frame .proof-fold-status.proof-ts-note{color:#fbbf24;font-style:italic}'
+    + '#viewport-canvas-frame > .proof-values-note{position:sticky;z-index:30;flex:0 0 auto;margin:4px 6px;padding:6px 10px;border-radius:8px;border:1px solid #f59e0b;background:#1f1503;color:#fde68a;font:600 12px/1.3 system-ui,sans-serif;text-align:center}'
+    + 'body.light-theme #viewport-canvas-frame > .proof-values-note{background:#fffbeb;color:#92400e;border-color:#d97706}body.light-theme #viewport-canvas-frame .proof-fold-status.proof-ts-note{color:#92400e}';
+  document.head.appendChild(st);
+  const lines = row => { const out = []; (row.containers || []).forEach(c => (c.stacks || []).forEach(s => out.push(s))); return out; };
+  const fieldsOf = s => (s.splits || []).filter(p => p.slot === 'box' && p.proofField && !/^draft/i.test(String(p.proofKey || ''))).map(p => p.proofField.id);
+  // '' = not a hidden Section; 'closed' = every Field hidden by the template, nothing revealed, nothing filled; 'open' = the same Section after a tap
+  function state(ri) { const row = core.rows()[ri]; if (!row || core.viewMode() !== 'template' || !core.tpl() || !core.tabOn() || (row.containers || []).length !== 1 || row.isTray) return '';
+    const ls = lines(row), fl = ls.filter(s => fieldsOf(s).length); if (!fl.length) return '';
+    const ids = [].concat(...fl.map(fieldsOf)); if (ids.some(id => core.fieldShown(id))) return '';
+    const opened = fl.some(s => core.lineRevealed(s.proofLine)) || ids.some(id => core.realValue(id));
+    return opened ? 'open' : 'closed'; }
+  const foldText = ri => { const s = state(ri); return s ? core.T(s === 'closed' ? 'ts.closed' : 'ts.open', { t: core.tpl() }) : ''; };
+  function autoOn() { let any = false; const rows = core.rows();
+    rows.forEach((row, ri) => { if (state(ri) !== 'open') return; lines(row).forEach(s => { if (!core.lineRevealed(s.proofLine)) return;
+      fieldsOf(s).forEach(id => { if (core.inclRaw(id) !== undefined || core.fieldShown(id) || !core.ownValue(id)) return; const F = core.fieldDef(id); if (F && F.inReport === 'no') return; core.setIncluded(id, true); any = true; }); }); });
+    return any; }
+  function paintTitles() { const bands = document.querySelectorAll('#viewport-canvas-frame .grid-row-band');
+    core.rows().forEach((row, ri) => { const b = bands[ri]; if (!b) return; const head = b.querySelector('.grid-stack-row'); if (!head) return; const ar = head.querySelector('span.font-bold'); if (!ar) return;
+      ar.classList.toggle('proof-ts-fold', state(ri) === 'closed'); }); }
+  function valuesNote() { const fr = document.getElementById('viewport-canvas-frame'); if (!fr) return; let n = fr.querySelector(':scope > .proof-values-note');
+    const want = core.live() && core.viewMode() === 'values' && core.page() === 'entry'; if (!want) { if (n) n.remove(); return; }
+    const bands = Array.from(fr.querySelectorAll(':scope > .grid-row-band')), vis = b => b.style.display !== 'none' && b.getBoundingClientRect().height > 0;
+    const first = bands.find(b => vis(b) && !b.classList.contains('row-sticky')); if (!first) { if (n) n.remove(); return; }
+    let top = 0; bands.forEach(b => { if (b.classList.contains('row-sticky') && vis(b)) top = Math.max(top, (parseFloat(b.style.top) || 0) + b.getBoundingClientRect().height); });
+    if (!n) { n = document.createElement('div'); n.className = 'proof-values-note'; n.setAttribute('role', 'note'); }
+    const t = core.T('ts.values'); if (n.textContent !== t) n.textContent = t; const tp = Math.round(top) + 'px'; if (n.style.top !== tp) n.style.top = tp;
+    if (n.nextElementSibling !== first || n.parentNode !== fr) fr.insertBefore(n, first); }
+  function beforeFolds() { try { if (autoOn()) core.paintInc(); } catch (e) {} try { paintTitles(); } catch (e) {} try { valuesNote(); } catch (e) {} }
+  // a tap on a hidden Section's title opens it (capture: before the engine's own fold toggle)
+  document.addEventListener('click', e => { if (!core.live()) return; const head = e.target && e.target.closest && e.target.closest('#viewport-canvas-frame > .grid-row-band .grid-stack-row'); if (!head) return;
+    const band = head.closest('.grid-row-band'); if (band.querySelector('.grid-stack-row') !== head || (e.target.closest && e.target.closest('.proof-gear, .proof-mod-chip, button'))) return;
+    const ri = Array.from(document.querySelectorAll('#viewport-canvas-frame > .grid-row-band')).indexOf(band); if (ri < 0 || state(ri) !== 'closed') return;
+    e.preventDefault(); e.stopPropagation(); core.revealSection(ri); core.openFold(ri); }, true);
+  return { keepTitles: true, beforeFolds, foldText, autoOn, state };
+});
+
+// ---- module file: modules/45-pmi-notes.js
+// =====================================================================================================================================
+// MODULE pmi-notes (parity stage 4, proof 0.89.0, Prompts no. 278; main app app/src/bridge/37k-notes-any-call.js + 37e (notes lines)).
+// CONTRACT
+//  Does:    NOTES on a call whose template hides the Recap Field (PMI): the Recap Field (f:recap, the same Visits 'Recap' column) holds
+//           the notes, ONE NOTE = ONE LINE. A small '+ Note' button on the title of the Recap's Section ('Notes 2' once there are
+//           some) opens the Notes box: one row per note (type to change it, × to delete it), '+ Add a note', Done. At the BOTTOM of
+//           the report (Report page, Copy, Share, the Visits 'Report text'), after every other line, each note is a plain '► note'
+//           line. On the Report page each note line has only an X: it takes THAT note out of the report (the note stays in the call;
+//           a new or changed note shows). A call with no notes reads and sends exactly as before. Calls whose template SHOWS Recap
+//           (Repair, No cool) keep Recap as it is today (no button, no note lines).
+//  Reads:   core.tpl / fieldShown / fieldDef / rowOfField / val / bullet, core.getMeta('notesOff'), core.T / esc.
+//  Uses:    core.closeBoxes / applyVis / paintReport (the box opens alone and the screen follows it).
+//  Exposes: items(list) -> the report list with the note lines added at the end (from reportItems), beforeFolds() (the button),
+//           notes() -> [text], on() -> true on a notes call, open() (the Notes box).
+//  Writes:  core.setVal(f:recap) (the notes, joined by line breaks) and core.setMeta('notesOff') (the notes taken out of the report,
+//           0.89.1: per system { systemId: [text] }).
+//  Events:  0.89.1: core.on('view') and core.on('call') close the box; 0.89.2: core.on('system') too (sent before the other system's
+//           values come in), and the box writes only into the system it was opened on (what was typed is kept); the box follows the visual viewport
+//           (above the iPhone keyboard).
+//  Shared:  the button carries the class .proof-mod-chip: the SHARED slot for a module button on a Section title (proof.js paintFolds
+//           keeps 'N of M filled' left of it; template-sections never treats a tap on it as a title tap).
+//  Never:   shows the Recap box on a PMI call, adds a 'Recap:' line, or touches Recap on a Recap-form call; no sheet or door change.
+// =====================================================================================================================================
+PROOF_MODULES.define('pmi-notes', core => {
+  const NF = 'f:recap';
+  core.addLabels({ 'pn.add': ['+ Note', 'Entry: the button on the title of the Recap Section (a PMI call with no notes)'], 'pn.count': ['Notes {n}', 'Entry: that button once there are notes'],
+    'pn.title': ['Notes', 'Notes box: the title'], 'pn.sub': ['One note per line. Each one goes at the bottom of the report.', 'Notes box: the line under the title'],
+    'pn.addline': ['+ Add a note', 'Notes box: adds a note'], 'pn.done': ['Done', 'Notes box: closes it'], 'pn.ph': ['Type a note', 'Notes box: an empty note'],
+    'pn.del': ['Delete this note', 'Notes box: the × by a note'] });
+  const st = document.createElement('style');
+  st.textContent = '#viewport-canvas-frame .proof-mod-chip{position:absolute;top:50%;transform:translateY(-50%);z-index:5;min-height:30px;padding:0 10px;border-radius:15px;border:1px solid #22d3ee;background:#06283a;color:#a5f3fc;font:600 12px/1 system-ui,sans-serif;white-space:nowrap;display:inline-flex;align-items:center;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}'
+    + '#proof-pnotes{position:fixed;left:6px;right:6px;bottom:8px;z-index:2147483000;max-height:80vh;overflow-y:auto;overscroll-behavior:contain;background:#0b1626;border:1px solid #22d3ee;border-radius:12px;padding:10px;font:15px system-ui,sans-serif;color:#e2e8f0}'
+    + '#proof-pnotes .pn-title{font-weight:700;font-size:16px}#proof-pnotes .pn-sub{font-size:13px;color:#94a3b8;margin:2px 0 8px}#proof-pnotes .pn-row{display:flex;gap:6px;margin:0 0 6px}'
+    + '#proof-pnotes input{flex:1 1 auto;min-width:0;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid #2b4f7e;background:#07111f;color:#e2e8f0}'
+    + '#proof-pnotes button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#e2e8f0;font:600 14px system-ui,sans-serif}#proof-pnotes .pn-x{min-width:40px;padding:0;color:#fecaca;border-color:#7f1d1d}'
+    + '#proof-pnotes .pn-btns{display:flex;gap:8px;margin-top:4px}#proof-pnotes .pn-btns button{flex:1}#proof-pnotes .pn-done{border-color:#22d3ee;color:#22d3ee}'
+    + 'body.light-theme #viewport-canvas-frame .proof-mod-chip{background:#ecfeff;color:#0e7490;border-color:#0e7490}body.light-theme #proof-pnotes{background:#fff;color:#0f172a}body.light-theme #proof-pnotes .pn-sub{color:#475569}'
+    + 'body.light-theme #proof-pnotes input,body.light-theme #proof-pnotes button{background:#fff;color:#0f172a;border-color:#94a3b8}body.light-theme #proof-pnotes .pn-done{color:#0e7490;border-color:#0e7490}body.light-theme #proof-pnotes .pn-x{color:#b91c1c}';
+  document.head.appendChild(st);
+  const on = () => !!core.tpl() && !!core.fieldDef(NF) && !core.fieldShown(NF);
+  const split = v => String(v == null ? '' : v).split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  const notes = () => split(core.val(NF));
+  // 0.89.1 (Task S4#1): the notes taken out of the report are kept PER SYSTEM ({ systemId: [text] }; a 0.89.0 list = the first system's)
+  const sysKey = () => core.curSys() || 'A';
+  const offAll = () => { const o = core.getMeta('notesOff'); return Array.isArray(o) ? { A: o } : (o && typeof o === 'object' ? o : {}); };
+  const offList = () => { const l = offAll()[sysKey()]; return Array.isArray(l) ? l : []; };
+  const offSet = l => { const o = offAll(); if (l.length) o[sysKey()] = l; else delete o[sysKey()]; core.setMeta('notesOff', Object.keys(o).length ? o : null); };
+  function items(list) { if (!on()) return list; const F = core.fieldDef(NF), off = offList(), out = list.filter(x => x.id !== NF);
+    notes().forEach((t, i) => { if (off.indexOf(t) >= 0) return; out.push({ id: 'note:' + i, F, label: '', v: t, pending: false, at: 1e6 + i, note: t, noteLine: core.bullet() + ' ' + t }); });
+    return out; }
+  function beforeFolds() { const fr = document.getElementById('viewport-canvas-frame'); if (!fr) return; const ri = on() ? core.rowOfField(NF) : -1, bands = fr.querySelectorAll(':scope > .grid-row-band'), keep = new Set();
+    const b = ri >= 0 ? bands[ri] : null, head = b && b.style.display !== 'none' ? b.querySelector('.grid-stack-row') : null;
+    if (head) { let c = head.querySelector(':scope > .proof-mod-chip'); if (!c) { c = document.createElement('span'); c.setAttribute('role', 'button'); c.tabIndex = 0; c.className = 'proof-mod-chip proof-pn-chip';   /* a span: the page's press flash (buttons only) would move it */ if (getComputedStyle(head).position === 'static') head.style.position = 'relative'; head.appendChild(c); }
+      const n = notes().length, t = n ? core.T('pn.count', { n }) : core.T('pn.add'); if (c.textContent !== t) c.textContent = t;
+      const r = (head.querySelector(':scope > .proof-gear') ? 44 : 0) + 6 + 'px'; if (c.style.right !== r) c.style.right = r; keep.add(c); }
+    fr.querySelectorAll('.proof-pn-chip').forEach(c => { if (!keep.has(c)) c.remove(); }); }
+  // the Notes box
+  const box = () => document.getElementById('proof-pnotes');
+  function close() { const el = box(); if (!el) return; write(true); el.remove(); core.applyVis(); core.paintReport(); }
+  // 0.89.1 (Task S4#2): the box sits above the iPhone keyboard (the visual viewport's bottom) and closes, keeping what was typed, on
+  // another screen or another call
+  function place() { const el = box(), vv = window.visualViewport; if (!el) return; const gap = vv ? Math.max(0, window.innerHeight - (vv.offsetTop + vv.height)) : 0;
+    const b = Math.round(gap + 8) + 'px', mh = Math.round((vv ? vv.height : window.innerHeight) * 0.8) + 'px'; if (el.style.bottom !== b) el.style.bottom = b; if (el.style.maxHeight !== mh) el.style.maxHeight = mh; }
+  if (window.visualViewport) { window.visualViewport.addEventListener('resize', place); window.visualViewport.addEventListener('scroll', place); }
+  core.on('view', () => close()); core.on('call', () => close()); core.on('system', () => close());   // 0.89.2: 'system' comes BEFORE the swap
+  function write(final) { const el = box(); if (!el) return; if (el.dataset.sys !== sysKey()) return; /* 0.89.2 (Task no. 284 #1): only into the system it was opened on */ const v = Array.from(el.querySelectorAll('input[data-pn]')).map(i => i.value.trim()).filter(Boolean).join('\n');
+    if (v !== String(core.val(NF))) core.setVal(NF, v); if (final) { /* nothing more: the call is kept by setVal, the save timer sends it */ } }
+  function open(focusNew) { core.closeBoxes(); let el = box(); if (!el) { el = document.createElement('div'); el.id = 'proof-pnotes'; el.setAttribute('role', 'dialog'); document.body.appendChild(el); }
+    el.dataset.sys = sysKey(); const L = notes(); if (focusNew || !L.length) L.push('');
+    el.innerHTML = '<div class="pn-title">' + core.esc(core.T('pn.title')) + '</div><div class="pn-sub">' + core.esc(core.T('pn.sub')) + '</div>'
+      + L.map((t, i) => '<div class="pn-row"><input type="text" data-pn="' + i + '" value="' + core.esc(t) + '" placeholder="' + core.esc(core.T('pn.ph')) + '" autocomplete="off" autocorrect="on" spellcheck="true"><button type="button" class="pn-x" data-pnx="' + i + '" aria-label="' + core.esc(core.T('pn.del')) + '">×</button></div>').join('')
+      + '<div class="pn-btns"><button type="button" data-pna="add">' + core.esc(core.T('pn.addline')) + '</button><button type="button" class="pn-done" data-pna="done">' + core.esc(core.T('pn.done')) + '</button></div>';
+    place(); const last = el.querySelector('input[data-pn="' + (L.length - 1) + '"]'); if (last && !last.value) setTimeout(() => { try { last.focus(); } catch (e) {} }, 30); }
+  document.addEventListener('input', e => { if (e.target && e.target.closest && e.target.closest('#proof-pnotes')) write(false); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.closest && e.target.closest('#proof-pnotes input')) { e.preventDefault(); write(false); open(true); } }, true);
+  document.addEventListener('click', e => { const t = e.target; if (!t || !t.closest) return;
+    const chip = t.closest('#viewport-canvas-frame .proof-pn-chip'); if (chip) { e.preventDefault(); e.stopPropagation(); open(false); return; }
+    const x = t.closest('#proof-pnotes [data-pnx]'); if (x) { e.stopPropagation(); const r = x.closest('.pn-row'); if (r) r.remove(); write(false); if (!box().querySelector('input[data-pn]')) open(true); return; }
+    const a = t.closest('#proof-pnotes [data-pna]'); if (a) { e.stopPropagation(); if (a.dataset.pna === 'add') { write(false); open(true); } else close(); return; }
+    const rx = t.closest('.proof-report-body .proof-rp-row[data-note] [data-act="x"]'); if (rx) { e.preventDefault(); e.stopPropagation(); const row = rx.closest('.proof-rp-row'), it = items([]).find(y => y.id === row.dataset.id);
+      if (it) { const off = offList().filter(n => notes().indexOf(n) >= 0); off.push(it.note); offSet(off); } core.paintReport(); } }, true);
+  // only Done closes the box (a tap outside does nothing: it would close it while the keyboard is being put away)
+  return { items, beforeFolds, notes, on, open, close };
+});
+
+</script>
+<script>
 // =====================================================================================================
 // PROOF PAGE (throwaway sandbox). Round 1: Prompts no. 95. Round 2: Prompts no. 96. Read DESIGN.md first.
 // The layout engine draws the screens and the 'Find the customer' page from ROWS of a sheet tab, one row per cell.
@@ -8929,7 +9277,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.85.3';
+  const PROOF_VERSION = '0.89.2';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -8985,6 +9333,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // 0.57.0 (no. 202 H6 + H23): the built-in words, keyed; a sheet tab 'Labels' (Key | Text | Notes) can change any of them. A missing key or a
   // blank Text = the built-in text; {n} {name} ... are filled by the page. Internal choice keys never change (only what is shown).
   let LABELS = {};
+  const M = n => (window.PROOF_MODULES && window.PROOF_MODULES.get(n)) || {};   // hook: modules (0.86.0: modules/*.js, started with 'core' at boot)
   const LB = {
     'find.type': ['Type to find', 'Find: before anything is typed'],
     'find.digits': ['Type 3 or more digits', 'Find: a phone search with fewer than 3 digits'],
@@ -9848,6 +10197,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   ].forEach(([name, inputs, fn]) => { CALC_RULES[name.toLowerCase()] = { name, inputs, fn }; });
   const numOf = v => { const t = String(v == null ? '' : v).trim(); return t !== '' && isFinite(Number(t)) ? Number(t) : null; };
   // 0.85.3 (Task no. 272 #3): a target typed or filed with a unit or a word ('10°F', '10 F', 'target 10', '8-12' -> 8): its first number
+  // 0.89.1 (no. 283, Task S0#2): a target written as a RANGE ('8-12', '8 – 12', '8 to 12', '8-12 °F'): { lo, hi }; else null
+  const rangeIn = v => { const m = /^\s*(\d+(?:[.,]\d+)?)\s*(?:-|\u2013|\u2014|to)\s*(\d+(?:[.,]\d+)?)/i.exec(String(v == null ? '' : v)); if (!m) return null; const a = Number(m[1].replace(',', '.')), b = Number(m[2].replace(',', '.')); return { lo: Math.min(a, b), hi: Math.max(a, b) }; };
   const numIn = v => { const m = /-?\d+(?:[.,]\d+)?/.exec(String(v == null ? '' : v)); return m ? Number(m[0].replace(',', '.')) : null; };
   function calcCells() { const seen = {}, out = []; eachCell(engineState, p => { const F = p.proofField; if (F && F.calc && !seen[F.id]) { seen[F.id] = 1; out.push(F); } }); return out; }
   // C3a (I-199, main app 03-slots.js / calculations.js): a calc box can be typed over (the main app's 'Manual'); the call keeps where each
@@ -9886,15 +10237,16 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   let foldPlan = null;
   function paintFolds() {
     foldPlan = null;
+    ['template-sections', 'pmi-notes'].forEach(m => { try { if (M(m).beforeFolds) M(m).beforeFolds(); } catch (e) {} });   // hook: template-sections, pmi-notes
     const bands = document.querySelectorAll('#viewport-canvas-frame .grid-row-band');
     (engineState.rows || []).forEach((row, ri) => { if (!row.proofFold || !bands[ri]) return;
       const plan = foldPlan || (foldPlan = visPlan()), ids = {};   // C3a (I-199): only the Lines the View / template shows
       row.containers.forEach(c => c.stacks.forEach(st => { const pl = plan.get(st); if (pl && pl.hide) return; st.splits.forEach(p => { if (p.slot === 'box' && p.proofField && !isDraft(p.proofKey) && !(pl && pl.blank && pl.blank.has(p.proofItem))) ids[p.proofField.id] = 1; }); }));
-      const all = Object.keys(ids), n = all.filter(id => callVal(id)).length, text = n + ' of ' + all.length + ' filled';
+      const all = Object.keys(ids), n = all.filter(id => callVal(id)).length, tsT = M('template-sections').foldText ? M('template-sections').foldText(ri) : '', text = tsT || n + ' of ' + all.length + ' filled';   // hook: template-sections
       const head = bands[ri].querySelector('.grid-stack-row'); if (!head) return;
       let s = head.querySelector(':scope > .proof-fold-status'); if (!s) { s = document.createElement('span'); s.className = 'proof-fold-status'; head.appendChild(s); }
-      if (s.textContent !== text) s.textContent = text;
-      const chip = bands[ri].querySelector(':scope > .proof-chip'), gear = head.querySelector(':scope > .proof-gear'), right = (chip && chip.offsetParent ? chip.offsetWidth + 16 : 0) + (gear ? 44 : 0), rt = right ? right + (chip && chip.offsetParent ? 0 : 6) + 'px' : ''; if (s.style.right !== rt) s.style.right = rt;   // 0.51.0: and left of the section gear
+      if (s.textContent !== text) s.textContent = text; s.classList.toggle('proof-ts-note', !!tsT);
+      const chip = bands[ri].querySelector(':scope > .proof-chip'), gear = head.querySelector(':scope > .proof-gear'), mch = head.querySelector(':scope > .proof-mod-chip') /* hook: the SHARED module slot .proof-mod-chip (a module button on a Section title, e.g. pmi-notes): 'N of M filled' stays left of it */, right = (chip && chip.offsetParent ? chip.offsetWidth + 16 : 0) + (gear ? 44 : 0) + (mch ? mch.offsetWidth + 8 : 0), rt = right ? right + (chip && chip.offsetParent ? 0 : 6) + 'px' : ''; if (s.style.right !== rt) s.style.right = rt;   // 0.51.0: and left of the section gear
       const tp = head.querySelector(':scope > .grid-split-partition'); if (tp) { const pr = Math.round((parseFloat(rt) || 6) + s.offsetWidth + 8) + 'px'; tp.classList.add('proof-head-title'); if (tp.style.paddingRight !== pr || tp.style.getPropertyPriority('padding-right') !== 'important') tp.style.setProperty('padding-right', pr, 'important'); } });   // 0.58.2 (tester B1): the engine's '.grid-split-partition { padding: 0 !important }' beat the plain style   // 0.52.0 (PART C): a long title is cut with ... before it reaches 'N of M filled'   // beside the '+N hidden' chip, never under it
   }
 
@@ -10234,7 +10586,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const pinned = isPinned(F.id), el = document.createElement('div'); el.id = 'proof-fmenu'; el.setAttribute('role', 'dialog');
     const groups = [F, nameOfLine(F)].filter(Boolean).map(G => ({ G, o: preOptions(G), cur: (call.__pre || {})[G.id] })).filter(g => g.o.length);   // 0.31.0 (CT-28): the line's choices, before or while typing
     const fr = fromOf(F.id), frHtml = fr ? '<div class="pp-sub">Brought in</div><div class="pp-from">' + esc(fromCardText(fr)) + '</div>' + (fr.vid && fr.place ? '<button type="button" data-m="openvisit">Open that visit<small>That visit in History (read only); Back returns here</small></button>' : '') : '';   // 0.49.0 (PART M)
-    el.innerHTML = '<div class="pp-title">' + esc(fieldName(F.id)) + '</div>' + frHtml + groups.map(g => (groups.length > 1 || g.G !== F ? '<div class="pp-sub">' + esc(g.G.name) + '</div>' : '') + g.o.map(o => '<button type="button" data-m="pc:' + esc(g.G.id) + ':' + o[0] + '"' + (g.cur === o[0] ? ' class="on"' : '') + '>' + (g.cur === o[0] ? '\u2713 ' : '') + esc(o[1]) + '<small>' + esc(o[2]) + '</small></button>').join('')).join('') + (F.inReport === 'no' ? '' : '<button type="button" data-m="pin">' + esc(pinned ? T('menu.unpin') : T('menu.pin')) + '<small>' + esc(T('menu.tpl', { t: tplKey() || 'none' })) + '</small></button>') +   /* 0.67.0 (Task no. 225 R1): no pin for In report = no */
+    el.innerHTML = '<div class="pp-title">' + esc(fieldName(F.id)) + '</div>' + (M('last-hints').menuHtml ? M('last-hints').menuHtml(F) : '') /* hook: last-hints */ + frHtml + groups.map(g => (groups.length > 1 || g.G !== F ? '<div class="pp-sub">' + esc(g.G.name) + '</div>' : '') + g.o.map(o => '<button type="button" data-m="pc:' + esc(g.G.id) + ':' + o[0] + '"' + (g.cur === o[0] ? ' class="on"' : '') + '>' + (g.cur === o[0] ? '\u2713 ' : '') + esc(o[1]) + '<small>' + esc(o[2]) + '</small></button>').join('')).join('') + (F.inReport === 'no' ? '' : '<button type="button" data-m="pin">' + esc(pinned ? T('menu.unpin') : T('menu.pin')) + '<small>' + esc(T('menu.tpl', { t: tplKey() || 'none' })) + '</small></button>') +   /* 0.67.0 (Task no. 225 R1): no pin for In report = no */
       (call.__sys && call.__sys.order.length > 1 ? '<button type="button" data-m="incall">Include on all systems<small>This line in every system\'s report</small></button><button type="button" data-m="excall">Remove from all systems<small>This line out of every system\'s report</small></button>' : '') +   /* 0.34.0 (B1) */
       '<button type="button" data-m="close">Close</button>';
     el.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; e.stopPropagation(); if (b.dataset.m === 'pin') { togglePin(F.id); try { paintInc(); paintReport(); } catch (x) {} }
@@ -10269,6 +10621,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // Pending (the main app 37h / report.js): an included Field that is empty, or a comment not ticked yet, is 'Pending' on the Report page
   // and is left out of the copied text. The Report page order is Entry order unless arrows changed it (callView.order, per call).
   function reportItems() {
+    try { if (M('template-sections').autoOn) M('template-sections').autoOn(); } catch (e) {}   // hook: template-sections (a value in an opened hidden Section)
     const out = [], seen = {}; let n = 0;
     (engineState.rows || []).forEach(row => { if (row.isTray) return;
       (row.containers || []).forEach(c => (c.stacks || []).forEach(st => (st.splits || []).forEach(p => {
@@ -10278,18 +10631,19 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         if (F.id === 'f:scFinding' && foldsFinding()) return;   // 0.85.0: folded onto the SC line
         out.push({ id: F.id, F, label: p.proofLabel || F.name, v, pending: !v || (!!commentOf(F) && !okOf(F.id)), at: n }); }))); });
     const ord = callView.order || [], rank = x => { const i = ord.indexOf(x.id); return i >= 0 ? i : 10000 + x.at; };
-    return out.sort((a, b) => rank(a) - rank(b));
+    const sorted = out.sort((a, b) => rank(a) - rank(b)); return M('pmi-notes').items ? M('pmi-notes').items(sorted) : sorted;   // hook: pmi-notes (the notes, last)
   }
   const BUL = () => setOf('report bullet');   // 0.56.0 (H3): Settings 'Report bullet' (blank = ►)
   const repHead = () => { const h = sysHeading(); return h && setOf('report section style') === 'upper' ? h.toUpperCase() : h; };   // 0.56.0 (H3): Report section style
-  const lineOf = x => targetLine(x) || specLine(x) || (BUL() + x.label + ': ' + x.v + unitText(x.F.unit));   // 0.85.0: the SC / SH target line first   // C7a: a rated value = the main app's report style
+  const lineOf = x => x.noteLine /* hook: pmi-notes */ || targetLine(x) || specLine(x) || (BUL() + x.label + ': ' + x.v + unitText(x.F.unit));   // 0.85.0: the SC / SH target line first   // C7a: a rated value = the main app's report style
   let rpOpen = '';
-  function reportHtml() {
+  function reportHtml() { const h = M('report-systems').html ? M('report-systems').html() : null; return h != null ? h : reportHtmlOne(); }   // hook: report-systems
+  function reportHtmlOne() {
     const items = reportItems();
     if (!items.length) return '<div class="proof-report-body"><span class="proof-report-empty">' + esc(setOf('report empty text')) + '</span></div>';
     const all = items.some(x => x.pending && x.v) ? '<button type="button" class="proof-rp-all" data-act="all">' + esc(T('rp.approveall')) + '</button>' : '';
-    return '<div class="proof-report-body">' + (repHead() ? '<div class="proof-rp-head">' + esc(repHead()) + '</div>' : '') + all + items.map(x => '<div class="proof-rp-row' + (x.pending ? ' pending' : '') + '" data-id="' + esc(x.id) + '"><span class="proof-rp-text" data-act="open">' + (x.pending ? esc(BUL() + x.label + ': ') + '<span class="proof-rp-tag">' + esc(T('rp.pending')) + '</span>' : esc(lineOf(x))) + '</span>' +   // 0.71.0: the amber PENDING tag
-      '<span class="proof-rp-btns"><button type="button" data-act="up" aria-label="Up">' + ICON.up + '</button><button type="button" data-act="down" aria-label="Down">' + ICON.down + '</button><button type="button" data-act="x" aria-label="Drop from the report">' + ICON.cross + '</button></span></div>' +
+    return '<div class="proof-report-body">' + (repHead() ? '<div class="proof-rp-head">' + esc(repHead()) + '</div>' : '') + all + items.map(x => '<div class="proof-rp-row' + (x.pending ? ' pending' : '') + '" data-id="' + esc(x.id) + '"' + (x.noteLine ? ' data-note="1"' : '') /* hook: pmi-notes */ + '><span class="proof-rp-text" data-act="open">' + (x.pending ? esc(BUL() + x.label + ': ') + '<span class="proof-rp-tag">' + esc(T('rp.pending')) + '</span>' : esc(lineOf(x))) + '</span>' +   // 0.71.0: the amber PENDING tag
+      '<span class="proof-rp-btns">' + (x.noteLine ? '' : '<button type="button" data-act="up" aria-label="Up">' + ICON.up + '</button><button type="button" data-act="down" aria-label="Down">' + ICON.down + '</button>') /* hook: pmi-notes (a note: X only) */ + '<button type="button" data-act="x" aria-label="Drop from the report">' + ICON.cross + '</button></span></div>' +
       (rpOpen === x.id && x.pending ? '<div class="proof-rp-open" data-id="' + esc(x.id) + '"><div class="rp-val">' + esc(x.v || T('rp.novalue')) + '</div>' + (x.v ? '<button type="button" data-act="approve">' + esc(T('rp.approve')) + '</button>' : '') + '<button type="button" data-act="edit">' + esc(T('rp.edit')) + '</button></div>' : '')).join('') + '</div>';
   }
   const paintReport = () => document.querySelectorAll('#viewport-canvas-frame .proof-report-body').forEach(el => { el.outerHTML = reportHtml(); });
@@ -10643,7 +10997,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // above its lines, a blank line between Sections; only Fields that have a value (calc values included); New customer drafts never.
   const unitText = u => (u ? (u === ':1' ? ':1' : ' ' + u) : '');
   // C3a (I-199 d, e): no Section titles; only the INCLUDED lines that have a value; C3b: in the Report page order, Pending lines left out
-  function reportBody() { const t = reportItems().filter(x => !x.pending).map(lineOf).join('\n'), h = repHead(); return h && t ? h + '\n' + t : t; }   // 0.32.0 (C7d): the selected system's heading
+  function reportBody() { const t = M('report-systems').text ? M('report-systems').text() : null; return t != null ? t : reportBodyOne(); }   // hook: report-systems
+  const repPending = () => { const v = M('report-systems').pending ? M('report-systems').pending() : null; return v != null ? v : reportItems().filter(x => x.pending).length; };   // hook: report-systems
+  function reportBodyOne() { const t = reportItems().filter(x => !x.pending).map(lineOf).join('\n'), h = repHead(); return h && t ? h + '\n' + t : t; }   // 0.32.0 (C7d): the selected system's heading
   window.EngineSlots['report-body'] = { render() { return reportHtml(); } };   // C3b: lines with Pending, X, arrows, Approve / Edit
   // copy-report: the main app's copy (clipboard, then the old select-and-copy way) and its messages
   function copyText(text) {
@@ -10655,7 +11011,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // copies without the Pending lines ('Copied with N pending')
   let copyArmed = 0;
   window.EngineActions['copy-report'] = () => { const t = reportBody(); if (!t) { say(setOf('report empty text').replace(/\.$/, ''), 'warn'); return; }
-    const n = reportItems().filter(x => x.pending).length;
+    const n = repPending();
     if (n && Date.now() - copyArmed > 4000) { copyArmed = Date.now(); say(n + ' pending: tap Copy again to copy anyway', 'warn', 4000); return; }
     copyArmed = 0; copyText(t).then(ok => { say(ok ? (n ? 'Copied with ' + n + ' pending' : 'Report copied ✓') : 'Copy failed: select the text instead', ok ? 'done' : 'warn');
       if (ok) { try { visitOf().done = true; lsSet(K.call, call); saveCall('copy'); } catch (e) {} } }); };   // C7b: Copy report = Done (stays Done on later edits)
@@ -10663,7 +11019,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // Pending: tap again, Done once sent); a cancelled sheet changes nothing; a phone without share copies instead and says so
   let shareArmed = 0;
   window.EngineActions['share-report'] = () => { const t = reportBody(); if (!t) { say(setOf('report empty text').replace(/\.$/, ''), 'warn'); return; }
-    const n = reportItems().filter(x => x.pending).length;
+    const n = repPending();
     if (n && Date.now() - shareArmed > 4000) { shareArmed = Date.now(); say(n + ' pending: tap Share again to share anyway', 'warn', 4000); return; }
     shareArmed = 0; const fin = () => { try { visitOf().done = true; lsSet(K.call, call); saveCall('copy'); } catch (e) {} };
     if (typeof navigator.share !== 'function') { copyText(t).then(ok => { say(ok ? 'Share is not on this phone: copied instead' : 'Copy failed: select the text instead', ok ? 'done' : 'warn'); if (ok) fin(); }); return; }
@@ -11446,7 +11802,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     { const xs = S0.reads.map(rd => ({ at: stampNow(), kind: rd.kind || '', mode: rd.mode || '', text: String(rd.text || '').trim().slice(0, 4000) })).filter(x => x.text);   // 0.76.0 (R3): Scan extras at Fill, for THIS call only
       if (xs.length) { if (other) call.__scanOther.extras = (call.__scanOther.extras || []).concat(xs).slice(-20); else call.__extras = (call.__extras || []).concat(xs).slice(-20); } }
     if (other || snap.other) lsSet(K.call, call);
-    woRelease((S0.pics || []).map(p => p.phKey), other ? { to: 'next', from: callPid() } : { to: 'here' });   // 0.85.3 (#1)
+    woRelease((S0.pics || []).map(p => p.phKey), other ? { to: 'next', from: callPid(), addr: (S0.match && S0.match.q && S0.match.q.address) || '' } : { to: 'here' });   // 0.85.3 (#1); 0.89.1 (Task S0#1): the scanned address goes with it
     S0.undo = n ? snap : null; S0.rows = []; S0.reads = []; S0.pics = []; S0.oldPick = {}; S0.sys = ''; S0.pend = null; scanKeep(); S0.status = (n ? T('scan.filled', { n, sys: scanSys() }) : T('scan.nothing')) + (ctMsg ? ' ' + ctMsg : '') + (other ? ' ' + T('wo.held') : ''); say(S0.status, n ? 'done' : '', 6000);
     undoChip(); }
   // 0.74.0 (no. 236 S1, Task W4): the PLACE MATCH after a work-order Fill (and the Day list Check screen). Never automatic: street + house
@@ -11481,8 +11837,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const scanOtherOn = id => !!(call.__scanOther && call.__scanOther.place === placeKey() && call.__scanOther.ids && call.__scanOther.ids[id]);
   function woSame() { try { const pid = callPid(); PH.filter(x => x.hold === 'next' && x.holdFrom === pid).forEach(phClaim); phPump(); } catch (e) {} const o = call.__scanOther; if (!o) return;   /* 0.85.3 (#1) */ const ids = Object.keys(o.ids || {}); call.__extras = (call.__extras || []).concat(o.extras || []).slice(-20); delete call.__scanOther;
     ids.forEach(id => { try { refreshDiff(id); } catch (e) {} }); lsSet(K.call, call); if (scanS) { scanS.match = null; scanS.status = T('wo.samedone'); } say(T('wo.samedone'), 'done', 6000); try { refreshEd(); } catch (e) {} }
-  function woGoFind(m, i) { const x = i < 0 ? m.hit : (m.maybe || [])[i]; closeScan(); try { goView('find'); } catch (e) {} fillFindAddr(String((x && x.h.address) || m.q.address).split(',')[0]); }
-  function woNewPlace(m) { closeScan(); const q = m.q; try { goView('find'); } catch (e) {} find['find.name'] = q.name || ''; find['find.address'] = q.address || ''; find['find.phone'] = (q.phones || [])[0] || '';
+  function woGoFind(m, i) { woPickAt = Date.now(); /* 0.89.1 (S0#1) */ const x = i < 0 ? m.hit : (m.maybe || [])[i]; closeScan(); try { goView('find'); } catch (e) {} fillFindAddr(String((x && x.h.address) || m.q.address).split(',')[0]); }
+  function woNewPlace(m) { woPickAt = Date.now(); /* 0.89.1 (S0#1) */ closeScan(); const q = m.q; try { goView('find'); } catch (e) {} find['find.name'] = q.name || ''; find['find.address'] = q.address || ''; find['find.phone'] = (q.phones || [])[0] || '';
     document.querySelectorAll('.proof-box[data-key^="find."]').forEach(b => { const k = b.dataset.key; if (k in find) b.value = find[k]; }); try { paintResults(); } catch (e) {} try { window.EngineActions['start-new-customer'](); } catch (e) {} }
   // 0.75.0 (no. 236 S2, Task W5): a DAY LIST (or a Customer Search list) read -> cards -> the CHECK screen: New (Add place, one tap per card or
   // 'Add all new' with one question), Already on file (street + unit the same: Skip or Start call), Maybe the same (another unit, the same
@@ -12117,10 +12473,11 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (v === cmpTrim(fv[k] == null ? '' : fv[k])) return false; try { if (untouchedDefault(k)) return false; } catch (e) {} return true; });
   }
   function freshCall() {   // New without the questions: the old call is queued (saved), then a new one with today's date
-    try { saveCall('new call'); } catch (e) {} try { closeCard(); } catch (e) {} newArmed = 0; prevCall = null;
+    mEmit('call', 'new'); /* hook: modules (0.89.1) */ try { saveCall('new call'); } catch (e) {} try { closeCard(); } catch (e) {} newArmed = 0; prevCall = null;
     call = {}; callView = Object.assign(VIEW_DEFAULT(), { view: 'all', needCust: custMode() !== 'no' }); try { applyDefaults(); stampDate(); } catch (e) {} lsSet(K.call, call); try { applyFolds(engineState); } catch (e) {} saveView();
   }
   function loadSiteNow(x, extra) {
+    mEmit('call', 'place');   // hook: modules (0.89.1): another place
     try { if (x && x.place && isTestP(x.place)) say(T('place.test'), 'info', 6000); } catch (e) {}   // 0.81.0 (no. 258)
     if (x && x.nu) call.__newUnit = x.nu; else if (!(x && x.place && x.place.pending)) delete call.__newUnit;   // 0.36.0 (C7e): a unit in waiting only for its own pick
     try { const lc = call.__loc, pid = x ? pidOf(x) : ''; if (lc && ((lc.place && lc.place !== pid) || Date.now() - (lc.at || 0) > LOC_FRESH)) delete call.__loc; else if (lc && !lc.place && pid) lc.place = pid; } catch (e) {}   // 0.41.0 (R7): a fix taken before the pick belongs to the FIRST place picked   // 0.38.0: a location taken for another place, or old, is not this call's
@@ -12973,7 +13330,8 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   // beats the file's rating in the grey hint beside Subcooling / Superheat (blank box = the file's rating as before)
   const TARGET_OF = { subcooling: 'f:targetSC', superheat: 'f:targetSH' }, TARGET_FOR = { 'f:targetSC': 1, 'f:targetSH': 1 };
   const hintOf = F => { if (!F) return null; const t = F.calc && F.calc.rule ? TARGET_OF[String(F.calc.rule.name).toLowerCase()] : '', v = t ? String(call[t] == null ? '' : call[t]).trim() : '';
-    return v ? { word: 'target', v: numIn(v) !== null ? fmtN(numIn(v)) : v, unit: unitText(F.unit).trim() } : specOf(F.id); };   // 0.85.3 (#3): 'target 10 °F' from '10°F'
+    const rg = v ? rangeIn(v) : null;   // 0.89.1: 'target 8-12 °F'
+    return v ? { word: 'target', v: rg ? fmtN(rg.lo) + '-' + fmtN(rg.hi) : numIn(v) !== null ? fmtN(numIn(v)) : v, unit: unitText(F.unit).trim() } : specOf(F.id); };   // 0.85.3 (#3): 'target 10 °F' from '10°F'
   function paintSpec() {   // small grey 'rated 14.1 A' beside the measured box (the main app's pmi-spec); editors take their ratings inside
     document.querySelectorAll('#viewport-canvas-frame .proof-spec').forEach(x => { const p = boxCell(x.closest('.proof-cell') && x.closest('.proof-cell').querySelector('.proof-box')); if (!p || !p.proofField || !hintOf(p.proofField)) x.remove(); });
     document.querySelectorAll('#viewport-canvas-frame .proof-box').forEach(bx => { const p = boxCell(bx); if (!p || !p.proofField || edOf(p)) return; const sp = hintOf(p.proofField); if (!sp) return;
@@ -12984,6 +13342,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       if (!bx.dataset.acts) { const pr = (rt + el.offsetWidth + 6) + 'px'; if (bx.style.getPropertyValue('padding-right') !== pr) bx.style.setProperty('padding-right', pr, 'important'); bx.dataset.specpad = '1'; } });   // 0.85.1 (no. 270 item 3): the box text / 'Needs ...' ends before the hint
     document.querySelectorAll('#viewport-canvas-frame .proof-box[data-specpad]').forEach(bx => { const c = bx.closest('.proof-cell'); if (!c || !c.querySelector(':scope > .proof-spec')) { bx.style.removeProperty('padding-right'); delete bx.dataset.specpad; } });
     try { paintActs(); } catch (e) {}   // 0.84.0 (no. 268): the one-tap buttons, after every draw
+    try { if (M('last-hints').paint) M('last-hints').paint(); } catch (e) {}   // hook: last-hints
   }
   // 0.84.0 (Prompts no. 268, Task no. 265 item 2.1): one-tap Call / Text / Mail / Maps INSIDE the contact boxes (the main app's
   // 38b-contact-boxes): which box by the Fields 'Compare as' (phone / email / address); only with a value; gone while typing. tel / sms /
@@ -13048,12 +13407,13 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   function tolNext(r) { const cur = tolOf(r), l = [1, 2, 3, 4, 5, tolSet(r)].filter((x, i, a) => a.indexOf(x) === i).sort((a, b) => a - b); return l.find(x => x > cur + 1e-9) || l[0]; }
   const findingOf = () => String(call['f:scFinding'] == null ? '' : call['f:scFinding']).trim();
   function rangeOf(r) { const F = calcCells().find(f => ruleOf(f) === r); const tv = numIn(call[TARGET_OF[r]]), mv = F ? numIn(call[F.id]) : null;
-    if (tv === null || mv === null) return ''; const tol = tolOf(r); return Math.abs(mv - tv) <= tol + 1e-9 ? 'within' : mv > tv ? 'high' : 'low'; }
+    if (tv === null || mv === null) return ''; const rg = rangeIn(call[TARGET_OF[r]]); if (rg) return mv > rg.hi + 1e-9 ? 'high' : mv < rg.lo - 1e-9 ? 'low' : 'within';   // 0.89.1: a range = between its ends, no \u00b1
+    const tol = tolOf(r); return Math.abs(mv - tv) <= tol + 1e-9 ? 'within' : mv > tv ? 'high' : 'low'; }
   const patOf = r => setOf(LINE_SET[r]) || LINE_PATS(RULE_AB[r])[0];
   const foldsFinding = () => /\{finding\}/.test(patOf('subcooling')) && /^(high|low)$/.test(rangeOf('subcooling')) && !!findingOf();   // 0.85.3 (#9): within range = the finding keeps its own line
   function targetLine(x) { const r = ruleOf(x.F); if (!TOL_SET[r]) return null; const tRaw = String(call[TARGET_OF[r]] == null ? '' : call[TARGET_OF[r]]).trim(), tv = numIn(tRaw), mv = numIn(x.v); if (tv === null || mv === null) return null;
-    const tol = tolOf(r), u = unitText(x.F.unit).trim(), res = rangeOf(r), fill = { measured: x.v + unitText(x.F.unit), target: tRaw, tol: '\u00b1' + fmtN(tol) + (u ? ' ' + u : ''), result: T('sc.' + (res || 'within')), finding: r === 'subcooling' && (res === 'high' || res === 'low') ? findingOf() : '', label: x.label };
-    const t = patOf(r).replace(/\{(\w+)\}/g, (m, k) => (k in fill ? fill[k] : m)).replace(/\s+/g, ' ').replace(/[\s.,;:\-]+$/, '').trim();
+    const tol = tolOf(r), u = unitText(x.F.unit).trim(), res = rangeOf(r), rg = rangeIn(tRaw), fill = { measured: x.v + unitText(x.F.unit), target: rg ? fmtN(rg.lo) + '-' + fmtN(rg.hi) + (u ? ' ' + u : '') : tRaw, tol: rg ? '' : '\u00b1' + fmtN(tol) + (u ? ' ' + u : ''),   /* 0.89.1: a range: 'target 8-12 \u00b0F', no \u00b1 */ result: T('sc.' + (res || 'within')), finding: r === 'subcooling' && (res === 'high' || res === 'low') ? findingOf() : '', label: x.label };
+    const t = patOf(r).replace(/\{(\w+)\}/g, (m, k) => (k in fill ? fill[k] : m)).replace(/\s+/g, ' ').replace(/\s+\)/g, ')').replace(/[\s.,;:\-]+$/, '').trim();
     return BUL() + t + (fill.finding && /\{finding\}/.test(patOf(r)) && !/[.!?]$/.test(t) ? '.' : ''); }
   function specLine(x) {   // the report line from rating + measured (the main app's styled(): Rated first / Within range / Measured first / Slash)
     const sp = hintOf(x.F) || specOf(x.id); if (!sp || !x.v) return null;   // 0.83.1 (no. 267): 'SC: target 10 °F, measured 12.0 °F' from the Target SC box
@@ -14362,9 +14722,59 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       const l = e.querySelector('.proof-sys-list'), on = l && l.querySelector('button.on'); if (l && on) { const a = on.offsetLeft - l.offsetLeft, z = a + on.offsetWidth;   // the selected one scrolled into view (sideways only)
         if (a < l.scrollLeft) l.scrollLeft = Math.max(0, a - 4); else if (z > l.scrollLeft + l.clientWidth) l.scrollLeft = z - l.clientWidth + 4; } stripEdges(l); });
   }
+  // 0.86.0 (parity build): the ONLY doors the modules get into this page. Add a name here when a module needs one (say which module).
+  // 0.89.1 (no. 283, Task S3#3): one place that closes every bottom box (Scan review keeps what it read: closeScan only hides it)
+  function closeAllBoxes() { try { blurNow(); } catch (e) {} [closeWheel, closeFMenu, closePick, closeAsk, closeCap, closeFilter, closeScan, closePhotos].forEach(f => { try { f(); } catch (e) {} }); }
+  // 0.89.1 (no. 283): module EVENTS: 'ready' (the phone store has loaded), 'call' (New / pause / resume / another place), 'view' (another screen);
+  // 0.89.2 (no. 285): 'system' (another system of the call, sent BEFORE its values are swapped in)
+  const MEV = { ready: [], call: [], view: [], system: [] }, mEmit = (ev, x) => (MEV[ev] || []).forEach(f => { try { f(x); } catch (e) { console.error('module event ' + ev, e); } });
+  function startModules() { if (!window.PROOF_MODULES) return;
+    const core = Object.freeze({
+      on: (ev, fn) => { if (MEV[ev] && typeof fn === 'function') MEV[ev].push(fn); },   // 0.89.1
+      action: (name, fn) => { window.EngineActions[name] = fn; ACTIONS[name] = 1; },   // 0.89.2 (Task no. 284 #2): a sheet row may use it   // 0.89.1: a module's own action (a sheet row can name it)
+      wrapAction: (name, wrap) => { const prev = window.EngineActions[name]; if (typeof prev === 'function') window.EngineActions[name] = wrap(prev); },   // 0.89.1: e.g. paused-calls around 'new-call'
+      version: PROOF_VERSION, esc, T, setOf, say, lsGet, lsSet,
+      addLabels: o => { Object.keys(o || {}).forEach(k => { if (!LB[k]) LB[k] = o[k]; }); },   // [text, note]
+      addSettings: (start, values) => { Object.keys(start || {}).forEach(k => { if (!(k in SETTING_START)) SETTING_START[k] = start[k]; }); Object.keys(values || {}).forEach(k => { if (!(k in SETTING_VALUES)) SETTING_VALUES[k] = values[k]; }); },
+      getMeta: k => call['__' + k],   // the call's own small notes, kept with the call (call.__<k>; never a field)
+      setMeta: (k, v) => { if (v == null) delete call['__' + k]; else call['__' + k] = v; lsSet(K.call, call); },
+      // report-systems (stage 1)
+      // 0.89.1 (Task S1#2) / 0.89.2 (Task no. 284 #4): a system counts only when something was TYPED or picked in it (file pre-fills and untouched
+      // defaults do not), the open one too, as long as another one has something typed; nothing typed anywhere = the open system alone (as before)
+      sysIds: () => { const s = call.__sys; if (!s || !s.order || s.order.length < 2) return []; const typed = id => { if (id === s.cur) { const b = sysBag(); const t = bagTouched(b); sysUnbag(b); return t; } return !!(s.store && s.store[id] && bagTouched(s.store[id])); };
+        const ids = s.order.filter(typed); return ids.length ? ids : [s.cur]; },
+      curSys: () => (call.__sys && call.__sys.cur) || '',
+      withSystem: (id, fn) => { const s = call.__sys; if (!s || id === s.cur) return fn(); const orig = s.cur; swapTo(id); try { return fn(); } finally { if (s.cur !== orig) swapTo(orig); } },
+      reportItems: () => reportItems(), lineOf: x => lineOf(x), repHead: () => repHead(), reportHtmlOne: () => reportHtmlOne(), reportBodyOne: () => reportBodyOne(),
+      paintReport: () => paintReport(), switchSystem: id => switchSystem(id),
+      // last-hints (stage 2)
+      placeId: () => callPid(), ownVisitId: () => (call.__visit && call.__visit.id) || '', histRows: () => { const c = histCache(); return Object.keys(c.rows || {}).map(k => c.rows[k]); },
+      histQuiet: async pid => { const url = scriptUrl(); if (!pid || !url || !signedIn() || /^NU-/.test(pid)) return false;   // read only: the same 'history' op as the History page, kept in the phone's copy
+        try { const r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...authB(), op: 'history', places: [pid], system: '', limit: 30 }) }).then(a => a.json()), 20000); if (r && r.ok && Array.isArray(r.rows)) { histKeep(r.rows, false); return true; } } catch (e) {} return false; },
+      fieldOfBox: bx => { const p = boxCell(bx); return (p && p.proofField) || null; }, isComment: F => !!commentOf(F), paintSpec: () => paintSpec(),
+      // paused-calls (stage 3)
+      hasEntries: () => callHasContent(), val: id => String(call[id] == null ? '' : call[id]).trim(), callType: () => callView.callType || '', sysCount: () => (call.__sys && call.__sys.order ? call.__sys.order.length : 1),
+      snapshot: () => ({ call: JSON.parse(JSON.stringify(call)), view: JSON.parse(JSON.stringify(callView)) }), visitToken: () => phTok(), saveCall: why => saveCall(why), ask: (t, c) => ask(t, c),
+      armNew: () => { newArmed = Date.now(); }, openCount: () => allOpenCount(), closeAsk: () => closeAsk(),
+      clearCall: () => { closeAllBoxes(); mEmit('call', 'clear'); woPickAt = 0; try { closeCard(); closeWheel(); } catch (e) {} prevCall = null; call = {}; callView = Object.assign(VIEW_DEFAULT(), { view: 'all', needCust: custMode() !== 'no' }); try { applyDefaults(); stampDate(); } catch (e) {}
+        lsSet(K.call, call); try { applyFolds(engineState); } catch (e) {} saveView(); clearFind(); goView('find'); paintNotes(); try { phPaint(); markActive(); } catch (e) {} },
+      loadCall: (c, v) => { closeAllBoxes(); mEmit('call', 'load'); woPickAt = 0; /* 0.89.1 (S0#1): a resumed call never takes a held work-order photo */ try { closeCard(); closeWheel(); } catch (e) {} prevCall = null; call = c || {}; callView = Object.assign(VIEW_DEFAULT(), v || {}, { needCust: false }); lsSet(K.call, call); saveView();
+        try { applyFolds(engineState); } catch (e) {} goView('entry'); paintNotes(); try { phPaint(); markActive(); phPump(); } catch (e) {} },
+      // template-sections + pmi-notes (stage 4)
+      rows: () => engineState.rows || [], viewMode: () => callView.view, tpl: () => callView.tpl || '', page: () => currentView, live: () => !!isLiveInteraction, tabOn: () => tabOn(),
+      fieldShown: id => fieldShown(id), fieldDef: id => (FCTL || []).find(x => x.id === id) || fieldById(id), lineRevealed: ln => !!(ln && callView.revealed && callView.revealed[ln]),
+      revealSection: ri => revealSection(ri), openFold: ri => { const r = engineState.rows[ri]; if (r && r.proofFold && r.isCollapsed) toggleRowCollapse(ri); },
+      inclRaw: id => (callView.included || {})[id], setIncluded: (id, v) => setIncluded(id, v), paintInc: () => paintInc(),
+      realValue: id => !!callVal(id) && !untouchedDefault(id),
+      ownValue: id => { const v = callVal(id); if (!v || untouchedDefault(id)) return false; const fv = fileValOf(id); return !(fv != null && String(fv).trim() === v); },
+      rowOfField: id => (engineState.rows || []).findIndex(r => (r.containers || []).some(c => (c.stacks || []).some(st => (st.splits || []).some(p => p.slot === 'box' && p.proofField && p.proofField.id === id && !isDraft(p.proofKey))))),
+      setVal: (id, v) => { if (v === '' || v == null) delete call[id]; else call[id] = v; lsSet(K.call, call); }, applyVis: () => applyVis(), bullet: () => BUL(),
+      closeBoxes: () => closeAllBoxes(),
+    });
+    window.PROOF_MODULES.start(core); }
   function switchSystem(id, quiet) {
     const s = ensureSys(); if (!s || id === s.cur || s.order.indexOf(id) < 0) return;
-    try { blurNow(); if (!quiet) closeCard(); closeFMenu(); } catch (e) {} try { saveCall('switch'); } catch (e) {}
+    try { blurNow(); if (!quiet) closeCard(); closeFMenu(); } catch (e) {} mEmit('system', id); /* hook: modules (0.89.2, Task no. 284 #1): before the swap */ if (!quiet) closeAllBoxes(); try { saveCall('switch'); } catch (e) {}
     swapTo(id); if (!s.store[id]) { try { applyDefaults(); } catch (e) {} } runCalcs(); lsSet(K.call, call); try { saveView(); } catch (e) {}   // 0.34.0 (B1): the report choices moved too   // (R4 (3) of the 0.33.0 review: not reproduced, a comment the tech cleared stays cleared; unchanged)
     if (quiet) { try { renderCanvas(); paintStrip(); paintDiffs(); } catch (e) {} } else goView(currentView === 'report' ? 'report' : 'entry');
     say(sysShow(s.labels[id]) + (s.areas[id] ? ' · ' + s.areas[id] : ''), 'done', 1500);
@@ -14566,15 +14976,23 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   const woDec = {};   // scanKey -> the decision made at Fill (a photo still being shrunk takes it when it arrives)
   function phClaim(x) { const V = visitOf(), sys = (call.__sys && call.__sys.cur) || 'A', pid = callPid(), P0 = placeById(pid);
     Object.assign(x, { tok: V.token, visitId: rowVid(sys), placeId: pid, placeName: P0 ? placeTitle(P0) : String(call['f:customer'] || call['f:address'] || '').trim(), systemId: sys, np: 0, test: isTestPid(pid) ? 'yes' : '',
-      sysLabel: (call.__sys && call.__sys.labels && call.__sys.labels[sys]) || ('SYS ' + ((call.__sys && call.__sys.order ? call.__sys.order.indexOf(sys) : 0) + 1)) }); delete x.hold; delete x.holdFrom; phPut(x); }
-  function phNoPlace(x) { const d = new Date(); Object.assign(x, { np: 1, tok: '', placeId: '', placeName: '', sysLabel: '', test: '', visitId: 'V-' + ymd(d).replace(/-/g, '') + '-DL' + rand(6) }); delete x.hold; delete x.holdFrom; phPut(x); }
-  function phDecide(x, d) { if (d.to === 'here') phClaim(x); else if (d.to === 'next') { x.hold = 'next'; x.holdFrom = d.from; x.tok = ''; phPut(x); } else phNoPlace(x); }
-  function phHolds() { let n = 0; const pid = callPid(); PH.forEach(x => { if (!x.hold) return;
+      sysLabel: (call.__sys && call.__sys.labels && call.__sys.labels[sys]) || ('SYS ' + ((call.__sys && call.__sys.order ? call.__sys.order.indexOf(sys) : 0) + 1)) }); delete x.hold; delete x.holdFrom; delete x.holdFor; phPut(x); }
+  function phNoPlace(x) { const d = new Date(); Object.assign(x, { np: 1, tok: '', placeId: '', placeName: '', sysLabel: '', test: '', visitId: 'V-' + ymd(d).replace(/-/g, '') + '-DL' + rand(6) }); delete x.hold; delete x.holdFrom; delete x.holdFor; phPut(x); }
+  function phDecide(x, d) { if (d.to === 'here') phClaim(x); else if (d.to === 'next') { x.hold = 'next'; x.holdFrom = d.from; x.holdFor = d.addr || ''; x.tok = ''; phPut(x); } else phNoPlace(x); }
+  // 0.89.1 (no. 283, Task S0#1): a work-order photo held for 'the next place' goes ONLY to a place with the scanned address (street number +
+  // street + unit: placeMatch's 'On file' test) or to the place opened from that scan's Find / New place buttons (woPickAt, 10 min); a
+  // resumed paused call or an unrelated place never takes it. Unclaimed: held 12 h, then the Day list (as before). A photo held by 0.89.0
+  // (no address kept) keeps the old rule.
+  let woPickAt = 0; const WO_PICK_MS = 600000;
+  const placeMatchSafe = (addr, pid) => { try { const m = placeMatch({ address: addr, unit: '', name: '', phones: [] }); return m.bucket === 'file' && hitId(m.hit) === pid; } catch (e) { return false; } };
+  const holdFits = (x, pid) => !x.holdFor || (!!woPickAt && Date.now() - woPickAt < WO_PICK_MS) || placeMatchSafe(x.holdFor, pid);
+  function phHolds() { let n = 0, used = false; const pid = callPid(); PH.forEach(x => { if (!x.hold) return;
       if (Date.now() - (x.at || 0) > 12 * 3600000) { phNoPlace(x); n++; return; }
-      if (x.hold === 'next' && pid && pid !== x.holdFrom) { phClaim(x); n++; } });
+      if (x.hold === 'next' && pid && pid !== x.holdFrom && holdFits(x, pid)) { if (x.holdFor && !(placeMatchSafe(x.holdFor, pid))) used = true; phClaim(x); n++; } });
+    if (used) woPickAt = 0;
     if (n) { try { phPaint(); markActive(); } catch (e) {} } return n; }
   function woRelease(keys, d) { keys.filter(Boolean).forEach(k => { woDec[k] = d; PH.filter(x => x.scanKey === k && x.hold === 'wo').forEach(x => phDecide(x, d)); }); try { phPaint(); markActive(); } catch (e) {} phPump(); }
-  function phPurge() { const t = phTok(); if (!t) return;   /* 0.82.1 (T2): no call restored yet = nothing is purged */ PH.filter(x => x.state === 'sent' && x.tok !== t).forEach(x => { phDel(x.id); if (phUrl[x.id]) { try { URL.revokeObjectURL(phUrl[x.id]); } catch (e) {} delete phUrl[x.id]; } }); PH = PH.filter(x => !(x.state === 'sent' && x.tok !== t)); }
+  function phPurge() { const t = phTok(); if (!t) return;   /* 0.82.1 (T2): no call restored yet = nothing is purged */ const gone = x => x.state === 'sent' && x.tok !== t && !(M('paused-calls').hasTok && M('paused-calls').hasTok(x.tok)) /* hook: paused-calls (0.89.1, Task S3#2): a paused call's photos stay */; PH.filter(gone).forEach(x => { phDel(x.id); if (phUrl[x.id]) { try { URL.revokeObjectURL(phUrl[x.id]); } catch (e) {} delete phUrl[x.id]; } }); PH = PH.filter(x => !gone(x)); }
   const phLabels = () => String(setOf('photo labels') || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 12);
   const phBlob = x => (x.buf && x.buf.byteLength ? new Blob([x.buf], { type: x.mime || 'image/jpeg' }) : x.blob && x.blob.size ? x.blob : null);
   const phLocal = x => !phBad[x.id] && !x.lost && !!(x.buf ? x.buf.byteLength : x.blob);
@@ -14609,6 +15027,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   async function phPump() { try { phHolds(); } catch (e) {} if (phBusy) return; phBusy = true;
     try { for (const x of PH.slice()) { if (x.hold) continue;   // 0.85.3 (#1): held until the place is known
         if (testMode || x.state === 'test' || x.state === 'failed' || !scriptUrl() || !signedIn() || phStop) continue;
+        if (x.state === 'waiting' && !x.np && x.tok !== phTok() && (!x.placeId || /^NU-/.test(x.placeId)) && M('paused-calls').hasTok && M('paused-calls').hasTok(x.tok)) continue;   // hook: paused-calls (a paused call's photo waits for its own place)
         if (x.state === 'waiting') { if (!x.np && x.tok === phTok() && (!x.placeId || /^NU-/.test(x.placeId))) {   /* 0.85.0: a day list photo (np) never waits for a place */ const pid = callPid(); if (!pid || /^NU-/.test(pid)) continue; x.placeId = pid;   /* 0.82.1 (T5): a new unit waits for its real Place Id */ const P0 = placeById(pid); if (P0) x.placeName = placeTitle(P0); x.test = isTestPid(pid) ? 'yes' : ''; }   /* a photo of an EARLIER call that never got a place goes into the 'no place' folder (never stuck on the phone) */
           if (/^NU-/.test(x.placeId)) continue;
           let d = null; try { d = await post({ op: 'photo', photoId: x.id, visitId: x.visitId, placeId: x.placeId, placeName: x.placeName, systemId: x.systemId, sysLabel: x.sysLabel, label: x.label, note: x.note, taken: x.taken, mime: 'image/jpeg', w: x.w, h: x.h, test: x.test, data: await phB64(phBlob(x) || new Blob([])) }, PH_WAIT); }
@@ -14741,7 +15160,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     { const xs = (call.__extras || []).map(x => '[' + x.at + ' ' + [x.kind, x.mode].filter(Boolean).join(' ') + ']\n' + x.text).join('\n\n'); if (xs) fixed['Scan extras'] = xs.length > 49000 ? cutOlder(xs, xs.length - 49000) : xs; }   // 0.74.0 (Danny 09:41): nothing the reader got is lost; never in the report
     { const pc = phMine().filter(x => x.visitId === rowVid(sys)).length; if (pc) fixed['Photos'] = String(pc); }   // 0.82.0: this system's photo count
     if (isTestPid(callPid())) fixed['Test'] = 'yes';   // 0.81.0 (no. 258): a call at a TEST place is a Test row (the later merge and exports skip it)
-    try { const rt = String(reportBody() || ''); if (rt.trim()) fixed['Report text'] = rt.length > 49000 ? rt.slice(0, 48980) + '\n… (cut)' : rt; } catch (e) {}   // 0.44.0 (R5): a blank report is never sent (a saved one stays), under the 50,000 cell limit   // 0.42.0 (C7f): the report text of this system, kept on Visits (test-door-11)
+    try { const rt = String(reportBodyOne() || '');   /* 0.86.0: each Visits row keeps its OWN system's text */ if (rt.trim()) fixed['Report text'] = rt.length > 49000 ? rt.slice(0, 48980) + '\n… (cut)' : rt; } catch (e) {}   // 0.44.0 (R5): a blank report is never sent (a saved one stays), under the 50,000 cell limit   // 0.42.0 (C7f): the report text of this system, kept on Visits (test-door-11)
     (FCTL || []).forEach(F => { if (!F.visitsCol || VISIT_FIXED.indexOf(F.visitsCol) >= 0) return; values.push({ id: F.id, col: F.visitsCol, v: valText(call[F.id]).trim(), num: F.kind === 'number' || F.kind === 'calculated' }); });   // 0.30.2: trimmed
     const spec = file.spec || {}, seen = {};   // ratings: one column each, from the file snapshot (never typed)
     Object.keys(spec).forEach(fid => { const cols = (spec[fid] && spec[fid].cols) || {}; Object.keys(cols).forEach(c => { if (seen[c]) return; seen[c] = 1;
@@ -15131,7 +15550,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         rs.push({ s, hasF: keys.some(k => items[k].some(p => p.proofField)), hide, keep: filled || focused });
       }));
       // 0.65.0 (plan B): with the Templates tab, a Section whose Field Lines are ALL hidden by the template hides its other Lines too (its title)
-      if (!multi && mode === 'template' && active && tabOn() && rs.some(x => x.hasF) && rs.every(x => !x.hasF || x.hide)) rs.forEach(x => { if (!x.hasF && !x.keep && !callView.revealed[x.s.proofLine]) plan.set(x.s, { hide: true, blank: new Set() }); });
+      if (!M('template-sections').keepTitles /* hook: template-sections (0.89.0: the title stays, folded, with a note) */ && !multi && mode === 'template' && active && tabOn() && rs.some(x => x.hasF) && rs.every(x => !x.hasF || x.hide)) rs.forEach(x => { if (!x.hasF && !x.keep && !callView.revealed[x.s.proofLine]) plan.set(x.s, { hide: true, blank: new Set() }); });
     });
     return plan;
   }
@@ -15288,7 +15707,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   document.addEventListener('scroll', () => { const pad = document.getElementById('proof-kbpad'); if (!pad || !pad.dataset.wk || wheel || isTyping()) return; const vb = window.visualViewport ? visualViewport.offsetTop + visualViewport.height : innerHeight;
     if (pad.getBoundingClientRect().top >= vb + 1) kbPad(0); }, true);
   // 0.12.2 (R6): the wheel closes on any screen change, a redraw, Adjust / Advanced and a tap outside it
-  { const sv = setView; setView = function () { closeWheel(); setTimeout(() => { try { phHolds(); } catch (e) {} }, 0); closeAsk(); closePick(); try { flowClose(); addsysFor = null; } catch (e) {} /* 0.33.1 (R7) */ tapGuardUntil = Date.now() + TAP_GUARD_MS; return sv.apply(this, arguments); }; }   // 0.14.1: C1B-43, C1B-52
+  { const sv = setView; setView = function () { mEmit('view', arguments[0]); /* hook: modules (0.89.1) */ closeWheel(); setTimeout(() => { try { phHolds(); } catch (e) {} }, 0); closeAsk(); closePick(); try { flowClose(); addsysFor = null; } catch (e) {} /* 0.33.1 (R7) */ tapGuardUntil = Date.now() + TAP_GUARD_MS; return sv.apply(this, arguments); }; }   // 0.14.1: C1B-43, C1B-52
   document.addEventListener('pointerdown', e => { if (wheel && !wheel.el.contains(e.target) && pOut('number wheel')) closeWheel(); }, true);
   function openWheel(box) {
     const p = boxCell(box); if (!p || !p.proofWheel) return;
@@ -15298,6 +15717,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const label = (p.proofLabel || (p.proofField && p.proofField.name) || '') + (p.proofField && p.proofField.unit ? ' (' + p.proofField.unit + ')' : '');
     el.innerHTML = '<div class="pw-top"><button type="button" data-pw="cancel">Cancel</button><span class="pw-title">' + esc(label) + '</span><button type="button" data-pw="done" class="pw-done">Done</button></div>' +
       '<div class="pw-list">' + W.items.map((x, i) => '<button type="button" class="pw-item" data-i="' + i + '">' + esc(x) + '</button>').join('') + '</div><div class="pw-mark"></div>';
+    try { const lt = M('last-hints').wheelLine ? M('last-hints').wheelLine(p.proofField) : ''; if (lt) el.querySelector('.pw-top').insertAdjacentHTML('afterend', '<div class="pw-last">' + esc(lt) + '</div>'); } catch (e) {}   // hook: last-hints
     document.body.appendChild(el); document.body.classList.add('proof-wheel-open');
     wheel = { el, box, p };
     const list = el.querySelector('.pw-list'), H = 52;   // 0.85.1 (item 5): bigger rows (the CSS .pw-item height)
@@ -15414,6 +15834,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       // 0.20.0: the store has started (IndexedDB or localStorage only): read what was kept, then draw
       try { DEVICE = deviceName(); call = lsGet(K.call, {}) || {}; endpoint = lsGet(K.endpoint, '') || ''; setTimeout(() => { try { phLoad(); } catch (e) {} }, 0); callView = Object.assign(VIEW_DEFAULT(), lsGet(K_VIEW, {}) || {});
         if (!/^(all|template|values)$/.test(callView.view)) callView.view = 'template'; if (!callView.revealed || typeof callView.revealed !== 'object') callView.revealed = {}; } catch (e) {}
+      try { startModules(); mEmit('ready'); } catch (e) { console.error('modules', e); }   // hook: modules (0.89.1, Task S3#1: after the phone store has loaded, so a module reads what IndexedDB holds)
       try { testMode = lsGet(K_TEST, false) === true; setTimeout(paintTest, 0); } catch (e) {}
       try { if (DOOR_PENDING) setTimeout(() => { const n = DOOR_PENDING; if (!n) return; DOOR_PENDING = '';   // 0.79.0 (Task no. 249 P4): asked once; a tap outside = Keep
         ask(T('door.ask', { n: doorTail(n), o: doorTail(DOOR_LINK) }), [[T('door.use'), () => { doorSeenQ(n); setDoor(n); }],   /* 0.80.0 (Q1): signs out first */

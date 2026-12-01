@@ -1127,3 +1127,81 @@
   before, copied) before it writes Visits cells.
 - Tests r128 (14, iPhone 390 x 664, touch; fail-first on 0.85.2: 12 of 14 failed, D1 and F2 already held there and stay as guards;
   H1 failed on 0.85.2 partly because its photo list had no 'test' field) and door33 (6, all failed on door-32).
+
+## 0.86.0 (parity stage 1, Prompts no. 275; unpublished): modules + the multi-system Report
+- Modules (Prompts no. 274, Danny 09:18): new code in proof-containers/modules/NN-name.js, each starting with a CONTRACT comment (does /
+  reads / exposes / never). PROOF_MODULES.define(name, core => api); make.py puts the registry + modules (sorted) in a script before
+  proof.js; startModules() (boot, before the first draw) builds the frozen core and starts them; M(name) gets a module's api ({} when
+  missing, so a hook falls back to the old path). The core lists every door by name; a module never reaches proof.js insides nor another
+  module's.
+- report-systems: reportHtml / reportBody / repPending ask the module first (null = do as before). sections() walks core.sysIds() (the
+  open system and every stored one, in s.order) with core.withSystem (swapTo there and back, pure), so each system's report choices,
+  values, ± and findings are its own. The open system's rows keep today's buttons; another system's lines are plain with an 'Open' button
+  by its heading (switchSystem). Scope in call.__repScope ('this' or absent = all). visitBody keeps reportBodyOne (its own system).
+
+## 0.87.0 (parity stage 2, Prompts no. 276; unpublished): last-visit hints (modules/20-last-hints.js)
+- visits(): the phone's History copy (core.histRows), rows of THIS place (callPid) and THIS system (System Id, blank = A), never this
+  call's own Visit Id(s), newest first (Date + Time); memo 3 s. The first row with a value in the field's Visits column (else its Name)
+  wins. Fields: number / calculated / with a comment list; never Places / Equipment saves nor Job details / Contact / Equipment / New
+  customer sections. No copy for the place = one quiet core.histQuiet(pid) (the 'history' op, signed in) then paint again.
+- paint() after every paintSpec: span.proof-last in the box's label cell (else the cell), absolute bottom right; tap = the date
+  (window-capture click / pointerdown, so the label's include / pin never fires). Wheel: div.pw-last under the top bar. '...' menu:
+  'Last visit' + value (date). Hooks: paintSpec end, openFMenu, openWheel.
+
+## 0.88.0 (parity stage 3, Prompts no. 277; unpublished): pause / resume (modules/30-paused-calls.js)
+- Paused entries in lsSet('proof-containers.paused.v1'): { id, at, title, type, systems, tok, snap: { call, view } } (the whole call:
+  __sys bags, __file, __visit, __tol ... and the call view). pause(): core.saveCall('pause') then park then core.clearCall() (today's
+  New reset without its 'tap again'). resume(id): the open call is parked first when it has entries (the main app), then core.loadCall.
+- new-call is wrapped by the module (outermost): no entries or open lines (core.openCount) -> as before; else today's first tap runs
+  (save, 'Tap New again') and the question Pause / Finish comes with it; New again while it is up = Finish (old two-tap tests keep
+  passing). Finish = core.armNew + the previous action. MAX_PAUSED 5.
+- Photos: phPump skips a waiting photo of a paused token with no real place (hasTok), so it neither takes the open call's place nor goes
+  to 'no place'; phMine already lists only the open token.
+- Close / reopen (main app 33c / 34k: closeVisit, reviseVisit, myCalls with a hold id, door v37 / v42): needs new door ops = hard stop;
+  plan in Prompts no. 277.
+
+## 0.89.0 (parity stage 4, Prompts no. 278; unpublished): hidden Sections, Values note, PMI notes
+modules/40-template-sections.js (main app 37j + 37h ttAutoOn, 34c):
+- state(ri): '' unless Template view, a template, the Templates tab, one Column and every Field of the Section hidden by the template
+  (fieldShown false); 'closed' when no Line is revealed and no Field has a real value (not an untouched default); else 'open'.
+- proof.js plan B (0.65.0) no longer hides the title when the module is there (keepTitles). Closed: the title's arrow is turned (CSS
+  .proof-ts-fold) and paintFolds writes foldText(ri) ('Hidden in {t} · tap to open', Labels ts.closed) where 'N of M filled' was;
+  open: ts.open 'Not in {t} · fill to add to report'. The tap (document capture click on the title Line) = revealSection(ri) +
+  openFold(ri) (callView.revealed, kept per call; a new call clears it).
+- autoOn(): in an open Section's revealed Lines, a Field with an OWN value (typed / picked: not an untouched default, not the file's
+  value), not ticked or unticked by hand (callView.included has no entry) and In report not 'no' gets included. Runs at the top of
+  reportItems and in beforeFolds (every paintFolds: typing, wheel, picks, redraws), then paintInc.
+- Values note: div.proof-values-note, a direct child of the frame just before the first visible non-frozen band, position sticky, top =
+  the bottom of the frozen bands (their 'top' + height). Only live mode, Values view, Entry page (ts.values).
+modules/45-pmi-notes.js (main app 37k + 37e):
+- on(): the call has a template and it HIDES f:recap (PMI). Notes = the lines of f:recap (one note per line, the Visits 'Recap'
+  column; no new column). items(list) (end of reportItems): the f:recap item is dropped and each note not in call.__notesOff becomes
+  { id 'note:i', note, noteLine: BUL + ' ' + text, pending false } at the END. lineOf uses noteLine; reportHtmlOne gives a note row
+  data-note and only its X (no arrows). The module's capture click on that X adds the note's text to call.__notesOff (core.setMeta).
+- The button: span.proof-mod-chip.proof-pn-chip (a span: the page's press flash would move a button) on the title Line of the Section
+  holding f:recap (core.rowOfField), right of centre, left of the gear; paintFolds moves 'N of M filled' left of it. '+ Note' / 'Notes N'.
+- The Notes box #proof-pnotes: one input per note (16 px), × deletes, '+ Add a note' / Enter adds one, Done closes (only Done; a tap
+  outside does nothing). Every input writes f:recap at once (core.setVal; the normal save sends it).
+- f:recap's Scope is 'visit', so on a 2-system call each system has its own notes, at the bottom of that system's lines.
+
+## 0.89.1 (parity fix round, Prompts no. 283; unpublished)
+- Module EVENTS (proof.js MEV / mEmit; core.on): 'ready' after startModules (now inside the boot's Promise.all(STORE_READY, TAB_READY)
+  then, after the call / view are read), 'call' (freshCall, loadSiteNow, core.clearCall / loadCall), 'view' (the setView wrapper).
+  core.action(name, fn) / core.wrapAction(name, wrap) are the only ways a module adds or wraps an EngineAction.
+- closeAllBoxes(): blur + closeWheel / closeFMenu / closePick / closeAsk / closeCap / closeFilter / closeScan (hides; scanS kept) /
+  closePhotos; core.closeBoxes = it; clearCall / loadCall run it first.
+- phPurge: gone(x) = sent, another token, NOT a paused call's token (M('paused-calls').hasTok); the same test for the memory list.
+- Held work order: phDecide keeps x.holdFor (the scan's woQuery address); phHolds claims a 'next' hold only when holdFits: no holdFor
+  (0.89.0 photos), or woPickAt (set by woGoFind / woNewPlace, 10 min, cleared once used, by loadCall and clearCall), or
+  placeMatch(holdFor) is 'file' with the open place's id.
+- rangeIn(v) = { lo, hi } for 'A-B' / 'A – B' / 'A to B'; hintOf, rangeOf and targetLine use it (target text 'lo-hi unit', tol '').
+- report-systems: core.sysIds keeps another system only when sysHasEntries (the save's own test); getMeta('repOff') = unticked systems.
+- pmi-notes: getMeta('notesOff') = { systemId: [text] } (a 0.89.0 array = system A); place() sets bottom from visualViewport.
+
+## 0.89.2 (parity fix round 2, Prompts no. 285; unpublished)
+- MEV gets 'system': mEmit('system', id) in switchSystem BEFORE swapTo (then closeAllBoxes unless quiet). pmi-notes closes on it and
+  keeps el.dataset.sys (the system the box was opened on); write() does nothing when the open system differs.
+- core.action(name, fn) also sets ACTIONS[name] = 1 (bundleRows allows a sheet button with that Content).
+- paused-calls: closeList on 'view', 'call', 'system'.
+- core.sysIds: the systems with something TYPED (bagTouched; the open one through sysBag); none typed = [open system]. report-systems
+  multi() = more than one, or one that is not the open system.
