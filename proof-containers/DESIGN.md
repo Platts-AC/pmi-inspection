@@ -1091,3 +1091,16 @@
   the numbers rolls them, snap on release); the page under an open wheel never scrolls (touchmove outside the list is blocked);
   visualViewport changes under 60 px are ignored (no wheel bounce).
 - Test r126 (9, iPhone 390 x 664, touch). Fail-first on 0.85.0: 7 of 9 failed (J2 and C2 already held there; kept as guards).
+
+## 0.85.2 (Prompts no. 271): the number wheel on the iPhone (no door change)
+- Danny's screen recording (0.85.1, Home Screen app): swiping the wheel dragged the WHOLE app down (black gap, snap back). html / body
+  already had overscroll-behavior none and the list 'contain', so iOS let the list's own native bounce reach the app. Now iOS scrolls
+  nothing in or under the open wheel: #proof-wheel and .pw-list touch-action none + overscroll-behavior none (no scroll-snap); the page
+  scroller overscroll none while open; every touchmove anywhere is cancelled while the wheel is open (document, passive: false).
+- Our code rolls the numbers (wheelT / wheelFling / wheelSnap): the finger moves them 1:1 anywhere on the wheel; a flick (> 0.25 px/ms,
+  lifted within 80 ms) keeps rolling and slows (0.994 per ms), then snaps to a row (160 ms); the ends stop hard. A tap still picks a
+  number; the end of a swipe (moved > 8 px, 400 ms) does not. A mouse wheel / trackpad still scrolls natively and settles on a row.
+- The ~100 px shift when the wheel opens is the 0.12.2 lift (the box the wheel would cover moves just above it). Kept (Q1 = A), now ONE
+  move (the second pass at 120 ms is gone); on close the lift's spacer shrinks only to what keeps the page still (padKeep: no shift).
+- Test r127 (8, iPhone 390 x 664, touch). Fail-first on 0.85.1: 6 of 8 failed (K6a / K6b already held in the test browser; guards).
+  The rubber-band itself can only be proven on Danny's iPhone.

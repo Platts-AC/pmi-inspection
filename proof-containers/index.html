@@ -922,13 +922,14 @@ body.light-theme .proof-report-body .proof-rp-row.pending{background:#fffbeb}
 #proof-ask{position:fixed;left:8px;right:8px;bottom:12px;z-index:85;background:#0b1626;border:1px solid #f59e0b;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.6);padding:12px;font:15px system-ui,sans-serif;color:#e2e8f0}
 #proof-ask .pa-btns{display:flex;gap:8px;margin-top:10px}
 #proof-ask .pa-btns button{flex:1;min-height:44px;border-radius:8px;border:1px solid #2b4f7e;background:#0f213a;color:#e2e8f0;font:600 15px system-ui,sans-serif}
-#proof-wheel{position:fixed;left:0;right:0;z-index:80;background:#0b1626;border-top:1px solid #2b4f7e;box-shadow:0 -8px 24px rgba(0,0,0,.5);font:15px system-ui,sans-serif;color:#e2e8f0}
+#proof-wheel{position:fixed;left:0;right:0;z-index:80;touch-action:none;overscroll-behavior:none;background:#0b1626;border-top:1px solid #2b4f7e;box-shadow:0 -8px 24px rgba(0,0,0,.5);font:15px system-ui,sans-serif;color:#e2e8f0}
 #proof-wheel .pw-top{display:flex;align-items:center;gap:8px;padding:6px 8px;border-bottom:1px solid #1e3a5f}
 #proof-wheel .pw-top button{min-width:72px;min-height:40px;border-radius:8px;border:1px solid #2b4f7e;background:#0f213a;color:#e2e8f0;font:600 14px system-ui,sans-serif}
 #proof-wheel .pw-top .pw-done{border-color:#22d3ee;color:#22d3ee}
 #proof-wheel .pw-title{flex:1;text-align:center;color:#94a3b8;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#proof-wheel .pw-list{height:260px;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:104px 0;box-sizing:border-box;touch-action:pan-y}
-#proof-wheel .pw-item{display:block;width:100%;height:52px;scroll-snap-align:center;border:0;background:transparent;color:#e2e8f0;font:600 26px system-ui,sans-serif}
+#proof-wheel .pw-list{height:260px;overflow-y:auto;overscroll-behavior:none;padding:104px 0;box-sizing:border-box;touch-action:none;scrollbar-width:none}#proof-wheel .pw-list::-webkit-scrollbar{display:none}
+body.proof-wheel-open #viewport-outer-scroller{overscroll-behavior:none}   /* 0.85.2 (no. 271): iOS never scrolls or bounces anything under / in the open wheel; our own code rolls the numbers */
+#proof-wheel .pw-item{display:block;width:100%;height:52px;border:0;background:transparent;color:#e2e8f0;font:600 26px system-ui,sans-serif}
 #proof-wheel .pw-mark{position:absolute;left:8px;right:8px;bottom:104px;height:52px;border-top:1px solid #22d3ee;border-bottom:1px solid #22d3ee;pointer-events:none}
 #viewport-canvas-frame .proof-face:focus-within{outline:2px solid #22d3ee;border-color:#22d3ee}
 #viewport-canvas-frame .proof-box{width:100%;min-width:0;box-sizing:border-box;border:0;outline:none;background:transparent;color:#e2e8f0;padding:7px 0;-webkit-user-select:text;user-select:text}
@@ -4241,7 +4242,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.85.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.85.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4251,7 +4252,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.85.1', stamp: '2026-12-01 07:23:17', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.85.2', stamp: '2026-12-01 07:52:39', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8928,7 +8929,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.85.1';
+  const PROOF_VERSION = '0.85.2';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -15256,7 +15257,10 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (t) { if (!n) { n = document.createElement('span'); n.className = 'proof-limit'; face.appendChild(n); } n.textContent = t; } else if (n) n.remove();
   }
   let wheel = null;
-  function closeWheel() { if (wheel) { const padded = wheel.padded; wheel.el.remove(); wheel = null; document.body.classList.remove('proof-wheel-open'); if (padded && !isTyping()) kbPad(0); } }
+  function closeWheel() { if (wheel) { const padded = wheel.padded; wheelStop(); wheel.el.remove(); wheel = null; document.body.classList.remove('proof-wheel-open'); if (padded && !isTyping()) padKeep(); } }
+  // 0.85.2 (no. 271, 03B: no second shift on close): the lift's spacer shrinks only to what keeps the page exactly where it is
+  function padKeep() { const pad = document.getElementById('proof-kbpad'); if (!pad) return; const ph = parseFloat(pad.style.height) || 0, e2 = scroller() || document.scrollingElement || document.documentElement;
+    const need = Math.ceil(e2.scrollTop - (e2.scrollHeight - ph - e2.clientHeight)); kbPad(need > 0 ? Math.min(ph, need) : 0); }
   // 0.12.2 (R6): the wheel closes on any screen change, a redraw, Adjust / Advanced and a tap outside it
   { const sv = setView; setView = function () { closeWheel(); closeAsk(); closePick(); try { flowClose(); addsysFor = null; } catch (e) {} /* 0.33.1 (R7) */ tapGuardUntil = Date.now() + TAP_GUARD_MS; return sv.apply(this, arguments); }; }   // 0.14.1: C1B-43, C1B-52
   document.addEventListener('pointerdown', e => { if (wheel && !wheel.el.contains(e.target) && pOut('number wheel')) closeWheel(); }, true);
@@ -15280,10 +15284,12 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       const dy = r.bottom - (top - VIEW_GAP), sc = scroller(), e2 = sc || document.scrollingElement || document.documentElement, room = e2.scrollHeight - e2.clientHeight - e2.scrollTop;
       if (dy > room) { const pad = document.getElementById('proof-kbpad'); kbPad((pad ? parseFloat(pad.style.height) || 0 : 0) + dy - room + 1); wheel.padded = true; }
       if (sc) sc.scrollTop += dy; else window.scrollBy(0, dy); };
-    requestAnimationFrame(lift); setTimeout(lift, 120);
+    requestAnimationFrame(lift);   // 0.85.2 (no. 271): ONE move (the second pass at 120 ms could add a second shift)
     el.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return; e.stopPropagation();
+      if (b.dataset.i != null && wheelDragAt && Date.now() - wheelDragAt < 400) return;   // 0.85.2: the end of a swipe is not a tap on a number
       if (b.dataset.pw === 'cancel') return closeWheel();
+      wheelStop();
       const i = b.dataset.pw === 'done' ? Math.round(list.scrollTop / H) : Number(b.dataset.i);
       pickWheel(W.items[Math.max(0, Math.min(W.items.length - 1, i))]);
     });
@@ -15296,12 +15302,34 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   }
   let wheelVH = 0;
   if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (!wheel || !wheel.place) return; const h = visualViewport.height; if (wheelVH && Math.abs(h - wheelVH) < 60) return; wheelVH = h; wheel.place(); });   // 0.85.1 (item 5): Safari's bars do not move the wheel
-  // 0.85.1 (item 5): the whole open wheel is the swipe area (a swipe beside the numbers rolls them) and the page under it never scrolls
-  let wheelTY = null;
-  document.addEventListener('touchstart', e => { const w = document.getElementById('proof-wheel'); if (!w || !w.contains(e.target) || e.touches.length !== 1) { wheelTY = null; return; } wheelTY = e.touches[0].clientY; }, { passive: true });
-  document.addEventListener('touchmove', e => { const w = document.getElementById('proof-wheel'); if (!w) return; if (!w.contains(e.target)) { e.preventDefault(); return; }
-    const l = w.querySelector('.pw-list'); if (l && !l.contains(e.target) && wheelTY != null && e.touches.length === 1) { e.preventDefault(); const y = e.touches[0].clientY; l.scrollTop += wheelTY - y; wheelTY = y; } }, { passive: false });
-  document.addEventListener('touchend', e => { const w = document.getElementById('proof-wheel'), l = w && w.querySelector('.pw-list'); if (!l || wheelTY == null) return; wheelTY = null; const H = l.firstElementChild ? l.firstElementChild.offsetHeight || 44 : 44; l.scrollTo({ top: Math.round(l.scrollTop / H) * H, behavior: 'smooth' }); }, { passive: true });
+  // 0.85.2 (no. 271, Danny's screen recording): iOS let the list's own bounce drag the WHOLE app (black gap above it). Now iOS scrolls nothing
+  // in or under the open wheel (CSS touch-action: none; every touchmove cancelled while it is open) and this code rolls the numbers:
+  // the finger moves them 1:1 anywhere on the wheel, a flick keeps rolling and slows down, then it snaps to a row; the ends stop hard.
+  let wheelT = null, wheelAnim = 0, wheelDragAt = 0;
+  const wheelList = () => { const w = document.getElementById('proof-wheel'); return w && w.querySelector('.pw-list'); };
+  const wheelRow = l => (l.firstElementChild && l.firstElementChild.offsetHeight) || 52;
+  function wheelStop() { if (wheelAnim) cancelAnimationFrame(wheelAnim); wheelAnim = 0; }
+  function wheelSnap(l) { wheelStop(); const H = wheelRow(l), max = l.scrollHeight - l.clientHeight, to = Math.max(0, Math.min(max, Math.round(l.scrollTop / H) * H)), from = l.scrollTop, t0 = performance.now();
+    if (Math.abs(to - from) < 0.5) { l.scrollTop = to; return; }
+    const step = t => { const k = Math.min(1, (t - t0) / 160), e = 1 - Math.pow(1 - k, 3); l.scrollTop = from + (to - from) * e; wheelAnim = k < 1 ? requestAnimationFrame(step) : 0; }; wheelAnim = requestAnimationFrame(step); }
+  function wheelFling(l, v) {   // v px per ms, + = the list scrolls down (higher rows)
+    wheelStop(); let last = performance.now();
+    const step = t => { const dt = Math.min(40, t - last); last = t; v *= Math.pow(0.994, dt); const before = l.scrollTop; l.scrollTop = before + v * dt;
+      if (Math.abs(v) < 0.04 || l.scrollTop === before) { wheelAnim = 0; wheelSnap(l); return; } wheelAnim = requestAnimationFrame(step); };
+    wheelAnim = requestAnimationFrame(step); }
+  window.__proofWheelTouch = { stop: () => wheelStop() };
+  document.addEventListener('touchstart', e => { const w = document.getElementById('proof-wheel'); if (!w || !w.contains(e.target) || e.touches.length !== 1) { wheelT = null; return; }
+    wheelStop(); const y = e.touches[0].clientY; wheelT = { y, y0: y, s: [{ y, t: performance.now() }] }; }, { passive: true, capture: true });
+  document.addEventListener('touchmove', e => { const w = document.getElementById('proof-wheel'); if (!w) return; if (e.cancelable) e.preventDefault();   // nothing scrolls or bounces while the wheel is open
+    const l = w.querySelector('.pw-list'); if (!l || !wheelT || e.touches.length !== 1) return; const y = e.touches[0].clientY, now = performance.now();
+    l.scrollTop += wheelT.y - y; wheelT.y = y; wheelT.s.push({ y, t: now }); while (wheelT.s.length > 2 && now - wheelT.s[0].t > 100) wheelT.s.shift();
+    if (Math.abs(y - wheelT.y0) > 8) wheelDragAt = Date.now(); }, { passive: false, capture: true });
+  document.addEventListener('touchend', e => { const l = wheelList(), T = wheelT; wheelT = null; if (!l || !T) return; if (Math.abs(T.y - T.y0) <= 8) return;   // a tap: the click picks the number
+    wheelDragAt = Date.now(); const a = T.s[0], b = T.s[T.s.length - 1], dt = b.t - a.t; let v = dt > 0 ? (a.y - b.y) / dt : 0; v = Math.max(-4, Math.min(4, v));
+    if (Math.abs(v) > 0.25 && performance.now() - b.t < 80) wheelFling(l, v); else wheelSnap(l); }, { passive: true, capture: true });
+  document.addEventListener('touchcancel', () => { const l = wheelList(); wheelT = null; if (l) wheelSnap(l); }, { passive: true, capture: true });
+  // a mouse wheel / trackpad (desktop) still scrolls the list natively; it settles on a row when it stops
+  document.addEventListener('scroll', e => { const l = e.target; if (!l || !l.classList || !l.classList.contains('pw-list') || wheelT || wheelAnim) return; clearTimeout(l.__snapT); l.__snapT = setTimeout(() => { if (!wheelT && !wheelAnim && l.isConnected) wheelSnap(l); }, 160); }, true);
   // a box in wheel mode opens the wheel instead of the keyboard; 'both' has a small switch that is remembered on this phone
   document.addEventListener('click', e => {
     const sw = e.target && e.target.closest && e.target.closest('.proof-mode');
