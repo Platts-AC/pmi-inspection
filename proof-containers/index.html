@@ -4242,7 +4242,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.89.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.90.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4252,7 +4252,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.89.2', stamp: '2026-12-01 17:05:53', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.90.0', stamp: '2026-12-01 18:44:21', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8947,61 +8947,162 @@ PROOF_MODULES.define('report-systems', core => {
   return { html, text, pending, sections };
 });
 
-// ---- module file: modules/20-last-hints.js
+// ---- module file: modules/20-previous-visits.js
 // =====================================================================================================================================
-// MODULE last-hints (parity stage 2, proof 0.87.0, Prompts no. 276; main app app/src/bridge/34e-last-hint.js). Q1 = C (03B 09:36).
+// MODULE previous-visits (proof 0.90.0, Prompts no. 286; replaces modules/20-last-hints.js of parity stage 2 / 0.87.0-0.89.2).
 // CONTRACT
-//  Does:    shows what was recorded at the LAST earlier visit of the same place AND system: a grey 'last: 118' by the box (readings and
-//           inspection comments; never job details / contact / equipment boxes), 'Last: 75 (Nov 15)' at the top of the number wheel, and
-//           'Last visit 118 (Nov 15)' in the box's '...' menu (a box with one) and when the grey hint is tapped. The newest earlier visit that has a value for that field wins. Settings
-//           'Last visit hints' on (default) / off (a page default: no sheet row needed). When the phone has no copy of the place's
-//           History yet it asks the door ONCE per place (the History page's read-only 'history' op, signed in only) and paints again.
-//  Reads:   core.histRows (the phone's History copy), core.placeId / curSys / ownVisitId, core.fieldOfBox / isComment, core.setOf.
-//  Exposes: paint() (after every paintSpec), wheelLine(F) -> text, menuHtml(F) -> html, lastOf(F) -> { v, date } | null.
-//           0.89.1: a failed History read is tried again after 60 s; only EARLIER visits count for 'nothing on the phone yet' (the call's
-//           own rows saved today do not stop the read); a box with no label cell gets no grey hint.
+//  Does:    shows what was recorded at EARLIER visits of the same place AND the OPEN system:
+//           - BANNER above the first section of Entry: 'Previous visits: N' + [Compare]; 'Show' [Off] [1] [2] [3] (per call, kept in the
+//             call: getMeta('pvShow'); default = Settings 'Previous visits shown', 1). N = 0: no banner.
+//           - RIBBON under each Line with past values: its own full-width strip(s) UNDER the line, 'Nov 15: 120 psig' (value + unit as
+//             the report writes them; a Line with 2 boxes: both values), newest on top, as many visits as Show says; an arrow stacks up
+//             to 3 for that Line and folds it back (getMeta('pvOpen')); a Compare icon opens the Compare screen. The band grows by the
+//             strips, so nothing below is covered. A tap on the ribbon text says the full value and date; it NEVER ticks the line.
+//           - 'Last: 75 (Nov 15)' at the top of the number wheel and 'Last visit 118 (Nov 15)' in a box's '...' menu (as before).
+//           Fields 'Last visit' = ribbon / off (blank: ribbon for readings and inspection comments, off for job details / contact /
+//           equipment / new customer). Settings 'Last visit hints' off = none of it. The 0.87.0 grey 'last:' hint in the label is GONE.
+//  Visits:  the phone's History copy (core.histRows), rows of this place and the open system, minus this call's own rows, one per
+//           visit, newest first. No copy for the place = ONE quiet History read when signed in (retried after 60 s if it fails).
+//  Reads:   core.histRows / histQuiet / placeId / curSys / ownVisitId, core.rows / fieldOfBox / isComment / unitText / live / page,
+//           core.getMeta / setMeta / setOf / T / esc / say, core.use('compare-visits') (its open()).
+//  Exposes: paint() (from applyVis and paintSpec), wheelLine(F), menuHtml(F), lastOf(F), visits() -> rows newest first,
+//           valOf(row, F) -> text, fmt(F, v) -> 'v unit', short(date), fits(F) (ribbon or not), date(row).
+//  Shared:  .proof-mod-top = the SHARED slot for a module block above the first section (template-sections' Values note goes first).
 //  Never:   fills, changes or saves a value; never shows another system's or another place's values, nor this call's own rows; no error
-//           or message when there is nothing (no history = no hint).
+//           or message when there is nothing.
 // =====================================================================================================================================
-PROOF_MODULES.define('last-hints', core => {
-  core.addSettings({ 'last visit hints': 'on' }, { 'last visit hints': ['on', 'off'] });
-  core.addLabels({ 'lh.box': ['last: {v}', 'Entry: the grey hint by a box (the last visit)'], 'lh.wheel': ['Last: {v} ({d})', 'Number wheel: the line at its top'],
-    'lh.menu': ['Last visit', "The box's ... menu: the heading of the last visit's value"], 'lh.say': ['Last visit: {v} ({d})', 'The message when the grey last hint is tapped (its date)'] });
+PROOF_MODULES.define('previous-visits', core => {
+  core.addSettings({ 'last visit hints': 'on', 'previous visits shown': '1' }, { 'last visit hints': ['on', 'off'], 'previous visits shown': ['off', '1', '2', '3'] });
+  core.addLabels({ 'lh.wheel': ['Last: {v} ({d})', 'Number wheel: the line at its top'], 'lh.menu': ['Last visit', "The box's ... menu: the heading of the last visit's value"],
+    'pv.banner': ['Previous visits: {n}', 'Entry: the banner above the first section'], 'pv.show': ['Show', 'Entry banner: before Off 1 2 3'], 'pv.off': ['Off', 'Entry banner: no ribbons'],
+    'pv.compare': ['Compare', 'Entry banner: opens the Compare screen'], 'pv.rib': ['{d}: {v}', 'Entry: a ribbon under a line (date: value)'],
+    'pv.more': ['+{n}', 'Entry: the ribbon arrow (more visits)'], 'pv.say': ['{d}: {v}', 'The message when a ribbon is tapped'] });
+  const RH = 24;   // one ribbon strip (px)
   const st = document.createElement('style');
-  st.textContent = '#viewport-canvas-frame .proof-last{position:absolute;right:4px;bottom:1px;font:500 11px system-ui,sans-serif;color:#94a3b8;white-space:nowrap;max-width:60%;cursor:pointer;padding:2px 0 2px 6px;overflow:hidden;text-overflow:ellipsis;z-index:2}'
-    + 'body.light-theme #viewport-canvas-frame .proof-last{color:#475569}'   // light: readable on a light label (r76 contrast)
+  st.textContent = '#viewport-canvas-frame > .proof-pv-banner{flex:0 0 auto;margin:4px 6px;padding:6px 8px;border-radius:8px;border:1px solid #334155;background:#0b1626;color:#cbd5e1;font:600 13px/1.2 system-ui,sans-serif}'
+    + '.proof-pv-banner .pvb-r{display:flex;align-items:center;gap:6px}.proof-pv-banner .pvb-r + .pvb-r{margin-top:6px}.proof-pv-banner .pvb-n{flex:1 1 auto}'
+    + '.proof-pv-banner button{min-height:36px;min-width:44px;padding:0 10px;border-radius:8px;border:1px solid #2b4f7e;background:#07111f;color:#e2e8f0;font:600 13px system-ui,sans-serif}.proof-pv-banner button.on{border-color:#22d3ee;color:#22d3ee}'
+    + '#viewport-canvas-frame .proof-pv-rib{flex:0 0 auto;display:flex;flex-direction:column;box-sizing:border-box;padding:0 4px 0 10px}'
+    + '#viewport-canvas-frame .proof-pv-strip{display:flex;align-items:center;height:' + RH + 'px;gap:4px;font:italic 500 12px/1 system-ui,sans-serif;color:#94a3b8;border-left:2px solid #334155;padding-left:6px}'
+    + '#viewport-canvas-frame .proof-pv-txt{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}'
+    + '#viewport-canvas-frame .proof-pv-strip button{flex:0 0 auto;height:' + RH + 'px;min-width:34px;padding:0 6px;border:0;border-radius:6px;background:transparent;color:#67e8f9;font:600 12px system-ui,sans-serif}'
+    + 'body.light-theme #viewport-canvas-frame > .proof-pv-banner{background:#f8fafc;color:#334155;border-color:#cbd5e1}body.light-theme .proof-pv-banner button{background:#fff;color:#0f172a;border-color:#94a3b8}body.light-theme .proof-pv-banner button.on{color:#0e7490;border-color:#0e7490}'
+    + 'body.light-theme #viewport-canvas-frame .proof-pv-strip{color:#475569;border-left-color:#cbd5e1}body.light-theme #viewport-canvas-frame .proof-pv-strip button{color:#0e7490}'
     + '#proof-wheel .pw-last{padding:4px 12px 0;font:500 12px system-ui,sans-serif;color:#94a3b8;text-align:center}';
   document.head.appendChild(st);
   const on = () => String(core.setOf('last visit hints') || 'on').toLowerCase() !== 'off';
   const g = (r, c) => String(r && r[c] != null ? r[c] : '').trim();
   const NOT = /^(job details|contact|equipment|new customer)/i;
-  const fits = F => !!F && !!(F.visitsCol || F.name) && F.saveTab !== 'Places' && F.saveTab !== 'Equipment' && !NOT.test(String(F.section || '')) && (F.kind === 'number' || F.kind === 'calculated' || core.isComment(F));
+  const fits = F => { if (!F || !(F.visitsCol || F.name) || F.saveTab === 'Places' || F.saveTab === 'Equipment') return false; const lv = String(F.lastVisit || '');
+    if (lv === 'off' || lv === 'no') return false; if (lv === 'ribbon' || lv === 'yes' || lv === 'on') return true;
+    return !NOT.test(String(F.section || '')) && (F.kind === 'number' || F.kind === 'calculated' || core.isComment(F)); };
+  const ownRow = (r, own) => !!own && (g(r, 'Visit Id') === own || g(r, 'Visit Id').indexOf(own + '-') === 0);
   let memo = { key: '', at: 0, list: [] }; const asked = {}, RETRY_MS = 60000;   // asked[pid] = 'ok' (read) or the time of the last try
   function visits() { const pid = core.placeId(), sys = core.curSys() || 'A', own = core.ownVisitId(), key = pid + '|' + sys + '|' + own;
     if (!pid) return []; if (memo.key === key && Date.now() - memo.at < 3000) return memo.list;
-    const all = core.histRows(), list = all.filter(r => g(r, 'Place Id') === pid && (g(r, 'System Id') || 'A') === sys && !(own && (g(r, 'Visit Id') === own || g(r, 'Visit Id').indexOf(own + '-') === 0)))
-      .sort((a, b) => (g(b, 'Date') + ' ' + g(b, 'Time')).localeCompare(g(a, 'Date') + ' ' + g(a, 'Time')));
-    // 0.89.1 (Task S2#1): ask when the copy has no EARLIER visit of this place (this call's own rows do not count); a failed read may be tried again after 60 s
-    const earlier = all.some(r => g(r, 'Place Id') === pid && !(own && (g(r, 'Visit Id') === own || g(r, 'Visit Id').indexOf(own + '-') === 0)));
-    if (!earlier && !(asked[pid] && (asked[pid] === 'ok' || Date.now() - asked[pid] < RETRY_MS))) { asked[pid] = Date.now(); core.histQuiet(pid).then(ok => { asked[pid] = ok ? 'ok' : Date.now(); if (ok) { memo.key = ''; try { core.paintSpec(); } catch (e) {} } }); }
+    const all = core.histRows(), seen = {}, list = all.filter(r => g(r, 'Place Id') === pid && (g(r, 'System Id') || 'A') === sys && !ownRow(r, own))
+      .sort((a, b) => (g(b, 'Date') + ' ' + g(b, 'Time')).localeCompare(g(a, 'Date') + ' ' + g(a, 'Time'))).filter(r => { const k = g(r, 'Visit Id') || (g(r, 'Date') + g(r, 'Time')); if (seen[k]) return false; seen[k] = 1; return true; });
+    const earlier = all.some(r => g(r, 'Place Id') === pid && !ownRow(r, own));
+    if (!earlier && !(asked[pid] && (asked[pid] === 'ok' || Date.now() - asked[pid] < RETRY_MS))) { asked[pid] = Date.now(); core.histQuiet(pid).then(ok => { asked[pid] = ok ? 'ok' : Date.now(); if (ok) { memo.key = ''; try { core.applyVis(); } catch (e) {} } }); }
     memo = { key, at: Date.now(), list }; return list; }
   const short = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || '')); if (!m) return String(d || ''); const dt = new Date(+m[1], +m[2] - 1, +m[3]);
     return dt.toLocaleDateString('en-US', +m[1] === new Date().getFullYear() ? { month: 'short', day: 'numeric' } : { month: 'short', day: 'numeric', year: 'numeric' }); };
-  function lastOf(F) { if (!fits(F) || !on()) return null; const cols = [F.visitsCol, F.name].filter(Boolean);
-    for (const r of visits()) { const c = cols.find(k => g(r, k) !== ''); if (c) return { v: g(r, c), date: short(g(r, 'Date')) }; } return null; }
-  function paint() { const fr = document.getElementById('viewport-canvas-frame'); if (!fr) return; const keep = new Set();
-    if (on()) fr.querySelectorAll('.proof-box').forEach(bx => { const F = core.fieldOfBox(bx), L = F && lastOf(F); if (!L) return; const part = bx.closest('.grid-split-partition'); if (!part) return;
-      const host = document.querySelector('#viewport-canvas-frame [data-pid="' + part.dataset.pid + '.label"]'); if (!host) return;   // 0.89.1 (Task S2#2): no label cell = no grey hint (never over the target hint / tags); the wheel line and the menu stay
-      let el = host.querySelector(':scope > .proof-last');
-      if (!el) { el = document.createElement('span'); el.className = 'proof-last'; el.setAttribute('aria-label', 'last visit'); if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; host.appendChild(el); }
-      const t = core.T('lh.box', { v: L.v }); if (el.textContent !== t) el.textContent = t; el.title = L.date; el.dataset.lv = L.v; el.dataset.ld = L.date; keep.add(el); });
-    fr.querySelectorAll('.proof-last').forEach(el => { if (!keep.has(el)) el.remove(); }); }
-  // a tap on the grey hint says its date (it never includes the line nor opens the box: the label's own tap stays as it was)
-  window.addEventListener('click', e => { const h = e.target && e.target.closest && e.target.closest('#viewport-canvas-frame .proof-last'); if (!h) return; e.preventDefault(); e.stopImmediatePropagation();   /* window, capture: before the label's own tap */ core.say(core.T('lh.say', { v: h.dataset.lv || '', d: h.dataset.ld || '' }), 'info', 4000); }, true);
-  window.addEventListener('pointerdown', e => { if (e.target && e.target.closest && e.target.closest('#viewport-canvas-frame .proof-last')) e.stopImmediatePropagation(); }, true);   // a hold on the hint never pins the line
+  const date = r => short(g(r, 'Date'));
+  const valOf = (r, F) => { const c = [F.visitsCol, F.name].filter(Boolean).find(k => g(r, k) !== ''); return c ? g(r, c) : ''; };
+  const fmt = (F, v) => (v === '' ? '' : core.isComment(F) ? v : v + core.unitText(F.unit));
+  function lastOf(F) { if (!fits(F) || !on()) return null; for (const r of visits()) { const v = valOf(r, F); if (v) return { v, date: date(r) }; } return null; }
+  const showN = () => { const m = core.getMeta('pvShow'), v = m != null ? String(m) : String(core.setOf('previous visits shown') || '1').toLowerCase(); return v === 'off' || v === '0' ? 0 : Math.max(0, Math.min(3, parseInt(v, 10) || 1)); };
+  const openSet = () => { const o = core.getMeta('pvOpen'); return Array.isArray(o) ? o : []; };
+  const boxFields = s => (s.splits || []).filter(p => p.slot === 'box' && p.proofField && !/^draft/i.test(String(p.proofKey || ''))).map(p => p.proofField).filter(fits);
+  function unGrow(fr) { fr.querySelectorAll(':scope > .grid-row-band[data-pv-add]').forEach(b => { if (b.style.height === b.dataset.pvSet) b.style.height = (parseFloat(b.style.height) - Number(b.dataset.pvAdd || 0)) + 'px'; delete b.dataset.pvAdd; delete b.dataset.pvSet; }); }
+  function banner(fr, n) { let el = fr.querySelector(':scope > .proof-pv-banner'); if (!n) { if (el) el.remove(); return; }
+    const bands = Array.from(fr.querySelectorAll(':scope > .grid-row-band')), first = bands.find(b => b.style.display !== 'none' && !b.classList.contains('row-sticky') && b.getBoundingClientRect().height > 0); if (!first) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement('div'); el.className = 'proof-pv-banner proof-mod-top'; }
+    const sh = showN(), html = '<div class="pvb-r"><span class="pvb-n">' + core.esc(core.T('pv.banner', { n })) + '</span><button type="button" data-pva="cmp">' + core.esc(core.T('pv.compare')) + '</button></div>'
+      + '<div class="pvb-r"><span>' + core.esc(core.T('pv.show')) + '</span>' + [0, 1, 2, 3].map(k => '<button type="button" data-pvs="' + k + '"' + (sh === k ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + core.esc(k ? String(k) : core.T('pv.off')) + '</button>').join('') + '</div>';
+    if (el.innerHTML !== html) el.innerHTML = html; if (el.nextElementSibling !== first || el.parentNode !== fr) fr.insertBefore(el, first); }
+  // the ribbons are kept when nothing changed (a tap never loses its target to a repaint); only the band heights are redone each time
+  function paint() { const fr = document.getElementById('viewport-canvas-frame'); if (!fr) return; unGrow(fr);
+    const live = core.live() && on() && core.page() === 'entry', vs = live ? visits() : []; banner(fr, vs.length);
+    const show = vs.length ? showN() : 0, opened = openSet(), bands = fr.querySelectorAll(':scope > .grid-row-band'), cmp = !!(core.use('compare-visits') || {}).open, keep = new Set();
+    if (show) core.rows().forEach((row, ri) => { const band = bands[ri]; if (!band || band.style.display === 'none' || row.isCollapsed || row.isAutoHeight || row.isTray || (row.containers || []).length !== 1) return;
+      const cont = band.querySelector('.grid-container-cell'); if (!cont) return; const els = Array.from(cont.children).filter(x => x.classList.contains('grid-stack-row')); let add = 0;
+      (row.containers[0].stacks || []).forEach((s, si) => { const el = els[si]; if (!el || el.style.display === 'none') return; const Fs = boxFields(s); if (!Fs.length) return;
+        const hits = vs.map(r => ({ d: date(r), t: Fs.map(F => fmt(F, valOf(r, F))).filter(Boolean).join(' \u00b7 ') })).filter(x => x.t); if (!hits.length) return;
+        const key = s.proofLine || (ri + ':' + si), can = show < 3 && hits.length > show, isOpen = can && opened.indexOf(key) >= 0, k = Math.min(hits.length, isOpen ? 3 : show); if (!k) return;
+        const more = can ? (isOpen ? '\u25b4' : '\u25be ' + core.T('pv.more', { n: Math.min(3, hits.length) - show })) : '';
+        const html = hits.slice(0, k).map((h, i) => '<div class="proof-pv-strip"><span class="proof-pv-txt" data-pvd="' + core.esc(h.d) + '" data-pvv="' + core.esc(h.t) + '">' + core.esc(core.T('pv.rib', { d: h.d, v: h.t })) + '</span>'
+          + (i === 0 && more ? '<button type="button" class="proof-pv-arrow" aria-label="More visits">' + core.esc(more) + '</button>' : '') + (i === 0 && cmp ? '<button type="button" class="proof-pv-cmp" aria-label="Compare">\u2261</button>' : '') + '</div>').join('');
+        let rib = el.nextElementSibling; if (!(rib && rib.classList.contains('proof-pv-rib'))) { rib = document.createElement('div'); rib.className = 'proof-pv-rib'; el.after(rib); }
+        if (rib.dataset.pvLine !== key) rib.dataset.pvLine = key; if (rib.dataset.pvHtml !== html) { rib.innerHTML = html; rib.dataset.pvHtml = html; } keep.add(rib); add += k * RH; });
+      if (add) { const h0 = parseFloat(band.style.height) || band.getBoundingClientRect().height; band.style.height = (h0 + add) + 'px'; band.dataset.pvAdd = String(add); band.dataset.pvSet = band.style.height; } });
+    fr.querySelectorAll('.proof-pv-rib').forEach(r => { if (!keep.has(r)) r.remove(); }); }
+  // taps: the banner and the ribbons are the module's own (capture: before anything under them); a ribbon tap never ticks a line
+  const stop = e => { e.preventDefault(); e.stopPropagation(); };
+  document.addEventListener('click', e => { const t = e.target; if (!t || !t.closest) return; const mine = t.closest('#viewport-canvas-frame .proof-pv-rib, #viewport-canvas-frame .proof-pv-banner'); if (!mine) return; stop(e);
+    const s = t.closest('[data-pvs]'); if (s) { core.setMeta('pvShow', Number(s.dataset.pvs)); core.applyVis(); return; }
+    if (t.closest('[data-pva="cmp"], .proof-pv-cmp')) { const c = core.use('compare-visits'); if (c && c.open) c.open(); return; }
+    const a = t.closest('.proof-pv-arrow'); if (a) { const key = a.closest('.proof-pv-rib').dataset.pvLine, o = openSet().filter(x => x !== key); if (openSet().indexOf(key) < 0) o.push(key); core.setMeta('pvOpen', o.length ? o : null); core.applyVis(); return; }
+    const x = t.closest('.proof-pv-txt'); if (x) core.say(core.T('pv.say', { d: x.dataset.pvd || '', v: x.dataset.pvv || '' }), 'done', 4000); }, true);
+  document.addEventListener('pointerdown', e => { if (e.target && e.target.closest && e.target.closest('#viewport-canvas-frame .proof-pv-rib, #viewport-canvas-frame .proof-pv-banner')) e.stopPropagation(); }, true);   // a hold there never pins a line
   const wheelLine = F => { const L = lastOf(F); return L ? core.T('lh.wheel', { v: L.v, d: L.date }) : ''; };
   const menuHtml = F => { const L = lastOf(F); return L ? '<div class="pp-sub">' + core.esc(core.T('lh.menu')) + '</div><div class="pp-from">' + core.esc(L.v + ' (' + L.date + ')') + '</div>' : ''; };
-  return { paint, wheelLine, menuHtml, lastOf };
+  return { paint, wheelLine, menuHtml, lastOf, visits, valOf, fmt, short, fits, date };
+});
+
+// ---- module file: modules/22-compare-visits.js
+// =====================================================================================================================================
+// MODULE compare-visits (proof 0.90.0, Prompts no. 286): the COMPARE screen.
+// CONTRACT
+//  Does:    a full-screen view (above everything, the TEST MODE bar too, like the photo viewer) with a big X: every reading of the OPEN
+//           system, one ROW per reading (Fields in screen order; reading name + unit once, in a frozen first column), one COLUMN per
+//           visit: Today first, then every earlier visit on the phone, newest to oldest (swipe sideways when they do not fit). A row that
+//           is empty in every column is left out. Comment fields at the bottom, one line each; a tap on a cell shows its full text.
+//           Fields 'Compare' = yes / no; blank = yes for number fields and inspection comments, no for job details / contact /
+//           equipment / new customer.
+//  Reads:   core.use('previous-visits') (visits / valOf / date / short: its exposed functions only), core.layoutFields / val / isComment /
+//           unitText / T / esc.
+//  Exposes: open(), close(), isOpen().
+//  Events:  closes on core 'view', 'call' and 'system'.
+//  Never:   changes, fills or saves anything; never shows another system's or place's values.
+// =====================================================================================================================================
+PROOF_MODULES.define('compare-visits', core => {
+  core.addLabels({ 'cv.title': ['Compare visits', 'Compare screen: the title'], 'cv.today': ['Today', 'Compare screen: the first column'], 'cv.reading': ['Reading', 'Compare screen: the first column heading'],
+    'cv.none': ['Nothing to compare yet.', 'Compare screen: no reading has a value'], 'cv.close': ['Close', 'Compare screen: the X'] });
+  const st = document.createElement('style');
+  st.textContent = '#proof-compare{position:fixed;inset:0;z-index:2147483647;background:#020617;color:#e2e8f0;display:flex;flex-direction:column;font:14px system-ui,sans-serif}'
+    + '#proof-compare .cv-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 6px) 10px 6px;font-weight:700;font-size:16px;border-bottom:1px solid #1e293b}'
+    + '#proof-compare .cv-x{min-width:48px;min-height:48px;border-radius:24px;border:1px solid #64748b;background:rgba(15,23,42,.7);color:#fff;font-size:24px;line-height:1}'
+    + '#proof-compare .cv-wrap{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}'
+    + '#proof-compare table{border-collapse:separate;border-spacing:0;min-width:100%}#proof-compare th,#proof-compare td{padding:8px 10px;border-bottom:1px solid #1e293b;white-space:nowrap;text-align:right;vertical-align:top}'
+    + '#proof-compare thead th{position:sticky;top:0;z-index:2;background:#0f172a;font-size:12px;color:#94a3b8;font-weight:700}'
+    + '#proof-compare th.cv-name,#proof-compare td.cv-name{position:sticky;left:0;z-index:1;background:#0b1220;text-align:left;font-weight:600;max-width:150px;white-space:normal}#proof-compare thead th.cv-name{z-index:3}'
+    + '#proof-compare .cv-u{display:block;font-weight:500;font-size:11px;color:#94a3b8}#proof-compare td.cv-today{color:#67e8f9;font-weight:700}'
+    + '#proof-compare td.cv-cm{max-width:140px;overflow:hidden;text-overflow:ellipsis;text-align:left;cursor:pointer}#proof-compare td.cv-cm.full{white-space:normal;max-width:240px}'
+    + '#proof-compare .cv-none{padding:20px;color:#94a3b8}'
+    + 'body.light-theme #proof-compare{background:#fff;color:#0f172a}body.light-theme #proof-compare thead th{background:#f1f5f9;color:#475569}body.light-theme #proof-compare th.cv-name,body.light-theme #proof-compare td.cv-name{background:#f8fafc}'
+    + 'body.light-theme #proof-compare th,body.light-theme #proof-compare td{border-bottom-color:#e2e8f0}body.light-theme #proof-compare td.cv-today{color:#0e7490}body.light-theme #proof-compare .cv-x{background:#fff;color:#0f172a}';
+  document.head.appendChild(st);
+  const NOT = /^(job details|contact|equipment|new customer)/i;
+  const wanted = F => { const c = String(F.compare || ''); if (c === 'no' || c === 'off') return false; if (c === 'yes' || c === 'on') return true;
+    return !NOT.test(String(F.section || '')) && F.saveTab !== 'Places' && F.saveTab !== 'Equipment' && (F.kind === 'number' || F.kind === 'calculated' || core.isComment(F)); };
+  const box = () => document.getElementById('proof-compare');
+  function close() { const el = box(); if (el) el.remove(); }
+  function open() { const pv = core.use('previous-visits'); if (!pv || !pv.visits) return; close(); core.closeBoxes();
+    const vs = pv.visits(), esc = core.esc, Fs = core.layoutFields().filter(wanted), nums = Fs.filter(F => !core.isComment(F)), cms = Fs.filter(F => core.isComment(F));
+    const row = F => { const cells = [String(core.val(F.id) == null ? '' : core.val(F.id)).trim()].concat(vs.map(r => pv.valOf(r, F))); if (cells.every(v => v === '')) return '';
+      const cm = core.isComment(F), u = cm ? '' : String(core.unitText(F.unit)).trim();
+      return '<tr><td class="cv-name">' + esc(F.short || F.name) + (u ? '<span class="cv-u">' + esc(u) + '</span>' : '') + '</td>'
+        + cells.map((v, i) => '<td class="' + (i === 0 ? 'cv-today' : '') + (cm ? ' cv-cm' : '') + '"' + (cm && v ? ' data-full="' + esc(v) + '"' : '') + '>' + esc(v || '–') + '</td>').join('') + '</tr>'; };
+    const body = nums.map(row).join('') + cms.map(row).join('');
+    const head = '<tr><th class="cv-name">' + esc(core.T('cv.reading')) + '</th><th>' + esc(core.T('cv.today')) + '</th>' + vs.map(r => '<th>' + esc(pv.date(r)) + (r && r['Tech'] ? '<span class="cv-u">' + esc(r['Tech']) + '</span>' : '') + '</th>').join('') + '</tr>';
+    const el = document.createElement('div'); el.id = 'proof-compare'; el.setAttribute('role', 'dialog');
+    el.innerHTML = '<div class="cv-top"><span>' + esc(core.T('cv.title')) + '</span><button type="button" class="cv-x" aria-label="' + esc(core.T('cv.close')) + '">×</button></div>'
+      + '<div class="cv-wrap">' + (body ? '<table><thead>' + head + '</thead><tbody>' + body + '</tbody></table>' : '<div class="cv-none">' + esc(core.T('cv.none')) + '</div>') + '</div>';
+    document.body.appendChild(el);
+    el.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('.cv-x')) { close(); return; } const td = e.target.closest('td.cv-cm[data-full]'); if (td) td.classList.toggle('full'); }); }
+  ['view', 'call', 'system'].forEach(ev => core.on(ev, close));
+  return { open, close, isOpen: () => !!box() };
 });
 
 // ---- module file: modules/30-paused-calls.js
@@ -9100,6 +9201,7 @@ PROOF_MODULES.define('paused-calls', core => {
 //  Uses:    core.revealSection / openFold (the tap), core.setIncluded / paintInc (autoOn).
 //  Exposes: keepTitles (true: proof.js plan B keeps the titles), beforeFolds() (paints, from paintFolds), foldText(ri) -> text | '',
 //           autoOn() -> true when it ticked a line (from reportItems and beforeFolds), state(ri) -> '' | 'closed' | 'open'.
+//  Shared:  .proof-mod-top = module blocks above the first section (0.90.0: the Values note goes BEFORE them, e.g. Previous visits).
 //  Shared:  .proof-mod-chip = the SHARED slot for a module button on a Section title (pmi-notes puts its button there): a tap on it is
 //           never a title tap here.
 //  Never:   changes the template, a pin or the sheet; never ticks a line the tech unticked, a default comment or a value from the file;
@@ -9138,7 +9240,8 @@ PROOF_MODULES.define('template-sections', core => {
     let top = 0; bands.forEach(b => { if (b.classList.contains('row-sticky') && vis(b)) top = Math.max(top, (parseFloat(b.style.top) || 0) + b.getBoundingClientRect().height); });
     if (!n) { n = document.createElement('div'); n.className = 'proof-values-note'; n.setAttribute('role', 'note'); }
     const t = core.T('ts.values'); if (n.textContent !== t) n.textContent = t; const tp = Math.round(top) + 'px'; if (n.style.top !== tp) n.style.top = tp;
-    if (n.nextElementSibling !== first || n.parentNode !== fr) fr.insertBefore(n, first); }
+    const at = fr.querySelector(':scope > .proof-mod-top:not(.proof-values-note)') || first;   // 0.90.0: before the shared top slot (the Previous visits banner)
+    if (n.nextElementSibling !== at || n.parentNode !== fr) fr.insertBefore(n, at); }
   function beforeFolds() { try { if (autoOn()) core.paintInc(); } catch (e) {} try { paintTitles(); } catch (e) {} try { valuesNote(); } catch (e) {} }
   // a tap on a hidden Section's title opens it (capture: before the engine's own fold toggle)
   document.addEventListener('click', e => { if (!core.live()) return; const head = e.target && e.target.closest && e.target.closest('#viewport-canvas-frame > .grid-row-band .grid-stack-row'); if (!head) return;
@@ -9277,7 +9380,7 @@ PROOF_MODULES.define('pmi-notes', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.89.2';
+  const PROOF_VERSION = '0.90.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -10586,7 +10689,7 @@ PROOF_MODULES.define('pmi-notes', core => {
     const pinned = isPinned(F.id), el = document.createElement('div'); el.id = 'proof-fmenu'; el.setAttribute('role', 'dialog');
     const groups = [F, nameOfLine(F)].filter(Boolean).map(G => ({ G, o: preOptions(G), cur: (call.__pre || {})[G.id] })).filter(g => g.o.length);   // 0.31.0 (CT-28): the line's choices, before or while typing
     const fr = fromOf(F.id), frHtml = fr ? '<div class="pp-sub">Brought in</div><div class="pp-from">' + esc(fromCardText(fr)) + '</div>' + (fr.vid && fr.place ? '<button type="button" data-m="openvisit">Open that visit<small>That visit in History (read only); Back returns here</small></button>' : '') : '';   // 0.49.0 (PART M)
-    el.innerHTML = '<div class="pp-title">' + esc(fieldName(F.id)) + '</div>' + (M('last-hints').menuHtml ? M('last-hints').menuHtml(F) : '') /* hook: last-hints */ + frHtml + groups.map(g => (groups.length > 1 || g.G !== F ? '<div class="pp-sub">' + esc(g.G.name) + '</div>' : '') + g.o.map(o => '<button type="button" data-m="pc:' + esc(g.G.id) + ':' + o[0] + '"' + (g.cur === o[0] ? ' class="on"' : '') + '>' + (g.cur === o[0] ? '\u2713 ' : '') + esc(o[1]) + '<small>' + esc(o[2]) + '</small></button>').join('')).join('') + (F.inReport === 'no' ? '' : '<button type="button" data-m="pin">' + esc(pinned ? T('menu.unpin') : T('menu.pin')) + '<small>' + esc(T('menu.tpl', { t: tplKey() || 'none' })) + '</small></button>') +   /* 0.67.0 (Task no. 225 R1): no pin for In report = no */
+    el.innerHTML = '<div class="pp-title">' + esc(fieldName(F.id)) + '</div>' + (M('previous-visits').menuHtml ? M('previous-visits').menuHtml(F) : '') /* hook: previous-visits (was last-hints) */ + frHtml + groups.map(g => (groups.length > 1 || g.G !== F ? '<div class="pp-sub">' + esc(g.G.name) + '</div>' : '') + g.o.map(o => '<button type="button" data-m="pc:' + esc(g.G.id) + ':' + o[0] + '"' + (g.cur === o[0] ? ' class="on"' : '') + '>' + (g.cur === o[0] ? '\u2713 ' : '') + esc(o[1]) + '<small>' + esc(o[2]) + '</small></button>').join('')).join('') + (F.inReport === 'no' ? '' : '<button type="button" data-m="pin">' + esc(pinned ? T('menu.unpin') : T('menu.pin')) + '<small>' + esc(T('menu.tpl', { t: tplKey() || 'none' })) + '</small></button>') +   /* 0.67.0 (Task no. 225 R1): no pin for In report = no */
       (call.__sys && call.__sys.order.length > 1 ? '<button type="button" data-m="incall">Include on all systems<small>This line in every system\'s report</small></button><button type="button" data-m="excall">Remove from all systems<small>This line out of every system\'s report</small></button>' : '') +   /* 0.34.0 (B1) */
       '<button type="button" data-m="close">Close</button>';
     el.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; e.stopPropagation(); if (b.dataset.m === 'pin') { togglePin(F.id); try { paintInc(); paintReport(); } catch (x) {} }
@@ -12857,7 +12960,7 @@ PROOF_MODULES.define('pmi-notes', core => {
       if (why.length) { msgs.push({ _refuse: where + ' refused: ' + why.join(', ') + '.' }); if (id && !map[id] && !bad[id]) bad[id] = where; return; }
       map[id] = { id, name, aliases: g2(r, 'Aliases'), short: g2(r, 'Short label'), card: g2(r, 'Card label'), tol: (() => { const t = g2(r, 'Compare tolerance'), n = Number(String(t).replace(',', '.')); if (t !== '' && !(isFinite(n) && n >= 0)) msgs.push({ _note: where + ' "' + id + '": Compare tolerance "' + t + '" is not a number (any difference is amber).' }); return t !== '' && isFinite(n) && n >= 0 ? n : null; })(), kind, unit: g2(r, 'Unit'), wording, hmin, hmax, scope, where, find: ff };
       { const st = g2(r, 'Save to'), m = st ? SAVE_TO_RE.exec(st) : null;   // C7a
-        Object.assign(map[id], { compareAs: g2(r, 'Compare as').toLowerCase(), prefill: g2(r, 'Pre-fill').toLowerCase(), fileCheck: g2(r, 'File check').toLowerCase(), inReport: g2(r, 'In report').toLowerCase(), visitsCol: g2(r, 'Visits column'), fit: /^(yes|y|true|1)$/i.test(g2(r, 'Fit text')), hview: 'History view' in r ? g2(r, 'History view').toLowerCase() : null, evg: (() => { const t = g2(r, 'Everything group'); if (!t) return ''; const k = evGroupKey(t); if (!k) msgs.push({ _note: where + ' "' + id + '": Everything group "' + t + '" is not a group (Job, Customer and place, Equipment, Readings and checks, Other); Other is used.' }); return k || 'other'; })(),   // 0.46.0 (no. 189, PART 4): specs / readings / blank; null = no column (an older sheet)
+        Object.assign(map[id], { compareAs: g2(r, 'Compare as').toLowerCase(), prefill: g2(r, 'Pre-fill').toLowerCase(), fileCheck: g2(r, 'File check').toLowerCase(), inReport: g2(r, 'In report').toLowerCase(), visitsCol: g2(r, 'Visits column'), lastVisit: g2(r, 'Last visit').toLowerCase(), compare: g2(r, 'Compare').toLowerCase(), /* 0.90.0 (no. 286): ribbon / off, yes / no (blank = the module's defaults) */ fit: /^(yes|y|true|1)$/i.test(g2(r, 'Fit text')), hview: 'History view' in r ? g2(r, 'History view').toLowerCase() : null, evg: (() => { const t = g2(r, 'Everything group'); if (!t) return ''; const k = evGroupKey(t); if (!k) msgs.push({ _note: where + ' "' + id + '": Everything group "' + t + '" is not a group (Job, Customer and place, Equipment, Readings and checks, Other); Other is used.' }); return k || 'other'; })(),   // 0.46.0 (no. 189, PART 4): specs / readings / blank; null = no column (an older sheet)
           saveTab: m ? m[1] : '', saveCols: m ? m[2].split(',').map(x => x.trim()).filter(Boolean) : [] }); }
       { const hv = map[id].hview; if (hv && hv !== 'specs' && hv !== 'readings') { msgs.push({ _note: where + ': History view "' + g2(r, 'History view') + '" must be specs, readings or blank (read as blank).' }); map[id].hview = ''; } }   // 0.48.0 (PART C)
       if (calc) map[id].calc = calc;
@@ -13342,7 +13445,7 @@ PROOF_MODULES.define('pmi-notes', core => {
       if (!bx.dataset.acts) { const pr = (rt + el.offsetWidth + 6) + 'px'; if (bx.style.getPropertyValue('padding-right') !== pr) bx.style.setProperty('padding-right', pr, 'important'); bx.dataset.specpad = '1'; } });   // 0.85.1 (no. 270 item 3): the box text / 'Needs ...' ends before the hint
     document.querySelectorAll('#viewport-canvas-frame .proof-box[data-specpad]').forEach(bx => { const c = bx.closest('.proof-cell'); if (!c || !c.querySelector(':scope > .proof-spec')) { bx.style.removeProperty('padding-right'); delete bx.dataset.specpad; } });
     try { paintActs(); } catch (e) {}   // 0.84.0 (no. 268): the one-tap buttons, after every draw
-    try { if (M('last-hints').paint) M('last-hints').paint(); } catch (e) {}   // hook: last-hints
+    try { if (M('previous-visits').paint) M('previous-visits').paint(); } catch (e) {}   // hook: previous-visits (0.90.0: banner + ribbons; was last-hints)
   }
   // 0.84.0 (Prompts no. 268, Task no. 265 item 2.1): one-tap Call / Text / Mail / Maps INSIDE the contact boxes (the main app's
   // 38b-contact-boxes): which box by the Fields 'Compare as' (phone / email / address); only with a value; gone while typing. tel / sms /
@@ -14731,6 +14834,9 @@ PROOF_MODULES.define('pmi-notes', core => {
   function startModules() { if (!window.PROOF_MODULES) return;
     const core = Object.freeze({
       on: (ev, fn) => { if (MEV[ev] && typeof fn === 'function') MEV[ev].push(fn); },   // 0.89.1
+      use: name => M(name),   // 0.90.0 (no. 286): another module's EXPOSED functions (never its insides)
+      unitText: u => unitText(u),   // 0.90.0: ' psig' as the report writes it
+      layoutFields: () => { const seen = {}, out = []; (engineState.rows || []).forEach(r => (r.containers || []).forEach(c => (c.stacks || []).forEach(st => (st.splits || []).forEach(p => { const F = p.slot === 'box' && p.proofField; if (F && !isDraft(p.proofKey) && !seen[F.id]) { seen[F.id] = 1; out.push(F); } })))); return out; },   // 0.90.0: the call's Fields in screen order
       action: (name, fn) => { window.EngineActions[name] = fn; ACTIONS[name] = 1; },   // 0.89.2 (Task no. 284 #2): a sheet row may use it   // 0.89.1: a module's own action (a sheet row can name it)
       wrapAction: (name, wrap) => { const prev = window.EngineActions[name]; if (typeof prev === 'function') window.EngineActions[name] = wrap(prev); },   // 0.89.1: e.g. paused-calls around 'new-call'
       version: PROOF_VERSION, esc, T, setOf, say, lsGet, lsSet,
@@ -15596,6 +15702,7 @@ PROOF_MODULES.define('pmi-notes', core => {
     pinChips(); try { paintFolds(); } catch (e) {}
     try { document.querySelectorAll('#viewport-canvas-frame [data-fit0]').forEach(el => { if (el.classList.contains('grid-stack-row')) el.style.flex = el.dataset.fit0; delete el.dataset.fit0; }); fitBoxLines(); syncMirrors(); paintDebug(); paintEmptyTa(); } catch (e) {}
     try { growActs(); } catch (e) {}   // 0.85.1: the 0.84.0 button rows grow back before the correction, so a key press never moves the page
+    try { if (M('previous-visits').paint) M('previous-visits').paint(); } catch (e) {}   // hook: previous-visits (0.90.0: the ribbons grow their band, before the anchor correction)
     if (visAnchor) { const { el, before } = visAnchor; visAnchor = null; if (el.isConnected) { const dy = el.getBoundingClientRect().top - before; if (Math.abs(dy) > 0.5) { const sc = scroller(); if (sc) sc.scrollTop += dy; else window.scrollBy(0, dy); } } }   // 0.22.2 (F15); 0.22.4: the debug line; 0.23.0: empty boxes: the band sizes above are the base; fit on top of them
   }
   // 0.12.3 (F3): a chip stays reachable while its Section is on screen: it slides down to just below the frozen header (and the top of
@@ -15717,7 +15824,7 @@ PROOF_MODULES.define('pmi-notes', core => {
     const label = (p.proofLabel || (p.proofField && p.proofField.name) || '') + (p.proofField && p.proofField.unit ? ' (' + p.proofField.unit + ')' : '');
     el.innerHTML = '<div class="pw-top"><button type="button" data-pw="cancel">Cancel</button><span class="pw-title">' + esc(label) + '</span><button type="button" data-pw="done" class="pw-done">Done</button></div>' +
       '<div class="pw-list">' + W.items.map((x, i) => '<button type="button" class="pw-item" data-i="' + i + '">' + esc(x) + '</button>').join('') + '</div><div class="pw-mark"></div>';
-    try { const lt = M('last-hints').wheelLine ? M('last-hints').wheelLine(p.proofField) : ''; if (lt) el.querySelector('.pw-top').insertAdjacentHTML('afterend', '<div class="pw-last">' + esc(lt) + '</div>'); } catch (e) {}   // hook: last-hints
+    try { const lt = M('previous-visits').wheelLine ? M('previous-visits').wheelLine(p.proofField) : ''; /* hook: previous-visits */ if (lt) el.querySelector('.pw-top').insertAdjacentHTML('afterend', '<div class="pw-last">' + esc(lt) + '</div>'); } catch (e) {}   // hook: last-hints
     document.body.appendChild(el); document.body.classList.add('proof-wheel-open');
     wheel = { el, box, p };
     const list = el.querySelector('.pw-list'), H = 52;   // 0.85.1 (item 5): bigger rows (the CSS .pw-item height)

@@ -1205,3 +1205,13 @@ modules/45-pmi-notes.js (main app 37k + 37e):
 - paused-calls: closeList on 'view', 'call', 'system'.
 - core.sysIds: the systems with something TYPED (bagTouched; the open one through sysBag); none typed = [open system]. report-systems
   multi() = more than one, or one that is not the open system.
+
+## 0.90.0 (previous visits, Prompts no. 286; unpublished)
+- previous-visits.visits(): histRows filtered by Place Id + System Id (blank = A), minus Visit Id = ownVisitId or ownVisitId-*, sorted
+  Date + Time desc, one per Visit Id; memo 3 s; histQuiet once per place when the copy has no earlier row (retry 60 s).
+- paint() (end of applyVis + paintSpec): unGrow (band.style.height -= data-pv-add when it still equals data-pv-set), banner (frame
+  child .proof-pv-banner.proof-mod-top before the first visible non-frozen band), then per single-container band, per visible stack
+  row with ribbon Fields: a sibling div.proof-pv-rib right after the stack row (kept when its html is the same), k strips x 24 px; the
+  band height += the strips. getMeta('pvShow') 0-3, getMeta('pvOpen') = the Line names stacked to 3.
+- compare-visits.open(): core.use('previous-visits').visits / valOf / date; rows = core.layoutFields() that pass 'Compare', numbers then
+  comments, a row only when some cell has a value; #proof-compare z 2147483647 (as #proof-photoview).
