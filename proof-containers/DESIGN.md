@@ -1045,3 +1045,17 @@
   picture that fails to show falls back to photoGet (thumbnail, then the file when the thumbnail fails); no copy anywhere = 'Picture not
   on this phone (it is in Drive)', never a bare '?'.
 - Tests door32 (10), r123 (6).
+
+## 0.84.0 (Prompts no. 268, Task no. 265 items 2.1 + 13.2): parity Round 2 (no door change)
+- One-tap contact (main app 38b-contact-boxes): by the Fields 'Compare as' (phone / email / address), only with a value. Phone = Call
+  (tel:+1<10 digits>, 'ext' dropped, a bad number = none) + Text (sms:); Email = Mail (mailto:); Address = Maps. Q-268-1 (Danny: A): Maps
+  INSIDE the Address box (right edge); Phone / Email in a thin row UNDER the box (the Line grows 42 px, its cells keep their look in the
+  top part: growActs, undone and redone on every draw). 36 px round buttons. Maps: Settings 'Maps app' = Google (default:
+  google.com/maps/search) or Apple (maps.apple.com on an iPhone / Mac); Android geo:; a new window (target _blank) so the Home Screen app
+  stays. The call is written to the phone on the tap.
+- Share (EngineActions 'share-report'): navigator.share({ text }) with the Copy text; the same rules as Copy (empty, Pending = tap again,
+  every-system question, Done once shared); cancel = nothing; no share = copy + 'Share is not on this phone: copied instead'. A sheet with a
+  Copy button and no 'share-report' row gets the Share cell in memory (shareDefault in bundleRows: the Copy line + 1 cell as wide as Copy,
+  Items Id report.share); a sheet row with Content 'share-report' wins.
+- The grey placeholder of an empty box = Short label || Name (Target SC, Target SH).
+- Test r124 (9).
