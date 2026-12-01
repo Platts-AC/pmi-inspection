@@ -835,7 +835,9 @@ body.live-mode #reopen-inspector-fab{display:none!important}
 #proof-photosbox .pp-chip{min-height:40px;padding:0 10px;border-radius:20px;border:1px solid #475569;background:transparent;color:inherit;font-size:13px}#proof-photosbox .pp-chip.on{background:#0e7490;border-color:#22d3ee;color:#fff;font-weight:700}
 #proof-photosbox .pp-note{min-height:44px;border-radius:8px;border:1px solid #475569;background:#0b1220;color:#e5e7eb;padding:0 8px;font:16px system-ui,sans-serif}
 #proof-photosbox .pp-del,#proof-photosbox .pp-close{min-height:44px;border-radius:22px;border:1px solid #64748b;background:transparent;color:inherit;font-weight:700}#proof-photosbox .pp-close{width:100%;margin-top:14px}
-#proof-photoview{position:fixed;inset:0;z-index:2147483003;background:#000;color:#f8fafc;display:flex;flex-direction:column;touch-action:pan-x pan-y pinch-zoom}
+#proof-photoview{position:fixed;inset:0;z-index:2147483647;background:#000;color:#f8fafc;display:flex;flex-direction:column;touch-action:pan-x pan-y}
+#proof-photoview .pv-img img{transform-origin:center center;will-change:transform}#proof-photoview.pinched .pv-img{overflow:hidden}
+.proof-box[data-specpad]{text-overflow:ellipsis}
 #proof-photoview .pv-top{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 6px) 10px 6px;font:14px system-ui,sans-serif}
 #proof-photoview .pv-top button{min-width:48px;min-height:48px;border-radius:24px;border:1px solid #64748b;background:rgba(15,23,42,.7);color:#fff;font-size:24px}
 #proof-photoview .pv-img{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center}#proof-photoview .pv-img img{max-width:100%;max-height:100%;object-fit:contain}
@@ -925,9 +927,9 @@ body.light-theme .proof-report-body .proof-rp-row.pending{background:#fffbeb}
 #proof-wheel .pw-top button{min-width:72px;min-height:40px;border-radius:8px;border:1px solid #2b4f7e;background:#0f213a;color:#e2e8f0;font:600 14px system-ui,sans-serif}
 #proof-wheel .pw-top .pw-done{border-color:#22d3ee;color:#22d3ee}
 #proof-wheel .pw-title{flex:1;text-align:center;color:#94a3b8;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#proof-wheel .pw-list{height:220px;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:88px 0;box-sizing:border-box}
-#proof-wheel .pw-item{display:block;width:100%;height:44px;scroll-snap-align:center;border:0;background:transparent;color:#e2e8f0;font:16px system-ui,sans-serif}
-#proof-wheel .pw-mark{position:absolute;left:8px;right:8px;bottom:88px;height:44px;border-top:1px solid #22d3ee;border-bottom:1px solid #22d3ee;pointer-events:none}
+#proof-wheel .pw-list{height:260px;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:104px 0;box-sizing:border-box;touch-action:pan-y}
+#proof-wheel .pw-item{display:block;width:100%;height:52px;scroll-snap-align:center;border:0;background:transparent;color:#e2e8f0;font:600 26px system-ui,sans-serif}
+#proof-wheel .pw-mark{position:absolute;left:8px;right:8px;bottom:104px;height:52px;border-top:1px solid #22d3ee;border-bottom:1px solid #22d3ee;pointer-events:none}
 #viewport-canvas-frame .proof-face:focus-within{outline:2px solid #22d3ee;border-color:#22d3ee}
 #viewport-canvas-frame .proof-box{width:100%;min-width:0;box-sizing:border-box;border:0;outline:none;background:transparent;color:#e2e8f0;padding:7px 0;-webkit-user-select:text;user-select:text}
 .grid-split-partition:has(.proof-cell){align-items:stretch}
@@ -1144,7 +1146,7 @@ body.proof-msgtop #proof-tpl,body.proof-msgtop #proof-scan{max-height:min(92vh,c
 #proof-scan .ps-sides button{min-height:36px;padding:4px 10px;font-size:13px}
 #proof-scan .ps-hint,#proof-scan .ps-text{width:100%;box-sizing:border-box;margin:4px 0;padding:8px;border-radius:8px;border:1px solid #334155;background:#07111f;color:#e5e7eb;font:15px system-ui,sans-serif}
 #proof-scan .ps-status{min-height:20px;margin:6px 0;color:#94a3b8;font-size:13px}
-#proof-scan .ps-thumbs{display:flex;gap:6px;overflow-x:auto;margin:4px 0}#proof-scan .ps-thumbs img{height:64px;border-radius:6px;border:1px solid #334155}
+#proof-scan .ps-thumbs{display:flex;gap:6px;overflow-x:auto;margin:4px 0}#proof-scan .ps-thumbs img{height:110px;border-radius:8px;border:1px solid #334155;cursor:zoom-in}
 #proof-scan .ps-row{display:flex;gap:10px;align-items:flex-start;min-height:52px;padding:8px;margin:6px 0;border-radius:10px;background:#16233a;border:1px solid #1e3a5f}
 #proof-scan .ps-row.nobox .ps-lab,.ps-row.nobox .ps-val,.ps-row.nobox .ps-to{color:#9aa8bc}   /* 0.76.2 (Suite B B3): no opacity: a grey with 4.5 : 1 or more */
 body.light-theme .ps-row.nobox .ps-lab,body.light-theme .ps-row.nobox .ps-val,body.light-theme .ps-row.nobox .ps-to{color:#475569}#proof-scan .ps-tick{flex:0 0 32px;width:32px;height:32px;border-radius:8px;border:2px solid #5eead4;background:transparent;color:#5eead4;font:700 18px system-ui,sans-serif}
@@ -4239,7 +4241,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.85.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.85.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4249,7 +4251,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.85.0', stamp: '2026-12-01 06:31:13', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.85.1', stamp: '2026-12-01 07:23:17', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8926,7 +8928,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.85.0';
+  const PROOF_VERSION = '0.85.1';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -12068,7 +12070,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const b = e.target && e.target.closest && e.target.closest('.proof-box'); if (!b) return;
     const k = b.dataset.key;
     if (k in find || isDraft(k)) { find[k] = b.value; if (FIND_KEYS[k]) { nearMe = null; paintResults(); } }   // 0.38.0: typing leaves Near me   // C1a: a New customer box fills the draft
-    else { call[k] = b.value; { const p = cellOfPart(b.closest('.grid-split-partition')); if (p && p.proofField && p.proofField.calc) setSrc(k, String(b.value).trim() ? 'typed' : ''); } runCalcs(); lsSet(K.call, call); try { paintLimit(b); applyVis(); paintFolds(); if (TARGET_FOR[k]) paintSpec(); paintActs(); } catch (e) {} }   /* 0.85.0: the High / Low chip follows SC */   // C2a: calc values and fold status, no redraw   // round B2: Hard min / max note; when-filled Lines
+    else { call[k] = b.value; { const p = cellOfPart(b.closest('.grid-split-partition')); if (p && p.proofField && p.proofField.calc) setSrc(k, String(b.value).trim() ? 'typed' : ''); } runCalcs(); lsSet(K.call, call); try { paintLimit(b); applyVis(); paintFolds(); if (TARGET_FOR[k]) paintSpec(); paintChips(); } catch (e) {} }   /* 0.85.0: the High / Low chip follows SC; 0.85.1: only the chips (no heights change while typing) */   // C2a: calc values and fold status, no redraw   // round B2: Hard min / max note; when-filled Lines
   });
   document.addEventListener('click', e => {
     const h = e.target && e.target.closest && e.target.closest('.proof-hit'); if (!h) return;
@@ -12974,7 +12976,9 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       const cell = bx.closest('.proof-cell'); if (!cell) return; let el = cell.querySelector('.proof-spec'); if (!el) { el = document.createElement('span'); el.className = 'proof-spec'; el.setAttribute('aria-label', 'from file'); cell.appendChild(el); }
       const t = sp.word + ' ' + sp.v + (sp.unit ? ' ' + sp.unit : ''); if (el.textContent !== t) el.textContent = t; bx.classList.add('has-spec');
       const part = cell.closest('.grid-split-partition'), u = part && part.querySelector('span.font-mono.text-cyan-400'), cr = cell.getBoundingClientRect();   // 0.52.0 (PART H): left of the box's own unit (the corner sub label)
-      let rt = 6; if (u && u.getClientRects().length) { const ur = u.getBoundingClientRect(); if (ur.right > cr.right - 40 && ur.width < 60) rt = Math.max(6, Math.round(cr.right - ur.left + 6)); } const rs = rt + 'px'; if (el.style.right !== rs) el.style.right = rs; });
+      let rt = 6; if (u && u.getClientRects().length) { const ur = u.getBoundingClientRect(); if (ur.right > cr.right - 40 && ur.width < 60) rt = Math.max(6, Math.round(cr.right - ur.left + 6)); } const rs = rt + 'px'; if (el.style.right !== rs) el.style.right = rs;
+      if (!bx.dataset.acts) { const pr = (rt + el.offsetWidth + 6) + 'px'; if (bx.style.getPropertyValue('padding-right') !== pr) bx.style.setProperty('padding-right', pr, 'important'); bx.dataset.specpad = '1'; } });   // 0.85.1 (no. 270 item 3): the box text / 'Needs ...' ends before the hint
+    document.querySelectorAll('#viewport-canvas-frame .proof-box[data-specpad]').forEach(bx => { const c = bx.closest('.proof-cell'); if (!c || !c.querySelector(':scope > .proof-spec')) { bx.style.removeProperty('padding-right'); delete bx.dataset.specpad; } });
     try { paintActs(); } catch (e) {}   // 0.84.0 (no. 268): the one-tap buttons, after every draw
   }
   // 0.84.0 (Prompts no. 268, Task no. 265 item 2.1): one-tap Call / Text / Mail / Maps INSIDE the contact boxes (the main app's
@@ -12992,7 +12996,12 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     if (k === 'phone') { const t = actTel(v); return t ? [['tel:' + t, 'call', 'Call ' + nm], ['sms:' + t, 'text', 'Text ' + nm]] : []; }
     if (k === 'email') { const m = actMail(v); return m ? [['mailto:' + m, 'mail', 'Email ' + nm]] : []; }
     if (k === 'address') { const u = actMap(v); return u ? [[u, 'map', 'Map of the address', 1]] : []; } return []; }
-  const TOL_RULE = { 'f:targetSC': 'subcooling', 'f:targetSH': 'superheat' };   // 0.85.0 (no. 269): the \u00b1 chip of a target box
+  const TOL_RULE = { 'f:targetSC': 'subcooling', 'f:targetSH': 'superheat' };
+  function paintChips() {   // 0.85.1: while typing: the \u00b1 text and the High / Low chip text only; a chip that must appear / go = after the box is left
+    document.querySelectorAll('#viewport-canvas-frame .proof-acts .proof-tol').forEach(b => { const t = '\u00b1' + fmtN(tolOf(b.dataset.tolr)); if (b.textContent !== t) b.textContent = t; });
+    const d = rangeOf('subcooling'), c = document.querySelector('#viewport-canvas-frame .proof-acts .proof-scchip');
+    if (c && (d === 'high' || d === 'low') && c.dataset.scdir !== d) { c.dataset.scdir = d; c.textContent = T('sc.chip.' + d); }
+    if (!!c !== (d === 'high' || d === 'low')) { const a = document.activeElement; if (!isBox(a)) paintActs(); } }   // 0.85.0 (no. 269): the \u00b1 chip of a target box
   function paintActs() {
     document.querySelectorAll('#viewport-canvas-frame .proof-box').forEach(bx => { const p = boxCell(bx), F = p && p.proofField, cell = bx.closest('.proof-cell'); if (!cell) return;
       const ok = F && !isDraft(p.proofKey) && !edOf(p), L = ok ? actLinks(F, String(call[F.id] == null ? '' : call[F.id]).trim()) : []; let el = cell.querySelector(':scope > .proof-acts'), h = '', under = false, n = 0;
@@ -14627,13 +14636,22 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
     const cur = l.find((x, i) => (S0.pics[i] || {}).id === rid) || l[0]; if (!cur) return; phTemp = l; phView(cur.id); }
   function phView(id) { phVi = id; let v = document.getElementById('proof-photoview'); if (!v) { v = document.createElement('div'); v.id = 'proof-photoview'; document.body.appendChild(v);
       let lastStep = 0; v.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-v]'); if (!b) return; e.stopPropagation(); if (b.dataset.v === 'close') { phViewClose(); return; } if (Date.now() - lastStep < 350) return; lastStep = Date.now(); phViewStep(b.dataset.v === 'next' ? 1 : -1); });   /* one step per tap (the page's tap echo can send a second click) */
-      let sx = 0, sy = 0, lastTap = 0; v.addEventListener('touchstart', e => { if (e.touches.length !== 1) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-      v.addEventListener('touchend', e => { const t = e.changedTouches[0]; if (!t) return; const dx = t.clientX - sx, dy = t.clientY - sy;
+      let sx = 0, sy = 0, lastTap = 0; v.addEventListener('touchstart', e => { if (e.touches.length !== 1) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; phPinch.moved = false; }, { passive: true });
+      // 0.85.1 (no. 270 item 4): two fingers = pinch-to-zoom (1x to 5x); one finger moves the picture while zoomed (swipe to the next only at 1x)
+      const pimg = () => v.querySelector('.pv-img img'), papply = () => { const im = pimg(); if (im) im.style.transform = phPinch.s > 1 ? 'translate(' + Math.round(phPinch.x) + 'px,' + Math.round(phPinch.y) + 'px) scale(' + phPinch.s.toFixed(3) + ')' : ''; v.classList.toggle('pinched', phPinch.s > 1); };
+      const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+      v.addEventListener('touchstart', e => { if (e.touches.length === 2) phPinch.g = { d: dist(e.touches), s: phPinch.s }; else if (e.touches.length === 1 && phPinch.s > 1) phPinch.g = { px: e.touches[0].clientX, py: e.touches[0].clientY, x: phPinch.x, y: phPinch.y }; }, { passive: true });
+      v.addEventListener('touchmove', e => { const g = phPinch.g; if (!g) return; e.preventDefault(); phPinch.moved = true;
+        if (e.touches.length === 2 && g.d) { phPinch.s = Math.max(1, Math.min(5, g.s * dist(e.touches) / g.d)); if (phPinch.s <= 1.01) { phPinch.s = 1; phPinch.x = phPinch.y = 0; } papply(); }
+        else if (e.touches.length === 1 && g.px != null) { phPinch.x = g.x + e.touches[0].clientX - g.px; phPinch.y = g.y + e.touches[0].clientY - g.py; papply(); } }, { passive: false });
+      v.addEventListener('touchend', e => { if (!e.touches.length) phPinch.g = null; else if (e.touches.length === 1 && phPinch.s > 1) phPinch.g = { px: e.touches[0].clientX, py: e.touches[0].clientY, x: phPinch.x, y: phPinch.y }; }, { passive: true });
+      v.addEventListener('touchend', e => { if (phPinch.moved || phPinch.s > 1) { if (!e.touches.length) phPinch.moved = false; if (phPinch.s > 1) return; } const t = e.changedTouches[0]; if (!t) return; const dx = t.clientX - sx, dy = t.clientY - sy;
         if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && e.target && e.target.tagName === 'IMG') { const now = Date.now(); if (now - lastTap < 300) { v.classList.toggle('zoom'); lastTap = 0; v.dataset.tz = String(now); return; } lastTap = now; return; }   // 0.82.1 (T6): two taps = zoom (iPhone has no dblclick)
         if (v.classList.contains('zoom')) return; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) phViewStep(dx < 0 ? 1 : -1); }, { passive: true });
       v.addEventListener('dblclick', e => { if (e.target.tagName === 'IMG' && Date.now() - Number(v.dataset.tz || 0) > 600) v.classList.toggle('zoom'); }); }   // a touch double tap already zoomed (no second toggle)
     v.style.display = ''; v.classList.remove('zoom'); phViewPaint(); }
-  function phViewPaint() { const v = document.getElementById('proof-photoview'); if (!v || v.style.display === 'none' || !phVi) return; const l = phViewList(), i = l.findIndex(x => x.id === phVi), x = l[i]; if (!x) { phViewClose(); return; }
+  const phPinch = { s: 1, x: 0, y: 0, g: null, moved: false };   // 0.85.1
+  function phViewPaint() { const v = document.getElementById('proof-photoview'); if (!v || v.style.display === 'none' || !phVi) return; if (v.dataset.pvi !== phVi) { v.dataset.pvi = phVi; phPinch.s = 1; phPinch.x = phPinch.y = 0; v.classList.remove('pinched'); } const l = phViewList(), i = l.findIndex(x => x.id === phVi), x = l[i]; if (!x) { phViewClose(); return; }
     const src = phSrc(x); if (!src && x.fileId && !phRemote[x.id] && !phGone[x.id]) { say(T('ph.lost'), 'info', 4000); phFetch(x, false); }
     v.innerHTML = '<div class="pv-top"><span>' + (i + 1) + ' / ' + l.length + '</span><button type="button" data-v="close" aria-label="Close">×</button></div><div class="pv-img">' + (src ? '<img alt="" data-pv="' + x.id + '" data-full="1" src="' + esc(src) + '">' : '<div class="pp-nopic">' + esc(T(phGone[x.id] || !x.fileId ? 'ph.nopic' : 'ph.getting')) + '</div>') + '</div>' +
       '<div class="pv-cap"><b>' + esc(x.label) + '</b>' + (x.note ? ' · ' + esc(x.note) : '') + '<br><span>' + esc(x.sysLabel + ' · ' + x.taken) + '</span></div>' +
@@ -15095,6 +15113,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   }
   const partIdx = part => { const m = /handleSplitClick\((\d+), (\d+), (\d+), (\d+)/.exec(part.getAttribute('onclick') || ''); return m ? m.slice(1, 5).map(Number) : null; };
   let visBusy = false;
+  let visAnchor = null;
   function applyVis() {
     try { paintSee(); } catch (e) {}   // 0.72.0: Who can see
     try { paintFindMode(); paintFromTags(); } catch (e) {}   // 0.45.0; 0.46.0 (PART 5)
@@ -15128,11 +15147,13 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         }
         { const chip = band.querySelector(':scope > .proof-chip'); if (chip) chip.remove(); }   // 0.65.0 (plan Q8): no '+N hidden' / 'Hide N' chip any more (Show All adds lines)
       });
-      if (anchor) { const dy = anchor.getBoundingClientRect().top - before; if (Math.abs(dy) > 0.5) { const sc = scroller(); if (sc) sc.scrollTop += dy; else window.scrollBy(0, dy); } }
+      visAnchor = anchor ? { el: anchor, before } : null;   // 0.85.1 (no. 270 item 1): corrected at the END, after the Lines that grow by themselves
       try { stackFrozen(); } catch (e) {}
     } finally { visBusy = false; }
     pinChips(); try { paintFolds(); } catch (e) {}
-    try { document.querySelectorAll('#viewport-canvas-frame [data-fit0]').forEach(el => { if (el.classList.contains('grid-stack-row')) el.style.flex = el.dataset.fit0; delete el.dataset.fit0; }); fitBoxLines(); syncMirrors(); paintDebug(); paintEmptyTa(); } catch (e) {}   // 0.22.2 (F15); 0.22.4: the debug line; 0.23.0: empty boxes: the band sizes above are the base; fit on top of them
+    try { document.querySelectorAll('#viewport-canvas-frame [data-fit0]').forEach(el => { if (el.classList.contains('grid-stack-row')) el.style.flex = el.dataset.fit0; delete el.dataset.fit0; }); fitBoxLines(); syncMirrors(); paintDebug(); paintEmptyTa(); } catch (e) {}
+    try { growActs(); } catch (e) {}   // 0.85.1: the 0.84.0 button rows grow back before the correction, so a key press never moves the page
+    if (visAnchor) { const { el, before } = visAnchor; visAnchor = null; if (el.isConnected) { const dy = el.getBoundingClientRect().top - before; if (Math.abs(dy) > 0.5) { const sc = scroller(); if (sc) sc.scrollTop += dy; else window.scrollBy(0, dy); } } }   // 0.22.2 (F15); 0.22.4: the debug line; 0.23.0: empty boxes: the band sizes above are the base; fit on top of them
   }
   // 0.12.3 (F3): a chip stays reachable while its Section is on screen: it slides down to just below the frozen header (and the top of
   // what the phone shows when the keyboard is up), never past its Section's bottom. Only the chip moves: no scroll, no redraw.
@@ -15249,7 +15270,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
       '<div class="pw-list">' + W.items.map((x, i) => '<button type="button" class="pw-item" data-i="' + i + '">' + esc(x) + '</button>').join('') + '</div><div class="pw-mark"></div>';
     document.body.appendChild(el); document.body.classList.add('proof-wheel-open');
     wheel = { el, box, p };
-    const list = el.querySelector('.pw-list'), H = 44;
+    const list = el.querySelector('.pw-list'), H = 52;   // 0.85.1 (item 5): bigger rows (the CSS .pw-item height)
     list.scrollTop = at * H;
     const placeWheel = () => { const vv = window.visualViewport, bottom = vv ? vv.offsetTop + vv.height : innerHeight; el.style.top = Math.max(0, bottom - el.offsetHeight) + 'px'; };
     placeWheel(); wheel.place = placeWheel;
@@ -15269,10 +15290,18 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   }
   function pickWheel(v) {   // fills ONLY that box in place; no redraw
     if (!wheel) return; const { box, p } = wheel; closeWheel();
-    const k = box.dataset.key; box.value = v; call[k] = v; lsSet(K.call, call);
-    paintLimit(box); applyVis(); paintNotes();
+    const k = box.dataset.key; box.value = v; call[k] = v; { const p2 = cellOfPart(box.closest('.grid-split-partition')); if (p2 && p2.proofField && p2.proofField.calc) setSrc(k, String(v).trim() ? 'typed' : ''); }
+    runCalcs(); lsSet(K.call, call);   // 0.85.1 (no. 270 item 2): the calcs run after a wheel pick too (SC, SH, Approach ... stayed 'Needs ...')
+    paintLimit(box); applyVis(); paintNotes(); try { paintSpec(); } catch (e) {}
   }
-  if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (wheel && wheel.place) wheel.place(); });
+  let wheelVH = 0;
+  if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (!wheel || !wheel.place) return; const h = visualViewport.height; if (wheelVH && Math.abs(h - wheelVH) < 60) return; wheelVH = h; wheel.place(); });   // 0.85.1 (item 5): Safari's bars do not move the wheel
+  // 0.85.1 (item 5): the whole open wheel is the swipe area (a swipe beside the numbers rolls them) and the page under it never scrolls
+  let wheelTY = null;
+  document.addEventListener('touchstart', e => { const w = document.getElementById('proof-wheel'); if (!w || !w.contains(e.target) || e.touches.length !== 1) { wheelTY = null; return; } wheelTY = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchmove', e => { const w = document.getElementById('proof-wheel'); if (!w) return; if (!w.contains(e.target)) { e.preventDefault(); return; }
+    const l = w.querySelector('.pw-list'); if (l && !l.contains(e.target) && wheelTY != null && e.touches.length === 1) { e.preventDefault(); const y = e.touches[0].clientY; l.scrollTop += wheelTY - y; wheelTY = y; } }, { passive: false });
+  document.addEventListener('touchend', e => { const w = document.getElementById('proof-wheel'), l = w && w.querySelector('.pw-list'); if (!l || wheelTY == null) return; wheelTY = null; const H = l.firstElementChild ? l.firstElementChild.offsetHeight || 44 : 44; l.scrollTo({ top: Math.round(l.scrollTop / H) * H, behavior: 'smooth' }); }, { passive: true });
   // a box in wheel mode opens the wheel instead of the keyboard; 'both' has a small switch that is remembered on this phone
   document.addEventListener('click', e => {
     const sw = e.target && e.target.closest && e.target.closest('.proof-mode');

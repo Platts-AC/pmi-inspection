@@ -1076,3 +1076,18 @@
   'no place' folder), never tied to the open call. The review shows every picked picture (S0.pics, read or not); tap = the PHOTOS viewer
   (phTemp list; the saved full picture when there is one, else the scan thumbnail).
 - Test r125 (11).
+
+## 0.85.1 (Prompts no. 270, URGENT): fixes from Danny's phone test of 0.85.0 (no door change)
+- Page jump while typing (since 0.83.1, worse in 0.85.0): applyVis kept the focused box still BEFORE fitBoxLines / growActs changed the
+  heights, so each key moved it 4 px (more on the keyboard switch). Now the anchor is saved (visAnchor) and corrected after fitBoxLines +
+  growActs. The input handler calls paintChips (only the '±N' text and the High / Low chip text) instead of paintActs.
+- SC not calculating after a wheel pick (since door-31 wheels, 0.83.0): pickWheel now runs runCalcs (+ lsSet), then paintLimit /
+  applyVis / paintNotes / paintSpec. Keyboard typing already did.
+- Grey 'target N °F' hint over the 'Needs ...' placeholder: paintSpec sets the box padding-right to leave the hint room (data-specpad,
+  text ends with '...'); cleared when there is no hint.
+- Photo viewer under the TEST MODE bar: z-index 2147483647. Two-finger pinch zoom + pan in the viewer (phPinch, reset per photo; swipe
+  to the next photo only when not zoomed). Scan review thumbnails 110 px.
+- Wheel (Danny's added items): rows 52 px, numbers 26 px bold; the whole open wheel is the swipe area (a swipe on the top bar or beside
+  the numbers rolls them, snap on release); the page under an open wheel never scrolls (touchmove outside the list is blocked);
+  visualViewport changes under 60 px are ignored (no wheel bounce).
+- Test r126 (9, iPhone 390 x 664, touch). Fail-first on 0.85.0: 7 of 9 failed (J2 and C2 already held there; kept as guards).
