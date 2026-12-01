@@ -1,5 +1,11 @@
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
+// door-29 (proof 0.82.0, Prompts no. 260 S1): PHOTOS. op 'photo' (a pass + tech) files one picture (JPEG / PNG / HEIC / WebP by its first
+//   bytes, 4 MB at most) in this door's own private Drive root ('PMI Photos (test)' / '(live)', made once, id in Script property
+//   PHOTOS_FOLDER_ID) > a folder per place ('<name> - <Place Id>') > a folder per visit ('<date> <hhmm> - <name> - <system> - <Visit Id>');
+//   a Photos tab row each (made if missing) and the Visits 'Photos' count; the same Photo Id again adds nothing. op 'photoEdit' (label,
+//   note). op 'photoGet' (a pass, any role): a thumbnail or the file (base64), only from inside the root. Nothing is ever shared or deleted.
+//   Run authorizePhotos once per door (it asks for the Drive permission and makes the root folder).
 // door-28 (proof 0.81.0, Prompts no. 258, go-live lite): ONE Code.gs for both doors. Bound to the test sheet = the TEST door
 //   ('test-door-28'). A STANDALONE project with the Script property LIVE_SHEET_ID = the LIVE door ('live-door-28'): it opens that sheet by
 //   id and nothing else. prepareLiveDry() / prepareLiveRun() (Run menu, live door only): clear the data rows + undo copies of a fresh copy of
@@ -123,10 +129,10 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-28', DOOR_NO_ = 28;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-29', DOOR_NO_ = 29;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
-var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test'];   // test-door-11: + Report text; door-28: + Test
+var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
 var LEGACY_TAB = 'Visits (legacy)', HISTORY_MAX = 100;
 var MAX_VISIT_BODY = 80000;    // characters in one Visits save
 var MAX_AI_BODY = 7500000;     // test-door-13: an 'ai' request (a picture or a recording, base64)
@@ -271,7 +277,7 @@ function accessMap_() { var T = tabOf_(ss_(), 'Access'), out = {}; if (!T) retur
     var known = !ro || has_(ROLE_RANK_, ro);   // test-door-27 (Q3): blank = tech (old rows); a typo = viewer, never tech
     out[e] = { person: String(cp >= 0 ? r[cp] : '').trim() || String(r[ce]).trim(), role: !ro ? 'tech' : known ? ro : 'viewer', roleBad: known ? '' : String(cr >= 0 ? r[cr] : '').trim().slice(0, 40), look: look }; }); return out; }
 function ownerFallback_(email) { var o = settingOf_(ss_(), 'Template owner').split(',').map(normC_).filter(function (x) { return x; }); return o.indexOf(normC_(email)) >= 0; }   // test-door-20: one round only
-var NEED_ = { history: 'viewer', tplSave: 'owner', addPlaces: 'tech', saveVisit: 'tech', newSite: 'tech', editSite: 'tech', ai: 'tech', whereAmI: 'tech', replace: 'tech', clear: 'tech' };
+var NEED_ = { history: 'viewer', photoGet: 'viewer', tplSave: 'owner', addPlaces: 'tech', saveVisit: 'tech', newSite: 'tech', editSite: 'tech', ai: 'tech', whereAmI: 'tech', replace: 'tech', clear: 'tech' };
 function roleOk_(who, op) { var need = has_(NEED_, op) ? NEED_[op] : 'tech'; if (op === 'tplSave' && who.role !== 'viewer' && ownerFallback_(who.email)) return true;   // test-door-21 (R3): B37 here only
   return ROLE_RANK_[who.role] >= ROLE_RANK_[need]; }
 function verifyGoogleToken_(tok) {
@@ -397,6 +403,7 @@ function visitsSave_(b, body) {
     if (byHead['Tech email'] == null && String(fixed['Tech email'] || '').trim()) { if (sh.getMaxColumns && sh.insertColumnAfter && sh.getMaxColumns() <= lastCol) sh.insertColumnAfter(lastCol); sh.getRange(1, lastCol + 1).setValues([['Tech email']]); byHead['Tech email'] = lastCol; head.push('Tech email'); lastCol++; }   // test-door-19: the column, once
     if (byHead['Scan extras'] == null && String(fixed['Scan extras'] || '').trim()) { if (sh.getMaxColumns && sh.insertColumnAfter && sh.getMaxColumns() <= lastCol) sh.insertColumnAfter(lastCol); sh.getRange(1, lastCol + 1).setValues([['Scan extras']]); byHead['Scan extras'] = lastCol; head.push('Scan extras'); lastCol++; }   // test-door-22: the column, once
     if (byHead['Report text'] == null && String(fixed['Report text'] || '').trim()) { if (sh.getMaxColumns && sh.insertColumnAfter && sh.getMaxColumns() <= lastCol) sh.insertColumnAfter(lastCol); sh.getRange(1, lastCol + 1).setValues([['Report text']]); byHead['Report text'] = lastCol; head.push('Report text'); lastCol++; }   // test-door-11: the column, once
+    if (byHead['Photos'] == null && String(fixed['Photos'] || '').trim() !== '' && String(fixed['Photos']).trim() !== '0') { if (sh.getMaxColumns && sh.insertColumnAfter && sh.getMaxColumns() <= lastCol) sh.insertColumnAfter(lastCol); sh.getRange(1, lastCol + 1).setValues([['Photos']]); byHead['Photos'] = lastCol; head.push('Photos'); lastCol++; }   // door-29: the photo count
     if (byHead['Test'] == null && String(fixed['Test'] || '').trim().toLowerCase() === 'yes') { if (sh.getMaxColumns && sh.insertColumnAfter && sh.getMaxColumns() <= lastCol) sh.insertColumnAfter(lastCol); sh.getRange(1, lastCol + 1).setValues([['Test']]); byHead['Test'] = lastCol; head.push('Test'); lastCol++; }   // door-28: a call at a TEST place
     var lastRow = sh.getLastRow(), row = 0;
     if (lastRow > 1) { var ids = sh.getRange(2, vcol + 1, lastRow - 1, 1).getDisplayValues(); for (var i = 0; i < ids.length; i++) if (String(ids[i][0]).trim() === vid) { row = i + 2; break; } }
@@ -788,9 +795,9 @@ function doGet(e) {
 function doPost(e) {
   try {
     var body = (e && e.postData && e.postData.contents) || ''; SS_CACHE_ = null; SCRIPT_VERSION = verNow_();
-    if (body.length > MAX_AI_BODY || (body.length > MAX_VISIT_BODY && body.indexOf('"op":"ai"') < 0)) return out_({ ok: false, error: 'too big' });   // test-door-13: an 'ai' read may be bigger (a picture)
+    if (body.length > MAX_AI_BODY || (body.length > MAX_VISIT_BODY && body.indexOf('"op":"ai"') < 0 && body.indexOf('"op":"photo"') < 0)) return out_({ ok: false, error: 'too big' });   // test-door-13: an 'ai' read may be bigger (a picture); door-29: a photo too
     var b = JSON.parse(body || '{}');
-    if (body.length > MAX_VISIT_BODY && b.op !== 'ai') return out_({ ok: false, error: 'too big' });   // test-door-23 (R11): before session / readTabs too
+    if (body.length > MAX_VISIT_BODY && b.op !== 'ai' && b.op !== 'photo') return out_({ ok: false, error: 'too big' });   // test-door-23 (R11): before session / readTabs too
     if (b.token !== TOKEN) return out_({ ok: false, error: 'bad token' });
     book_();   // test-door-14 (R5): op 'ai' too (only checks this is the test sheet; no lock)
     if (b.op === 'session') return out_(actionSession_(b));
@@ -800,6 +807,9 @@ function doPost(e) {
       if (!roleOk_(who, b.op)) return out_({ ok: false, version: SCRIPT_VERSION, error: who.email + ' (' + who.role + ') may not ' + (b.op === 'tplSave' ? 'save templates (owner only)' : 'save (tech and up)') + '.', needRole: has_(NEED_, b.op) ? NEED_[b.op] : 'tech', role: who.role });   // test-door-20
       b.who = who; b.tech = who.person; b.techKey = who.email; CUR_EMAIL_ = who.email; if (b.fixed && typeof b.fixed === 'object') { b.fixed['Tech'] = who.person; b.fixed['Tech email'] = who.email; } }
     if (b.op === 'ai') return out_(actionAi_(b));   // test-door-13: reads only, never the sheet
+    if (b.op === 'photo') return out_(photo_(b));   // door-29
+    if (b.op === 'photoEdit') return out_(photoEdit_(b));
+    if (b.op === 'photoGet') return out_(photoGet_(b));
     if (body.length > MAX_VISIT_BODY) return out_({ ok: false, error: 'too big' });
     if (b.op === 'saveVisit') return visitsSave_(b, body);
     if (b.op === 'newSite') return newSite_(b);   // test-door-7 part 2 (proof 0.37.0): the site builder
@@ -1092,4 +1102,82 @@ function prepareLive_(dry) {
   if (!rep) rep = ss.insertSheet(PREP_TAB_); else if (rep.getLastRow() > 0) rep.getRange(1, 1, rep.getLastRow(), Math.max(rep.getLastColumn(), 4)).clearContent();
   rep.getRange(1, 1, out.length, 4).setValues(out);
   return (dry ? 'dry run: see the Prepare report tab (' : 'prepared: see the Prepare report tab (') + (out.length - 1) + ' lines)';
+}
+
+// =====================================================================================================================================
+// door-29 (Prompts no. 260 S1): PHOTOS TO DRIVE. See the header. Each door has its own root folder (the live door 'PMI Photos (live)',
+// the test door 'PMI Photos (test)'); nothing here touches the main app's 'PMI Calls'.
+// =====================================================================================================================================
+var PHOTO_PROP_ = 'PHOTOS_FOLDER_ID', PHOTO_MAX_ = 4000000, PHOTO_TAB_ = 'Photos';
+var PHOTO_COLS_ = ['Photo Id', 'Visit Id', 'Place Id', 'System Id', 'Label', 'Note', 'Drive file id', 'Folder id', 'Taken', 'Saved', 'By', 'Size', 'Test', 'Removed'];
+function photoRootName_() { return isLive_() ? 'PMI Photos (live)' : 'PMI Photos (test)'; }
+function photoRoot_() { var P = PropertiesService.getScriptProperties(), id = String(P.getProperty(PHOTO_PROP_) || ''), f = null;
+  if (id) { try { f = DriveApp.getFolderById(id); if (f.isTrashed()) f = null; } catch (e) { f = null; } }
+  if (!f) { f = DriveApp.createFolder(photoRootName_()); P.setProperty(PHOTO_PROP_, f.getId()); }
+  return f; }
+function authorizePhotos() { var f = photoRoot_(), m = 'Drive is allowed. Photos go into the folder "' + f.getName() + '" (only you can open it).', btn = '';
+  try { btn = photoButton_(); } catch (e) { btn = 'The Photos button was not added (' + (e && e.message || e) + '): add an Items row with Content proof-photos.'; }
+  m += ' ' + btn; Logger.log(m); return m; }
+// door-29: the Photos button on the layout, once: a new last cell on the line that holds Scan (Structure Cells + 1, Cell widths + ' 1') and
+// an Items row copied from the Scan row (Id hdr.photos, Content proof-photos, Label / Sub label Photos, Icon image; an Icons row 'image').
+// Nothing is done when an Items row already has Content proof-photos. Undo: delete the Items row, Cells back by 1.
+var PHOTO_ICON_ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-8 7"/></svg>';
+function photoButton_() { var ss = book_(), I = tabOf_(ss, 'Items'), S = tabOf_(ss, 'Structure'); if (!I || !S) return 'No Items / Structure tab: the Photos button was not added.';
+  var all = I.all(), cc = I.col('Content'), ci = I.col('Id'), cl = I.col('Line'), cn = I.col('Cell');
+  if (all.some(function (r) { return String(r[cc]).trim() === 'proof-photos'; })) return 'The Photos button is already on the layout.';
+  var scan = all.filter(function (r) { return String(r[cc]).trim() === 'proof-scan'; })[0]; if (!scan) return 'No Scan button to sit next to: add an Items row with Content proof-photos.';
+  var line = String(scan[cl]).trim(), sr = S.rowOf('Line name', line); if (!sr) return 'Line "' + line + '" is not on the Structure tab: add the Photos button by hand.';
+  var n = Number(S.get(sr, 'Cells')) || 0, w = String(S.get(sr, 'Cell widths') || '').trim(); S.set(sr, 'Cells', String(n + 1)); if (w) S.set(sr, 'Cell widths', w + ' 1');
+  var o = {}; I.head.forEach(function (h, j) { o[h] = scan[j]; }); o['Id'] = 'hdr.photos'; o['Cell'] = String(n + 1); o['Content'] = 'proof-photos'; if ('Label' in o) o['Label'] = 'Photos'; if ('Sub label' in o) o['Sub label'] = 'Photos'; if ('Icon' in o) o['Icon'] = 'image'; I.append(o);
+  var IC = tabOf_(ss, 'Icons'); if (IC && !IC.rowOf('Name', 'image')) IC.append({ 'Name': 'image', 'SVG text': PHOTO_ICON_, 'Notes': 'Photos (door-29)' });
+  return 'The Photos button was added to line "' + line + '" (cell ' + (n + 1) + ', next to Scan). Tap Reload on the phone.'; }
+function photoClip_(s, n) { s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n) : s; }
+function photoSafe_(s, n) { return photoClip_(String(s == null ? '' : s).replace(/[\\\/:*?"<>|\u0000-\u001f]+/g, '-').replace(/\s+/g, ' ').trim(), n); }
+function photoSub_(parent, name, key) { var it = parent.getFolders(); while (it.hasNext()) { var f = it.next(); var nm = String(f.getName()); if (!f.isTrashed() && nm.slice(-key.length) === key) return f; } return parent.createFolder(name); }
+function photoKind_(b) { var u = function (i) { return (b[i] || 0) & 255; }, s4 = function (i) { return String.fromCharCode(u(i), u(i + 1), u(i + 2), u(i + 3)); };
+  if (u(0) === 0xff && u(1) === 0xd8 && u(2) === 0xff) return { mime: 'image/jpeg', ext: '.jpg' };
+  if (u(0) === 0x89 && s4(1).slice(0, 3) === 'PNG') return { mime: 'image/png', ext: '.png' };
+  if (s4(0) === 'RIFF' && s4(8) === 'WEBP') return { mime: 'image/webp', ext: '.webp' };
+  if (s4(4) === 'ftyp' && /^(heic|heix|hevc|heim|heis|mif1|msf1|avif)$/.test(s4(8))) return { mime: s4(8) === 'avif' ? 'image/avif' : 'image/heic', ext: s4(8) === 'avif' ? '.avif' : '.heic' };
+  return null; }
+function photosTab_(ss) { var sh = ss.getSheetByName(PHOTO_TAB_); if (!sh) { sh = ss.insertSheet(PHOTO_TAB_); sh.getRange(1, 1, 1, PHOTO_COLS_.length).setValues([PHOTO_COLS_]); }
+  else if (sh.getLastColumn() < 1 || !String(sh.getRange(1, 1).getDisplayValues()[0][0]).trim()) sh.getRange(1, 1, 1, PHOTO_COLS_.length).setValues([PHOTO_COLS_]);
+  return tabOf_(ss, PHOTO_TAB_); }
+function photoTestPlace_(ss, pid) { var P = tabOf_(ss, 'Places'); if (!P || P.col('Test') < 0) return false; var r = P.rowOf('Place Id', pid); return !!r && /^yes$/i.test(P.get(r, 'Test').trim()); }
+function photoCount_(ss, vid) { var T = tabOf_(ss, PHOTO_TAB_); if (!T) return 0; var cv = T.col('Visit Id'), cr = T.col('Removed'); return T.all().filter(function (r) { return String(r[cv]) === vid && !(cr >= 0 && /^yes$/i.test(String(r[cr]))); }).length; }
+function photoSetCount_(ss, vid) { var sh = ss.getSheetByName('Visits'); if (!sh) return; var V = tabOf_(ss, 'Visits'), r = V.rowOf('Visit Id', vid); if (!r) return;
+  if (V.col('Photos') < 0) { prepEnsureCol_(sh, 'Photos'); V = tabOf_(ss, 'Visits'); } V.set(r, 'Photos', String(photoCount_(ss, vid))); }
+function photo_(b) {
+  var ss = book_(), data = String(b.data || ''), pid = String(b.photoId || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 60), vid = String(b.visitId || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 60), plc = String(b.placeId || '').trim().slice(0, 60);
+  if (!pid || !vid) return { ok: false, error: 'A photo needs its Photo Id and the call\'s Visit Id.' };
+  if (!data) return { ok: false, error: 'No picture was sent.' };
+  if (data.length > Math.ceil(PHOTO_MAX_ * 4 / 3) + 16) return { ok: false, tooBig: true, error: 'That picture is too large (4 MB at most).' };
+  var bytes = Utilities.base64Decode(data); if (bytes.length > PHOTO_MAX_) return { ok: false, tooBig: true, error: 'That picture is too large (4 MB at most).' };
+  var kind = photoKind_(bytes); if (!kind) return { ok: false, error: 'That file is not a picture (JPEG, PNG, HEIC or WebP only).' };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var T = photosTab_(ss), had = T.rowOf('Photo Id', pid); if (had) return { ok: true, photoId: pid, fileId: T.get(had, 'Drive file id'), again: true };
+    var name = photoSafe_(b.placeName || plc || 'Place', 60), sysL = photoSafe_(b.sysLabel || b.systemId || 'SYS 1', 20), taken = /^\d{4}-\d\d-\d\d \d\d:\d\d(:\d\d)?$/.test(String(b.taken || '')) ? String(b.taken) : now_();
+    var root = photoRoot_(), place = photoSub_(root, name + ' - ' + (plc || 'no place'), ' - ' + (plc || 'no place'));
+    var vf = photoSub_(place, taken.slice(0, 10) + ' ' + taken.slice(11, 13) + taken.slice(14, 16) + ' - ' + name + ' - ' + sysL + ' - ' + vid, ' - ' + vid);
+    var n = photoCount_(ss, vid) + 1, label = photoSafe_(b.label || 'Photo', 30), fname = taken.slice(0, 10) + ' ' + taken.slice(11, 19).replace(/:/g, '') + ' - ' + label + ' - ' + n + kind.ext;
+    var file = vf.createFile(Utilities.newBlob(bytes, kind.mime, fname));
+    var test = String(b.test || '').toLowerCase() === 'yes' || photoTestPlace_(ss, plc);
+    T.append({ 'Photo Id': pid, 'Visit Id': vid, 'Place Id': plc, 'System Id': String(b.systemId || '').slice(0, 10), 'Label': label, 'Note': photoClip_(b.note || '', 500), 'Drive file id': file.getId(), 'Folder id': vf.getId(), 'Taken': taken, 'Saved': now_(), 'By': (b.tech || '') + (b.techKey ? ' <' + b.techKey + '>' : ''), 'Size': String(bytes.length), 'Test': test ? 'yes' : '', 'Removed': '' });
+    photoSetCount_(ss, vid);
+    return { ok: true, photoId: pid, fileId: file.getId(), saved: now_(), n: n };
+  } finally { lock.releaseLock(); }
+}
+function photoEdit_(b) { var ss = book_(), pid = String(b.photoId || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 60), T = tabOf_(ss, PHOTO_TAB_), r = T && pid ? T.rowOf('Photo Id', pid) : 0;
+  if (!r) return { ok: false, error: 'That photo is not on the sheet yet.' };
+  if (b.label != null) T.set(r, 'Label', photoSafe_(b.label, 30)); if (b.note != null) T.set(r, 'Note', photoClip_(b.note, 500)); return { ok: true, photoId: pid }; }
+function photoInRoot_(f, rootId) { var cur = f; for (var i = 0; i < 4; i++) { var it = cur.getParents(); if (!it.hasNext()) return false; cur = it.next(); if (cur.getId() === rootId) return true; } return false; }
+function photoGet_(b) { book_(); var id = String(b.fileId || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80), f = null, root = null;
+  if (!id) return { ok: false, error: 'No photo was named.' };
+  try { root = DriveApp.getFolderById(String(PropertiesService.getScriptProperties().getProperty(PHOTO_PROP_) || '')); } catch (e) { root = null; }
+  try { f = DriveApp.getFileById(id); } catch (e) { f = null; }
+  if (!f || !root || f.isTrashed() || !photoInRoot_(f, root.getId())) return { ok: false, error: 'That photo could not be opened.' };
+  var bl = null; if (b.thumb) { try { bl = f.getThumbnail(); } catch (e) { bl = null; } }
+  if (!bl) { if (f.getSize() > PHOTO_MAX_) return { ok: false, error: 'That photo is too large to bring over.' }; bl = f.getBlob(); }
+  return { ok: true, fileId: id, mime: bl.getContentType ? String(bl.getContentType() || f.getMimeType()) : String(f.getMimeType()), thumb: !!(b.thumb && bl !== null && bl.getBytes().length !== f.getSize()), data: Utilities.base64Encode(bl.getBytes()) };
 }

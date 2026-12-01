@@ -976,3 +976,20 @@
   your logo in its Content.
 - Harness: the fake door route matches the script host only (a page address carrying ?door=<script link> is not the door).
 - Tests r119 (6).
+
+## 0.82.0 + door-29 (Prompts no. 260 S1): PHOTOS TO DRIVE
+- Photos button = sheet action 'proof-photos' (authorizePhotos adds it once: a new last cell on the line that holds Scan, Items row
+  hdr.photos copied from Scan, Icons row 'image'). It opens the Photos box (#proof-photosbox, a Panels row 'photos'): Take photo (camera)
+  / From album (several), status line, this system's photos (All systems / This system when the call has several), newest first, each:
+  thumbnail, system + state (waiting / sent / not sent: why / test mode), label chips (Settings 'Photo labels', default Data tag, Before,
+  After, Problem, Other; the first is the default), Note, Delete (only before it is sent). The button shows a count ('2 · 1…' = waiting).
+- Each picture: shrunk on the phone (2048 px long side, JPEG 0.85), kept in IndexedDB 'proofc-photos' with the call token, the open
+  system's row Visit Id (rowVid), place, label, note; 30 at most on the phone (the oldest SENT copy goes first; 30 waiting = refused).
+  Sent one at a time (op photo) when signed in, with a place, out of test mode; retried every 30 s, on 'online', on return to the app.
+  A label / note change after sending = op photoEdit. A new call = the earlier call's SENT copies leave the phone (waiting never).
+- Full screen: a tap on a thumbnail (#proof-photoview): photo fit, double-tap zoom, swipe / ‹ › for the next, × closes, label + note +
+  system + time under it; the phone copy, else the file through op photoGet. Arrows never use transform (the tap flash animates it).
+- Visits 'Photos' = the count (saveVisit fixed + the door after each photo). Door: see door-29 in Code.gs. Root 'PMI Photos (test)' /
+  '(live)' in the door's Drive (Script property PHOTOS_FOLDER_ID), never shared; the main app's 'PMI Calls' is never touched.
+- S2 (next): History thumbnails + full view, Report line, scan 'Keep this photo', delete a sent photo (to a 'Removed' folder).
+- Tests door29 (12), r120 (6); harness fake DriveApp + Utilities blobs.
