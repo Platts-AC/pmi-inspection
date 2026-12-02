@@ -4243,7 +4243,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.90.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.90.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4253,7 +4253,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.90.1', stamp: '2026-12-01 20:28:01', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.90.2', stamp: '2026-12-02 04:25:34', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -9068,6 +9068,8 @@ PROOF_MODULES.define('previous-visits', core => {
 //  Events:  closes on core 'view', 'call' and 'system'.
 //  0.90.1:  no sticky table cells (iPhone Safari): names on the left, visits scrolling sideways on the right, rows matched in height;
 //           opens at the start (Today visible); every column at least 9em, all LEFT-aligned; text cut to 2 lines, tap = full; empty = '\u2013'.
+//  0.90.2:  rows as wide as their cells; the date row is a strip under the title (sideways scroll copied from the part being touched
+//           only); rows lined up again on resize / turn (listener removed by close()).
 //  Never:   changes, fills or saves anything; never shows another system's or place's values.
 // =====================================================================================================================================
 PROOF_MODULES.define('compare-visits', core => {
@@ -9076,7 +9078,7 @@ PROOF_MODULES.define('compare-visits', core => {
   const st = document.createElement('style');
   // 0.90.1 (no. 288 #3): NO sticky table cells (iPhone Safari slid Today under 'Reading'): the names are their own column on the left,
   // the visits scroll sideways on the right; one up-down scroller holds both; rows are matched in height by the code
-  st.textContent = '#proof-compare{position:fixed;inset:0;z-index:2147483647;background:#020617;color:#e2e8f0;display:flex;flex-direction:column;font:14px system-ui,sans-serif}'
+  st.textContent = '#proof-compare{position:fixed;inset:0;z-index:2147483647;background:#020617;color:#e2e8f0;display:flex;flex-direction:column;font:14px system-ui,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}'   /* 0.90.2 (#4): the iPhone does not enlarge the text when turned */
     + '#proof-compare .cv-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 6px) 10px 6px;font-weight:700;font-size:16px;border-bottom:1px solid #1e293b}'
     + '#proof-compare .cv-x{min-width:48px;min-height:48px;border-radius:24px;border:1px solid #64748b;background:rgba(15,23,42,.7);color:#fff;font-size:24px;line-height:1}'
     + '#proof-compare .cv-wrap{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}'
@@ -9084,6 +9086,14 @@ PROOF_MODULES.define('compare-visits', core => {
     + '#proof-compare .cv-names{flex:0 0 7.5em;width:7.5em;background:#0b1220;border-right:1px solid #1e293b}'
     + '#proof-compare .cv-cols{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}'
     + '#proof-compare .cv-row{display:flex;box-sizing:border-box;border-bottom:1px solid #1e293b}'
+    /* 0.90.2 (no. 291 #2): a visits row is as wide as its cells (its line / background reach the last column when scrolled right) */
+    + '#proof-compare .cv-cols .cv-row,#proof-compare .cv-hc .cv-row{width:max-content;min-width:100%}'
+    /* 0.90.2 (no. 291 #5): the date row is its own strip under the title (never scrolls away); NO sticky (iPhone Safari): its sideways
+       scroll follows the visits (and the visits follow it) */
+    + '#proof-compare .cv-hgrid{display:flex;flex:0 0 auto;border-bottom:1px solid #1e293b}'
+    + '#proof-compare .cv-hn{flex:0 0 7.5em;width:7.5em;background:#0b1220;border-right:1px solid #1e293b;box-sizing:border-box}#proof-compare .cv-hn .cv-c{width:100%;flex:1 1 auto}'
+    + '#proof-compare .cv-hc{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}#proof-compare .cv-hc::-webkit-scrollbar{display:none}'
+    + '#proof-compare .cv-hgrid .cv-row{border-bottom:0}'
     + '#proof-compare .cv-c{flex:0 0 126px;width:126px;box-sizing:border-box;padding:8px 10px;text-align:left;overflow:hidden;word-break:normal;overflow-wrap:anywhere}'
     + '#proof-compare .cv-names .cv-c{width:100%;flex:1 1 auto;font-weight:600}'
     + '#proof-compare .cv-head .cv-c{font-size:12px;color:#94a3b8;font-weight:700;background:#0f172a}'
@@ -9091,27 +9101,35 @@ PROOF_MODULES.define('compare-visits', core => {
     + '#proof-compare .cv-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#proof-compare .cv-c.full .cv-t{display:block;-webkit-line-clamp:unset}'
     + '#proof-compare .cv-cm{cursor:pointer}#proof-compare .cv-none{padding:20px;color:#94a3b8}'
     + 'body.light-theme #proof-compare{background:#fff;color:#0f172a}body.light-theme #proof-compare .cv-head .cv-c{background:#f1f5f9;color:#475569}body.light-theme #proof-compare .cv-names{background:#f8fafc;border-right-color:#e2e8f0}'
-    + 'body.light-theme #proof-compare .cv-row,body.light-theme #proof-compare .cv-top{border-bottom-color:#e2e8f0}body.light-theme #proof-compare .cv-today{color:#0e7490}body.light-theme #proof-compare .cv-x{background:#fff;color:#0f172a}';
+    + 'body.light-theme #proof-compare .cv-row,body.light-theme #proof-compare .cv-top,body.light-theme #proof-compare .cv-hgrid{border-bottom-color:#e2e8f0}body.light-theme #proof-compare .cv-hn{background:#f8fafc;border-right-color:#e2e8f0}body.light-theme #proof-compare .cv-today{color:#0e7490}body.light-theme #proof-compare .cv-x{background:#fff;color:#0f172a}';
   document.head.appendChild(st);
   const NOT = /^(job details|contact|equipment|new customer)/i;
   const wanted = F => { const c = String(F.compare || ''); if (c === 'no' || c === 'off') return false; if (c === 'yes' || c === 'on') return true;
     return !NOT.test(String(F.section || '')) && F.saveTab !== 'Places' && F.saveTab !== 'Equipment' && (F.kind === 'number' || F.kind === 'calculated' || core.isComment(F)); };
   const box = () => document.getElementById('proof-compare');
-  function close() { const el = box(); if (el) el.remove(); }
+  let onRz = null;   // 0.90.2 (no. 291 #4): while open, a resize / turn of the phone lines the rows up again; close() removes it
+  function close() { const el = box(); if (el) el.remove(); if (onRz) { removeEventListener('resize', onRz); removeEventListener('orientationchange', onRz); onRz = null; } }
   // match each name row with its visits row (the taller one wins); again after a cell is opened or cut back
-  function level(el) { const L = el.querySelectorAll('.cv-names .cv-row'), R = el.querySelectorAll('.cv-cols .cv-row');
+  function level(el) { const L = el.querySelectorAll('.cv-hn .cv-row, .cv-names .cv-row'), R = el.querySelectorAll('.cv-hc .cv-row, .cv-cols .cv-row');   /* 0.90.2: + the date strip */
+    const w = el.querySelector('.cv-wrap'), hg = el.querySelector('.cv-hgrid'); if (w && hg) hg.style.paddingRight = Math.max(0, w.offsetWidth - w.clientWidth) + 'px';   // a desktop scrollbar: the strip stays as wide as the rows
     L.forEach((l, i) => { const r = R[i]; if (!r) return; l.style.height = r.style.height = ''; const h = Math.ceil(Math.max(l.getBoundingClientRect().height, r.getBoundingClientRect().height)); l.style.height = r.style.height = h + 'px'; }); }
   function open() { const pv = core.use('previous-visits'); if (!pv || !pv.visits) return; close(); core.closeBoxes();
     const vs = pv.visits(), esc = core.esc, DASH = '\u2013', Fs = core.layoutFields().filter(wanted), nums = Fs.filter(F => !core.isComment(F)), cms = Fs.filter(F => core.isComment(F));
     const rows = []; nums.concat(cms).forEach(F => { const cells = [String(core.val(F.id) == null ? '' : core.val(F.id)).trim()].concat(vs.map(r => String(pv.valOf(r, F) || '').trim())); if (cells.every(v => v === '')) return; rows.push({ F, cells, cm: core.isComment(F) }); });
-    const names = '<div class="cv-row cv-head"><div class="cv-c">' + esc(core.T('cv.reading')) + '</div></div>' + rows.map(x => { const u = x.cm ? '' : String(core.unitText(x.F.unit)).trim();
+    const nhead = '<div class="cv-row cv-head"><div class="cv-c">' + esc(core.T('cv.reading')) + '</div></div>', names = rows.map(x => { const u = x.cm ? '' : String(core.unitText(x.F.unit)).trim();
       return '<div class="cv-row"><div class="cv-c cv-name">' + esc(x.F.short || x.F.name) + (u ? '<span class="cv-u">' + esc(u) + '</span>' : '') + '</div></div>'; }).join('');
     const head = '<div class="cv-row cv-head"><div class="cv-c">' + esc(core.T('cv.today')) + '</div>' + vs.map(r => '<div class="cv-c">' + esc(pv.date(r)) + (r && r['Tech'] ? '<span class="cv-u">' + esc(r['Tech']) + '</span>' : '') + '</div>').join('') + '</div>';
-    const cols = head + rows.map(x => '<div class="cv-row">' + x.cells.map((v, i) => '<div class="cv-c' + (i === 0 ? ' cv-today' : '') + (x.cm && v ? ' cv-cm' : '') + '"><span class="cv-t">' + esc(v || DASH) + '</span></div>').join('') + '</div>').join('');
+    const cols = rows.map(x => '<div class="cv-row">' + x.cells.map((v, i) => '<div class="cv-c' + (i === 0 ? ' cv-today' : '') + (x.cm && v ? ' cv-cm' : '') + '"><span class="cv-t">' + esc(v || DASH) + '</span></div>').join('') + '</div>').join('');
     const el = document.createElement('div'); el.id = 'proof-compare'; el.setAttribute('role', 'dialog');
     el.innerHTML = '<div class="cv-top"><span>' + esc(core.T('cv.title')) + '</span><button type="button" class="cv-x" aria-label="' + esc(core.T('cv.close')) + '">\u00d7</button></div>'
+      + (rows.length ? '<div class="cv-hgrid"><div class="cv-hn">' + nhead + '</div><div class="cv-hc">' + head + '</div></div>' : '')
       + '<div class="cv-wrap">' + (rows.length ? '<div class="cv-grid"><div class="cv-names">' + names + '</div><div class="cv-cols">' + cols + '</div></div>' : '<div class="cv-none">' + esc(core.T('cv.none')) + '</div>') + '</div>';
-    document.body.appendChild(el); level(el); const c = el.querySelector('.cv-cols'); if (c) c.scrollLeft = 0;   // opens at the start: Today first
+    document.body.appendChild(el); level(el); const c = el.querySelector('.cv-cols'), hc = el.querySelector('.cv-hc'); if (c) c.scrollLeft = 0; if (hc) hc.scrollLeft = 0;   // opens at the start: Today first
+    if (c && hc) {   // 0.90.2 (no. 291 #5, Danny): only the part the finger is on leads; the other just follows (never copied back: no jitter)
+      let lead = c; const lead1 = x => () => { lead = x; };
+      [[c, hc], [hc, c]].forEach(([a, b]) => { ['touchstart', 'pointerdown', 'wheel'].forEach(ev => a.addEventListener(ev, lead1(a), { passive: true }));
+        a.addEventListener('scroll', () => { if (lead !== a) return; if (Math.abs(b.scrollLeft - a.scrollLeft) >= 1) b.scrollLeft = a.scrollLeft; }, { passive: true }); }); }
+    onRz = () => requestAnimationFrame(() => { const e2 = box(); if (e2) level(e2); }); addEventListener('resize', onRz); addEventListener('orientationchange', onRz);
     el.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('.cv-x')) { close(); return; } const td = e.target.closest('.cv-c.cv-cm'); if (td) { td.classList.toggle('full'); level(el); } }); }
   ['view', 'call', 'system'].forEach(ev => core.on(ev, close));
   return { open, close, isOpen: () => !!box() };
@@ -9134,6 +9152,7 @@ PROOF_MODULES.define('compare-visits', core => {
 //  Exposes: pause(), resume(id), remove(id), list(), hasTok(tok) (used by the photo sender AND phPurge: a paused call's photos are
 //           never purged), open() (the list), the actions 'pause-call' and 'open-paused' (a sheet row may use them), and wraps
 //           'new-call' (the question; 'Finish' = today's New).
+//  0.90.2:  the last Delete closes the list; the Delete question closes with the list (any reason: view / call / system / close).
 //  Never:   closes, reopens or revises a call on the sheet (that needs door ops: no. 277 hard stop); never mixes two calls' values.
 // =====================================================================================================================================
 PROOF_MODULES.define('paused-calls', core => {
@@ -9166,12 +9185,14 @@ PROOF_MODULES.define('paused-calls', core => {
     if (core.hasEntries()) { if (L.length - 1 >= MAX_PAUSED) { core.say(core.T('pc.full', { n: L.length }), 'warn', 7000); return false; } try { core.saveCall('pause'); } catch (x) {} const cur = entry(); L.splice(i, 1); L.unshift(cur); }
     else L.splice(i, 1);
     keep(); closeList(); core.loadCall(e.snap.call, e.snap.view); core.say(core.T('pc.resumed', { t: e.title }), 'done', 4000); return true; }
-  function remove(id) { fresh(); L = L.filter(x => x.id !== id); keep(); paintList(); }
+  function remove(id) { fresh(); L = L.filter(x => x.id !== id); keep(); if (L.length) paintList(); else closeList(); }   /* 0.90.2 (no. 291 #1): the last one gone = the list closes (no empty list) */
   const hasTok = tok => !!tok && L.some(x => x.tok === tok);
   function chip() { let c = document.getElementById('proof-pausedchip'); if (!L.length) { if (c) c.remove(); return; }
     if (!c) { c = document.createElement('button'); c.type = 'button'; c.id = 'proof-pausedchip'; c.addEventListener('click', e => { e.stopPropagation(); open(); }); document.body.appendChild(c); }
     const t = '⏸ ' + core.T('pc.chip', { n: L.length }); if (c.textContent !== t) c.textContent = t; }
-  function closeList() { const e = document.getElementById('proof-paused'); if (e) e.remove(); }
+  let askEl = null;   // 0.90.2 (no. 291 #3): the Delete question this list opened (closes with the list, never left floating)
+  function closeList() { const e = document.getElementById('proof-paused'); if (e) e.remove();
+    if (askEl && askEl === document.getElementById('proof-ask')) core.closeAsk(); askEl = null; }
   ['view', 'call', 'system', 'close'].forEach(ev => core.on(ev, closeList));   // 0.90.1 (no. 288 #2): also 'close' (Scan, Photos, the Notes box open)   // 0.89.2 (Task no. 284 #3): the list never stays over another screen / call / system
   function paintList() { const el = document.getElementById('proof-paused'); if (!el) return; const esc = core.esc;
     el.innerHTML = '<b>' + esc(core.T('pc.title')) + '</b>' + L.map(e => '<div class="pz-row" data-pz="' + esc(e.id) + '"><div>' + esc(e.title) + '</div><div class="pz-sub">' + esc(when(e.at) + (e.systems > 1 ? ' · ' + core.T('pc.systems', { n: e.systems }) : '')) + '</div>'
@@ -9180,7 +9201,7 @@ PROOF_MODULES.define('paused-calls', core => {
   function open() { core.closeBoxes(); closeList(); const el = document.createElement('div'); el.id = 'proof-paused'; el.setAttribute('role', 'dialog'); document.body.appendChild(el); paintList();
     el.addEventListener('click', e => { const b = e.target.closest('[data-pza]'); if (!b) return; e.stopPropagation(); const row = b.closest('[data-pz]'), id = row && row.dataset.pz;
       if (b.dataset.pza === 'close') return closeList(); if (b.dataset.pza === 'resume') return resume(id);
-      const x = L.find(y => y.id === id); if (x) core.ask(core.T('pc.delask', { t: x.title }), [[core.T('pc.delyes'), () => remove(id)], [core.T('pc.keep'), () => {}]]); }); }
+      const x = L.find(y => y.id === id); if (x) { core.ask(core.T('pc.delask', { t: x.title }), [[core.T('pc.delyes'), () => { askEl = null; remove(id); }], [core.T('pc.keep'), () => { askEl = null; }]]); askEl = document.getElementById('proof-ask'); } }); }
   core.action('pause-call', () => pause());   // 0.89.1 (Task S3#4): through core, never window.EngineActions directly
   core.action('open-paused', () => open());
   // New keeps today's two taps (the first saves and says 'Tap New again', the second clears) and, on a call with entries, also offers
@@ -9392,7 +9413,7 @@ PROOF_MODULES.define('pmi-notes', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.90.1';
+  const PROOF_VERSION = '0.90.2';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -11754,7 +11775,7 @@ PROOF_MODULES.define('pmi-notes', core => {
   function scanDiscard() { const S0 = scanS; if (!S0) return; try { woRelease((S0.pics || []).map(p => p.phKey), { to: 'np' }); } catch (e) {}   /* 0.85.3 (#1) */ S0.gen++; (S0.ctrls || []).forEach(c => { try { c.abort(); } catch (e) {} }); S0.ctrls = []; if (S0.rec) { S0.recCancel = true; try { S0.rec.stop(); } catch (e) {} }
     S0.busy = 0; S0.rows = []; S0.reads = []; S0.pics = []; S0.oldPick = {}; S0.status = ''; S0.pend = null; S0.errs = []; S0.sys = ''; S0.match = null; scanKeep(); }
   const scanBusy = () => !!(scanS && (scanS.busy > 0 || scanS.rec));
-  function openScan() { mEmit('close'); /* hook: modules (0.90.1, no. 288 #2) */ closeScan(); try { closeWheel(); } catch (e) {} try { blurNow(); closeCard(); closeFMenu(); closeSignin(); closeTpl(); closeCheck(); } catch (e) {}   /* 0.77.0 (no. 246 S2): one bottom box at a time */
+  function openScan() { mEmit('close'); /* hook: modules (0.90.1, no. 288 #2) */ closeAsk(); /* 0.90.2 (no. 291 #3): no question left floating over Scan / Photos */ closeScan(); try { closeWheel(); } catch (e) {} try { blurNow(); closeCard(); closeFMenu(); closeSignin(); closeTpl(); closeCheck(); } catch (e) {}   /* 0.77.0 (no. 246 S2): one bottom box at a time */
     scanState();
     const el = document.createElement('div'); el.id = 'proof-scan'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('scan.title', { sys: scanSysOf(scanS.sys || scanCur()) }));
     let kind = 'tag'; try { const k = localStorage.getItem('proofc-scan-kind'); if (k && k in SCAN_KINDS) kind = k; } catch (e) {}
@@ -15176,7 +15197,7 @@ PROOF_MODULES.define('pmi-notes', core => {
     list.forEach(x => { if (!phLocal(x) && x.fileId && !phRemote[x.id] && !phGone[x.id]) phFetch(x, true); }); }
   const phAsk = {}, phKind = {};   // 0.83.1: one photoGet at a time per photo and size; phKind = what phRemote holds (t = thumbnail, f = file)
   function phFetch(x, thumb) { const k = x.id + (thumb ? ':t' : ':f'); if (phAsk[k]) return phAsk[k]; return (phAsk[k] = post({ op: 'photoGet', fileId: x.fileId, thumb: !!thumb }).then(d => { if (!d || !d.data) throw new Error('empty'); phRemote[x.id] = 'data:' + (d.mime || 'image/jpeg') + ';base64,' + d.data; phKind[x.id] = d.thumb ? 't' : 'f'; delete phGone[x.id]; phPaint(); phViewPaint(); }).catch(() => { phGone[x.id] = 1; phPaint(); phViewPaint(); }).then(() => { delete phAsk[k]; })); }
-  function openPhotos() { mEmit('close'); /* hook: modules (0.90.1, no. 288 #2) */ try { closeWheel(); } catch (e) {} try { closeSignin(); closeTpl(); closeScan(); closeCheck(); closeFollowList(); } catch (e) {} try { if (document.body.classList.contains('proof-tray-open')) toggleTray(); } catch (e) {}
+  function openPhotos() { mEmit('close'); /* hook: modules (0.90.1, no. 288 #2) */ closeAsk(); /* 0.90.2 (no. 291 #3): no question left floating over Scan / Photos */ try { closeWheel(); } catch (e) {} try { closeSignin(); closeTpl(); closeScan(); closeCheck(); closeFollowList(); } catch (e) {} try { if (document.body.classList.contains('proof-tray-open')) toggleTray(); } catch (e) {}
     let el = document.getElementById('proof-photosbox'); if (!el) { el = document.createElement('div'); el.id = 'proof-photosbox'; document.body.appendChild(el); } el.style.display = ''; phPurge(); phPaint(); phPump(); }
   function closePhotos() { const el = document.getElementById('proof-photosbox'); if (el) el.style.display = 'none'; phViewClose(); }
   window.EngineActions['proof-photos'] = () => openPhotos();
