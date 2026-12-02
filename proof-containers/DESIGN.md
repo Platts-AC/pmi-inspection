@@ -1215,3 +1215,9 @@ modules/45-pmi-notes.js (main app 37k + 37e):
   band height += the strips. getMeta('pvShow') 0-3, getMeta('pvOpen') = the Line names stacked to 3.
 - compare-visits.open(): core.use('previous-visits').visits / valOf / date; rows = core.layoutFields() that pass 'Compare', numbers then
   comments, a row only when some cell has a value; #proof-compare z 2147483647 (as #proof-photoview).
+
+## 0.90.1 (fix round, Prompts no. 288; unpublished)
+- #proof-ask z-index 2147483002 for every question (make.py; the 0.75.0 '~' rule stays, now the same value).
+- MEV 'close': mEmit('close') at the end of closeAllBoxes and at the start of openScan / openPhotos; paused-calls closeList on it.
+- compare-visits: .cv-wrap (up-down) > .cv-grid (flex) > .cv-names (7.5em, never scrolls sideways) + .cv-cols (overflow-x auto, scrollLeft 0
+  at open); each .cv-row in both sides gets the same px height (level(), again after a tap); .cv-c 126 px, left; .cv-t 2-line clamp.
