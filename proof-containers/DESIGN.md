@@ -1370,3 +1370,7 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 - FCTL gets compare, cmpOrder, dec, cmpWith, section, calc (Fields 'Compare order', 'Decimals', 'Compare with').
 - core/11 prefillSystem + core/13 ensureRecords: onePiece(list) = the only piece when its Type is package / RTU / rooftop (PIECE_ID_COL never crosses slots).
 - core/15 save: untickedDefault -> ''.
+
+## 0.97.1 (Prompts no. 324 stage 2)
+- module 24: calcOf(F, r) (F.calc inputs by their Visits columns), specsOnFile(r) (core.history().pieces); hooks MC('history-compare', 'calc' | 'specsOnFile') in core/06 histView2.
+- core/06 histReport: Entry order (eachCell), job lines left out. core/11 paintSpec: the Field's other rating columns. core/07 SCAN_FP_ALIAS: CTOA.

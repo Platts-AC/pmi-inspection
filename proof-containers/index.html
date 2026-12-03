@@ -4284,7 +4284,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.97.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.97.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4294,7 +4294,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.97.0', stamp: '2026-12-03 09:57:30', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.97.1', stamp: '2026-12-03 10:11:28', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -9419,7 +9419,7 @@ PROOF_MODULES.define('history-compare', core => {
     'hc.visit': ['Visit', '0.97.0 Compare (flipped): the visit column heading'], 'hc.showall': ['Show all ({n} hidden)', '0.97.0 Compare: bring hidden visits back'],
     'hc.hidden': ['Visit hidden.', '0.97.0 Compare: after the X on a visit'], 'hc.undo': ['Undo', '0.97.0 Compare: undo a hide'], 'hc.comments': ['Comments', '0.97.0 Compare: the comments cards'],
     'hc.none': ['Nothing to compare yet.', '0.97.0 Compare: no reading has a value'], 'hc.of': ['{i} of {n}', '0.97.0 Compare: which comments card'], 'hc.hide': ['Hide this visit', '0.97.0 Compare: the X on a visit (screen reader)'],
-    'hc.picked': ['{n} ticked visits', '0.97.0 Compare: only the ticked visits are shown'], 'hc.allvisits': ['All visits', '0.97.0 Compare: show every visit again'] });
+    'hc.picked': ['{n} ticked visits', '0.97.0 Compare: only the ticked visits are shown'], 'hc.onfile': ['On file now (not saved with this visit)', '0.97.1 History: the equipment on file shown for a visit without its own'], 'hc.allvisits': ['All visits', '0.97.0 Compare: show every visit again'] });
   core.addSettings({ 'compare screen': 'tab', 'compare comments': 'cards', 'compare hide empty': 'yes', 'rated place (compare)': 'label', 'rated place (history)': 'label' },
     { 'compare screen': ['tab', 'old'], 'compare comments': ['cards', 'grid', 'off'], 'compare hide empty': ['yes', 'no'], 'rated place (compare)': ['label', 'value', 'row', 'off'], 'rated place (history)': ['label', 'value', 'off'] });
   const K = 'proofc-hcmp.v1', esc = core.esc, T = core.T, DASH = '–';
@@ -9438,7 +9438,7 @@ PROOF_MODULES.define('history-compare', core => {
     + '.proof-hc-names .proof-hc-c{width:100%;flex:1 1 auto;font-weight:600}.proof-hc-h .proof-hc-c{font-size:12px;color:#94a3b8;font-weight:700;background:#0f172a}'
     + '.proof-hc-c small{display:block;font-weight:500;font-size:11px;color:#94a3b8}.proof-hc-c .hc-rt{display:inline;color:#67e8f9;font-weight:600}.proof-hc-c.today{color:#67e8f9;font-weight:700}'
     + '.proof-hc-c.diff{color:#fbbf24}.proof-hc-c .hc-x{float:right;min-width:28px;min-height:28px;margin:-4px -4px 0 4px;border-radius:14px;border:1px solid #475569;background:transparent;color:#cbd5e1;font-size:16px;line-height:1}'
-    + '.proof-hc-c.rated{color:#67e8f9;font-size:12px}.proof-hc-none{padding:16px;color:#94a3b8}'
+    + '.proof-hc-c.rated{color:#67e8f9;font-size:12px}.proof-hc-c .hc-calc{display:inline;font-size:10px;color:#a78bfa}.proof-hi-calc{font-size:10px;color:#a78bfa}body.light-theme .proof-hc-c .hc-calc,body.light-theme .proof-hi-calc{color:#6d28d9}.proof-hc-none{padding:16px;color:#94a3b8}'
     + '.proof-hc-cards{margin:12px 0 0}.proof-hc-ch{display:flex;align-items:center;justify-content:space-between;font:700 14px system-ui,sans-serif;margin:0 0 6px}'
     + '.proof-hc-ch button{min-width:44px;min-height:40px;border-radius:20px;border:1px solid #475569;background:transparent;color:#e2e8f0;font-size:18px}'
     + '.proof-hc-card{border:1px solid #334155;border-radius:12px;padding:8px 10px;touch-action:pan-y}.proof-hc-card .hc-ln{padding:4px 0;border-bottom:1px solid #1e293b}.proof-hc-card .hc-ln b{display:block;font-size:12px;color:#94a3b8}'
@@ -9458,6 +9458,16 @@ PROOF_MODULES.define('history-compare', core => {
     let v = sp && sp.v != null ? String(sp.v).trim() : ''; if (!v) v = core.realVal(W.id); if (!v && W.visitsCol) { const r = (rowsForLatest || a.rows()).find(x => a.hg(x, W.visitsCol) !== ''); if (r) v = a.hg(r, W.visitsCol); }
     if (!v) return ''; const tag = W.short || W.card || W.name || W.id, tol = /target/i.test((W.name || '') + ' ' + (W.id || '')) && F.tol ? ' ±' + F.tol : '';
     return tag + ' ' + fmt(W, v) + tol; }
+  // 0.97.1 (no. 324 stage 2, Scratch 263 (2)): a calculated reading left blank on an old / imported visit is worked out from that visit's
+  // raw readings with the same calculation as Entry (marked 'calc', never written to the sheet)
+  function calcOf(F, r) { const D = (F && (F.calc || (core.fieldDef(F.id) || {}).calc)) || null; if (!D || !D.rule || typeof D.rule.fn !== 'function' || !Array.isArray(D.inputs)) return '';
+    const a = A(), xs = D.inputs.map(id => { const G = a.fields().find(x => x.id === id) || core.fieldDef(id); return G && G.visitsCol ? a.numOf(a.hg(r, G.visitsCol)) : null; });
+    if (xs.some(x => x === null || x === undefined)) return ''; try { const v = D.rule.fn(...xs); return v == null ? '' : String(v); } catch (e) { return ''; } }
+  // 0.97.1 (Scratch 260 (3)): a visit with no equipment saved on its row (every imported one): the system's equipment ON FILE NOW, with ratings
+  const ONFILE_COLS = ['Type', 'Brand', 'Model', 'Serial', 'Mfg date', 'Refrigerant', 'Tons', 'RLA', 'LRA', 'ODF FLA', 'IDF FLA', 'Herm cap', 'ODF cap', 'IDF cap', 'MCA', 'Max breaker', 'Max fuse', 'Metering', 'Filter size', 'Factory charge', 'Target SC'];
+  function specsOnFile(r) { const a = A(), ps = a.pieces(a.hg(r, 'Place Id'), a.hg(r, 'System Id') || 'A'); if (!ps.length) return '';
+    return '<div class="proof-hi-note">' + esc(T('hc.onfile')) + '</div>' + ps.map(p => '<div class="proof-hi-grp"><div class="proof-hi-gh">' + esc([p.cols['Type'] || p.slot, p.cols['Model']].filter(Boolean).join(' ')) + '</div>'
+      + ONFILE_COLS.filter(c => String(p.cols[c] == null ? '' : p.cols[c]).trim()).map(c => '<div class="proof-hi-kv"><span>' + esc(c) + '</span><b>' + esc(String(p.cols[c]).replace(/^'/, '')) + '</b></div>').join('') + '</div>').join(''); }
   const place = scr => { const p = set('rated place (' + scr + ')'); return ['label', 'value', 'row', 'off'].indexOf(p) >= 0 ? p : 'label'; };
   const nameOf = F => F.short || F.name || F.visitsCol;
   const unitOf = F => { const u = String(core.unitText ? core.unitText(F.unit || '') : (F.unit || '')).trim(); return u; };
@@ -9484,12 +9494,12 @@ PROOF_MODULES.define('history-compare', core => {
     if (picks.length >= 2) vs = vs.filter(r => picks.indexOf(a.hg(r, 'Visit Id')) >= 0);
     const today = here && a.callSys() === cur;
     const Fs = ordered(a.fields().filter(wanted)), nums = Fs.filter(F => !isCm(F)), cms = Fs.filter(isCm);
-    const cols = (today ? [{ k: 'today', today: true, head: T('hc.today'), sub: '', get: F => core.realVal(F.id) }] : []).concat(vs.map(r => ({ k: a.hg(r, 'Visit Id'), head: shortDate(a.hg(r, 'Date')), sub: a.hg(r, 'Tech'), get: F => a.hg(r, F.visitsCol) })));
+    const cols = (today ? [{ k: 'today', today: true, head: T('hc.today'), sub: '', get: F => core.realVal(F.id) }] : []).concat(vs.map(r => ({ k: a.hg(r, 'Visit Id'), head: shortDate(a.hg(r, 'Date')), sub: a.hg(r, 'Tech'), get: F => a.hg(r, F.visitsCol) !== '' ? a.hg(r, F.visitsCol) : calcOf(F, r), calc: F => a.hg(r, F.visitsCol) === '' && calcOf(F, r) !== '' })));
     const key = hist.places.join('|') + '#' + cur, hid = S.hide[key] || [], showAll = !!S.all[key];
     const filled = c => nums.some(F => String(c.get(F) || '').trim() !== '');
     const emptyOff = set('compare hide empty') !== 'no';
     let hiddenN = 0; const shown = cols.filter(c => { if (c.today) return true; const off = hid.indexOf(c.k) >= 0 || (emptyOff && !filled(c) && !(cms.length && cms.some(F => String(c.get(F) || '').trim()))); if (off) hiddenN++; return showAll || !off; });
-    const rows = nums.map(F => ({ F, cells: shown.map(c => fmt(F, c.get(F))) })).filter(x => x.cells.some(v => v !== ''));
+    const rows = nums.map(F => ({ F, cells: shown.map(c => fmt(F, c.get(F))), calc: shown.map(c => !!(c.calc && c.calc(F))) })).filter(x => x.cells.some(v => v !== ''));
     return { a, sys, cur, cols: shown, rows, cms, key, hiddenN, picks, today, all: vs };
   }
   function compareHtml(hist) {
@@ -9505,7 +9515,7 @@ PROOF_MODULES.define('history-compare', core => {
     const all = rows.concat(cmRows);
     const lab = x => { const t = rp === 'off' || x.cm ? '' : ratedText(x.F, m.all), u = x.cm ? '' : unitOf(x.F); return esc(nameOf(x.F)) + (rp === 'label' && t ? ' <span class="hc-rt">(' + esc(t) + ')</span>' : '') + (u ? '<small>' + esc(u) + '</small>' : ''); };
     const cellCls = (x, i, v) => 'proof-hc-c' + (m.cols[i] && m.cols[i].today ? ' today' : '') + (i > 0 && !x.cm && A().cmpDiff(v, x.cells[0], x.F.tol || 0) ? ' diff' : '');
-    const val = (x, i, v) => esc(v === '' ? DASH : v) + (rp === 'value' && i === 0 && v !== '' && !x.cm && ratedText(x.F, m.all) ? '<small>' + esc(ratedText(x.F, m.all)) + '</small>' : '');
+    const val = (x, i, v) => esc(v === '' ? DASH : v) + (x.calc && x.calc[i] ? ' <small class="hc-calc">' + esc(T('hist.calc')) + '</small>' : '') + (rp === 'value' && i === 0 && v !== '' && !x.cm && ratedText(x.F, m.all) ? '<small>' + esc(ratedText(x.F, m.all)) + '</small>' : '');
     const colHead = c => esc(c.head || '') + (c.sub ? '<small>' + esc(c.sub) + '</small>' : '') + (c.today ? '' : '<button type="button" class="hc-x" data-hc="x:' + esc(c.k) + '" aria-label="' + esc(T('hc.hide')) + '">×</button>');
     let names, body;
     if (!S.flip) {
@@ -9549,7 +9559,7 @@ PROOF_MODULES.define('history-compare', core => {
   document.addEventListener('touchend', e => { if (sx == null || !e.changedTouches[0]) return; const d = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(d) > 40) act('card:' + (d < 0 ? 1 : -1)); }, { passive: true, capture: true });
   // the old full-screen Compare button (module 22) opens this tab unless Settings 'Compare screen' = old
   function openFromCall() { const a = A(), pid = a.callPid(); if (!pid || set('compare screen') === 'old') return false; S.tab = 'compare'; S.sys = a.callSys(); S.picks = []; keep(); a.open([pid], a.callTitle() || pid, ''); return true; }
-  return { html, bar, label, dec: (F, v) => dec(F, v), openFromCall, state: () => JSON.parse(JSON.stringify(S)), level };
+  return { html, bar, label, dec: (F, v) => dec(F, v), calc: (F, r) => calcOf(F, r), specsOnFile, openFromCall, state: () => JSON.parse(JSON.stringify(S)), level };
 });
 
 // ---- module file: modules/30-paused-calls.js
@@ -10167,7 +10177,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.97.0';
+  const PROOF_VERSION = '0.97.1';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -10267,6 +10277,7 @@ PROOF_MODULES.define('autofill-test', core => {
     'hist.rebuilt': ['Rebuilt from the saved values (this visit was saved before the report was kept).', 'History visit: an old report'],
     'hist.norep': ['No report lines.', 'History visit: nothing in its report'],
     'hist.nospecs': ['No equipment or specs saved on this visit.', 'History visit: Equipment & specs empty'],
+    'hist.calc': ['calc', '0.97.1 History / Compare: a value worked out from the visit\u2019s readings (not saved with it)'],
     'hist.noread': ['No readings saved on this visit.', 'History visit: Readings empty'],
     'hist.v.specs': ['Equipment & specs', 'History visit: view chip'],
     'hist.v.readings': ['Readings', 'History visit: view chip'],
@@ -12286,7 +12297,11 @@ PROOF_MODULES.define('autofill-test', core => {
   const HIST_PLACE = ['Customer Name', 'Address', 'Phone', 'Phone 1 name', 'Phone 2', 'Phone 2 name', 'Phone 3', 'Phone 3 name', 'Phone 4', 'Phone 4 name', 'Email', 'Email 1 name', 'Email 2', 'Email 2 name', 'Email 3', 'Email 3 name', 'Access codes', 'Site notes', 'Site', 'Building', 'System', 'Unit'];
   function histReport(r) {   // the text the customer got; an older visit: rebuilt from its saved values with the sheet's In report lines
     const t = hg(r, 'Report text'); if (t) return { text: t, rebuilt: false };
-    const lines = []; (FCTL || []).forEach(F => { if (!F.visitsCol || F.inReport === 'no') return; const v = hg(r, F.visitsCol); if (v === '') return; lines.push((F.name || F.visitsCol) + ': ' + v + (F.unit && /^-?[\d.]+$/.test(v) ? ' ' + F.unit : '')); });
+    // 0.97.1 (no. 324 stage 2, Scratch 260): rebuilt in the Entry (screen) order, not the Visits column order; Call type, Unit, Customer and
+    // Address are left out (they are the job, not the report)
+    const pos = {}; let n0 = 0; try { eachCell(engineState, p => { const F = p.proofField; if (F && !(F.id in pos)) pos[F.id] = n0++; }); } catch (e) {}
+    const JOBX = /^(call type|unit|customer( name)?|address|customer address)$/i, order = (FCTL || []).map((F, i) => ({ F, i })).sort((a, b) => { const x = a.F.id in pos ? pos[a.F.id] : 1e6 + a.i, y = b.F.id in pos ? pos[b.F.id] : 1e6 + b.i; return x - y; }).map(o => o.F);
+    const lines = []; order.forEach(F => { if (!F.visitsCol || F.inReport === 'no' || JOBX.test(String(F.name || '').trim()) || JOBX.test(String(F.visitsCol || '').trim()) || /^f:(callType|unit|customer|customerName|address)$/.test(F.id)) return; const v = hg(r, F.visitsCol); if (v === '') return; lines.push((F.name || F.visitsCol) + ': ' + v + (F.unit && /^-?[\d.]+$/.test(v) ? ' ' + F.unit : '')); });
     if (hg(r, 'Recap') && !lines.some(l => /^Recap:/.test(l))) lines.push('Recap: ' + hg(r, 'Recap'));
     return { text: (sysName(r) ? sysName(r) + '\n' : '') + lines.join('\n'), rebuilt: true };
   }
@@ -12371,10 +12386,11 @@ PROOF_MODULES.define('autofill-test', core => {
   function histRates(r) {   // 0.48.0 (PART B (5), C): the visit's ratings (the Visits 'Rated ...' columns) and the Field each one belongs to (Pre-fill spec)
     const out = []; Object.keys(RATING_HEAD).forEach(c => { const v = hg(r, RATING_HEAD[c]); if (v === '') return; const F = (FCTL || []).find(x => x.prefill === 'spec' && (x.saveCols || []).indexOf(c) >= 0) || null; out.push({ c, col: RATING_HEAD[c], v, F }); }); return out; }
   function histView2(r, which) {
-    const Fs = (FCTL || []).filter(F => F.visitsCol && hviewOf(F) === which && hg(r, F.visitsCol) !== ''), pk = hist.use || [], can = which === 'specs' && useOn(r), Rs = which === 'specs' ? histRates(r) : [];
-    if (!Fs.length && !Rs.length) return '<div class="proof-empty">' + esc(which === 'specs' ? T('hist.nospecs') : T('hist.noread')) + '</div>';
+    const hv = F => hg(r, F.visitsCol) !== '' ? hg(r, F.visitsCol) : (MC('history-compare', 'calc', F, r) || ''), calcd = F => hg(r, F.visitsCol) === '' && hv(F) !== '';   /* 0.97.1 (no. 324 stage 2): a blank calculated reading worked out from the visit's raw readings */
+    const Fs = (FCTL || []).filter(F => F.visitsCol && hviewOf(F) === which && hv(F) !== ''), pk = hist.use || [], can = which === 'specs' && useOn(r), Rs = which === 'specs' ? histRates(r) : [];
+    if (!Fs.length && !Rs.length) { const oh = which === 'specs' ? MC('history-compare', 'specsOnFile', r) : ''; if (oh) return oh; return '<div class="proof-empty">' + esc(which === 'specs' ? T('hist.nospecs') : T('hist.noread')) + '</div>'; }   /* 0.97.1: the equipment on file now */
     const lines = Fs.map(F => { const tk = can && !isSerial(F), on = pk.indexOf(F.id) >= 0;
-      return '<div class="proof-hi-kv' + (tk ? ' tk' : '') + '"' + (tk ? ' data-huse="' + esc(F.id) + '"' : '') + '>' + (tk ? '<span class="proof-hi-tick" role="checkbox" aria-checked="' + on + '">' + (on ? '✓' : '') + '</span>' : '') + '<span>' + (MC('history-compare', 'label', F, r) || esc(F.name || F.visitsCol)) + '</span><b>' + esc((MC('history-compare', 'dec', F, hg(r, F.visitsCol)) || hg(r, F.visitsCol)) + (F.unit && /^-?[\d.]+$/.test(hg(r, F.visitsCol)) ? ' ' + F.unit : '')) + '</b></div>'; }).join('');   /* 0.97.0: rated / target on the label, decimals (module 24) */
+      return '<div class="proof-hi-kv' + (tk ? ' tk' : '') + '"' + (tk ? ' data-huse="' + esc(F.id) + '"' : '') + '>' + (tk ? '<span class="proof-hi-tick" role="checkbox" aria-checked="' + on + '">' + (on ? '✓' : '') + '</span>' : '') + '<span>' + (MC('history-compare', 'label', F, r) || esc(F.name || F.visitsCol)) + '</span><b>' + esc((MC('history-compare', 'dec', F, hv(F)) || hv(F)) + (F.unit && /^-?[\d.]+$/.test(hv(F)) ? ' ' + F.unit : '')) + (calcd(F) ? ' <small class="proof-hi-calc">' + esc(T('hist.calc')) + '</small>' : '') + '</b></div>'; }).join('');   /* 0.97.0: rated / target on the label, decimals (module 24) */
     const noFile = can && !call.__file && Rs.some(R => R.F), rl = Rs.map(R => { const tk = can && !!R.F && !!call.__file, id = 'r:' + R.c, on = pk.indexOf(id) >= 0, u = R.F && R.F.unit && /^-?[\d.]+$/.test(R.v) ? ' ' + R.F.unit : '';
       return '<div class="proof-hi-kv' + (tk ? ' tk' : '') + '"' + (tk ? ' data-huse="' + esc(id) + '"' : '') + '>' + (tk ? '<span class="proof-hi-tick" role="checkbox" aria-checked="' + on + '">' + (on ? '✓' : '') + '</span>' : '') + '<span>' + esc(R.col) + '</span><b>' + esc(R.v + u) + '</b></div>'; }).join('');   // 0.48.0: the ratings of that visit
     const bar = can ? '<div class="proof-hi-usebar"><button type="button" data-huseall="1">' + esc(T('use.tickall')) + '</button><button type="button" data-husego="1"' + (pk.length ? '' : ' disabled') + '>' + esc(T('use.go')) + (pk.length ? ' (' + pk.length + ')' : '') + '</button>' + (histUndo && histUndo.until > Date.now() ? '<button type="button" data-huseundo="1">' + esc(T('use.undo')) + '</button>' : '') + '<i>' + esc(T('use.into', { sys: sysLabelNow() })) + '</i></div>' : '';
@@ -12530,7 +12546,7 @@ PROOF_MODULES.define('autofill-test', core => {
     return { map, labels }; }
   const scanFieldOf = id => (FCTL || []).find(F => F.id === id) || null;
   // 0.95.1 (no. 320): the Fieldpiece 'Refrigerant Diagnostics' screen's names; SH / SC; the motors an amps reading belongs to
-  const SCAN_FP_ALIAS = [[/^outdoor\s*(ambient|air|temp)/i, ['Outdoor Dry Bulb', 'ODB', 'Outdoor Temperature', 'Outdoor Air Temperature']], [/^target\s*(sc|subcool)/i, ['Target Subcooling', 'Target SC']],
+  const SCAN_FP_ALIAS = [[/^outdoor\s*(ambient|air|temp)/i, ['Outdoor Dry Bulb', 'ODB', 'Outdoor Temperature', 'Outdoor Air Temperature']], [/^(condenser\s*td|ctoa)/i, ['CTOA', 'Condenser TD', 'Condenser Temperature Over Ambient']],   /* 0.97.1 (no. 324 stage 2) */ [/^target\s*(sc|subcool)/i, ['Target Subcooling', 'Target SC']],
     [/^target\s*(sh|superheat)/i, ['Target Superheat', 'Target SH']], [/^metering/i, ['Metering Device', 'Metering']]];
   const SCAN_SHSC = [['superheat', ['Superheat', 'Actual Superheat', 'SH', 'Actual SH']], ['subcooling', ['Subcooling', 'Actual Subcooling', 'SC', 'Actual SC']]];
   const SCAN_MOTORS = [['comp', /compressor|\bcomp\b|herm|start\s*winding|\brla\b/i, ['Compressor Amps', 'Compressor Amps Measured', 'Compressor Amp Draw']],
@@ -14510,7 +14526,8 @@ PROOF_MODULES.define('autofill-test', core => {
     document.querySelectorAll('#viewport-canvas-frame .proof-spec').forEach(x => { const p = boxCell(x.closest('.proof-cell') && x.closest('.proof-cell').querySelector('.proof-box')); if (!p || !p.proofField || !hintOf(p.proofField)) x.remove(); });
     document.querySelectorAll('#viewport-canvas-frame .proof-box').forEach(bx => { const p = boxCell(bx); if (!p || !p.proofField || edOf(p)) return; const sp = hintOf(p.proofField); if (!sp) return;
       const cell = bx.closest('.proof-cell'); if (!cell) return; let el = cell.querySelector('.proof-spec'); if (!el) { el = document.createElement('span'); el.className = 'proof-spec'; el.setAttribute('aria-label', 'from file'); cell.appendChild(el); }
-      const t = sp.word + ' ' + sp.v + (sp.unit ? ' ' + sp.unit : ''); if (el.textContent !== t) el.textContent = t; bx.classList.add('has-spec');
+      const more = sp.cols ? Object.keys(sp.cols).filter(c => String(sp.cols[c]) !== String(sp.v) && String(sp.cols[c]).trim()).map(c => c + ' ' + sp.cols[c]) : [];   /* 0.97.1 (no. 324 stage 2): LRA (and any other rating of the Field) beside RLA */
+      const t = sp.word + ' ' + sp.v + (sp.unit ? ' ' + sp.unit : '') + (more.length ? ' \u00b7 ' + more.join(' \u00b7 ') : ''); if (el.textContent !== t) el.textContent = t; bx.classList.add('has-spec');
       const part = cell.closest('.grid-split-partition'), u = part && part.querySelector('span.font-mono.text-cyan-400'), cr = cell.getBoundingClientRect();   // 0.52.0 (PART H): left of the box's own unit (the corner sub label)
       let rt = 6; if (u && u.getClientRects().length) { const ur = u.getBoundingClientRect(); if (ur.right > cr.right - 40 && ur.width < 60) rt = Math.max(6, Math.round(cr.right - ur.left + 6)); } const rs = rt + 'px'; if (el.style.right !== rs) el.style.right = rs;
       if (!bx.dataset.acts) { const pr = (rt + el.offsetWidth + 6) + 'px'; if (bx.style.getPropertyValue('padding-right') !== pr) bx.style.setProperty('padding-right', pr, 'important'); bx.dataset.specpad = '1'; } });   // 0.85.1 (no. 270 item 3): the box text / 'Needs ...' ends before the hint
@@ -15977,7 +15994,8 @@ PROOF_MODULES.define('autofill-test', core => {
       realVal: id => { try { if (untickedDefault(id)) return ''; } catch (e) {} return String(call[id] == null ? '' : call[id]).trim(); },   /* 0.97.0 (no. 324): an unticked pinned default is not a value */
       history: () => ({ state: () => hist, rows: () => histRows(), one: () => histOneRow(), hg: (r, k) => hg(r, k), sysName: r => sysName(r), paint: () => paintHist(), keep: () => lsSet(K_HISTNAV, hist),
         open: (places, title, sys) => openHistory(places, title, sys), fields: () => FCTL || [], numOf: v => numOf(v), eqThatDay: r => eqThatDay(r), report: r => histReport(r), cmpDiff: (a, b, t) => cmpDiff(a, b, t),
-        callPid: () => callPid(), callTitle: () => { try { return callTitle(); } catch (e) { return ''; } }, callSys: () => (call.__sys && call.__sys.cur) || 'A', sysLabels: () => (call.__sys && call.__sys.labels) || {}, spec: () => (call.__file && call.__file.spec) || {}, net: () => histNet }),   /* 0.97.0 (no. 324): module 24 history-compare */ callType: () => callView.callType || '', sysCount: () => (call.__sys && call.__sys.order ? call.__sys.order.length : 1),
+        callPid: () => callPid(), callTitle: () => { try { return callTitle(); } catch (e) { return ''; } }, callSys: () => (call.__sys && call.__sys.cur) || 'A', sysLabels: () => (call.__sys && call.__sys.labels) || {}, spec: () => (call.__file && call.__file.spec) || {}, net: () => histNet,
+        pieces: (pid, sid) => ((ONFILE && ONFILE.pieces) || []).filter(x => x.place === pid && (x.system || 'A') === (sid || 'A') && x.status === 'active') }),   /* 0.97.1: the equipment on file now */   /* 0.97.0 (no. 324): module 24 history-compare */ callType: () => callView.callType || '', sysCount: () => (call.__sys && call.__sys.order ? call.__sys.order.length : 1),
       snapshot: () => ({ call: JSON.parse(JSON.stringify(call)), view: JSON.parse(JSON.stringify(callView)) }), visitToken: () => phTok(), saveCall: why => saveCall(why), ask: (t, c) => ask(t, c),
       armNew: () => { newArmed = Date.now(); }, openCount: () => allOpenCount(), closeAsk: () => closeAsk(),
       clearCall: () => clearCallNow(),   // 0.92.0: the body is clearCallNow (core/05 Test ON / OFF uses it too)
