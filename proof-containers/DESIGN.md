@@ -1362,3 +1362,11 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 - manifest.webmanifest (start_url / id ./index.html, scope ./, standalone), icons/, sw.js (network-first page, cache-first icons, never
   version.json), modules/05-install.js (registers on https; removes the manifest link on iPhone; EngineActions['install-app']).
 - The public release copies index.html, version.json, DESIGN.md, manifest.webmanifest, sw.js, icons/ (+ test-script/Code.gs when the door changed).
+
+## 0.97.0 (Prompts no. 324 stage 1)
+- modules/24-history-compare.js; hooks MC('history-compare', 'html' | 'bar') in core/08 histHtml, 'label' | 'dec' in core/06 histView2.
+- Doors: core.history() (rows / state / hg / sysName / paint / keep / open / fields / numOf / cmpDiff / callPid / callSys / callTitle / spec / net),
+  core.realVal (untickedDefault = a pinned default not ticked; NOT the auto date).
+- FCTL gets compare, cmpOrder, dec, cmpWith, section, calc (Fields 'Compare order', 'Decimals', 'Compare with').
+- core/11 prefillSystem + core/13 ensureRecords: onePiece(list) = the only piece when its Type is package / RTU / rooftop (PIECE_ID_COL never crosses slots).
+- core/15 save: untickedDefault -> ''.

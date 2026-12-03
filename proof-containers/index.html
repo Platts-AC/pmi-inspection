@@ -4284,7 +4284,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.96.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.97.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4294,7 +4294,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.96.0', stamp: '2026-12-03 08:59:23', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.97.0', stamp: '2026-12-03 09:57:30', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -9369,9 +9369,10 @@ PROOF_MODULES.define('compare-visits', core => {
   function level(el) { const L = el.querySelectorAll('.cv-hn .cv-row, .cv-names .cv-row'), R = el.querySelectorAll('.cv-hc .cv-row, .cv-cols .cv-row');   /* 0.90.2: + the date strip */
     const w = el.querySelector('.cv-wrap'), hg = el.querySelector('.cv-hgrid'); if (w && hg) hg.style.paddingRight = Math.max(0, w.offsetWidth - w.clientWidth) + 'px';   // a desktop scrollbar: the strip stays as wide as the rows
     L.forEach((l, i) => { const r = R[i]; if (!r) return; l.style.height = r.style.height = ''; const h = Math.ceil(Math.max(l.getBoundingClientRect().height, r.getBoundingClientRect().height)); l.style.height = r.style.height = h + 'px'; }); }
-  function open() { const pv = core.use('previous-visits'); if (!pv || !pv.visits) return; close(); core.closeBoxes();
+  function open() { { const hc = core.use('history-compare'); if (hc && hc.openFromCall && hc.openFromCall()) return; }   /* 0.97.0 (no. 324): the Compare TAB of History, unless Settings 'Compare screen' = old */
+    const pv = core.use('previous-visits'); if (!pv || !pv.visits) return; close(); core.closeBoxes();
     const vs = pv.visits(), esc = core.esc, DASH = '\u2013', Fs = core.layoutFields().filter(wanted), nums = Fs.filter(F => !core.isComment(F)), cms = Fs.filter(F => core.isComment(F));
-    const rows = []; nums.concat(cms).forEach(F => { const cells = [String(core.val(F.id) == null ? '' : core.val(F.id)).trim()].concat(vs.map(r => String(pv.valOf(r, F) || '').trim())); if (cells.every(v => v === '')) return; rows.push({ F, cells, cm: core.isComment(F) }); });
+    const rows = []; nums.concat(cms).forEach(F => { const cells = [core.realVal ? core.realVal(F.id) : String(core.val(F.id) == null ? '' : core.val(F.id)).trim()]   /* 0.97.0 (no. 324 bug): an unticked pinned default is not today's value */.concat(vs.map(r => String(pv.valOf(r, F) || '').trim())); if (cells.every(v => v === '')) return; rows.push({ F, cells, cm: core.isComment(F) }); });
     const nhead = '<div class="cv-row cv-head"><div class="cv-c">' + esc(core.T('cv.reading')) + '</div></div>', names = rows.map(x => { const u = x.cm ? '' : String(core.unitText(x.F.unit)).trim();
       return '<div class="cv-row"><div class="cv-c cv-name">' + esc(x.F.short || x.F.name) + (u ? '<span class="cv-u">' + esc(u) + '</span>' : '') + '</div></div>'; }).join('');
     const head = '<div class="cv-row cv-head"><div class="cv-c">' + esc(core.T('cv.today')) + '</div>' + vs.map(r => '<div class="cv-c">' + esc(pv.date(r)) + (r && r['Tech'] ? '<span class="cv-u">' + esc(r['Tech']) + '</span>' : '') + '</div>').join('') + '</div>';
@@ -9389,6 +9390,166 @@ PROOF_MODULES.define('compare-visits', core => {
     el.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('.cv-x')) { close(); return; } const td = e.target.closest('.cv-c.cv-cm'); if (td) { td.classList.toggle('full'); level(el); } }); }
   ['view', 'call', 'system'].forEach(ev => core.on(ev, close));
   return { open, close, isOpen: () => !!box() };
+});
+
+// ---- module file: modules/24-history-compare.js
+// =====================================================================================================================================
+// MODULE history-compare (proof 0.97.0, Prompts no. 324 stage 1; Scratch pad 251, 259-264: Danny 2026-12-02): ONE History screen.
+// CONTRACT
+//  Does:    History gets two tabs on top: Visits (today's list; a visit still opens with Equipment & specs / Readings / Report / Everything)
+//           and COMPARE: every visit of ONE system (chips to switch system), Today first when this call is that place and system:
+//           readings as rows, visits as columns (FLIP: visits as rows, remembered on the phone); the label column stays put while the
+//           visits slide sideways (no sticky cells: iPhone). Which readings and their order come from the sheet (Fields 'Compare' yes / no,
+//           'Compare order'); every reading keeps the same decimals in every column (Fields 'Decimals'); its rated / target value sits on
+//           the label ('Compressor (RLA 21.2)', 'SC (TSC 13 ±3)', Fields 'Compare with'; Settings 'Rated place (Compare)' / '(History)':
+//           label / value / row / off). Visit columns with nothing in the shown rows can be left out (Settings 'Compare hide empty'),
+//           an X on a visit header hides it, 'Show all (N hidden)' brings them back, Undo after a hide. Comments are not in the grid:
+//           one card per visit with the comments stacked, < > and a swipe between visits (Settings 'Compare comments': cards / grid / off).
+//           A cell that differs from the first column (by the Field's Compare tolerance) is amber. Ticking 2-3 visits + Compare keeps
+//           today's 'Compare up to 3' table this round (with the old screen, Danny 2026-12-03 (c)). The old full-screen Compare (module 22) opens this tab unless Settings 'Compare screen' = old.
+//  Reads:   core.history() (rows / state / hg / sysName / paint / keep / open / fields / numOf / cmpDiff / callPid / callSys / callTitle /
+//           spec), core.realVal (Today: an unticked pinned default is not a value), core.isComment / fieldDef / unitText / setOf / T / esc.
+//  Hooks:   MC('history-compare', 'html' | 'bar' | 'label' | 'dec') from core/08 histHtml and core/06 histView2.
+//  Keeps:   localStorage 'proofc-hcmp.v1' = { tab, flip, sys, hide: { '<places>#<sys>': [visit ids] }, all: { key: true }, card } (this phone).
+//  Never:   changes, fills or saves a value; never shows another system's values in a column.
+// =====================================================================================================================================
+PROOF_MODULES.define('history-compare', core => {
+  core.addLabels({ 'hc.tab.visits': ['Visits', '0.97.0 History: the visit list tab'], 'hc.tab.compare': ['Compare', '0.97.0 History: the Compare tab'],
+    'hc.flip': ['Flip', '0.97.0 Compare: visits as rows / as columns'], 'hc.today': ['Today', '0.97.0 Compare: this call\'s column'], 'hc.reading': ['Reading', '0.97.0 Compare: the label column heading'],
+    'hc.visit': ['Visit', '0.97.0 Compare (flipped): the visit column heading'], 'hc.showall': ['Show all ({n} hidden)', '0.97.0 Compare: bring hidden visits back'],
+    'hc.hidden': ['Visit hidden.', '0.97.0 Compare: after the X on a visit'], 'hc.undo': ['Undo', '0.97.0 Compare: undo a hide'], 'hc.comments': ['Comments', '0.97.0 Compare: the comments cards'],
+    'hc.none': ['Nothing to compare yet.', '0.97.0 Compare: no reading has a value'], 'hc.of': ['{i} of {n}', '0.97.0 Compare: which comments card'], 'hc.hide': ['Hide this visit', '0.97.0 Compare: the X on a visit (screen reader)'],
+    'hc.picked': ['{n} ticked visits', '0.97.0 Compare: only the ticked visits are shown'], 'hc.allvisits': ['All visits', '0.97.0 Compare: show every visit again'] });
+  core.addSettings({ 'compare screen': 'tab', 'compare comments': 'cards', 'compare hide empty': 'yes', 'rated place (compare)': 'label', 'rated place (history)': 'label' },
+    { 'compare screen': ['tab', 'old'], 'compare comments': ['cards', 'grid', 'off'], 'compare hide empty': ['yes', 'no'], 'rated place (compare)': ['label', 'value', 'row', 'off'], 'rated place (history)': ['label', 'value', 'off'] });
+  const K = 'proofc-hcmp.v1', esc = core.esc, T = core.T, DASH = '–';
+  let S = (() => { try { return Object.assign({ tab: 'visits', flip: false, sys: '', hide: {}, all: {}, card: 0, picks: [] }, JSON.parse(localStorage.getItem(K) || '{}')); } catch (e) { return { tab: 'visits', flip: false, sys: '', hide: {}, all: {}, card: 0, picks: [] }; } })();
+  const keep = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
+  let undo = null;   // { key, id, until }
+  const A = () => core.history(), set = k => String((core.setOf && core.setOf(k)) || '').trim().toLowerCase();
+  const st = document.createElement('style');
+  st.textContent = '.proof-hc-tabs{display:flex;gap:6px;margin:0 0 8px}.proof-hc-tabs button{flex:1 1 0;min-height:40px;border-radius:10px;border:1px solid #334155;background:transparent;color:#cbd5e1;font:700 14px system-ui,sans-serif}'
+    + '.proof-hc-tabs button.on{background:#0e7490;border-color:#0e7490;color:#fff}'
+    + '.proof-hc-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.proof-hc-bar button{min-height:34px;padding:0 10px;border-radius:17px;border:1px solid #475569;background:transparent;color:#cbd5e1;font:600 13px system-ui,sans-serif}'
+    + '.proof-hc-bar button.on{background:#334155;color:#fff}.proof-hc-bar .hc-undo{border-color:#f59e0b;color:#fde68a}'
+    + '.proof-hc-grid{display:flex;align-items:flex-start;border-top:1px solid #1e293b}.proof-hc-names{flex:0 0 auto;width:40%;max-width:190px;border-right:1px solid #1e293b}'
+    + '.proof-hc-cols{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}'
+    + '.proof-hc-row{display:flex;border-bottom:1px solid #1e293b}.proof-hc-c{flex:0 0 92px;width:92px;box-sizing:border-box;padding:6px 8px;font:14px system-ui,sans-serif;overflow-wrap:anywhere}'
+    + '.proof-hc-names .proof-hc-c{width:100%;flex:1 1 auto;font-weight:600}.proof-hc-h .proof-hc-c{font-size:12px;color:#94a3b8;font-weight:700;background:#0f172a}'
+    + '.proof-hc-c small{display:block;font-weight:500;font-size:11px;color:#94a3b8}.proof-hc-c .hc-rt{display:inline;color:#67e8f9;font-weight:600}.proof-hc-c.today{color:#67e8f9;font-weight:700}'
+    + '.proof-hc-c.diff{color:#fbbf24}.proof-hc-c .hc-x{float:right;min-width:28px;min-height:28px;margin:-4px -4px 0 4px;border-radius:14px;border:1px solid #475569;background:transparent;color:#cbd5e1;font-size:16px;line-height:1}'
+    + '.proof-hc-c.rated{color:#67e8f9;font-size:12px}.proof-hc-none{padding:16px;color:#94a3b8}'
+    + '.proof-hc-cards{margin:12px 0 0}.proof-hc-ch{display:flex;align-items:center;justify-content:space-between;font:700 14px system-ui,sans-serif;margin:0 0 6px}'
+    + '.proof-hc-ch button{min-width:44px;min-height:40px;border-radius:20px;border:1px solid #475569;background:transparent;color:#e2e8f0;font-size:18px}'
+    + '.proof-hc-card{border:1px solid #334155;border-radius:12px;padding:8px 10px;touch-action:pan-y}.proof-hc-card .hc-ln{padding:4px 0;border-bottom:1px solid #1e293b}.proof-hc-card .hc-ln b{display:block;font-size:12px;color:#94a3b8}'
+    + 'body.light-theme .proof-hc-h .proof-hc-c{background:#f1f5f9;color:#475569}body.light-theme .proof-hc-row,body.light-theme .proof-hc-grid{border-color:#e2e8f0}body.light-theme .proof-hc-names{border-right-color:#e2e8f0}'
+    + 'body.light-theme .proof-hc-c.today,body.light-theme .proof-hc-c .hc-rt,body.light-theme .proof-hc-c.rated{color:#0e7490}body.light-theme .proof-hc-c.diff{color:#b45309}body.light-theme .proof-hc-tabs button:not(.on),body.light-theme .proof-hc-bar button:not(.on){color:#334155}body.light-theme .proof-hc-bar .hc-undo{color:#92400e}body.light-theme .proof-hc-tabs button.on{background:#cffafe;border-color:#0e7490;color:#155e75}body.light-theme .proof-hc-bar button.on{background:#e2e8f0;color:#0f172a}';
+  document.head.appendChild(st);
+
+  // ---- the readings: which, order, decimals, rated / target ------------------------------------------------------------------------
+  const isCm = F => { try { return !!core.isComment(core.fieldDef(F.id) || F); } catch (e) { return false; } };
+  const wanted = F => { const c = String(F.compare || ''); if (!F.visitsCol) return false; if (c === 'no' || c === 'off') return false; if (c === 'yes' || c === 'on') return true;
+    return F.saveTab !== 'Places' && !(F.saveTab === 'Equipment' && F.prefill !== 'spec') && (F.kind === 'number' || F.kind === 'calculated' || isCm(F)); };   // a reading with a rating on file (Pre-fill spec) is a reading
+  const ordered = Fs => Fs.map((F, i) => ({ F, i })).sort((a, b) => { const x = a.F.cmpOrder == null ? Infinity : a.F.cmpOrder, y = b.F.cmpOrder == null ? Infinity : b.F.cmpOrder; return x === y ? a.i - b.i : x - y; }).map(o => o.F);
+  function dec(F, v) { if (!F || F.dec == null) return ''; const t = String(v == null ? '' : v).trim(); if (!/^-?\d+(\.\d+)?$/.test(t)) return ''; return Number(t).toFixed(F.dec); }
+  const fmt = (F, v) => dec(F, v) || String(v == null ? '' : v).trim();
+  const fieldOf = k => { const k2 = String(k || '').trim().toLowerCase(); if (!k2) return null; return A().fields().find(F => String(F.id).toLowerCase() === k2 || String(F.id).toLowerCase() === 'f:' + k2 || String(F.visitsCol || '').toLowerCase() === k2 || String(F.name || '').toLowerCase() === k2) || null; };
+  function ratedText(F, rowsForLatest) { if (!F || !F.cmpWith) return ''; const W = fieldOf(F.cmpWith); if (!W) return ''; const a = A(), sp = a.spec()[W.id];
+    let v = sp && sp.v != null ? String(sp.v).trim() : ''; if (!v) v = core.realVal(W.id); if (!v && W.visitsCol) { const r = (rowsForLatest || a.rows()).find(x => a.hg(x, W.visitsCol) !== ''); if (r) v = a.hg(r, W.visitsCol); }
+    if (!v) return ''; const tag = W.short || W.card || W.name || W.id, tol = /target/i.test((W.name || '') + ' ' + (W.id || '')) && F.tol ? ' ±' + F.tol : '';
+    return tag + ' ' + fmt(W, v) + tol; }
+  const place = scr => { const p = set('rated place (' + scr + ')'); return ['label', 'value', 'row', 'off'].indexOf(p) >= 0 ? p : 'label'; };
+  const nameOf = F => F.short || F.name || F.visitsCol;
+  const unitOf = F => { const u = String(core.unitText ? core.unitText(F.unit || '') : (F.unit || '')).trim(); return u; };
+
+  // ---- the hooks from the core History ------------------------------------------------------------------------------------------
+  function bar(hist) { if (!hist || hist.mode !== 'list') return ''; return '<div class="proof-hc-tabs"><button type="button" data-hc="tab:visits"' + (S.tab !== 'compare' ? ' class="on"' : '') + '>' + esc(T('hc.tab.visits')) + '</button><button type="button" data-hc="tab:compare"' + (S.tab === 'compare' ? ' class="on"' : '') + '>' + esc(T('hc.tab.compare')) + '</button></div>'; }
+  function html(hist) {
+    if (hist.mode !== 'list' || S.tab !== 'compare') return null;
+    setTimeout(level, 0); return compareHtml(hist); }
+  function label(F, r) { const p = place('history'); if (p === 'off') return null; const t = ratedText(F); if (!t) return null;
+    return p === 'label' ? esc(F.name || F.visitsCol) + ' <small class="hc-rt">(' + esc(t) + ')</small>' : null; }
+
+  // ---- the Compare tab --------------------------------------------------------------------------------------------------------------
+  const sysOf = r => A().hg(r, 'System Id') || 'A';
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const shortDate = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || '')); if (!m) return String(d || ''); const y = Number(m[1]); return MON[Number(m[2]) - 1] + ' ' + Number(m[3]) + (y !== new Date().getFullYear() ? ', ' + y : ''); };
+  function model(hist) {
+    const a = A(), all = a.rows().filter(r => !/^test junk$/i.test(a.hg(r, 'Status'))), sys = [];
+    all.forEach(r => { const id = sysOf(r); if (!sys.some(x => x.id === id)) sys.push({ id, name: a.sysName(r) || ('System ' + id) }); }); sys.sort((x, y) => x.id.localeCompare(y.id));
+    const pid = a.callPid(), here = !!(pid && hist.places.indexOf(pid) >= 0);
+    let cur = S.sys && sys.some(x => x.id === S.sys) ? S.sys : (hist.sys || (here ? a.callSys() : '') || (sys[0] && sys[0].id) || 'A');
+    if (here && !sys.some(x => x.id === a.callSys())) { const L = a.sysLabels(); sys.push({ id: a.callSys(), name: L[a.callSys()] || ('System ' + a.callSys()) }); }
+    let vs = all.filter(r => sysOf(r) === cur); const picks = (S.picks || []).filter(id => vs.some(r => a.hg(r, 'Visit Id') === id));
+    if (picks.length >= 2) vs = vs.filter(r => picks.indexOf(a.hg(r, 'Visit Id')) >= 0);
+    const today = here && a.callSys() === cur;
+    const Fs = ordered(a.fields().filter(wanted)), nums = Fs.filter(F => !isCm(F)), cms = Fs.filter(isCm);
+    const cols = (today ? [{ k: 'today', today: true, head: T('hc.today'), sub: '', get: F => core.realVal(F.id) }] : []).concat(vs.map(r => ({ k: a.hg(r, 'Visit Id'), head: shortDate(a.hg(r, 'Date')), sub: a.hg(r, 'Tech'), get: F => a.hg(r, F.visitsCol) })));
+    const key = hist.places.join('|') + '#' + cur, hid = S.hide[key] || [], showAll = !!S.all[key];
+    const filled = c => nums.some(F => String(c.get(F) || '').trim() !== '');
+    const emptyOff = set('compare hide empty') !== 'no';
+    let hiddenN = 0; const shown = cols.filter(c => { if (c.today) return true; const off = hid.indexOf(c.k) >= 0 || (emptyOff && !filled(c) && !(cms.length && cms.some(F => String(c.get(F) || '').trim()))); if (off) hiddenN++; return showAll || !off; });
+    const rows = nums.map(F => ({ F, cells: shown.map(c => fmt(F, c.get(F))) })).filter(x => x.cells.some(v => v !== ''));
+    return { a, sys, cur, cols: shown, rows, cms, key, hiddenN, picks, today, all: vs };
+  }
+  function compareHtml(hist) {
+    const m = model(hist), rp = place('compare'), cmMode = ['cards', 'grid', 'off'].indexOf(set('compare comments')) >= 0 ? set('compare comments') : 'cards';
+    const sysChips = m.sys.length > 1 ? m.sys.map(s => '<button type="button" data-hc="sys:' + esc(s.id) + '"' + (s.id === m.cur ? ' class="on"' : '') + '>' + esc(s.name) + '</button>').join('') : '';
+    const tools = '<button type="button" data-hc="flip"' + (S.flip ? ' class="on"' : '') + '>' + esc(T('hc.flip')) + '</button>'
+      + (m.hiddenN && !S.all[m.key] ? '<button type="button" data-hc="all">' + esc(T('hc.showall', { n: m.hiddenN })) + '</button>' : '')
+      + (undo && undo.until > Date.now() && undo.key === m.key ? '<button type="button" class="hc-undo" data-hc="undo">' + esc(T('hc.undo')) + '</button>' : '')
+      + (m.picks.length >= 2 ? '<button type="button" data-hc="unpick">' + esc(T('hc.allvisits')) + '</button><span>' + esc(T('hc.picked', { n: m.picks.length })) + '</span>' : '');
+    const head = '<div class="proof-hi-title">' + esc(String(hist.title || '')) + '</div>' + bar(hist) + '<div class="proof-hc-bar">' + sysChips + tools + '</div>';
+    const rows = m.rows.slice(), cmRows = cmMode === 'grid' ? m.cms.map(F => ({ F, cm: true, cells: m.cols.map(c => String(c.get(F) || '').trim()) })).filter(x => x.cells.some(Boolean)) : [];
+    if (!rows.length && !cmRows.length) return '<div class="proof-hi proof-hc">' + head + '<div class="proof-hc-none">' + esc(T('hc.none')) + '</div>' + cards(m, cmMode) + '</div>';
+    const all = rows.concat(cmRows);
+    const lab = x => { const t = rp === 'off' || x.cm ? '' : ratedText(x.F, m.all), u = x.cm ? '' : unitOf(x.F); return esc(nameOf(x.F)) + (rp === 'label' && t ? ' <span class="hc-rt">(' + esc(t) + ')</span>' : '') + (u ? '<small>' + esc(u) + '</small>' : ''); };
+    const cellCls = (x, i, v) => 'proof-hc-c' + (m.cols[i] && m.cols[i].today ? ' today' : '') + (i > 0 && !x.cm && A().cmpDiff(v, x.cells[0], x.F.tol || 0) ? ' diff' : '');
+    const val = (x, i, v) => esc(v === '' ? DASH : v) + (rp === 'value' && i === 0 && v !== '' && !x.cm && ratedText(x.F, m.all) ? '<small>' + esc(ratedText(x.F, m.all)) + '</small>' : '');
+    const colHead = c => esc(c.head || '') + (c.sub ? '<small>' + esc(c.sub) + '</small>' : '') + (c.today ? '' : '<button type="button" class="hc-x" data-hc="x:' + esc(c.k) + '" aria-label="' + esc(T('hc.hide')) + '">×</button>');
+    let names, body;
+    if (!S.flip) {
+      names = '<div class="proof-hc-row proof-hc-h"><div class="proof-hc-c">' + esc(T('hc.reading')) + '</div></div>' + all.map(x => '<div class="proof-hc-row"><div class="proof-hc-c">' + lab(x) + '</div></div>'
+        + (rp === 'row' && !x.cm && ratedText(x.F, m.all) ? '<div class="proof-hc-row hc-rrow"><div class="proof-hc-c rated">' + esc(ratedText(x.F, m.all)) + '</div></div>' : '')).join('');
+      body = '<div class="proof-hc-row proof-hc-h">' + m.cols.map(c => '<div class="proof-hc-c">' + colHead(c) + '</div>').join('') + '</div>'
+        + all.map(x => '<div class="proof-hc-row">' + x.cells.map((v, i) => '<div class="' + cellCls(x, i, v) + '">' + val(x, i, v) + '</div>').join('') + '</div>'
+          + (rp === 'row' && !x.cm && ratedText(x.F, m.all) ? '<div class="proof-hc-row hc-rrow">' + m.cols.map(() => '<div class="proof-hc-c rated"></div>').join('') + '</div>' : '')).join('');
+    } else {   // visits as rows: the visit column stays, the readings slide
+      names = '<div class="proof-hc-row proof-hc-h"><div class="proof-hc-c">' + esc(T('hc.visit')) + '</div></div>' + m.cols.map(c => '<div class="proof-hc-row"><div class="proof-hc-c' + (c.today ? ' today' : '') + '">' + colHead(c) + '</div></div>').join('');
+      body = '<div class="proof-hc-row proof-hc-h">' + all.map(x => '<div class="proof-hc-c">' + lab(x) + '</div>').join('') + '</div>'
+        + m.cols.map((c, i) => '<div class="proof-hc-row">' + all.map(x => '<div class="' + cellCls(x, i, x.cells[i]) + '">' + val(x, i, x.cells[i]) + '</div>').join('') + '</div>').join('');
+    }
+    return '<div class="proof-hi proof-hc">' + head + '<div class="proof-hc-grid' + (S.flip ? ' flip' : '') + '"><div class="proof-hc-names">' + names + '</div><div class="proof-hc-cols">' + body + '</div></div>' + cards(m, cmMode) + '</div>';
+  }
+  function cards(m, mode) { if (mode !== 'cards' || !m.cms.length) return '';
+    const cs = m.cols.map(c => ({ c, ls: m.cms.map(F => ({ F, v: String(c.get(F) || '').trim() })).filter(x => x.v) })).filter(x => x.ls.length); if (!cs.length) return '';
+    const i = Math.max(0, Math.min(S.card || 0, cs.length - 1)), cur = cs[i];
+    return '<div class="proof-hc-cards"><div class="proof-hc-ch"><button type="button" data-hc="card:-1"' + (i === 0 ? ' disabled' : '') + '>‹</button><span>' + esc(T('hc.comments')) + ' · ' + esc(cur.c.today ? T('hc.today') : cur.c.head) + (cur.c.sub ? ' · ' + esc(cur.c.sub) : '') + ' · ' + esc(T('hc.of', { i: i + 1, n: cs.length })) + '</span><button type="button" data-hc="card:1"' + (i === cs.length - 1 ? ' disabled' : '') + '>›</button></div>'
+      + '<div class="proof-hc-card" data-hcn="' + cs.length + '">' + cur.ls.map(x => '<div class="hc-ln"><b>' + esc(nameOf(x.F)) + '</b>' + esc(x.v) + '</div>').join('') + '</div></div>'; }
+  // rows of the label column and of the sliding part line up (the taller one wins)
+  function level() { document.querySelectorAll('#viewport-canvas-frame .proof-hc-grid').forEach(g => { const L = g.querySelectorAll('.proof-hc-names > .proof-hc-row'), R = g.querySelectorAll('.proof-hc-cols > .proof-hc-row');
+    if (g.classList.contains('flip')) { /* flipped: the same row count (head + one per visit) */ }
+    L.forEach((l, i) => { const r = R[i]; if (!r) return; l.style.height = r.style.height = ''; const h = Math.ceil(Math.max(l.getBoundingClientRect().height, r.getBoundingClientRect().height)); l.style.height = r.style.height = h + 'px'; }); }); }
+  addEventListener('resize', () => requestAnimationFrame(level));
+
+  // ---- taps ------------------------------------------------------------------------------------------------------------------------
+  function act(k) { const a = A(), hist = a.state(); if (!hist) return; const m = S.tab === 'compare' ? model(hist) : null;
+    if (k.indexOf('tab:') === 0) { S.tab = k.slice(4); if (S.tab === 'visits') S.picks = []; hist.mode = 'list'; }
+    else if (k.indexOf('sys:') === 0) { S.sys = k.slice(4); S.card = 0; }
+    else if (k === 'flip') S.flip = !S.flip;
+    else if (k === 'all' && m) S.all[m.key] = true;
+    else if (k === 'unpick') { S.picks = []; hist.pick = []; }
+    else if (k.indexOf('x:') === 0 && m) { const id = k.slice(2); S.all[m.key] = false; const h = S.hide[m.key] = S.hide[m.key] || []; if (h.indexOf(id) < 0) h.push(id); undo = { key: m.key, id, until: Date.now() + 8000 }; setTimeout(() => { if (undo && undo.until <= Date.now()) { undo = null; try { A().paint(); } catch (e) {} } }, 8200); }
+    else if (k === 'undo' && undo) { const h = S.hide[undo.key] || []; const j = h.indexOf(undo.id); if (j >= 0) h.splice(j, 1); undo = null; }
+    else if (k.indexOf('card:') === 0) S.card = Math.max(0, (S.card || 0) + Number(k.slice(5)));
+    else return;
+    keep(); try { a.keep(); } catch (e) {} a.paint(); }
+  document.addEventListener('click', e => { const t = e.target && e.target.closest && e.target.closest('#viewport-canvas-frame .proof-hist [data-hc]'); if (!t || t.disabled) return; e.preventDefault(); e.stopImmediatePropagation(); act(t.dataset.hc); }, true);
+  let sx = null; document.addEventListener('touchstart', e => { const c = e.target && e.target.closest && e.target.closest('.proof-hc-card'); sx = c && e.touches[0] ? e.touches[0].clientX : null; }, { passive: true, capture: true });
+  document.addEventListener('touchend', e => { if (sx == null || !e.changedTouches[0]) return; const d = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(d) > 40) act('card:' + (d < 0 ? 1 : -1)); }, { passive: true, capture: true });
+  // the old full-screen Compare button (module 22) opens this tab unless Settings 'Compare screen' = old
+  function openFromCall() { const a = A(), pid = a.callPid(); if (!pid || set('compare screen') === 'old') return false; S.tab = 'compare'; S.sys = a.callSys(); S.picks = []; keep(); a.open([pid], a.callTitle() || pid, ''); return true; }
+  return { html, bar, label, dec: (F, v) => dec(F, v), openFromCall, state: () => JSON.parse(JSON.stringify(S)), level };
 });
 
 // ---- module file: modules/30-paused-calls.js
@@ -10006,7 +10167,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.96.0';
+  const PROOF_VERSION = '0.97.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -11070,6 +11231,7 @@ PROOF_MODULES.define('autofill-test', core => {
   const choicesRaw = F => { const c = commentOf(F), out = [], seen = {}; (c ? c.list : []).concat(c ? (c.people[cmNf(DEVICE)] || c.people['everyone'] || []) : [], myComments(F.id), defaultsFor(F)).forEach(r => { if (!r) return; const t = String(r).replace(DIR_RX, ''); if (t && !seen[t]) { seen[t] = 1; out.push({ t, d: cmDir(r) }); } }); return out; };
   const choicesOf = F => choicesRaw(F).map(x => x.t);
   function commentFields() { const seen = {}, out = []; eachCell(engineState, p => { const F = p.proofField; if (F && !seen[F.id] && commentOf(F)) { seen[F.id] = 1; out.push(F); } }); return out; }
+  const untickedDefault = k => !okOf(k) && call.__def && call.__def[k] != null && call[k] === call.__def[k];   // 0.97.0 (no. 324 a): a pinned default not ticked (today's auto date is NOT one)
   const untouchedDefault = k => (call.__auto && call.__auto[k] != null && call[k] === call.__auto[k]) || (!okOf(k) && call.__def && call.__def[k] != null && call[k] === call.__def[k]);   // 0.26.0 (C1): today's date filled by the page is not 'typed'
   function stampDate() {   // 0.26.0 (C1): every call starts with today's date in each Fields Kind date box, unless a date is already there
     const d = new Date(), t = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); let any = false;
@@ -12212,7 +12374,7 @@ PROOF_MODULES.define('autofill-test', core => {
     const Fs = (FCTL || []).filter(F => F.visitsCol && hviewOf(F) === which && hg(r, F.visitsCol) !== ''), pk = hist.use || [], can = which === 'specs' && useOn(r), Rs = which === 'specs' ? histRates(r) : [];
     if (!Fs.length && !Rs.length) return '<div class="proof-empty">' + esc(which === 'specs' ? T('hist.nospecs') : T('hist.noread')) + '</div>';
     const lines = Fs.map(F => { const tk = can && !isSerial(F), on = pk.indexOf(F.id) >= 0;
-      return '<div class="proof-hi-kv' + (tk ? ' tk' : '') + '"' + (tk ? ' data-huse="' + esc(F.id) + '"' : '') + '>' + (tk ? '<span class="proof-hi-tick" role="checkbox" aria-checked="' + on + '">' + (on ? '✓' : '') + '</span>' : '') + '<span>' + esc(F.name || F.visitsCol) + '</span><b>' + esc(hg(r, F.visitsCol) + (F.unit && /^-?[\d.]+$/.test(hg(r, F.visitsCol)) ? ' ' + F.unit : '')) + '</b></div>'; }).join('');
+      return '<div class="proof-hi-kv' + (tk ? ' tk' : '') + '"' + (tk ? ' data-huse="' + esc(F.id) + '"' : '') + '>' + (tk ? '<span class="proof-hi-tick" role="checkbox" aria-checked="' + on + '">' + (on ? '✓' : '') + '</span>' : '') + '<span>' + (MC('history-compare', 'label', F, r) || esc(F.name || F.visitsCol)) + '</span><b>' + esc((MC('history-compare', 'dec', F, hg(r, F.visitsCol)) || hg(r, F.visitsCol)) + (F.unit && /^-?[\d.]+$/.test(hg(r, F.visitsCol)) ? ' ' + F.unit : '')) + '</b></div>'; }).join('');   /* 0.97.0: rated / target on the label, decimals (module 24) */
     const noFile = can && !call.__file && Rs.some(R => R.F), rl = Rs.map(R => { const tk = can && !!R.F && !!call.__file, id = 'r:' + R.c, on = pk.indexOf(id) >= 0, u = R.F && R.F.unit && /^-?[\d.]+$/.test(R.v) ? ' ' + R.F.unit : '';
       return '<div class="proof-hi-kv' + (tk ? ' tk' : '') + '"' + (tk ? ' data-huse="' + esc(id) + '"' : '') + '>' + (tk ? '<span class="proof-hi-tick" role="checkbox" aria-checked="' + on + '">' + (on ? '✓' : '') + '</span>' : '') + '<span>' + esc(R.col) + '</span><b>' + esc(R.v + u) + '</b></div>'; }).join('');   // 0.48.0: the ratings of that visit
     const bar = can ? '<div class="proof-hi-usebar"><button type="button" data-huseall="1">' + esc(T('use.tickall')) + '</button><button type="button" data-husego="1"' + (pk.length ? '' : ' disabled') + '>' + esc(T('use.go')) + (pk.length ? ' (' + pk.length + ')' : '') + '</button>' + (histUndo && histUndo.until > Date.now() ? '<button type="button" data-huseundo="1">' + esc(T('use.undo')) + '</button>' : '') + '<i>' + esc(T('use.into', { sys: sysLabelNow() })) + '</i></div>' : '';
@@ -12939,6 +13101,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (!hist.sys) return base + ' · ' + T('hist.allsys'); const lab = (ss[hist.sys]) || (rows.find(r => hg(r, 'System Id') === hist.sys) ? sysName(rows.find(r => hg(r, 'System Id') === hist.sys)) : ''); return lab ? base + ' · ' + sysShow(lab) : t; }
   function histHtml() {
     if (!hist) return '<div class="proof-hi"><div class="proof-empty">' + esc(T('hist.start')) + '</div></div>';
+    { const mh = MC('history-compare', 'html', hist); if (mh) return mh; }   /* 0.97.0 (no. 324): the Compare tab (module 24) */
     const all = histRows(), head = '<div class="proof-hi-title">' + esc(histTitle(all)) + '</div>';
     if (hist.mode === 'cmp') { const c = cmpHtml(); if (c) return c; }
     if (hist.mode === 'one') { const r = histOneRow();
@@ -12955,7 +13118,7 @@ PROOF_MODULES.define('autofill-test', core => {
       (hist.places.length > 1 && hg(r, 'Address') ? '<i>' + esc(hg(r, 'Address')) + '</i>' : '') + '<span>' + histCardHtml(r) + '</span>' + (eqLine(r) ? '<em class="proof-hi-eq">' + esc(eqLine(r)) + '</em>' : '') + (junk(r) ? '<em>' + esc(T('hist.junk')) + '</em>' : r._legacy ? '<em>' + esc(T('hist.legacy')) + '</em>' : r._mine && histNet.st === 'ok' ? '<em>' + esc(T('hist.mine.long')) + '</em>' : '') + '</button>').join('');
     const none = histNet.st === 'loading' && !all.length ? '' : '<div class="proof-empty">' + esc(all.length ? T('hist.nonesys') : T('hist.none')) + '</div>';
     const cmpBar = '<div class="proof-hi-cmpbar">' + (pk.length ? '<button type="button" data-hcmp="1"' + (pk.length < 2 ? ' disabled' : '') + '>' + esc(pk.length === 1 ? T('cmp.btn1') : T('cmp.btn', { n: pk.length })) + '</button><button type="button" data-hclear="1">' + esc(T('cmp.clear')) + '</button>' : '<span>' + esc(T('cmp.tick')) + '</span>') + '</div>';
-    return '<div class="proof-hi">' + head + histFilterBar(all) + (rows.length > 1 ? cmpBar : '') + (st ? '<div class="proof-hi-st">' + esc(st) + '</div>' : '') + '<div class="proof-hi-list">' + (list || none) + '</div></div>';
+    return '<div class="proof-hi">' + head + (MC('history-compare', 'bar', hist) || '') + histFilterBar(all) + (rows.length > 1 ? cmpBar : '') + (st ? '<div class="proof-hi-st">' + esc(st) + '</div>' : '') + '<div class="proof-hi-list">' + (list || none) + '</div></div>';
   }
   window.EngineSlots['history'] = { render() { if (hist && !histNet.st) { histNet.st = 'loading'; setTimeout(histFetch, 0); } return '<div class="proof-hist">' + histHtml() + '</div>'; } };   // after a reload on History: look again
   const paintHist = () => document.querySelectorAll('#viewport-canvas-frame .proof-hist').forEach(el => { el.innerHTML = histHtml(); });
@@ -13752,7 +13915,7 @@ PROOF_MODULES.define('autofill-test', core => {
   }
   const STRUCTURE_COLS = ['Screen', 'Section', 'Column', 'Line name', 'Cells', 'Cell widths', 'Line height', 'Column width', 'Freeze', 'Fold', 'Widths like'];   // Widths like: 0.51.0 (PART H)   // Fold: C2a
   const ITEM_SKIP = { 'Id': 1, 'Line': 1, 'Cell': 1, 'Weight': 1, 'Field': 1, 'Recipe': 1, 'Join with': 1, 'Join sep': 1, 'Label size': 1 };   // placing / recipe columns (every other column is look); a cell's width lives on Structure 'Cell widths' (Danny, Q-015)
-  const FIELDS_COLS = ['Field Id', 'Name', 'Short label', 'Aliases', 'Kind', 'Unit', 'Hard min', 'Hard max', 'Report wording', 'Scope', 'Notes', 'Find fill', 'Calc', 'Equipment', 'Pre-fill', 'File check', 'Save to', 'Visits column', 'In report', 'Compare as', 'History view', 'Fit text', 'Card label', 'Compare tolerance', 'Everything group'];   // Everything group: 0.60.1 (H7)   // Compare tolerance: 0.55.0 (H8)   // Card label: 0.53.0 (PART J)   // Fit text: 0.51.0 (PART J)   // Compare as: 0.27.0 (C7c-1); History view 0.46.0 (0.50.0: it was missing here)
+  const FIELDS_COLS = ['Field Id', 'Name', 'Short label', 'Aliases', 'Kind', 'Unit', 'Hard min', 'Hard max', 'Report wording', 'Scope', 'Notes', 'Find fill', 'Calc', 'Equipment', 'Pre-fill', 'File check', 'Save to', 'Visits column', 'In report', 'Compare as', 'History view', 'Fit text', 'Card label', 'Compare tolerance', 'Everything group', 'Compare order', 'Decimals', 'Compare with'];   /* 0.97.0 (no. 324): Compare order / Decimals / Compare with */   // Everything group: 0.60.1 (H7)   // Compare tolerance: 0.55.0 (H8)   // Card label: 0.53.0 (PART J)   // Fit text: 0.51.0 (PART J)   // Compare as: 0.27.0 (C7c-1); History view 0.46.0 (0.50.0: it was missing here)
   const CMP_KINDS = ['phone', 'email', 'address', 'name', 'model', 'serial', 'mfg date', 'refrigerant', 'metering', 'rating', 'dual cap', 'filter size', 'tonnage', 'unit label', 'equipment type', 'text'];   // 0.27.0: the same-or-different rule kinds   // the last 5: C7a (0.24.0)   // Equipment: C4b   // Calc: C2a   // Find fill: 0.12.2 (R7)   // Blueprint P7
   const SIZES_COLS = ['Profile', 'Target', 'Font size', 'Line height', 'Pad X', 'Pad Y', 'Min size', 'Max size', 'Notes'];   // Blueprint P12
   const ITEM_B1_COLS = ['Field', 'Recipe', 'Join with', 'Join sep', 'Label size', 'Box lines'];   // Box lines: C3c   // Blueprint P18 (B1) + BD-6
@@ -13859,7 +14022,10 @@ PROOF_MODULES.define('autofill-test', core => {
       if (why.length) { msgs.push({ _refuse: where + ' refused: ' + why.join(', ') + '.' }); if (id && !map[id] && !bad[id]) bad[id] = where; return; }
       map[id] = { id, name, aliases: g2(r, 'Aliases'), short: g2(r, 'Short label'), card: g2(r, 'Card label'), tol: (() => { const t = g2(r, 'Compare tolerance'), n = Number(String(t).replace(',', '.')); if (t !== '' && !(isFinite(n) && n >= 0)) msgs.push({ _note: where + ' "' + id + '": Compare tolerance "' + t + '" is not a number (any difference is amber).' }); return t !== '' && isFinite(n) && n >= 0 ? n : null; })(), kind, unit: g2(r, 'Unit'), wording, hmin, hmax, scope, where, find: ff };
       { const st = g2(r, 'Save to'), m = st ? SAVE_TO_RE.exec(st) : null;   // C7a
-        Object.assign(map[id], { compareAs: g2(r, 'Compare as').toLowerCase(), prefill: g2(r, 'Pre-fill').toLowerCase(), fileCheck: g2(r, 'File check').toLowerCase(), inReport: g2(r, 'In report').toLowerCase(), visitsCol: g2(r, 'Visits column'), lastVisit: g2(r, 'Last visit').toLowerCase(), compare: g2(r, 'Compare').toLowerCase(), /* 0.90.0 (no. 286): ribbon / off, yes / no (blank = the module's defaults) */ fit: /^(yes|y|true|1)$/i.test(g2(r, 'Fit text')), hview: 'History view' in r ? g2(r, 'History view').toLowerCase() : null, evg: (() => { const t = g2(r, 'Everything group'); if (!t) return ''; const k = evGroupKey(t); if (!k) msgs.push({ _note: where + ' "' + id + '": Everything group "' + t + '" is not a group (Job, Customer and place, Equipment, Readings and checks, Other); Other is used.' }); return k || 'other'; })(),   // 0.46.0 (no. 189, PART 4): specs / readings / blank; null = no column (an older sheet)
+        Object.assign(map[id], { compareAs: g2(r, 'Compare as').toLowerCase(), prefill: g2(r, 'Pre-fill').toLowerCase(), fileCheck: g2(r, 'File check').toLowerCase(), inReport: g2(r, 'In report').toLowerCase(), visitsCol: g2(r, 'Visits column'), lastVisit: g2(r, 'Last visit').toLowerCase(), cmpOrder: (() => { const t = g2(r, 'Compare order'), n = Number(String(t).replace(',', '.')); if (t !== '' && !isFinite(n)) msgs.push({ _note: where + ' "' + id + '": Compare order "' + t + '" is not a number (put after the numbered ones).' }); return t !== '' && isFinite(n) ? n : null; })(),
+          dec: (() => { const t = g2(r, 'Decimals'); if (t === '') return null; const n = Number(t); if (!(Number.isInteger(n) && n >= 0 && n <= 3)) { msgs.push({ _note: where + ' "' + id + '": Decimals "' + t + '" must be 0, 1, 2 or 3 (shown as saved).' }); return null; } return n; })(),
+          cmpWith: g2(r, 'Compare with'),   /* 0.97.0 (no. 324): the order in Compare, the decimals of a reading, its rated / target Field */
+          compare: g2(r, 'Compare').toLowerCase(), /* 0.90.0 (no. 286): ribbon / off, yes / no (blank = the module's defaults) */ fit: /^(yes|y|true|1)$/i.test(g2(r, 'Fit text')), hview: 'History view' in r ? g2(r, 'History view').toLowerCase() : null, evg: (() => { const t = g2(r, 'Everything group'); if (!t) return ''; const k = evGroupKey(t); if (!k) msgs.push({ _note: where + ' "' + id + '": Everything group "' + t + '" is not a group (Job, Customer and place, Equipment, Readings and checks, Other); Other is used.' }); return k || 'other'; })(),   // 0.46.0 (no. 189, PART 4): specs / readings / blank; null = no column (an older sheet)
           saveTab: m ? m[1] : '', saveCols: m ? m[2].split(',').map(x => x.trim()).filter(Boolean) : [] }); }
       { const hv = map[id].hview; if (hv && hv !== 'specs' && hv !== 'readings') { msgs.push({ _note: where + ': History view "' + g2(r, 'History view') + '" must be specs, readings or blank (read as blank).' }); map[id].hview = ''; } }   // 0.48.0 (PART C)
       if (calc) map[id].calc = calc;
@@ -13943,7 +14109,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (FD) FD.msgs.forEach(m => out.push(m));
     out._house = FD ? Object.keys(FD.map).map(k => FD.map[k]).filter(f => f.scope === 'house').map(f => ({ id: f.id, find: f.find || '' })) : null;   // 0.13.1 (R6)
     out._scope = FD ? Object.fromEntries(Object.keys(FD.map).map(k => [k, FD.map[k].scope || ''])) : null;   // 0.32.0 (C7d)
-    out._fctl = FD ? Object.keys(FD.map).map(k => FD.map[k]).filter(f => f.saveTab || f.inReport || f.visitsCol).map(f => ({ id: f.id, name: f.name, aliases: f.aliases || '', short: f.short || '', card: f.card || '', tol: f.tol == null ? null : f.tol, unit: f.unit, equip: f.equip || '', prefill: f.prefill, saveTab: f.saveTab, saveCols: f.saveCols, inReport: f.inReport, kind: f.kind, visitsCol: f.visitsCol || '', fileCheck: f.fileCheck || '', compareAs: f.compareAs || '', hview: f.hview == null ? null : f.hview, evg: f.evg || '' })) : null;   // C7a; C7b: every Field with a Visits column
+    out._fctl = FD ? Object.keys(FD.map).map(k => FD.map[k]).filter(f => f.saveTab || f.inReport || f.visitsCol).map(f => ({ id: f.id, name: f.name, aliases: f.aliases || '', short: f.short || '', card: f.card || '', tol: f.tol == null ? null : f.tol, unit: f.unit, equip: f.equip || '', prefill: f.prefill, saveTab: f.saveTab, saveCols: f.saveCols, inReport: f.inReport, kind: f.kind, visitsCol: f.visitsCol || '', fileCheck: f.fileCheck || '', compareAs: f.compareAs || '', hview: f.hview == null ? null : f.hview, evg: f.evg || '', compare: f.compare || '', cmpOrder: f.cmpOrder == null ? null : f.cmpOrder, dec: f.dec == null ? null : f.dec, cmpWith: f.cmpWith || '', section: f.section || '', calc: f.calc || null })) : null;   /* 0.97.0: + Compare fields */   // C7a; C7b: every Field with a Visits column
     const ids = {};
     items.forEach((r, i) => {
       const where = 'Items row ' + (i + 2), why = formulaErrors(r);
@@ -14313,9 +14479,15 @@ PROOF_MODULES.define('autofill-test', core => {
     delete call.__sys; ensureSys(); prefillSystem(P, s1);
     if (sys.length > 1) setTimeout(() => { if (!document.querySelector('#viewport-canvas-frame .proof-systems')) say(sys.length + ' systems on file; System 1 loaded.', 'info', 4000); }, 50);   // 0.34.0 (B3): only on a sheet with no systems strip
   }
+  // 0.97.0 (no. 324): the one piece of a package system (Type says package / RTU / rooftop): every Field's piece but another slot's identity
+  const PIECE_ID_COL = /^(model|serial|brand|mfg date|type|product no\.?)$/i, PKG_TYPE = /pack|\brtu\b|roof/i;
+  const onePiece = list => list.length === 1 && PKG_TYPE.test(String(list[0].cols['Type'] || '')) ? list[0] : null;
   function prefillSystem(P, sid) {   // 0.32.0 (C7d): one system's equipment lines, ratings (spec) and records from the Equipment copy
     const act = ONFILE.pieces.filter(x => x.place === P.id && x.status === 'active'), mine = act.filter(x => x.system === sid), f = call.__file;
-    const pieceFor = (F, col) => (F.equip ? mine.find(x => x.slot === F.equip) : null) || (F.equip ? null : mine.find(x => x.cols[col]));
+    // 0.97.0 (no. 324, Danny 08:57): a system with ONE piece that is a package unit / RTU gives that piece to EVERY Field, also those whose
+    // Equipment is Indoor 1 (Filter size, IDF FLA, Metering ...); never another slot's Model / Serial / Brand / Mfg date / Type (onePiece)
+    const one = onePiece(mine);
+    const pieceFor = (F, col) => (one && (!F.equip || F.equip === one.slot || !PIECE_ID_COL.test(col)) ? one : null) || (F.equip ? mine.find(x => x.slot === F.equip) : null) || (F.equip ? null : mine.find(x => x.cols[col]));
     FCTL.forEach(F => { if (F.saveTab && F.saveTab !== 'Places') { delete call[F.id]; delete f.values[F.id]; delete f.records[F.id]; } });
     call.__equip = {}; mine.forEach(pc => { const t0 = String(pc.cols['Type'] || '').trim(), t = t0.toLowerCase(), l = EQUIP_TYPES[pc.slot] || [], hit = l.find(x => x.toLowerCase() === t); if (hit || t0) call.__equip[pc.slot] = hit || t0; });   /* 0.56.0 (H5): a type no longer listed still shows */   // 0.26.0 (R4): the piece's Type
     const spec = {}, specFrom = {};
@@ -15537,7 +15709,8 @@ PROOF_MODULES.define('autofill-test', core => {
       act.filter(x => x.system === sys).forEach(pc => { if (pc.slot && !by[pc.slot]) by[pc.slot] = pc; }); }
     FCTL.forEach(F => { if (!F.saveTab || !F.saveCols.length) return; const col = F.saveCols[0];
       if (F.saveTab === 'Places') { if (COMBINE[col]) recs[F.id] = Object.assign({ tab: 'Places', id: P.id, col }, ownOf(P, col)); else if (!(f.inherited || {})[F.id]) recs[F.id] = { tab: 'Places', id: P.id, col }; return; }
-      const pc = F.equip ? by[F.equip] : Object.keys(by).map(k => by[k]).find(x => x.cols[col]); if (pc) recs[F.id] = { tab: 'Equipment', id: pc.id, col, slot: pc.slot }; });
+      const one = onePiece(Object.keys(by).map(k => by[k]));   /* 0.97.0 (no. 324): a package system's one piece = every Field's piece (not another slot's identity) */
+      const pc = (one && (!F.equip || F.equip === one.slot || !PIECE_ID_COL.test(col)) ? one : null) || (F.equip ? by[F.equip] : Object.keys(by).map(k => by[k]).find(x => x.cols[col])); if (pc) recs[F.id] = { tab: 'Equipment', id: pc.id, col, slot: pc.slot }; });
     f.records = recs;
   }
   function fileChanges() {   // 0.28.0 (C7c-2): the card choices (and quiet adds) as changes for the file, sent with every save until the door says applied
@@ -15800,7 +15973,11 @@ PROOF_MODULES.define('autofill-test', core => {
         try { const r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...authB(), op: 'history', places: [pid], system: '', limit: 30 }) }).then(a => a.json()), 20000); if (r && r.ok && Array.isArray(r.rows)) { histKeep(r.rows, false); return true; } } catch (e) {} return false; },
       fieldOfBox: bx => { const p = boxCell(bx); return (p && p.proofField) || null; }, isComment: F => !!commentOf(F), paintSpec: () => paintSpec(),
       // paused-calls (stage 3)
-      hasEntries: () => callHasContent(), val: id => String(call[id] == null ? '' : call[id]).trim(), callType: () => callView.callType || '', sysCount: () => (call.__sys && call.__sys.order ? call.__sys.order.length : 1),
+      hasEntries: () => callHasContent(), val: id => String(call[id] == null ? '' : call[id]).trim(),
+      realVal: id => { try { if (untickedDefault(id)) return ''; } catch (e) {} return String(call[id] == null ? '' : call[id]).trim(); },   /* 0.97.0 (no. 324): an unticked pinned default is not a value */
+      history: () => ({ state: () => hist, rows: () => histRows(), one: () => histOneRow(), hg: (r, k) => hg(r, k), sysName: r => sysName(r), paint: () => paintHist(), keep: () => lsSet(K_HISTNAV, hist),
+        open: (places, title, sys) => openHistory(places, title, sys), fields: () => FCTL || [], numOf: v => numOf(v), eqThatDay: r => eqThatDay(r), report: r => histReport(r), cmpDiff: (a, b, t) => cmpDiff(a, b, t),
+        callPid: () => callPid(), callTitle: () => { try { return callTitle(); } catch (e) { return ''; } }, callSys: () => (call.__sys && call.__sys.cur) || 'A', sysLabels: () => (call.__sys && call.__sys.labels) || {}, spec: () => (call.__file && call.__file.spec) || {}, net: () => histNet }),   /* 0.97.0 (no. 324): module 24 history-compare */ callType: () => callView.callType || '', sysCount: () => (call.__sys && call.__sys.order ? call.__sys.order.length : 1),
       snapshot: () => ({ call: JSON.parse(JSON.stringify(call)), view: JSON.parse(JSON.stringify(callView)) }), visitToken: () => phTok(), saveCall: why => saveCall(why), ask: (t, c) => ask(t, c),
       armNew: () => { newArmed = Date.now(); }, openCount: () => allOpenCount(), closeAsk: () => closeAsk(),
       clearCall: () => clearCallNow(),   // 0.92.0: the body is clearCallNow (core/05 Test ON / OFF uses it too)
@@ -16179,7 +16356,7 @@ PROOF_MODULES.define('autofill-test', core => {
     { const pc = phMine().filter(x => x.visitId === rowVid(sys)).length; if (pc) fixed['Photos'] = String(pc); }   // 0.82.0: this system's photo count
     if (isTestPid(callPid())) fixed['Test'] = 'yes';   // 0.81.0 (no. 258): a call at a TEST place is a Test row (the later merge and exports skip it)
     try { const rs = M('report-style').rowText ? M('report-style').rowText() : null, rt = String(rs != null ? rs : reportBodyOne() || '');   /* hook: report-style (0.94.0): the row's own system in the chosen style */   /* 0.86.0: each Visits row keeps its OWN system's text */ if (rt.trim()) fixed['Report text'] = rt.length > 49000 ? rt.slice(0, 48980) + '\n… (cut)' : rt; } catch (e) {}   // 0.44.0 (R5): a blank report is never sent (a saved one stays), under the 50,000 cell limit   // 0.42.0 (C7f): the report text of this system, kept on Visits (test-door-11)
-    (FCTL || []).forEach(F => { if (!F.visitsCol || VISIT_FIXED.indexOf(F.visitsCol) >= 0) return; values.push({ id: F.id, col: F.visitsCol, v: valText(call[F.id]).trim(), num: F.kind === 'number' || F.kind === 'calculated' }); });   // 0.30.2: trimmed
+    (FCTL || []).forEach(F => { if (!F.visitsCol || VISIT_FIXED.indexOf(F.visitsCol) >= 0) return; values.push({ id: F.id, col: F.visitsCol, v: (untickedDefault(F.id) ? '' : valText(call[F.id])).trim(),   /* 0.97.0 (no. 324 a): an untouched default is saved only once ticked or typed */ num: F.kind === 'number' || F.kind === 'calculated' }); });   // 0.30.2: trimmed
     const spec = file.spec || {}, seen = {};   // ratings: one column each, from the file snapshot (never typed)
     Object.keys(spec).forEach(fid => { const cols = (spec[fid] && spec[fid].cols) || {}; Object.keys(cols).forEach(c => { if (seen[c]) return; seen[c] = 1;
       values.push({ kind: 'rating', id: c, col: RATING_HEAD[c] || ('Rated ' + c), v: valText(cols[c]), num: c !== 'Filter size' && c !== 'ODF HP' }); }); });   // 0.30.0 (R11): ODF HP is always text ('1/12', '0.5')
