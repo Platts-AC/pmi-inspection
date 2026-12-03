@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<html lang="en"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest" id="proof-manifest"><meta name="theme-color" content="#020617"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="PMI">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <script>/* 00.63.00: iPhone/iPad Safari zooms the page when a box under 16 px is tapped; maximum-scale=1 stops that (rows and boxes unchanged). Other phones keep the plain tag. */
@@ -4284,7 +4284,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.95.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.96.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4294,7 +4294,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.95.2', stamp: '2026-12-03 06:06:15', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.96.0', stamp: '2026-12-03 08:59:23', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8931,6 +8931,44 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 <script>window.PROOF_BUILTIN_CSV = "Screen,Row,Container,Stack,Cell,Weight,Type,Content,Slot,Font size,Align,Visible when,Label,Id,Sub label,Sub label size,Sub label place,Wrap,Pad X,Pad Y,V align,Nudge X,Nudge Y,Accent,Icon,Press style,Min size,Max size,Column width,Freeze,Line height\nall,Header,1,1,1,1,button,set-view:entry,,11,center,always,Entry,hdr.entry,,,,no,2,,,,,,,,,,,,5\nall,Header,1,1,2,1,button,set-view:report,,11,center,always,Report,hdr.report,,,,no,2,,,,,,,,,,,,\nall,Header,1,1,3,1,button,reload-layout,,11,center,always,Reload,hdr.reload,,,,no,2,,,,,,,,,,,,\nall,Header,1,1,4,1,button,toggle-tray,,11,center,always,Tools,hdr.tools,,,,no,2,,,,,,settings,,,,,,\nall,Header,1,1,5,1,button,new-call,,11,center,always,New,hdr.newcall,,,,no,2,,,,,,,,,,,,\nall,Header,1,1,6,1,button,set-view:find,,11,center,always,Find,hdr.find,,,,no,2,,,,,,,,,,,,\nall,Header,1,2,2,1,button,proof-badge,,10,center,always,,badge,,,,no,,0,,,,,,,,,,,\ntray,Tools,1,1,1,2,button,proof-profile,,12,center,always,Profile,tools.profile,,,,no,4,,,,,,,,,,,,\ntray,Tools,1,1,2,1,button,proof-adjust,,12,center,always,Adjust,tools.adjust,,,,no,4,,,,,,,,,,,,\ntray,Tools,1,1,3,1,button,toggle-inspector,,12,center,always,Advanced,tools.inspector,,,,no,4,,,,,,,,,,,,\ntray,Tools,1,2,1,1,button,proof-save-tweaks,,12,center,always,Save tweaks,tools.save,,,,no,4,,,,,,,,,,,,\ntray,Tools,1,2,2,1,button,proof-clear-tweaks,,12,center,always,Clear mine,tools.clear,,,,no,4,,,,,,,,,,,,\ntray,Tools,1,2,3,1,button,toggle-live,,12,center,always,Edit,tools.mode,,,,no,4,,,,,,,,,,,,\nentry,Job details,1,1,1,1,text,JOB DETAILS,,13,left,always,,job.title,,,,no,,,,,,amber,,,,,,,\nentry,Job details,1,2,1,1,text,Date,,12,left,always,,job.date.label,,,,no,,,,,,,,,,,,,\nentry,Job details,1,2,2,2,text,f:date,box,14,left,always,,job.date,,,,no,,,,,,,,,,,,,\nentry,Job details,1,3,1,1,text,Customer,,12,left,always,,job.customer.label,,,,no,,,,,,,,,,,,,\nentry,Job details,1,3,2,2,text,f:customer,box,14,left,always,,job.customer,,,,no,,,,,,,,,,,,,\nentry,Job details,1,4,1,1,text,Address,,12,left,always,,job.address.label,,,,no,,,,,,,,,,,,,\nentry,Job details,1,4,2,2,text,f:address,box,14,left,always,,job.address,,,,no,,,,,,,,,,,,,\nentry,Job details,1,5,1,1,text,Phone,,12,left,always,,job.phone.label,,,,no,,,,,,,,,,,,,\nentry,Job details,1,5,2,2,text,f:phone,box,14,left,always,,job.phone,,,,no,,,,,,,,,,,,,\nentry,Job details,1,6,1,1,text,Condenser model,,12,left,always,,job.model.label,,,,yes,,,,,,,,,,,,,\nentry,Job details,1,6,2,2,text,f:outdoorModel,box,14,left,always,,job.model,,,,no,,,,,,,,,,,,,\nentry,Job details,1,7,1,1,text,Suction pressure,,12,left,always,,job.suction.label,,,,no,,,,,,,,,,,,,\nentry,Job details,1,7,2,2,text,f:suctionPressure,box,14,left,always,,job.suction,PSIG,10,middle-right,no,,,,,,,,,,,,,\nentry,Job details,1,8,1,0,text,BAD ROW on purpose (weight 0): the page refuses it and says so. Delete this row on the tab to clear the message.,,12,left,always,,job.bad,,,,yes,,,,,,,,,,,,,\nreport,Report,1,1,1,1,text,Report page (empty in this proof),,13,center,always,,report.text,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,1,1,3,text,Find the customer,,15,left,always,,find.title,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,1,2,1,button,set-view:entry,,12,center,always,Back,find.back,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,2,1,1,text,Name,,12,left,always,,find.name.label,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,2,2,3,text,find.name,box,14,left,always,,find.name,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,3,1,1,text,Address,,12,left,always,,find.address.label,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,3,2,3,text,find.address,box,14,left,always,,find.address,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,4,1,1,text,Phone,,12,left,always,,find.phone.label,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,4,2,3,text,find.phone,box,14,left,always,,find.phone,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,5,1,1,button,proof-find,,13,center,always,Find,find.find,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,5,2,1,button,proof-cancel,,13,center,always,Cancel,find.cancel,,,,no,,,,,,,,none,,,,,\nfind,Find the customer,1,6,1,1,text,houses,results,13,left,always,,find.results,,,,no,,,,,,,,,,,,,6\nfind,Find the customer,1,7,1,1,text,Each letter you type narrows the list. Tap a house to fill the call.,,11,left,always,,find.hint,,,,yes,,,,,,,,,,,,,\nall,Header,1,2,1,1,text,,,10,center,always,,hdr.spacer1,,,,no,,,,,,,,,,,,,2\nall,Header,1,2,3,1,text,,,10,center,always,,hdr.spacer2,,,,no,,,,,,,,,,,,,\ntray,Tools,1,3,1,1,button,refresh-page,,12,center,always,Refresh page,tools.refresh,,,,no,4,,,,,,,,,,,,\n";</script>
 <script>
 window.PROOF_MODULES = (() => { const defs = {}, live = {}; return { define(n, f) { defs[n] = f; }, start(core, only) { Object.keys(defs).forEach(n => { if (only && n !== only) return; try { live[n] = defs[n](core) || {}; } catch (e) { console.error('module ' + n, e); live[n] = {}; } }); }, get: n => live[n] || null, names: () => Object.keys(defs) }; })();
+// ---- module file: modules/05-install.js
+// =====================================================================================================================================
+// MODULE install (proof 0.96.0-a, Prompts no. 324 stage 0; Danny 2026-12-03 06:47: Android Chrome said 'This app cannot be installed').
+// CONTRACT
+//  Does:    makes the page an installable app: registers sw.js (the page is always fetched from the network first, so the update badge and
+//           auto-update keep working; the stored copy only when offline), and gives the sheet an action 'install-app' (an Items row places the
+//           button; Android Chrome: the install prompt, else a hint how). iPhone: the manifest link is taken out, so 'Add to Home Screen' keeps the
+//           address the page was opened with (the ?door= link, 0.81.1) and gives the icon + full screen from the apple-* tags.
+//           The service worker is registered only on https (the published page) or when a test sets window.__proofSwTest.
+//  Reads:   core.T / addLabels / say. Keeps: nothing (the browser keeps the worker and its copy).
+//  Exposes: state() = { sw, installable, standalone, ios }, install().
+//  Never:   touches door calls, the sheet or another site; never caches version.json.
+// =====================================================================================================================================
+PROOF_MODULES.define('install', core => {
+  core.addLabels({ 'inst.install': ['Install app', '0.96.0 Tools: install the page as an app (Android)'], 'inst.done': ['Installed. Open PMI from the home screen.', '0.96.0 after Install app'],
+    'inst.already': ['This is the installed app.', '0.96.0 Install app pressed inside the app'], 'inst.how': ['Chrome menu (\u22ee) > Install app.', '0.96.0 Install app when the phone has not offered it yet'],
+    'inst.ios': ['Safari: Share > Add to Home Screen.', '0.96.0 Install app on an iPhone'] });
+  const ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const standalone = () => { try { return !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; } catch (e) { return false; } };
+  const S = { sw: '', installable: false, standalone: standalone(), ios };
+  if (ios) { const l = document.getElementById('proof-manifest'); if (l) l.remove(); }   // iPhone: Add to Home Screen keeps this address (?door=)
+  let ask = null;
+  window.addEventListener('beforeinstallprompt', e => { ask = e;   /* not prevented: Chrome may still show its own install banner */ S.installable = true; chip(); });
+  window.addEventListener('appinstalled', () => { ask = null; S.installable = false; chip(); try { core.say(core.T('inst.done'), 'ok', 6000); } catch (e) {} });
+  function chip() {}
+  async function install() { if (!ask) return false; const e = ask; ask = null; try { e.prompt(); const r = await e.userChoice; S.installable = false; chip(); return r && r.outcome === 'accepted'; } catch (x) { return false; } }
+  const want = location.protocol === 'https:' || window.__proofSwTest;
+  if (want && 'serviceWorker' in navigator) {
+    const reg = () => navigator.serviceWorker.register('sw.js', { scope: './' }).then(() => { S.sw = 'on'; }).catch(e => { S.sw = 'error: ' + String(e && e.message || e).slice(0, 80); });
+    if (document.readyState === 'complete') reg(); else window.addEventListener('load', reg); }
+  // the sheet places the button (container rule): an Items row with action 'install-app' (e.g. in the Tools tray). The browser's own menu
+  // (Android Chrome: menu > Install app) works too once the page qualifies.
+  window.EngineActions = window.EngineActions || {};
+  window.EngineActions['install-app'] = async () => { if (S.standalone || standalone()) { core.say(core.T('inst.already'), 'ok', 5000); return; }
+    if (ask) { await install(); return; } core.say(core.T(ios ? 'inst.ios' : 'inst.how'), 'ok', 9000); };
+  return { state: () => Object.assign({}, S, { standalone: standalone() }), install };
+});
+
 // ---- module file: modules/06-same-spot.js
 // =====================================================================================================================================
 // MODULE same-spot (proof 0.95.0, Prompts no. 316 S2; Danny 2026-12-02 22:49: after the auto-update reload the app opened on Entry / SYS 1
@@ -9968,7 +10006,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.95.2';
+  const PROOF_VERSION = '0.96.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.

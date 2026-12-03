@@ -1357,3 +1357,8 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 ## 0.95.2 (Prompts no. 322)
 - modules/12-report-style: opOn = the visit token whose box the chip opened; the box shows when opening() or opOn === token; a focusout
   with an empty box clears opOn and repaints (the chip again). Chip: button[data-ropadd] .proof-rp-opadd.
+
+## 0.96.0 (Prompts no. 324 stage 0): installable
+- manifest.webmanifest (start_url / id ./index.html, scope ./, standalone), icons/, sw.js (network-first page, cache-first icons, never
+  version.json), modules/05-install.js (registers on https; removes the manifest link on iPhone; EngineActions['install-app']).
+- The public release copies index.html, version.json, DESIGN.md, manifest.webmanifest, sw.js, icons/ (+ test-script/Code.gs when the door changed).
