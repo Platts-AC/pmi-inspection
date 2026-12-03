@@ -1,5 +1,9 @@
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
+// door-35 (proof 0.95.1, Prompts no. 320 item 8; PASTE NEEDED): a cell the sheet's DATA VALIDATION refuses (e.g. Equipment Metering 'TXV/EXV'
+//   when the list is TXV / EXV / Piston / Fixed) no longer fails the whole save: that cell is left as it was, the rest is written, and the
+//   answer lists it (refused: [{ tab, row, col, value, msg }]) so the page can show it on its box. Before, the save answered an error and the
+//   page dropped the row.
 // door-34 (proof 0.93.0, Prompts no. 310, the SCAN round; PASTE NEEDED, deployed by Danny 2026-12-02 20:04): op 'ai' only. The reader answers
 //   JSON (kind, unit, per line sure / unit / volts; schema + a thinking budget of 1024 on gemini-2.5); cut-off labels = unsure, never invented;
 //   voltage columns: the marked one with its whole row, none marked = both 208 V and 230 V unsure (no 230 V default); Fieldpiece screens by
@@ -144,7 +148,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-34', DOOR_NO_ = 34;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-35', DOOR_NO_ = 35;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
@@ -168,7 +172,13 @@ var STREET_WORDS = { st: 1, street: 1, dr: 1, drive: 1, ave: 1, avenue: 1, rd: 1
 
 // ===================================== SHARED HELPERS ===============================================
 
-function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function out_(o) { if (o && typeof o === 'object' && REFUSED_.length && o.refused == null) o.refused = REFUSED_.slice(0, 40); return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+// test-door-35: cells refused by the sheet's data validation in this answer; isRefusal_ = Google's 'violates the data validation' error
+var REFUSED_ = [], LAST_REFUSED_ = false;
+function isRefusal_(e) { return /violat|data validation/i.test(String((e && e.message) || e)); }
+// test-door-35: one row written cell by cell after a refusal: each refused cell is skipped (kept as it was) and listed
+function writeRowCells_(sh, tab, r, c0, xs, fs, head) { for (var j = 0; j < xs.length; j++) { var rg = sh.getRange(r, c0 + j); try { if (fs) rg.setNumberFormat(fs[j]); rg.setValues([[xs[j]]]); }
+  catch (e) { if (!isRefusal_(e)) throw e; REFUSED_.push({ tab: tab, row: r, col: head ? String(head[c0 - 1 + j] || '') : '', value: String(xs[j]), msg: String((e && e.message) || e).slice(0, 200) }); } } }
 function now_() { return Utilities.formatDate(new Date(), 'America/New_York', 'yyyy-MM-dd HH:mm:ss'); }
 function okDevice_(d) { return typeof d === 'string' && /^[A-Za-z0-9 ._-]{3,40}$/.test(d); }
 // door-28: the sheet this door works on. Bound to the test sheet = that sheet. Else the Script property LIVE_SHEET_ID (opened by id).
@@ -444,7 +454,7 @@ function visitsSave_(b, body) {
       if (i == null && x.col != null && byHead[String(x.col).trim()] != null && VISITS_FIXED.indexOf(String(x.col).trim()) < 0) { i = byHead[String(x.col).trim()]; byNote[key] = i; newNotes.push([i, key]); }
       if (i == null) { if (String(x.v == null ? '' : x.v) !== '') missing.push(String(x.col || x.id)); return; }
       put(i, x.v == null ? '' : x.v, !!x.num); });
-    var rg = sh.getRange(row, 1, 1, lastCol); rg.setNumberFormats([fmt]); rg.setValues([cur]);
+    var rg = sh.getRange(row, 1, 1, lastCol); rg.setNumberFormats([fmt]); try { rg.setValues([cur]); } catch (e) { if (!isRefusal_(e)) throw e; writeRowCells_(sh, 'Visits', row, 1, cur, null, sh.getRange(1, 1, 1, lastCol).getDisplayValues()[0]); }   // test-door-35
     newNotes.forEach(function (n) { sh.getRange(1, n[0] + 1).setNote(n[1]); });
     SpreadsheetApp.flush();
     if (String(fixed['Follow-up'] || '')) followColor_(sh, head);
@@ -475,10 +485,12 @@ function tabOf_(ss, name) {
   t.get = function (r, n) { var c = head.indexOf(n); return c < 0 ? '' : String(sh.getRange(r, c + 1).getDisplayValues()[0][0]); };
   var nums = NUM_COLS[name] || [], isNum = function (h) { return nums.indexOf(h) >= 0; };   // test-door-3 (R5): by column, never by the old cell
   var cellOf = function (h, v) { var t2 = String(v == null ? '' : v).trim(); return isNum(h) && /^-?\d+(\.\d+)?$/.test(t2) ? { v: Number(t2), f: NUM_FMT } : { v: noFormula_(t2, isNum(h)), f: isNum(h) && t2 === '' ? NUM_FMT : '@' }; };   // test-door-4: trimmed, General
-  t.set = function (r, n, v) { var c = head.indexOf(n); if (c < 0) return false; var rg = sh.getRange(r, c + 1), x = cellOf(n, v); rg.setNumberFormat(x.f); rg.setValues([[x.v]]); return true; };
+  t.set = function (r, n, v) { var c = head.indexOf(n); if (c < 0) return false; var rg = sh.getRange(r, c + 1), x = cellOf(n, v); rg.setNumberFormat(x.f);
+    LAST_REFUSED_ = false; try { rg.setValues([[x.v]]); } catch (e) { if (!isRefusal_(e)) throw e; LAST_REFUSED_ = true; REFUSED_.push({ tab: name, row: r, col: n, value: String(x.v), msg: String((e && e.message) || e).slice(0, 200) }); return false; } return true; };   // test-door-35
   t.append = function (o) { if (name === CHANGES_TAB && CUR_EMAIL_ && !('Who email' in o)) { o['Who email'] = CUR_EMAIL_; if (head.indexOf('Who email') < 0) { if (sh.getMaxColumns && sh.insertColumnAfter && sh.getMaxColumns() <= head.length) sh.insertColumnAfter(head.length); sh.getRange(1, head.length + 1).setValues([['Who email']]); head.push('Who email'); } }   /* test-door-21 (Task no. 234 R1): a Changes tab with no spare column gets one first */   // test-door-19
     var r = Math.max(sh.getLastRow(), 1) + 1, xs = head.map(function (h) { return cellOf(h, o[h] == null ? '' : o[h]); });
-    var rg = sh.getRange(r, 1, 1, head.length); rg.setNumberFormats([xs.map(function (x) { return x.f; })]); rg.setValues([xs.map(function (x) { return x.v; })]); return r; };
+    var rg = sh.getRange(r, 1, 1, head.length); rg.setNumberFormats([xs.map(function (x) { return x.f; })]);
+    try { rg.setValues([xs.map(function (x) { return x.v; })]); } catch (e) { if (!isRefusal_(e)) throw e; writeRowCells_(sh, name, r, 1, xs.map(function (x) { return x.v; }), null, head); } return r; };   // test-door-35
   t.all = function () { var lr = sh.getLastRow(); return lr < 2 ? [] : sh.getRange(2, 1, lr - 1, head.length).getDisplayValues(); };
   return t;
 }
@@ -488,7 +500,7 @@ var normC_ = function (v) { return String(v == null ? '' : v).replace(/\s+/g, ' 
 function fileChanges_(ss, b, fixed, at) {
   var out = { results: [], placeId: '' }, logged = {}, tabs = {}, who = String(fixed['Tech'] || ''), vid = String(b.visitId || ''), done = {};
   var T = function (n) { if (!(n in tabs)) tabs[n] = tabOf_(ss, n); return tabs[n]; };
-  var log = function (tab, rec, field, oldV, newV, reason) { var C = T(CHANGES_TAB); if (C) C.append({ 'When': at, 'Who': who, 'Visit Id': vid, 'Tab': tab, 'Record Id': rec, 'Field': field, 'Old': oldV, 'New': newV, 'Reason': reason }); };
+  var log = function (tab, rec, field, oldV, newV, reason) { if (LAST_REFUSED_) { LAST_REFUSED_ = false; return; }   /* test-door-35: a refused cell changed nothing: no Changes line */ var C = T(CHANGES_TAB); if (C) C.append({ 'When': at, 'Who': who, 'Visit Id': vid, 'Tab': tab, 'Record Id': rec, 'Field': field, 'Old': oldV, 'New': newV, 'Reason': reason }); };
   var np = b.newPlace;
   if (np && (np.level === 'unit' || np.level === 'special')) {   // test-door-7 (C7e): a unit / special room of a building, made on its first save
     var PU = T('Places'), par = String(np.parent || '').trim(), lab = String(np.cols && np.cols['Unit label'] || '').trim();
@@ -528,7 +540,9 @@ function fileChanges_(ss, b, fixed, at) {
     if (P) out.placeId = pid;
   }
   var list = Array.isArray(b.changes) ? b.changes.slice(0, MAX_CHANGES) : [];
-  list.forEach(function (c) {
+  list.forEach(function (c) { var n0 = REFUSED_.length; LAST_REFUSED_ = false; oneChange_(c);
+    var res0 = out.results[out.results.length - 1]; if (REFUSED_.length > n0 && res0) { res0.status = 'refused'; res0.refused = REFUSED_[n0].msg; REFUSED_.slice(n0).forEach(function (x) { x.key = res0.key; }); } LAST_REFUSED_ = false; });   // test-door-35
+  function oneChange_(c) {
     var res = { key: String(c.key || ''), new: String(c['new'] == null ? '' : c['new']).trim() }; out.results.push(res);   // test-door-4: trimmed
     var idCol = CHANGE_TABS[c.tab], t = idCol ? T(c.tab) : null;
     if (!t || t.col(String(c.col)) < 0) { res.status = 'missing'; return; }
@@ -588,7 +602,7 @@ function fileChanges_(ss, b, fixed, at) {
     if (normC_(cur) === normC_(newV)) { res.status = 'already'; return; }
     if (normC_(cur) !== normC_(oldV)) { res.status = 'changed'; res.now = cur; return; }
     t.set(r, c.col, newV); log(c.tab, c.record, c.col, cur, newV, reason); res.status = 'applied';
-  });
+  }
   return out;
 }
 function followColor_(sh, head) {   // the Follow-up column gets its color once (a rule, never a formula in a cell)
@@ -810,7 +824,7 @@ function doGet(e) {
 }
 function doPost(e) {
   try {
-    var body = (e && e.postData && e.postData.contents) || ''; SS_CACHE_ = null; SCRIPT_VERSION = verNow_();
+    var body = (e && e.postData && e.postData.contents) || ''; SS_CACHE_ = null; SCRIPT_VERSION = verNow_(); REFUSED_ = [];
     if (body.length > MAX_AI_BODY || (body.length > MAX_VISIT_BODY && body.indexOf('"op":"ai"') < 0 && body.indexOf('"op":"photo"') < 0)) return out_({ ok: false, error: 'too big' });   // test-door-13: an 'ai' read may be bigger (a picture); door-29: a photo too
     var b = JSON.parse(body || '{}');
     if (body.length > MAX_VISIT_BODY && b.op !== 'ai' && b.op !== 'photo') return out_({ ok: false, error: 'too big' });   // test-door-23 (R11): before session / readTabs too

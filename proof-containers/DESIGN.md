@@ -1342,3 +1342,14 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 - core/12 load('start'): savedBundle drawn first (show(..., 'saved'), info.readAt untouched, no offline retry), then readLayout +
   readTweaks; the late show waits while isTyping() or an overlay (UI_OPEN) is open. MEV 'shown' (reason) after every draw.
 - modules/06-same-spot.js: proofc-spot {view, sys, y, tok, at}; restore on the first 'shown' (and the late one if the tech has not moved).
+
+## 0.95.1 SCAN FIXES + REFUSED CELLS (Prompts no. 320 items 1-10)
+- core/07: S0.pends[readId] (one slot per busy read), scanUnread, the rk chooser ('Let it decide' = auto); SCAN_FP_ALIAS / SCAN_SHSC
+  (calculated SH / SC = 'chk' lines, never a box); scanAmpsRoute (by size); scanSanity (dup / check / chk calc); scanGotoHtml / scanMoveTo.
+- core/07 lists: scanListOf(name) = SCAN_LISTS' values; scanListFix(r, name, [box, file]) matches 'A/B' to one list value (the box's
+  own wins), else r.notlist (unticked, tick disabled, chips data-lv). scanListOk at tick, typing and Fill. scanRepl(r) = the box holds a
+  different value: '.ps-repl' banner, Label scan.fillrep counts the ticked ones.
+- Door test-door-35: REFUSED_ / LAST_REFUSED_; t.set / t.append / the Visits row fall back cell by cell on a data-validation error
+  (isRefusal_); a change answers status 'refused' (+ reason); no Changes line for it; out_ adds refused: [{ tab, row, col, value, msg, key }].
+- modules/66-save-refused.js: call meta 'refused' { key: { v, msg, sys } } from the answer (changes 'refused' + Visits cells by
+  core.fieldByCol); .proof-cell.proof-refused + data-refused on Entry; cleared when the value changes or the change goes in.
