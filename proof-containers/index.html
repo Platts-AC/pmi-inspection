@@ -4284,7 +4284,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.95.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.95.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4294,7 +4294,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.95.1', stamp: '2026-12-03 05:47:23', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.95.2', stamp: '2026-12-03 06:06:15', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -9045,7 +9045,7 @@ PROOF_MODULES.define('report-systems', core => {
 //   LINES:  today's report (core + report-systems), with the Summary / Lines choice on top. The choice: this phone (Report page) first,
 //           else Settings 'Report style' (default Summary, like the main app).
 // CONTRACT
-//  Reads:   core.reportItems / withSystem / curSys / sysOrder / sysArea / scopeOf / specRated / capSides / fieldDef / val / callType /
+//  Reads:   core.visitToken (0.95.2: the chip's box is this call's) / core.reportItems / withSystem / curSys / sysOrder / sysArea / scopeOf / specRated / capSides / fieldDef / val / callType /
 //           getMeta('repOpen') / lineOf / reportHtmlOne / setOf / T / esc / bullet; the report-systems module (its All / This system choice,
 //           its chips, its html / text for Lines).
 //  Exposes: text() (Copy / Share), html() (the Report page), rowText() (the Visits 'Report text' of the open system); null = Lines style
@@ -9061,6 +9061,7 @@ PROOF_MODULES.define('report-style', core => {
   Object.assign({ 'report style': ['summary', 'lines'], 'summary targets': ['no', 'yes'], 'summary other lines': ['yes', 'no'] }, ...['report opening', 'report date format', 'summary ah fields', 'summary cu fields', 'summary skip fields', 'report pmi types', 'summary pressure unit', 'summary temp unit'].map(k => ({ [k]: '*' }))));   // '*' = free text
   core.addLabels({ 'rep.style.sum': ['Summary', 'Report page: the main app\'s Summary style'], 'rep.style.lines': ['Lines', 'Report page: one line per box (today\'s style)'],
     'rep.opening': ['Opening line (this call)', 'Report page: the box for the opening sentence (PMI Summary)'],
+    'rep.opening.add': ['+ Opening line', '0.95.2 Report page: the chip when this call has no opening sentence (tap = the box)'],
     'rep.head': ['{sys} | {type} | {date}', 'Summary: the header of each system'], 'rep.sys': ['System {n}', 'Summary: the system in the header (not the short System label)'],
     'rep.ah': ['Air Handler (AH {n})', 'Summary: the indoor group'], 'rep.cu': ['Condensing Unit (CU {n})', 'Summary: the outdoor group'], 'rep.filter': ['Filter ({v})', 'Summary: the filter size line'],
     'rep.n.returnDB': ['Return Air', 'Summary: the name of Return Dry Bulb'], 'rep.n.supplyDB': ['Supply Air', 'Summary: the name of Supply Dry Bulb'], 'rep.n.deltaT': ['Temperature Split', 'Summary: the name of the split'],
@@ -9074,7 +9075,7 @@ PROOF_MODULES.define('report-style', core => {
   const st = document.createElement('style');
   st.textContent = '.proof-rp-style{display:flex;gap:6px;margin:0 0 8px}.proof-rp-style button{flex:1;min-height:36px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#94a3b8;font:600 13px system-ui,sans-serif}'
     + '.proof-rp-style button.on{border-color:#22d3ee;color:#22d3ee}.proof-rp-open{width:100%;box-sizing:border-box;font:16px system-ui,sans-serif;padding:8px;border-radius:8px;border:1px solid #2b4f7e;background:#07111f;color:#e2e8f0;margin:0 0 8px}'
-    + '.proof-rp-oplab{font:600 12px system-ui,sans-serif;color:#94a3b8;margin:0 0 4px}.proof-rp-sum{white-space:pre-wrap}.proof-rp-sum .proof-rp-line{padding:3px 0}.proof-rp-sum .proof-rp-shead{font-weight:700;margin-top:10px}'
+    + '.proof-rp-oplab{font:600 12px system-ui,sans-serif;color:#94a3b8;margin:0 0 4px}.proof-rp-opadd{display:inline-block;min-height:32px;margin:0 0 8px;padding:2px 12px;border-radius:16px;border:1px dashed #475569;background:transparent;color:#94a3b8;font:600 13px system-ui,sans-serif}.proof-rp-sum{white-space:pre-wrap}.proof-rp-sum .proof-rp-line{padding:3px 0}.proof-rp-sum .proof-rp-shead{font-weight:700;margin-top:10px}'
     + '.proof-rp-pend{color:#fbbf24;font-size:13px;margin:8px 0}body.light-theme .proof-rp-style button{background:#fff;color:#334155;border-color:#94a3b8}body.light-theme .proof-rp-style button.on{color:#0e7490;border-color:#0e7490}'
     + 'body.light-theme .proof-rp-open{background:#fff;color:#0f172a;border-color:#94a3b8}';
   document.head.appendChild(st);
@@ -9086,6 +9087,7 @@ PROOF_MODULES.define('report-style', core => {
   // the call type's short name ('PMI - Preventative maintenance inspection' = 'PMI'), as the main app prints it
   const typeNow = () => String(core.callType() || core.val('f:callType') || '').split(/\s+[-\u2013\u2014]\s+/)[0].trim();
   const isPmi = () => { const t = typeNow(); return !t || list('report pmi types').some(x => same(x, t)); };
+  let opOn = null; const tok = () => { try { return core.visitToken() || 'call'; } catch (e) { return 'call'; } };   // 0.95.2: the box opened by the chip (this call)
   const opening = () => { const o = core.getMeta('repOpen'), t = (o != null ? String(o) : S('report opening')).trim(); return /^(none|off|-)$/i.test(t) ? '' : t; };   // Settings 'Report opening' none = no opening (a blank cell = the main-app sentence)
   const num = v => { const m = /-?\d+(\.\d+)?/.exec(String(v == null ? '' : v)); return m ? parseFloat(m[0]) : NaN; };
   const fmtN = n => String(Math.round(n * 100) / 100);
@@ -9147,13 +9149,19 @@ PROOF_MODULES.define('report-style', core => {
     const rs = window.PROOF_MODULES && window.PROOF_MODULES.get('report-systems');
     if (style() !== 'summary') { const h = (rs && rs.html && rs.html()) || core.reportHtmlOne(); return /proof-report-empty/.test(h) && !/proof-rp-row|proof-rp-line/.test(h) ? h : h.replace('<div class="proof-report-body">', '<div class="proof-report-body">' + toggle()); }   // an empty report: no choice to make
     const secs = sections(), n = pend(), chips = rs && rs.chips ? rs.chips() : '';
-    const op = isPmi() ? '<div class="proof-rp-oplab">' + esc(T('rep.opening')) + '</div><textarea class="proof-rp-open" rows="3" data-rop="1">' + esc(opening()) + '</textarea>' : '';
+    // 0.95.2 (no. 322, Danny 06:01): no opening (Settings 'Report opening' none / off, or cleared for this call) = no label, no box: only
+    // the small chip '+ Opening line'; a tap opens the box for THIS call (typed = used and kept; left empty = the chip again)
+    const op = !isPmi() ? '' : (opening() || opOn === tok()) ? '<div class="proof-rp-oplab">' + esc(T('rep.opening')) + '</div><textarea class="proof-rp-open" rows="3" data-rop="1">' + esc(opening()) + '</textarea>'
+      : '<button type="button" class="proof-rp-opadd" data-ropadd="1">' + esc(T('rep.opening.add')) + '</button>';
     if (!secs.length) return '<div class="proof-report-body">' + (n ? toggle() : '') + chips + (n ? op : '') + '<span class="proof-report-empty">' + esc(core.setOf('report empty text')) + '</span>' + (n ? '<div class="proof-rp-pend">' + esc(T('rep.pend', { n })) + '</div>' : '') + '</div>';
     return '<div class="proof-report-body">' + toggle() + chips + op + '<div class="proof-rp-sum">' + secs.map(s => '<div class="proof-rp-sys" data-rsys="' + esc(s.id) + '">' + s.lines.map((l, i) => '<div class="proof-rp-line' + (i === 0 && isPmi() ? ' proof-rp-shead' : '') + '">' + esc(l) + '</div>').join('') + '</div>').join('') + '</div>'
       + (n ? '<div class="proof-rp-pend">' + esc(T('rep.pend', { n })) + '</div>' : '') + '</div>'; }
   document.addEventListener('click', e => { const t = e.target && e.target.closest && e.target.closest('.proof-rp-style [data-rstyle]'); if (!t) return; e.preventDefault(); e.stopPropagation();
     try { localStorage.setItem(KEY, t.dataset.rstyle === 'lines' ? 'lines' : 'summary'); } catch (x) {} core.paintReport(); }, true);
-  document.addEventListener('input', e => { const t = e.target; if (t && t.dataset && t.dataset.rop) core.setMeta('repOpen', t.value); }, true);   // kept as typed (no redraw: the keyboard stays)
+  document.addEventListener('input', e => { const t = e.target; if (t && t.dataset && t.dataset.rop) core.setMeta('repOpen', t.value); }, true);
+  document.addEventListener('click', e => { const t = e.target && e.target.closest && e.target.closest('[data-ropadd]'); if (!t) return; e.preventDefault(); e.stopPropagation(); opOn = tok(); core.paintReport();
+    setTimeout(() => { const b = document.querySelector('textarea[data-rop]'); if (b) try { b.focus(); } catch (x) {} }, 0); }, true);   // 0.95.2: the chip opens the box
+  document.addEventListener('focusout', e => { const t = e.target; if (!(t && t.dataset && t.dataset.rop) || String(t.value).trim()) return; opOn = null; setTimeout(() => { if (!opening()) core.paintReport(); }, 150); }, true);   // 0.95.2: left empty = the chip again   // kept as typed (no redraw: the keyboard stays)
   return { text, html, rowText, style, sections };
 });
 
@@ -9960,7 +9968,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.95.1';
+  const PROOF_VERSION = '0.95.2';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.

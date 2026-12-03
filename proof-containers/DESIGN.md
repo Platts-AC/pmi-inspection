@@ -1353,3 +1353,7 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   (isRefusal_); a change answers status 'refused' (+ reason); no Changes line for it; out_ adds refused: [{ tab, row, col, value, msg, key }].
 - modules/66-save-refused.js: call meta 'refused' { key: { v, msg, sys } } from the answer (changes 'refused' + Visits cells by
   core.fieldByCol); .proof-cell.proof-refused + data-refused on Entry; cleared when the value changes or the change goes in.
+
+## 0.95.2 (Prompts no. 322)
+- modules/12-report-style: opOn = the visit token whose box the chip opened; the box shows when opening() or opOn === token; a focusout
+  with an empty box clears opOn and repaints (the chip again). Chip: button[data-ropadd] .proof-rp-opadd.
