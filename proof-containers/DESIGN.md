@@ -588,8 +588,13 @@
   is its own line); MCA, the installed heat kit, Motor type / Blower HP rules only when the page lists those labels (0.62.0 Fields).
 - Page: read id per read; AbortController 60 s (localStorage 'proofc-scan-wait' shortens it in the tests); one automatic repeat with the
   SAME id after a network error; a time-out = Try again (same id). The review belongs to the call (call.__scan: kept through the x and a
-  reload; Cancel discards and aborts) and to ONE system (another system: 'Switch back to System 1', no Fill; an answer that arrives on
-  another system waits until the tech is back). One read at a time (the buttons are off while one runs).
+  reload; Cancel discards and aborts). 0.92.1 (no. 306 C1): ONE REVIEW PER SYSTEM (call.__scans[sys]; the old call.__scan moves to its
+  system): a review waiting on SYS 1 never blocks a scan on SYS 2; an answer goes to the review (system) that asked; the line above the
+  rows says '<system> review - from <time>' + Discard (that system only) + Rescan (scan.revline / scan.discard / scan.rescan).
+  0.92.1 (C3): a 'busy' answer = the app asks again BY ITSELF with the same read id every 15 s (countdown 'scan.stillread'), up to 120 s
+  from the first busy, then Try again; any read that arrives clears it. 0.92.1 (C5): Rescan = the same picture(s) (kept in memory only,
+  gone after a reload) read with a NEW read id; that picture's lines are replaced; never saved to Photos again.
+  One read at a time (the buttons are off while one runs).
 - Old unit (C, Task R4): pre-fill records which piece each rating came from (__file.specFrom; a 0.61.0 call uses the file's pieces, then
   IDF* / Filter size = Indoor 1, the rest = Outdoor). A ticked row that changes a unit's Model (or Serial) lists that unit's ratings on file
   that the scan did not read: Model changed = ticked (clear from this visit), Serial only = unticked (keep). Fill removes them from __file.spec
@@ -1258,3 +1263,71 @@ New features still go in modules/ (no. 274); the parts are the old core, to be m
   Rows width max-content / min-width 100%. Scroll copy: 'lead' = the part last touched (touchstart / pointerdown / wheel); only the
   lead's scroll is copied to the other. level() pairs the strip rows too and pads the strip by the desktop scrollbar width.
   resize / orientationchange -> level() (rAF) while open; close() removes them.
+
+## 0.91.0 split STAGE 2 (Prompts no. 292): CODE MAP now
+Moved out of core/ into modules (code unchanged but for the names through core): plain names (60), the autofill test page (90, started ALONE
+on ?autofill=1: registry start(core, only)), follow-ups (50). core/16 is now 16-panels.js, core/14 is 14-systems-doors.js. Module hooks in
+core use MC(name, fn, ...args) = call it if the module is there. New doors (follow-ups): liveCall, liveView, reopenCall, paintDiffs,
+openDiffs, askAtClose, openCard, closeFor, toggleTray.
+
+| Part | Lines | Holds |
+|---|---|---|
+| core/01-start.js | 291 | round notes, wrapper opens, PROOF_VERSION, constants, labels (LB, T), M / MC (module hooks) |
+| core/02-theme-settings.js | 486 | Theme tab, storage, Settings tab, esc / num / cap |
+| core/03-tabs-slots.js | 331 | two-tabs rule, device name, profile, the slots (call, find, out ...), calc / fold, Comments / pick lists |
+| core/04-tools-menus.js | 380 | capacitor, filter size, field menu, equip cycle, include / pin, Templates tab |
+| core/05-signin-templates-report.js | 311 | Google sign-in, test mode, Templates screen, report body / copy |
+| core/06-call-types.js | 419 | Call types, History data, condo / site pickers |
+| core/07-scan.js | 387 | Scan, work-order reads, place match |
+| core/08-daylist-history.js | 296 | Day list + Check, Undo chip, tags, History page, gear, placeholder, fit text, press-and-hold |
+| core/09-site-builder-nav.js | 449 | site builder, ask / closeAsk, tap guard, goView |
+| core/10-layout.js | 601 | rows -> layout (build), Structure / Items / Fields, round B2 rows |
+| core/11-places-reading-tweaks.js | 521 | Places / Equipment, gviz reading, hidden text, Tweaks tab |
+| core/12-state-actions-ui.js | 626 | page state, actions, Adjust bar, feedback, message line, version badge |
+| core/13-file-check.js | 292 | different from file |
+| core/14-systems-doors.js | 298 | systems strip, + Add system, MEV / mEmit, startModules + the core doors, the follow-up cell |
+| core/15-photos-visits.js | 288 | Photos, Visits saver |
+| core/16-panels.js | 191 | Panels, the AUTOFILL switch |
+| core/17-views-wheel-end.js | 357 | Views, the wheel, start-up, wrapper closes |
+
+| Module | Lines |
+|---|---|
+| modules/10-report-systems.js | 56 |
+| modules/20-previous-visits.js | 102 |
+| modules/22-compare-visits.js | 81 |
+| modules/30-paused-calls.js | 80 |
+| modules/40-template-sections.js | 65 |
+| modules/45-pmi-notes.js | 84 |
+| modules/50-follow-ups.js | 83 |
+| modules/60-plain-names.js | 27 |
+| modules/90-autofill-test.js | 38 |
+
+## 0.92.0 CALL LIFECYCLE (Prompts no. 298; revised plan O301), unpublished
+States: EMPTY, OPEN (live-saved), PAUSED (phone, max 5, saved first), cleared by New / Finish (no 'finished' state on the phone), SITE
+DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules now:
+- Test ON: blurNow; a REAL call with content is paused FIRST (test mode still off), then test mode starts; list full -> ask. Test OFF:
+  an empty screen loses __test; a test call with content asks Clear / Keep (the strip: one 3-button question).
+- A __test call: never paused (New: Clear / Stay); never sends a photo (phAdd state, phPump skip); its test photos are purged later.
+- Resume / follow-up reopen of a REAL call while test mode is on: ask to turn it off (and clear a test call on screen).
+- Follow-up reopen with entries on screen: Pause / Finish / Cancel.
+- Site drafts: never discarded without a question; review module 55 (setting 'Draft review').
+- 'settle' event (core/13 settleAway) -> paused copy gets settleOn.
+- #proof-topband (core/12 paintBand): the message line's slot, solid, page column only, z 6.
+- New core doors: testMode, setTest, siteDrafts, dropSiteDraft, settleOn; clearCallNow (core/14) is the clearCall body.
+- check-parts.py also runs node --check on the joined parts and every module.
+
+## 0.93.0 + test-door-34 SCAN ROUND (Prompts no. 310)
+- Door op 'ai' (test-door-34): JSON reply {kind, unit, lines[{label, value, sure, unit, volts}]} (responseSchema; thinkingBudget 1024 on
+  gemini-2.5-*); aiParse_ -> items + the old text (sure, no volts) + kind / unit; facts {finish, thoughts, out, json}. fmt 'json2' (0.93.0
+  pages) + no kind + no hint = auto: the work-order rules ride along ('IF the picture is a work order'), and kind 'daylist' = a 2nd read with
+  aiDayList_. A 400 with the schema = once more without it. Rules: CUT-OFF LABELS (sure false, never invented), VOLTAGE COLUMNS (marked
+  column only with its whole row; none marked = both, sure false), FIELDPIECE screens. MCA / heat kit follow the voltage rule (no 230 default).
+- Page core/07: scanLinesOf (items or plain lines); scanRows routes by the line's unit, else the read's unit (scanSlotOfUnit; Furnace =
+  indoor2 when a Field of Indoor 2 starts with 'Furnace'); a Field of the other unit goes to its twin (scanTwin by role: model, serial,
+  product no., mfg, MCA, refrigerant, brand, ton) or nowhere ('wrongunit'); a generic line with no unit = pick (scanPickUnit). Unsure / volts
+  rows unticked; one of the 208 / 230 rows per box. scanAi sends fmt 'json2', kind only when picked (Read as / Rescan as); the reader's kind
+  goes on the read. scanShrink 2048 / 0.85. The kind buttons sit in the '...' menu (ps-more); proofc-scan-kind is removed at open.
+- core/15: a scan photo with kind 'auto' is held 'kind' (phAdd) until phKindDone (the read's kind; kindDec for a shrink that is slower than
+  the read): wo = held 'wo', daylist = phNoPlace, else released + labelled; phHolds releases a 'kind' hold after 5 min.
+- modules/65-scan-history.js (CONTRACT in the file): add / fill / discard from core/07 (MC), open from the sheet, capFor from the Photos
+  viewer; storage 'proof-containers.scanlog.v1' keyed by the call's own id (call.__scanlog via setMeta). Core doors scanPhoto, scanFrom.

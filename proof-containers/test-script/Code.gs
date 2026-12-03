@@ -1,5 +1,11 @@
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
+// door-34 (proof 0.93.0, Prompts no. 310, the SCAN round; PASTE NEEDED, deployed by Danny 2026-12-02 20:04): op 'ai' only. The reader answers
+//   JSON (kind, unit, per line sure / unit / volts; schema + a thinking budget of 1024 on gemini-2.5); cut-off labels = unsure, never invented;
+//   voltage columns: the marked one with its whole row, none marked = both 208 V and 230 V unsure (no 230 V default); Fieldpiece screens by
+//   name; a page that picks no kind gets the reader's kind (a day list = a 2nd read with the day-list reader); the old 'Label: value' text is
+//   still returned (sure lines only) for pages before 0.93.0. (This note added 2026-12-02 at the 0.93.0 release: a comment only, the code is the
+//   one deployed as door 34.)
 // door-33 (proof 0.85.3, Prompts no. 273, Task no. 272 #2; built, NO paste needed until a migration runs again): migrateParity /
 //   migrateFix32 run under the script lock (never at the same moment as a save); a second migrateParity MERGES Comments (missing lists and
 //   phrases are added, nothing of yours is removed); migrateFix32 copies the Visits cells it writes to an undo tab first.
@@ -138,7 +144,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-33', DOOR_NO_ = 33;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-34', DOOR_NO_ = 34;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
@@ -834,14 +840,21 @@ function doPost(e) {
 
 // ---------- test-door-13 (proof 0.61.0, no. 213): the AI reader (copied from the main app's script, PMI-sheet-door.gs v63) ----------
 function aiClip_(v, n) { v = String(v == null ? '' : v); return v.length > n ? v.slice(0, n) : v; }
-function aiPrompt_(mode, labels, hint, kind) {
+// test-door-34 (proof 0.93.0, Prompts no. 310, the SCAN round): the reader answers a JSON object (kind, unit, lines with sure / unit / volts);
+// auto = the page did not pick a kind (the reader says what the picture is; the work-order rules are there in case it is one).
+function aiPrompt_(mode, labels, hint, kind, auto) {
   if (kind === 'daylist') return aiDayList_(mode, hint);   // test-door-22
   var has = function (l) { l = String(l).toLowerCase(); return labels.some(function (x) { return String(x).toLowerCase() === l; }); };   // test-door-14 (F): a rule only for the labels the page sends
   return 'You help an HVAC technician fill an inspection form. ' +
     (mode === 'photo' ? 'The image is a photo or screenshot of an equipment data plate, a gauge, a meter or a controller screen. Read it. '
       : mode === 'voice' ? 'The audio is the technician speaking readings and notes. Listen to it. '
       : 'The text is what the technician typed or dictated. ') +
-    'Reply with ONLY lines in the form "Label: value", one per line, nothing else (no headings, no commentary, no markdown). ' +
+    'Reply with ONLY a JSON object, nothing else: {"kind":"...","unit":"...","lines":[{"label":"...","value":"...","sure":true,"unit":"","volts":""}]}. ' +   // test-door-34
+    '"kind" is what the picture is: tag (an equipment data tag or nameplate), joblink (a Fieldpiece Job Link or other meter app screen), gauge (a gauge, meter or controller screen), wo (a service work order or customer screen), daylist (a list of several customer or work-order cards), other. ' +
+    '"unit" is the type of the unit the plate is on: condenser, heat pump, package unit, mini-split, air handler, fan coil, furnace, coil (or "" when it is not an equipment plate). ' +
+    'Each line: "label" copied from the list below; "value" as printed; "sure" is false when the value is on a part of the label that is cut off at the edge of the photo, covered, blurred or only partly shown, or when you are not certain of it; "unit" is the unit that line belongs to when the photo shows two units (else ""); "volts" is 208 or 230 when the value comes from a column or line for one voltage (else ""). ' +
+    'CUT-OFF LABELS: give what you can read with sure false; a value you cannot see at all is never given, never worked out and never taken from another row. ' +
+    'VOLTAGE COLUMNS (208 V / 230 V, or 208/230 and 240): when one column is circled, ticked or marked, give ONLY that column\'s values, with its volts, and only when that whole row (the heater model, kW, MCA, MOCP) is readable; if the marked row is cut off, give none of that row. When NO column is marked, give BOTH columns\' values, each with its volts and sure false. ' +
     'Use ONLY these labels, written exactly as listed: ' + labels.join(' | ') + '. ' +
     'Readings: write just the number (digits and a decimal point), no unit words. Temperatures are in degrees Fahrenheit. Pressures are psig. ' +
     'For model and serial numbers write the text exactly as printed. ' +
@@ -859,9 +872,9 @@ function aiPrompt_(mode, labels, hint, kind) {
     // v59 reader rules
     // test-door-14 (R2): the v59 rule said 'or Product line' and made the reader give the PRODUCT number as the model (ICP FXM4X3600AL11E)
     'MODEL RULE: the Model is ONLY the text after MODEL, MODEL NO., MODEL NUMBER, M/N or CATALOG NO. (when the MODEL line is printed twice, short and long, give the long MODEL line). The PRODUCT, PROD, PRODUCT NO. or P/N line is NEVER the Model: give it as Product No. when that label is listed, else leave it out (on FXM4X3600AL11E / FXM4X3600AL the Model is FXM4X3600AL). ' +
-    'MAX UNIT AMPS (or UNIT AMPS, MAX AMPS) and MCA / MIN CIRCUIT AMPACITY are the whole unit\'s electrical rating: ' + (has('MCA') ? 'give MCA / MIN CIRCUIT AMPACITY as MCA (the unit\'s own, never a heater\'s; with values for 208 V and 230 V give the 230 V one) and leave MAX UNIT AMPS out. ' : 'leave them out. ') + 'MAX FUSE (or MOCP, MAX OVERCURRENT) and MAX BREAKER: give them as Max Fuse and Max Breaker when those labels are listed, else leave them out. None of these is ever a reading or the Indoor Blower FLA Rated or Indoor Blower Amps. ' +   /* test-door-13: the container has Max fuse / Max breaker ratings */
+    'MAX UNIT AMPS (or UNIT AMPS, MAX AMPS) and MCA / MIN CIRCUIT AMPACITY are the whole unit\'s electrical rating: ' + (has('MCA') ? 'give MCA / MIN CIRCUIT AMPACITY as MCA (the unit\'s own, never a heater\'s; with values for 208 V and 230 V follow the VOLTAGE COLUMNS rule) and leave MAX UNIT AMPS out. ' : 'leave them out. ') + 'MAX FUSE (or MOCP, MAX OVERCURRENT) and MAX BREAKER: give them as Max Fuse and Max Breaker when those labels are listed, else leave them out. None of these is ever a reading or the Indoor Blower FLA Rated or Indoor Blower Amps. ' +   /* test-door-13: the container has Max fuse / Max breaker ratings */
     'A PART NO. / PART NUMBER line and the models listed in a HEAT KIT table are never the unit model: leave them out. ' +
-    (has('Heat kit') ? 'HEAT KIT (HEATER, ELECTRIC HEAT): only when the tag shows WHICH heater is installed (marked, ticked, or its own heater label): give its model as Heat kit, and its kW, MCA and MOCP as Heat kit kW, Heat kit MCA and Heat kit MOCP (the 230 V values when both are shown). A table of approved heaters with none marked is NOT an installed heat kit: leave it out. ' : '') +
+    (has('Heat kit') ? 'HEAT KIT (HEATER, ELECTRIC HEAT): only when the tag shows WHICH heater is installed (marked, ticked, or its own heater label): give its model as Heat kit, and its kW, MCA and MOCP as Heat kit kW, Heat kit MCA and Heat kit MOCP (by the VOLTAGE COLUMNS rule when 208 V and 230 V are both shown). A table of approved heaters with none marked is NOT an installed heat kit: leave it out. ' : '') +
     (has('Motor type') ? 'Motor type is only PSC or ECM (ECM, X13, constant-torque or variable-speed = ECM; a motor with a run capacitor = PSC). Blower HP is the indoor blower motor HP as printed (1/2, 3/4). ' : '') +
     'Manufactured date, Product No. and MCA go right after the Model and Serial of the unit they belong to; on a photo with two units give each unit\'s lines together, one unit after the other. ' +
     'FLA RULE (the only one): an FLA or amps line goes by its MOTOR NAME, never by the letters FLA alone: COND, CONDENSER, OUTDOOR, FAN or ODF motor = Outdoor Fan FLA Rated; BLOWER, INDOOR, EVAP or IDF MOTOR = Indoor Blower FLA Rated. COMPRESSOR RLA = Compressor RLA Rated. A bare FLA with no motor name is Outdoor Fan FLA Rated ONLY on a condenser, heat pump or package unit plate; on any other plate (furnace, air handler, coil) leave it out. ' +
@@ -872,9 +885,11 @@ function aiPrompt_(mode, labels, hint, kind) {
     'If the same screenshot or the same reading appears twice, give it once. ' +
     'On a condenser tag, the line "Indoor TXV sub cooling 8 F" is Target Subcooling (8). ' +
     'Tonnage only when the tag prints it (as tons or a size); do not decode it from the model number. ' + (has('Heat kit kW') ? '' : 'Never give heater kW. ') +
-    'Include a line only when you can read or hear it clearly. If unsure, leave it out. Never guess or invent a value. ' +
+    'Include a line only when you can read or hear it. A value you are not certain of is given with sure false; never guess or invent a value. ' +
+    // test-door-34: the Fieldpiece screens by name (the main app's knowledge)
+    'FIELDPIECE / JOB LINK SCREENS: Electrical = Volts and Amps (a compressor draws much more than a fan); Refrigerant side = Suction Pressure, Liquid Pressure, the saturation temperatures, Suction Line Temp, Liquid Line Temp, Superheat, Subcooling (Target only when the word Target shows); Air side = Return Dry Bulb, Return Wet Bulb, Supply Dry Bulb, Supply Wet Bulb, RH, Dew point, Enthalpy, Delta T. Use the listed label that matches each reading; a reading with no matching label is left out. ' +
     'When a capacitor screen also shows the VOLTS and the AMPS of the test, give them as Capacitor Volts and Capacitor Amps (numbers only). ' +
-    (kind === 'wo' ? AI_WO_RULES_ : '') +   // test-door-22
+    (kind === 'wo' ? AI_WO_RULES_ : auto ? 'IF the picture is a work order or customer screen: ' + AI_WO_RULES_ : '') +   // test-door-22; test-door-34: auto
     (hint ? 'Note from the technician: ' + hint + '. ' : '');
 }
 // test-door-22 (Prompts no. 236, Task no. 230 W1-W7): the work-order rules (kind 'wo') and the day list reader (kind 'daylist')
@@ -1001,7 +1016,8 @@ function actionAi_(b) {
   var labels = (Array.isArray(b.labels) ? b.labels : []).slice(0, 300).map(function (x) { return aiClip_(String(x).replace(/[|\n\r]/g, ' '), 60); }).filter(String);
   if (!labels.length) return { ok: false, error: 'No labels were sent.' };
   var kind = String(b.kind || ''); if (kind !== 'wo' && kind !== 'daylist') kind = '';   // test-door-22
-  var parts = [{ text: aiPrompt_(mode, labels, aiClip_(String(b.hint || '').replace(/[\n\r]+/g, ' '), 200), kind) }];
+  var auto = b.fmt === 'json2' && !kind && !String(b.hint || '').trim(), hint0 = aiClip_(String(b.hint || '').replace(/[\n\r]+/g, ' '), 200);   // test-door-34: the page picked no kind
+  var parts = [{ text: aiPrompt_(mode, labels, hint0, kind, auto) }];
   if (mode === 'text') {
     var tx = String(b.text || '').trim();
     if (!tx) return { ok: false, error: 'There is no text.' };
@@ -1020,28 +1036,45 @@ function actionAi_(b) {
     if (got === 'wait') { got = aiIdWait_(sid); if (!got) return { ok: false, busy: true, readId: id, error: 'Still reading. Tap Try again in a moment.' }; }
     if (got) { got.repeat = true; return got; } }
   var why = aiReserve_(who); if (why) { if (sid) aiIdDone_(sid, null); return { ok: false, error: why, limit: /limit/.test(why) }; }
-  var res = aiCall_(b, key, parts);
+  var res = aiCall_(b, key, parts, kind !== 'daylist');
+  // test-door-34: the reader says it is a DAY LIST (the page picked no kind): the same picture is read again with the day-list reader (a 2nd read)
+  if (res.ok && auto && res.kind === 'daylist' && mode !== 'voice') { var why2 = aiReserve_(who);
+    if (!why2) { var p2 = [{ text: aiDayList_(mode, hint0) }].concat(parts.slice(1)), r2 = aiCall_(b, key, p2, false); if (r2.ok) { r2.kind = 'daylist'; r2.reads = 2; res = r2; } else aiGiveBack_(who); } }
   if (!res.ok) aiGiveBack_(who);   // test-door-14 (R1): a failed read does not count
   if (sid) { res.readId = id; aiIdDone_(sid, res); }
   return res;
 }
-function aiCall_(b, key, parts) {
+// test-door-34: json = ask for the JSON reply (schema + a fixed thinking budget on 2.5 models); a 400 for the schema = once more without it
+var AI_SCHEMA_ = { type: 'OBJECT', properties: { kind: { type: 'STRING' }, unit: { type: 'STRING' }, lines: { type: 'ARRAY', items: { type: 'OBJECT', properties: { label: { type: 'STRING' }, value: { type: 'STRING' }, sure: { type: 'BOOLEAN' }, unit: { type: 'STRING' }, volts: { type: 'STRING' } }, required: ['label', 'value'] } } }, required: ['lines'] };
+function aiGen_(model, json) { var g = { temperature: 0 }; if (!json) return g; g.responseMimeType = 'application/json'; g.responseSchema = AI_SCHEMA_; if (/^gemini-2\.5/.test(model)) g.thinkingConfig = { thinkingBudget: 1024 }; return g; }
+// test-door-34: the reader's text -> { text (the old 'Label: value' lines, sure ones only, for pages before proof 0.93.0), items, kind, unit }; plain lines stay as they are
+function aiParse_(text) { var t = String(text || '').replace(/```[a-z]*/g, '').trim(), j = null; if (/^\{/.test(t)) { try { j = JSON.parse(t); } catch (e) { j = null; } }
+  if (!j || !Array.isArray(j.lines)) return { text: t };
+  var items = j.lines.filter(function (x) { return x && typeof x === 'object' && String(x.label || '').trim() && String(x.value == null ? '' : x.value).trim(); }).slice(0, 120).map(function (x) {
+    return { label: aiClip_(String(x.label).trim(), 60), value: aiClip_(String(x.value).trim().replace(/\.$/, ''), 200), sure: x.sure !== false, unit: aiClip_(String(x.unit || '').trim(), 30), volts: /^(208|230|240)$/.test(String(x.volts || '').trim()) ? String(x.volts).trim() : '' }; });
+  var legacy = items.filter(function (x) { return x.sure && !x.volts; }).map(function (x) { return x.label + ': ' + x.value; }).join('\n');
+  return { text: legacy, items: items, kind: aiClip_(String(j.kind || '').trim().toLowerCase(), 20), unit: aiClip_(String(j.unit || '').trim().toLowerCase(), 30) }; }
+function aiCall_(b, key, parts, json) {
   var want = String(b.model || ''), models = AI_MODELS.indexOf(want) >= 0 ? [want].concat(AI_MODELS.filter(function (m) { return m !== want; })) : AI_MODELS.slice();
   var lastErr = 'The AI service did not answer.';
   for (var i = 0; i < models.length; i++) {
     var res;
     try { res = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + models[i] + ':generateContent', {
       method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': key }, muteHttpExceptions: true,
-      payload: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { temperature: 0 } })
+      payload: JSON.stringify({ contents: [{ parts: parts }], generationConfig: aiGen_(models[i], json) })
     }); } catch (e) { var m = String(e && e.message || e);
       if (/permission|authori[sz]|scope|UrlFetchApp/i.test(m)) return { ok: false, error: 'The test script may not call the internet yet. Open the script, run authorizeAi once, then deploy a new version.', setup: true };
       return { ok: false, error: aiClip_(m, 200) }; }
     var code = res.getResponseCode(), j = null;
     try { j = JSON.parse(res.getContentText()); } catch (e) {}
     if (code === 200) {   // test-door-14 (R3): a 200 is billed: never a 2nd model after it (an empty answer = nothing read)
-      var text = (j && j.candidates && j.candidates[0] && j.candidates[0].content) ? (j.candidates[0].content.parts || []).map(function (p) { return p.text || ''; }).join('\n').replace(/```[a-z]*/g, '').trim() : '';
-      return { ok: true, text: aiClip_(text, 4000), model: models[i] };
+      var c0 = j && j.candidates && j.candidates[0], text = (c0 && c0.content) ? (c0.content.parts || []).filter(function (p) { return !p.thought; }).map(function (p) { return p.text || ''; }).join('\n').replace(/```[a-z]*/g, '').trim() : '';
+      var um = (j && j.usageMetadata) || {}, pr = json ? aiParse_(text) : { text: text }, out = { ok: true, text: aiClip_(pr.text, 4000), model: models[i] };
+      if (pr.items) { out.items = pr.items; out.kind = pr.kind; out.unit = pr.unit; }
+      out.facts = { finish: String((c0 && c0.finishReason) || ''), thoughts: um.thoughtsTokenCount || 0, out: um.candidatesTokenCount || 0, json: !!pr.items };   // test-door-34: why a read was short (shown in Scan history)
+      return out;
     }
+    if (code === 400 && json && !b.__noSchema && /schema|json|mime|thinking|generation ?config/i.test(String((j && j.error && j.error.message) || ''))) { b.__noSchema = 1; var r1 = aiCall_(b, key, parts, false); if (r1.ok) { var p1 = aiParse_(r1.text); if (p1.items) { r1.text = p1.text; r1.items = p1.items; r1.kind = p1.kind; r1.unit = p1.unit; } } return r1; }   // test-door-34: the schema refused (not billed): the same prompt without it
     lastErr = (j && j.error && j.error.message) ? aiClip_(j.error.message, 200) : 'Service error ' + code;
     if (code === 429) return { ok: false, error: 'The service is busy or over its limit. Try again in a minute.' };
     if ([404, 500, 503].indexOf(code) < 0) return { ok: false, error: lastErr };   // test-door-14 (R3): only 'model not there / down' tries the other model
