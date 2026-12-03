@@ -4272,7 +4272,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.93.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.95.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4282,7 +4282,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.93.0', stamp: '2026-12-02 20:40:09', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.95.0', stamp: '2026-12-03 01:01:42', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8919,6 +8919,45 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
 <script>window.PROOF_BUILTIN_CSV = "Screen,Row,Container,Stack,Cell,Weight,Type,Content,Slot,Font size,Align,Visible when,Label,Id,Sub label,Sub label size,Sub label place,Wrap,Pad X,Pad Y,V align,Nudge X,Nudge Y,Accent,Icon,Press style,Min size,Max size,Column width,Freeze,Line height\nall,Header,1,1,1,1,button,set-view:entry,,11,center,always,Entry,hdr.entry,,,,no,2,,,,,,,,,,,,5\nall,Header,1,1,2,1,button,set-view:report,,11,center,always,Report,hdr.report,,,,no,2,,,,,,,,,,,,\nall,Header,1,1,3,1,button,reload-layout,,11,center,always,Reload,hdr.reload,,,,no,2,,,,,,,,,,,,\nall,Header,1,1,4,1,button,toggle-tray,,11,center,always,Tools,hdr.tools,,,,no,2,,,,,,settings,,,,,,\nall,Header,1,1,5,1,button,new-call,,11,center,always,New,hdr.newcall,,,,no,2,,,,,,,,,,,,\nall,Header,1,1,6,1,button,set-view:find,,11,center,always,Find,hdr.find,,,,no,2,,,,,,,,,,,,\nall,Header,1,2,2,1,button,proof-badge,,10,center,always,,badge,,,,no,,0,,,,,,,,,,,\ntray,Tools,1,1,1,2,button,proof-profile,,12,center,always,Profile,tools.profile,,,,no,4,,,,,,,,,,,,\ntray,Tools,1,1,2,1,button,proof-adjust,,12,center,always,Adjust,tools.adjust,,,,no,4,,,,,,,,,,,,\ntray,Tools,1,1,3,1,button,toggle-inspector,,12,center,always,Advanced,tools.inspector,,,,no,4,,,,,,,,,,,,\ntray,Tools,1,2,1,1,button,proof-save-tweaks,,12,center,always,Save tweaks,tools.save,,,,no,4,,,,,,,,,,,,\ntray,Tools,1,2,2,1,button,proof-clear-tweaks,,12,center,always,Clear mine,tools.clear,,,,no,4,,,,,,,,,,,,\ntray,Tools,1,2,3,1,button,toggle-live,,12,center,always,Edit,tools.mode,,,,no,4,,,,,,,,,,,,\nentry,Job details,1,1,1,1,text,JOB DETAILS,,13,left,always,,job.title,,,,no,,,,,,amber,,,,,,,\nentry,Job details,1,2,1,1,text,Date,,12,left,always,,job.date.label,,,,no,,,,,,,,,,,,,\nentry,Job details,1,2,2,2,text,f:date,box,14,left,always,,job.date,,,,no,,,,,,,,,,,,,\nentry,Job details,1,3,1,1,text,Customer,,12,left,always,,job.customer.label,,,,no,,,,,,,,,,,,,\nentry,Job details,1,3,2,2,text,f:customer,box,14,left,always,,job.customer,,,,no,,,,,,,,,,,,,\nentry,Job details,1,4,1,1,text,Address,,12,left,always,,job.address.label,,,,no,,,,,,,,,,,,,\nentry,Job details,1,4,2,2,text,f:address,box,14,left,always,,job.address,,,,no,,,,,,,,,,,,,\nentry,Job details,1,5,1,1,text,Phone,,12,left,always,,job.phone.label,,,,no,,,,,,,,,,,,,\nentry,Job details,1,5,2,2,text,f:phone,box,14,left,always,,job.phone,,,,no,,,,,,,,,,,,,\nentry,Job details,1,6,1,1,text,Condenser model,,12,left,always,,job.model.label,,,,yes,,,,,,,,,,,,,\nentry,Job details,1,6,2,2,text,f:outdoorModel,box,14,left,always,,job.model,,,,no,,,,,,,,,,,,,\nentry,Job details,1,7,1,1,text,Suction pressure,,12,left,always,,job.suction.label,,,,no,,,,,,,,,,,,,\nentry,Job details,1,7,2,2,text,f:suctionPressure,box,14,left,always,,job.suction,PSIG,10,middle-right,no,,,,,,,,,,,,,\nentry,Job details,1,8,1,0,text,BAD ROW on purpose (weight 0): the page refuses it and says so. Delete this row on the tab to clear the message.,,12,left,always,,job.bad,,,,yes,,,,,,,,,,,,,\nreport,Report,1,1,1,1,text,Report page (empty in this proof),,13,center,always,,report.text,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,1,1,3,text,Find the customer,,15,left,always,,find.title,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,1,2,1,button,set-view:entry,,12,center,always,Back,find.back,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,2,1,1,text,Name,,12,left,always,,find.name.label,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,2,2,3,text,find.name,box,14,left,always,,find.name,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,3,1,1,text,Address,,12,left,always,,find.address.label,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,3,2,3,text,find.address,box,14,left,always,,find.address,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,4,1,1,text,Phone,,12,left,always,,find.phone.label,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,4,2,3,text,find.phone,box,14,left,always,,find.phone,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,5,1,1,button,proof-find,,13,center,always,Find,find.find,,,,no,,,,,,,,,,,,,\nfind,Find the customer,1,5,2,1,button,proof-cancel,,13,center,always,Cancel,find.cancel,,,,no,,,,,,,,none,,,,,\nfind,Find the customer,1,6,1,1,text,houses,results,13,left,always,,find.results,,,,no,,,,,,,,,,,,,6\nfind,Find the customer,1,7,1,1,text,Each letter you type narrows the list. Tap a house to fill the call.,,11,left,always,,find.hint,,,,yes,,,,,,,,,,,,,\nall,Header,1,2,1,1,text,,,10,center,always,,hdr.spacer1,,,,no,,,,,,,,,,,,,2\nall,Header,1,2,3,1,text,,,10,center,always,,hdr.spacer2,,,,no,,,,,,,,,,,,,\ntray,Tools,1,3,1,1,button,refresh-page,,12,center,always,Refresh page,tools.refresh,,,,no,4,,,,,,,,,,,,\n";</script>
 <script>
 window.PROOF_MODULES = (() => { const defs = {}, live = {}; return { define(n, f) { defs[n] = f; }, start(core, only) { Object.keys(defs).forEach(n => { if (only && n !== only) return; try { live[n] = defs[n](core) || {}; } catch (e) { console.error('module ' + n, e); live[n] = {}; } }); }, get: n => live[n] || null, names: () => Object.keys(defs) }; })();
+// ---- module file: modules/06-same-spot.js
+// =====================================================================================================================================
+// MODULE same-spot (proof 0.95.0, Prompts no. 316 S2; Danny 2026-12-02 22:49: after the auto-update reload the app opened on Entry / SYS 1
+//           instead of where he was). The page keeps WHERE the tech is (the view, the open system, the scroll spot) on this phone, and after
+//           any start (a reload, an auto-update, a crash) within 12 hours, on the same call, it comes back there. Another call (or a cleared
+//           one): the spot is not used (the page opens as before). Settings 'Start on the same view' no = as before.
+// CONTRACT
+//  Reads:   core.page / hasView / goView / curSys / sysOrder / switchSystem / scrollEl / visitToken / setOf; events view / system / shown / call.
+//  Keeps:   localStorage 'proofc-spot' = { view, sys, y, tok, at }.
+//  Never:   changes a value or a call; never moves a page that is already being used (only the FIRST drawing after a start; a later sheet
+//           read only puts the system / scroll back if the tech has not moved yet).
+// =====================================================================================================================================
+PROOF_MODULES.define('same-spot', core => {
+  const KEY = 'proofc-spot', MAX = 12 * 3600000;
+  core.addSettings({ 'start on the same view': 'yes' }, { 'start on the same view': ['yes', 'no'] });
+  const tok = () => { try { return core.visitToken() || ''; } catch (e) { return ''; } };
+  let restoring = true, moved = false, last = null, tmr = 0;
+  const read = () => { try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } };
+  const sc = () => core.scrollEl();
+  function save() { if (restoring) return; const el = sc(); last = { view: core.page(), sys: core.curSys() || '', y: el ? Math.round(el.scrollTop) : 0, tok: tok(), at: Date.now() }; try { localStorage.setItem(KEY, JSON.stringify(last)); } catch (e) {} }
+  const later = () => { clearTimeout(tmr); tmr = setTimeout(save, 400); };
+  const was = read();
+  function putBack(first) { restoring = true;
+    if (core.setOf('start on the same view') === 'no' || !was || Date.now() - (was.at || 0) > MAX || String(was.tok || '') !== tok()) { restoring = false; return; }
+    if (first && was.view && was.view !== core.page() && core.hasView(was.view)) { try { core.goView(was.view); } catch (e) {} }
+    if (was.sys && core.sysOrder().indexOf(was.sys) >= 0 && core.curSys() !== was.sys) { try { core.switchSystem(was.sys); } catch (e) {} }
+    const y = Number(was.y) || 0; [250, 700, 1400].forEach(ms => setTimeout(() => { const el = sc(); if (el && !moved && y && Math.abs(el.scrollTop - y) > 4) el.scrollTop = y; }, ms));
+    setTimeout(() => { restoring = false; save(); }, 1600); }
+  let shown = 0;
+  core.on('shown', () => { shown++; if (shown === 1) putBack(true); else if (!moved && was && !restoring) putBack(false); });   // a later sheet read: the system / scroll again, if the tech has not moved
+  core.on('view', () => { if (!restoring) moved = true; later(); });
+  core.on('system', () => { if (!restoring) moved = true; later(); });
+  core.on('call', later);
+  document.addEventListener('scroll', e => { const el = sc(); if (el && e.target === el) later(); }, true);
+  ['pagehide', 'beforeunload'].forEach(ev => window.addEventListener(ev, () => { if (!restoring) save(); }));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && !restoring) save(); });
+  return { spot: () => last || read(), save };
+});
+
 // ---- module file: modules/10-report-systems.js
 // =====================================================================================================================================
 // MODULE report-systems (parity stage 1, proof 0.86.0, Prompts no. 275; main app app/src/bridge/14-reports.js 'scope all').
@@ -8954,9 +8993,12 @@ PROOF_MODULES.define('report-systems', core => {
   const onRep = id => offIds().indexOf(id) < 0;
   // [{ id, cur, head, items }] for every system with report lines, in system order
   function sections() { const cur = core.curSys(), out = [];
-    core.sysIds().filter(onRep).forEach(id => { const sec = core.withSystem(id, () => { const items = core.reportItems(); return items.length ? { id, cur: id === cur, head: core.repHead(), items: items.map(x => ({ pending: !!x.pending, line: x.pending ? '' : core.lineOf(x), label: x.label })) } : null; }); if (sec) out.push(sec); });
+    core.sysIds().filter(onRep).forEach(id => { const sec = core.withSystem(id, () => { const items = core.reportItems(); return items.length ? { id, cur: id === cur, head: core.repHead(), items: items.map(x => ({ id: x.id, pending: !!x.pending, line: x.pending ? '' : core.lineOf(x), label: x.label })) } : null; }); if (sec) out.push(sec); });
     return out; }
-  function text() { if (!multi() || scope() === 'this') return null; const secs = sections().map(s => ({ s, lines: s.items.filter(x => !x.pending).map(x => x.line) })).filter(x => x.lines.length);
+  // 0.94.0 (no. 316 S1 #4): a job line shared by the whole call (Fields Scope call / house: Date, Customer, Address, Call type) prints once,
+  // under the first system, never again under System 2
+  const shared = id => /^(call|house)$/.test(core.scopeOf ? core.scopeOf(id) : '');
+  function text() { if (!multi() || scope() === 'this') return null; const secs = sections().map((s, k) => ({ s, lines: s.items.filter(x => !x.pending && !(k > 0 && shared(x.id))).map(x => x.line) })).filter(x => x.lines.length);
     if (!secs.length) return ''; if (secs.length === 1 && secs[0].s.cur) return null;   // only the open system: today's text
     return secs.map(x => (x.s.head ? x.s.head + '\n' : '') + x.lines.join('\n')).join('\n\n'); }
   function pending() { if (!multi() || scope() === 'this') return null; return sections().reduce((n, s) => n + s.items.filter(x => x.pending).length, 0); }
@@ -8974,7 +9016,133 @@ PROOF_MODULES.define('report-systems', core => {
     if (t.dataset.rsoff) { const id = t.dataset.rsoff, o = offIds().filter(x => x !== id); if (onRep(id)) o.push(id); core.setMeta('repOff', o.length ? o : null); core.paintReport(); return; }
     if (t.dataset.rscope) { core.setMeta('repScope', t.dataset.rscope === 'this' ? 'this' : null); core.paintReport(); return; }
     core.switchSystem(t.dataset.rsysopen); }, true);
-  return { html, text, pending, sections };
+  return { html, text, pending, sections, chips: () => (multi() ? chips() : ''), ids: () => (!multi() || scope() === 'this' ? null : core.sysIds().filter(onRep)) };   // 0.94.0: report-style uses the same choice
+});
+
+// ---- module file: modules/12-report-style.js
+// =====================================================================================================================================
+// MODULE report-style (proof 0.94.0, Prompts no. 316 S1; Task re-audit K314 Job 2, K268 13.1 + 20.2; main app app/src/bridge/21-report-summary.js
+//           + 37e-story-report.js). The REPORT reads like the main app:
+//   SUMMARY (PMI types, Settings 'Report PMI types'): the opening sentence (Settings 'Report opening', per call on the Report page), a blank
+//           line, then per system 'System 1 | PMI | 12/02/2026', '► Air Handler (AH 1)' + its lines, '► Condensing Unit (CU 1)' + its lines
+//           (RLA / FLA amps, ONE capacitor line: the failed-cap sentence / amps above rated / 'Amp draws and capacitor within range',
+//           pressures in PSIG, SH / SC plain), the comment lines, the other ticked lines (Settings 'Summary other lines'), the PMI notes.
+//           Models / serials and the job lines (Date, Customer, Address, Call type ...) never in the body.
+//   REPAIR (any other call type): Date, Reason for Call, Unit, model / serial lines (no bullet), one '► ' per Recap line, Outcome,
+//           Recommended next step.
+//   LINES:  today's report (core + report-systems), with the Summary / Lines choice on top. The choice: this phone (Report page) first,
+//           else Settings 'Report style' (default Summary, like the main app).
+// CONTRACT
+//  Reads:   core.reportItems / withSystem / curSys / sysOrder / sysArea / scopeOf / specRated / capSides / fieldDef / val / callType /
+//           getMeta('repOpen') / lineOf / reportHtmlOne / setOf / T / esc / bullet; the report-systems module (its All / This system choice,
+//           its chips, its html / text for Lines).
+//  Exposes: text() (Copy / Share), html() (the Report page), rowText() (the Visits 'Report text' of the open system); null = Lines style
+//           (core does what it always did).
+//  Writes:  core.setMeta('repOpen') (this call's opening sentence), localStorage 'proofc-rep-style' (this phone's Summary / Lines).
+//  Never:   changes a value, saves, sends; the pending lines stay out of the text (Copy / Share warn as before).
+// =====================================================================================================================================
+PROOF_MODULES.define('report-style', core => {
+  const OPEN0 = 'Checked all systems, cleared the drain, added pan tabs, changed the filter, checked amp draws, capacitor, pressures and temperatures.';
+  core.addSettings({ 'report style': 'summary', 'report opening': OPEN0, 'report date format': 'MM/DD/YYYY', 'summary ah fields': 'f:filterSizes, f:filterSize, f:returnDB, f:supplyDB, f:deltaT',
+    'summary cu fields': 'f:compressor, f:outdoorFan, f:capacitor, f:suctionPressure, f:liquidPressure, f:superheat, f:subcooling', 'summary targets': 'no', 'summary other lines': 'yes',
+    'summary skip fields': 'f:serviceArea, f:callType, f:date, f:problem', 'report pmi types': 'PMI, Agreement inspection', 'summary pressure unit': 'PSIG', 'summary temp unit': '°F' },
+  Object.assign({ 'report style': ['summary', 'lines'], 'summary targets': ['no', 'yes'], 'summary other lines': ['yes', 'no'] }, ...['report opening', 'report date format', 'summary ah fields', 'summary cu fields', 'summary skip fields', 'report pmi types', 'summary pressure unit', 'summary temp unit'].map(k => ({ [k]: '*' }))));   // '*' = free text
+  core.addLabels({ 'rep.style.sum': ['Summary', 'Report page: the main app\'s Summary style'], 'rep.style.lines': ['Lines', 'Report page: one line per box (today\'s style)'],
+    'rep.opening': ['Opening line (this call)', 'Report page: the box for the opening sentence (PMI Summary)'],
+    'rep.head': ['{sys} | {type} | {date}', 'Summary: the header of each system'], 'rep.sys': ['System {n}', 'Summary: the system in the header (not the short System label)'],
+    'rep.ah': ['Air Handler (AH {n})', 'Summary: the indoor group'], 'rep.cu': ['Condensing Unit (CU {n})', 'Summary: the outdoor group'], 'rep.filter': ['Filter ({v})', 'Summary: the filter size line'],
+    'rep.n.returnDB': ['Return Air', 'Summary: the name of Return Dry Bulb'], 'rep.n.supplyDB': ['Supply Air', 'Summary: the name of Supply Dry Bulb'], 'rep.n.deltaT': ['Temperature Split', 'Summary: the name of the split'],
+    'rep.n.superheat': ['Superheat', 'Summary: the name of SH'], 'rep.n.subcooling': ['Subcooling', 'Summary: the name of SC'],
+    'rep.rla': ['RLA {r} A', 'Summary: the compressor\'s rated amps'], 'rep.fla': ['FLA {r} A', 'Summary: a fan motor\'s rated amps'], 'rep.meas': ['Measured {m} A', 'Summary: the measured amps'],
+    'rep.capok': ['Amp draws and capacitor within range', 'Summary: amps and capacitor all right'], 'rep.capbad': ['Capacitor tested out of range ({m} µF vs {r} µF rated, {p}% {dir})', 'Summary: a failing capacitor'],
+    'rep.capbad.repl': [', replaced capacitor', 'Summary: added when the capacitor was replaced'], 'rep.low': ['low', 'Summary: below the rating'], 'rep.high': ['high', 'Summary: above the rating'],
+    'rep.over': ['Amp draw above rated: {list}', 'Summary: amps over the rating (more than 5%)'], 'rep.overone': ['{name} {m} A vs {r} A', 'Summary: one motor over its rating'],
+    'rep.date': ['Date', 'Repair report: the date line'], 'rep.reason': ['Reason for Call', 'Repair report'], 'rep.unit': ['Unit', 'Repair report: System 1 - service area'],
+    'rep.outcome': ['Outcome', 'Repair report'], 'rep.next': ['Recommended next step', 'Repair report'], 'rep.pend': ['{n} line(s) pending: tap Lines to approve them.', 'Report page (Summary): lines left out until approved'] });
+  const st = document.createElement('style');
+  st.textContent = '.proof-rp-style{display:flex;gap:6px;margin:0 0 8px}.proof-rp-style button{flex:1;min-height:36px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#94a3b8;font:600 13px system-ui,sans-serif}'
+    + '.proof-rp-style button.on{border-color:#22d3ee;color:#22d3ee}.proof-rp-open{width:100%;box-sizing:border-box;font:16px system-ui,sans-serif;padding:8px;border-radius:8px;border:1px solid #2b4f7e;background:#07111f;color:#e2e8f0;margin:0 0 8px}'
+    + '.proof-rp-oplab{font:600 12px system-ui,sans-serif;color:#94a3b8;margin:0 0 4px}.proof-rp-sum{white-space:pre-wrap}.proof-rp-sum .proof-rp-line{padding:3px 0}.proof-rp-sum .proof-rp-shead{font-weight:700;margin-top:10px}'
+    + '.proof-rp-pend{color:#fbbf24;font-size:13px;margin:8px 0}body.light-theme .proof-rp-style button{background:#fff;color:#334155;border-color:#94a3b8}body.light-theme .proof-rp-style button.on{color:#0e7490;border-color:#0e7490}'
+    + 'body.light-theme .proof-rp-open{background:#fff;color:#0f172a;border-color:#94a3b8}';
+  document.head.appendChild(st);
+  const T = core.T, esc = core.esc, S = k => String(core.setOf(k) == null ? '' : core.setOf(k)).trim();
+  const list = k => S(k).split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
+  const same = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
+  const KEY = 'proofc-rep-style';
+  const style = () => { let v = ''; try { v = localStorage.getItem(KEY) || ''; } catch (e) {} if (v !== 'summary' && v !== 'lines') v = /^lines?$/i.test(S('report style')) ? 'lines' : 'summary'; return v; };
+  // the call type's short name ('PMI - Preventative maintenance inspection' = 'PMI'), as the main app prints it
+  const typeNow = () => String(core.callType() || core.val('f:callType') || '').split(/\s+[-\u2013\u2014]\s+/)[0].trim();
+  const isPmi = () => { const t = typeNow(); return !t || list('report pmi types').some(x => same(x, t)); };
+  const opening = () => { const o = core.getMeta('repOpen'), t = (o != null ? String(o) : S('report opening')).trim(); return /^(none|off|-)$/i.test(t) ? '' : t; };   // Settings 'Report opening' none = no opening (a blank cell = the main-app sentence)
+  const num = v => { const m = /-?\d+(\.\d+)?/.exec(String(v == null ? '' : v)); return m ? parseFloat(m[0]) : NaN; };
+  const fmtN = n => String(Math.round(n * 100) / 100);
+  const usDate = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '').trim()); if (!m) return String(iso || '').trim(); return (S('report date format') || 'MM/DD/YYYY').replace('YYYY', m[1]).replace('MM', m[2]).replace('DD', m[3]); };
+  const B = () => core.bullet();
+  const short = id => String(id).replace(/^f:/, '');
+  const nameOf = x => { const k = 'rep.n.' + short(x.id), t = T(k); return t && t !== k ? t : x.label; };
+  const valU = x => { const u = String((x.F && x.F.unit) || '').trim(), v = String(x.v).trim(); if (!u) return v; if (/^°?\s*f$/i.test(u)) return v + S('summary temp unit'); if (/^psig$/i.test(u)) return v + ' ' + S('summary pressure unit'); return u === ':1' ? v + ':1' : v + ' ' + u; };
+  const plain = x => B() + nameOf(x) + ': ' + valU(x);
+  const ids = () => { const rs = window.PROOF_MODULES && window.PROOF_MODULES.get('report-systems'), l = rs && rs.ids ? rs.ids() : null, cur = core.curSys(); return l && l.length ? l : [cur]; };
+  const posOf = id => { const o = core.sysOrder(), i = o.indexOf(id); return i >= 0 ? i + 1 : 1; };
+  const isCap = x => core.capSides(x.id).length > 0;
+  // one system's Summary lines (inside core.withSystem)
+  function pmiLines(id) {
+    const items = core.reportItems().filter(x => !x.pending), n = posOf(id), out = [], used = new Set();
+    const skip = new Set(list('summary skip fields')), shared = x => /^(call|house)$/.test(core.scopeOf(x.id)) || skip.has(x.id), equip = x => core.scopeOf(x.id) === 'system';
+    const body = items.filter(x => !x.noteLine && !shared(x)); if (!body.length && !items.some(x => x.noteLine)) return null;
+    const by = id2 => body.find(x => x.id === id2), ahL = list('summary ah fields'), cuL = list('summary cu fields');
+    const date = usDate(core.val('f:date')), head = T('rep.head', { sys: T('rep.sys', { n }), type: typeNow() || 'PMI', date }).replace(/(\s*\|\s*)+$/, '').trim();
+    out.push(head);
+    out.push(B() + T('rep.ah', { n }));
+    ahL.forEach(k => { const x = by(k); if (!x) return; used.add(x); out.push(/filter\s*size/i.test(x.label) || /filtersize/i.test(k) ? B() + T('rep.filter', { v: x.v }) : plain(x)); });
+    out.push(B() + T('rep.cu', { n }));
+    const cu = cuL.map(by).filter(Boolean), cap = body.find(isCap), amps = cu.filter(x => !isCap(x) && /^a$/i.test(String((x.F && x.F.unit) || '').trim()));
+    amps.forEach(x => { used.add(x); const r = core.specRated(x.id), p = []; if (r) p.push(T(/compressor/i.test(x.label + ' ' + x.id) ? 'rep.rla' : 'rep.fla', { r })); p.push(T('rep.meas', { m: x.v })); out.push(B() + nameOf(x) + ': ' + p.join(' / ')); });
+    if (cap) used.add(cap);
+    { const sides = cap ? core.capSides(cap.id) : [], bad = sides.filter(s => s.status === 'fail' && Number(s.rating) > 0).map(s => ({ mv: s.measured, rv: Number(s.rating), pct: Math.round(Math.abs(s.measured - Number(s.rating)) / Number(s.rating) * 100) })).sort((a, b) => b.pct - a.pct)[0];
+      const over = amps.map(x => ({ x, r: num(core.specRated(x.id)), m: num(x.v) })).filter(o => isFinite(o.r) && isFinite(o.m) && o.m > o.r * 1.05);
+      const repl = items.some(x => x !== cap && /capacitor/i.test(x.label) && /replac/i.test(x.v));
+      if (bad) out.push(B() + T('rep.capbad', { m: fmtN(bad.mv), r: fmtN(bad.rv), p: bad.pct, dir: T(bad.mv < bad.rv ? 'rep.low' : 'rep.high') }) + (repl ? T('rep.capbad.repl') : ''));
+      else if (over.length) out.push(B() + T('rep.over', { list: over.map(o => T('rep.overone', { name: nameOf(o.x), m: o.x.v, r: fmtN(o.r) })).join(', ') }));
+      else if (amps.length || sides.length) out.push(B() + T('rep.capok')); }
+    cu.filter(x => !used.has(x)).forEach(x => { used.add(x); if (S('summary targets') === 'yes' && /superheat|subcool/i.test(x.id)) { const l = core.lineOf(x); if (l) { out.push(B() + String(l).replace(/^\s*\S+\s*/, '')); return; } } out.push(plain(x)); });
+    body.filter(x => !used.has(x) && x.F && x.F.kind === 'comment').forEach(x => { used.add(x); out.push(B() + x.label + ': ' + x.v); });
+    if (S('summary other lines') !== 'no') body.filter(x => !used.has(x) && !equip(x) && !isCap(x)).forEach(x => { used.add(x); out.push(plain(x)); });
+    items.filter(x => x.noteLine).forEach(x => out.push(B() + x.note));
+    return out; }
+  function repairLines(id) {
+    const n = posOf(id), out = [], v = k => core.val(k);
+    const date = usDate(v('f:date')), area = v('f:serviceArea') || core.sysArea(id), recap = v('f:recap').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+    const eq = ['f:outdoorModel', 'f:outdoorSerial', 'f:indoor1Model', 'f:indoor1Serial', 'f:indoor2Model', 'f:indoor2Serial'].filter(k => v(k) && core.fieldDef(k));
+    if (!recap.length && !eq.length && !v('f:outcome') && !v('f:nextStep') && !core.reportItems().some(x => !x.pending)) return null;
+    if (date) out.push(T('rep.date') + ': ' + date);
+    out.push(T('rep.reason') + ': ' + (typeNow() || ''));
+    out.push(T('rep.unit') + ': ' + T('rep.sys', { n }) + (area ? ' - ' + area : ''));
+    eq.forEach(k => out.push(core.fieldDef(k).name + ': ' + v(k)));
+    recap.forEach(t => out.push(B() + t));
+    if (v('f:outcome')) out.push(T('rep.outcome') + ': ' + v('f:outcome'));
+    if (v('f:nextStep')) out.push(T('rep.next') + ': ' + v('f:nextStep'));
+    return out; }
+  const linesOf = id => core.withSystem(id, () => (isPmi() ? pmiLines(id) : repairLines(id)));
+  function sections() { return ids().map(id => ({ id, lines: linesOf(id) })).filter(s => s.lines && s.lines.length); }
+  function text() { if (style() !== 'summary') return null; const secs = sections(); if (!secs.length) return '';
+    const parts = []; if (isPmi() && opening()) parts.push(opening()); secs.forEach(s => parts.push(s.lines.join('\n'))); return parts.join('\n\n'); }
+  function rowText() { if (style() !== 'summary') return null; const id = core.curSys(), l = linesOf(id); return l ? l.join('\n') : ''; }
+  const pend = () => { let n = 0; ids().forEach(id => core.withSystem(id, () => { n += core.reportItems().filter(x => x.pending).length; })); return n; };
+  const toggle = () => '<div class="proof-rp-style" role="group">' + ['summary', 'lines'].map(k => '<button type="button" data-rstyle="' + k + '"' + (style() === k ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + esc(T(k === 'summary' ? 'rep.style.sum' : 'rep.style.lines')) + '</button>').join('') + '</div>';
+  function html() {
+    const rs = window.PROOF_MODULES && window.PROOF_MODULES.get('report-systems');
+    if (style() !== 'summary') { const h = (rs && rs.html && rs.html()) || core.reportHtmlOne(); return /proof-report-empty/.test(h) && !/proof-rp-row|proof-rp-line/.test(h) ? h : h.replace('<div class="proof-report-body">', '<div class="proof-report-body">' + toggle()); }   // an empty report: no choice to make
+    const secs = sections(), n = pend(), chips = rs && rs.chips ? rs.chips() : '';
+    const op = isPmi() ? '<div class="proof-rp-oplab">' + esc(T('rep.opening')) + '</div><textarea class="proof-rp-open" rows="3" data-rop="1">' + esc(opening()) + '</textarea>' : '';
+    if (!secs.length) return '<div class="proof-report-body">' + (n ? toggle() : '') + chips + (n ? op : '') + '<span class="proof-report-empty">' + esc(core.setOf('report empty text')) + '</span>' + (n ? '<div class="proof-rp-pend">' + esc(T('rep.pend', { n })) + '</div>' : '') + '</div>';
+    return '<div class="proof-report-body">' + toggle() + chips + op + '<div class="proof-rp-sum">' + secs.map(s => '<div class="proof-rp-sys" data-rsys="' + esc(s.id) + '">' + s.lines.map((l, i) => '<div class="proof-rp-line' + (i === 0 && isPmi() ? ' proof-rp-shead' : '') + '">' + esc(l) + '</div>').join('') + '</div>').join('') + '</div>'
+      + (n ? '<div class="proof-rp-pend">' + esc(T('rep.pend', { n })) + '</div>' : '') + '</div>'; }
+  document.addEventListener('click', e => { const t = e.target && e.target.closest && e.target.closest('.proof-rp-style [data-rstyle]'); if (!t) return; e.preventDefault(); e.stopPropagation();
+    try { localStorage.setItem(KEY, t.dataset.rstyle === 'lines' ? 'lines' : 'summary'); } catch (x) {} core.paintReport(); }, true);
+  document.addEventListener('input', e => { const t = e.target; if (t && t.dataset && t.dataset.rop) core.setMeta('repOpen', t.value); }, true);   // kept as typed (no redraw: the keyboard stays)
+  return { text, html, rowText, style, sections };
 });
 
 // ---- module file: modules/20-previous-visits.js
@@ -9389,7 +9557,7 @@ PROOF_MODULES.define('pmi-notes', core => {
   const offList = () => { const l = offAll()[sysKey()]; return Array.isArray(l) ? l : []; };
   const offSet = l => { const o = offAll(); if (l.length) o[sysKey()] = l; else delete o[sysKey()]; core.setMeta('notesOff', Object.keys(o).length ? o : null); };
   function items(list) { if (!on()) return list; const F = core.fieldDef(NF), off = offList(), out = list.filter(x => x.id !== NF);
-    notes().forEach((t, i) => { if (off.indexOf(t) >= 0) return; out.push({ id: 'note:' + i, F, label: '', v: t, pending: false, at: 1e6 + i, note: t, noteLine: core.bullet() + ' ' + t }); });
+    notes().forEach((t, i) => { if (off.indexOf(t) >= 0) return; out.push({ id: 'note:' + i, F, label: '', v: t, pending: false, at: 1e6 + i, note: t, noteLine: core.bullet().replace(/\s*$/, ' ') + t /* 0.94.0: the bullet carries its space now */ }); });
     return out; }
   function beforeFolds() { const fr = document.getElementById('viewport-canvas-frame'); if (!fr) return; const ri = on() ? core.rowOfField(NF) : -1, bands = fr.querySelectorAll(':scope > .grid-row-band'), keep = new Set();
     const b = ri >= 0 ? bands[ri] : null, head = b && b.style.display !== 'none' ? b.querySelector('.grid-stack-row') : null;
@@ -9732,7 +9900,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.93.0';
+  const PROOF_VERSION = '0.95.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -9793,7 +9961,7 @@ PROOF_MODULES.define('autofill-test', core => {
   const LB = {
     'find.type': ['Type to find', 'Find: before anything is typed'],
     'find.digits': ['Type 3 or more digits', 'Find: a phone search with fewer than 3 digits'],
-    'find.none': ['No match. Change what you typed.', 'Find: nothing found'],
+    'find.none': ['No match. Change what you typed.', 'Find: nothing found'], 'find.loading': ['Loading customers\u2026', '0.95.0 Find: the first sheet read is still running (no copy on this phone yet)'],
     'find.none.new': ['No match. Change what you typed, or tap New customer.', 'Find: nothing found (the sheet has New customer)'],
     'find.one': ['1 match', 'Find: the count with one result'],
     'find.many': ['{n} matches', 'Find: the count ({n} = how many)'],
@@ -10309,10 +10477,10 @@ PROOF_MODULES.define('autofill-test', core => {
   // ---------- 0.22.3 (Prompts no. 151): the 'Settings' tab (columns Setting, Value), read like Sites / Call types ----------
   // Customer required: no / remind (start value: blank or missing) / yes
   let SETTINGS = {};
-  const SETTING_VALUES = { 'maps app': ['google', 'apple'], /* 0.84.0 (no. 268) */ 'scan tag': ['off', 'on'], 'save scanned photos': ['yes', 'no'], 'sc tolerance': '*', 'sh tolerance': '*', 'sc report line': '*', 'sh report line': '*', /* 0.85.0 (no. 269) */ 'undo seconds': '*', 'ai model': ['gemini-2.5-flash', 'gemini-3.5-flash'], 'history default view': '*', 'source tag pattern': '*', 'gear text step': '*', 'gear width step': '*', 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
+  const SETTING_VALUES = { 'start from saved copy': ['yes', 'no'], /* 0.95.0 (no. 316 S2) */ 'maps app': ['google', 'apple'], /* 0.84.0 (no. 268) */ 'scan tag': ['off', 'on'], 'save scanned photos': ['yes', 'no'], 'sc tolerance': '*', 'sh tolerance': '*', 'sc report line': '*', 'sh report line': '*', /* 0.85.0 (no. 269) */ 'undo seconds': '*', 'ai model': ['gemini-2.5-flash', 'gemini-3.5-flash'], 'history default view': '*', 'source tag pattern': '*', 'gear text step': '*', 'gear width step': '*', 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
     'script url': '*', 'save chip': '*', 'tech name': '*', 'location at save': ['only when i used gps on the call', 'silent read at save if i did not use gps', 'off'], 'reveal chip': '*', 'template owner': '*', 'sign-in required for writes': ['yes', 'no'], 'message line': ['top', 'off'], 'message lines': ['1', '2', '3'], 'animations': ['follow phone', 'always', 'never'], 'animation speed': '*', 'logo': '*', 'accent color': '*', 'theme': ['phone', 'dark', 'light'], 'header height': '*', 'our company': '*', 'company words': '*',
     'section gear': ['on', 'off'], 'placeholder lightness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'placeholder boldness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'system label': '*', 'compare equipment columns': '*', 'area temp compare tolerance': '*', 'report bullet': '*', 'report section style': ['upper', 'as typed'], 'report empty text': '*', 'capacitor in range word': '*', 'capacitor default method': ['live', 'under load', 'bench', 'bench test'], 'capacitor default tolerance': '*', 'capacitor tolerances': '*', 'capacitor report details': ['yes', 'no'], 'filter default size': '*', 'filter widths': '*', 'filter thicknesses': '*', 'outdoor types': '*', 'indoor 1 types': '*', 'indoor 2 types': '*',   /* 0.56.0 (no. 202 H3, H5, H9, H10) */ 'find card main': '*', 'find card lines': '*', 'history card lines': '*' };   // 0.51.0 (no. 195 stage 3, PARTS G, I, K)   // 0.47.0 (no. 192, CARRY 45 (2)): Reveal chip   // 0.38.0 (C7e): Location at save   // '*' = free text, kept as typed (C7b, 0.25.0)   // Debug boxes: 0.22.4; Report format: 0.24.0 (C7a)
-  const SETTING_START = { 'scan tag': 'off', 'save scanned photos': 'yes', 'sc tolerance': '3', 'sh tolerance': '5', 'sc report line': '', 'sh report line': '', /* 0.85.0 (no. 269) */ 'maps app': 'google', /* 0.84.0 (no. 268): Google Maps (Apple = Apple Maps on an iPhone / Mac) */ 'photo labels': 'Data tag, Before, After, Problem, Other', /* 0.82.0 */ 'undo seconds': '30', 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '', 'message line': 'top', 'message lines': '2', 'animations': 'follow phone', 'animation speed': '1', 'logo': '', 'accent color': '', 'theme': 'phone', 'header height': '100', 'our company': "Platt's AC", 'company words': '' };
+  const SETTING_START = { 'start from saved copy': 'yes', 'scan tag': 'off', 'save scanned photos': 'yes', 'sc tolerance': '3', 'sh tolerance': '5', 'sc report line': '', 'sh report line': '', /* 0.85.0 (no. 269) */ 'maps app': 'google', /* 0.84.0 (no. 268): Google Maps (Apple = Apple Maps on an iPhone / Mac) */ 'photo labels': 'Data tag, Before, After, Problem, Other', /* 0.82.0 */ 'undo seconds': '30', 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '', 'message line': 'top', 'message lines': '2', 'animations': 'follow phone', 'animation speed': '1', 'logo': '', 'accent color': '', 'theme': 'phone', 'header height': '100', 'our company': "Platt's AC", 'company words': '' };
   // 0.56.0 (no. 202 H9, H10, H5): checks for the free-text settings (a bad value = a footer note + the built-in value)
   const numList = t => String(t).split(',').map(x => x.trim()).filter(Boolean);
   const SETTING_CHECK = {
@@ -11128,11 +11296,11 @@ PROOF_MODULES.define('autofill-test', core => {
     const ord = callView.order || [], rank = x => { const i = ord.indexOf(x.id); return i >= 0 ? i : 10000 + x.at; };
     const sorted = out.sort((a, b) => rank(a) - rank(b)); return M('pmi-notes').items ? M('pmi-notes').items(sorted) : sorted;   // hook: pmi-notes (the notes, last)
   }
-  const BUL = () => setOf('report bullet');   // 0.56.0 (H3): Settings 'Report bullet' (blank = ►)
+  const BUL = () => { const b = String(setOf('report bullet') || ''); return b && !/\s$/.test(b) ? b + ' ' : b; };   // 0.56.0 (H3): Settings 'Report bullet' (blank = ►); 0.94.0 (no. 316 S1 #7): '► Suction' (setOf trims the space: '►Suction' before)
   const repHead = () => { const h = sysHeading(); return h && setOf('report section style') === 'upper' ? h.toUpperCase() : h; };   // 0.56.0 (H3): Report section style
   const lineOf = x => x.noteLine /* hook: pmi-notes */ || targetLine(x) || specLine(x) || (BUL() + x.label + ': ' + x.v + unitText(x.F.unit));   // 0.85.0: the SC / SH target line first   // C7a: a rated value = the main app's report style
   let rpOpen = '';
-  function reportHtml() { const h = M('report-systems').html ? M('report-systems').html() : null; return h != null ? h : reportHtmlOne(); }   // hook: report-systems
+  function reportHtml() { const s = M('report-style').html ? M('report-style').html() : null; if (s != null) return s;   /* hook: report-style (0.94.0: Summary / Repair) */ const h = M('report-systems').html ? M('report-systems').html() : null; return h != null ? h : reportHtmlOne(); }   // hook: report-systems
   function reportHtmlOne() {
     const items = reportItems();
     if (!items.length) return '<div class="proof-report-body"><span class="proof-report-empty">' + esc(setOf('report empty text')) + '</span></div>';
@@ -11514,7 +11682,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // above its lines, a blank line between Sections; only Fields that have a value (calc values included); New customer drafts never.
   const unitText = u => (u ? (u === ':1' ? ':1' : ' ' + u) : '');
   // C3a (I-199 d, e): no Section titles; only the INCLUDED lines that have a value; C3b: in the Report page order, Pending lines left out
-  function reportBody() { const t = M('report-systems').text ? M('report-systems').text() : null; return t != null ? t : reportBodyOne(); }   // hook: report-systems
+  function reportBody() { const s = M('report-style').text ? M('report-style').text() : null; if (s != null) return s;   /* hook: report-style (0.94.0) */ const t = M('report-systems').text ? M('report-systems').text() : null; return t != null ? t : reportBodyOne(); }   // hook: report-systems
   const repPending = () => { const v = M('report-systems').pending ? M('report-systems').pending() : null; return v != null ? v : reportItems().filter(x => x.pending).length; };   // hook: report-systems
   function reportBodyOne() { const t = reportItems().filter(x => !x.pending).map(lineOf).join('\n'), h = repHead(); return h && t ? h + '\n' + t : t; }   // 0.32.0 (C7d): the selected system's heading
   window.EngineSlots['report-body'] = { render() { return reportHtml(); } };   // C3b: lines with Pending, X, arrows, Approve / Edit
@@ -13033,7 +13201,7 @@ PROOF_MODULES.define('autofill-test', core => {
     const all = matches();
     if (!all) return '<div class="proof-count proof-hint">' + esc(T('find.type')) + '</div>';
     const q = typed(); if (!all.length && q[2] && !q[0] && !q[1] && digits(q[2]).length < 3) return '<div class="proof-count proof-hint">' + esc(T('find.digits')) + '</div>';   // 0.13.1 (R2)
-    if (!all.length) return '<div class="proof-empty">' + esc(T(hasNewCustomer() ? 'find.none.new' : 'find.none')) + '</div>';
+    if (!all.length) return '<div class="proof-empty">' + esc(T(!ONFILE && loading > 0 ? 'find.loading' : hasNewCustomer() ? 'find.none.new' : 'find.none')) + '</div>';   // 0.95.0: no places yet and the first read running = 'Loading customers…'
     const m = all.slice(0, LIST_MAX);
     const count = esc((nearMe && !typed().some(Boolean) ? T('find.near') + ' ' : '') + (all.length > LIST_MAX ? T('find.more', { max: LIST_MAX, n: all.length }) : all.length === 1 ? T('find.one') : T('find.many', { n: all.length })));
     return '<div class="proof-count">' + count + '</div><div class="proof-list">' + m.map(x => '<button type="button" class="proof-hit" data-i="' + x.i + '">' + (histView && x.h.place && x.h.place.id && !/^NU-/.test(x.h.place.id) ? '<span class="proof-hist-b" role="button" data-hp="' + x.i + '">' + esc(T('find.histpill')) + '</span>' : '') + (isTestP(x.h.place) ? '<span class="proof-testtag">TEST</span>' : '') + '<em class="proof-why">' + esc(T('find.matched')) + ' ' + x.why.map(w => PART_WORD[w]).join(', ') + (x.likely ? ' ' + esc(T('find.likely')) : '') + '</em><b>' + esc(cardMain(x.h)) + '</b>' + (x.h.onPhone ? ' <i>' + esc(T('find.onphone')) + '</i>' : '') +
@@ -14386,17 +14554,31 @@ PROOF_MODULES.define('autofill-test', core => {
     try { renderCanvas(); if (wasEdit) syncInspectorUI(); } catch (e) {}
     try { saveStateToStorage(false); } catch (e) {}   // round A.1: the saved screen copy is always this version's latest draw (iPhone may skip beforeunload)
     applied = snapshot(); baseSig = structSig(engineState); lastL = L;
-    info = { profile: L.profile, fellBack: L.profile !== wanted, rows: b.used, refused: b.refused.length, tweaks: nt, readAt: reason === 'clear' ? info.readAt : new Date(), offline: !!L.offline, source: L.source, sourceText: L.sourceText, tweaksFrom: T.from, pending: !!T.pending };
-    if (L.offline && navigator.onLine !== false && readTries < 2) { const dl = readTries ? 15000 : 4000; readTries++; setTimeout(() => { try { if (!isTyping()) load('retry'); } catch (e) {} }, dl); } else if (!L.offline) readTries = 0;   // 0.69.0 (CARRY 66 (5))
+    info = { profile: L.profile, fellBack: L.profile !== wanted, rows: b.used, refused: b.refused.length, tweaks: nt, readAt: reason === 'clear' || reason === 'saved' ? info.readAt : new Date(),   /* 0.95.0: the phone's copy at start is not a sheet read */ offline: !!L.offline, source: L.source, sourceText: L.sourceText, tweaksFrom: T.from, pending: !!T.pending };
+    if (reason !== 'saved' && L.offline && navigator.onLine !== false && readTries < 2) { const dl = readTries ? 15000 : 4000; readTries++; setTimeout(() => { try { if (!isTyping()) load('retry'); } catch (e) {} }, dl); } else if (!L.offline) readTries = 0;   // 0.69.0 (CARRY 66 (5))
     notes = n.concat(b.refused, b.warned || []);
     if (T.pending && T.rows.length) notes.push(T.rows.length + ' tweak(s) on this device are not saved to the sheet yet: press Save tweaks.');
     // round B1 (Danny's iPhone, U79): 'Reloaded' only when the sheet was really read; offline the line says what happened
     if (reason === 'reload') lastAction = (L.offline ? 'The sheet could not be read at ' + hhmm() + ' (' + offWhy() + '): showing the saved layout, ' : 'Reloaded ' + hhmm() + ', ') + b.used + ' rows, ' + b.refused.length + ' refused, ' + nt + ' tweaks.';
     paintNotes(); if (barOpen) barSync();
+    try { mEmit('shown', reason); } catch (e) {}   // 0.95.0: the page is drawn (reason 'saved' = from the phone's copy at start; 'start' / 'late' = the sheet)
     return true;
   }
   let readTries = 0;   // 0.69.0 (CARRY 66 (5)): a read that failed while the phone is online is tried again by itself (4 s, then 15 s)
+  // 0.95.0 (no. 316 S2, C4 of O309; Danny 22:49): START FROM THE PHONE'S COPY. The saved bundle (Settings, Labels, icons, Fields and scopes,
+  // the systems strip, the places for Find) is drawn at once; the sheet is read behind it and applied like Reload when it comes, never
+  // while a box is typed in or a sheet / question is open (it waits until they close). No copy yet (first run): as before.
+  let startCopy = false;
+  const UI_OPEN = ['proof-scan', 'proof-wheel', 'proof-cap', 'proof-pick', 'proof-ask', 'proof-photosbox', 'proof-addsys', 'proof-filter', 'proof-fmenu', 'proof-signin', 'proof-pnotes', 'proof-scanhist', 'proof-ct', 'proof-card'];
+  const uiBusy = () => UI_OPEN.some(id => document.getElementById(id));
+  function localTweaks(profile) { const l = (lsGet(K.tweaks, {}) || {})[profile]; return l ? { rows: l.rows, from: 'device', pending: l.state === 'pending' } : { rows: [], from: 'none' }; }
   async function load(reason) {
+    if (reason === 'start' && !startCopy) { let sb = null; try { sb = savedBundle(wantedProfile()); } catch (e) {}
+      if (sb && (sb.rows._settings || {})['start from saved copy'] !== 'no') { /* the copy's own Settings say (the sheet's are not read yet) */ startCopy = true; const n0 = sb.notes.slice(), wanted = wantedProfile(); try { show({ rows: sb.rows, profile: wanted, source: 'saved', sourceText: sb.text + ' (saved ' + new Date(sb.at).toLocaleString() + ').' }, localTweaks(wanted), n0, 'saved', wanted); } catch (e) { console.error('saved start', e); }
+        loading++; const n = [];
+        try { const L = await readLayout(wanted, n), T2 = await readTweaks(L.profile, n);
+          if (build(L.rows).state.rows.length) await new Promise(res => { const go = () => { if (isTyping() || uiBusy()) { setTimeout(go, 800); return; } try { show(L, T2, n, 'late', wanted); afterRead('late'); } catch (e) { console.error('late read', e); } res(); }; go(); }); }
+        finally { loading--; } return; } }
     if (!isTyping()) { readErrs = []; readCut = {}; readSignIn = false; if (reason === 'reload' && readVia !== 'fetch') readVia = 'fetch'; }   // 0.76.1 (R9): a fresh load starts with no old errors; a Reload tries the cookie-free read first again
     if (isTyping()) {   // never redraw while a box has focus (the keyboard would close): do it once the box is left
       if (!waitingForBlur) { waitingForBlur = () => { document.removeEventListener('focusout', waitingForBlur); waitingForBlur = null; setTimeout(() => load(reason), 0); }; document.addEventListener('focusout', waitingForBlur); }
@@ -15371,7 +15553,7 @@ PROOF_MODULES.define('autofill-test', core => {
   function closeAllBoxes() { try { blurNow(); } catch (e) {} [closeWheel, closeFMenu, closePick, closeAsk, closeCap, closeFilter, closeScan, closePhotos].forEach(f => { try { f(); } catch (e) {} }); mEmit('close'); /* hook: modules (0.90.1, no. 288 #2) */ }
   // 0.89.1 (no. 283): module EVENTS: 'ready' (the phone store has loaded), 'call' (New / pause / resume / another place), 'view' (another screen);
   // 0.89.2 (no. 285): 'system' (another system of the call, sent BEFORE its values are swapped in)
-  const MEV = { ready: [], call: [], view: [], system: [], close: [], settle: [] }   /* 0.92.0: 'settle' = a door answer for a call off the screen */   /* 0.90.1: 'close' = the open boxes are being closed */, mEmit = (ev, x) => (MEV[ev] || []).forEach(f => { try { f(x); } catch (e) { console.error('module event ' + ev, e); } });
+  const MEV = { ready: [], call: [], view: [], system: [], close: [], settle: [], shown: [] }   /* 0.95.0: 'shown' = the page was drawn (reason) */   /* 0.92.0: 'settle' = a door answer for a call off the screen */   /* 0.90.1: 'close' = the open boxes are being closed */, mEmit = (ev, x) => (MEV[ev] || []).forEach(f => { try { f(x); } catch (e) { console.error('module event ' + ev, e); } });
   let snapSettling = false;   // 0.92.1: settleSnap is working on a paused copy (unitMade must not paint / save the screen)
   function clearCallNow() { try { if (call && call.__test) phMarkTest(phTok()); } catch (e) {}   /* 0.92.1 (no. 306 A3c): a cleared TEST call's photos never upload */ closeAllBoxes(); mEmit('call', 'clear'); woPickAt = 0; try { closeCard(); closeWheel(); } catch (e) {} prevCall = null; call = {}; callView = Object.assign(VIEW_DEFAULT(), { view: 'all', needCust: custMode() !== 'no' }); try { applyDefaults(); stampDate(); } catch (e) {}
         lsSet(K.call, call); try { applyFolds(engineState); } catch (e) {} saveView(); clearFind(); goView('find'); paintNotes(); try { phPaint(); markActive(); } catch (e) {} }   // 0.92.0 (no. 298): was the clearCall door's body (unchanged)
@@ -15385,6 +15567,11 @@ PROOF_MODULES.define('autofill-test', core => {
       wrapAction: (name, wrap) => { const prev = window.EngineActions[name]; if (typeof prev === 'function') window.EngineActions[name] = wrap(prev); },   // 0.89.1: e.g. paused-calls around 'new-call'
       version: PROOF_VERSION, esc, T, setOf, say, lsGet, lsSet,
       addLabels: o => { Object.keys(o || {}).forEach(k => { if (!LB[k]) LB[k] = o[k]; }); },   // [text, note]
+      // 0.94.0 (no. 316 S1): report-style: the rated value of a Field (file spec / target), the capacitor tool's sides, a Field's Scope
+      specRated: id => { const F = (FCTL || []).find(x => x.id === id) || fieldById(id), sp = (F && hintOf(F)) || specOf(id); return sp && sp.v != null && String(sp.v).trim() !== '' ? String(sp.v).trim() : ''; },
+      capSides: id => { const d = (call.__cap || {})[id]; if (!d || !d.sides) return []; return d.list.filter(s => d.sides[s]).map(s => { const c = d.sides[s], r = capResult(c, d.tolerance); return { side: s, name: capName(d, s), rating: c.rating, measured: r.measured, status: r.status, percent: r.percent }; }).filter(x => x.measured !== null); },
+      goView: v => goView(v), hasView: v => (engineState.rows || []).some(r => r.view === v), scrollEl: () => document.getElementById('viewport-outer-scroller'),   // 0.95.0 (same-spot)
+      scopeOf: id => String(((SCOPE || {})[id]) || ((FCTL || []).find(x => x.id === id) || {}).scope || '').toLowerCase(), sysOrder: () => (call.__sys && call.__sys.order ? call.__sys.order.slice() : []), sysArea: id => ((call.__sys || {}).areas || {})[id] || '',
       addSettings: (start, values) => { Object.keys(start || {}).forEach(k => { if (!(k in SETTING_START)) SETTING_START[k] = start[k]; }); Object.keys(values || {}).forEach(k => { if (!(k in SETTING_VALUES)) SETTING_VALUES[k] = values[k]; }); },
       getMeta: k => call['__' + k],   // the call's own small notes, kept with the call (call.__<k>; never a field)
       setMeta: (k, v) => { if (v == null) delete call['__' + k]; else call['__' + k] = v; lsSet(K.call, call); },
@@ -15781,7 +15968,7 @@ PROOF_MODULES.define('autofill-test', core => {
     { const xs = (call.__extras || []).map(x => '[' + x.at + ' ' + [x.kind, x.mode].filter(Boolean).join(' ') + ']\n' + x.text).join('\n\n'); if (xs) fixed['Scan extras'] = xs.length > 49000 ? cutOlder(xs, xs.length - 49000) : xs; }   // 0.74.0 (Danny 09:41): nothing the reader got is lost; never in the report
     { const pc = phMine().filter(x => x.visitId === rowVid(sys)).length; if (pc) fixed['Photos'] = String(pc); }   // 0.82.0: this system's photo count
     if (isTestPid(callPid())) fixed['Test'] = 'yes';   // 0.81.0 (no. 258): a call at a TEST place is a Test row (the later merge and exports skip it)
-    try { const rt = String(reportBodyOne() || '');   /* 0.86.0: each Visits row keeps its OWN system's text */ if (rt.trim()) fixed['Report text'] = rt.length > 49000 ? rt.slice(0, 48980) + '\n… (cut)' : rt; } catch (e) {}   // 0.44.0 (R5): a blank report is never sent (a saved one stays), under the 50,000 cell limit   // 0.42.0 (C7f): the report text of this system, kept on Visits (test-door-11)
+    try { const rs = M('report-style').rowText ? M('report-style').rowText() : null, rt = String(rs != null ? rs : reportBodyOne() || '');   /* hook: report-style (0.94.0): the row's own system in the chosen style */   /* 0.86.0: each Visits row keeps its OWN system's text */ if (rt.trim()) fixed['Report text'] = rt.length > 49000 ? rt.slice(0, 48980) + '\n… (cut)' : rt; } catch (e) {}   // 0.44.0 (R5): a blank report is never sent (a saved one stays), under the 50,000 cell limit   // 0.42.0 (C7f): the report text of this system, kept on Visits (test-door-11)
     (FCTL || []).forEach(F => { if (!F.visitsCol || VISIT_FIXED.indexOf(F.visitsCol) >= 0) return; values.push({ id: F.id, col: F.visitsCol, v: valText(call[F.id]).trim(), num: F.kind === 'number' || F.kind === 'calculated' }); });   // 0.30.2: trimmed
     const spec = file.spec || {}, seen = {};   // ratings: one column each, from the file snapshot (never typed)
     Object.keys(spec).forEach(fid => { const cols = (spec[fid] && spec[fid].cols) || {}; Object.keys(cols).forEach(c => { if (seen[c]) return; seen[c] = 1;

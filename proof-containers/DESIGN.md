@@ -1331,3 +1331,14 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   the read): wo = held 'wo', daylist = phNoPlace, else released + labelled; phHolds releases a 'kind' hold after 5 min.
 - modules/65-scan-history.js (CONTRACT in the file): add / fill / discard from core/07 (MC), open from the sheet, capFor from the Photos
   viewer; storage 'proof-containers.scanlog.v1' keyed by the call's own id (call.__scanlog via setMeta). Core doors scanPhoto, scanFrom.
+
+## 0.94.0 REPORT STYLE (Prompts no. 316 S1)
+- modules/12-report-style.js: text() / html() / rowText() hooks in core/05 reportBody, core/04 reportHtml, core/15 the Visits 'Report text'
+  (null = Lines = the old path: modules/10 + core). Summary per system inside core.withSystem: header (rep.head), AH group, CU group (amps
+  RLA / FLA from core.specRated, the capacitor from core.capSides: failed > over-rated > within), comments, other ticked lines, notes.
+  Repair (not 'Report PMI types'): Date / Reason for Call / Unit / models / Recap lines / Outcome / Recommended next step. Style: this phone
+  (proofc-rep-style) > Settings 'Report style'. core/04 BUL() keeps the bullet's space. modules/10 Lines: Scope call / house lines once.
+## 0.95.0 START-UP (Prompts no. 316 S2)
+- core/12 load('start'): savedBundle drawn first (show(..., 'saved'), info.readAt untouched, no offline retry), then readLayout +
+  readTweaks; the late show waits while isTyping() or an overlay (UI_OPEN) is open. MEV 'shown' (reason) after every draw.
+- modules/06-same-spot.js: proofc-spot {view, sys, y, tok, at}; restore on the first 'shown' (and the late one if the tech has not moved).
