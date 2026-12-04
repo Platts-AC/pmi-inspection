@@ -4284,7 +4284,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.99.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.99.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4294,7 +4294,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.99.0', stamp: '2026-12-03 22:06:58', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.99.1', stamp: '2026-12-04 06:59:00', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10342,7 +10342,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.99.0';
+  const PROOF_VERSION = '0.99.1';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -11409,6 +11409,7 @@ PROOF_MODULES.define('autofill-test', core => {
   const choicesRaw = F => { const c = commentOf(F), out = [], seen = {}; (c ? c.list : []).concat(c ? (c.people[cmNf(DEVICE)] || c.people['everyone'] || []) : [], myComments(F.id), defaultsFor(F)).forEach(r => { if (!r) return; const t = String(r).replace(DIR_RX, ''); if (t && !seen[t]) { seen[t] = 1; out.push({ t, d: cmDir(r) }); } }); return out; };
   const choicesOf = F => choicesRaw(F).map(x => x.t);
   function commentFields() { const seen = {}, out = []; eachCell(engineState, p => { const F = p.proofField; if (F && !seen[F.id] && commentOf(F)) { seen[F.id] = 1; out.push(F); } }); return out; }
+  const unapprovedAnswer = k => { if (okOf(k)) return false; const F = (FCTL || []).find(f => f.id === k); return !!(F && commentOf(F)); };   // 0.99.1 (no. 330): Danny's two layers: only an APPROVED answer counts as a value (saved, in the report)
   const untickedDefault = k => !okOf(k) && call.__def && call.__def[k] != null && call[k] === call.__def[k];   // 0.97.0 (no. 324 a): a pinned default not ticked (today's auto date is NOT one)
   const untouchedDefault = k => (call.__auto && call.__auto[k] != null && call[k] === call.__auto[k]) || (!okOf(k) && call.__def && call.__def[k] != null && call[k] === call.__def[k])
     || !!(call.__dok && call.__dok[k] && call.__def && call.__def[k] != null && call[k] === call.__def[k]);   // 0.98.0 (no. 326 A): a default the PAGE ticked (Settings 'Defaults start ticked') is still untouched
@@ -11755,8 +11756,8 @@ PROOF_MODULES.define('autofill-test', core => {
         if (!isIncluded(F.id) || F.inReport === 'no') return; const v = String(call[F.id] == null ? '' : call[F.id]).trim();
         if (!v && callView.view !== 'all' && !fieldShown(F.id)) return;   // 0.67.0 (Task no. 225 R2): a Field the template hides is never an empty Pending line   // C7a: Fields 'In report' no = never in the report
         if (F.id === 'f:scFinding' && foldsFinding()) return;   // 0.85.0: folded onto the SC line
-        if (commentOf(F) && v && !okOf(F.id) && startTicked() && ((call.__off || {})[F.id] || untickedDefault(F.id))) return;   /* only a DEFAULT the tech unticked; an unticked suggestion (SC Finding) stays Pending */   // 0.98.0 (no. 326 A): a comment the tech UNTICKED leaves the report (no label, no PENDING); an empty pinned one stays a reminder
-        if (!v && String(setOf('report empty readings') || '').trim().toLowerCase() === 'hide') return;   // 0.98.0: Settings 'Report empty readings' = hide (no empty reminder lines)
+        /* 0.99.1 (no. 330): an UNapproved answer on a highlighted line is Pending (0.98.0 dropped it); only the line tap takes a line off */
+        if ((!v || (commentOf(F) && !okOf(F.id))) && String(setOf('report empty readings') || '').trim().toLowerCase() === 'hide') return;   /* 0.99.1: hide = no Pending lines at all (empty readings AND unapproved answers) */   // 0.98.0: Settings 'Report empty readings' = hide (no empty reminder lines)
         out.push({ id: F.id, F, label: p.proofLabel || F.name, v, pending: !v || (!!commentOf(F) && !okOf(F.id)), at: n }); }))); });
     const ord = callView.order || [], rank = x => { const i = ord.indexOf(x.id); return i >= 0 ? i : 10000 + x.at; };
     const sorted = out.sort((a, b) => rank(a) - rank(b)); return M('pmi-notes').items ? M('pmi-notes').items(sorted) : sorted;   // hook: pmi-notes (the notes, last)
@@ -16031,7 +16032,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // (equipment lines, ratings, readings, comments) and their file snapshot, card choices, ⋯ tags, comment states. The system on screen lives
   // in the flat call (as before C7d); the others wait in call.__sys.store and are swapped in on a tap. One Visits row per system with entries
   // (the first system always): the call's Visit Id for the system the call started on, '<id>-<System Id>' for the others; the same Call token.
-  const SYS_MAPS = ['__diffs', '__adds', '__ok', '__def', '__pre', '__cm', '__cap', '__followIds', '__src'];
+  const SYS_MAPS = ['__diffs', '__adds', '__ok', '__def', '__pre', '__cm', '__cap', '__followIds', '__src', '__dok', '__off'];   // 0.99.1: + the page's default ticks / the tech's unticks (0.98.0), per system
   // 0.92.1 (no. 306 C2, Antigravity K310 (3)): a Field with a BLANK Scope is per system (as the Fields tab says: house / call shared, the
   // rest per system); before, blank counted as shared, so equipment lines without a Scope stayed on the screen when the system changed. A key
   // with no Fields row at all is shared, as before.
@@ -16074,7 +16075,7 @@ PROOF_MODULES.define('autofill-test', core => {
   }
   const bagTouched = bag => { const fv = (bag.file && bag.file.values) || {};
     return Object.keys(bag.vals || {}).some(k => { const v = String(bag.vals[k] == null ? '' : bag.vals[k]).trim(); if (!v || k === 'f:system') return false;
-      if (fv[k] != null && String(fv[k]).trim() === v) return false; const def = ((bag.maps || {}).__def || {})[k]; if (def != null && bag.vals[k] === def && !(((bag.maps || {}).__ok || {})[k])) return false; return true; })
+      if (fv[k] != null && String(fv[k]).trim() === v) return false; const def = ((bag.maps || {}).__def || {})[k]; if (def != null && bag.vals[k] === def && (!(((bag.maps || {}).__ok || {})[k]) || (((bag.maps || {}).__dok || {})[k]))) return false;   /* 0.99.1: a default the PAGE ticked is not an entry (r46 S4, r48 R5) */ return true; })
       || Object.keys(((bag.maps || {}).__diffs) || {}).some(k => bag.maps.__diffs[k].choice !== 'open') || Object.keys(((bag.maps || {}).__pre) || {}).length > 0; };
   function sysHasEntries(id) { const s = call.__sys; if (!s) return callHasContent(); if (s.plan && s.plan[id] && s.plan[id].kind !== 'add') return true;   /* 0.58.0 (A (2)): an ADDED system counts only when something is typed in it */ if (Object.keys(call.__from || {}).some(k => k.indexOf(id + ':') === 0 && call.__from[k] && call.__from[k].rate)) return true; /* 0.49.0 (R2 (3)): a rating brought in */ /* 0.33.0: an added / replaced system */ if (id === s.cur) { const b = sysBag(); const t = bagTouched(b); sysUnbag(b); return t; } return !!(s.store[id] && bagTouched(s.store[id])); }
   const rowVid = id => { const V = visitOf(), s = call.__sys; return !s || id === s.first ? V.id : V.id + '-' + id; };
@@ -16171,7 +16172,7 @@ PROOF_MODULES.define('autofill-test', core => {
       fieldOfBox: bx => { const p = boxCell(bx); return (p && p.proofField) || null; }, isComment: F => !!commentOf(F), paintSpec: () => paintSpec(),
       // paused-calls (stage 3)
       hasEntries: () => callHasContent(), val: id => String(call[id] == null ? '' : call[id]).trim(),
-      realVal: id => { try { if (untickedDefault(id)) return ''; } catch (e) {} return String(call[id] == null ? '' : call[id]).trim(); },   /* 0.97.0 (no. 324): an unticked pinned default is not a value */
+      realVal: id => { try { if (untickedDefault(id) || unapprovedAnswer(id)) return ''; } catch (e) {} return String(call[id] == null ? '' : call[id]).trim(); },   /* 0.97.0 (no. 324): an unticked pinned default is not a value */
       history: () => ({ state: () => hist, rows: () => histRows(), one: () => histOneRow(), hg: (r, k) => hg(r, k), sysName: r => sysName(r), paint: () => paintHist(), keep: () => lsSet(K_HISTNAV, hist),
         open: (places, title, sys) => openHistory(places, title, sys), fields: () => FCTL || [], numOf: v => numOf(v), eqThatDay: r => eqThatDay(r), report: r => histReport(r), cmpDiff: (a, b, t) => cmpDiff(a, b, t),
         callPid: () => callPid(), callTitle: () => { try { return callTitle(); } catch (e) { return ''; } }, callSys: () => (call.__sys && call.__sys.cur) || 'A', sysLabels: () => (call.__sys && call.__sys.labels) || {}, spec: () => (call.__file && call.__file.spec) || {}, net: () => histNet,
@@ -16555,7 +16556,7 @@ PROOF_MODULES.define('autofill-test', core => {
     { const pc = phMine().filter(x => x.visitId === rowVid(sys)).length; if (pc) fixed['Photos'] = String(pc); }   // 0.82.0: this system's photo count
     if (isTestPid(callPid())) fixed['Test'] = 'yes';   // 0.81.0 (no. 258): a call at a TEST place is a Test row (the later merge and exports skip it)
     try { const rs = M('report-style').rowText ? M('report-style').rowText() : null, rt = String(rs != null ? rs : reportBodyOne() || '');   /* hook: report-style (0.94.0): the row's own system in the chosen style */   /* 0.86.0: each Visits row keeps its OWN system's text */ if (rt.trim()) fixed['Report text'] = rt.length > 49000 ? rt.slice(0, 48980) + '\n… (cut)' : rt; } catch (e) {}   // 0.44.0 (R5): a blank report is never sent (a saved one stays), under the 50,000 cell limit   // 0.42.0 (C7f): the report text of this system, kept on Visits (test-door-11)
-    (FCTL || []).forEach(F => { if (!F.visitsCol || VISIT_FIXED.indexOf(F.visitsCol) >= 0) return; values.push({ id: F.id, col: F.visitsCol, v: (untickedDefault(F.id) ? '' : valText(call[F.id])).trim(),   /* 0.97.0 (no. 324 a): an untouched default is saved only once ticked or typed */ num: F.kind === 'number' || F.kind === 'calculated' }); });   // 0.30.2: trimmed
+    (FCTL || []).forEach(F => { if (!F.visitsCol || VISIT_FIXED.indexOf(F.visitsCol) >= 0) return; values.push({ id: F.id, col: F.visitsCol, v: (untickedDefault(F.id) || unapprovedAnswer(F.id) ? '' : valText(call[F.id])).trim(),   /* 0.97.0 (no. 324 a): an untouched default is saved only once ticked or typed */ num: F.kind === 'number' || F.kind === 'calculated' }); });   // 0.30.2: trimmed
     const spec = file.spec || {}, seen = {};   // ratings: one column each, from the file snapshot (never typed)
     Object.keys(spec).forEach(fid => { const cols = (spec[fid] && spec[fid].cols) || {}; Object.keys(cols).forEach(c => { if (seen[c]) return; seen[c] = 1;
       values.push({ kind: 'rating', id: c, col: RATING_HEAD[c] || ('Rated ' + c), v: valText(cols[c]), num: c !== 'Filter size' && c !== 'ODF HP' }); }); });   // 0.30.0 (R11): ODF HP is always text ('1/12', '0.5')

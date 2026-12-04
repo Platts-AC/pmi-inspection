@@ -1380,3 +1380,6 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 - core/07: a Fieldpiece check row is a tickable target (chk); hook MC('mfg-date', 'scanVal'). core/12 fitBoxLinesAll() = fit + growActs + ribbons (never a fit alone). core/09 keepInView skips read-only boxes. core/14 door setValChecked (refreshDiff).
 - module 06-same-spot: moved on touch / wheel / key; keepAnchor (top visible partition + offset) corrected on DOM changes and 'shown' (Settings 'keep rows steady'). module 20: last good ribbon list kept 10 min.
 - module 24: date pop-up, fixed X, width Settings, derive() via core.use('pt').sat, text columns read whole. module 26-mfg-date: norm / fromSerial by Brand / pass / tidyNow / scanVal. module 27-pt: tables from tools/pt-table-no329.txt, linear between 5 psig steps.
+
+## 0.99.1 (Prompts no. 330)
+- Two layers: callView.included (the line, label tap) and call.__ok (the answer, box tap). core/03 unapprovedAnswer(id) = a comment Field not approved; core/15 save and core/14 realVal blank it. core/04 reportItems: an unapproved answer is Pending; 'report empty readings' = hide drops every Pending line.
