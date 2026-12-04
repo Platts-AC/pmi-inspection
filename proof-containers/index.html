@@ -4284,7 +4284,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.97.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.99.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4294,7 +4294,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.97.1', stamp: '2026-12-03 10:11:28', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-0.99.0', stamp: '2026-12-03 22:06:58', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8977,7 +8977,8 @@ PROOF_MODULES.define('install', core => {
 //           one): the spot is not used (the page opens as before). Settings 'Start on the same view' no = as before.
 // CONTRACT
 //  Reads:   core.page / hasView / goView / curSys / sysOrder / switchSystem / scrollEl / visitToken / setOf; events view / system / shown / call.
-//  Keeps:   localStorage 'proofc-spot' = { view, sys, y, tok, at }.
+//  Keeps:   localStorage 'proofc-spot' = { view, sys, y, tok, at }. 0.98.0: the row at the top of the screen stays put through redraws
+//           (a late sheet read, ribbons, marks) and any touch / wheel / key counts as 'moved' (Settings 'Keep rows steady').
 //  Never:   changes a value or a call; never moves a page that is already being used (only the FIRST drawing after a start; a later sheet
 //           read only puts the system / scroll back if the tech has not moved yet).
 // =====================================================================================================================================
@@ -8996,13 +8997,34 @@ PROOF_MODULES.define('same-spot', core => {
     if (first && was.view && was.view !== core.page() && core.hasView(was.view)) { try { core.goView(was.view); } catch (e) {} }
     if (was.sys && core.sysOrder().indexOf(was.sys) >= 0 && core.curSys() !== was.sys) { try { core.switchSystem(was.sys); } catch (e) {} }
     const y = Number(was.y) || 0; [250, 700, 1400].forEach(ms => setTimeout(() => { const el = sc(); if (el && !moved && y && Math.abs(el.scrollTop - y) > 4) el.scrollTop = y; }, ms));
-    setTimeout(() => { restoring = false; save(); }, 1600); }
+    setTimeout(() => { restoring = false; save(); try { keepAnchor(); } catch (e) {} }, 1600); }
   let shown = 0;
   core.on('shown', () => { shown++; if (shown === 1) putBack(true); else if (!moved && was && !restoring) putBack(false); });   // a later sheet read: the system / scroll again, if the tech has not moved
   core.on('view', () => { if (!restoring) moved = true; later(); });
   core.on('system', () => { if (!restoring) moved = true; later(); });
   core.on('call', later);
-  document.addEventListener('scroll', e => { const el = sc(); if (el && e.target === el) later(); }, true);
+  document.addEventListener('scroll', e => { const el = sc(); if (el && e.target === el) { later(); keepAnchor(); } }, true);
+  // 0.98.0 (no. 326 C, Danny's 12:27 recording: ticking in a section with previous-visit ribbons made the list snap up, back, up again).
+  // (1) Any touch, wheel or key = the tech is using the page: the spot is never put back after that (scrolling did not count before, so a
+  //     later sheet read put the scroll back three times: 250 / 700 / 1400 ms). (2) STEADY: the row at the top of the screen is remembered;
+  //     when something above it is redrawn (a late sheet read, the ribbons coming in, a 'Default' mark), the scroll is corrected so that row
+  //     stays exactly where it was. Settings 'Keep rows steady' no = off. A view or system change starts fresh.
+  const used = () => { if (!moved) moved = true; if (!anchor) keepAnchor(); };
+  ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(ev => document.addEventListener(ev, used, { capture: true, passive: true }));
+  core.addSettings({ 'keep rows steady': 'yes' }, { 'keep rows steady': ['yes', 'no'] });
+  let anchor = null, fixing = false;
+  const rowEls = () => Array.from(document.querySelectorAll('#viewport-canvas-frame .grid-split-partition[data-pid]'));
+  function keepAnchor() { if (fixing) return; const el = sc(); if (!el) { anchor = null; return; } const top = el.getBoundingClientRect().top;
+    const a = rowEls().find(p => { const r = p.getBoundingClientRect(); return r.height > 0 && r.bottom > top + 1; }); anchor = a ? { pid: a.dataset.pid, off: a.getBoundingClientRect().top - top, view: core.page(), sys: core.curSys() || '' } : null; }
+  function steady() { if (restoring || !anchor || String(core.setOf('keep rows steady') || 'yes').toLowerCase() === 'no') return; const el = sc(); if (!el) return;
+    if (anchor.view !== core.page() || anchor.sys !== (core.curSys() || '')) { keepAnchor(); return; }
+    const a = document.querySelector('#viewport-canvas-frame .grid-split-partition[data-pid="' + (window.CSS && CSS.escape ? CSS.escape(anchor.pid) : anchor.pid) + '"]'); if (!a) { keepAnchor(); return; }
+    const d = (a.getBoundingClientRect().top - el.getBoundingClientRect().top) - anchor.off; if (Math.abs(d) < 1) return;
+    fixing = true; el.scrollTop += d; requestAnimationFrame(() => { fixing = false; }); }
+  let mq = 0; const mo = new MutationObserver(() => { if (mq) return; mq = requestAnimationFrame(() => { mq = 0; steady(); }); });
+  const watch = () => { const f = document.getElementById('viewport-canvas-frame'); if (f) mo.observe(f, { childList: true, subtree: true }); else setTimeout(watch, 300); }; watch();
+  core.on('shown', () => requestAnimationFrame(() => { steady(); }));
+  core.on('view', () => requestAnimationFrame(keepAnchor)); core.on('system', () => requestAnimationFrame(keepAnchor));
   ['pagehide', 'beforeunload'].forEach(ev => window.addEventListener(ev, () => { if (!restoring) save(); }));
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && !restoring) save(); });
   return { spot: () => last || read(), save };
@@ -9262,7 +9284,11 @@ PROOF_MODULES.define('previous-visits', core => {
       .sort((a, b) => (g(b, 'Date') + ' ' + g(b, 'Time')).localeCompare(g(a, 'Date') + ' ' + g(a, 'Time'))).filter(r => { const k = g(r, 'Visit Id') || (g(r, 'Date') + g(r, 'Time')); if (seen[k]) return false; seen[k] = 1; return true; });
     const earlier = all.some(r => g(r, 'Place Id') === pid && !ownRow(r, own));
     if (!earlier && !(asked[pid] && (asked[pid] === 'ok' || Date.now() - asked[pid] < RETRY_MS))) { asked[pid] = Date.now(); core.histQuiet(pid).then(ok => { asked[pid] = ok ? 'ok' : Date.now(); if (ok) { memo.key = ''; try { core.applyVis(); } catch (e) {} } }); }
+    // 0.98.0 (no. 326 C, Danny's 12:27 recording): a save drops History's copy and reads it again; for that moment the list was empty, the
+    // ribbons went away (the Section snapped up) and came back (snapped down). The last good list of this call / system is kept meanwhile.
+    if (list.length) good[key] = { at: Date.now(), list }; else if (good[key] && Date.now() - good[key].at < 600000) { memo = { key, at: Date.now() - 2500, list: good[key].list }; return good[key].list; }
     memo = { key, at: Date.now(), list }; return list; }
+  const good = {};
   const short = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || '')); if (!m) return String(d || ''); const dt = new Date(+m[1], +m[2] - 1, +m[3]);
     return dt.toLocaleDateString('en-US', +m[1] === new Date().getFullYear() ? { month: 'short', day: 'numeric' } : { month: 'short', day: 'numeric', year: 'numeric' }); };
   const date = r => short(g(r, 'Date'));
@@ -9419,9 +9445,10 @@ PROOF_MODULES.define('history-compare', core => {
     'hc.visit': ['Visit', '0.97.0 Compare (flipped): the visit column heading'], 'hc.showall': ['Show all ({n} hidden)', '0.97.0 Compare: bring hidden visits back'],
     'hc.hidden': ['Visit hidden.', '0.97.0 Compare: after the X on a visit'], 'hc.undo': ['Undo', '0.97.0 Compare: undo a hide'], 'hc.comments': ['Comments', '0.97.0 Compare: the comments cards'],
     'hc.none': ['Nothing to compare yet.', '0.97.0 Compare: no reading has a value'], 'hc.of': ['{i} of {n}', '0.97.0 Compare: which comments card'], 'hc.hide': ['Hide this visit', '0.97.0 Compare: the X on a visit (screen reader)'],
-    'hc.picked': ['{n} ticked visits', '0.97.0 Compare: only the ticked visits are shown'], 'hc.onfile': ['On file now (not saved with this visit)', '0.97.1 History: the equipment on file shown for a visit without its own'], 'hc.allvisits': ['All visits', '0.97.0 Compare: show every visit again'] });
-  core.addSettings({ 'compare screen': 'tab', 'compare comments': 'cards', 'compare hide empty': 'yes', 'rated place (compare)': 'label', 'rated place (history)': 'label' },
-    { 'compare screen': ['tab', 'old'], 'compare comments': ['cards', 'grid', 'off'], 'compare hide empty': ['yes', 'no'], 'rated place (compare)': ['label', 'value', 'row', 'off'], 'rated place (history)': ['label', 'value', 'off'] });
+    'hc.picked': ['{n} ticked visits', '0.97.0 Compare: only the ticked visits are shown'], 'hc.pop.none': ['No comments or notes on this visit.', '0.99.0 Compare: the date pop-up of a visit without text'],
+    'hc.pop.close': ['Close', '0.99.0 Compare: closes the date pop-up'], 'hc.pop.mark': ['Comments or notes: tap the date', '0.99.0 Compare: the dot on a visit date (screen reader)'], 'hc.onfile': ['On file now (not saved with this visit)', '0.97.1 History: the equipment on file shown for a visit without its own'], 'hc.allvisits': ['All visits', '0.97.0 Compare: show every visit again'] });
+  core.addSettings({ 'compare date pop-up': 'yes', 'compare label width': '96', 'compare value width': '72', 'compare visit width': '104', /* 0.99.0 (no. 326 E1 / E3) */ 'compare screen': 'tab', 'compare comments': 'cards', 'compare hide empty': 'yes', 'rated place (compare)': 'label', 'rated place (history)': 'label' },
+    { 'compare date pop-up': ['yes', 'no'], 'compare label width': '*', 'compare value width': '*', 'compare visit width': '*', 'compare screen': ['tab', 'old'], 'compare comments': ['cards', 'grid', 'off'], 'compare hide empty': ['yes', 'no'], 'rated place (compare)': ['label', 'value', 'row', 'off'], 'rated place (history)': ['label', 'value', 'off'] });
   const K = 'proofc-hcmp.v1', esc = core.esc, T = core.T, DASH = '–';
   let S = (() => { try { return Object.assign({ tab: 'visits', flip: false, sys: '', hide: {}, all: {}, card: 0, picks: [] }, JSON.parse(localStorage.getItem(K) || '{}')); } catch (e) { return { tab: 'visits', flip: false, sys: '', hide: {}, all: {}, card: 0, picks: [] }; } })();
   const keep = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
@@ -9437,7 +9464,7 @@ PROOF_MODULES.define('history-compare', core => {
     + '.proof-hc-row{display:flex;border-bottom:1px solid #1e293b}.proof-hc-c{flex:0 0 92px;width:92px;box-sizing:border-box;padding:6px 8px;font:14px system-ui,sans-serif;overflow-wrap:anywhere}'
     + '.proof-hc-names .proof-hc-c{width:100%;flex:1 1 auto;font-weight:600}.proof-hc-h .proof-hc-c{font-size:12px;color:#94a3b8;font-weight:700;background:#0f172a}'
     + '.proof-hc-c small{display:block;font-weight:500;font-size:11px;color:#94a3b8}.proof-hc-c .hc-rt{display:inline;color:#67e8f9;font-weight:600}.proof-hc-c.today{color:#67e8f9;font-weight:700}'
-    + '.proof-hc-c.diff{color:#fbbf24}.proof-hc-c .hc-x{float:right;min-width:28px;min-height:28px;margin:-4px -4px 0 4px;border-radius:14px;border:1px solid #475569;background:transparent;color:#cbd5e1;font-size:16px;line-height:1}'
+    + '.proof-hc-c.diff{color:#fbbf24}.proof-hc-c.hc-hd{position:relative;padding-right:26px}.proof-hc-c .hc-x{position:absolute;top:3px;right:3px;width:22px;height:22px;min-width:0;min-height:0;padding:0;margin:0;border-radius:11px;border:1px solid #475569;background:transparent;color:#cbd5e1;font-size:13px;line-height:20px;text-align:center}.proof-hc-c .hc-date{all:unset;cursor:pointer;display:block;font:inherit;color:inherit}.proof-hc-c .hc-dot{display:inline-block;width:7px;height:7px;border-radius:4px;background:#22d3ee;margin-left:4px;vertical-align:middle}#proof-hc-pop{position:fixed;inset:0;z-index:2147483000;background:rgba(2,6,23,.6);display:flex;align-items:flex-end;justify-content:center}#proof-hc-pop .hcp{background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:14px 14px 0 0;width:100%;max-width:560px;max-height:75vh;overflow:auto;padding:12px 14px 18px;box-sizing:border-box;font:14px system-ui,sans-serif}#proof-hc-pop .hcp-h{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin:0 0 8px}#proof-hc-pop .hcp-h button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #475569;background:transparent;color:inherit;font:600 14px system-ui,sans-serif}#proof-hc-pop .hcp-l{padding:6px 0;border-bottom:1px solid #1e293b;white-space:pre-wrap;overflow-wrap:anywhere}#proof-hc-pop .hcp-l b{display:block;font-size:12px;color:#94a3b8}body.light-theme #proof-hc-pop .hcp{background:#fff;color:#0f172a;border-color:#cbd5e1}body.light-theme #proof-hc-pop .hcp-l{border-color:#e2e8f0}body.light-theme .proof-hc-c .hc-dot{background:#0e7490}'
     + '.proof-hc-c.rated{color:#67e8f9;font-size:12px}.proof-hc-c .hc-calc{display:inline;font-size:10px;color:#a78bfa}.proof-hi-calc{font-size:10px;color:#a78bfa}body.light-theme .proof-hc-c .hc-calc,body.light-theme .proof-hi-calc{color:#6d28d9}.proof-hc-none{padding:16px;color:#94a3b8}'
     + '.proof-hc-cards{margin:12px 0 0}.proof-hc-ch{display:flex;align-items:center;justify-content:space-between;font:700 14px system-ui,sans-serif;margin:0 0 6px}'
     + '.proof-hc-ch button{min-width:44px;min-height:40px;border-radius:20px;border:1px solid #475569;background:transparent;color:#e2e8f0;font-size:18px}'
@@ -9481,6 +9508,43 @@ PROOF_MODULES.define('history-compare', core => {
     return p === 'label' ? esc(F.name || F.visitsCol) + ' <small class="hc-rt">(' + esc(t) + ')</small>' : null; }
 
   // ---- the Compare tab --------------------------------------------------------------------------------------------------------------
+  // 0.99.0 (no. 326 E4, Scratch 275 (4)): values worked out on a visit from what it has (never written; marked 'calc'; a measured value wins):
+  // VSAT / LSAT from SUC / LIQ PSI and the refrigerant (the visit's own, else this system's equipment, else R-410A; module pt: dew for the
+  // vapour side, bubble for the liquid side), SLT = VSAT + SH, LLT = LSAT - SC (and SH / SC back from the line temps), Approach = LLT - ODAT,
+  // CTOA = LSAT - ODAT, Evap TD = RDB - VSAT.
+  const ROLE = { suc: /(^|\s)suction\s*pressure|^suc\s*psi/i, liq: /(^|\s)liquid\s*pressure|^liq\s*psi/i, vsat: /vapou?r\s*sat|^vsat/i, lsat: /liquid\s*sat|^lsat/i, sh: /^(actual\s*)?superheat$|^sh$/i, sc: /^(actual\s*)?subcooling$|^sc$/i,
+    slt: /suction\s*line|^slt$/i, llt: /liquid\s*line|^llt$/i, odat: /outdoor\s*(ambient|dry\s*bulb|air)|^odat$/i, rdb: /return\s*(dry\s*bulb|db|air)|^rdb$/i, appr: /^approach$/i, ctoa: /condenser\s*td|^ctoa$/i, etd: /^evap(orator)?\s*td$|^evap\s*td$/i };
+  const roleOf = F => { const ns = [F.name, F.short].map(x => String(x || '').trim()).filter(Boolean); if (ns.some(n => /target|rated/i.test(n))) return ''; return Object.keys(ROLE).find(k => ns.some(n => ROLE[k].test(n))) || ''; };
+  const r1 = x => String(Math.round(x * 10) / 10);
+  function derive(get, refr) { const a = A(), pt = core.use('pt'), byRole = {}, vals = {};
+    a.fields().forEach(F => { const k = roleOf(F); if (k && !byRole[k]) byRole[k] = F; });
+    const num = k => { const F = byRole[k]; if (!F) return null; const v = vals[F.id] != null ? vals[F.id] : get(F); const n = a.numOf(v); return n == null ? null : Number(n); };
+    const put = (k, x) => { const F = byRole[k]; if (!F || x == null || !isFinite(x)) return; const v = get(F); if (String(v == null ? '' : v).trim() !== '' || vals[F.id] != null) return; vals[F.id] = r1(x); };
+    if (pt && pt.sat) { const ref = refr || 'R-410A'; const sp = num('suc'), lp = num('liq'); if (sp != null) put('vsat', pt.sat(ref, sp, 'vapor')); if (lp != null) put('lsat', pt.sat(ref, lp, 'liquid')); }
+    const v = k => num(k); let x;
+    if ((x = v('vsat')) != null && v('sh') != null) put('slt', x + v('sh')); if ((x = v('lsat')) != null && v('sc') != null) put('llt', x - v('sc'));
+    if (v('slt') != null && v('vsat') != null) put('sh', v('slt') - v('vsat')); if (v('lsat') != null && v('llt') != null) put('sc', v('lsat') - v('llt'));
+    if (v('llt') != null && v('odat') != null) put('appr', v('llt') - v('odat')); if (v('lsat') != null && v('odat') != null) put('ctoa', v('lsat') - v('odat'));
+    if (v('rdb') != null && v('vsat') != null) put('etd', v('rdb') - v('vsat'));
+    return { vals }; }
+  const refrOf = r => { const a = A(); const own = r ? a.hg(r, 'Refrigerant') : ''; if (own) return own; const F = a.fields().find(x => /refrigerant/i.test(x.name || '') && !/charge|type of/i.test(x.name || '')); const cv = F ? core.realVal(F.id) : '';
+    if (cv) return cv; try { const ps = a.pieces(r ? a.hg(r, 'Place Id') : a.callPid(), r ? (a.hg(r, 'System Id') || 'A') : a.callSys()); const p = ps.find(x => String(x.cols['Refrigerant'] || '').trim()); if (p) return p.cols['Refrigerant']; } catch (e) {} return ''; };
+  // one column's values: what the visit has, then Entry's calculations, then the worked-out ones
+  function colVals(raw, r) { const a = A(), base = {}, calc = new Set(); a.fields().forEach(F => { if (!F.visitsCol) return; let v = String(raw(F) == null ? '' : raw(F)).trim(); if (v === '' && r) { const c = calcOf(F, r); if (c !== '') { v = c; calc.add(F.id); } } if (v !== '') base[F.id] = v; });
+    const d = derive(F => base[F.id] || '', refrOf(r)); Object.keys(d.vals).forEach(k => { base[k] = d.vals[k]; calc.add(k); }); return { base, calc }; }
+  const SKIPCOLS = /^(visit id|call token|date|time|tech|call type|template|place id|system id|system label|status|team tag|merged into|revision of|follow-up|area temp|lat|lng|created|last saved|photos|test|who email|refrigerant)$/i;
+  const TEXTCOLS = ['Notes', 'Other notes', 'Recap', 'Work performed / parts replaced', 'Summary', 'Report text'];
+  // 0.99.0 (E1): every text of one visit for the date pop-up: its comments (by Field) and its text columns, each whole (never split or dropped)
+  function texts(m, c) { const a = A(), out = []; m.cms.forEach(F => { const v = String(c.get(F) || '').trim(); if (v) out.push({ k: nameOf(F), v }); });
+    if (c.r) { const known = new Set(a.fields().map(F => F.visitsCol).filter(Boolean));   // the text columns first, then ANY other column with text that is not a reading (never drop text)
+      const extra = Object.keys(c.r).filter(col => col.charAt(0) !== '_' && TEXTCOLS.indexOf(col) < 0 && !known.has(col) && !SKIPCOLS.test(col) && /[A-Za-z]{3}/.test(String(c.r[col] || '')));
+      TEXTCOLS.concat(extra).forEach(col => { const v = String(a.hg(c.r, col) || '').trim(); if (v && !out.some(o => o.v === v)) out.push({ k: col, v }); }); }
+    else ['f:recap', 'f:notes', 'f:otherNotes'].forEach(id => { const v = core.realVal(id); if (v && !out.some(o => o.v === v)) { const F = a.fields().find(x => x.id === id); out.push({ k: F ? nameOf(F) : id, v }); } }); return out; }
+  function popup(k) { const a = A(), hist = a.state(); if (!hist) return; const m = model(hist), c = m.cols.find(x => x.k === k) || m.allCols.find(x => x.k === k); if (!c) return; const L = texts(m, c);
+    let el = document.getElementById('proof-hc-pop'); if (el) el.remove(); el = document.createElement('div'); el.id = 'proof-hc-pop'; el.setAttribute('role', 'dialog');
+    el.innerHTML = '<div class="hcp"><div class="hcp-h"><span>' + esc(c.today ? T('hc.today') : c.head) + (c.sub ? ' · ' + esc(c.sub) : '') + '</span><button type="button" data-hcp="x">' + esc(T('hc.pop.close')) + '</button></div>'
+      + (L.length ? L.map(x => '<div class="hcp-l"><b>' + esc(x.k) + '</b>' + esc(x.v) + '</div>').join('') : '<div class="hcp-l">' + esc(T('hc.pop.none')) + '</div>') + '</div>';
+    el.addEventListener('click', e => { if (e.target === el || (e.target.closest && e.target.closest('[data-hcp="x"]'))) { e.preventDefault(); e.stopPropagation(); el.remove(); } }); document.body.appendChild(el); }
   const sysOf = r => A().hg(r, 'System Id') || 'A';
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const shortDate = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || '')); if (!m) return String(d || ''); const y = Number(m[1]); return MON[Number(m[2]) - 1] + ' ' + Number(m[3]) + (y !== new Date().getFullYear() ? ', ' + y : ''); };
@@ -9494,13 +9558,14 @@ PROOF_MODULES.define('history-compare', core => {
     if (picks.length >= 2) vs = vs.filter(r => picks.indexOf(a.hg(r, 'Visit Id')) >= 0);
     const today = here && a.callSys() === cur;
     const Fs = ordered(a.fields().filter(wanted)), nums = Fs.filter(F => !isCm(F)), cms = Fs.filter(isCm);
-    const cols = (today ? [{ k: 'today', today: true, head: T('hc.today'), sub: '', get: F => core.realVal(F.id) }] : []).concat(vs.map(r => ({ k: a.hg(r, 'Visit Id'), head: shortDate(a.hg(r, 'Date')), sub: a.hg(r, 'Tech'), get: F => a.hg(r, F.visitsCol) !== '' ? a.hg(r, F.visitsCol) : calcOf(F, r), calc: F => a.hg(r, F.visitsCol) === '' && calcOf(F, r) !== '' })));
+    const mkCol = (o, raw, r) => { let cv = null; const V = () => cv || (cv = colVals(raw, r)); return Object.assign(o, { r, get: F => V().base[F.id] || '', calc: F => V().calc.has(F.id) }); };   /* 0.99.0: + worked-out values (E4) */
+    const cols = (today ? [mkCol({ k: 'today', today: true, head: T('hc.today'), sub: '' }, F => core.realVal(F.id), null)] : []).concat(vs.map(r => mkCol({ k: a.hg(r, 'Visit Id'), head: shortDate(a.hg(r, 'Date')), sub: a.hg(r, 'Tech') }, F => a.hg(r, F.visitsCol), r)));
     const key = hist.places.join('|') + '#' + cur, hid = S.hide[key] || [], showAll = !!S.all[key];
     const filled = c => nums.some(F => String(c.get(F) || '').trim() !== '');
     const emptyOff = set('compare hide empty') !== 'no';
     let hiddenN = 0; const shown = cols.filter(c => { if (c.today) return true; const off = hid.indexOf(c.k) >= 0 || (emptyOff && !filled(c) && !(cms.length && cms.some(F => String(c.get(F) || '').trim()))); if (off) hiddenN++; return showAll || !off; });
     const rows = nums.map(F => ({ F, cells: shown.map(c => fmt(F, c.get(F))), calc: shown.map(c => !!(c.calc && c.calc(F))) })).filter(x => x.cells.some(v => v !== ''));
-    return { a, sys, cur, cols: shown, rows, cms, key, hiddenN, picks, today, all: vs };
+    return { a, sys, cur, cols: shown, allCols: cols, rows, cms, key, hiddenN, picks, today, all: vs };
   }
   function compareHtml(hist) {
     const m = model(hist), rp = place('compare'), cmMode = ['cards', 'grid', 'off'].indexOf(set('compare comments')) >= 0 ? set('compare comments') : 'cards';
@@ -9516,20 +9581,24 @@ PROOF_MODULES.define('history-compare', core => {
     const lab = x => { const t = rp === 'off' || x.cm ? '' : ratedText(x.F, m.all), u = x.cm ? '' : unitOf(x.F); return esc(nameOf(x.F)) + (rp === 'label' && t ? ' <span class="hc-rt">(' + esc(t) + ')</span>' : '') + (u ? '<small>' + esc(u) + '</small>' : ''); };
     const cellCls = (x, i, v) => 'proof-hc-c' + (m.cols[i] && m.cols[i].today ? ' today' : '') + (i > 0 && !x.cm && A().cmpDiff(v, x.cells[0], x.F.tol || 0) ? ' diff' : '');
     const val = (x, i, v) => esc(v === '' ? DASH : v) + (x.calc && x.calc[i] ? ' <small class="hc-calc">' + esc(T('hist.calc')) + '</small>' : '') + (rp === 'value' && i === 0 && v !== '' && !x.cm && ratedText(x.F, m.all) ? '<small>' + esc(ratedText(x.F, m.all)) + '</small>' : '');
-    const colHead = c => esc(c.head || '') + (c.sub ? '<small>' + esc(c.sub) + '</small>' : '') + (c.today ? '' : '<button type="button" class="hc-x" data-hc="x:' + esc(c.k) + '" aria-label="' + esc(T('hc.hide')) + '">×</button>');
+    const popOn = set('compare date pop-up') !== 'no', hasText = c => texts(m, c).length > 0;
+    const colHead = c => (popOn ? '<button type="button" class="hc-date" data-hc="pop:' + esc(c.k) + '">' : '<span class="hc-date">') + esc(c.head || '') + (popOn && hasText(c) ? '<span class="hc-dot" aria-label="' + esc(T('hc.pop.mark')) + '"></span>' : '') + (c.sub ? '<small>' + esc(c.sub) + '</small>' : '') + (popOn ? '</button>' : '</span>')
+      + (c.today ? '' : '<button type="button" class="hc-x" data-hc="x:' + esc(c.k) + '" aria-label="' + esc(T('hc.hide')) + '">×</button>');   /* 0.99.0 (E1 / E2): the date opens the pop-up; the X in one fixed corner */
     let names, body;
     if (!S.flip) {
       names = '<div class="proof-hc-row proof-hc-h"><div class="proof-hc-c">' + esc(T('hc.reading')) + '</div></div>' + all.map(x => '<div class="proof-hc-row"><div class="proof-hc-c">' + lab(x) + '</div></div>'
         + (rp === 'row' && !x.cm && ratedText(x.F, m.all) ? '<div class="proof-hc-row hc-rrow"><div class="proof-hc-c rated">' + esc(ratedText(x.F, m.all)) + '</div></div>' : '')).join('');
-      body = '<div class="proof-hc-row proof-hc-h">' + m.cols.map(c => '<div class="proof-hc-c">' + colHead(c) + '</div>').join('') + '</div>'
+      body = '<div class="proof-hc-row proof-hc-h">' + m.cols.map(c => '<div class="proof-hc-c hc-hd">' + colHead(c) + '</div>').join('') + '</div>'
         + all.map(x => '<div class="proof-hc-row">' + x.cells.map((v, i) => '<div class="' + cellCls(x, i, v) + '">' + val(x, i, v) + '</div>').join('') + '</div>'
           + (rp === 'row' && !x.cm && ratedText(x.F, m.all) ? '<div class="proof-hc-row hc-rrow">' + m.cols.map(() => '<div class="proof-hc-c rated"></div>').join('') + '</div>' : '')).join('');
     } else {   // visits as rows: the visit column stays, the readings slide
-      names = '<div class="proof-hc-row proof-hc-h"><div class="proof-hc-c">' + esc(T('hc.visit')) + '</div></div>' + m.cols.map(c => '<div class="proof-hc-row"><div class="proof-hc-c' + (c.today ? ' today' : '') + '">' + colHead(c) + '</div></div>').join('');
+      names = '<div class="proof-hc-row proof-hc-h"><div class="proof-hc-c">' + esc(T('hc.visit')) + '</div></div>' + m.cols.map(c => '<div class="proof-hc-row"><div class="proof-hc-c hc-hd' + (c.today ? ' today' : '') + '">' + colHead(c) + '</div></div>').join('');
       body = '<div class="proof-hc-row proof-hc-h">' + all.map(x => '<div class="proof-hc-c">' + lab(x) + '</div>').join('') + '</div>'
         + m.cols.map((c, i) => '<div class="proof-hc-row">' + all.map(x => '<div class="' + cellCls(x, i, x.cells[i]) + '">' + val(x, i, x.cells[i]) + '</div>').join('') + '</div>').join('');
     }
-    return '<div class="proof-hi proof-hc">' + head + '<div class="proof-hc-grid' + (S.flip ? ' flip' : '') + '"><div class="proof-hc-names">' + names + '</div><div class="proof-hc-cols">' + body + '</div></div>' + cards(m, cmMode) + '</div>';
+    const px = (k, d) => { const n = parseInt(set(k), 10); return n >= 40 && n <= 400 ? n : d; }, LW = px('compare label width', 96), VW = px('compare value width', 72), FW = px('compare visit width', 104);   /* 0.99.0 (E3): widths from Settings */
+    const wcss = '<style>.proof-hc-names{width:' + LW + 'px!important;max-width:none!important}.proof-hc-grid.flip .proof-hc-names{width:' + FW + 'px!important}.proof-hc-cols .proof-hc-c{flex:0 0 ' + VW + 'px!important;width:' + VW + 'px!important}.proof-hc-grid.flip .proof-hc-cols .proof-hc-c{flex:0 0 ' + Math.max(VW, 64) + 'px!important;width:' + Math.max(VW, 64) + 'px!important}</style>';
+    return '<div class="proof-hi proof-hc">' + wcss + head + '<div class="proof-hc-grid' + (S.flip ? ' flip' : '') + '"><div class="proof-hc-names">' + names + '</div><div class="proof-hc-cols">' + body + '</div></div>' + cards(m, cmMode) + '</div>';
   }
   function cards(m, mode) { if (mode !== 'cards' || !m.cms.length) return '';
     const cs = m.cols.map(c => ({ c, ls: m.cms.map(F => ({ F, v: String(c.get(F) || '').trim() })).filter(x => x.v) })).filter(x => x.ls.length); if (!cs.length) return '';
@@ -9552,6 +9621,7 @@ PROOF_MODULES.define('history-compare', core => {
     else if (k.indexOf('x:') === 0 && m) { const id = k.slice(2); S.all[m.key] = false; const h = S.hide[m.key] = S.hide[m.key] || []; if (h.indexOf(id) < 0) h.push(id); undo = { key: m.key, id, until: Date.now() + 8000 }; setTimeout(() => { if (undo && undo.until <= Date.now()) { undo = null; try { A().paint(); } catch (e) {} } }, 8200); }
     else if (k === 'undo' && undo) { const h = S.hide[undo.key] || []; const j = h.indexOf(undo.id); if (j >= 0) h.splice(j, 1); undo = null; }
     else if (k.indexOf('card:') === 0) S.card = Math.max(0, (S.card || 0) + Number(k.slice(5)));
+    else if (k.indexOf('pop:') === 0) { popup(k.slice(4)); return; }   // 0.99.0 (E1)
     else return;
     keep(); try { a.keep(); } catch (e) {} a.paint(); }
   document.addEventListener('click', e => { const t = e.target && e.target.closest && e.target.closest('#viewport-canvas-frame .proof-hist [data-hc]'); if (!t || t.disabled) return; e.preventDefault(); e.stopImmediatePropagation(); act(t.dataset.hc); }, true);
@@ -9560,6 +9630,101 @@ PROOF_MODULES.define('history-compare', core => {
   // the old full-screen Compare button (module 22) opens this tab unless Settings 'Compare screen' = old
   function openFromCall() { const a = A(), pid = a.callPid(); if (!pid || set('compare screen') === 'old') return false; S.tab = 'compare'; S.sys = a.callSys(); S.picks = []; keep(); a.open([pid], a.callTitle() || pid, ''); return true; }
   return { html, bar, label, dec: (F, v) => dec(F, v), calc: (F, r) => calcOf(F, r), specsOnFile, openFromCall, state: () => JSON.parse(JSON.stringify(S)), level };
+});
+
+// ---- module file: modules/26-mfg-date.js
+// =====================================================================================================================================
+// MODULE mfg-date (proof 0.98.1, Prompts no. 326 stage D; Scratch pad 274, Danny 2026-12-03 12:31; the rules from Task no. 329, K332).
+// CONTRACT
+//  Does:    every Mfg date the page writes is 'Mon YYYY' TEXT ('Jul 2025'), never a Google date number: typed ('7/25', '07/2025', '2025-07',
+//           'JUL 2025', 'July 2025'), from a scan, from the file (a Google date number such as 43556 = 'Apr 2019'); a year alone stays the
+//           year. When a Serial box gets a value and that unit's Mfg date box is empty, the month and year are worked out from the serial by
+//           the BRAND's rule (the same unit's Brand box, else the brand on file) and marked 'from serial' until the tag is read or typed.
+//           Brands (Task no. 329): Carrier / Bryant / Payne = WWYY + letter; ICP family (ICP, Heil, Tempstar, Comfortmaker, Arcoaire,
+//           Day & Night, KeepRite, Airquest) = letter + YYWW (a leading-digit serial = Carrier WWYY); Rheem / Ruud / WeatherKing = letter +
+//           WWYY; Trane / American Standard = YYWW (2010 on) or YWW (2002-09); Goodman / Amana / Daikin / Janitrol = YYMM; Lennox /
+//           Armstrong / AirEase / Ducane / Concord = PP + YY + month letter (A-M, no I); York / Coleman / Luxaire = letter + Y + month letter
+//           (A-H, K-N: no I / J) + Y. Mitsubishi, Fujitsu, Gree / MrCool: no serial rule (read the plate). A leading 'W' is decoded by the
+//           brand only (Rheem W+WWYY vs ICP W+YYWW).
+//  Reads:   core.fieldDef / setVal / val / FCTL via core.history().fields(); hooks MC('mfg-date', 'norm' | 'scanVal') from core/07 and core/11.
+//  Keeps:   call meta 'mfgSerial' = { <Mfg Field id>: '<serial it came from>' } (the 'from serial' mark).
+//  Never:   overwrites a Mfg date the tech typed or a tag gave; never guesses a brand.
+// =====================================================================================================================================
+PROOF_MODULES.define('mfg-date', core => {
+  core.addLabels({ 'mfg.fromserial': ['from serial', '0.98.1 Entry: a Mfg date worked out from the serial number (not read off the tag)'] });
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const yr = t => { const n = Number(t); if (String(t).length === 4) return n; const cut = new Date().getFullYear() % 100 + 1; return (n > cut ? 1900 : 2000) + n; };
+  const fromWeek = (y, w) => { if (!(w >= 1 && w <= 53)) return null; const d = new Date(Date.UTC(y, 0, 1 + (w - 1) * 7 + 3)); return { y, m: d.getUTCMonth() + 1 }; };
+  const out = o => o ? (o.m ? MON[o.m - 1] + ' ' + o.y : String(o.y)) : '';
+  // ---- a typed / read / file value -> 'Mon YYYY' (or the year) ----------------------------------------------------------------
+  function norm(v) { const s0 = String(v == null ? '' : v).trim(); if (!s0) return ''; const s = s0.toUpperCase().replace(/\s+/g, ' '); let m;
+    if (/^\d{5}(\.\d+)?$/.test(s) && +s > 20000 && +s < 80000) { const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(+s) * 86400000); return MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }   // a Google date number
+    if ((m = /^([A-Z]{3})[A-Z]*\.?\s*[-/ ,]?\s*(\d{2}|\d{4})$/.exec(s))) { const i = MON.map(x => x.toUpperCase()).indexOf(m[1]); if (i >= 0) return MON[i] + ' ' + yr(m[2]); }
+    if ((m = /^(\d{1,2})\s*[-/.]\s*(\d{2}|\d{4})$/.exec(s)) && +m[1] >= 1 && +m[1] <= 12) return MON[+m[1] - 1] + ' ' + yr(m[2]);
+    if ((m = /^(\d{4})\s*[-/.]\s*(\d{1,2})([-/.]\d{1,2})?$/.exec(s)) && +m[2] >= 1 && +m[2] <= 12) return MON[+m[2] - 1] + ' ' + m[1];
+    if ((m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2}|\d{4})$/.exec(s)) && +m[1] >= 1 && +m[1] <= 12) return MON[+m[1] - 1] + ' ' + yr(m[3]);   // 7/15/2025
+    if (/^(19|20)\d{2}$/.test(s)) return s; return s0; }
+  // ---- the serial rules by brand (Task no. 329) ------------------------------------------------------------------------------------
+  const B = [
+    [/carrier|bryant|payne/i, s => { const m = /^(\d{2})(\d{2})[A-Z]/.exec(s); return m ? fromWeek(yr(m[2]), +m[1]) : null; }],
+    [/\bicp\b|heil|tempstar|comfortmaker|arcoaire|day\s*(&|and)\s*night|keeprite|airquest|international comfort/i, s => { let m = /^[A-Z](\d{2})(\d{2})\d/.exec(s); if (m) return fromWeek(yr(m[1]), +m[2]); m = /^(\d{2})(\d{2})[A-Z]/.exec(s); return m ? fromWeek(yr(m[2]), +m[1]) : null; }],
+    [/rheem|ruud|weather\s*king/i, s => { const m = /^[A-Z](\d{2})(\d{2})\d{5}/.exec(s); return m ? fromWeek(yr(m[2]), +m[1]) : null; }],
+    [/trane|american\s*standard/i, s => { let m = /^(\d{2})(\d{2})[0-9A-Z]{6}$/.exec(s); if (m && +m[2] >= 1 && +m[2] <= 53) return fromWeek(yr(m[1]), +m[2]); m = /^([2-9])(\d{2})[0-9A-Z]{6}$/.exec(s); return m ? fromWeek(2000 + +m[1], +m[2]) : null; }],
+    [/goodman|amana|daikin|janitrol/i, s => { const m = /^(\d{2})(\d{2})\d{6}$/.exec(s); if (!m) return null; return +m[2] >= 1 && +m[2] <= 12 ? { y: yr(m[1]), m: +m[2] } : fromWeek(yr(m[1]), +m[2]); }],
+    [/lennox|armstrong|airease|ducane|concord/i, s => { const m = /^\d{2}(\d{2})([A-HJ-M])\d/.exec(s); return m ? { y: yr(m[1]), m: 'ABCDEFGHJKLM'.indexOf(m[2]) + 1 } : null; }],
+    [/york|coleman|luxaire|johnson controls/i, s => { const m = /^[A-Z](\d)([A-HK-N])(\d)\d/.exec(s); return m ? { y: yr(m[1] + m[3]), m: 'ABCDEFGHKLMN'.indexOf(m[2]) + 1 } : null; }]];
+  function fromSerial(serial, brand) { const s = String(serial || '').toUpperCase().replace(/[\s-]/g, ''), b = String(brand || ''); if (!s || !b) return ''; const R = B.find(x => x[0].test(b)); if (!R) return '';
+    const o = R[1](s); return o && o.y >= 1970 && o.y <= new Date().getFullYear() + 1 ? out(o) : ''; }
+  // ---- on Entry: typed values, and the serial -> Mfg date of the same unit ---------------------------------------------------------
+  const set = (id, v) => (core.setValChecked || core.setVal)(id, v);
+  const fields = () => { try { return core.history().fields(); } catch (e) { return []; } };
+  const isMfg = F => !!F && /mfg|manufact/i.test(F.name || '') && !/day|time/i.test(F.name || '');
+  const unitKey = F => F.equip || String(F.name || '').replace(/\b(mfg\.?\s*date|manufactured\s*date|manufacture\s*date|serial(\s*(no\.?|number))?|brand|make)\b/ig, '').trim().toLowerCase();
+  // no Brand box for that unit: the brand of the piece on file in the same slot (this call's place and system)
+  function pieceBrand(M) { try { const a = core.history(), ps = a.pieces(a.callPid(), a.callSys()), p = ps.find(x => x.slot === M.equip) || (ps.length === 1 ? ps[0] : null); return p ? String(p.cols['Brand'] || '') : ''; } catch (e) { return ''; } }
+  const fromScan = id => { const f = core.getMeta('from') || {}; return Object.keys(f).some(k => k.slice(-(id.length + 1)) === ':' + id); };   // a scanned value keeps its tag (scans are tidied when read)
+  function pass(tidy) { const Fs = fields(), act = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.key : '', mark = core.getMeta('mfgSerial') || {}; let ch = false;
+    Fs.filter(isMfg).forEach(M => { const cur = core.val(M.id), key = unitKey(M);
+      const S = Fs.find(F => /serial/i.test(F.name || '') && unitKey(F) === key), Br = Fs.find(F => /^(.*\s)?(brand|make)$/i.test(String(F.name || '').trim()) && unitKey(F) === key);
+      if (cur && tidy && act !== M.id && (!core.ownValue || core.ownValue(M.id)) && !fromScan(M.id)) { const n = norm(cur); if (n && n !== cur) { set(M.id, n); ch = true; } }   // typed: tidied when the box is left, never while typing
+      const sv = S ? core.val(S.id) : '', bv = (Br ? core.val(Br.id) : '') || pieceBrand(M);
+      if (mark[M.id]) { const was = fromSerial(mark[M.id], bv), now = core.val(M.id); if (!now || now !== was || mark[M.id] !== sv) { if (now && now === was && mark[M.id] !== sv) set(M.id, ''); delete mark[M.id]; ch = true; } }   // typed over / the serial changed: the mark goes
+      if (!core.val(M.id) && sv && bv) { const d = fromSerial(sv, bv); if (d) { set(M.id, d); mark[M.id] = sv; ch = true; } } });
+    if (ch) { core.setMeta('mfgSerial', Object.keys(mark).length ? mark : null); try { core.paintBoxes ? core.paintBoxes() : null; } catch (e) {} }
+    paint(mark); }
+  function paint(mark) { mark = mark || core.getMeta('mfgSerial') || {};
+    document.querySelectorAll('#viewport-canvas-frame .proof-box[data-key]').forEach(b => { const k = b.dataset.key, v = core.val(k); if (b.value !== v && document.activeElement !== b && (k in mark || isMfg(core.fieldDef(k)))) b.value = v;
+      const face = b.closest('.proof-face') || b.parentElement; if (!face) return; let m = face.querySelector('.proof-mfg-src'); const on = !!mark[k] && !!v;
+      if (on && !m) { m = document.createElement('span'); m.className = 'proof-calc-mark proof-mfg-src'; m.textContent = core.T('mfg.fromserial'); face.appendChild(m); } if (!on && m) m.remove(); }); }
+  let t = 0, tidyQ = false; const later = tidy => { if (tidy) tidyQ = true; clearTimeout(t); t = setTimeout(() => { const x = tidyQ; tidyQ = false; pass(x); if (x) setTimeout(() => pass(true), 350); }, 60); };   // again a moment later: the box's value reaches the call on its way out
+  core.on('call', () => later(false)); core.on('shown', () => later(false)); core.on('system', () => later(false));
+  ['change', 'focusout'].forEach(ev => document.addEventListener(ev, e => { if (e.target && e.target.classList && e.target.classList.contains('proof-box')) later(true); }, true));
+  return { norm, fromSerial, pass, tidyNow: () => pass(true), scanVal: (F, v) => isMfg(F) ? norm(v) : null };
+});
+
+// ---- module file: modules/27-pt.js
+// =====================================================================================================================================
+// MODULE pt (proof 0.99.0, Prompts no. 326 stage E4; the tables from Task no. 329, K332: CoolProp / NIST REFPROP via GreenCalculus, R-454B
+//           Chemours Opteon XL41). Saturation temperature (°F) from gauge pressure (psig, sea level), 0 to 650 psig in 5 psi steps, straight-
+//           line between steps. R-410A and R-454B: BUBBLE point for the liquid side (LSAT, subcooling), DEW point for the vapour side (VSAT,
+//           superheat). R-22 and R-32: one value (no glide). Source file: proof-containers/tools/pt-table-no329.txt.
+// CONTRACT
+//  Exposes: sat(refrigerant, psig, 'liquid' | 'vapor') -> °F (one decimal) or null; known(refrigerant) -> true / false; norm(refrigerant).
+//  Never:   guesses a refrigerant it has no table for; never answers outside 0-650 psig.
+// =====================================================================================================================================
+PROOF_MODULES.define('pt', core => {
+  const T = {
+    'R410A': { liquid: [-60.6,-50.3,-41.3,-33.7,-27.3,-21.4,-16.2,-11.4,-6.9,-2.7,1.2,4.9,8.4,11.7,14.8,17.8,20.7,23.5,26.2,28.8,31.3,33.7,36.1,38.3,40.5,42.7,44.8,46.8,48.8,50.7,52.6,54.5,56.3,58,59.8,61.5,63.1,64.7,66.3,67.9,69.5,71,72.5,74,75.4,76.8,78.2,79.6,80.9,82.3,83.6,84.9,86.2,87.4,88.7,89.9,91.1,92.3,93.5,94.7,95.8,97,98.1,99.2,100.3,101.4,102.5,103.6,104.6,105.6,106.7,107.7,108.7,109.7,110.7,111.7,112.6,113.6,114.6,115.5,116.4,117.4,118.3,119.2,120.1,121,121.9,122.7,123.6,124.5,125.3,126.2,127,127.9,128.7,129.5,130.3,131.1,131.9,132.7,133.5,134.3,135.1,135.8,136.6,137.4,138.1,138.9,139.6,140.4,141.1,141.8,142.5,143.2,144,144.7,145.4,146.1,146.8,147.4,148.1,148.8,149.5,150.1,150.8,151.5,152.1,152.8,153.4,154.1,154.7],
+      vapor: [-60.6,-50.2,-41.2,-33.6,-27.1,-21.3,-16,-11.2,-6.7,-2.5,1.4,5.1,8.5,11.8,15,18,20.9,23.7,26.4,29,31.5,33.9,36.2,38.5,40.7,42.9,45,47,49,50.9,52.8,54.6,56.4,58.2,60,61.7,63.3,65,66.6,68.1,69.7,71.2,72.7,74.2,75.6,77,78.4,79.8,81.2,82.5,83.8,85.1,86.4,87.6,88.9,90.1,91.3,92.5,93.7,94.9,96.1,97.2,98.3,99.4,100.5,101.6,102.7,103.8,104.8,105.9,106.9,107.9,108.9,109.9,110.9,111.9,112.9,113.8,114.8,115.7,116.7,117.6,118.5,119.4,120.3,121.2,122.1,123,123.8,124.7,125.5,126.4,127.2,128.1,128.9,129.7,130.5,131.3,132.1,132.9,133.7,134.5,135.2,136,136.8,137.5,138.3,139,139.8,140.5,141.2,142,142.7,143.4,144.1,144.8,145.5,146.2,146.9,147.6,148.3,148.9,149.6,150.3,150.9,151.6,152.2,152.9,153.5,154.1,154.8] },
+    'R22': { liquid: [-41.5,-29.8,-20.3,-12.2,-5.1,1.2,6.9,12.3,17.1,21.7,26,30,33.9,37.5,41,44.3,47.5,50.5,53.5,56.4,59.1,61.8,64.4,66.9,69.3,71.7,74,76.3,78.5,80.6,82.7,84.7,86.7,88.7,90.6,92.5,94.3,96.2,97.9,99.7,101.4,103.1,104.7,106.4,108,109.6,111.1,112.7,114.2,115.7,117.1,118.6,120,121.4,122.8,124.2,125.5,126.9,128.2,129.5,130.8,132.1,133.3,134.6,135.8,137,138.2,139.4,140.6,141.8,142.9,144.1,145.2,146.3,147.4,148.5,149.6,150.7,151.8,152.8,153.9,155,156.2,157.4,158.7,159.9,161.2,162.4,163.6,164.8,166,167.1,168.2,169.3,170.4,171.5,172.6,173.6,174.7,175.7,176.7,177.7,178.7,179.8,180.8,181.8,182.8,183.7,184.6,185.5,186.3,187.1,187.8,188.6,189.3,190.1,190.8,191.5,192.2,192.9,193.6,194.3,195,195.6,196.3,196.9,197.6,198.2,198.8,199.3,199.9] },
+    'R454B': { liquid: [-59.6,-48.5,-39.2,-31.7,-25.1,-19.2,-13.9,-9,-4.5,-0.2,3.7,7.5,11,14.4,17.6,20.7,23.6,26.4,29.1,31.7,34.3,36.7,39.1,41.4,43.6,45.8,47.9,50,52,54,55.9,57.8,59.6,61.4,63.1,64.9,66.6,68.2,69.8,71.4,73,74.5,76.1,77.5,79,80.5,81.9,83.3,84.7,86,87.4,88.7,90,91.3,92.5,93.8,95,96.2,97.4,98.6,99.8,101,102.1,103.3,104.4,105.5,106.6,107.7,108.7,109.8,110.9,111.9,112.9,114,115,116,116.9,117.9,118.9,119.9,120.8,121.8,122.7,123.6,124.6,125.5,126.4,127.3,128.2,129,129.9,130.8,131.6,132.5,133.3,134.2,135,135.8,136.7,137.5,138.3,139.1,139.9,140.7,141.5,142.2,143,143.8,144.5,145.3,146.1,146.8,147.6,148.3,149,149.7,150.5,151.2,151.9,152.6,153.2,153.9,154.6,155.3,156,156.7,157.4,158.1,158.7,159.4,160.1],
+      vapor: [-58,-46.6,-37.2,-29.7,-23.1,-17.2,-11.8,-6.9,-2.3,1.9,5.9,9.7,13.2,16.6,19.8,22.9,25.9,28.7,31.4,34,36.6,39,41.4,43.7,46,48.2,50.3,52.4,54.4,56.3,58.3,60.1,62,63.8,65.5,67.3,69,70.6,72.2,73.8,75.4,76.9,78.5,79.9,81.4,82.8,84.3,85.7,87,88.4,89.7,91.1,92.4,93.6,94.9,96.1,97.4,98.6,99.8,101,102.1,103.3,104.4,105.6,106.7,107.8,108.9,110,111,112.1,113.1,114.2,115.2,116.2,117.2,118.2,119.2,120.1,121.1,122,123,123.9,124.9,125.8,126.7,127.6,128.5,129.4,130.2,131.1,132,132.8,133.7,134.5,135.3,136.2,137,137.8,138.6,139.4,140.2,141,141.8,142.5,143.3,144,144.8,145.6,146.3,147.1,147.8,148.5,149.2,149.9,150.6,151.3,152,152.7,153.3,154,154.7,155.3,156,156.7,157.3,158,158.6,159.2,159.9,160.5,161.2] },
+    'R32': { liquid: [-61,-50.6,-41.6,-34.2,-27.8,-21.9,-16.7,-11.9,-7.4,-3.3,0.5,4.2,7.7,11,14.1,17.1,20,22.8,25.4,28,30.4,32.8,35.1,37.4,39.6,41.7,43.8,45.8,47.8,49.7,51.6,53.4,55.2,56.9,58.7,60.3,62,63.6,65.2,66.7,68.3,69.8,71.2,72.7,74.1,75.5,76.9,78.3,79.6,80.9,82.2,83.5,84.8,86,87.3,88.5,89.7,90.9,92,93.2,94.3,95.5,96.6,97.7,98.8,99.8,100.9,102,103,104.1,105.1,106.1,107.1,108.1,109.1,110,111,111.9,112.9,113.8,114.7,115.7,116.6,117.5,118.4,119.2,120.1,121,121.8,122.7,123.5,124.4,125.2,126,126.9,127.7,128.5,129.3,130.1,130.9,131.7,132.4,133.2,134,134.7,135.5,136.2,137,137.7,138.4,139.2,139.9,140.6,141.3,142,142.7,143.4,144.1,144.8,145.5,146.2,146.9,147.5,148.2,148.9,149.5,150.2,150.8,151.4,152,152.7] } };
+  T.R22.vapor = T.R22.liquid; T.R32.vapor = T.R32.liquid;
+  const norm = r => { const s = String(r || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (/PURONADV|XL41|454B/.test(s)) return 'R454B'; if (/PURON|410A/.test(s)) return 'R410A'; if (/^R?22$/.test(s) || /R22\b/.test(s)) return 'R22'; if (/^R?32$/.test(s)) return 'R32'; return ''; };
+  function sat(ref, psig, side) { const t = T[norm(ref)]; const p = Number(psig); if (!t || !isFinite(p) || p < 0 || p > 650) return null; const a = t[side === 'vapor' ? 'vapor' : 'liquid'];
+    const i = Math.min(Math.floor(p / 5), a.length - 2), f = (p - i * 5) / 5; return Math.round((a[i] + (a[i + 1] - a[i]) * f) * 10) / 10; }
+  return { sat, known: r => !!T[norm(r)], norm };
 });
 
 // ---- module file: modules/30-paused-calls.js
@@ -10177,7 +10342,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.97.1';
+  const PROOF_VERSION = '0.99.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -10340,7 +10505,8 @@ PROOF_MODULES.define('autofill-test', core => {
     'scan.goesto': ['Goes to:', '0.95.1 Scan: the box choice of a line'], 'scan.otherbox': ['Other box\u2026', '0.95.1 Scan: every Entry box'], 'scan.skip': ['Skip', '0.95.1 Scan: leave the line out'],
     'scan.dup': ['two values: pick one', '0.95.1 Scan: two lines for the same box'], 'scan.check': ['check', '0.95.1 Scan: a line temperature that does not fit its saturation'],
     'scan.chkline': ['Fieldpiece {fp}, calc {calc}', '0.95.1 Scan: a SH / SC read from the screen against the app\u2019s own'], 'scan.chkdiff': ['more than 1 \u00b0F apart', '0.95.1 Scan: the check differs'],
-    'scan.ampsline': ['Amps (running)', '0.95.1 Scan: the amps of a capacitor screen with no volts = a running draw'], 'scan.kepthist': ['The photos are kept in History.', '0.95.1 Scan: after Fill'],
+    'scan.ampsline': ['Amps (running)', '0.95.1 Scan: the amps of a capacitor screen with no volts = a running draw'], 'scan.chktick': ['Tick to put this reading in {box} as measured.', '0.98.0 Scan: a Fieldpiece SH / SC line (no. 326 B)'], 'scan.chkon': ['Goes into {box} as measured (the calculation is not used).', '0.98.0 Scan: a ticked SH / SC line'],
+    'scan.kepthist': ['The photos are kept in History.', '0.95.1 Scan: after Fill'],
     'scan.notlist': ['Not allowed in this box: pick one', '0.95.1 Scan: a value the sheet\u2019s list for that box would refuse (no. 320 #9)'],
     'scan.replaces': ['Replaces {old} \u2192 {v}', '0.95.1 Scan: the line changes a value the box already holds (no. 320 #10)'],
     'scan.fillrep': ['Fill {n} ({r} replace)', '0.95.1 Scan: the button when some lines replace a value (no. 320 #10)'],
@@ -10769,8 +10935,9 @@ PROOF_MODULES.define('autofill-test', core => {
   let SETTINGS = {};
   const SETTING_VALUES = { 'start from saved copy': ['yes', 'no'], /* 0.95.0 (no. 316 S2) */ 'maps app': ['google', 'apple'], /* 0.84.0 (no. 268) */ 'scan tag': ['off', 'on'], 'save scanned photos': ['yes', 'no'], 'sc tolerance': '*', 'sh tolerance': '*', 'sc report line': '*', 'sh report line': '*', /* 0.85.0 (no. 269) */ 'undo seconds': '*', 'ai model': ['gemini-2.5-flash', 'gemini-3.5-flash'], 'history default view': '*', 'source tag pattern': '*', 'gear text step': '*', 'gear width step': '*', 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
     'script url': '*', 'save chip': '*', 'tech name': '*', 'location at save': ['only when i used gps on the call', 'silent read at save if i did not use gps', 'off'], 'reveal chip': '*', 'template owner': '*', 'sign-in required for writes': ['yes', 'no'], 'message line': ['top', 'off'], 'message lines': ['1', '2', '3'], 'animations': ['follow phone', 'always', 'never'], 'animation speed': '*', 'logo': '*', 'accent color': '*', 'theme': ['phone', 'dark', 'light'], 'header height': '*', 'our company': '*', 'company words': '*',
+    'defaults start ticked': ['yes', 'no'], 'report empty readings': ['pending', 'hide'],   /* 0.98.0 (no. 326 A) */
     'section gear': ['on', 'off'], 'placeholder lightness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'placeholder boldness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'system label': '*', 'compare equipment columns': '*', 'area temp compare tolerance': '*', 'report bullet': '*', 'report section style': ['upper', 'as typed'], 'report empty text': '*', 'capacitor in range word': '*', 'capacitor default method': ['live', 'under load', 'bench', 'bench test'], 'capacitor default tolerance': '*', 'capacitor tolerances': '*', 'capacitor report details': ['yes', 'no'], 'filter default size': '*', 'filter widths': '*', 'filter thicknesses': '*', 'outdoor types': '*', 'indoor 1 types': '*', 'indoor 2 types': '*',   /* 0.56.0 (no. 202 H3, H5, H9, H10) */ 'find card main': '*', 'find card lines': '*', 'history card lines': '*' };   // 0.51.0 (no. 195 stage 3, PARTS G, I, K)   // 0.47.0 (no. 192, CARRY 45 (2)): Reveal chip   // 0.38.0 (C7e): Location at save   // '*' = free text, kept as typed (C7b, 0.25.0)   // Debug boxes: 0.22.4; Report format: 0.24.0 (C7a)
-  const SETTING_START = { 'start from saved copy': 'yes', 'scan tag': 'off', 'save scanned photos': 'yes', 'sc tolerance': '3', 'sh tolerance': '5', 'sc report line': '', 'sh report line': '', /* 0.85.0 (no. 269) */ 'maps app': 'google', /* 0.84.0 (no. 268): Google Maps (Apple = Apple Maps on an iPhone / Mac) */ 'photo labels': 'Data tag, Before, After, Problem, Other', /* 0.82.0 */ 'undo seconds': '30', 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '', 'message line': 'top', 'message lines': '2', 'animations': 'follow phone', 'animation speed': '1', 'logo': '', 'accent color': '', 'theme': 'phone', 'header height': '100', 'our company': "Platt's AC", 'company words': '' };
+  const SETTING_START = { 'defaults start ticked': 'yes', 'report empty readings': 'pending', /* 0.98.0 (no. 326 A) */ 'start from saved copy': 'yes', 'scan tag': 'off', 'save scanned photos': 'yes', 'sc tolerance': '3', 'sh tolerance': '5', 'sc report line': '', 'sh report line': '', /* 0.85.0 (no. 269) */ 'maps app': 'google', /* 0.84.0 (no. 268): Google Maps (Apple = Apple Maps on an iPhone / Mac) */ 'photo labels': 'Data tag, Before, After, Problem, Other', /* 0.82.0 */ 'undo seconds': '30', 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '', 'message line': 'top', 'message lines': '2', 'animations': 'follow phone', 'animation speed': '1', 'logo': '', 'accent color': '', 'theme': 'phone', 'header height': '100', 'our company': "Platt's AC", 'company words': '' };
   // 0.56.0 (no. 202 H9, H10, H5): checks for the free-text settings (a bad value = a footer note + the built-in value)
   const numList = t => String(t).split(',').map(x => x.trim()).filter(Boolean);
   const SETTING_CHECK = {
@@ -11243,7 +11410,9 @@ PROOF_MODULES.define('autofill-test', core => {
   const choicesOf = F => choicesRaw(F).map(x => x.t);
   function commentFields() { const seen = {}, out = []; eachCell(engineState, p => { const F = p.proofField; if (F && !seen[F.id] && commentOf(F)) { seen[F.id] = 1; out.push(F); } }); return out; }
   const untickedDefault = k => !okOf(k) && call.__def && call.__def[k] != null && call[k] === call.__def[k];   // 0.97.0 (no. 324 a): a pinned default not ticked (today's auto date is NOT one)
-  const untouchedDefault = k => (call.__auto && call.__auto[k] != null && call[k] === call.__auto[k]) || (!okOf(k) && call.__def && call.__def[k] != null && call[k] === call.__def[k]);   // 0.26.0 (C1): today's date filled by the page is not 'typed'
+  const untouchedDefault = k => (call.__auto && call.__auto[k] != null && call[k] === call.__auto[k]) || (!okOf(k) && call.__def && call.__def[k] != null && call[k] === call.__def[k])
+    || !!(call.__dok && call.__dok[k] && call.__def && call.__def[k] != null && call[k] === call.__def[k]);   // 0.98.0 (no. 326 A): a default the PAGE ticked (Settings 'Defaults start ticked') is still untouched
+  const startTicked = () => String(setOf('defaults start ticked') || 'yes').trim().toLowerCase() !== 'no';   // 0.98.0 (no. 326 A, Danny 20:39): pinned defaults come in TICKED; a tap unticks = gone from the report   // 0.26.0 (C1): today's date filled by the page is not 'typed'
   function stampDate() {   // 0.26.0 (C1): every call starts with today's date in each Fields Kind date box, unless a date is already there
     const d = new Date(), t = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); let any = false;
     (FCTL || []).forEach(F => { if (F.kind !== 'date' || String(call[F.id] == null ? '' : call[F.id]).trim()) return; call[F.id] = t; call.__auto = call.__auto || {}; call.__auto[F.id] = t; any = true; });
@@ -11251,19 +11420,21 @@ PROOF_MODULES.define('autofill-test', core => {
   }
   function applyDefaults() {   // pre-fill each comment Field with this template's default (not ticked); a value the tech touched stays
     let any = false;
-    commentFields().forEach(F => { const cur = String(call[F.id] || '').trim(); if (cur && !untouchedDefault(F.id)) return;
+    commentFields().forEach(F => { if (call.__off && call.__off[F.id]) return;   /* 0.98.0: a default the tech unticked stays unticked */ const cur = String(call[F.id] || '').trim(); if (cur && !untouchedDefault(F.id)) return;
       if (!cur && call.__cm && Array.isArray(call.__cm[F.id]) && !(call.__def && call.__def[F.id] != null)) return;   // cleared by the tech on purpose
       const d = defaultsFor(F), v = cmText(d); call.__def = call.__def || {}; call.__cm = call.__cm || {};
-      if (v) { call[F.id] = v; call.__def[F.id] = v; call.__cm[F.id] = d; } else { delete call[F.id]; delete call.__def[F.id]; delete call.__cm[F.id]; } any = true; });
+      if (v) { call[F.id] = v; call.__def[F.id] = v; call.__cm[F.id] = d; if (startTicked()) { call.__ok = call.__ok || {}; call.__dok = call.__dok || {}; call.__ok[F.id] = true; call.__dok[F.id] = true; } else if (call.__dok && call.__dok[F.id]) { delete call.__dok[F.id]; if (call.__ok) delete call.__ok[F.id]; } }   /* 0.98.0: ticked by the page; Settings read late = 'no' takes the page's tick back (never the tech's) */
+      else { delete call[F.id]; delete call.__def[F.id]; delete call.__cm[F.id]; if (call.__dok && call.__dok[F.id]) { delete call.__dok[F.id]; if (call.__ok) delete call.__ok[F.id]; } } any = true; });
     if (any) { lsSet(K.call, call); try { paintCm(); } catch (e) {} }
   }
+  let fitQ = 0;
   function paintCm() {   // the main app's look: the comment value is its own oval; ticked = green with a check; a default not ticked = 'Default'
     commentFields().forEach(F => document.querySelectorAll('.proof-box').forEach(b => { if (b.dataset.key !== F.id) return;
       if (b.value !== String(call[F.id] || '')) b.value = String(call[F.id] || '');
       const face = b.closest('.proof-face') || b.parentElement; if (!face) return; face.classList.add('proof-cm'); face.classList.toggle('is-approved', okOf(F.id) && !!String(call[F.id] || '').trim());
       if (!face.querySelector('.proof-cm-edit')) { const e = document.createElement('button'); e.type = 'button'; e.className = 'proof-cm-edit'; e.setAttribute('aria-label', 'Choose comments'); e.innerHTML = ICON.caret; face.appendChild(e); }
       const show = !!String(call[F.id] || '').trim() && untouchedDefault(F.id); let m = face.querySelector('.proof-calc-mark');   /* 0.22.1 (fix 8): only an untouched default */
-      face.classList.toggle('has-mark', show); setTimeout(fitBoxLines, 0); if (show && !m) { m = document.createElement('span'); m.className = 'proof-calc-mark'; face.appendChild(m); } if (m) { if (show) m.textContent = 'Default'; else m.remove(); } }));
+      face.classList.toggle('has-mark', show); if (!fitQ) { fitQ = 1; setTimeout(() => { fitQ = 0; fitBoxLinesAll(); }, 0); }   /* 0.98.0: one fit for all boxes, with the growths redone */ if (show && !m) { m = document.createElement('span'); m.className = 'proof-calc-mark'; face.appendChild(m); } if (m) { if (show) m.textContent = 'Default'; else m.remove(); } }));
   }
   // the pick list: comments on / off, my own comment (Save to my list), Make default (this template, this phone), Clear, Cancel, Done = ticked
   function closePick() { const o = document.getElementById('proof-pick'); if (o) o.remove(); }
@@ -11284,7 +11455,7 @@ PROOF_MODULES.define('autofill-test', core => {
         relist(); el.querySelector('.pp-new').value = ''; say('Saved to my list: ' + t, 'done'); return; }
       if (a === 'def') { const o = phoneDefs(), k = tplKey(); o[k] = o[k] || {}; o[k][F.id] = picked(); lsSet(K.defs, o); say('Default for ' + F.name + ' (template ' + (k || 'none') + ') saved on this phone', 'done'); try { applyDefaults(); } catch (x) {} return; }
       if (a === 'done') { const sel = picked(), v = cmText(sel);
-        call.__cm = call.__cm || {}; call.__ok = call.__ok || {}; call.__cm[F.id] = sel; if (call.__def) delete call.__def[F.id]; if (v) { call[F.id] = v; call.__ok[F.id] = true; } else { delete call[F.id]; delete call.__ok[F.id]; }
+        call.__cm = call.__cm || {}; call.__ok = call.__ok || {}; call.__cm[F.id] = sel; if (call.__def) delete call.__def[F.id]; if (call.__dok) delete call.__dok[F.id]; if (call.__off) delete call.__off[F.id];   /* 0.98.0: picked = the tech's own */ if (v) { call[F.id] = v; call.__ok[F.id] = true; } else { delete call[F.id]; delete call.__ok[F.id]; }
         lsSet(K.call, call); try { paintCm(); applyVis(); paintFolds(); } catch (x) {} }
       closePick(); });
     document.body.appendChild(el);
@@ -11295,7 +11466,8 @@ PROOF_MODULES.define('autofill-test', core => {
     const p = cellOfPart(b.closest('.grid-split-partition')); if (!p || !p.proofField || !commentOf(p.proofField) || isDraft(p.proofKey)) return;
     e.preventDefault(); e.stopPropagation(); b.blur(); const id = p.proofField.id;
     if (ed || !String(call[id] || '').trim()) { openPick(p.proofField); return; }
-    call.__ok = call.__ok || {}; if (call.__ok[id]) delete call.__ok[id]; else call.__ok[id] = true; lsSet(K.call, call); paintCm(); try { paintReport(); } catch (x) {} }, true);
+    call.__ok = call.__ok || {}; call.__off = call.__off || {}; if (call.__dok) delete call.__dok[id];   /* 0.98.0: a tap = the tech's choice (untick = gone from the report, kept unticked) */
+    if (call.__ok[id]) { delete call.__ok[id]; call.__off[id] = true; } else { call.__ok[id] = true; delete call.__off[id]; } lsSet(K.call, call); paintCm(); try { paintReport(); } catch (x) {} }, true);
   document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-pick'); if (o && !o.contains(e.target) && pOut('pick list')) { e.preventDefault(); e.stopPropagation(); closePick(); } }, true);
   // ---------- Round C4a: cap-editor and filter-picker (the main app 01.12.00 tools/capacitor.js and tools/filter-size.js) ----------
   // Chosen ONLY by the Items 'Input style' of the value box (capacitor, filter): the box is read-only and a tap opens the editor.
@@ -11583,6 +11755,8 @@ PROOF_MODULES.define('autofill-test', core => {
         if (!isIncluded(F.id) || F.inReport === 'no') return; const v = String(call[F.id] == null ? '' : call[F.id]).trim();
         if (!v && callView.view !== 'all' && !fieldShown(F.id)) return;   // 0.67.0 (Task no. 225 R2): a Field the template hides is never an empty Pending line   // C7a: Fields 'In report' no = never in the report
         if (F.id === 'f:scFinding' && foldsFinding()) return;   // 0.85.0: folded onto the SC line
+        if (commentOf(F) && v && !okOf(F.id) && startTicked() && ((call.__off || {})[F.id] || untickedDefault(F.id))) return;   /* only a DEFAULT the tech unticked; an unticked suggestion (SC Finding) stays Pending */   // 0.98.0 (no. 326 A): a comment the tech UNTICKED leaves the report (no label, no PENDING); an empty pinned one stays a reminder
+        if (!v && String(setOf('report empty readings') || '').trim().toLowerCase() === 'hide') return;   // 0.98.0: Settings 'Report empty readings' = hide (no empty reminder lines)
         out.push({ id: F.id, F, label: p.proofLabel || F.name, v, pending: !v || (!!commentOf(F) && !okOf(F.id)), at: n }); }))); });
     const ord = callView.order || [], rank = x => { const i = ord.indexOf(x.id); return i >= 0 ? i : 10000 + x.at; };
     const sorted = out.sort((a, b) => rank(a) - rank(b)); return M('pmi-notes').items ? M('pmi-notes').items(sorted) : sorted;   // hook: pmi-notes (the notes, last)
@@ -12626,7 +12800,7 @@ PROOF_MODULES.define('autofill-test', core => {
         const F2 = t && scanFieldOf(t.id); if (F2 && F2.equip && /model|serial/i.test(F2.name || '')) { lastSlot = F2.equip; firstSlot = firstSlot || F2.equip; } }
       if (t && t.k === 'cap') { cap[t.w] = val; return; }
       if (scanIsAmps(lab, val, t)) { const a = scanAmpsRoute(lab, val, t); if (a) { t = a.t; if (a.bysize) ex.bysize = true; } }   // 0.95.1 (#3)
-      if (t && t.k === 'chk') { rows.push(Object.assign({ read: read.id, lab, val: scanNum(val) || val, t: null, chk: t }, ex)); return; }   // 0.95.1 (#5a): SH / SC from the screen = a check
+      if (t && t.k === 'chk') { rows.push(Object.assign({ read: read.id, lab, val: scanNum(val) || val, t: { k: 'f', id: t.id }, chk: t }, ex)); return; }   // 0.98.0 (no. 326 B, Danny at ELC: the SC line could not be ticked): a check line can be ticked = the screen's value goes into the SH / SC box as measured   // 0.95.1 (#5a): SH / SC from the screen = a check
       if (t && t.k === 'gen') { rows.push(Object.assign({ read: read.id, lab, val, gen: t.g, slotAt: slot || lastSlot, t: null }, ex)); return; }
       rows.push(Object.assign({ read: read.id, lab, val, t: t ? Object.assign({}, t) : null }, ex)); });
     rows.forEach(r => { if (!r.gen) return; const is = (SCAN_GEN.find(x => x[1] === r.gen) || [])[2], want = r.slotAt || firstSlot || '';   // F: each generic line to ITS unit (two units on one photo keep both)
@@ -12648,7 +12822,7 @@ PROOF_MODULES.define('autofill-test', core => {
       if (r.t.k === 'ct') { if (callView.callType && scanNorm(callView.callType) === scanNorm(r.t.type)) { r.on = false; r.why = 'same'; } if (r.covered) { r.on = false; r.why = 'covered'; } return; }
       // a value from the FILE (pre-filled, not typed or brought in) stays ticked: the new one is shown against it ('file: ...') and the
       // different-from-file card still asks on save; a typed / brought-in value starts unticked ('was ...')
-      if (r.t.k === 'f') { const F = scanFieldOf(r.t.id); const num = F && F.unit ? scanNum(r.val) : null; if (num != null) r.val = num; r.val = scanListVal(F, r.val); const cur = String(call[r.t.id] == null ? '' : call[r.t.id]).trim(), fv = String(((f && f.values) || {})[r.t.id] == null ? '' : f.values[r.t.id]).trim(); r.cur = cur;
+      if (r.t.k === 'f') { const F = scanFieldOf(r.t.id); const num = F && F.unit ? scanNum(r.val) : null; if (num != null) r.val = num; { const nv = MC('mfg-date', 'scanVal', F, r.val); if (nv) r.val = nv; }   /* hook: mfg-date (0.98.1: 'Mon YYYY') */ r.val = scanListVal(F, r.val); const cur = String(call[r.t.id] == null ? '' : call[r.t.id]).trim(), fv = String(((f && f.values) || {})[r.t.id] == null ? '' : f.values[r.t.id]).trim(); r.cur = cur;
         scanListFix(r, F && F.name, [cur, fv]); if (r.notlist) return;   /* 0.95.1 (#8 / #9) */
         if (cur && cmpTrim(cur) === cmpTrim(r.val)) { r.on = false; r.why = 'same'; } else if (cur && TARGET_FOR[r.t.id]) { r.on = false; r.why = 'was'; }   /* 0.83.1 (no. 267): a Target SC / SH in the box is never replaced by a scan (tick it to replace) */ else if (cur && cmpTrim(cur) === cmpTrim(fv) && !srcOf(r.t.id)) { r.why = 'file'; } else if (cur) { r.on = false; r.why = 'was'; } }
       else if (r.t.k === 'r') { const n = scanNum(r.val); if (n != null && !/filter/i.test(r.t.c)) r.val = n; const cols = (((f && f.spec) || {})[r.t.Fid] || {}).cols || {}, cur = cols[r.t.c] == null ? '' : String(cols[r.t.c]).trim(), brought = !!(call.__from || {})[scanCur() + ':' + r.t.Fid + '#' + r.t.c]; r.cur = cur; scanListFix(r, r.t.c, [cur]); if (r.notlist) return;   /* 0.95.1 (#8 / #9) */
@@ -12726,7 +12900,7 @@ PROOF_MODULES.define('autofill-test', core => {
         (R.length && !other ? '<div class="ps-list">' + R.map((r, i) => '<div class="ps-row' + (r.on ? ' on' : '') + (r.t ? '' : ' nobox') + (r.unsure ? ' unsure' : '') + '" data-i="' + i + '"><button type="button" class="ps-tick" role="checkbox" aria-checked="' + r.on + '" data-tick="' + i + '"' + (r.t && !r.notlist ? '' : ' disabled') + '>' + (r.on ? '✓' : '') + '</button>' +
           '<div class="ps-mid"><div class="ps-lab">' + esc(r.lab) + (r.volts ? ' <span class="ps-volts">' + esc(T('scan.volts', { v: r.volts })) + '</span>' : '') + (r.unsure ? ' <span class="ps-unsure">' + esc(T('scan.unsure')) + '</span>' : '') + (r.bysize ? ' <span class="ps-unsure">' + esc(T('scan.bysize')) + '</span>' : '') + (r.dup ? ' <span class="ps-unsure">' + esc(T('scan.dup')) + '</span>' : '') + (r.check ? ' <span class="ps-unsure">' + esc(T('scan.check')) + '</span>' : '') + (r.notlist ? ' <span class="ps-notlist">' + esc(T('scan.notlist')) + '</span>' : '') + '</div>' + (r.cap ? '<div class="ps-val">' + esc(scanCapText(r.cap)) + '</div><div class="ps-sides">' + ['HERM', 'FAN', 'IDF'].map(sd => '<button type="button" data-side="' + i + ':' + sd + '"' + (r.cap.side === sd ? ' class="on"' : '') + '>' + sd + '</button>').join('') + '</div>'
             : '<input class="ps-val" data-val="' + i + '" value="' + esc(r.val) + '" aria-label="' + esc(r.lab) + '">') +
-          (r.chk ? '<div class="ps-to ps-chk">' + esc(T('scan.chkline', { fp: r.val, calc: r.chkCalc == null ? '\u2013' : r.chkCalc })) + (r.chkDiff ? ' <span class="ps-was ps-warn">(' + esc(T('scan.chkdiff')) + ')</span>' : '') + '</div>' :
+          (r.chk ? '<div class="ps-to ps-chk">' + esc(T('scan.chkline', { fp: r.val, calc: r.chkCalc == null ? '\u2013' : r.chkCalc })) + (r.chkDiff ? ' <span class="ps-was ps-warn">(' + esc(T('scan.chkdiff')) + ')</span>' : '') + '<div class="ps-was">' + esc(T(r.on ? 'scan.chkon' : 'scan.chktick', { box: scanTarget(r) })) + '</div></div>' :
           '<button type="button" class="ps-to" data-goto="' + i + '">→ ' + esc(scanTarget(r)) + '</button>') + (r.notlist ? '<div class="ps-sides ps-lchips">' + r.notlist.map(x => '<button type="button" data-lv="' + i + ':' + esc(x) + '">' + esc(x) + '</button>').join('') + '</div>' : '') +   /* 0.95.1 (#9): the list's values */
           (scanRepl(r) && !r.notlist ? '<div class="ps-repl' + (r.on ? ' on' : '') + '">' + esc(T('scan.replaces', { old: r.cur, v: r.val })) + '</div>' : '') +   /* 0.95.1 (#10) */
           '<div class="ps-to-x">' + (r.why === 'covered' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.covered')) + ')</span>' : r.why === 'own' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.own')) + ')</span>' : '') + (scanRepl(r) && (r.why === 'was' || r.why === 'file') ? '' : r.why === 'was' ? ' <span class="ps-was">(' + esc(T('scan.was', { v: r.cur })) + ')</span>' : r.why === 'file' ? ' <span class="ps-was">(' + esc(T('scan.file', { v: r.cur })) + ')</span>' : r.why === 'same' ? ' <span class="ps-was">(' + esc(T('scan.same')) + ')</span>' : r.why === 'guess' ? ' <span class="ps-was">(' + esc(T('scan.guess')) + ')</span>' : r.why === 'noplace' ? ' <span class="ps-was">(' + esc(T('use.noplace')) + ')</span>' : r.why === 'wrongunit' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.wrongunit', { u: T('scan.unit.' + (r.wrongunit === 'outdoor' ? 'outdoor' : 'indoor')) })) + ')</span>' : '') + '</div>' +
@@ -13742,6 +13916,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // above the keyboard). Only a box that is partly or fully hidden is brought just into view (6 px gap), the shortest way.
   const VIEW_GAP = 6;
   function keepInView(box) {
+    if (box.readOnly) return;   // 0.98.0 (no. 326 C): a read-only box (a comment, a wheel) opens no keyboard: the page never scrolls for it
     const go = () => {
       if (document.activeElement !== box) return;
       const face = box.closest('.proof-face') || box;
@@ -14415,7 +14590,7 @@ PROOF_MODULES.define('autofill-test', core => {
       ['Serial', 'Mfg date', 'Model'].forEach(c => { if (r._t && /^(date|time|number)$/.test(r._t[c] || '')) why.push(c + ' "' + g(c) + '" looks like a date, time or number. ' + PT_HINT(c)); });
       if (why.length) { notes.push('Equipment row ' + n + ' refused: ' + why.join('; ') + '.'); return; }
       TEXT_WARN.equip.forEach(c => { if (r._t && /^(date|time|number)$/.test(r._t[c] || '')) notes.push('Equipment row ' + n + ': ' + c + ' "' + g(c) + '" looks like a date, time or number (a leading 0 may be lost). ' + PT_HINT(c)); });   // 0.26.0 (R8)
-      pids[id] = n; const o = { id, place: g('Place Id'), system: g('System Id') || 'A', label: g('System label'), slot: EQUIP_OF[g('Slot').toLowerCase()] || '', status: st, cols: {} }; EQUIP_COLS.forEach(c => { const v = g(c); o.cols[c] = /^\s*-?\d+\.\s*$/.test(String(v)) ? String(v).trim().slice(0, -1) : v; });   /* 0.95.1 (03B 7): '13.' = 13 */
+      pids[id] = n; const o = { id, place: g('Place Id'), system: g('System Id') || 'A', label: g('System label'), slot: EQUIP_OF[g('Slot').toLowerCase()] || '', status: st, cols: {} }; EQUIP_COLS.forEach(c => { const v = g(c); o.cols[c] = /^\s*-?\d+\.\s*$/.test(String(v)) ? String(v).trim().slice(0, -1) : v; if (c === 'Mfg date' && String(o.cols[c]).trim()) { const n = MC('mfg-date', 'norm', o.cols[c]); if (n) o.cols[c] = n; } });   /* hook: mfg-date (0.98.1: a Google date number = 'Apr 2019') */   /* 0.95.1 (03B 7): '13.' = 13 */
       pieces.push(o); });
     const rl = []; (rules || []).forEach((r, i) => { const n = i + 2, g = c => g2(r, c); if (!Object.keys(r).some(c => c.charAt(0) !== '_' && g(c))) return;   // read only (the floor grid is C7e)
       const fe = formulaErrors(r); if (fe.length) { notes.push('Place rules row ' + n + ' refused: ' + fe.join(', ') + '.'); return; }   // 0.26.0 (R8): checked like the other tabs
@@ -14934,8 +15109,8 @@ PROOF_MODULES.define('autofill-test', core => {
     engineState = b.state; reselect(keepSel);
     newView = b.state.proofNewView || ''; ctView = b.state.proofCtView || ''; condoView = b.state.proofCondoView || ''; siteView = b.state.proofSiteView || ''; histView = b.state.proofHistView || '';   // 0.13.1 (R8); C1b
     CALL_TYPES = Array.isArray(L.rows._ctypes) ? L.rows._ctypes : null;   // C1b: from the copy that won
+    SETTINGS = lookSettings(L.rows._settings || {});   // 0.22.3; 0.73.0: + the signed-in person's own Access columns; 0.99.0: before the defaults (Settings 'Defaults start ticked')
     COMMENTS = L.rows._comments || null; try { applyDefaults(); } catch (e) {}   // C3b
-    SETTINGS = lookSettings(L.rows._settings || {});   // 0.22.3; 0.73.0: + the signed-in person's own Access columns
     try { lookTop(b.state); } catch (e) {}   // 0.73.0: Theme dark / light, Header height
     try { paintLine(); } catch (e) {}   // 0.70.0: the message line follows Settings 'Message line' / 'Message lines'
     setTimeout(() => { try { roleRefresh(); } catch (e) {} }, 0);   // 0.72.0: the Role and the look, quietly (signed in only)
@@ -15505,6 +15680,10 @@ PROOF_MODULES.define('autofill-test', core => {
         while (b.scrollWidth > b.clientWidth + 0.5 && fs > 10 && k++ < 16) { fs -= 0.5; b.style.fontSize = fs + 'px'; } }); });
   }
   document.addEventListener('focusout', e => { if (e.target && e.target.closest && e.target.closest('.grid-stack-row') && e.target.closest('.grid-stack-row').querySelector('.proof-namebox')) setTimeout(() => { try { fitContacts(); } catch (x) {} }, 0); }, true);
+  // 0.98.0 (no. 326 C, Danny's 12:27 recording): a fit on its own (after a tick: paintCm) put the bands back to their sizes from BEFORE the
+  // one-tap buttons and the previous-visit ribbons grew them, so for one frame the Section above shrank (the list snapped up, then down).
+  // On its own, the fit now redoes those growths in the same go, so nothing moves.
+  function fitBoxLinesAll() { fitBoxLines(); try { growActs(); } catch (e) {} try { if (M('previous-visits').paint) M('previous-visits').paint(); } catch (e) {} }
   function fitBoxLines() {
     // undo the last fit first (each fit starts from the engine's own sizes, so running it again never adds up)
     document.querySelectorAll('#viewport-canvas-frame [data-fit0]').forEach(el => { const v = el.dataset.fit0; if (el.classList.contains('grid-stack-row')) el.style.flex = v; else el.style.height = v; delete el.dataset.fit0; });
@@ -15905,6 +16084,7 @@ PROOF_MODULES.define('autofill-test', core => {
     return Object.keys(call).some(k => { if (k.indexOf('__') === 0 || !sysShared(k) || k === 'f:date' || k === 'f:callType') return false; const v = String(call[k] == null ? '' : call[k]).trim();
       return !!v && !(fv[k] != null && String(fv[k]).trim() === v) && !untouchedDefault(k); }); };
   function rowBodies(why) {   // one Visits row per system with entries (0.33.1: the first one only when it has entries, or as the call's only row)
+    try { MC('mfg-date', 'tidyNow'); } catch (e) {}   // hook: mfg-date (0.98.1: a typed Mfg date is 'Mon YYYY' before it is sent)
     const s = call.__sys; if (!s || (s.order.length < 2 && !Object.keys(s.store).length)) { const b = visitBody(); if (s) b.visitId = rowVid(s.cur); return [b]; }
     const orig = s.cur, out = [], ids = s.order.filter(id => id === s.first || id === orig ? true : !!s.store[id]);
     // 0.33.1 (R5): the first system gets a row only when it has entries, or when no system has any (a house / call only call still saves)
@@ -16017,7 +16197,8 @@ PROOF_MODULES.define('autofill-test', core => {
       realValue: id => !!callVal(id) && !untouchedDefault(id),
       ownValue: id => { const v = callVal(id); if (!v || untouchedDefault(id)) return false; const fv = fileValOf(id); return !(fv != null && String(fv).trim() === v); },
       rowOfField: id => (engineState.rows || []).findIndex(r => (r.containers || []).some(c => (c.stacks || []).some(st => (st.splits || []).some(p => p.slot === 'box' && p.proofField && p.proofField.id === id && !isDraft(p.proofKey))))),
-      setVal: (id, v) => { if (v === '' || v == null) delete call[id]; else call[id] = v; lsSet(K.call, call); }, applyVis: () => applyVis(), bullet: () => BUL(),
+      setVal: (id, v) => { if (v === '' || v == null) delete call[id]; else call[id] = v; lsSet(K.call, call); },
+      setValChecked: (id, v) => { if (v === '' || v == null) delete call[id]; else call[id] = v; lsSet(K.call, call); try { refreshDiff(id); paintDiffs(); } catch (e) {} },   /* 0.98.1: + the file check of that box (mfg-date) */ applyVis: () => applyVis(), bullet: () => BUL(),
       closeBoxes: () => closeAllBoxes(),
       // follow-ups (0.91.0, split stage 2, no. 292): the call / view on screen, the reopen steps exactly as before, the file-check cards
       liveCall: () => call, liveView: () => callView,
