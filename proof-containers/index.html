@@ -4284,7 +4284,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.02.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.03.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4294,7 +4294,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.02.0', stamp: '2026-12-05 01:38:23', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.03.0', stamp: '2026-12-05 02:34:29', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -9758,7 +9758,7 @@ PROOF_MODULES.define('cap-split', core => {
     'cap.bench': ['Bench µF', '1.02.0 tester: the bench-test µF of this side (kept next to the under-load result)'], 'cap.replaced': ['replaced capacitor', '1.02.0 report: after a side the tech replaced'],
     'cap.repltoggle': ['Replaced capacitor', '1.02.0 tester: this side was replaced'], 'cap.nofan': ['No fan capacitor?', '1.02.0: a dual on file with only the Herm half measured'],
     'cap.noherm': ['No Herm capacitor?', '1.02.0: a dual on file with only the fan half measured'], 'cap.none': ['None on this unit', '1.02.0: the answer that removes that side'], 'cap.skip': ['Leave blank', '1.02.0: the answer that keeps the side empty'],
-    'cap.benchtag': ['B', '1.02.0 Entry: the bench result in a µF box'] });
+    'cap.benchtag': ['B', '1.02.0 Entry: the bench result in a µF box'], 'scan.capfull': ['that capacitor is already entered: kept', '1.03.0 Scan review: a capacitor screen for a side already filled (never overwritten)'] });
   const on = () => String(core.setOf('capacitor split boxes') || 'yes').trim().toLowerCase() !== 'no';
   const CID = () => String(core.setOf('capacitor field') || 'f:capTest').trim() || 'f:capTest';
   const V = () => core.cap.vals();
@@ -10467,7 +10467,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.02.0';
+  const PROOF_VERSION = '1.03.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -11699,6 +11699,11 @@ PROOF_MODULES.define('autofill-test', core => {
       put('Rated', capPos(c.rating) ? c.rating : '', true); put('Measured', r.measured !== null ? r.measured.toFixed(2) : '', true); put('Variation', r.percent !== null ? r.percent.toFixed(1) : '', true);
       if (b || c.replaced) { put('Bench Measured', b ? b.measured.toFixed(2) : '', true); put('Bench Variation', b && b.percent !== null ? b.percent.toFixed(1) : '', true); put('Replaced', c.replaced ? 'yes' : ''); } });
     return out; }
+  // 1.03.0 (no. 331 stage 4, K335): a scan / Fieldpiece screen fills only a BLANK side of its kind, never one already entered. With two of a
+  // kind (Fan 1 / Fan 2): the blank one whose rating matches the screen's rated µF, else the first blank one; none blank = not filled.
+  function capPickSide(d, kind, rated) { const of = d.list.filter(s => d.sides[s] && capKind(s) === kind); if (!of.length) return capId(kind, 1);
+    const blank = of.filter(s => !capMeas(d.sides[s])); if (!blank.length) return ''; const rn = Number(rated);
+    return (capPos(rated) && blank.find(s => capPos(d.sides[s].rating) && Math.abs(Number(d.sides[s].rating) - rn) < 1e-9)) || blank[0]; }
   function closeCap() { const o = document.getElementById('proof-cap'); if (o) o.remove(); }
   function openCap(F, at) { try { closeWheel(); } catch (e) {}   /* 1.01.0: at = { side, key } (an Entry box: that side, that wheel) */   /* 0.85.3 (Task no. 272 #5): one bottom box at a time, no touch guard left behind */
     closeCap(); closePick(); closeAsk(); closeFilter();
@@ -13006,6 +13011,8 @@ PROOF_MODULES.define('autofill-test', core => {
       if (!side) side = dual ? 'HERM' : rn && rn < 15 ? 'FAN' : 'HERM';
       rows.push({ read: read.id, lab: 'Capacitor test', cap: { rated: r0, var: cap.var || '', volts: cap.volts || '', amps: cap.amps || '', side, dual: dual ? [dual[1], dual[2]] : null }, guessed, t: CF ? { k: 'cap', id: CF.id, label: CF.name } : null }); }
     if (read.kind === 'wo') { const k = woFix(rows, read); rows.length = 0; k.forEach(x => rows.push(x)); }   // 0.74.0
+    const simD = {}; const capSim = r => { const id = r.t.id; if (!simD[id]) simD[id] = (call.__cap && call.__cap[id]) ? JSON.parse(JSON.stringify(call.__cap[id])) : capInit(id); const d = simD[id], c = r.cap;
+      const rated = c.dual ? (c.side === 'FAN' ? c.dual[1] : c.dual[0]) : (scanNum(c.rated) || ''), s = capPickSide(d, capKind(c.side), rated); if (!s) return ''; if (!d.sides[s]) { d.sides[s] = capNewSide(d.method); d.list = capSort(d.list.concat([s])); } d.sides[s].volts = d.sides[s].volts || 'x'; return s; };   // 1.03.0: which side each screen fills, in order
     rows.forEach(r => { r.on = !!r.t; r.why = ''; r.sys = scanCur();
       if (r.own) { r.on = false; r.why = 'own'; return; }
       if (!r.t) { r.why = 'nobox'; return; }
@@ -13017,7 +13024,7 @@ PROOF_MODULES.define('autofill-test', core => {
         if (cur && cmpTrim(cur) === cmpTrim(r.val)) { r.on = false; r.why = 'same'; } else if (cur && TARGET_FOR[r.t.id]) { r.on = false; r.why = 'was'; }   /* 0.83.1 (no. 267): a Target SC / SH in the box is never replaced by a scan (tick it to replace) */ else if (cur && cmpTrim(cur) === cmpTrim(fv) && !srcOf(r.t.id)) { r.why = 'file'; } else if (cur) { r.on = false; r.why = 'was'; } }
       else if (r.t.k === 'r') { const n = scanNum(r.val); if (n != null && !/filter/i.test(r.t.c)) r.val = n; const cols = (((f && f.spec) || {})[r.t.Fid] || {}).cols || {}, cur = cols[r.t.c] == null ? '' : String(cols[r.t.c]).trim(), brought = !!(call.__from || {})[scanCur() + ':' + r.t.Fid + '#' + r.t.c]; r.cur = cur; scanListFix(r, r.t.c, [cur]); if (r.notlist) return;   /* 0.95.1 (#8 / #9) */
         if (!f) { r.on = false; r.why = 'noplace'; } else if (cur && cmpTrim(cur) === cmpTrim(r.val)) { r.on = false; r.why = 'same'; } else if (cur && !brought) { r.why = 'file'; } else if (cur) { r.on = false; r.why = 'was'; } }
-      else if (r.t.k === 'cap') { const cur = String(call[r.t.id] == null ? '' : call[r.t.id]).trim(); r.cur = cur; if (cur) { r.on = false; r.why = 'was'; } else if (r.guessed) { r.on = false; r.why = 'guess'; } }
+      else if (r.t.k === 'cap') { const cur = String(call[r.t.id] == null ? '' : call[r.t.id]).trim(); r.cur = cur; const sd = capSim(r); if (!sd) { r.on = false; r.why = 'capfull'; } else if (r.guessed) { r.on = false; r.why = 'guess'; } }   /* 1.03.0 (K335): only a BLANK side is filled; a filled one is kept */
       if (r.covered) { r.on = false; r.why = 'covered'; } });   // 0.74.0: under the status pill: you check it
     rows.forEach(r => { if (r.pick) { r.on = false; r.why = 'pick'; } else if (r.wrongunit && !r.t) r.why = 'wrongunit'; if (r.unsure && r.on) r.on = false; if (r.bysize && r.on) r.on = false;
       if (r.chk) { r.on = false; r.why = 'chk'; } });   // 0.93.0 (no. 310 1b / 1c): unsure, a voltage column not marked, which unit = the tech ticks
@@ -13093,7 +13100,7 @@ PROOF_MODULES.define('autofill-test', core => {
           (r.chk ? '<div class="ps-to ps-chk">' + esc(T('scan.chkline', { fp: r.val, calc: r.chkCalc == null ? '\u2013' : r.chkCalc })) + (r.chkDiff ? ' <span class="ps-was ps-warn">(' + esc(T('scan.chkdiff')) + ')</span>' : '') + '<div class="ps-was">' + esc(T(r.on ? 'scan.chkon' : 'scan.chktick', { box: scanTarget(r) })) + '</div></div>' :
           '<button type="button" class="ps-to" data-goto="' + i + '">→ ' + esc(scanTarget(r)) + '</button>') + (r.notlist ? '<div class="ps-sides ps-lchips">' + r.notlist.map(x => '<button type="button" data-lv="' + i + ':' + esc(x) + '">' + esc(x) + '</button>').join('') + '</div>' : '') +   /* 0.95.1 (#9): the list's values */
           (scanRepl(r) && !r.notlist ? '<div class="ps-repl' + (r.on ? ' on' : '') + '">' + esc(T('scan.replaces', { old: r.cur, v: r.val })) + '</div>' : '') +   /* 0.95.1 (#10) */
-          '<div class="ps-to-x">' + (r.why === 'covered' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.covered')) + ')</span>' : r.why === 'own' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.own')) + ')</span>' : '') + (scanRepl(r) && (r.why === 'was' || r.why === 'file') ? '' : r.why === 'was' ? ' <span class="ps-was">(' + esc(T('scan.was', { v: r.cur })) + ')</span>' : r.why === 'file' ? ' <span class="ps-was">(' + esc(T('scan.file', { v: r.cur })) + ')</span>' : r.why === 'same' ? ' <span class="ps-was">(' + esc(T('scan.same')) + ')</span>' : r.why === 'guess' ? ' <span class="ps-was">(' + esc(T('scan.guess')) + ')</span>' : r.why === 'noplace' ? ' <span class="ps-was">(' + esc(T('use.noplace')) + ')</span>' : r.why === 'wrongunit' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.wrongunit', { u: T('scan.unit.' + (r.wrongunit === 'outdoor' ? 'outdoor' : 'indoor')) })) + ')</span>' : '') + '</div>' +
+          '<div class="ps-to-x">' + (r.why === 'covered' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.covered')) + ')</span>' : r.why === 'own' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.own')) + ')</span>' : r.why === 'capfull' ? ' <span class="ps-was">(' + esc(T('scan.capfull')) + ')</span>' : '') + (scanRepl(r) && (r.why === 'was' || r.why === 'file') ? '' : r.why === 'was' ? ' <span class="ps-was">(' + esc(T('scan.was', { v: r.cur })) + ')</span>' : r.why === 'file' ? ' <span class="ps-was">(' + esc(T('scan.file', { v: r.cur })) + ')</span>' : r.why === 'same' ? ' <span class="ps-was">(' + esc(T('scan.same')) + ')</span>' : r.why === 'guess' ? ' <span class="ps-was">(' + esc(T('scan.guess')) + ')</span>' : r.why === 'noplace' ? ' <span class="ps-was">(' + esc(T('use.noplace')) + ')</span>' : r.why === 'wrongunit' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.wrongunit', { u: T('scan.unit.' + (r.wrongunit === 'outdoor' ? 'outdoor' : 'indoor')) })) + ')</span>' : '') + '</div>' +
             (scanS.gotoOn === i && !r.cap && !r.chk ? scanGotoHtml(r, i) : '') +   /* 0.95.1 (#4): goes to ... */
             (r.pick || r.picked ? '<div class="ps-sides ps-units"><span class="ps-was">' + esc(T('scan.whichunit')) + '</span>' + ['outdoor', 'indoor1'].map(sl => '<button type="button" data-unit="' + i + ':' + sl + '"' + (r.picked === sl ? ' class="on"' : '') + '>' + esc(T('scan.unit.' + (sl === 'outdoor' ? 'outdoor' : 'indoor'))) + '</button>').join('') + '</div>' : '') + '</div></div>').join('') +
           (O.length ? '<div class="ps-oldhead">' + esc(T('scan.oldunit', { model: O[0].old || '?' })) + '</div>' + O.map(o => '<div class="ps-row ps-old' + (o.on ? ' on' : '') + '"><button type="button" class="ps-tick" role="checkbox" aria-checked="' + o.on + '" data-old="' + esc(o.key) + '">' + (o.on ? '✓' : '') + '</button>' +
@@ -13298,12 +13305,13 @@ PROOF_MODULES.define('autofill-test', core => {
       if (r.t.k === 'f') { const id = r.t.id, v = String(r.val).trim(); if (!v) return; if (!(id in snap.call)) snap.call[id] = call[id]; call[id] = v; setSrc(id, 'history'); call.__from[sk + ':' + id] = { text: tag, v, scan: rd.mode || 'photo' }; if (other) { const F = scanFieldOf(id); if (F && (F.saveTab === 'Places' || F.saveTab === 'Equipment')) call.__scanOther.ids[id] = 1; }   /* 0.77.0 (Task no. 245 S4): the equipment of another customer too */ try { refreshDiff(id); } catch (e) {} n++; return; }
       if (r.t.k === 'r') { const F = scanFieldOf(r.t.Fid); if (!f || !F) return; f.spec = f.spec || {}; const cols = Object.assign({}, ((f.spec[F.id] || {}).cols) || {}); cols[r.t.c] = String(r.val).trim(); const col = F.saveCols.find(k => cols[k]) || r.t.c;
         f.spec[F.id] = { cols, v: cols[col], word: /^target/i.test(col) ? 'target' : 'rated', unit: unitText(F.unit).trim() }; delete call.__from[sk + ':' + F.id]; call.__from[sk + ':' + F.id + '#' + r.t.c] = { text: tag, v: String(r.val).trim(), rate: r.t.c, scan: rd.mode || 'photo' }; n++; return; }
-      if (r.t.k === 'cap') { const id = r.t.id, c = r.cap, d = (call.__cap && call.__cap[id]) ? JSON.parse(JSON.stringify(call.__cap[id])) : capBlank(), side = c.side;
+      if (r.t.k === 'cap') { const id = r.t.id, c = r.cap, d = (call.__cap && call.__cap[id]) ? JSON.parse(JSON.stringify(call.__cap[id])) : capInit(id);   /* 1.03.0: the sides from file (Fan 1 / Fan 2) */
+        const rated0 = c.dual ? (capKind(c.side) === 'FAN' ? c.dual[1] : c.dual[0]) : (scanNum(c.rated) || ''), side = capPickSide(d, capKind(c.side), rated0); if (!side) return;   /* 1.03.0 (K335): never overwrite an entered side */
         if (d.list.indexOf(side) < 0) { d.list = capSort(d.list.concat([side])); d.sides[side] = capNewSide(d.method); }
         const sd = d.sides[side], rated = c.dual ? (side === 'FAN' ? c.dual[1] : c.dual[0]) : (scanNum(c.rated) || ''), vn = Number(scanNum(c.var)), vo = scanNum(c.volts), am = scanNum(c.amps);
         sd.rating = String(rated || sd.rating || '');
         if (vo && am) { sd.mode = 'live'; sd.volts = vo; sd.amps = am; sd.uf = ''; } else if (rated && isFinite(vn) && c.var !== '') { sd.mode = 'direct'; sd.uf = String(Math.round(Number(rated) * (1 + vn / 100) * 10) / 10); }
-        const txt = capReport(d); if (!txt) return; if (!(id in snap.call)) snap.call[id] = call[id]; call.__cap = call.__cap || {}; call.__cap[id] = d; call[id] = txt; includeOnUse(id); call.__from[sk + ':' + id] = { text: tag, v: txt, scan: rd.mode || 'photo' }; n++; } });
+        const txt = capReport(d); if (!txt) return; if (!(id in snap.call)) snap.call[id] = call[id]; { const V = capVals(), lv = String(setOf('line voltage field') || 'f:lineVoltage').trim(); [V.volts, V.amps, lv].forEach(x => { if (!(x in snap.call)) snap.call[x] = call[x]; }); } capPut(id, d, true);   /* 1.03.0: one write path (the Entry boxes, the old one-box Fields, Line Voltage) */ call.__from[sk + ':' + id] = { text: tag, v: txt, scan: rd.mode || 'photo' }; n++; } });
     // C: the old unit's ratings ticked to clear leave this visit (and the capacitor box's pre-picked rated µF of that side, if not tested)
     O.forEach(o => { if (o.box) { if (!(o.Fid in snap.call)) snap.call[o.Fid] = call[o.Fid]; delete call[o.Fid]; try { refreshDiff(o.Fid); } catch (e) {} n++; return; }
       const sp = f && f.spec && f.spec[o.Fid]; if (!sp) return; const cols = Object.assign({}, sp.cols || {}); delete cols[o.col];
