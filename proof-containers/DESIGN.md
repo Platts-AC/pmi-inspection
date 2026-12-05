@@ -1394,3 +1394,6 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 ## 1.04.0 (Prompts no. 334 stage 1: capacitor tester polish)
 - core/04 openCap: no draft; commit() = capPut on every change (Entry repaint batched 120 ms); a snapshot on open for Undo (cap, the mirrored Fields, Line Voltage meta, include). capMigrate (direct -> bench), capChoice (the report choice per side, Settings default auto), capFill (Labels patterns with [optional] parts), capCols writes every result always.
 - 1.05.0 (stage 2): SCAN_CAP bench keys; capPickSide(d, kind, rated, 'bench'); capFullSide / capNextId; r.capMode replace / add (review buttons data-capr); r.capKept -> the scan-history fill ('kept'); history 'partcap' for the single capacitor lines.
+
+## 1.06.0 (Prompts no. 335: capacitor tester layout + results)
+- core/04: capDec / capRDec / capFmt / capRng / capUfOf (Settings 'Capacitor decimals', 'Capacitor range decimals'); capIcon (CAP_ICON, SHEET_ICONS override); openCap layout rewritten (pop-over wheels: popAt + Close; capRowsAbove puts the Entry rows above the sheet, again at 250 / 600 ms unless the tech scrolls); capResult computes µF at full precision. core/07: a lone µF value = bench; the volts lines of a capacitor read are dropped (r.dropped -> history 'partcap'). Door core.cap: icon / fmt / rng / ufOf.

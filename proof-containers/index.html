@@ -4284,7 +4284,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.05.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.06.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4294,7 +4294,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.05.0', stamp: '2026-12-05 09:03:15', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.06.0', stamp: '2026-12-05 10:31:00', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -9743,8 +9743,8 @@ PROOF_MODULES.define('pt', core => {
 //  Off:     Settings 'Capacitor split boxes' = no -> the old one-box rows, as 0.99.
 // =====================================================================================================================================
 PROOF_MODULES.define('cap-split', core => {
-  core.addSettings({ 'capacitor report choice': 'auto', 'capacitor range hints': 'yes', 'capacitor wheel': 'amps, uf', 'capacitor volts to line voltage': 'yes', 'line voltage field': 'f:lineVoltage', 'capacitor split boxes': 'yes', 'capacitor field': 'f:capTest', 'capacitor value fields': 'f:capVolts, f:capAmps, f:capUf', 'capacitor default sides': 'Herm, Fan' },
-    { 'capacitor report choice': ['auto', 'bench', 'live', 'both'], 'capacitor range hints': ['yes', 'no'], 'capacitor wheel': '*', 'capacitor volts to line voltage': ['yes', 'no'], 'line voltage field': '*', 'capacitor split boxes': ['yes', 'no'], 'capacitor field': '*', 'capacitor value fields': '*', 'capacitor default sides': '*' });
+  core.addSettings({ 'capacitor decimals': 'volts 1, amps 2, uf 3', 'capacitor range decimals': 'volts 3, amps 3, uf 3', 'capacitor report choice': 'auto', 'capacitor range hints': 'yes', 'capacitor wheel': 'amps, uf', 'capacitor volts to line voltage': 'yes', 'line voltage field': 'f:lineVoltage', 'capacitor split boxes': 'yes', 'capacitor field': 'f:capTest', 'capacitor value fields': 'f:capVolts, f:capAmps, f:capUf', 'capacitor default sides': 'Herm, Fan' },
+    { 'capacitor decimals': '*', 'capacitor range decimals': '*', 'capacitor report choice': ['auto', 'bench', 'live', 'both'], 'capacitor range hints': ['yes', 'no'], 'capacitor wheel': '*', 'capacitor volts to line voltage': ['yes', 'no'], 'line voltage field': '*', 'capacitor split boxes': ['yes', 'no'], 'capacitor field': '*', 'capacitor value fields': '*', 'capacitor default sides': '*' });
   core.addLabels({
     'cap.rated': ['Rated {list} µF', '1.00.0 Entry: the Capacitor box before any test (the ratings on file, greyed); {list} = 45 + 5'],
     'cap.ratedfan': ['Rated {list} µF fan', '1.00.0 Entry: the Capacitor box before any test when the unit has only a fan capacitor'],
@@ -9763,6 +9763,11 @@ PROOF_MODULES.define('cap-split', core => {
     'cap.line.live': ['{side} [{rated} µF rated, ]{uf} µF under load[ ({pct})][, {result}][, {replaced}]{details}', '1.04.0 report: one capacitor side, UNDER LOAD. {side} {rated} {uf} {pct} {result} {replaced} {details}; a [part] is dropped when a {placeholder} in it is empty'],
     'cap.line.bench': ['{side} [{rated} µF rated, ]{uf} µF bench[ ({pct})][, {result}][, {replaced}]{details}', '1.04.0 report: one capacitor side, BENCH only (same placeholders)'],
     'cap.line.both': ['{side} [{rated} µF rated, ]{uf} µF under load[ ({pct})][, {result}]; {buf} µF bench[ ({bpct})][, {bresult}][, {replaced}]{details}', '1.04.0 report: one side, BOTH results; + {buf} {bpct} {bresult} for the bench'],
+    'cap.res.live': ['Under load: {uf} µF {pct} {word}', '1.06.0 tester: the under-load result line'], 'cap.res.live.none': ['Under load: –', '1.06.0 tester: no under-load reading yet'],
+    'cap.res.bench': ['Bench: {uf} µF {pct} {word}', '1.06.0 tester: the bench result line'], 'cap.res.bench.none': ['Bench: –', '1.06.0 tester: no bench reading yet'],
+    'cap.passw': ['PASS', '1.06.0 tester result word'], 'cap.failw': ['FAIL', '1.06.0 tester result word'], 'cap.awaiting': ['Awaiting readings', '1.06.0 tester summary'], 'cap.chooserated': ['choose rating and tolerance', '1.06.0 tester summary'],
+    'cap.choose.volts': ['Volts', '1.06.0 tester: the volts button before a value'], 'cap.choose.amps': ['Amps', '1.06.0 tester: the amps button before a value'], 'cap.choose.bench': ['Bench µF', '1.06.0 tester: the bench button before a value'],
+    'cap.addside': ['Add a capacitor', '1.06.0 tester: the + button'], 'cap.wheelclose': ['Close', '1.06.0 tester: closes a wheel (the value is already saved)'], 'cap.rated.btn': ['Rated {r} µF', '1.06.0 tester: the rating button'], 'cap.rated.choose': ['Rated µF', '1.06.0 tester: the rating button before a rating'],
     'cap.underload': ['Under load', '1.04.0 tester: the volts + amps section'], 'cap.underload.word': ['under load', '1.04.0 Summary pattern rep.capbad {how}'], 'cap.benchsec': ['Bench', '1.04.0 tester: the bench section'],
     'cap.volts': ['Volts', '1.04.0 tester'], 'cap.amps': ['Amps', '1.04.0 tester'], 'cap.remove': ['Remove', '1.04.0 tester: remove this side'],
     'cap.passrange': ['Pass {lo}–{hi} µF', '1.04.0 tester / Entry: the bench pass window (rated ± tolerance)'], 'cap.reportpick': ['Report', '1.04.0 tester: which result goes in the report'],
@@ -9783,7 +9788,7 @@ PROOF_MODULES.define('cap-split', core => {
   const wheelKeys = () => String(core.setOf('capacitor wheel') || '').toLowerCase().split(',').map(x => x.trim()).map(x => (/^(µf|uf|measured)/.test(x) ? 'uf' : /^volt/.test(x) ? 'volts' : /^amp/.test(x) ? 'amps' : x)).filter(Boolean);
   const hintsOn = () => String(core.setOf('capacitor range hints') || 'yes').trim().toLowerCase() !== 'no';
   const hintOf = (d, s, k) => { if (!hintsOn() || (k !== 'volts' && k !== 'amps')) return null; const r = core.cap.result(d.sides[s], d.tolerance), x = k === 'amps' ? r.amps : r.volts; if (!x) return null;
-    const n = k === 'amps' ? 2 : 0; return [fmt(Math.max(x[0], x[1]), n), fmt(Math.min(x[0], x[1]), n)]; };
+    return [core.cap.rng(Math.max(x[0], x[1]), k), core.cap.rng(Math.min(x[0], x[1]), k)]; };   /* 1.06.0: 'Capacitor range decimals' */
   const fmt = (x, n) => (x == null || !isFinite(x) ? '' : Number(x).toFixed(n));
   // ---- the ratings before any test ---------------------------------------------------------------------------------------------
   function ratedText(d) { const l = sides(d).filter(s => S(d.sides[s].rating)); if (!l.length) return '';
@@ -9808,7 +9813,17 @@ PROOF_MODULES.define('cap-split', core => {
       '#proof-cap .pc-type{width:72px;min-height:44px;margin-left:8px;padding:6px;border:1px solid #64748b;border-radius:8px;background:transparent;color:inherit;font:inherit;align-self:center;box-sizing:border-box}' +
       '#proof-cap button,#proof-cap .pc-add,#proof-cap .pc-tab,#proof-cap summary{min-height:44px!important;box-sizing:border-box}#proof-cap .pc-add{font-size:14px!important;padding:0 12px!important}#proof-cap summary{display:flex;align-items:center;cursor:pointer}' +
       '#proof-cap .pc-chip,#proof-cap .pc-pill{min-width:64px;border-radius:22px!important}#proof-cap .pc-chip.on,#proof-cap .pc-pill.on{border-color:#22d3ee!important;color:#22d3ee!important;background:#083344!important}' +
-      '#proof-cap .pc-sec{margin:10px 0 2px;font-weight:700;color:#cbd5e1;font-size:13px;letter-spacing:.02em}#proof-cap .pc-brange{font-size:13px;color:#94a3b8;margin:0 0 4px}#proof-cap .pc-foot button{flex:1 1 0;min-height:48px!important}#proof-cap .pc-settings[open]{display:flex;flex-wrap:wrap;gap:6px}#proof-cap .pc-settings summary{flex:1 1 100%}' +
+      '#proof-cap{padding-bottom:0!important}#proof-cap .pc-row{margin:4px 0!important;gap:5px!important}#proof-cap .pc-two>.pc-choose{flex:1 1 0;justify-content:center}#proof-cap .pc-two .pc-brange{flex:1 1 0}' +
+      '#proof-cap .pc-tols .pc-chip{min-width:48px!important;padding:0 6px!important}#proof-cap .pc-tols .pc-rated{flex:0 0 auto}#proof-cap .pc-plus{min-width:44px;font-size:20px!important}#proof-cap .pc-addrow{margin:2px 0}' +
+      '#proof-cap .pc-pick:empty{display:none}#proof-cap .pc-phead{display:flex;justify-content:flex-end;margin-bottom:2px}#proof-cap .pc-pick{position:absolute;left:8px;right:8px;z-index:6;background:#0b1626;border:1px solid #38bdf8;border-radius:10px;padding:4px;box-shadow:0 8px 20px rgba(0,0,0,.55)}' +
+      '#proof-cap .pc-res{font-size:13px;margin:0 0 2px;color:#94a3b8}#proof-cap .pc-res.pc-pass{color:#10b981}#proof-cap .pc-res.pc-fail{color:#ef4444}#proof-cap .pc-sum .pc-pass{color:#10b981}#proof-cap .pc-sum .pc-fail{color:#ef4444}#proof-cap .pc-sep{color:#64748b}' +
+      '#proof-cap .pc-report{font-size:12px;color:#94a3b8;max-height:32px;overflow:hidden;margin:2px 0}#proof-cap .pc-foot{position:sticky;bottom:0;background:#0b1626;margin:4px -10px 0!important;padding:6px 10px 8px;z-index:7;border-top:1px solid #1e3a5f}' +
+      '#proof-cap [hidden]{display:none!important}#proof-cap .pc-tabs{gap:5px!important}#proof-cap{scroll-padding-bottom:64px}#proof-cap .pc-bar{display:none}#proof-cap .pc-foot button{min-height:44px!important}#proof-cap .pc-foot{padding:5px 10px 6px!important}#proof-cap .pc-top{padding-top:0!important}' +   /* 1.06.0: the OK window = the bench Pass window, the V / A ranges = the Entry hints: no extra lines */
+      '#proof-cap svg.pc-ic,#proof-cap .pc-ic{display:inline-block!important;vertical-align:-3px}#proof-cap .pc-two>.pc-sec{flex:0 0 22px;margin:0!important;color:#94a3b8;display:flex;align-items:center;justify-content:center}#proof-cap .pc-two>.pc-sec svg{width:18px;height:18px}' +
+      '#proof-cap .pc-tols .pc-chip{min-width:44px!important}#proof-cap .pc-tols .pc-pill{font-size:13px!important;padding:0 8px!important}#proof-cap .pc-report{white-space:nowrap;text-overflow:ellipsis;max-height:18px!important}#proof-cap .pc-row .pc-settings{flex:0 0 auto;margin:0!important}#proof-cap .pc-row .pc-settings summary{padding:0 10px;border:1px solid #2b4f7e;border-radius:8px}#proof-cap .pc-row:has(.pc-settings[open]){flex-wrap:wrap}#proof-cap .pc-settings[open]{flex:1 1 100%!important}#proof-cap .pc-settings[open] .pc-setrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}' +
+      '#proof-cap .pc-ic{vertical-align:-3px}.pcs-ic svg{width:11px;height:11px;vertical-align:-1px;margin-right:1px}#proof-cap .pc-settings{margin:2px 0}' +
+      'body.light-theme #proof-cap .pc-pick,body.light-theme #proof-cap .pc-foot{background:#fff}body.light-theme #proof-cap .pc-res{color:#475569}body.light-theme #proof-cap .pc-res.pc-pass,body.light-theme #proof-cap .pc-sum .pc-pass{color:#047857}body.light-theme #proof-cap .pc-res.pc-fail,body.light-theme #proof-cap .pc-sum .pc-fail{color:#b91c1c}body.light-theme #proof-cap .pc-report{color:#475569}' +
+      '#proof-cap .pc-sec{margin:6px 0 0;font-weight:700;color:#cbd5e1;font-size:13px;letter-spacing:.02em}#proof-cap .pc-brange{font-size:13px;color:#94a3b8;margin:0 0 4px}#proof-cap .pc-foot button{flex:1 1 0;min-height:48px!important}#proof-cap .pc-settings[open]{display:flex;flex-wrap:wrap;gap:6px}#proof-cap .pc-settings summary{flex:1 1 100%}' +
       'body.light-theme #proof-cap .pc-sec{color:#334155}body.light-theme #proof-cap .pc-brange{color:#475569}body.light-theme #proof-cap .pc-chip.on,body.light-theme #proof-cap .pc-pill.on{color:#0e7490!important;border-color:#0e7490!important;background:#ecfeff!important}body.light-theme .pcs-hi,body.light-theme .pcs-lo{color:#475569}' +
       'body.light-theme .pcs-c{background:#fff;border-color:#94a3b8}body.light-theme .pcs-tag,body.light-theme .pcs-wait{color:#475569}body.light-theme .pcs-pass{color:#047857}body.light-theme .pcs-fail{color:#b91c1c}body.light-theme .proof-box.pcs-rated::placeholder{color:#475569;opacity:1}';   /* the light theme: readable (test-contrast 4.5) */
     document.head.appendChild(st); }
@@ -9819,13 +9834,14 @@ PROOF_MODULES.define('cap-split', core => {
     ov.style.width = r.width + 'px'; ov.style.height = r.height + 'px'; }
   const benchOf = (d, c) => (String(c.bench || '').trim() !== '' ? core.cap.result(Object.assign({}, c, { mode: 'direct', uf: c.bench }), d.tolerance) : null);
   const mk = r => (r.status === 'pass' ? ' ✓' : r.status === 'fail' ? ' ✗' : ''), pcT = r => (r.percent === null ? '' : (r.percent >= 0 ? '+' : '') + r.percent.toFixed(1) + '%'), clsOf = r => (r.status === 'pass' ? 'pcs-pass' : r.status === 'fail' ? 'pcs-fail' : 'pcs-wait');
-  function ufCell(d, s) { const c = d.sides[s], b = benchOf(d, c); let r = core.cap.result(c, d.tolerance); const name = sideName(d, s);
-    const rng = b && r.lo != null ? '<span class="pcs-hi">' + fmt(r.hi, 2) + '</span><span class="pcs-lo">' + fmt(r.lo, 2) + '</span>' : '';   /* 1.04.0: the bench pass window */
-    if (b && r.measured === null) return '<span class="pcs-tag">' + core.esc(name) + '</span>' + rng + '<span class="pcs-uf ' + clsOf(b) + '">' + core.esc(core.T('cap.benchtag')) + ' ' + fmt(b.measured, 2) + '</span><span class="pcs-pc ' + clsOf(b) + '">' + core.esc(pcT(b) + mk(b)) + '</span>';
-    if (b) return '<span class="pcs-tag">' + core.esc(name) + '</span>' + rng + '<span class="pcs-uf ' + clsOf(r) + '">' + fmt(r.measured, 2) + '<small class="pcs-pc ' + clsOf(r) + '">' + core.esc(mk(r)) + '</small></span><span class="pcs-pc ' + clsOf(b) + '">' + core.esc(core.T('cap.benchtag') + ' ' + fmt(b.measured, 2) + mk(b)) + '</span>';
+  // 1.06.0 (no. 335): 'Capacitor decimals' / 'Capacitor range decimals' (core.cap.fmt / rng); the bench is marked with the cap-bench icon
+  function ufCell(d, s) { const c = d.sides[s], b = benchOf(d, c); let r = core.cap.result(c, d.tolerance); const name = sideName(d, s), U = (x, bench) => core.esc(core.cap.ufOf(x, c, bench)), ic = '<span class="pcs-ic">' + core.cap.icon('cap-bench') + '</span>';
+    const rng = b && r.lo != null ? '<span class="pcs-hi">' + core.esc(core.cap.rng(r.hi, 'uf')) + '</span><span class="pcs-lo">' + core.esc(core.cap.rng(r.lo, 'uf')) + '</span>' : '';   /* 1.04.0: the bench pass window */
+    if (b && r.measured === null) return '<span class="pcs-tag">' + core.esc(name) + '</span>' + rng + '<span class="pcs-uf ' + clsOf(b) + '">' + ic + U(b, true) + '</span><span class="pcs-pc ' + clsOf(b) + '">' + core.esc(pcT(b) + mk(b)) + '</span>';
+    if (b) return '<span class="pcs-tag">' + core.esc(name) + '</span>' + rng + '<span class="pcs-uf ' + clsOf(r) + '">' + U(r, false) + '<small class="pcs-pc ' + clsOf(r) + '">' + core.esc(mk(r)) + '</small></span><span class="pcs-pc ' + clsOf(b) + '">' + ic + core.esc(core.cap.ufOf(b, c, true) + mk(b)) + '</span>';
     if (r.measured === null) return '<span class="pcs-tag">' + core.esc(name) + '</span><span class="pcs-uf pcs-wait">' + core.esc(core.T('cap.wait')) + '</span>';
     const cls = r.status === 'pass' ? 'pcs-pass' : r.status === 'fail' ? 'pcs-fail' : 'pcs-wait', pc = r.percent === null ? '' : (r.percent >= 0 ? '+' : '') + r.percent.toFixed(1) + '%';
-    return '<span class="pcs-tag">' + core.esc(name) + '</span><span class="pcs-uf ' + cls + '">' + fmt(r.measured, 2) + '</span><span class="pcs-pc ' + cls + '">' + core.esc(pc + (r.status === 'pass' ? ' ✓' : r.status === 'fail' ? ' ✗' : '')) + '</span>'; }
+    return '<span class="pcs-tag">' + core.esc(name) + '</span><span class="pcs-uf ' + cls + '">' + U(r, false) + '</span><span class="pcs-pc ' + cls + '">' + core.esc(pc + (r.status === 'pass' ? ' ✓' : r.status === 'fail' ? ' ✗' : '')) + '</span>'; }
   function paint() { if (busy) return; busy = true; try { paint1(); try { lineMark(); } catch (e) {} } finally { busy = false; } }
   function paint1() { const f = frame(); if (!f) return;
     const offAll = () => { f.querySelectorAll('.pcs').forEach(x => x.remove()); f.querySelectorAll('.proof-box.pcs-hid').forEach(b => b.classList.remove('pcs-hid')); f.querySelectorAll('.pcs-on').forEach(b => b.classList.remove('pcs-on')); };
@@ -9843,7 +9859,7 @@ PROOF_MODULES.define('cap-split', core => {
         host.appendChild(ov); }
       box.classList.add('pcs-hid'); host.classList.add('pcs-on'); place(box, ov);
       ov.querySelectorAll('.pcs-c').forEach(cell => { const s = cell.dataset.side, c = d.sides[s]; if (!c) return; const inp = cell.querySelector('input');
-        if (inp) { if (document.activeElement !== inp) { const want = S(c[k]); if (inp.value !== want) inp.value = want; } inp.placeholder = '';
+        if (inp) { if (document.activeElement !== inp) { const want = S(c[k]) && isFinite(Number(c[k])) ? core.cap.fmt(c[k], k, c[k]) : S(c[k]); if (inp.value !== want) inp.value = want; } inp.placeholder = '';   /* 1.06.0: 'Capacitor decimals' (0.80 A) */
           const h = hintOf(d, s, k), hi = cell.querySelector('.pcs-hi'), lo = cell.querySelector('.pcs-lo'); if (hi) hi.textContent = h ? h[0] : ''; if (lo) lo.textContent = h ? h[1] : ''; }
         else { const h = ufCell(d, s); if (cell.dataset.h !== h) { cell.innerHTML = h; cell.dataset.h = h; } } }); });
   }
@@ -9863,7 +9879,7 @@ PROOF_MODULES.define('cap-split', core => {
   ['call', 'shown', 'system', 'view', 'ready'].forEach(ev => core.on(ev, later));
   let mo = null; const watch = () => { const f = frame(); if (!f || mo) return; mo = new MutationObserver(ms => { if (busy) return; if (ms.some(m => !(m.target.closest && m.target.closest('.pcs')))) later(); });
     mo.observe(f, { childList: true, subtree: true }); };
-  setTimeout(() => { watch(); later(); }, 0); window.addEventListener('resize', later);
+  setTimeout(() => { try { css(); } catch (e) {} watch(); later(); }, 0);   /* 1.06.0: the tester's look lives here too */ window.addEventListener('resize', later);
   return { paint: () => { watch(); paint(); }, repSkip: id => { if (!on() || !core.layoutFields().some(F => F.id === CID())) return false; const v = V(); return id === v.volts || id === v.amps || id === v.uf; }, ratedText, migrate };
 });
 
@@ -10325,8 +10341,8 @@ PROOF_MODULES.define('scan-history', core => {
   function eachOf(ids, fn) { const o = all(); let ch = false; Object.keys(o).forEach(t => (o[t] || []).forEach(e => { if (ids.indexOf(e.id) >= 0) { fn(e); ch = true; } })); if (ch) { save(o); paint(); } }
   function fill(ids, rows) { eachOf(ids || [], e => { const R = (rows || []).filter(r => r.read === e.id), used = new Set();
     const hasCap = R.some(r => r.cap);   // 1.05.0 (no. 334): the single capacitor lines of a read are 'part of the capacitor test above'; a kept test says so
-    e.lines.forEach(ln => { const r = R.find(x => !used.has(x) && x.lab === ln.lab); if (!r) { if (ln.state === 'read') ln.state = hasCap && /^capaci/i.test(String(ln.lab)) ? 'partcap' : 'skipped'; return; } used.add(r); ln.state = r.kept ? 'kept' : r.on ? 'filled' : 'skipped'; ln.to = r.kept || r.to || ''; if (r.on) ln.val = String(r.val); });
-    R.filter(r => !used.has(r)).forEach(r => e.lines.push({ lab: r.lab, val: String(r.val), to: r.kept || r.to || '', state: r.kept ? 'kept' : r.on ? 'filled' : 'skipped' }));
+    e.lines.forEach(ln => { const r = R.find(x => !used.has(x) && x.lab === ln.lab); if (!r) { if (ln.state === 'read') ln.state = hasCap && /^capaci/i.test(String(ln.lab)) ? 'partcap' : 'skipped'; return; } used.add(r); ln.state = r.partcap ? 'partcap' : r.kept ? 'kept' : r.on ? 'filled' : 'skipped'; ln.to = r.kept || r.to || ''; if (r.on) ln.val = String(r.val); });
+    R.filter(r => !used.has(r)).forEach(r => e.lines.push({ lab: r.lab, val: String(r.val), to: r.kept || r.to || '', state: r.partcap ? 'partcap' : r.kept ? 'kept' : r.on ? 'filled' : 'skipped' }));
     e.lines.forEach(ln => { if (ln.state === 'skipped' && hasCap && /^capaci/i.test(String(ln.lab)) && !R.some(r => r.lab === ln.lab && r.cap)) ln.state = 'partcap'; }); e.done = Date.now(); }); }
   function discard(ids) { eachOf(ids || [], e => { e.lines.forEach(ln => { if (ln.state === 'read') ln.state = 'discarded'; }); }); }
   const kindName = k => k ? (T('scan.kind.' + k) !== 'scan.kind.' + k ? T('scan.kind.' + k) : k) : '';
@@ -10484,7 +10500,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.05.0';
+  const PROOF_VERSION = '1.06.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -11642,13 +11658,28 @@ PROOF_MODULES.define('autofill-test', core => {
   function capResult(c, t) {   // the main app's capResult; µF from volts + amps = the calc-engine rule capacitorUf
     if (c && capPos(c.tol)) t = c.tol;   // 1.01.0 (no. 331, K335): a side's own tolerance (the main app's separateTolerance)
     const rating = Number(c.rating), tol = Number(t), okTol = capPos(t) && tol < 100;
-    const uf = c.mode === 'live' ? (capPos(c.volts) && capNon(c.amps) ? Number(CALC_RULES.capacitoruf.fn(Number(c.volts), Number(c.amps))) : (capNon(c.uf) ? Number(c.uf) : null)) : (capNon(c.uf) ? Number(c.uf) : null);   /* 1.04.0: an under-load µF given as a number (a scan's rated + variation, no volts / amps) */
+    const uf = c.mode === 'live' ? (capPos(c.volts) && capNon(c.amps) ? 2652 * Number(c.amps) / Number(c.volts)   /* 1.06.0: full precision (the calc rule rounds to 2; 'Capacitor decimals' shows 3) */ : (capNon(c.uf) ? Number(c.uf) : null)) : (capNon(c.uf) ? Number(c.uf) : null);   /* 1.04.0: an under-load µF given as a number (a scan's rated + variation, no volts / amps) */
     const lo = okTol && capPos(c.rating) ? rating * (1 - tol / 100) : null, hi = lo !== null ? rating * (1 + tol / 100) : null;
     return { measured: uf, lo, hi, percent: uf !== null && capPos(c.rating) ? 100 * (uf - rating) / rating : null,
       status: uf === null || lo === null ? 'pending' : uf >= lo - 1e-9 && uf <= hi + 1e-9 ? 'pass' : 'fail',
       amps: lo !== null && capPos(c.volts) ? [lo * Number(c.volts) / 2652, hi * Number(c.volts) / 2652] : null, volts: lo !== null && capPos(c.amps) ? [2652 * Number(c.amps) / hi, 2652 * Number(c.amps) / lo] : null };
   }
   const capBull = (c, key) => (capPos(c.rating) && (key === 'amps' ? capPos(c.volts) : capPos(c.amps)) ? (key === 'amps' ? Number(c.rating) * Number(c.volts) / 2652 : 2652 * Number(c.amps) / Number(c.rating)) : null);
+  // 1.06.0 (no. 335, Danny 09:55): DECIMALS from the sheet. Settings 'Capacitor decimals' (volts 1, amps 2, uf 3) for values (tester,
+  // Entry, report, Visits): never fewer decimals than were read / typed (a meter's 7.721 µF stays 7.721). Settings 'Capacitor range
+  // decimals' (volts 3, amps 3, uf 3) for every pass range / hint.
+  const capDecOf = (key, k) => { const m = new RegExp('\\b' + k + '\\s*[:=]?\\s*(\\d)', 'i').exec(String(setOf(key) || '')); return m ? Number(m[1]) : null; };
+  const capDec = k => { const v = capDecOf('capacitor decimals', k); return v === null ? ({ volts: 1, amps: 2, uf: 3 })[k] : v; };
+  const capRDec = k => { const v = capDecOf('capacitor range decimals', k); return v === null ? 3 : v; };
+  const capFmt = (x, k, raw) => { if (x === null || x === undefined || String(x).trim() === '' || !isFinite(Number(x))) return ''; const typed = raw == null ? '' : String(raw).trim(), m = /\.(\d+)$/.exec(typed);
+    return Number(x).toFixed(Math.max(capDec(k), m ? m[1].length : 0)); };
+  const capRng = (x, k) => (x === null || !isFinite(x) ? '' : Number(x).toFixed(capRDec(k)));
+  const capUfOf = (r, c, bench) => capFmt(r.measured, 'uf', bench ? c.bench : (c.mode === 'live' && !(capPos(c.volts) && capNon(c.amps)) ? c.uf : null));   // a read / typed µF keeps its own decimals
+  // 1.06.0: the tester's icons (the main app's: a bolt = under load, a tube = bench); an Icons tab row of the same Name replaces each
+  const CAP_ICON = { 'cap-live': '<svg class="pc-ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>',
+    'cap-bench': '<svg class="pc-ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path fill="currentColor" d="M7.5 15h9l1.6 3H5.9z"/></svg>',
+    'cap-both': '<svg class="pc-ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 2 2 10h3.5L5 15l5-8H6.5l.5-5z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M15 9h5M16 9v4l-3 6a1.4 1.4 0 0 0 1.2 2h6.6a1.4 1.4 0 0 0 1.2-2l-3-6V9"/><path stroke="currentColor" stroke-width="1.6" d="M11 22 13 2"/></svg>' };
+  const capIcon = n => (SHEET_ICONS && SHEET_ICONS[n]) || CAP_ICON[n] || '';
   const pcOf = r => (r.percent === null ? '' : (r.percent < 0 ? '-' : '') + Math.abs(r.percent).toFixed(1) + '%');
   // 1.02.0 (no. 331 stage 3): a side may hold BOTH results: under load (volts + amps) AND a bench µF (c.bench), often after a live-load fail.
   // 1.04.0 (no. 334): what goes in the REPORT is the side's choice c.rep ('bench' / 'live' / 'both'; empty = Settings 'Capacitor report
@@ -11670,9 +11701,9 @@ PROOF_MODULES.define('autofill-test', core => {
     if (!all.length) return '';
     /* the folded 'within range' line is the Summary style's (module report-style, rep.capok), as in the main app; Lines keep every side */
     return all.map(({ s, c, r, b, how }) => { const bits = [];
-      if (d.reportDetails) { if (how !== 'bench' && r.measured !== null) bits.push(c.volts + ' V / ' + c.amps + ' A'); if (capPos(c.tol) || capPos(d.tolerance)) bits.push('tolerance ±' + (capPos(c.tol) ? c.tol : d.tolerance) + '%'); }
-      const one = how === 'bench' ? b : r, v = { side: capName(d, s), rated: capPos(c.rating) ? c.rating : '', uf: one.measured.toFixed(2), pct: pcOf(one), result: capWord(one),
-        buf: b ? b.measured.toFixed(2) : '', bpct: b ? pcOf(b) : '', bresult: b ? capWord(b) : '', replaced: c.replaced ? T('cap.replaced') : '', details: bits.length ? ' [' + bits.join('; ') + ']' : '' };
+      if (d.reportDetails) { if (how !== 'bench' && r.measured !== null && capPos(c.volts)) bits.push(capFmt(c.volts, 'volts', c.volts) + ' V / ' + capFmt(c.amps, 'amps', c.amps) + ' A'); if (capPos(c.tol) || capPos(d.tolerance)) bits.push('tolerance ±' + (capPos(c.tol) ? c.tol : d.tolerance) + '%'); }
+      const one = how === 'bench' ? b : r, v = { side: capName(d, s), rated: capPos(c.rating) ? c.rating : '', uf: capUfOf(one, c, how === 'bench'), pct: pcOf(one), result: capWord(one),
+        buf: b ? capUfOf(b, c, true) : '', bpct: b ? pcOf(b) : '', bresult: b ? capWord(b) : '', replaced: c.replaced ? T('cap.replaced') : '', details: bits.length ? ' [' + bits.join('; ') + ']' : '' };
       return capFill(T(how === 'both' ? 'cap.line.both' : how === 'bench' ? 'cap.line.bench' : 'cap.line.live'), v); }).join('; ') + '.';
   }
 
@@ -11700,7 +11731,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // Fields (Settings 'Capacitor value fields': volts, amps, µF) get the FIRST side so the old Visits columns / History / Compare keep working.
   const capVals = () => { const l = String(setOf('capacitor value fields') || 'f:capVolts, f:capAmps, f:capUf').split(',').map(x => x.trim()); return { volts: l[0] || 'f:capVolts', amps: l[1] || 'f:capAmps', uf: l[2] || 'f:capUf' }; };
   function capMirror(d) { const V = capVals(), s = d && (d.list || []).find(x => d.sides[x] && (String(d.sides[x].volts || '').trim() || String(d.sides[x].amps || '').trim()));
-    const c = s ? d.sides[s] : null; [['volts', V.volts], ['amps', V.amps]].forEach(([k, id]) => { const v = c ? String(c[k] || '').trim() : ''; if (v) call[id] = v; else delete call[id]; }); }
+    const c = s ? d.sides[s] : null; [['volts', V.volts], ['amps', V.amps]].forEach(([k, id]) => { const v = c ? String(c[k] || '').trim() : ''; if (v && isFinite(Number(v))) call[id] = capFmt(v, k, v); else if (v) call[id] = v; else delete call[id]; }); }   /* 1.06.0: 'Capacitor decimals' */
   // 1.01.0 (no. 331 #9): volts with NO amps on a side = a line-voltage record at the contactor load side, never a failed test: it also goes
   // into an EMPTY Line Voltage (Settings 'Capacitor volts to line voltage', 'Line voltage field'), marked (call.__capLineV) while it came from here
   function capLineV(d) { if (String(setOf('capacitor volts to line voltage') || 'yes').trim().toLowerCase() === 'no') return; const id = String(setOf('line voltage field') || 'f:lineVoltage').trim() || 'f:lineVoltage';
@@ -11722,8 +11753,8 @@ PROOF_MODULES.define('autofill-test', core => {
     const BASE = { HERM: 'Herm Capacitor', FAN: 'Outdoor Fan Capacitor', IDF: 'Indoor Fan Capacitor' };
     d.list.filter(s => d.sides[s]).forEach(s => { const c = d.sides[s], n = capNum(s), base = BASE[capKind(s)] + (n > 1 ? ' ' + n : ''), r = capResult(c, d.tolerance), b = capBenchRes(c, d.tolerance);
       const put = (k, v, num) => out.push({ id: 'cap:' + base + ' ' + k, col: base + ' ' + k, v: v == null ? '' : String(v), num: !!num });
-      put('Rated', capPos(c.rating) ? c.rating : '', true); put('Measured', r.measured !== null ? r.measured.toFixed(2) : '', true); put('Variation', r.percent !== null ? r.percent.toFixed(1) : '', true);
-      put('Bench Measured', b ? b.measured.toFixed(2) : '', true); put('Bench Variation', b && b.percent !== null ? b.percent.toFixed(1) : '', true); put('Replaced', c.replaced ? 'yes' : ''); });   /* 1.04.0 (Danny's must A): EVERY result, whatever the report choice */
+      put('Rated', capPos(c.rating) ? c.rating : '', true); put('Measured', r.measured !== null ? capUfOf(r, c, false) : '', true); put('Variation', r.percent !== null ? r.percent.toFixed(1) : '', true);
+      put('Bench Measured', b ? capUfOf(b, c, true) : '', true); put('Bench Variation', b && b.percent !== null ? b.percent.toFixed(1) : '', true); put('Replaced', c.replaced ? 'yes' : ''); });   /* 1.04.0 (Danny's must A): EVERY result, whatever the report choice */
     return out; }
   // 1.03.0 (no. 331 stage 4, K335): a scan / Fieldpiece screen fills only a BLANK side of its kind, never one already entered. With two of a
   // kind (Fan 1 / Fan 2): the blank one whose rating matches the screen's rated µF, else the first blank one; none blank = not filled.
@@ -11753,42 +11784,51 @@ PROOF_MODULES.define('autofill-test', core => {
     // the live write: tester -> call.__cap -> Entry boxes / report; the Entry repaint is batched (a wheel turn writes many times a second)
     function commit() { const any = d.list.some(s => d.sides[s] && capMeas(d.sides[s])) || d.list.some(s => d.sides[s] && capPos(d.sides[s].rating));
       capPut(F.id, any || kept ? JSON.parse(JSON.stringify(d)) : null, true); clearTimeout(rt); rt = setTimeout(() => { try { refreshEd(); } catch (e) {} }, 120); }
+    // 1.06.0 (no. 335, Danny 09:31-09:48): a SHORT sheet (about 400 px): tabs + one '+'; a one-line summary of BOTH results; Rated + the
+    // tolerance chips on one row; Under load = volts and amps side by side + its own result line; Bench = the µF + its pass window + its own
+    // result line; a wheel opens OVER the rows below its button (no extra height); Undo / Done stuck to the bottom. Icons cap-live /
+    // cap-bench / cap-both (an Icons tab row of that Name replaces the drawing).
+    const resTxt = (key, r, c, bench) => (r && r.measured !== null ? T(key, { uf: capUfOf(r, c, bench), pct: r.percent === null ? '' : (r.percent >= 0 ? '+' : '') + r.percent.toFixed(1) + '%', word: r.status === 'pass' ? T('cap.passw') : r.status === 'fail' ? T('cap.failw') : '' }).replace(/\s+$/, '') : T(key + '.none'));
+    const resCls = r => (r && r.status === 'pass' ? 'pc-pass' : r && r.status === 'fail' ? 'pc-fail' : '');
     function paint() {
       const c = d.sides[active], r = capResult(c, d.tolerance), b = capBenchRes(c, d.tolerance);
       el.querySelectorAll('.pc-tab').forEach(t => { const s = t.dataset.side, m = mark(sideRes(s)); t.querySelector('.pc-m').innerHTML = m[0]; t.querySelector('.pc-m').style.color = m[1]; t.dataset.mark = m[2]; });
-      const sum = el.querySelector('.pc-sum'), one = capChoice(c, d.tolerance) === 'bench' ? b : r; sum.className = 'pc-sum ' + (one && one.status === 'pass' ? 'pc-pass' : one && one.status === 'fail' ? 'pc-fail' : '');
-      sum.textContent = (!one || one.measured === null ? 'Awaiting readings' : one.measured.toFixed(2) + ' µF') + (one && one.percent !== null ? ' · ' + (one.percent >= 0 ? '+' : '') + one.percent.toFixed(2) + '%' : '') + ' · '; sum.insertAdjacentHTML('beforeend', one && one.status === 'pass' ? ICON.check + ' PASS' : one && one.status === 'fail' ? ICON.cross + ' FAIL' : 'PENDING');
+      const sum = el.querySelector('.pc-sum'), part = (ic, x, bench) => '<span class="' + resCls(x) + '">' + capIcon(ic) + ' ' + esc(capUfOf(x, c, bench)) + ' µF' + (x.percent !== null ? ' ' + esc((x.percent >= 0 ? '+' : '') + x.percent.toFixed(1) + '%') : '') + ' ' + (x.status === 'pass' ? ICON.check : x.status === 'fail' ? ICON.cross : '') + '</span>';
+      const bits = []; if (r.measured !== null) bits.push(part('cap-live', r, false)); if (b) bits.push(part('cap-bench', b, true));
+      sum.className = 'pc-sum'; sum.innerHTML = bits.length ? bits.join('<span class="pc-sep"> · </span>') : esc(T('cap.awaiting')); sum.hidden = true;   /* 1.06.0: the results are on their own lines in the sections (kept for older readers) */
       const bv = capBull(c, 'volts'), ba = capBull(c, 'amps');
-      el.querySelector('.pc-info').textContent = [r.lo !== null ? 'OK ' + r.lo.toFixed(2) + '–' + r.hi.toFixed(2) + ' µF' : 'choose rating and tolerance', r.volts ? 'V ' + r.volts.map(v => v.toFixed(0)).join('–') + (bv !== null ? ' (' + bv.toFixed(1) + ')' : '') : '', r.amps ? 'A ' + r.amps.map(v => v.toFixed(2)).join('–') + (ba !== null ? ' (' + ba.toFixed(2) + ')' : '') : ''].filter(Boolean).join(' · ');
-      const pr = el.querySelector('.pc-brange'); if (pr) pr.textContent = r.lo !== null ? T('cap.passrange', { lo: r.lo.toFixed(2), hi: r.hi.toFixed(2) }) : '';   // 1.04.0: the bench pass window, live
-      ['volts', 'amps', 'bench'].forEach(k => { const v = el.querySelector('.pc-choose[data-key="' + k + '"] .pc-v'); if (v) v.textContent = String(c[k] || '').trim() ? c[k] + ' ' + CAP_NUM[k].unit : 'Choose ' + CAP_NUM[k].word; });
+      el.querySelector('.pc-info').textContent = [r.lo !== null ? 'OK ' + capRng(r.lo, 'uf') + '–' + capRng(r.hi, 'uf') + ' µF' : T('cap.chooserated'), r.volts ? 'V ' + r.volts.map(v => capRng(v, 'volts')).join('–') + (bv !== null ? ' (' + capRng(bv, 'volts') + ')' : '') : '', r.amps ? 'A ' + r.amps.map(v => capRng(v, 'amps')).join('–') + (ba !== null ? ' (' + capRng(ba, 'amps') + ')' : '') : ''].filter(Boolean).join(' · ');
+      const lr = el.querySelector('.pc-lres'); if (lr) { lr.textContent = resTxt('cap.res.live', r.measured !== null ? r : null, c, false); lr.className = 'pc-res pc-lres ' + resCls(r.measured !== null ? r : null); }
+      const br = el.querySelector('.pc-bres'); if (br) { br.textContent = resTxt('cap.res.bench', b, c, true); br.className = 'pc-res pc-bres ' + resCls(b); }
+      const pr = el.querySelector('.pc-brange'); if (pr) pr.textContent = r.lo !== null ? T('cap.passrange', { lo: capRng(r.lo, 'uf'), hi: capRng(r.hi, 'uf') }) : '';   // 1.04.0: the bench pass window, live
+      ['volts', 'amps', 'bench'].forEach(k => { const v = el.querySelector('.pc-choose[data-key="' + k + '"] .pc-v'); if (v) v.textContent = String(c[k] || '').trim() ? capFmt(c[k], k === 'bench' ? 'uf' : k, c[k]) + ' ' + CAP_NUM[k].unit : T('cap.choose.' + k); });
       const rc = el.querySelector('.pc-repick'); if (rc) { const h = capChoice(c, d.tolerance), both = r.measured !== null && !!b; rc.hidden = !both; rc.querySelectorAll('[data-rep]').forEach(x => x.classList.toggle('on', x.dataset.rep === h)); }
       el.querySelector('.pc-report').textContent = capReport(d) || '—';
       const st = el.querySelector('.pc-settings summary'); if (st) st.textContent = T('cap.settings') + (d.reportDetails ? ' · ' + T('cap.detailson') : '');
     }
+    let addOpen = false;
     function render() {
       if (!d.sides[active]) active = d.list.filter(s => d.sides[s])[0];
       const c = d.sides[active], tolNow = capPos(c.tol) ? String(c.tol) : String(d.tolerance || ''), same = !capPos(c.tol);
-      const adds = KORDER.filter(k => d.list.filter(x => capKind(x) === k).length < 4).map(k => '<button type="button" class="pc-add" data-kind="' + k + '">+ ' + (k === 'FAN' ? 'ODF' : k) + '</button>').join('');
-      const tabs = d.list.filter(s => d.sides[s]).map(s => '<button type="button" class="pc-tab' + (s === active ? ' on' : '') + '" data-side="' + s + '">' + esc(capLabel(d, s)) + '<span class="pc-m"></span></button>').join('');
-      const valRow = key => '<div class="pc-row"><span class="pc-lbl">' + esc(T(key === 'volts' ? 'cap.volts' : key === 'amps' ? 'cap.amps' : 'cap.bench')) + '</span><button type="button" class="pc-choose" data-key="' + key + '"><span class="pc-v"></span> ' + ICON.caret + '</button></div><div class="pc-pick" data-for="' + key + '"></div>';
+      const adds = addOpen ? '<div class="pc-row pc-addrow">' + KORDER.filter(k => d.list.filter(x => capKind(x) === k).length < 4).map(k => '<button type="button" class="pc-add" data-kind="' + k + '">+ ' + (k === 'FAN' ? 'ODF' : k) + '</button>').join('') + '</div>' : '';
+      const tabs = d.list.filter(s => d.sides[s]).map(s => '<button type="button" class="pc-tab' + (s === active ? ' on' : '') + '" data-side="' + s + '">' + esc(capLabel(d, s)) + '<span class="pc-m"></span></button>').join('') + '<button type="button" class="pc-plus" aria-label="' + esc(T('cap.addside')) + '" aria-expanded="' + addOpen + '">+</button>';
+      const vbtn = key => '<button type="button" class="pc-choose" data-key="' + key + '"><span class="pc-v"></span> ' + ICON.caret + '</button>';
       const tols = capTols().concat(tolNow && capTols().indexOf(tolNow) < 0 ? [tolNow] : []);
-      el.innerHTML = '<div class="pc-top"><div class="pc-tabs">' + tabs + adds + '</div><div class="pc-bar"><div class="pc-sum"></div><div class="pc-info"></div></div></div>' +
-        '<div class="pc-side"><div class="pc-row"><button type="button" class="pc-rated">' + (capPos(c.rating) ? 'Rated: ' + esc(c.rating) + ' µF ' : 'Choose rated µF ') + ICON.caret + '</button><button type="button" class="pc-remove">' + esc(T('cap.remove')) + '</button></div><div class="pc-pick" data-for="rating"></div>' +
-        '<div class="pc-row pc-tols"><span class="pc-lbl">' + esc(T('cap.sidetol')) + '</span>' + tols.map(t => '<button type="button" class="pc-chip' + (t === tolNow ? ' on' : '') + '" data-tol="' + esc(t) + '">±' + esc(t) + '%</button>').join('') +
-          '<button type="button" class="pc-pill' + (same ? ' on' : '') + '" data-same="1">' + esc(T('cap.sameall')) + '</button></div>' +
-        '<div class="pc-sec">' + esc(T('cap.underload')) + '</div>' + valRow('volts') + valRow('amps') +
-        '<div class="pc-sec">' + esc(T('cap.benchsec')) + '</div>' + valRow('bench') + '<div class="pc-brange"></div>' +
-        '<div class="pc-row pc-repick" hidden><span class="pc-lbl">' + esc(T('cap.reportpick')) + '</span>' + [['bench', 'cap.pick.bench'], ['live', 'cap.pick.live'], ['both', 'cap.pick.both']].map(([v, l]) => '<button type="button" class="pc-chip" data-rep="' + v + '">' + esc(T(l)) + '</button>').join('') + '</div>' +
-        '<div class="pc-row"><button type="button" class="pc-pill pc-repl' + (c.replaced ? ' on' : '') + '" aria-pressed="' + (c.replaced ? 'true' : 'false') + '">' + esc(T('cap.repltoggle')) + '</button></div></div>' +
-        '<div class="pc-rt">Report</div><div class="pc-report"></div>' +
-        '<details class="pc-settings"' + (setOpen ? ' open' : '') + '><summary></summary><button type="button" class="pc-pill pc-det' + (d.reportDetails ? ' on' : '') + '">' + esc(T('cap.details')) + '</button><button type="button" data-a="clear">' + esc(T('cap.clear')) + '</button></details>' +
+      el.innerHTML = '<div class="pc-top"><div class="pc-tabs">' + tabs + '</div>' + adds + '<div class="pc-bar"><div class="pc-sum"></div><div class="pc-info"></div></div></div>' +
+        '<div class="pc-side"><div class="pc-row pc-tols"><button type="button" class="pc-rated">' + (capPos(c.rating) ? esc(T('cap.rated.btn', { r: c.rating })) + ' ' : esc(T('cap.rated.choose')) + ' ') + ICON.caret + '</button>' +
+          tols.map(t => '<button type="button" class="pc-chip pc-tol' + (t === tolNow ? ' on' : '') + '" data-tol="' + esc(t) + '">±' + esc(t) + '</button>').join('') + '<button type="button" class="pc-pill' + (same ? ' on' : '') + '" data-same="1">' + esc(T('cap.sameall')) + '</button></div><div class="pc-pick" data-for="rating"></div>' +
+        '<div class="pc-row pc-two"><span class="pc-sec" title="' + esc(T('cap.underload')) + '" aria-label="' + esc(T('cap.underload')) + '">' + capIcon('cap-live') + '</span>' + vbtn('volts') + vbtn('amps') + '</div><div class="pc-res pc-lres"></div><div class="pc-pick" data-for="volts"></div><div class="pc-pick" data-for="amps"></div>' +
+        '<div class="pc-row pc-two"><span class="pc-sec" title="' + esc(T('cap.benchsec')) + '" aria-label="' + esc(T('cap.benchsec')) + '">' + capIcon('cap-bench') + '</span>' + vbtn('bench') + '<span class="pc-brange"></span></div><div class="pc-res pc-bres"></div><div class="pc-pick" data-for="bench"></div>' +
+        '<div class="pc-row pc-repick" hidden>' + [['bench', 'cap.pick.bench', 'cap-bench'], ['live', 'cap.pick.live', 'cap-live'], ['both', 'cap.pick.both', 'cap-both']].map(([v, l, ic]) => '<button type="button" class="pc-chip" data-rep="' + v + '">' + capIcon(ic) + ' ' + esc(T(l)) + '</button>').join('') + '</div>' +
+        '<div class="pc-row"><button type="button" class="pc-pill pc-repl' + (c.replaced ? ' on' : '') + '" aria-pressed="' + (c.replaced ? 'true' : 'false') + '">' + esc(T('cap.repltoggle')) + '</button><button type="button" class="pc-remove">' + esc(T('cap.remove')) + '</button>' +
+          '<details class="pc-settings"' + (setOpen ? ' open' : '') + '><summary></summary><div class="pc-setrow"><button type="button" class="pc-pill pc-det' + (d.reportDetails ? ' on' : '') + '">' + esc(T('cap.details')) + '</button><button type="button" data-a="clear">' + esc(T('cap.clear')) + '</button></div></details></div></div>' +
+        '<div class="pc-report"></div>' +
         '<div class="pc-btns pc-foot"><button type="button" data-a="cancel">' + esc(T('cap.undo')) + '</button><button type="button" data-a="use" class="pc-primary">' + esc(T('cap.done')) + '</button></div>';
       const det = el.querySelector('.pc-settings'); det.addEventListener('toggle', () => { setOpen = det.open; });
       paint(); if (openKey) { const k = openKey; openKey = ''; if (k === 'rating') openRating(); else openNum(k); }
     }
     function openNum(key) {   // the main app's number picker: whole + decimal wheels; every stop is written at once (no Use)
-      const c = d.sides[active], N = CAP_NUM[key], host = el.querySelector('.pc-pick[data-for="' + key + '"]'); if (!host) return; if (host.innerHTML) { host.innerHTML = ''; return; } closePicks();
+      const c = d.sides[active], N = CAP_NUM[key], host = el.querySelector('.pc-pick[data-for="' + key + '"]'); if (!host) return; if (host.innerHTML) { host.innerHTML = ''; return; } closePicks(); popAt(host, el.querySelector('.pc-choose[data-key="' + key + '"]'));
       const start = String(c[key] || '').trim() !== '' ? Number(c[key]) : capStart(c, active, key), sc = Math.pow(10, N.prec), v0 = Math.round(start * sc) / sc;
       host.innerHTML = '<div class="pc-wheels">' + wheelHtml('whole', range(N.max, N.min)) + '<span class="pc-dot">.</span>' + wheelHtml('frac', fracs(N.prec)) + '<span class="pc-unit">' + N.unit + '</span>' +
         '<input type="text" inputmode="decimal" class="pc-type" aria-label="' + esc(T('cap.type')) + '" placeholder="' + esc(T('cap.type')) + '"></div>';   // 1.01.0 (K335): typing next to the wheels
@@ -11799,10 +11839,9 @@ PROOF_MODULES.define('autofill-test', core => {
       ty.addEventListener('input', () => { typing = true; const v = typedV(); if (v) put(v); }); ty.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const v = typedV(); if (v) put(v); host.innerHTML = ''; } }); ty.addEventListener('click', e => e.stopPropagation());
       let armed = false; setTimeout(() => { armed = true; }, 250);   // the opening scroll is not a turn
       const turnNow = () => { if (!armed || typing) return; put(String(Number(wheelAt(W) + '.' + wheelAt(Fr)))); }; wheelWire(W, turnNow); wheelWire(Fr, turnNow);
-      host.scrollIntoView({ block: 'nearest' });
     }
     function openRating() {
-      const c = d.sides[active], host = el.querySelector('.pc-pick[data-for="rating"]'); if (host.innerHTML) { host.innerHTML = ''; return; } closePicks();
+      const c = d.sides[active], host = el.querySelector('.pc-pick[data-for="rating"]'); if (host.innerHTML) { host.innerHTML = ''; return; } closePicks(); popAt(host, el.querySelector('.pc-rated'));
       const list = capRatings(active); if (capPos(c.rating) && list.indexOf(String(c.rating)) < 0) list.push(String(c.rating));
       host.innerHTML = '<div class="pc-wheels">' + wheelHtml('rating', list, v => v + ' µF') + '<input type="text" inputmode="decimal" class="pc-type" aria-label="' + esc(T('cap.typerated')) + '" placeholder="' + esc(T('cap.typerated')) + '"></div>';   // 1.01.0 (K335): a typed custom rating
       const W = host.querySelector('.pc-list'); wheelGo(W, capPos(c.rating) ? String(c.rating) : capKind(active) === 'HERM' ? '45' : '5');
@@ -11810,13 +11849,19 @@ PROOF_MODULES.define('autofill-test', core => {
       let armed = false; setTimeout(() => { armed = true; }, 250); wheelWire(W, v => { if (armed && v) setR(v); });
       const ty = host.querySelector('.pc-type'), tv = () => { const v = String(ty.value).trim().replace(',', '.'); return capPos(v) && Number(v) <= 200 ? String(Number(v)) : ''; };
       ty.addEventListener('click', e => e.stopPropagation()); ty.addEventListener('input', () => { if (tv()) setR(tv()); }); ty.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (tv()) setR(tv()); host.innerHTML = ''; } });
-      host.scrollIntoView({ block: 'nearest' });
     }
     function closePicks() { el.querySelectorAll('.pc-pick').forEach(x => { x.innerHTML = ''; }); }
+    // 1.06.0: a wheel opens OVER the rows below its button (absolute inside the sheet), never adding height
+    function popAt(host, btn) { if (!btn) return; const top = btn.getBoundingClientRect().bottom - el.getBoundingClientRect().top + el.scrollTop + 4; host.style.top = top + 'px';
+      setTimeout(() => { if (host.innerHTML && !host.querySelector('.pc-pclose')) host.insertAdjacentHTML('afterbegin', '<div class="pc-phead"><button type="button" class="pc-pclose">' + ICON.check + ' ' + esc(T('cap.wheelclose')) + '</button></div>'); const x = host.querySelector('.pc-pclose'); if (x) x.onclick = e => { e.stopPropagation(); host.innerHTML = ''; };
+        const er = el.getBoundingClientRect(), br = btn.getBoundingClientRect(), foot = el.querySelector('.pc-foot'), fh = foot ? foot.getBoundingClientRect().height : 0, h = host.offsetHeight;   // no room below (above the footer): open ABOVE the button
+        if (br.bottom + 4 + h > er.bottom - fh && br.top - 4 - h >= er.top) host.style.top = (br.top - er.top + el.scrollTop - 4 - h) + 'px'; }, 0); }   /* the value is already saved: this only closes the wheel */
     el.addEventListener('click', e => {
+      if (!e.target.closest('.pc-pick') && !e.target.closest('.pc-choose, .pc-rated')) closePicks();   /* 1.06.0: a tap anywhere else closes the wheel */
       const b = e.target.closest('button'); if (!b || b.closest('.pc-pick')) return; e.stopPropagation(); const c = d.sides[active];
+      if (b.classList.contains('pc-plus')) { addOpen = !addOpen; render(); return; }
       if (b.classList.contains('pc-tab')) { active = b.dataset.side; render(); return; }
-      if (b.classList.contains('pc-add')) { const k = b.dataset.kind; let n = 1; while (d.list.indexOf(capId(k, n)) >= 0) n++; const id = capId(k, n); d.sides[id] = capNewSide('live'); d.list = capSort(d.list.concat([id])); active = id; render(); commit(); return; }
+      if (b.classList.contains('pc-add')) { const k = b.dataset.kind; let n = 1; while (d.list.indexOf(capId(k, n)) >= 0) n++; const id = capId(k, n); d.sides[id] = capNewSide('live'); d.list = capSort(d.list.concat([id])); active = id; addOpen = false; render(); commit(); return; }
       if (b.classList.contains('pc-remove')) { if (d.list.length < 2) { say('Keep at least one capacitor (or Clear test).', 'warn'); return; } d.list = d.list.filter(x => x !== active); delete d.sides[active]; active = d.list[0]; render(); commit(); return; }
       if (b.classList.contains('pc-rated')) { openRating(); return; }
       if (b.classList.contains('pc-choose')) { openNum(b.dataset.key); return; }
@@ -11833,7 +11878,14 @@ PROOF_MODULES.define('autofill-test', core => {
       if (a === 'use') { clearTimeout(rt); commit(); clearTimeout(rt); closeCap(); refreshEd(); capHalfAsk(F.id); }   // Done: already saved; 1.02.0: the dual's other half
     });
     document.body.appendChild(el); if (at && at.key) openKey = at.key === 'uf' ? 'bench' : at.key; render();
+    { let moved = false; const mv = () => { moved = true; }; ['touchstart', 'wheel'].forEach(ev => window.addEventListener(ev, mv, { once: true, passive: true }));   // other page code may still move the page right after a tap: put the rows back twice, unless the tech scrolls
+      const go = () => { if (!moved && el.isConnected) try { capRowsAbove(el, F.id); } catch (e) {} }; requestAnimationFrame(go); setTimeout(go, 250); setTimeout(go, 600); }
   }
+  // 1.06.0 (no. 335): the Entry capacitor rows sit just above the sheet (Danny: 'not seeing what you're seeing')
+  function capRowsAbove(el, Fid) { const fr = document.getElementById('viewport-canvas-frame'); if (!fr) return; const V = capVals(), pick = ks => ks.map(k => fr.querySelector('.proof-box[data-key="' + k + '"]')).filter(b => b && b.offsetParent); let bs = pick([V.volts, V.amps, V.uf]); if (!bs.length) bs = pick([Fid]);
+    if (!bs.length) return; const top = el.getBoundingClientRect().top - 6, low = Math.max.apply(null, bs.map(b => b.getBoundingClientRect().bottom)), delta = low - top; if (Math.abs(delta) < 2) return;
+    let sc = bs[0].parentElement; while (sc && sc !== document.body && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight)) sc = sc.parentElement;
+    if (!sc || sc === document.body) sc = document.scrollingElement; sc.scrollTop += delta; }   /* 1.06.0: both ways: the rows sit right above the sheet */
   // Use results / Done: the line goes in the report (the main app's tool sets the value approved and in the report)
   function includeOnUse(id) { callView.included = callView.included || {}; callView.included[id] = true; saveView(); }
   function refreshEd() { try { setTimeout(() => { try { syncMirrors(); paintDebug(); paintSpec(); } catch (x) {} try { MC('cap-split', 'paint'); } catch (x) {} }, 0); document.querySelectorAll('#viewport-canvas-frame .proof-box').forEach(bx => { const k = bx.dataset.key; if (k && k in call || k) bx.value = valOf(k); }); applyVis(); paintInc(); paintReport(); paintNotes(); } catch (e) {} }
@@ -13037,6 +13089,7 @@ PROOF_MODULES.define('autofill-test', core => {
         if (F && F.equip && slot && F.equip !== slot) { const tw = scanTwin(F, slot); t = tw ? { k: 'f', id: tw.id, label: tw.name } : null; if (!tw) ex.wrongunit = slot; }   // 0.93.0: the plate's own unit
         const F2 = t && scanFieldOf(t.id); if (F2 && F2.equip && /model|serial/i.test(F2.name || '')) { lastSlot = F2.equip; firstSlot = firstSlot || F2.equip; } }
       if (t && t.k === 'cap') { cap[t.w] = val; return; }
+      if (!t && /\d\s*(µ|u)\s*f\b|\bmfd\b/i.test(String(val))) { cap.bench = val; return; }   /* 1.06.0: a lone µF reading (Fieldpiece 'Electrical 7.721 µF') = a bench capacitance */
       if (scanIsAmps(lab, val, t)) { const a = scanAmpsRoute(lab, val, t); if (a) { t = a.t; if (a.bysize) ex.bysize = true; } }   // 0.95.1 (#3)
       if (t && t.k === 'chk') { rows.push(Object.assign({ read: read.id, lab, val: scanNum(val) || val, t: { k: 'f', id: t.id }, chk: t }, ex)); return; }   // 0.98.0 (no. 326 B, Danny at ELC: the SC line could not be ticked): a check line can be ticked = the screen's value goes into the SH / SC box as measured   // 0.95.1 (#5a): SH / SC from the screen = a check
       if (t && t.k === 'gen') { rows.push(Object.assign({ read: read.id, lab, val, gen: t.g, slotAt: slot || lastSlot, t: null }, ex)); return; }
@@ -13053,7 +13106,8 @@ PROOF_MODULES.define('autofill-test', core => {
       const r0 = String(cap.rated || ''), dual = /^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/.exec(r0), rn = Number(scanNum(r0) || (dual ? dual[1] : ''));
       if (!side) side = dual ? 'HERM' : rn && rn < 15 ? 'FAN' : 'HERM';
       const bench = scanNum(cap.bench || '') || '', isBench = !!bench && !(Number(scanNum(cap.volts)) > 0) && !scanNum(cap.amps); if (isBench && !side && !rn) side = Number(bench) < 15 ? 'FAN' : 'HERM';
-      rows.push({ read: read.id, lab: isBench ? T('scan.capbench') : 'Capacitor test', cap: { rated: r0, var: cap.var || '', volts: cap.volts || '', amps: cap.amps || '', side, bench: isBench ? bench : '', dual: dual ? [dual[1], dual[2]] : null }, guessed, t: CF ? { k: 'cap', id: CF.id, label: CF.name } : null }); }   /* 1.05.0: a bench screen */
+      const lvF = String(setOf('line voltage field') || 'f:lineVoltage').trim(), dropped = []; if (!isBench && (Number(scanNum(cap.volts)) > 0)) for (let k = rows.length - 1; k >= 0; k--) { const x = rows[k]; if (x.read === read.id && !x.cap && ((x.t && x.t.k === 'f' && x.t.id === lvF) || /\bvolt/i.test(String(x.lab || '')))) { dropped.unshift(x.lab); rows.splice(k, 1); } }   /* 1.06.0 (Danny 09:46): the volts ACROSS the capacitor are never Line Voltage */
+      rows.push({ read: read.id, lab: isBench ? T('scan.capbench') : 'Capacitor test', cap: { rated: r0, var: cap.var || '', volts: cap.volts || '', amps: cap.amps || '', side, bench: isBench ? bench : '', dual: dual ? [dual[1], dual[2]] : null }, guessed, dropped, t: CF ? { k: 'cap', id: CF.id, label: CF.name } : null }); }   /* 1.05.0: a bench screen */
     if (read.kind === 'wo') { const k = woFix(rows, read); rows.length = 0; k.forEach(x => rows.push(x)); }   // 0.74.0
     const simD = {}; const capSim = r => { const id = r.t.id; if (!simD[id]) simD[id] = (call.__cap && call.__cap[id]) ? JSON.parse(JSON.stringify(call.__cap[id])) : capInit(id); const d = simD[id], c = r.cap;
       if (c.bench && r.guessed) { const bn = Number(c.bench), hit = d.list.find(s => d.sides[s] && capPos(d.sides[s].rating) && (capPos(c.rated) ? Number(scanNum(c.rated)) === Number(d.sides[s].rating) : Math.abs(bn - Number(d.sides[s].rating)) <= 0.25 * Number(d.sides[s].rating))); if (hit) { c.side = capKind(hit); r.guessed = false; } }   /* 1.05.0: the rated µF on file names the side */
@@ -13379,7 +13433,7 @@ PROOF_MODULES.define('autofill-test', core => {
     { const xs = S0.reads.map(rd => ({ at: stampNow(), kind: rd.kind || '', mode: rd.mode || '', text: String(rd.text || '').trim().slice(0, 4000) })).filter(x => x.text);   // 0.76.0 (R3): Scan extras at Fill, for THIS call only
       if (xs.length) { if (other) call.__scanOther.extras = (call.__scanOther.extras || []).concat(xs).slice(-20); else call.__extras = (call.__extras || []).concat(xs).slice(-20); } }
     if (other || snap.other) lsSet(K.call, call);
-    MC('scan-history', 'fill', S0.reads.map(x => x.id), S0.rows.map(r => ({ read: r.read, lab: r.lab, val: r.cap ? scanCapText(r.cap) : r.val, on: !!(r.on && r.t) && !r.capKept, kept: r.capKept || (r.cap && r.why === 'capfull' ? T('scan.capkept', { side: scanCapName(r.capFull) }) : ''), cap: !!r.cap, to: r.t ? scanTarget(r) : '' })));   /* 1.05.0: 'kept: Fan already entered', never 'filled' */   // hook: scan-history (0.93.0)
+    MC('scan-history', 'fill', S0.reads.map(x => x.id), [].concat(...S0.rows.map(r => (r.dropped || []).map(l => ({ read: r.read, lab: l, val: '', on: false, partcap: true, to: '' }))), S0.rows.map(r => ({ read: r.read, lab: r.lab, val: r.cap ? scanCapText(r.cap) : r.val, on: !!(r.on && r.t) && !r.capKept, kept: r.capKept || (r.cap && r.why === 'capfull' ? T('scan.capkept', { side: scanCapName(r.capFull) }) : ''), cap: !!r.cap, to: r.t ? scanTarget(r) : '' }))));   /* 1.05.0: 'kept: Fan already entered', never 'filled' */   // hook: scan-history (0.93.0)
     woRelease((S0.pics || []).map(p => p.phKey), other ? { to: 'next', from: callPid(), addr: (S0.match && S0.match.q && S0.match.q.address) || '' } : { to: 'here' });   // 0.85.3 (#1); 0.89.1 (Task S0#1): the scanned address goes with it
     const hadPics = (S0.pics || []).length > 0; S0.undo = n ? snap : null; S0.rows = []; S0.reads = []; S0.pics = []; S0.oldPick = {}; S0.pend = null; S0.pends = {}; S0.busyFirst = 0; clearTimeout(S0.autoT); scanKeep(S0); S0.status = (n ? T('scan.filled', { n, sys: scanSys() }) : T('scan.nothing')) + (ctMsg ? ' ' + ctMsg : '') + (other ? ' ' + T('wo.held') : '') + (hadPics && M('scan-history').open ? ' ' + T('scan.kepthist') : ''); say(S0.status, n ? 'done' : '', 6000);   /* 0.95.1 (03B 6c): where the photos went */
     undoChip(); }
@@ -16399,7 +16453,7 @@ PROOF_MODULES.define('autofill-test', core => {
       specRated: id => { const F = (FCTL || []).find(x => x.id === id) || fieldById(id), sp = (F && hintOf(F)) || specOf(id); return sp && sp.v != null && String(sp.v).trim() !== '' ? String(sp.v).trim() : ''; },
       capSides: id => { const d = (call.__cap || {})[id]; if (!d || !d.sides) return []; return d.list.filter(s => d.sides[s]).map(s => { const c = d.sides[s], r = capResult(c, d.tolerance); const b = capBenchRes(c, d.tolerance), how = capChoice(c, d.tolerance), u = how === 'bench' ? b : how === 'both' && r.status !== 'fail' && b && b.status === 'fail' ? b : r; if (!how || !u) return { measured: null }; return { side: s, name: capName(d, s), rating: c.rating, measured: u.measured, status: u.status, percent: u.percent, replaced: !!c.replaced, bench: b ? b.measured : null, how: u === b ? 'bench' : 'live' }; }).filter(x => x.measured !== null); },   /* 1.04.0: the side's report choice (bench / under load / both) */
       cap: Object.freeze({ init: id => capInit(id), get: id => { const d = (call.__cap || {})[id]; return d ? JSON.parse(JSON.stringify(d)) : null; }, put: (id, d, quiet) => capPut(id, d ? JSON.parse(JSON.stringify(d)) : null, quiet),   // 1.00.0 (no. 331): module cap-split
-        result: (c, t) => capResult(c, t), migrate: d => capMigrate(d), name: (d, s) => capName(d, s), label: (d, s) => capLabel(d, s), kind: s => capKind(s), report: d => capReport(d), vals: () => capVals(), refresh: () => refreshEd(), open: (id, at) => { const F = (FCTL || []).find(x => x.id === id) || fieldById(id); if (F) openCap(F, at); }, bull: (c, k) => capBull(c, k), tols: () => capTols() }),
+        result: (c, t) => capResult(c, t), migrate: d => capMigrate(d), icon: n => capIcon(n), fmt: (x, k, raw) => capFmt(x, k, raw), rng: (x, k) => capRng(x, k), ufOf: (r, c, bench) => capUfOf(r, c, bench), name: (d, s) => capName(d, s), label: (d, s) => capLabel(d, s), kind: s => capKind(s), report: d => capReport(d), vals: () => capVals(), refresh: () => refreshEd(), open: (id, at) => { const F = (FCTL || []).find(x => x.id === id) || fieldById(id); if (F) openCap(F, at); }, bull: (c, k) => capBull(c, k), tols: () => capTols() }),
       goView: v => goView(v), hasView: v => (engineState.rows || []).some(r => r.view === v), scrollEl: () => document.getElementById('viewport-outer-scroller'),   // 0.95.0 (same-spot)
       scopeOf: id => String(((SCOPE || {})[id]) || ((FCTL || []).find(x => x.id === id) || {}).scope || '').toLowerCase(), sysOrder: () => (call.__sys && call.__sys.order ? call.__sys.order.slice() : []), sysArea: id => ((call.__sys || {}).areas || {})[id] || '',
       addSettings: (start, values) => { Object.keys(start || {}).forEach(k => { if (!(k in SETTING_START)) SETTING_START[k] = start[k]; }); Object.keys(values || {}).forEach(k => { if (!(k in SETTING_VALUES)) SETTING_VALUES[k] = values[k]; }); },
