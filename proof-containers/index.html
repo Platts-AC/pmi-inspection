@@ -4284,7 +4284,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-0.99.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.00.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4294,7 +4294,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-0.99.1', stamp: '2026-12-04 06:59:00', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.00.0', stamp: '2026-12-05 01:00:42', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -9727,6 +9727,105 @@ PROOF_MODULES.define('pt', core => {
   return { sat, known: r => !!T[norm(r)], norm };
 });
 
+// ---- module file: modules/28-cap-split.js
+// =====================================================================================================================================
+// MODULE cap-split (proof 1.00.0, Prompts no. 331 stage 1; Danny's design 2026-12-02 17:54 / 18:00, Scratch pad 254-255, ELC 271 (4)).
+// CONTRACT
+//  Does:    the Capacitor volts / amps / µF rows (Settings 'Capacitor value fields') become ONE small box per capacitor side across the row
+//           (Herm | Fan | IDF; Fan 1 | Fan 2 when the unit has two fan caps). Typing there writes the capacitor tester's side (call.__cap,
+//           the ONE source) and the tester shows the same; the tester writes back here. Under / in each µF box: that side's µF and %, green
+//           pass / red fail (or '–' while waiting). Before any test the Capacitor box shows the ratings on file, greyed ('Rated 45 + 5 µF').
+//           An old saved call with a value in the one-box volts / amps goes to the Herm side (the first side when there is no Herm), once.
+//  Reads:   core.cap (init / get / put / result / name / label / kind / vals / refresh / open), core.val, core.setOf, events call / shown /
+//           system / view, a MutationObserver on the Entry frame (the engine redraws partitions).
+//  Keeps:   nothing of its own (the sides live in call.__cap).
+//  Never:   saves anything itself (core capPut does, the save is the core's); never touches a call that has no capacitor Field on screen.
+//  Off:     Settings 'Capacitor split boxes' = no -> the old one-box rows, as 0.99.
+// =====================================================================================================================================
+PROOF_MODULES.define('cap-split', core => {
+  core.addSettings({ 'capacitor split boxes': 'yes', 'capacitor field': 'f:capTest', 'capacitor value fields': 'f:capVolts, f:capAmps, f:capUf', 'capacitor default sides': 'Herm, Fan' },
+    { 'capacitor split boxes': ['yes', 'no'], 'capacitor field': '*', 'capacitor value fields': '*', 'capacitor default sides': '*' });
+  core.addLabels({
+    'cap.rated': ['Rated {list} µF', '1.00.0 Entry: the Capacitor box before any test (the ratings on file, greyed); {list} = 45 + 5'],
+    'cap.ratedfan': ['Rated {list} µF fan', '1.00.0 Entry: the Capacitor box before any test when the unit has only a fan capacitor'],
+    'cap.side.HERM': ['Herm', '1.00.0 Entry: the Herm side of a split capacitor box'], 'cap.side.FAN': ['Fan', '1.00.0 Entry: the fan side'],
+    'cap.side.IDF': ['IDF', '1.00.0 Entry: the indoor fan side'], 'cap.wait': ['–', '1.00.0 Entry: a µF box while the side has no reading'] });
+  const on = () => String(core.setOf('capacitor split boxes') || 'yes').trim().toLowerCase() !== 'no';
+  const CID = () => String(core.setOf('capacitor field') || 'f:capTest').trim() || 'f:capTest';
+  const V = () => core.cap.vals();
+  const S = s => String(s == null ? '' : s).trim();
+  const frame = () => document.getElementById('viewport-canvas-frame');
+  const boxOf = id => { const f = frame(); return f ? f.querySelector('.proof-box[data-key="' + id + '"]') : null; };
+  const capOnScreen = () => !!(boxOf(V().volts) || boxOf(V().amps) || boxOf(V().uf));
+  const data = () => core.cap.get(CID()) || core.cap.init(CID());
+  const sideName = (d, s) => { const k = core.cap.kind(s), n = (d.list || []).filter(x => core.cap.kind(x) === k).length, num = Number((String(s).match(/(\d+)$/) || [0, 1])[1]);
+    return core.T('cap.side.' + k) + (n > 1 ? ' ' + num : ''); };
+  const sides = d => (d.list || []).filter(s => d.sides && d.sides[s]);
+  const fmt = (x, n) => (x == null || !isFinite(x) ? '' : Number(x).toFixed(n));
+  // ---- the ratings before any test ---------------------------------------------------------------------------------------------
+  function ratedText(d) { const l = sides(d).filter(s => S(d.sides[s].rating)); if (!l.length) return '';
+    const kinds = l.map(s => core.cap.kind(s)), list = l.filter(s => core.cap.kind(s) !== 'IDF').map(s => S(d.sides[s].rating)).join(' + ') + l.filter(s => core.cap.kind(s) === 'IDF').map((s, i, a) => (a.length && l.length > a.length ? ' · ' : '') + 'IDF ' + S(d.sides[s].rating)).join(' · ');
+    return core.T(kinds.every(k => k === 'FAN') && l.length === 1 ? 'cap.ratedfan' : 'cap.rated', { list }); }
+  // ---- old one-box values -> the Herm side (once) -----------------------------------------------------------------------------
+  function migrate() { if (core.cap.get(CID())) return false; const v = core.val(V().volts), a = core.val(V().amps); if (!v && !a) return false;
+    const d = core.cap.init(CID()), s = sides(d).find(x => core.cap.kind(x) === 'HERM') || sides(d)[0]; if (!s) return false;
+    d.sides[s].mode = 'live'; d.sides[s].volts = v; d.sides[s].amps = a; core.cap.put(CID(), d, true); return true; }
+  // ---- CSS ----------------------------------------------------------------------------------------------------------------------
+  function css() { if (document.getElementById('proof-pcs-css')) return; const st = document.createElement('style'); st.id = 'proof-pcs-css';
+    st.textContent = '.proof-box.pcs-hid{opacity:0!important;pointer-events:none!important}' +
+      '.pcs{position:absolute;display:flex;gap:3px;z-index:6;box-sizing:border-box}.pcs-on .proof-face{opacity:0!important;pointer-events:none!important}' +
+      '.pcs-c{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px solid var(--proof-line,#3b4656);border-radius:6px;background:var(--proof-box-bg,rgba(255,255,255,.04));box-sizing:border-box;overflow:hidden}' +
+      '.pcs-c input{width:100%;height:100%;border:0;background:transparent;color:inherit;font:inherit;font-size:15px;text-align:center;padding:8px 2px 0;box-sizing:border-box;outline:none}' +
+      '.pcs-c input::placeholder{color:#8a97a8;opacity:.7}' +
+      '.pcs-tag{position:absolute;left:4px;top:1px;font-size:9px;line-height:11px;color:#8a97a8;pointer-events:none;white-space:nowrap}' +
+      '.pcs-uf{font-size:14px;line-height:15px;padding-top:7px;white-space:nowrap}.pcs-pc{font-size:10px;line-height:11px;white-space:nowrap}' +
+      '.pcs-pass{color:#10b981}.pcs-fail{color:#ef4444}.pcs-wait{color:#8a97a8}' +
+      '.proof-box.pcs-rated::placeholder{color:#8a97a8;opacity:.8;font-style:italic}' +
+      'body.light-theme .pcs-c{background:#fff;border-color:#94a3b8}body.light-theme .pcs-tag,body.light-theme .pcs-wait{color:#475569}body.light-theme .pcs-pass{color:#047857}body.light-theme .pcs-fail{color:#b91c1c}body.light-theme .proof-box.pcs-rated::placeholder{color:#475569;opacity:1}';   /* the light theme: readable (test-contrast 4.5) */
+    document.head.appendChild(st); }
+  // ---- paint ----------------------------------------------------------------------------------------------------------------------
+  let busy = false;
+  function place(box, ov) { const par = ov.parentElement; if (!par) return; if (getComputedStyle(par).position === 'static') par.style.position = 'relative';
+    const r = box.getBoundingClientRect(), pr = par.getBoundingClientRect(); ov.style.left = (r.left - pr.left + par.scrollLeft) + 'px'; ov.style.top = (r.top - pr.top + par.scrollTop) + 'px';
+    ov.style.width = r.width + 'px'; ov.style.height = r.height + 'px'; }
+  function ufCell(d, s) { const c = d.sides[s], r = core.cap.result(c, d.tolerance), name = sideName(d, s);
+    if (r.measured === null) return '<span class="pcs-tag">' + core.esc(name) + '</span><span class="pcs-uf pcs-wait">' + core.esc(core.T('cap.wait')) + '</span>';
+    const cls = r.status === 'pass' ? 'pcs-pass' : r.status === 'fail' ? 'pcs-fail' : 'pcs-wait', pc = r.percent === null ? '' : (r.percent >= 0 ? '+' : '') + r.percent.toFixed(1) + '%';
+    return '<span class="pcs-tag">' + core.esc(name) + '</span><span class="pcs-uf ' + cls + '">' + fmt(r.measured, 2) + '</span><span class="pcs-pc ' + cls + '">' + core.esc(pc + (r.status === 'pass' ? ' ✓' : r.status === 'fail' ? ' ✗' : '')) + '</span>'; }
+  function paint() { if (busy) return; busy = true; try { paint1(); } finally { busy = false; } }
+  function paint1() { const f = frame(); if (!f) return;
+    const offAll = () => { f.querySelectorAll('.pcs').forEach(x => x.remove()); f.querySelectorAll('.proof-box.pcs-hid').forEach(b => b.classList.remove('pcs-hid')); f.querySelectorAll('.pcs-on').forEach(b => b.classList.remove('pcs-on')); };
+    const cb = boxOf(CID());
+    if (!on() || !core.layoutFields().some(F => F.id === CID())) { offAll(); return; }   /* no capacitor tester Field on the layout (an old sheet): the one-box rows */
+    if (!capOnScreen() && !cb) return;
+    css(); migrate(); const d = data(), l = sides(d), vv = V();
+    if (cb) { if (cb.dataset.ph0 == null) cb.dataset.ph0 = cb.placeholder || ''; const t = S(core.val(CID())) ? '' : ratedText(d), want = t || cb.dataset.ph0; if (cb.placeholder !== want) cb.placeholder = want; cb.classList.toggle('pcs-rated', !!t); }   /* no ratings on file: the Items placeholder ('Tap to test capacitors') */
+    [['volts', vv.volts], ['amps', vv.amps], ['uf', vv.uf]].forEach(([k, id]) => { const box = boxOf(id); if (!box) return;
+      const host = box.closest('.grid-split-partition') || box.parentElement; let ov = host && host.querySelector('.pcs[data-for="' + id + '"]'); const sig = k + ':' + l.map(s => s + '/' + (k === 'uf' ? d.sides[s].mode : '') + '/' + sideName(d, s)).join(',');
+      if (!ov || ov.dataset.sig !== sig) { if (ov) ov.remove(); ov = document.createElement('div'); ov.className = 'pcs'; ov.dataset.for = id; ov.dataset.k = k; ov.dataset.sig = sig;
+        ov.innerHTML = l.map(s => { const edit = k !== 'uf' || d.sides[s].mode === 'direct';
+          return '<div class="pcs-c" data-side="' + s + '">' + (edit ? '<span class="pcs-tag">' + core.esc(sideName(d, s)) + '</span><input type="text" inputmode="decimal" autocomplete="off" data-side="' + s + '" data-k="' + k + '" aria-label="' + core.esc(sideName(d, s) + ' ' + k) + '">' : '') + '</div>'; }).join('');
+        host.appendChild(ov); }
+      box.classList.add('pcs-hid'); host.classList.add('pcs-on'); place(box, ov);
+      ov.querySelectorAll('.pcs-c').forEach(cell => { const s = cell.dataset.side, c = d.sides[s]; if (!c) return; const inp = cell.querySelector('input');
+        if (inp) { if (document.activeElement !== inp) { const want = S(c[k]); if (inp.value !== want) inp.value = want; } inp.placeholder = ''; }
+        else { const h = ufCell(d, s); if (cell.dataset.h !== h) { cell.innerHTML = h; cell.dataset.h = h; } } }); });
+  }
+  // ---- typing ----------------------------------------------------------------------------------------------------------------------
+  function typed(inp, done) { const s = inp.dataset.side, k = inp.dataset.k, d = data(); if (!d.sides[s]) return; const v = S(inp.value).replace(',', '.');
+    if (k === 'volts' || k === 'amps') d.sides[s].mode = 'live';
+    d.sides[s][k] = v; core.cap.put(CID(), d, !done); if (!done) paint(); }
+  document.addEventListener('input', e => { const t = e.target; if (t && t.matches && t.matches('.pcs input')) typed(t, false); }, true);
+  document.addEventListener('change', e => { const t = e.target; if (t && t.matches && t.matches('.pcs input')) typed(t, true); }, true);
+  // ---- when to paint ---------------------------------------------------------------------------------------------------------------
+  let q = 0; const later = () => { if (q) return; q = 1; setTimeout(() => { q = 0; try { paint(); } catch (e) {} }, 30); };
+  ['call', 'shown', 'system', 'view', 'ready'].forEach(ev => core.on(ev, later));
+  let mo = null; const watch = () => { const f = frame(); if (!f || mo) return; mo = new MutationObserver(ms => { if (busy) return; if (ms.some(m => !(m.target.closest && m.target.closest('.pcs')))) later(); });
+    mo.observe(f, { childList: true, subtree: true }); };
+  setTimeout(() => { watch(); later(); }, 0); window.addEventListener('resize', later);
+  return { paint: () => { watch(); paint(); }, repSkip: id => { if (!on() || !core.layoutFields().some(F => F.id === CID())) return false; const v = V(); return id === v.volts || id === v.amps || id === v.uf; }, ratedText, migrate };
+});
+
 // ---- module file: modules/30-paused-calls.js
 // =====================================================================================================================================
 // MODULE paused-calls (parity stage 3, proof 0.88.0, Prompts no. 277; main app app/src/bridge/12-paused.js, 34j-hold.js).
@@ -10342,7 +10441,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '0.99.1';
+  const PROOF_VERSION = '1.00.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -11519,13 +11618,35 @@ PROOF_MODULES.define('autofill-test', core => {
   const CAP_NUM = { volts: { unit: 'V', max: 1000, min: 1, prec: 1, word: 'voltage' }, amps: { unit: 'A', max: 100, min: 0, prec: 2, word: 'amps' }, uf: { unit: 'µF', max: 200, min: 0, prec: 2, word: 'measured µF' } };
   const capStart = (c, side, key) => { const b = capBull(c, key); if (b !== null && b >= CAP_NUM[key].min && b <= CAP_NUM[key].max) return b;
     return key === 'volts' ? 340 : key === 'amps' ? (capKind(side) === 'HERM' ? 8 : 0.5) : (capPos(c.rating) ? Math.min(200, Number(c.rating)) : 5); };   // volts 340 (I-176, the main app's Fields capVolts)
+  // 1.00.0 (Prompts no. 331 stage 1): the sides come from FILE. Equipment 'Herm cap' / 'ODF cap' / 'IDF cap' (the Field's Save to) may hold a
+  // list ('5, 5' = Fan 1 + Fan 2); 'none' / '0' = no such capacitor (a 3-phase compressor has no Herm cap). A 'Herm cap' of '45/5' or '45 + 5'
+  // with no 'ODF cap' = a dual (Herm 45, Fan 5). Nothing on file = Settings 'Capacitor default sides' (Herm, Fan).
+  const capList = v => String(v == null ? '' : v).split(/\s*(?:[,;+&\/]|\band\b)\s*/i).map(x => x.trim()).filter(Boolean);
+  const capNone = v => /^(none|no|n\/?a|0|-+)$/i.test(String(v == null ? '' : v).trim());
+  const capDefKinds = () => { const k = String(setOf('capacitor default sides') || 'Herm, Fan').split(',').map(x => x.trim().toUpperCase()).map(x => (/^(ODF|FAN|OUTDOOR)/.test(x) ? 'FAN' : /^(IDF|INDOOR)/.test(x) ? 'IDF' : /^HERM/.test(x) ? 'HERM' : '')).filter(Boolean); return k.length ? k : ['HERM', 'FAN']; };
+  function capInit(Fid) { const F = (FCTL || []).find(x => x.id === Fid) || fieldById(Fid) || { id: Fid }, d = capBlank();
+    d.list = capDefKinds(); d.sides = {}; d.list.forEach(k => { d.sides[k] = capNewSide(d.method); });
+    const sp = specOf(Fid), cs = (sp && sp.cols) || {}, sc = (F.saveCols || []), raw = i => (sc[i] != null && cs[sc[i]] != null ? String(cs[sc[i]]).trim() : '');
+    let h = raw(0), o = raw(1); const ic = raw(2); if (!h && !o && !ic) return d;
+    if (!o && capList(h).length === 2 && !capNone(h)) { const l = capList(h); h = l[0]; o = l[1]; }   // a dual written in the Herm column
+    d.list = []; d.sides = {};
+    [['HERM', h, true], ['FAN', o, true], ['IDF', ic, false]].forEach(([k, v, dflt]) => { if (capNone(v)) return; const l = capList(v); if (!l.length) { if (dflt) { d.sides[k] = capNewSide(d.method); d.list.push(k); } return; }
+      l.forEach((x, i) => { const id = capId(k, i + 1); d.sides[id] = capNewSide(d.method); if (capPos(x)) d.sides[id].rating = String(Number(x)); d.list.push(id); }); });
+    if (!d.list.length) { d.sides.FAN = capNewSide(d.method); d.list = ['FAN']; }
+    d.list = capSort(d.list); return d; }
+  // ONE source: call.__cap[<Capacitor Field>]. The tester, the Entry boxes (module cap-split) and the scan all write it here; the old one-box
+  // Fields (Settings 'Capacitor value fields': volts, amps, µF) get the FIRST side so the old Visits columns / History / Compare keep working.
+  const capVals = () => { const l = String(setOf('capacitor value fields') || 'f:capVolts, f:capAmps, f:capUf').split(',').map(x => x.trim()); return { volts: l[0] || 'f:capVolts', amps: l[1] || 'f:capAmps', uf: l[2] || 'f:capUf' }; };
+  function capMirror(d) { const V = capVals(), s = d && (d.list || []).find(x => d.sides[x] && (String(d.sides[x].volts || '').trim() || String(d.sides[x].amps || '').trim()));
+    const c = s ? d.sides[s] : null; [['volts', V.volts], ['amps', V.amps]].forEach(([k, id]) => { const v = c ? String(c[k] || '').trim() : ''; if (v) call[id] = v; else delete call[id]; }); }
+  function capPut(Fid, d, quiet) { call.__cap = call.__cap || {}; if (d) call.__cap[Fid] = d; else delete call.__cap[Fid];
+    const txt = d ? capReport(d) : ''; if (txt) { call[Fid] = txt; includeOnUse(Fid); } else delete call[Fid]; capMirror(d); lsSet(K.call, call); if (!quiet) refreshEd(); }
   function closeCap() { const o = document.getElementById('proof-cap'); if (o) o.remove(); }
   function openCap(F) { try { closeWheel(); } catch (e) {}   /* 0.85.3 (Task no. 272 #5): one bottom box at a time, no touch guard left behind */
     closeCap(); closePick(); closeAsk(); closeFilter();
     const kept = (call.__cap || {})[F.id], d = kept ? JSON.parse(JSON.stringify(kept)) : capBlank();
-    if (!kept) { const sp = specOf(F.id), cs = sp ? sp.cols : {}, sc = ((FCTL.find(x => x.id === F.id) || F).saveCols || []), hc = cs[sc[0]], oc = cs[sc[1]], ic = cs[sc[2]];   // C7a: the rated µF from file are pre-picked; 0.26.0 (R10): which columns = the Field's Save to (herm, outdoor fan, indoor fan)
-      if (capPos(hc)) d.sides.HERM.rating = String(Number(hc)); if (capPos(oc)) d.sides.FAN.rating = String(Number(oc));
-      if (capPos(ic)) { d.sides.IDF = capNewSide(d.method); d.sides.IDF.rating = String(Number(ic)); d.list = capSort(d.list.concat(['IDF'])); } }
+    if (!kept) { const nd = capInit(F.id); d.list = nd.list; d.sides = nd.sides; }   // 1.00.0: the sides from file (lists, 'none', a dual); C7a: the rated µF pre-picked
+
     let active = d.list[0], pend = null, setOpen = false;
     const el = document.createElement('div'); el.id = 'proof-cap'; el.setAttribute('role', 'dialog');
     const mark = r => (r.status === 'pass' ? [ICON.check, '#10b981', 'pass'] : r.status === 'fail' ? [ICON.cross, '#ef4444', 'fail'] : [ICON.dot, '#8a97a8', 'pending']);
@@ -11592,15 +11713,15 @@ PROOF_MODULES.define('autofill-test', core => {
       if (b.classList.contains('pc-choose')) { openNum(b.dataset.key); return; }
       const a = b.dataset.a; if (!a) return;
       if (a === 'cancel') { settle(); closeCap(); return; }
-      if (a === 'clear') { if (call.__cap) delete call.__cap[F.id]; delete call[F.id]; lsSet(K.call, call); closeCap(); refreshEd(); return; }
+      if (a === 'clear') { capPut(F.id, null, true); closeCap(); refreshEd(); return; }   // 1.00.0: the Entry boxes too
       if (a === 'use') { settle(); const txt = capReport(d); if (!txt) { say('Enter at least one valid measurement.', 'warn'); return; }
-        call.__cap = call.__cap || {}; call.__cap[F.id] = JSON.parse(JSON.stringify(d)); call[F.id] = txt; includeOnUse(F.id); lsSet(K.call, call); closeCap(); refreshEd(); }
+        capPut(F.id, JSON.parse(JSON.stringify(d)), true); closeCap(); refreshEd(); }   // 1.00.0: one source (the Entry boxes show it)
     });
     document.body.appendChild(el); render();
   }
   // Use results / Done: the line goes in the report (the main app's tool sets the value approved and in the report)
   function includeOnUse(id) { callView.included = callView.included || {}; callView.included[id] = true; saveView(); }
-  function refreshEd() { try { setTimeout(() => { try { syncMirrors(); paintDebug(); paintSpec(); } catch (x) {} }, 0); document.querySelectorAll('#viewport-canvas-frame .proof-box').forEach(bx => { const k = bx.dataset.key; if (k && k in call || k) bx.value = valOf(k); }); applyVis(); paintInc(); paintReport(); paintNotes(); } catch (e) {} }
+  function refreshEd() { try { setTimeout(() => { try { syncMirrors(); paintDebug(); paintSpec(); } catch (x) {} try { MC('cap-split', 'paint'); } catch (x) {} }, 0); document.querySelectorAll('#viewport-canvas-frame .proof-box').forEach(bx => { const k = bx.dataset.key; if (k && k in call || k) bx.value = valOf(k); }); applyVis(); paintInc(); paintReport(); paintNotes(); } catch (e) {} }
   // ---- filter size: the main app's three wheels ----
   const F_WHOLE_B = range(40, 6), F_THICK_B = ['5', '4', '3', '2', '1'];   // 0.56.0 (H10): the built-in lists; the sheet's lists win
   let F_WHOLE = F_WHOLE_B, F_THICK = F_THICK_B; const filterLists = () => { F_WHOLE = filterWidths(setOf('filter widths')) || F_WHOLE_B; const t = numList(setOf('filter thicknesses')).filter(x => /^\d$/.test(x)); F_THICK = t.length ? t.map(Number).sort((a, b) => b - a).map(String) : F_THICK_B; };
@@ -11756,6 +11877,7 @@ PROOF_MODULES.define('autofill-test', core => {
         if (!isIncluded(F.id) || F.inReport === 'no') return; const v = String(call[F.id] == null ? '' : call[F.id]).trim();
         if (!v && callView.view !== 'all' && !fieldShown(F.id)) return;   // 0.67.0 (Task no. 225 R2): a Field the template hides is never an empty Pending line   // C7a: Fields 'In report' no = never in the report
         if (F.id === 'f:scFinding' && foldsFinding()) return;   // 0.85.0: folded onto the SC line
+        if (MC('cap-split', 'repSkip', F.id)) return;   // 1.00.0: the one-box capacitor volts / amps / µF lines: the Capacitor line says it per side
         /* 0.99.1 (no. 330): an UNapproved answer on a highlighted line is Pending (0.98.0 dropped it); only the line tap takes a line off */
         if ((!v || (commentOf(F) && !okOf(F.id))) && String(setOf('report empty readings') || '').trim().toLowerCase() === 'hide') return;   /* 0.99.1: hide = no Pending lines at all (empty readings AND unapproved answers) */   // 0.98.0: Settings 'Report empty readings' = hide (no empty reminder lines)
         out.push({ id: F.id, F, label: p.proofLabel || F.name, v, pending: !v || (!!commentOf(F) && !okOf(F.id)), at: n }); }))); });
@@ -16151,6 +16273,8 @@ PROOF_MODULES.define('autofill-test', core => {
       // 0.94.0 (no. 316 S1): report-style: the rated value of a Field (file spec / target), the capacitor tool's sides, a Field's Scope
       specRated: id => { const F = (FCTL || []).find(x => x.id === id) || fieldById(id), sp = (F && hintOf(F)) || specOf(id); return sp && sp.v != null && String(sp.v).trim() !== '' ? String(sp.v).trim() : ''; },
       capSides: id => { const d = (call.__cap || {})[id]; if (!d || !d.sides) return []; return d.list.filter(s => d.sides[s]).map(s => { const c = d.sides[s], r = capResult(c, d.tolerance); return { side: s, name: capName(d, s), rating: c.rating, measured: r.measured, status: r.status, percent: r.percent }; }).filter(x => x.measured !== null); },
+      cap: Object.freeze({ init: id => capInit(id), get: id => { const d = (call.__cap || {})[id]; return d ? JSON.parse(JSON.stringify(d)) : null; }, put: (id, d, quiet) => capPut(id, d ? JSON.parse(JSON.stringify(d)) : null, quiet),   // 1.00.0 (no. 331): module cap-split
+        result: (c, t) => capResult(c, t), name: (d, s) => capName(d, s), label: (d, s) => capLabel(d, s), kind: s => capKind(s), report: d => capReport(d), vals: () => capVals(), refresh: () => refreshEd(), open: id => { const F = (FCTL || []).find(x => x.id === id) || fieldById(id); if (F) openCap(F); } }),
       goView: v => goView(v), hasView: v => (engineState.rows || []).some(r => r.view === v), scrollEl: () => document.getElementById('viewport-outer-scroller'),   // 0.95.0 (same-spot)
       scopeOf: id => String(((SCOPE || {})[id]) || ((FCTL || []).find(x => x.id === id) || {}).scope || '').toLowerCase(), sysOrder: () => (call.__sys && call.__sys.order ? call.__sys.order.slice() : []), sysArea: id => ((call.__sys || {}).areas || {})[id] || '',
       addSettings: (start, values) => { Object.keys(start || {}).forEach(k => { if (!(k in SETTING_START)) SETTING_START[k] = start[k]; }); Object.keys(values || {}).forEach(k => { if (!(k in SETTING_VALUES)) SETTING_VALUES[k] = values[k]; }); },

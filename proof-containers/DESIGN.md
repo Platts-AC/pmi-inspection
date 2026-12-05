@@ -1383,3 +1383,7 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 
 ## 0.99.1 (Prompts no. 330)
 - Two layers: callView.included (the line, label tap) and call.__ok (the answer, box tap). core/03 unapprovedAnswer(id) = a comment Field not approved; core/15 save and core/14 realVal blank it. core/04 reportItems: an unapproved answer is Pending; 'report empty readings' = hide drops every Pending line.
+
+## 1.00.0 (Prompts no. 331 stage 1: capacitor)
+- core/04: capInit(Fid) = the sides from the Field's Save to columns (lists, 'none', a dual); capPut(Fid, d) = the ONE write path (call.__cap, the Capacitor text, include, capMirror = the first side into the one-box Fields). Door core.cap (init / get / put / result / name / label / kind / report / vals / refresh / open).
+- module 28-cap-split: overlays one input per side on the volts / amps rows and a result cell per side on the µF row, inside the box's partition (the box and its .proof-face hidden); repainted on call / shown / system / view and on any redraw of the Entry frame (MutationObserver). reportItems hook MC('cap-split', 'repSkip').
