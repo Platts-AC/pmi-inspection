@@ -1167,7 +1167,8 @@ body.light-theme .ps-row.nobox .ps-lab,body.light-theme .ps-row.nobox .ps-val,bo
 #proof-scan .ps-foot .ps-primary{background:#0f766e;border-color:#5eead4;color:#f0fdfa}#proof-scan .ps-foot button[disabled]{opacity:.5}
 /* 0.63.0 (no. 216): Panels: the drag / collapse / expand bar, the dim layer */
 .proof-pbar{display:flex;align-items:center;gap:4px;min-height:44px;margin:-6px -6px 6px;padding:0 4px;touch-action:none;cursor:grab;border-bottom:1px solid #2b4f7e;user-select:none;-webkit-user-select:none}
-.proof-pbar.grip-only,.proof-pbar.no-drag{cursor:default}.proof-pbar .pg-fill{flex:1;align-self:stretch}
+.proof-pbar.grip-only,.proof-pbar.no-drag{cursor:default}
+.proof-pbar.p-stretch{cursor:ns-resize}.proof-pbar .pg-keep{flex:0 1 auto;min-width:0}.proof-pbar .pg-fill{flex:1;align-self:stretch}
 .proof-pbar .pg-grip{display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#94a3b8;font:20px system-ui,sans-serif;cursor:grab;touch-action:none}
 .proof-pbar button{min-width:44px;min-height:40px;border-radius:8px;border:1px solid #2b4f7e;background:#0f213a;color:#e2e8f0;font:700 16px system-ui,sans-serif;padding:0 8px}
 .proof-pdragging{opacity:.92;box-shadow:0 12px 32px rgba(0,0,0,.7)!important}
@@ -4284,7 +4285,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.06.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.07.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4294,7 +4295,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.06.1', stamp: '2026-12-05 13:45:03', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.07.0', stamp: '2026-12-05 16:13:24', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -9743,8 +9744,9 @@ PROOF_MODULES.define('pt', core => {
 //  Off:     Settings 'Capacitor split boxes' = no -> the old one-box rows, as 0.99.
 // =====================================================================================================================================
 PROOF_MODULES.define('cap-split', core => {
-  core.addSettings({ 'capacitor box both': 'stacked', 'capacitor decimals': 'volts 1, amps 2, uf 3', 'capacitor range decimals': 'volts 3, amps 3, uf 3', 'capacitor report choice': 'auto', 'capacitor range hints': 'yes', 'capacitor wheel': 'amps, uf', 'capacitor volts to line voltage': 'yes', 'line voltage field': 'f:lineVoltage', 'capacitor split boxes': 'yes', 'capacitor field': 'f:capTest', 'capacitor value fields': 'f:capVolts, f:capAmps, f:capUf', 'capacitor default sides': 'Herm, Fan' },
-    { 'capacitor box both': ['stacked', 'side by side'], 'capacitor decimals': '*', 'capacitor range decimals': '*', 'capacitor report choice': ['auto', 'bench', 'live', 'both'], 'capacitor range hints': ['yes', 'no'], 'capacitor wheel': '*', 'capacitor volts to line voltage': ['yes', 'no'], 'line voltage field': '*', 'capacitor split boxes': ['yes', 'no'], 'capacitor field': '*', 'capacitor value fields': '*', 'capacitor default sides': '*' });
+  core.addSettings({ 'capacitor box shows': 'both', 'capacitor box font': '', 'capacitor box two-line font': '12', 'capacitor box small font': '9', 'capacitor box min font': '8', 'capacitor tabs in bar': 'yes', 'capacitor box both': 'stacked', 'capacitor decimals': 'volts 1, amps 2, uf 3', 'capacitor range decimals': 'volts 3, amps 3, uf 3', 'capacitor report choice': 'auto', 'capacitor range hints': 'yes', 'capacitor wheel': 'amps, uf', 'capacitor volts to line voltage': 'yes', 'line voltage field': 'f:lineVoltage', 'capacitor split boxes': 'yes', 'capacitor field': 'f:capTest', 'capacitor value fields': 'f:capVolts, f:capAmps, f:capUf', 'capacitor default sides': 'Herm, Fan' },
+    { 'capacitor box shows': ['both', 'report choice'], 'capacitor box font': '*', 'capacitor box two-line font': '*', 'capacitor box small font': '*', 'capacitor box min font': '*', 'capacitor tabs in bar': ['yes', 'no'], 'capacitor box both': ['stacked', 'side by side'], 'capacitor decimals': '*', 'capacitor range decimals': '*', 'capacitor report choice': ['auto', 'bench', 'live', 'both'], 'capacitor range hints': ['yes', 'no'], 'capacitor wheel': '*', 'capacitor volts to line voltage': ['yes', 'no'], 'line voltage field': '*', 'capacitor split boxes': ['yes', 'no'], 'capacitor field': '*', 'capacitor value fields': '*', 'capacitor default sides': '*' },
+    (() => { const px = v => (/^\d+(\.\d+)?$/.test(String(v).trim()) && Number(v) >= 6 && Number(v) <= 30 ? '' : 'must be a size from 6 to 30 (px)'); return { 'capacitor box font': px, 'capacitor box two-line font': px, 'capacitor box small font': px, 'capacitor box min font': px }; })());   /* 1.07.0 (no. 338 #3): the box sizes from the sheet */
   core.addLabels({
     'cap.rated': ['Rated {list} µF', '1.00.0 Entry: the Capacitor box before any test (the ratings on file, greyed); {list} = 45 + 5'],
     'cap.ratedfan': ['Rated {list} µF fan', '1.00.0 Entry: the Capacitor box before any test when the unit has only a fan capacitor'],
@@ -9758,6 +9760,7 @@ PROOF_MODULES.define('cap-split', core => {
     'cap.bench': ['Bench µF', '1.02.0 tester: the bench-test µF of this side (kept next to the under-load result)'], 'cap.replaced': ['replaced capacitor', '1.02.0 report: after a side the tech replaced'],
     'cap.repltoggle': ['Replaced capacitor', '1.02.0 tester: this side was replaced'], 'cap.nofan': ['No fan capacitor?', '1.02.0: a dual on file with only the Herm half measured'],
     'cap.noherm': ['No Herm capacitor?', '1.02.0: a dual on file with only the fan half measured'], 'cap.none': ['None on this unit', '1.02.0: the answer that removes that side'], 'cap.skip': ['Leave blank', '1.02.0: the answer that keeps the side empty'],
+    'cap.tag': ['{side} {unit}', '1.07.0 Entry: the name in a split capacitor box; {side} = Herm / Fan 1, {unit} = the row\'s unit (V, A, µF)'], 'cap.passmark': ['✓', '1.07.0 Entry: after a passing capacitor result'], 'cap.failmark': ['✗', '1.07.0 Entry: after a failing capacitor result'],
     'cap.benchtag': ['B', '1.02.0 Entry: the bench result in a µF box'], 'scan.capfull': ['that capacitor is already entered: kept', '1.03.0 Scan review: a capacitor screen for a side already filled (never overwritten)'], 'scan.capkept': ['kept: {side} already entered', '1.05.0 Scan review + history: the screen was NOT filled because that side is entered'],
     'scan.capreplace': ['Replace with this reading', '1.05.0 Scan review: overwrite that side with the screen'], 'scan.capadd': ['Add as {side}', '1.05.0 Scan review: a new side (Fan 2) for the screen'], 'scan.capbench': ['Capacitor bench test', '1.05.0 Scan review: a bench / capacitance reading (one µF)'],
     'cap.line.live': ['{side} [{rated} µF rated, ]{uf} µF under load[ ({pct})][, {result}][, {replaced}]{details}', '1.04.0 report: one capacitor side, UNDER LOAD. {side} {rated} {uf} {pct} {result} {replaced} {details}; a [part] is dropped when a {placeholder} in it is empty'],
@@ -9803,14 +9806,15 @@ PROOF_MODULES.define('cap-split', core => {
     st.textContent = '.proof-box.pcs-hid{opacity:0!important;pointer-events:none!important}' +
       '.pcs{position:absolute;display:flex;gap:3px;z-index:6;box-sizing:border-box}.pcs-on .proof-face{opacity:0!important;pointer-events:none!important}' +
       '.pcs-c{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px solid var(--proof-line,#3b4656);border-radius:6px;background:var(--proof-box-bg,rgba(255,255,255,.04));box-sizing:border-box;overflow:hidden}' +
-      '.pcs-c input{width:100%;height:100%;border:0;background:transparent;color:inherit;font:inherit;font-size:15px;text-align:center;padding:8px 2px 0;box-sizing:border-box;outline:none}' +
+      '.pcs-c input{width:100%;height:100%;border:0;background:transparent;color:inherit;font:inherit;font-size:var(--pcs-fs);text-align:center;padding:calc(var(--pcs-sm) - 1px) 2px 0;box-sizing:border-box;outline:none}' +
       '.pcs-c input::placeholder{color:#8a97a8;opacity:.7}' +
-      '.pcs-tag{position:absolute;left:4px;top:1px;font-size:9px;line-height:11px;color:#8a97a8;pointer-events:none;white-space:nowrap}' +
-      '.pcs-uf{font-size:14px;line-height:15px;padding-top:7px;white-space:nowrap}.pcs-pc{font-size:10px;line-height:11px;white-space:nowrap}' +
-      '.pcs-two{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:8px;line-height:13px;font-size:12px;white-space:nowrap;max-width:100%;min-width:0;overflow:hidden}.pcs-c>.pcs-two{width:100%}.pcs-two.pcs-side{flex-direction:row;gap:3px;font-size:11px}.pcs-two .pcs-bar{color:#64748b}.pcs-two .pcs-l{overflow:hidden;text-overflow:ellipsis}' +
+      '.pcs-tag{position:absolute;left:4px;top:0;font-size:var(--pcs-sm);line-height:calc(var(--pcs-sm) + 1px);color:#8a97a8;pointer-events:none;white-space:nowrap}' +
+      '.pcs-uf{font-size:var(--pcs-fs);line-height:1.05;padding-top:calc(var(--pcs-sm) - 2px);white-space:nowrap;display:flex;align-items:center;gap:2px}.pcs-pc{font-size:calc(var(--pcs-sm) + 1px);line-height:1.1;white-space:nowrap}' +
+      '.pcs-two{position:absolute;left:4px;right:2px;top:calc(var(--pcs-sm) + 1px);display:flex;flex-direction:column;align-items:flex-start;font-size:var(--pcs-f2);line-height:.95;white-space:nowrap}.pcs-two .pcs-l{display:flex;align-items:center;gap:2px;height:.95em}.pcs-two.pcs-side{flex-direction:row;align-items:center;gap:3px;bottom:1px}.pcs-two .pcs-bar{color:#64748b}' +   /* 1.07.0 (no. 338 #1): two lines under the name, each icon beside its number */
+      '#proof-cap .proof-pbar>.pc-tabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin:0}#proof-cap .proof-pbar>.pc-tabs::-webkit-scrollbar{display:none}' +   /* 1.07.0 (no. 338 #7): the side tabs in the drag bar */
       '.pcs-pass{color:#10b981}.pcs-fail{color:#ef4444}.pcs-wait{color:#8a97a8}' +
       '.proof-box.pcs-rated::placeholder{color:#8a97a8;opacity:.8;font-style:italic}' +
-      '.pcs-hi,.pcs-lo{position:absolute;right:3px;font-size:9px;line-height:10px;color:#8a97a8;pointer-events:none;white-space:nowrap}.pcs-hi{top:1px}.pcs-lo{bottom:1px}.pcs-c.pcs-whl input{cursor:pointer}' +
+      '.pcs-hi,.pcs-lo{position:absolute;right:3px;font-size:var(--pcs-sm);line-height:calc(var(--pcs-sm) + 1px);color:#8a97a8;pointer-events:none;white-space:nowrap}.pcs-hi{top:0}.pcs-lo{bottom:0}.pcs-hide{visibility:hidden}.pcs-uhid{visibility:hidden!important}.pcs-c.pcs-whl input{cursor:pointer}' +
       '#proof-cap .pc-type{width:72px;min-height:44px;margin-left:8px;padding:6px;border:1px solid #64748b;border-radius:8px;background:transparent;color:inherit;font:inherit;align-self:center;box-sizing:border-box}' +
       '#proof-cap button,#proof-cap .pc-add,#proof-cap .pc-tab,#proof-cap summary{min-height:44px!important;box-sizing:border-box}#proof-cap .pc-add{font-size:14px!important;padding:0 12px!important}#proof-cap summary{display:flex;align-items:center;cursor:pointer}' +
       '#proof-cap .pc-chip,#proof-cap .pc-pill{min-width:64px;border-radius:22px!important}#proof-cap .pc-chip.on,#proof-cap .pc-pill.on{border-color:#22d3ee!important;color:#22d3ee!important;background:#083344!important}' +
@@ -9822,7 +9826,7 @@ PROOF_MODULES.define('cap-split', core => {
       '#proof-cap [hidden]{display:none!important}#proof-cap .pc-tabs{gap:5px!important}#proof-cap{scroll-padding-bottom:64px}#proof-cap .pc-bar{display:none}#proof-cap .pc-foot button{min-height:44px!important}#proof-cap .pc-foot{padding:5px 10px 6px!important}#proof-cap .pc-top{padding-top:0!important}' +   /* 1.06.0: the OK window = the bench Pass window, the V / A ranges = the Entry hints: no extra lines */
       '#proof-cap svg.pc-ic,#proof-cap .pc-ic{display:inline-block!important;vertical-align:-3px}#proof-cap .pc-two>.pc-sec{flex:0 0 22px;margin:0!important;color:#94a3b8;display:flex;align-items:center;justify-content:center}#proof-cap .pc-two>.pc-sec svg{width:18px;height:18px}' +
       '#proof-cap .pc-tols .pc-chip{min-width:44px!important}#proof-cap .pc-tols .pc-pill{font-size:13px!important;padding:0 8px!important}#proof-cap .pc-report{white-space:normal!important;max-height:none!important;overflow:visible!important}#proof-cap{display:flex!important;flex-direction:column}#proof-cap>.pc-body{flex:1 0 auto}#proof-cap>.pc-foot{flex:0 0 auto}#proof-cap .pc-wheels .pc-pclose{min-width:44px;align-self:center;margin-left:6px}#proof-cap .pc-row .pc-settings{flex:0 0 auto;margin:0!important}#proof-cap .pc-row .pc-settings summary{padding:0 10px;border:1px solid #2b4f7e;border-radius:8px}#proof-cap .pc-row:has(.pc-settings[open]){flex-wrap:wrap}#proof-cap .pc-settings[open]{flex:1 1 100%!important}#proof-cap .pc-settings[open] .pc-setrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}' +
-      '#proof-cap .pc-ic{vertical-align:-3px}.pcs-ic svg{width:11px;height:11px;vertical-align:-1px;margin-right:1px}#proof-cap .pc-settings{margin:2px 0}' +
+      '#proof-cap .pc-ic{vertical-align:-3px}.pcs-ic{display:inline-flex;flex:0 0 auto}.pcs-ic svg{width:.9em;height:.9em}#proof-cap .pc-settings{margin:2px 0}' +
       'body.light-theme #proof-cap .pc-pick,body.light-theme #proof-cap .pc-foot{background:#fff}body.light-theme #proof-cap .pc-res{color:#475569}body.light-theme #proof-cap .pc-res.pc-pass,body.light-theme #proof-cap .pc-sum .pc-pass{color:#047857}body.light-theme #proof-cap .pc-res.pc-fail,body.light-theme #proof-cap .pc-sum .pc-fail{color:#b91c1c}body.light-theme #proof-cap .pc-report{color:#475569}' +
       '#proof-cap .pc-sec{margin:6px 0 0;font-weight:700;color:#cbd5e1;font-size:13px;letter-spacing:.02em}#proof-cap .pc-brange{font-size:13px;color:#94a3b8;margin:0 0 4px}#proof-cap .pc-foot button{flex:1 1 0;min-height:48px!important}#proof-cap .pc-settings[open]{display:flex;flex-wrap:wrap;gap:6px}#proof-cap .pc-settings summary{flex:1 1 100%}' +
       'body.light-theme #proof-cap .pc-sec{color:#334155}body.light-theme #proof-cap .pc-brange{color:#475569}body.light-theme #proof-cap .pc-chip.on,body.light-theme #proof-cap .pc-pill.on{color:#0e7490!important;border-color:#0e7490!important;background:#ecfeff!important}body.light-theme .pcs-hi,body.light-theme .pcs-lo{color:#475569}' +
@@ -9830,41 +9834,72 @@ PROOF_MODULES.define('cap-split', core => {
     document.head.appendChild(st); }
   // ---- paint ----------------------------------------------------------------------------------------------------------------------
   let busy = false;
-  function place(box, ov) { const par = ov.parentElement; if (!par) return; if (getComputedStyle(par).position === 'static') par.style.position = 'relative';
-    const r = box.getBoundingClientRect(), pr = par.getBoundingClientRect(); ov.style.left = (r.left - pr.left + par.scrollLeft) + 'px'; ov.style.top = (r.top - pr.top + par.scrollTop) + 'px';
-    ov.style.width = r.width + 'px'; ov.style.height = r.height + 'px'; }
+  // the typed volts / amps: the same rule (the value font down to 10, then the hints hide in that cell); a name that runs into a hint hides the hints
+  let ctx2 = null; const textW = (t, font) => { try { if (!ctx2) ctx2 = document.createElement('canvas').getContext('2d'); ctx2.font = font; return ctx2.measureText(t).width; } catch (e) { return 0; } };
+  function fitInput(cell, z) { const inp = cell.querySelector('input'); if (!inp) return; const hints = Array.from(cell.querySelectorAll('.pcs-hi, .pcs-lo')).filter(h => h.textContent), tagE = cell.querySelector('.pcs-tag'); hints.forEach(h => h.classList.remove('pcs-hide'));
+    const c = cell.getBoundingClientRect(), cs = getComputedStyle(inp), on = () => hints.filter(h => !h.classList.contains('pcs-hide')).map(h => G(h.getBoundingClientRect(), z.sm));
+    const tr = fs => { const w = textW(inp.value || '', cs.fontStyle + ' ' + cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily), pt = z.sm - 1, cy = c.top + pt + (c.height - pt) / 2; return { left: c.left + (c.width - w) / 2, right: c.left + (c.width + w) / 2, top: cy - 0.38 * fs, bottom: cy + 0.38 * fs }; };
+    if (tagE && on().some(h => hit(G(tagE.getBoundingClientRect(), z.sm), h))) hints.forEach(h => h.classList.add('pcs-hide'));
+    const bad = fs => { const t = tr(fs); return t.right > c.right - 2 || on().some(h => hit(t, h)); };
+    let fs = z.fs; const floor = Math.max(z.min, Math.min(10, fs)); let g = 0; while (inp.value && bad(fs) && fs > floor && g++ < 60) fs = Math.max(floor, fs - 0.5);
+    if (inp.value && bad(fs)) hints.forEach(h => h.classList.add('pcs-hide')); while (inp.value && bad(fs) && fs > z.min && g++ < 90) fs = Math.max(z.min, fs - 0.5);
+    inp.style.fontSize = fs + 'px'; cell.dataset.fs = String(fs); }
+  // 1.07.0 (no. 338 #2): the unit (V / A / µF, the row's sub label) moves inside each cell ('Fan V'); the split row takes its room too
+  const unitEl = host => Array.from(host.querySelectorAll(':scope > div')).find(x => x.classList.contains('absolute') && x.classList.contains('inset-0') && x.querySelector('span[data-fs0]') && !x.closest('.pcs'));
+  function place(box, ov, uEl) { const par = ov.parentElement; if (!par) return; if (getComputedStyle(par).position === 'static') par.style.position = 'relative';
+    const r = box.getBoundingClientRect(), pr = par.getBoundingClientRect(), right = Math.max(r.right, pr.right - 4);   /* every capacitor row the same width (the uF row has no unit but lines up) */ ov.style.left = (r.left - pr.left + par.scrollLeft) + 'px'; ov.style.top = (r.top - pr.top + par.scrollTop) + 'px';
+    ov.style.width = (right - r.left) + 'px'; ov.style.height = r.height + 'px'; }
   const benchOf = (d, c) => (String(c.bench || '').trim() !== '' ? core.cap.result(Object.assign({}, c, { mode: 'direct', uf: c.bench }), d.tolerance) : null);
-  const mk = r => (r.status === 'pass' ? ' ✓' : r.status === 'fail' ? ' ✗' : ''), pcT = r => (r.percent === null ? '' : (r.percent >= 0 ? '+' : '') + r.percent.toFixed(1) + '%'), clsOf = r => (r.status === 'pass' ? 'pcs-pass' : r.status === 'fail' ? 'pcs-fail' : 'pcs-wait');
+  const mk = r => (r.status === 'pass' ? ' ' + core.T('cap.passmark') : r.status === 'fail' ? ' ' + core.T('cap.failmark') : ''), pcT = r => (r.percent === null ? '' : (r.percent >= 0 ? '+' : '') + r.percent.toFixed(1) + '%'), clsOf = r => (r.status === 'pass' ? 'pcs-pass' : r.status === 'fail' ? 'pcs-fail' : 'pcs-wait');
   // 1.06.0 (no. 335): 'Capacitor decimals' / 'Capacitor range decimals' (core.cap.fmt / rng); the bench is marked with the cap-bench icon
-  function ufCell(d, s) { const c = d.sides[s], b = benchOf(d, c); let r = core.cap.result(c, d.tolerance); const name = sideName(d, s), U = (x, bench) => core.esc(core.cap.ufOf(x, c, bench)), ic = '<span class="pcs-ic">' + core.cap.icon('cap-bench') + '</span>';
+  // 1.07.0 (no. 338): '[bolt] 9.899 ✓' / '[tube] 9.750 ✓' on two lines; Settings 'Capacitor box shows' = both / report choice; ✓ ✗ from Labels
+  const showOf = (d, c) => (/^report/i.test(S(core.setOf('capacitor box shows'))) ? core.cap.choice(c, d.tolerance) || 'both' : 'both');
+  const tagOf = (d, s, unit) => core.T('cap.tag', { side: sideName(d, s), unit: unit || '' }).replace(/\s+/g, ' ').trim();
+  function ufCell(d, s, unit) { const c = d.sides[s], show = showOf(d, c); let b = benchOf(d, c); const r = core.cap.result(c, d.tolerance); if (show === 'live' && r.measured !== null) b = null;
+    const live = r.measured !== null && !(show === 'bench' && b), U = (x, bench) => core.esc(core.cap.ufOf(x, c, bench)), ic = n => '<span class="pcs-ic">' + core.cap.icon(n) + '</span>', tag = '<span class="pcs-tag">' + core.esc(tagOf(d, s, unit)) + '</span>';
     const rng = b && r.lo != null ? '<span class="pcs-hi">' + core.esc(core.cap.rng(r.hi, 'uf')) + '</span><span class="pcs-lo">' + core.esc(core.cap.rng(r.lo, 'uf')) + '</span>' : '';   /* 1.04.0: the bench pass window */
-    if (b && r.measured === null) return '<span class="pcs-tag">' + core.esc(name) + '</span>' + rng + '<span class="pcs-uf ' + clsOf(b) + '">' + ic + U(b, true) + '</span><span class="pcs-pc ' + clsOf(b) + '">' + core.esc(pcT(b) + mk(b)) + '</span>';
-    if (b) { const side = /^side/i.test(String(core.setOf('capacitor box both') || '')), L = '<span class="pcs-l ' + clsOf(r) + '">' + U(r, false) + core.esc(mk(r)) + '</span>', B2 = '<span class="pcs-l ' + clsOf(b) + '">' + ic + core.esc(core.cap.ufOf(b, c, true) + mk(b)) + '</span>';   /* 1.06.1 (no. 336 #3): both lines fit */
-      return '<span class="pcs-tag">' + core.esc(name) + '</span>' + rng + '<span class="pcs-two' + (side ? ' pcs-side' : '') + '">' + L + (side ? '<span class="pcs-bar">|</span>' : '') + B2 + '</span>'; }
-    if (r.measured === null) return '<span class="pcs-tag">' + core.esc(name) + '</span><span class="pcs-uf pcs-wait">' + core.esc(core.T('cap.wait')) + '</span>';
-    const cls = r.status === 'pass' ? 'pcs-pass' : r.status === 'fail' ? 'pcs-fail' : 'pcs-wait', pc = r.percent === null ? '' : (r.percent >= 0 ? '+' : '') + r.percent.toFixed(1) + '%';
-    return '<span class="pcs-tag">' + core.esc(name) + '</span><span class="pcs-uf ' + cls + '">' + U(r, false) + '</span><span class="pcs-pc ' + cls + '">' + core.esc(pc + (r.status === 'pass' ? ' ✓' : r.status === 'fail' ? ' ✗' : '')) + '</span>'; }
+    if (b && !live) return tag + rng + '<span class="pcs-uf ' + clsOf(b) + '">' + ic('cap-bench') + U(b, true) + '</span><span class="pcs-pc ' + clsOf(b) + '">' + core.esc(pcT(b) + mk(b)) + '</span>';
+    if (b) { const side = /^side/i.test(S(core.setOf('capacitor box both'))), L = '<span class="pcs-l ' + clsOf(r) + '">' + ic('cap-live') + '<span class="pcs-n">' + U(r, false) + core.esc(mk(r)) + '</span></span>', B2 = '<span class="pcs-l ' + clsOf(b) + '">' + ic('cap-bench') + '<span class="pcs-n">' + core.esc(core.cap.ufOf(b, c, true) + mk(b)) + '</span></span>';
+      return tag + rng + '<span class="pcs-two' + (side ? ' pcs-side' : '') + '">' + L + (side ? '<span class="pcs-bar">|</span>' : '') + B2 + '</span>'; }
+    if (r.measured === null) return tag + '<span class="pcs-uf pcs-wait">' + core.esc(core.T('cap.wait')) + '</span>';
+    return tag + '<span class="pcs-uf ' + clsOf(r) + '">' + ic('cap-live') + U(r, false) + '</span><span class="pcs-pc ' + clsOf(r) + '">' + core.esc(pcT(r) + mk(r)) + '</span>'; }
+  // 1.07.0 (no. 338 #3): sizes from Settings (blank = the box's own Font size: the Items row, the section gear); auto-fit down to 10, then
+  // the range hints hide in that cell, then down to 'Capacitor box min font'
+  const num = (k, dflt) => { const n = Number(S(core.setOf(k))); return S(core.setOf(k)) !== '' && isFinite(n) && n >= 6 && n <= 30 ? n : dflt; };
+  const sizes = box => { const own = parseFloat(getComputedStyle(box).fontSize) || 14; return { fs: num('capacitor box font', own), f2: num('capacitor box two-line font', 12), sm: num('capacitor box small font', 9), min: num('capacitor box min font', 8) }; };
+  const G = (r, fs) => { const cy = (r.top + r.bottom) / 2; return { left: r.left, right: r.right, top: cy - 0.38 * fs, bottom: cy + 0.38 * fs }; };   /* the digits' own height (not the line box) */
+  const hit = (a, b) => a.right > b.left - 2 && b.right > a.left - 2 && a.bottom > b.top + 0.5 && b.bottom > a.top + 0.5;
+  function fitCell(cell, z) { const two = cell.querySelector('.pcs-two'), one = cell.querySelector('.pcs-uf'); if (!two && !one) return; const tgt = two || one, lines = two ? Array.from(two.querySelectorAll('.pcs-l')) : Array.from(cell.querySelectorAll('.pcs-uf, .pcs-pc'));
+    const hints = Array.from(cell.querySelectorAll('.pcs-hi, .pcs-lo')).filter(h => h.textContent), tagE = cell.querySelector('.pcs-tag'); hints.forEach(h => h.classList.remove('pcs-hide'));
+    const bad = () => { const c = cell.getBoundingClientRect(), I = { left: c.left + 1, right: c.right - 1, top: c.top + 1, bottom: c.bottom - 1 }, others = hints.filter(h => !h.classList.contains('pcs-hide')).concat(tagE ? [tagE] : []).map(h => G(h.getBoundingClientRect(), z.sm)), fsNow = parseFloat(tgt.style.fontSize) || z.f2;
+      return lines.some(l => { const r0 = l.getBoundingClientRect(), r = G(r0, two ? fsNow : parseFloat(getComputedStyle(l).fontSize) || fsNow); return r0.right > I.right + 0.5 || r0.left < I.left - 0.5 || r0.bottom > I.bottom + 1 || r0.top < I.top - 1 || (two && others.some(o => hit(r, o))) || (!two && others.slice(0, hints.filter(h => !h.classList.contains('pcs-hide')).length).some(o => hit(r, o))); }); };
+    if (two && two.classList.contains('pcs-side') && two.scrollWidth > two.clientWidth + 1) two.classList.remove('pcs-side');   /* side by side only where it fits */
+    let fs = two ? z.f2 : z.fs; tgt.style.fontSize = fs + 'px'; const floor = Math.max(z.min, Math.min(10, fs)); let g = 0;
+    while (bad() && fs > floor && g++ < 60) { fs = Math.max(floor, fs - 0.5); tgt.style.fontSize = fs + 'px'; }
+    if (bad() && hints.length) { hints.forEach(h => h.classList.add('pcs-hide')); }   /* Danny 15:42 (b): the font down to 10 first, then the range hints hide in THAT cell */
+    while (bad() && fs > z.min && g++ < 90) { fs = Math.max(z.min, fs - 0.5); tgt.style.fontSize = fs + 'px'; }
+    cell.dataset.fs = String(fs); }
   function sideFit() { document.querySelectorAll('#viewport-canvas-frame .pcs-two.pcs-side').forEach(t => { if (t.scrollWidth > t.clientWidth + 1 || Array.from(t.querySelectorAll('.pcs-l')).some(l => l.scrollWidth > l.clientWidth + 1)) t.classList.remove('pcs-side'); }); }   /* 1.06.1 (K340 b4): side by side only where it fits (narrow 2-fan rows stay stacked) */
   function paint() { if (busy) return; busy = true; try { paint1(); try { lineMark(); sideFit(); } catch (e) {} } finally { busy = false; } }
   function paint1() { const f = frame(); if (!f) return;
-    const offAll = () => { f.querySelectorAll('.pcs').forEach(x => x.remove()); f.querySelectorAll('.proof-box.pcs-hid').forEach(b => b.classList.remove('pcs-hid')); f.querySelectorAll('.pcs-on').forEach(b => b.classList.remove('pcs-on')); };
+    const offAll = () => { f.querySelectorAll('.pcs').forEach(x => x.remove()); f.querySelectorAll('.pcs-uhid').forEach(x => x.classList.remove('pcs-uhid')); f.querySelectorAll('.proof-box.pcs-hid').forEach(b => b.classList.remove('pcs-hid')); f.querySelectorAll('.pcs-on').forEach(b => b.classList.remove('pcs-on')); };
     const cb = boxOf(CID());
     if (!on() || !core.layoutFields().some(F => F.id === CID())) { offAll(); return; }   /* no capacitor tester Field on the layout (an old sheet): the one-box rows */
     if (!capOnScreen() && !cb) return;
     css(); migrate(); const d = data(), l = sides(d), vv = V();
     if (cb) { if (cb.dataset.ph0 == null) cb.dataset.ph0 = cb.placeholder || ''; const t = S(core.val(CID())) ? '' : ratedText(d), want = t || cb.dataset.ph0; if (cb.placeholder !== want) cb.placeholder = want; cb.classList.toggle('pcs-rated', !!t); }   /* no ratings on file: the Items placeholder ('Tap to test capacitors') */
     [['volts', vv.volts], ['amps', vv.amps], ['uf', vv.uf]].forEach(([k, id]) => { const box = boxOf(id); if (!box) return;
-      const host = box.closest('.grid-split-partition') || box.parentElement; let ov = host && host.querySelector('.pcs[data-for="' + id + '"]'); const sig = k + ':' + l.map(s => s + '/' + (k === 'uf' ? d.sides[s].mode : '') + '/' + sideName(d, s)).join(',');
+      const host = box.closest('.grid-split-partition') || box.parentElement; let ov = host && host.querySelector('.pcs[data-for="' + id + '"]'); const uEl = unitEl(host), unit = uEl ? S(uEl.textContent) : '', sig = k + ':' + unit + ':' + l.map(s => s + '/' + (k === 'uf' ? d.sides[s].mode : '') + '/' + tagOf(d, s, unit)).join(',');
       if (!ov || ov.dataset.sig !== sig) { if (ov) ov.remove(); ov = document.createElement('div'); ov.className = 'pcs'; ov.dataset.for = id; ov.dataset.k = k; ov.dataset.sig = sig;
         ov.innerHTML = l.map(s => { const edit = k !== 'uf' || d.sides[s].mode === 'direct';
           const whl = edit && wheelKeys().indexOf(k) >= 0;
-          return '<div class="pcs-c' + (whl ? ' pcs-whl' : '') + '" data-side="' + s + '">' + (edit ? '<span class="pcs-tag">' + core.esc(sideName(d, s)) + '</span><span class="pcs-hi"></span><span class="pcs-lo"></span><input type="text" inputmode="' + (whl ? 'none' : 'decimal') + '"' + (whl ? ' readonly' : '') + ' autocomplete="off" data-side="' + s + '" data-k="' + k + '" aria-label="' + core.esc(sideName(d, s) + ' ' + k) + '">' : '') + '</div>'; }).join('');
+          return '<div class="pcs-c' + (whl ? ' pcs-whl' : '') + '" data-side="' + s + '">' + (edit ? '<span class="pcs-tag">' + core.esc(tagOf(d, s, unit)) + '</span><span class="pcs-hi"></span><span class="pcs-lo"></span><input type="text" inputmode="' + (whl ? 'none' : 'decimal') + '"' + (whl ? ' readonly' : '') + ' autocomplete="off" data-side="' + s + '" data-k="' + k + '" aria-label="' + core.esc(sideName(d, s) + ' ' + k) + '">' : '') + '</div>'; }).join('');
         host.appendChild(ov); }
-      box.classList.add('pcs-hid'); host.classList.add('pcs-on'); place(box, ov);
+      box.classList.add('pcs-hid'); host.classList.add('pcs-on'); if (uEl) uEl.classList.add('pcs-uhid'); place(box, ov, uEl); const z = sizes(box); ov.style.setProperty('--pcs-fs', z.fs + 'px'); ov.style.setProperty('--pcs-f2', z.f2 + 'px'); ov.style.setProperty('--pcs-sm', z.sm + 'px');
       ov.querySelectorAll('.pcs-c').forEach(cell => { const s = cell.dataset.side, c = d.sides[s]; if (!c) return; const inp = cell.querySelector('input');
         if (inp) { if (document.activeElement !== inp) { const want = S(c[k]) && isFinite(Number(c[k])) ? core.cap.fmt(c[k], k, c[k]) : S(c[k]); if (inp.value !== want) inp.value = want; } inp.placeholder = '';   /* 1.06.0: 'Capacitor decimals' (0.80 A) */
-          const h = hintOf(d, s, k), hi = cell.querySelector('.pcs-hi'), lo = cell.querySelector('.pcs-lo'); if (hi) hi.textContent = h ? h[0] : ''; if (lo) lo.textContent = h ? h[1] : ''; }
-        else { const h = ufCell(d, s); if (cell.dataset.h !== h) { cell.innerHTML = h; cell.dataset.h = h; } } }); });
+          const h = hintOf(d, s, k), hi = cell.querySelector('.pcs-hi'), lo = cell.querySelector('.pcs-lo'); if (hi) hi.textContent = h ? h[0] : ''; if (lo) lo.textContent = h ? h[1] : ''; fitInput(cell, z); }
+        else { const h = ufCell(d, s, unit) + '|' + JSON.stringify(z); if (cell.dataset.h !== h) { cell.innerHTML = ufCell(d, s, unit); cell.dataset.h = h; } fitCell(cell, z); } }); });
   }
   function lineMark() { const id = String(core.setOf('line voltage field') || 'f:lineVoltage').trim(), b = boxOf(id); if (!b) return; const m0 = (core.getMeta('capLineV') || {})[id], v = core.val(id);
     const face = b.closest('.proof-face') || b.parentElement; if (!face) return; let m = face.querySelector('.pcs-linev'); const on = !!m0 && m0 === v;
@@ -10503,7 +10538,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.06.1';
+  const PROOF_VERSION = '1.07.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -11811,6 +11846,11 @@ PROOF_MODULES.define('autofill-test', core => {
       const st = el.querySelector('.pc-settings summary'); if (st) st.textContent = T('cap.settings') + (d.reportDetails ? ' · ' + T('cap.detailson') : '');
     }
     let addOpen = false;
+    // 1.07.0 (no. 338 #7): Settings 'Capacitor tabs in bar' = yes (default) + a Panels drag bar = the side tabs (ODF, +) sit IN the bar row
+    function intoBar(bar) { bar = bar || el.querySelector(':scope > .proof-pbar'); const t = el.querySelector('.pc-body .pc-tabs'), on = String(setOf('capacitor tabs in bar') || 'yes').trim().toLowerCase() !== 'no';
+      if (!bar || !on || bar.classList.contains('no-drag')) { const old = bar && bar.querySelector(':scope > .pc-tabs'); if (old && !t) { const top = el.querySelector('.pc-body .pc-top'); if (top) top.insertBefore(old, top.firstChild); } return; }
+      if (!t) return; bar.querySelectorAll(':scope > .pc-tabs').forEach(x => x.remove()); t.classList.add('pg-keep'); const g = bar.querySelector('.pg-grip'); bar.insertBefore(t, g ? g.nextSibling : bar.firstChild); }
+    el.__intoBar = b => intoBar(b);
     function render() {
       if (!d.sides[active]) active = d.list.filter(s => d.sides[s])[0];
       const c = d.sides[active], tolNow = capPos(c.tol) ? String(c.tol) : String(d.tolerance || ''), same = !capPos(c.tol);
@@ -11829,7 +11869,7 @@ PROOF_MODULES.define('autofill-test', core => {
           '<details class="pc-settings"' + (setOpen ? ' open' : '') + '><summary></summary><div class="pc-setrow"><button type="button" class="pc-pill pc-det' + (d.reportDetails ? ' on' : '') + '">' + esc(T('cap.details')) + '</button><button type="button" data-a="clear">' + esc(T('cap.clear')) + '</button></div></details></div></div>' +
         '<div class="pc-report"></div>';
       if (!el.querySelector(':scope > .pc-foot')) el.insertAdjacentHTML('beforeend', '<div class="pc-btns pc-foot"><button type="button" data-a="cancel">' + esc(T('cap.undo')) + '</button><button type="button" data-a="use" class="pc-primary">' + esc(T('cap.done')) + '</button></div>');
-      el.scrollTop = keepTop;
+      intoBar(); el.scrollTop = keepTop;
       const det = el.querySelector('.pc-settings'); det.addEventListener('toggle', () => { setOpen = det.open; });
       paint(); if (openKey) { const k = openKey; openKey = ''; if (k === 'rating') openRating(); else openNum(k); }
     }
@@ -16470,10 +16510,10 @@ PROOF_MODULES.define('autofill-test', core => {
       specRated: id => { const F = (FCTL || []).find(x => x.id === id) || fieldById(id), sp = (F && hintOf(F)) || specOf(id); return sp && sp.v != null && String(sp.v).trim() !== '' ? String(sp.v).trim() : ''; },
       capSides: id => { const d = (call.__cap || {})[id]; if (!d || !d.sides) return []; return d.list.filter(s => d.sides[s]).map(s => { const c = d.sides[s], r = capResult(c, d.tolerance); const b = capBenchRes(c, d.tolerance), how = capChoice(c, d.tolerance), u = how === 'bench' ? b : how === 'both' && r.status !== 'fail' && b && b.status === 'fail' ? b : r; if (!how || !u) return { measured: null }; return { side: s, name: capName(d, s), rating: c.rating, measured: u.measured, status: u.status, percent: u.percent, replaced: !!c.replaced, bench: b ? b.measured : null, how: u === b ? 'bench' : 'live' }; }).filter(x => x.measured !== null); },   /* 1.04.0: the side's report choice (bench / under load / both) */
       cap: Object.freeze({ init: id => capInit(id), get: id => { const d = (call.__cap || {})[id]; return d ? JSON.parse(JSON.stringify(d)) : null; }, put: (id, d, quiet) => capPut(id, d ? JSON.parse(JSON.stringify(d)) : null, quiet),   // 1.00.0 (no. 331): module cap-split
-        result: (c, t) => capResult(c, t), migrate: d => capMigrate(d), icon: n => capIcon(n), fmt: (x, k, raw) => capFmt(x, k, raw), rng: (x, k) => capRng(x, k), ufOf: (r, c, bench) => capUfOf(r, c, bench), name: (d, s) => capName(d, s), label: (d, s) => capLabel(d, s), kind: s => capKind(s), report: d => capReport(d), vals: () => capVals(), refresh: () => refreshEd(), open: (id, at) => { const o = document.getElementById('proof-cap'); if (o && o.__fid === id && o.__go) { o.__go(at || {}); return; } const F = (FCTL || []).find(x => x.id === id) || fieldById(id); if (F) openCap(F, at); }, bull: (c, k) => capBull(c, k), tols: () => capTols() }),
+        result: (c, t) => capResult(c, t), migrate: d => capMigrate(d), icon: n => capIcon(n), fmt: (x, k, raw) => capFmt(x, k, raw), rng: (x, k) => capRng(x, k), ufOf: (r, c, bench) => capUfOf(r, c, bench), name: (d, s) => capName(d, s), label: (d, s) => capLabel(d, s), kind: s => capKind(s), report: d => capReport(d), vals: () => capVals(), refresh: () => refreshEd(), open: (id, at) => { const o = document.getElementById('proof-cap'); if (o && o.__fid === id && o.__go) { o.__go(at || {}); return; } const F = (FCTL || []).find(x => x.id === id) || fieldById(id); if (F) openCap(F, at); }, bull: (c, k) => capBull(c, k), tols: () => capTols(), choice: (c, t) => capChoice(c, t) }),
       goView: v => goView(v), hasView: v => (engineState.rows || []).some(r => r.view === v), scrollEl: () => document.getElementById('viewport-outer-scroller'),   // 0.95.0 (same-spot)
       scopeOf: id => String(((SCOPE || {})[id]) || ((FCTL || []).find(x => x.id === id) || {}).scope || '').toLowerCase(), sysOrder: () => (call.__sys && call.__sys.order ? call.__sys.order.slice() : []), sysArea: id => ((call.__sys || {}).areas || {})[id] || '',
-      addSettings: (start, values) => { Object.keys(start || {}).forEach(k => { if (!(k in SETTING_START)) SETTING_START[k] = start[k]; }); Object.keys(values || {}).forEach(k => { if (!(k in SETTING_VALUES)) SETTING_VALUES[k] = values[k]; }); },
+      addSettings: (start, values, checks) => { Object.keys(start || {}).forEach(k => { if (!(k in SETTING_START)) SETTING_START[k] = start[k]; }); Object.keys(values || {}).forEach(k => { if (!(k in SETTING_VALUES)) SETTING_VALUES[k] = values[k]; }); Object.keys(checks || {}).forEach(k => { if (!(k in SETTING_CHECK)) SETTING_CHECK[k] = checks[k]; }); },   /* 1.07.0: a module's own value checks (bad value = footer note + the built-in value) */
       getMeta: k => call['__' + k],   // the call's own small notes, kept with the call (call.__<k>; never a field)
       setMeta: (k, v) => { if (v == null) delete call['__' + k]; else call['__' + k] = v; lsSet(K.call, call); },
       // report-systems (stage 1)
@@ -17000,7 +17040,8 @@ PROOF_MODULES.define('autofill-test', core => {
     ['day list', 'proof-check', 'the Day list Check screen', { scroll: 'yes', outside: 'no' }, () => closeCheck()],
     ['photos', 'proof-photosbox', 'the Photos box (the Photos button)', { scroll: 'yes', outside: 'no' }, () => closePhotos()]];   // 0.82.0 (no. 260)
   const PANEL_BASE = { drag: 'off', start: 'bottom', h: '', remember: 'no', collapse: 'no', expand: 'no', hExp: '100', hCol: '30', scroll: 'no', snap: 'no', dim: 'no', outside: 'yes', off: 'no', keep: '48' };
-  const PANEL_COLS = [['Drag', 'drag', ['title bar', 'grip', 'top edge', 'off']],   // 1.06.1 (no. 336): 'top edge' = drag the bar UP to make the panel TALLER (bottom stays)
+  const PANEL_COLS = [['Drag', 'drag', ['title bar', 'grip', 'top edge', 'move + stretch', 'off']],   // 1.07.0 (no. 338 #6): 'move + stretch' = the grip (dots) MOVES it, the rest of the bar STRETCHES it taller; both remembered
+      // 1.06.1 (no. 336): 'top edge' = drag the bar UP to make the panel TALLER (bottom stays)
    ['Start at', 'start', ['top', 'middle', 'bottom', 'last place']], ['Height %', 'h', [10, 100]], ['Remember place', 'remember', 'yn'], ['Collapse', 'collapse', 'yn'],
     ['Expand', 'expand', 'yn'], ['Height % expanded', 'hExp', [30, 100]], ['Height % collapsed', 'hCol', [10, 90]], ['Scroll inside', 'scroll', 'yn'], ['Snap to edge', 'snap', 'yn'], ['Dim behind', 'dim', 'yn'], ['Close on outside tap', 'outside', 'yn'], ['Off screen', 'off', 'yn'], ['Keep visible px', 'keep', [24, 200]]];   // the last 2: 0.64.0 (no. 220 E, CARRY 59)
   let PANELS = {};
@@ -17030,7 +17071,7 @@ PROOF_MODULES.define('autofill-test', core => {
     const cur = s.drag !== 'off' ? (o.cur || (s.start === 'last place' && kept.x != null ? { x: kept.x, y: kept.y } : null)) : null;
     let mode = pOkMode(k, o.mode || kept.mode || 'normal'), back = o.back || kept.back || null;
     if (mode === 'tucked' && !cur) { mode = 'normal'; back = null; }   // 0.64.1 (Task no. 221 R1): tucked only where it was tucked (opened at its Start at = not tucked)
-    const hh = s.drag === 'top edge' ? (o.hh != null ? o.hh : kept.hh != null ? kept.hh : null) : null;
+    const hh = s.drag === 'top edge' || s.drag === 'move + stretch' ? (o.hh != null ? o.hh : kept.hh != null ? kept.hh : null) : null;
     return { x: cur ? cur.x : null, y: cur ? cur.y : null, moved: !!cur, mode, back, hh }; }
   function pPut(k, o) { const po = pOpen[k]; if (po) { if (o.x != null) po.cur = { x: o.x, y: o.y }; if (o.hh != null) po.hh = o.hh; if (o.mode) po.mode = o.mode; if ('back' in o) po.back = o.back; }
     if (pSet(k).remember !== 'yes') return; try { const all = JSON.parse(localStorage.getItem(K_PANELS) || '{}'); all[pProf()] = all[pProf()] || {}; all[pProf()][k] = Object.assign({}, (all[pProf()][k] || {}).sig === pSig(k) ? all[pProf()][k] : {}, o, { sig: pSig(k) }); localStorage.setItem(K_PANELS, JSON.stringify(all)); } catch (e) {} }
@@ -17066,7 +17107,7 @@ PROOF_MODULES.define('autofill-test', core => {
     else if (s.start === 'top') Object.assign(el.style, { top: (v.top + 8) + 'px', bottom: 'auto' });
     else if (s.start === 'middle') Object.assign(el.style, { top: Math.max(v.top, v.top + (v.h - h) / 2) + 'px', bottom: 'auto' });
     pClamp(el); }
-  function pBar(el, k) { const s = pSet(k), b = document.createElement('div'); b.className = 'proof-pbar' + (s.drag === 'grip' ? ' grip-only' : s.drag === 'off' ? ' no-drag' : ''); b.dataset.panelbar = k;
+  function pBar(el, k) { const s = pSet(k), b = document.createElement('div'); b.className = 'proof-pbar' + (s.drag === 'grip' ? ' grip-only' : s.drag === 'off' ? ' no-drag' : s.drag === 'top edge' || s.drag === 'move + stretch' ? ' p-stretch' : ''); b.dataset.panelbar = k;
     const g = pGet(k) || {}, mode = g.mode || 'normal';
     b.innerHTML = (s.drag !== 'off' ? '<span class="pg-grip" aria-label="Drag" title="Drag">⠿</span>' : '') + '<span class="pg-fill"></span>' +
       (s.collapse === 'yes' ? '<button type="button" data-pg="collapse" aria-label="' + (mode === 'collapsed' ? 'Back to normal' : 'Collapse') + '">' + (mode === 'collapsed' ? '▴' : '▾') + '</button>' : '') +
@@ -17079,10 +17120,10 @@ PROOF_MODULES.define('autofill-test', core => {
     const el = pOpen[want[want.length - 1]].el, z = Number(getComputedStyle(el).zIndex) || 80; d.style.zIndex = String(Math.max(1, z - 1)); }
   const pVisible = el => { if (!el || !el.isConnected || el.hidden) return false; const cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden'; };
   function pApply(k, el) { const s = pSet(k), want = s.drag !== 'off' || s.collapse === 'yes' || s.expand === 'yes';
-    let b = el.querySelector(':scope > .proof-pbar'); if (b) b.remove(); if (want) el.insertBefore(pBar(el, k), el.firstChild);
+    let b = el.querySelector(':scope > .proof-pbar'); const keep = b ? Array.from(b.querySelectorAll(':scope > .pg-keep')) : []; if (b) b.remove(); if (want) { const nb = pBar(el, k); keep.forEach(x => nb.insertBefore(x, nb.querySelector('.pg-fill'))); el.insertBefore(nb, el.firstChild); try { if (el.__intoBar) el.__intoBar(nb); } catch (x) {} }   /* 1.07.0 (no. 338 #7): what the panel put in its bar (the capacitor side tabs) stays */
     el.dataset.panel = k; pGeom(el, k); pDim(k); }
   function panelOn(k, el) { if (!pOpen[k] || pOpen[k].el !== el) { if (pOpen[k] && pOpen[k].mo) pOpen[k].mo.disconnect();
-      const mo = new MutationObserver(() => { if (!pVisible(el)) { panelsScan(); return; } if (pOpen[k] && pOpen[k].el === el && !pOpen[k].shown) { panelOn(k, el); return; } const s = pSet(k), want = s.drag !== 'off' || s.collapse === 'yes' || s.expand === 'yes'; if (want && !el.querySelector(':scope > .proof-pbar')) { el.insertBefore(pBar(el, k), el.firstChild); } });
+      const mo = new MutationObserver(() => { if (!pVisible(el)) { panelsScan(); return; } if (pOpen[k] && pOpen[k].el === el && !pOpen[k].shown) { panelOn(k, el); return; } const s = pSet(k), want = s.drag !== 'off' || s.collapse === 'yes' || s.expand === 'yes'; if (want && !el.querySelector(':scope > .proof-pbar')) { const nb = pBar(el, k); el.insertBefore(nb, el.firstChild); try { if (el.__intoBar) el.__intoBar(nb); } catch (x) {} } });
       mo.observe(el, { childList: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] }); pOpen[k] = { el, mo, shown: false }; }   // 0.63.1 (R4): class / hidden too
     if (!pVisible(el)) { pOpen[k].shown = false; pOpen[k].cur = null; pOpen[k].mode = null; pOpen[k].back = null; pDim(k); return; }
     if (!pOpen[k].shown) { pOpen[k].shown = true; pApply(k, el); } }
@@ -17124,7 +17165,7 @@ PROOF_MODULES.define('autofill-test', core => {
     el.dataset.pg = '1'; Object.assign(el.style, { left: r.left + 'px', top: r.top + 'px', right: 'auto', bottom: 'auto', width: r.width + 'px' }); el.classList.add('proof-pdragging'); try { el.setPointerCapture(e.pointerId); } catch (x) {} }
   document.addEventListener('pointerdown', e => { const pe = pKeyOf(e.target); if (!pe) return; const k = pe.dataset.panel, s = pSet(k); if (s.drag === 'off') return;
     const bar = e.target.closest('.proof-pbar'), grip = e.target.closest('.pg-grip');
-    if (bar && !e.target.closest('button') && s.drag === 'top edge') { e.preventDefault(); const r = pe.getBoundingClientRect(); pDrag = { el: pe, k, resize: true, id: e.pointerId, sy: e.clientY, sx: e.clientX, h0: r.height, bottom: r.bottom, moved: false }; pe.classList.add('proof-pdragging'); try { pe.setPointerCapture(e.pointerId); } catch (x) {} return; }   // 1.06.1: top edge = taller / shorter
+    if (bar && !e.target.closest('button') && (s.drag === 'top edge' || (s.drag === 'move + stretch' && !grip))) { e.preventDefault(); const r = pe.getBoundingClientRect(); pDrag = { el: pe, k, resize: true, id: e.pointerId, sy: e.clientY, sx: e.clientX, h0: r.height, bottom: r.bottom, moved: false }; pe.classList.add('proof-pdragging'); try { pe.setPointerCapture(e.pointerId); } catch (x) {} return; }   // 1.06.1: top edge = taller / shorter
     if (bar && !e.target.closest('button') && (grip || s.drag === 'title bar' || (pGet(k) || {}).mode === 'tucked')) { e.preventDefault(); pStart(e, pe, k); return; }   // 0.64.0: a tucked bar always takes the tap
     const head = bar || (pe.querySelector(':scope > .proof-pbar') ? pe.children[1] : pe.firstElementChild);
     if (!head || !head.contains(e.target) || pNoDrag(e.target)) return;
@@ -17136,7 +17177,7 @@ PROOF_MODULES.define('autofill-test', core => {
     const x = Math.max(B.x0, Math.min(e.clientX - pDrag.dx, B.x1)), y = Math.max(B.y0, Math.min(e.clientY - pDrag.dy, B.y1));
     el.style.left = x + 'px'; el.style.top = y + 'px'; }, { passive: false, capture: true });
   const pEnd = e => { if (pHold) { clearTimeout(pHold.t); pHold = null; } if (!pDrag || (e && e.pointerId !== pDrag.id)) return; const d = pDrag; pDrag = null; d.el.classList.remove('proof-pdragging');
-    if (d.resize) { if (!d.moved) return; const v = pView(), h = d.el.getBoundingClientRect().height; pPut(d.k, { hh: Math.round(h / v.h * 1000) / 10 }); d.el.style.top = ''; d.el.style.bottom = ''; pGeom(d.el, d.k); return; }   // remembered as % of the screen (Remember place = yes)
+    if (d.resize) { if (!d.moved) return; const v = pView(), r0 = d.el.getBoundingClientRect(), h = r0.height; pPut(d.k, Object.assign({ hh: Math.round(h / v.h * 1000) / 10 }, pSet(d.k).drag === 'move + stretch' && (pGet(d.k) || {}).x != null ? { x: Math.round((r0.left - v.left) / v.w * 1000) / 10, y: Math.round((r0.top - v.top) / v.h * 1000) / 10 } : {}));   /* move + stretch: a moved panel keeps its new top too */ d.el.style.top = ''; d.el.style.bottom = ''; pGeom(d.el, d.k); return; }   // remembered as % of the screen (Remember place = yes)
     const v = pView(), r = d.el.getBoundingClientRect(), s = pSet(d.k); let y = r.top;
     if (s.snap === 'yes') { if (r.top - v.top < 40) y = v.top; else if (v.bottom - r.bottom < 40) y = v.bottom - r.height; d.el.style.top = y + 'px'; }
     const pc = (a, b) => ({ x: Math.round((a - v.left) / v.w * 1000) / 10, y: Math.round((b - v.top) / v.h * 1000) / 10 }), g = pGet(d.k) || {};

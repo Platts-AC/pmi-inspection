@@ -1400,3 +1400,8 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 
 ## 1.06.1 (Prompts no. 336)
 - core/04 openCap: renders into .pc-body (the Panels bar and the footer stay); popAt measures the footer's top and the visual viewport; el.__go (an Entry capacitor box = that side, in place). core/09 keepInView: nothing for Entry boxes while #proof-cap is open. core/14 switchSystem closes the tester. core/16 Panels: Drag 'top edge' (pDrag.resize; kept hh as % of the screen); capFit (the tester above the keyboard while a Type box has focus).
+
+## 1.07.0 (Prompts no. 338)
+- modules/28-cap-split.js: the split box sizes are CSS variables (--pcs-fs / --pcs-f2 / --pcs-sm) set from Settings each paint (blank = the hidden box's computed size, i.e. the Items row / gear); fitCell / fitInput shrink to 10, hide that cell's hints, then shrink to the min. place() reaches the row's edge (the unit's room); the unit sub label gets .pcs-uhid. core.cap.choice for 'Capacitor box shows'. addSettings takes a 3rd argument: value checks.
+- core/16 Panels: Drag 'move + stretch' (grip = pStart, the rest of the bar = resize; a moved panel keeps x / y + hh); a bar rebuild keeps its .pg-keep children and calls el.__intoBar (core/04 openCap puts .pc-tabs in the bar).
+- tools/sheet-first-scan.js + tools/sheet-first-allow.json: the SHEET FIRST guard (test-proof-sheetfirst.js).
