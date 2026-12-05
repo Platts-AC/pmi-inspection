@@ -1397,3 +1397,6 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 
 ## 1.06.0 (Prompts no. 335: capacitor tester layout + results)
 - core/04: capDec / capRDec / capFmt / capRng / capUfOf (Settings 'Capacitor decimals', 'Capacitor range decimals'); capIcon (CAP_ICON, SHEET_ICONS override); openCap layout rewritten (pop-over wheels: popAt + Close; capRowsAbove puts the Entry rows above the sheet, again at 250 / 600 ms unless the tech scrolls); capResult computes µF at full precision. core/07: a lone µF value = bench; the volts lines of a capacitor read are dropped (r.dropped -> history 'partcap'). Door core.cap: icon / fmt / rng / ufOf.
+
+## 1.06.1 (Prompts no. 336)
+- core/04 openCap: renders into .pc-body (the Panels bar and the footer stay); popAt measures the footer's top and the visual viewport; el.__go (an Entry capacitor box = that side, in place). core/09 keepInView: nothing for Entry boxes while #proof-cap is open. core/14 switchSystem closes the tester. core/16 Panels: Drag 'top edge' (pDrag.resize; kept hh as % of the screen); capFit (the tester above the keyboard while a Type box has focus).
