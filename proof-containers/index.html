@@ -4285,7 +4285,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.07.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.07.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4295,7 +4295,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.07.0', stamp: '2026-12-05 16:13:24', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.07.1', stamp: '2026-12-05 17:45:20', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -9897,7 +9897,7 @@ PROOF_MODULES.define('cap-split', core => {
         host.appendChild(ov); }
       box.classList.add('pcs-hid'); host.classList.add('pcs-on'); if (uEl) uEl.classList.add('pcs-uhid'); place(box, ov, uEl); const z = sizes(box); ov.style.setProperty('--pcs-fs', z.fs + 'px'); ov.style.setProperty('--pcs-f2', z.f2 + 'px'); ov.style.setProperty('--pcs-sm', z.sm + 'px');
       ov.querySelectorAll('.pcs-c').forEach(cell => { const s = cell.dataset.side, c = d.sides[s]; if (!c) return; const inp = cell.querySelector('input');
-        if (inp) { if (document.activeElement !== inp) { const want = S(c[k]) && isFinite(Number(c[k])) ? core.cap.fmt(c[k], k, c[k]) : S(c[k]); if (inp.value !== want) inp.value = want; } inp.placeholder = '';   /* 1.06.0: 'Capacitor decimals' (0.80 A) */
+        if (inp) { const sv = S(c[k]); if (document.activeElement !== inp || sv !== S(inp.dataset.mine)) { const want = sv && isFinite(Number(c[k])) ? core.cap.fmt(c[k], k, c[k]) : sv; if (inp.value !== want) inp.value = want; inp.dataset.mine = sv; } inp.placeholder = '';   /* 1.07.1 (no. 339 #1): a focused box keeps only its OWN typing; a change from the tester / a wheel / a scan shows at once */   /* 1.06.0: 'Capacitor decimals' (0.80 A) */
           const h = hintOf(d, s, k), hi = cell.querySelector('.pcs-hi'), lo = cell.querySelector('.pcs-lo'); if (hi) hi.textContent = h ? h[0] : ''; if (lo) lo.textContent = h ? h[1] : ''; fitInput(cell, z); }
         else { const h = ufCell(d, s, unit) + '|' + JSON.stringify(z); if (cell.dataset.h !== h) { cell.innerHTML = ufCell(d, s, unit); cell.dataset.h = h; } fitCell(cell, z); } }); });
   }
@@ -9909,7 +9909,7 @@ PROOF_MODULES.define('cap-split', core => {
   // ---- typing ----------------------------------------------------------------------------------------------------------------------
   function typed(inp, done) { const s = inp.dataset.side, k = inp.dataset.k, d = data(); if (!d.sides[s]) return; const v = S(inp.value).replace(',', '.');
     if (k === 'volts' || k === 'amps') { d.sides[s].mode = 'live'; d.sides[s].uf = ''; }   /* typed volts / amps replace a scanned under-load µF */
-    d.sides[s][k] = v; core.cap.put(CID(), d, !done); if (!done) paint(); }
+    d.sides[s][k] = v; inp.dataset.mine = v; core.cap.put(CID(), d, !done); if (!done) paint(); try { const o = document.getElementById('proof-cap'); if (o && o.__sync) o.__sync(); } catch (e) {} }   /* 1.07.1 (no. 339 #3): the open tester shows it too */
   document.addEventListener('input', e => { const t = e.target; if (t && t.matches && t.matches('.pcs input')) typed(t, false); else if (t && t.dataset && t.dataset.key === String(core.setOf('line voltage field') || 'f:lineVoltage').trim()) setTimeout(() => { try { lineMark(); } catch (x) {} }, 0); }, true);
   document.addEventListener('change', e => { const t = e.target; if (t && t.matches && t.matches('.pcs input')) typed(t, true); }, true);
   // ---- when to paint ---------------------------------------------------------------------------------------------------------------
@@ -10538,7 +10538,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.07.0';
+  const PROOF_VERSION = '1.07.1';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -11809,9 +11809,12 @@ PROOF_MODULES.define('autofill-test', core => {
   // stop, a Type box, a chip, bench, Replaced, + side / Remove, the rating) goes straight through capPut, so Entry, the tester and the report
   // always show the same numbers. Footer: Undo (everything back to how it was when the tester opened) and Done. Every control >= 44 px.
   // (Undo keeps data-a="cancel" and Done data-a="use", the names the older tests and phones knew.)
+  // 1.07.1 (no. 339): an Entry box (and the capacitor split boxes) gives up the focus when the tester or a wheel takes over; a focused box
+  // was not redrawn, so 'Fan A' kept an old value and, if typed in, wrote it back over the tester's when it lost the focus
+  function capBlurEntry() { try { const a = document.activeElement; if (a && a.classList && (a.classList.contains('proof-box') || (a.closest && a.closest('.pcs')))) a.blur(); } catch (e) {} }
   function openCap(F, at) { try { closeWheel(); } catch (e) {}   /* 1.01.0: at = { side, key } (an Entry box: that side, that wheel) */   /* 0.85.3 (Task no. 272 #5): one bottom box at a time, no touch guard left behind */
     closeCap(); closePick(); closeAsk(); closeFilter();
-    try { const a = document.activeElement; if (a && a.classList && a.classList.contains('proof-box')) a.blur(); } catch (e) {}   /* 1.06.1 (no. 336 #2): a box typed in earlier keeps no focus (Safari's bar moving scrolled Entry back to it) */
+    capBlurEntry();   /* 1.06.1 (no. 336 #2): a box typed in earlier keeps no focus (Safari's bar moving scrolled Entry back to it); 1.07.1 (no. 339): the capacitor split boxes too */
     const kept = (call.__cap || {})[F.id], d = capMigrate(kept ? JSON.parse(JSON.stringify(kept)) : capInit(F.id));
     const lvId = String(setOf('line voltage field') || 'f:lineVoltage').trim() || 'f:lineVoltage', V0 = capVals();
     const snap = { cap: kept ? JSON.parse(JSON.stringify(kept)) : null, inc: !!((callView.included || {})[F.id]), vals: {}, lineMeta: JSON.parse(JSON.stringify(call.__capLineV || {})) };
@@ -11881,29 +11884,30 @@ PROOF_MODULES.define('autofill-test', core => {
       const W = host.querySelector('.pc-list[data-part="whole"]'), Fr = host.querySelector('.pc-list[data-part="frac"]');
       wheelGo(W, String(Math.trunc(v0))); wheelGo(Fr, String(Math.round((v0 - Math.trunc(v0)) * sc)).padStart(N.prec, '0'));
       const ty = host.querySelector('.pc-type'), typedV = () => { const v = String(ty.value).trim().replace(',', '.'); return v !== '' && isFinite(Number(v)) && Number(v) >= N.min && Number(v) <= N.max ? String(Number(v)) : ''; };
-      let typing = false; const put = v => { c[key] = v; paint(); commit(); };
+      let typing = false, turned = false; const put = v => { c[key] = v; paint(); commit(); }; capBlurEntry();
       ty.addEventListener('input', () => { typing = true; const v = typedV(); if (v) put(v); }); ty.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const v = typedV(); if (v) put(v); host.innerHTML = ''; } }); ty.addEventListener('click', e => e.stopPropagation());
       let armed = false; setTimeout(() => { armed = true; }, 250);   // the opening scroll is not a turn
-      const turnNow = () => { if (!armed || typing) return; put(String(Number(wheelAt(W) + '.' + wheelAt(Fr)))); }; wheelWire(W, turnNow); wheelWire(Fr, turnNow);
+      const turnNow = () => { if (!armed || typing) return; turned = true; put(String(Number(wheelAt(W) + '.' + wheelAt(Fr)))); }; wheelWire(W, turnNow); wheelWire(Fr, turnNow);
+      host.__flush = () => { if (!host.innerHTML) return; const v = typing ? typedV() : turned ? String(Number(wheelAt(W) + '.' + wheelAt(Fr))) : ''; if (v && String(c[key]) !== v) put(v); };   /* 1.07.1 (no. 339 #2): check / Done / a tap outside first apply what the wheel shows */
     }
     function openRating() {
       const c = d.sides[active], host = el.querySelector('.pc-pick[data-for="rating"]'); if (host.innerHTML) { host.innerHTML = ''; return; } closePicks(); popAt(host, el.querySelector('.pc-rated'));
       const list = capRatings(active); if (capPos(c.rating) && list.indexOf(String(c.rating)) < 0) list.push(String(c.rating));
       host.innerHTML = '<div class="pc-wheels">' + wheelHtml('rating', list, v => v + ' µF') + '<input type="text" inputmode="decimal" class="pc-type" aria-label="' + esc(T('cap.typerated')) + '" placeholder="' + esc(T('cap.typerated')) + '"></div>';   // 1.01.0 (K335): a typed custom rating
-      const W = host.querySelector('.pc-list'); wheelGo(W, capPos(c.rating) ? String(c.rating) : capKind(active) === 'HERM' ? '45' : '5');
+      capBlurEntry(); const W = host.querySelector('.pc-list'); wheelGo(W, capPos(c.rating) ? String(c.rating) : capKind(active) === 'HERM' ? '45' : '5');
       const setR = v => { c.rating = v; const b = el.querySelector('.pc-rated'); if (b) b.innerHTML = 'Rated: ' + esc(v) + ' µF ' + ICON.caret; paint(); commit(); };
       let armed = false; setTimeout(() => { armed = true; }, 250); wheelWire(W, v => { if (armed && v) setR(v); });
       const ty = host.querySelector('.pc-type'), tv = () => { const v = String(ty.value).trim().replace(',', '.'); return capPos(v) && Number(v) <= 200 ? String(Number(v)) : ''; };
       ty.addEventListener('click', e => e.stopPropagation()); ty.addEventListener('input', () => { if (tv()) setR(tv()); }); ty.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (tv()) setR(tv()); host.innerHTML = ''; } });
     }
-    function closePicks() { el.querySelectorAll('.pc-pick').forEach(x => { x.innerHTML = ''; }); }
+    function closePicks() { el.querySelectorAll('.pc-pick').forEach(x => { try { if (x.__flush) x.__flush(); } catch (e) {} x.innerHTML = ''; }); }
     // 1.06.0: a wheel opens OVER the rows below its button (absolute inside the sheet), never adding height
     // 1.06.0: a wheel opens OVER the rows (absolute inside the sheet), never adding height. 1.06.1 (no. 336 #1, Task K340 b1): its room is
     // measured against the footer's REAL top on the screen and the visible top of the sheet (visual viewport): below its button if it fits,
     // else above, else the sheet scrolls inside so it fits below. Close sits beside the wheels (no extra row).
     function popAt(host, btn) { if (!btn) return; host.style.top = (btn.getBoundingClientRect().bottom - el.getBoundingClientRect().top + el.scrollTop + 4) + 'px';
       setTimeout(() => { if (!host.innerHTML) return; const wh = host.querySelector('.pc-wheels'); if (wh && !host.querySelector('.pc-pclose')) wh.insertAdjacentHTML('beforeend', '<button type="button" class="pc-pclose" aria-label="' + esc(T('cap.wheelclose')) + '">' + ICON.check + '</button>');
-        const x = host.querySelector('.pc-pclose'); if (x) x.onclick = e => { e.stopPropagation(); host.innerHTML = ''; };
+        const x = host.querySelector('.pc-pclose'); if (x) x.onclick = e => { e.stopPropagation(); try { if (host.__flush) host.__flush(); } catch (q) {} host.innerHTML = ''; };
         const place = () => { const vv = window.visualViewport, er = el.getBoundingClientRect(), br = btn.getBoundingClientRect(), foot = el.querySelector(':scope > .pc-foot'), fTop = foot ? foot.getBoundingClientRect().top : er.bottom, h = host.offsetHeight;
           const top0 = Math.max(er.top, vv ? vv.offsetTop : 0, (el.querySelector('.proof-pbar') || { getBoundingClientRect: () => ({ bottom: 0 }) }).getBoundingClientRect().bottom), bot0 = Math.min(fTop, vv ? vv.offsetTop + vv.height : innerHeight) - 4;
           if (br.bottom + 4 + h <= bot0) { host.style.top = (br.bottom - er.top + el.scrollTop + 4) + 'px'; return true; }
@@ -11930,8 +11934,10 @@ PROOF_MODULES.define('autofill-test', core => {
         capPut(F.id, snap.cap ? JSON.parse(JSON.stringify(snap.cap)) : null, true); Object.keys(snap.vals).forEach(k => { if (snap.vals[k] == null) delete call[k]; else call[k] = snap.vals[k]; }); call.__capLineV = snap.lineMeta;
         if (!snap.inc && callView.included) { delete callView.included[F.id]; saveView(); } lsSet(K.call, call); clearTimeout(rt); closeCap(); refreshEd(); return; }
       if (a === 'clear') { capPut(F.id, null, true); clearTimeout(rt); closeCap(); refreshEd(); return; }   // 1.00.0: the Entry boxes too
-      if (a === 'use') { clearTimeout(rt); commit(); clearTimeout(rt); closeCap(); refreshEd(); capHalfAsk(F.id); }   // Done: already saved; 1.02.0: the dual's other half
+      if (a === 'use') { closePicks(); clearTimeout(rt); commit(); clearTimeout(rt); closeCap(); refreshEd(); capHalfAsk(F.id); }   // Done: already saved; 1.02.0: the dual's other half
     });
+    el.__sync = () => { const k = (call.__cap || {})[F.id]; if (!k) return; const f = JSON.parse(JSON.stringify(k)); Object.keys(f).forEach(x => { if (x !== 'sides') d[x] = f[x]; }); d.sides = d.sides || {};   /* 1.07.1 (no. 339 #3): typed on Entry while open = the tester's copy too (in place: an open wheel keeps its side) */
+      Object.keys(f.sides || {}).forEach(s => { if (d.sides[s]) { Object.keys(d.sides[s]).forEach(q => { if (!(q in f.sides[s])) delete d.sides[s][q]; }); Object.assign(d.sides[s], f.sides[s]); } else d.sides[s] = f.sides[s]; }); paint(); };
     el.__fid = F.id; el.__go = a => { closePicks(); if (a && a.side && d.sides[a.side]) active = a.side; openKey = a && a.key ? (a.key === 'uf' ? 'bench' : a.key) : ''; render(); };   /* 1.06.1 (K340 b3): an Entry capacitor box tapped while the tester is open = that side, in place */
     document.body.appendChild(el); if (at && at.key) openKey = at.key === 'uf' ? 'bench' : at.key; render();
     { let moved = false; const mv = () => { moved = true; }; ['touchstart', 'wheel'].forEach(ev => window.addEventListener(ev, mv, { once: true, passive: true }));   // other page code may still move the page right after a tap: put the rows back twice, unless the tech scrolls
@@ -12088,7 +12094,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (p && p.proofField && p.proofField.find === 'calltype' && !isDraft(p.proofKey)) { e.preventDefault(); e.stopPropagation(); b.blur(); openCallType(p.proofCt); return; }   // 0.23.0 (B)
     const st = edOf(p); if (!st || !p.proofField || isDraft(p.proofKey)) return;
     e.preventDefault(); e.stopPropagation(); b.blur(); if (st === 'capacitor') openCap(p.proofField); else openFilter(p.proofField); }, true);
-  document.addEventListener('pointerdown', e => { ['proof-cap', 'proof-filter'].forEach(id => { const o = document.getElementById(id); if (o && !o.contains(e.target) && pOut(id === 'proof-cap' ? 'capacitor' : 'filter') && !(e.target.closest && e.target.closest('.proof-box, .pcs, .proof-pdim'))) { e.preventDefault(); e.stopPropagation(); if (id === 'proof-cap' && o.querySelector('.pc-pick:not(:empty)')) { o.querySelectorAll('.pc-pick').forEach(x => { x.innerHTML = ''; }); return; } if (id === 'proof-cap') closeCap(); else closeFilter(); } }); }, true);   /* 1.06.1 (K340 b3): with a wheel open an outside tap closes only the wheel; the Entry capacitor boxes (.pcs) are not 'outside' */
+  document.addEventListener('pointerdown', e => { ['proof-cap', 'proof-filter'].forEach(id => { const o = document.getElementById(id); if (o && !o.contains(e.target) && pOut(id === 'proof-cap' ? 'capacitor' : 'filter') && !(e.target.closest && e.target.closest('.proof-box, .pcs, .proof-pdim'))) { e.preventDefault(); e.stopPropagation(); if (id === 'proof-cap' && o.querySelector('.pc-pick:not(:empty)')) { o.querySelectorAll('.pc-pick').forEach(x => { try { if (x.__flush) x.__flush(); } catch (q) {} x.innerHTML = ''; }); return; } if (id === 'proof-cap') closeCap(); else closeFilter(); } }); }, true);   /* 1.06.1 (K340 b3): with a wheel open an outside tap closes only the wheel; the Entry capacitor boxes (.pcs) are not 'outside' */
   // Pending (the main app 37h / report.js): an included Field that is empty, or a comment not ticked yet, is 'Pending' on the Report page
   // and is left out of the copied text. The Report page order is Entry order unless arrows changed it (callView.order, per call).
   function reportItems() {

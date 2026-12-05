@@ -1405,3 +1405,6 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 - modules/28-cap-split.js: the split box sizes are CSS variables (--pcs-fs / --pcs-f2 / --pcs-sm) set from Settings each paint (blank = the hidden box's computed size, i.e. the Items row / gear); fitCell / fitInput shrink to 10, hide that cell's hints, then shrink to the min. place() reaches the row's edge (the unit's room); the unit sub label gets .pcs-uhid. core.cap.choice for 'Capacitor box shows'. addSettings takes a 3rd argument: value checks.
 - core/16 Panels: Drag 'move + stretch' (grip = pStart, the rest of the bar = resize; a moved panel keeps x / y + hh); a bar rebuild keeps its .pg-keep children and calls el.__intoBar (core/04 openCap puts .pc-tabs in the bar).
 - tools/sheet-first-scan.js + tools/sheet-first-allow.json: the SHEET FIRST guard (test-proof-sheetfirst.js).
+
+## 1.07.1 (Prompts no. 339)
+- modules/28 paint: a focused split box is redrawn when the store value differs from its own last typing (input.dataset.mine); typed() calls #proof-cap.__sync. core/04: capBlurEntry() on openCap / openNum / openRating; el.__sync merges call.__cap into the tester's copy IN PLACE (an open wheel's side object stays); pick.__flush applies the wheel's shown value on check / Done / outside tap / closePicks.
