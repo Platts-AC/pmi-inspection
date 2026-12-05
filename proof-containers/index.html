@@ -1151,7 +1151,7 @@ body.proof-msgtop #proof-tpl,body.proof-msgtop #proof-scan{max-height:min(92vh,c
 #proof-scan .ps-kinds,#proof-scan .ps-btns,#proof-scan .ps-sides{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 #proof-scan .ps-kinds button,#proof-scan .ps-btns button,#proof-scan .ps-sides button,#proof-scan .ps-foot button{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid #334155;background:#1f2937;color:#e5e7eb;font:600 14px system-ui,sans-serif}
 #proof-scan .ps-kinds button.on,#proof-scan .ps-sides button.on{border-color:#5eead4;background:#0f766e;color:#f0fdfa}
-#proof-scan .ps-sides button{min-height:36px;padding:4px 10px;font-size:13px}
+#proof-scan .ps-sides button{min-height:36px;padding:4px 10px;font-size:13px}#proof-scan .ps-capfix button{min-height:44px;font-size:14px}
 #proof-scan .ps-hint,#proof-scan .ps-text{width:100%;box-sizing:border-box;margin:4px 0;padding:8px;border-radius:8px;border:1px solid #334155;background:#07111f;color:#e5e7eb;font:15px system-ui,sans-serif}
 #proof-scan .ps-status{min-height:20px;margin:6px 0;color:#94a3b8;font-size:13px}
 #proof-scan .ps-thumbs{display:flex;gap:6px;overflow-x:auto;margin:4px 0}#proof-scan .ps-thumbs img{height:110px;border-radius:8px;border:1px solid #334155;cursor:zoom-in}
@@ -4294,7 +4294,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.04.0', stamp: '2026-12-05 08:30:16', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.04.0', stamp: '2026-12-05 08:41:58', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -9758,7 +9758,8 @@ PROOF_MODULES.define('cap-split', core => {
     'cap.bench': ['Bench µF', '1.02.0 tester: the bench-test µF of this side (kept next to the under-load result)'], 'cap.replaced': ['replaced capacitor', '1.02.0 report: after a side the tech replaced'],
     'cap.repltoggle': ['Replaced capacitor', '1.02.0 tester: this side was replaced'], 'cap.nofan': ['No fan capacitor?', '1.02.0: a dual on file with only the Herm half measured'],
     'cap.noherm': ['No Herm capacitor?', '1.02.0: a dual on file with only the fan half measured'], 'cap.none': ['None on this unit', '1.02.0: the answer that removes that side'], 'cap.skip': ['Leave blank', '1.02.0: the answer that keeps the side empty'],
-    'cap.benchtag': ['B', '1.02.0 Entry: the bench result in a µF box'], 'scan.capfull': ['that capacitor is already entered: kept', '1.03.0 Scan review: a capacitor screen for a side already filled (never overwritten)'],
+    'cap.benchtag': ['B', '1.02.0 Entry: the bench result in a µF box'], 'scan.capfull': ['that capacitor is already entered: kept', '1.03.0 Scan review: a capacitor screen for a side already filled (never overwritten)'], 'scan.capkept': ['kept: {side} already entered', '1.05.0 Scan review + history: the screen was NOT filled because that side is entered'],
+    'scan.capreplace': ['Replace with this reading', '1.05.0 Scan review: overwrite that side with the screen'], 'scan.capadd': ['Add as {side}', '1.05.0 Scan review: a new side (Fan 2) for the screen'], 'scan.capbench': ['Capacitor bench test', '1.05.0 Scan review: a bench / capacitance reading (one µF)'],
     'cap.line.live': ['{side} [{rated} µF rated, ]{uf} µF under load[ ({pct})][, {result}][, {replaced}]{details}', '1.04.0 report: one capacitor side, UNDER LOAD. {side} {rated} {uf} {pct} {result} {replaced} {details}; a [part] is dropped when a {placeholder} in it is empty'],
     'cap.line.bench': ['{side} [{rated} µF rated, ]{uf} µF bench[ ({pct})][, {result}][, {replaced}]{details}', '1.04.0 report: one capacitor side, BENCH only (same placeholders)'],
     'cap.line.both': ['{side} [{rated} µF rated, ]{uf} µF under load[ ({pct})][, {result}]; {buf} µF bench[ ({bpct})][, {bresult}][, {replaced}]{details}', '1.04.0 report: one side, BOTH results; + {buf} {bpct} {bresult} for the bench'],
@@ -10311,7 +10312,7 @@ PROOF_MODULES.define('scan-history', core => {
   const KEY = 'proof-containers.scanlog.v1', PER = 24, CALLS = 5, T = core.T, esc = core.esc;
   core.addLabels({ 'scan.hist.title': ['Scan history · this call', '0.93.0 Scan history: the title'], 'scan.hist.empty': ['No scans in this call yet.', '0.93.0 Scan history: nothing yet'],
     'scan.hist.read': ['in the review', '0.93.0 Scan history: a line not filled yet'], 'scan.hist.filled': ['filled', '0.93.0 Scan history: a line that went into a box'],
-    'scan.hist.skipped': ['skipped', '0.93.0 Scan history: a line left unticked at Fill'], 'scan.hist.discarded': ['discarded', '0.93.0 Scan history: the review was discarded'],
+    'scan.hist.skipped': ['skipped', '0.93.0 Scan history: a line left unticked at Fill'], 'scan.hist.kept': ['kept', '1.05.0 Scan history: a capacitor screen not filled (that side already entered)'], 'scan.hist.partcap': ['part of the capacitor test above', '1.05.0 Scan history: a single capacitor line (volts / amps / rated / variation) that went into the capacitor test'], 'scan.hist.discarded': ['discarded', '0.93.0 Scan history: the review was discarded'],
     'scan.hist.lines': ['{n} lines', '0.93.0 Scan history: how many lines a read gave'], 'scan.hist.stop': ['stopped early: {f}', '0.93.0 Scan history: the reader stopped before the end (MAX_TOKENS ...)'],
     'scan.hist.back': ['Back', '0.93.0 Scan history: back to the list'], 'scan.hist.unread': ['not read', '0.95.1 Scan history: a photo whose read never came back (Rescan it)'],
     'scan.hist.prev': ['Previous read', '0.95.1 Scan history: the < button'], 'scan.hist.next': ['Next read', '0.95.1 Scan history: the > button'], 'scan.hist.of': ['{i} of {n}', '0.95.1 Scan history: which read'], 'scan.hist.nophoto': ['No photo (typed or spoken).', '0.93.0 Scan history: a read with no picture'] });
@@ -10323,13 +10324,15 @@ PROOF_MODULES.define('scan-history', core => {
   function add(e) { if (!e || !e.id) return; const o = all(), t = tok(), L = (o[t] || []).filter(x => x.id !== e.id && !(x.unread && e.phKey && x.phKey === e.phKey)); L.unshift(e); o[t] = L.slice(0, PER); save(o); paint(); }
   function eachOf(ids, fn) { const o = all(); let ch = false; Object.keys(o).forEach(t => (o[t] || []).forEach(e => { if (ids.indexOf(e.id) >= 0) { fn(e); ch = true; } })); if (ch) { save(o); paint(); } }
   function fill(ids, rows) { eachOf(ids || [], e => { const R = (rows || []).filter(r => r.read === e.id), used = new Set();
-    e.lines.forEach(ln => { const r = R.find(x => !used.has(x) && x.lab === ln.lab); if (!r) { if (ln.state === 'read') ln.state = 'skipped'; return; } used.add(r); ln.state = r.on ? 'filled' : 'skipped'; ln.to = r.to || ''; if (r.on) ln.val = String(r.val); });
-    R.filter(r => !used.has(r)).forEach(r => e.lines.push({ lab: r.lab, val: String(r.val), to: r.to || '', state: r.on ? 'filled' : 'skipped' })); e.done = Date.now(); }); }
+    const hasCap = R.some(r => r.cap);   // 1.05.0 (no. 334): the single capacitor lines of a read are 'part of the capacitor test above'; a kept test says so
+    e.lines.forEach(ln => { const r = R.find(x => !used.has(x) && x.lab === ln.lab); if (!r) { if (ln.state === 'read') ln.state = hasCap && /^capaci/i.test(String(ln.lab)) ? 'partcap' : 'skipped'; return; } used.add(r); ln.state = r.kept ? 'kept' : r.on ? 'filled' : 'skipped'; ln.to = r.kept || r.to || ''; if (r.on) ln.val = String(r.val); });
+    R.filter(r => !used.has(r)).forEach(r => e.lines.push({ lab: r.lab, val: String(r.val), to: r.kept || r.to || '', state: r.kept ? 'kept' : r.on ? 'filled' : 'skipped' }));
+    e.lines.forEach(ln => { if (ln.state === 'skipped' && hasCap && /^capaci/i.test(String(ln.lab)) && !R.some(r => r.lab === ln.lab && r.cap)) ln.state = 'partcap'; }); e.done = Date.now(); }); }
   function discard(ids) { eachOf(ids || [], e => { e.lines.forEach(ln => { if (ln.state === 'read') ln.state = 'discarded'; }); }); }
   const kindName = k => k ? (T('scan.kind.' + k) !== 'scan.kind.' + k ? T('scan.kind.' + k) : k) : '';
   const facts = e => { const f = e.facts || {}; return [e.model, T('scan.hist.lines', { n: e.lines.length }), f.finish && !/^stop$/i.test(f.finish) ? T('scan.hist.stop', { f: f.finish }) : '', f.thoughts ? 'think ' + f.thoughts : ''].filter(Boolean).join(' · '); };
   const lineHtml = ln => '<div class="sh-line sh-' + esc(ln.state) + '"><b>' + esc(ln.lab) + ':</b> ' + esc(ln.val) + (ln.volts ? ' <span class="ps-volts">' + esc(T('scan.volts', { v: ln.volts })) + '</span>' : '') + (ln.unsure ? ' <span class="ps-unsure">' + esc(T('scan.unsure')) + '</span>' : '') +
-    ' <span class="sh-state">' + esc(T('scan.hist.' + ln.state)) + (ln.to && ln.state === 'filled' ? ' → ' + esc(ln.to) : '') + '</span></div>';
+    ' <span class="sh-state">' + esc(ln.state === 'kept' && ln.to ? ln.to : T('scan.hist.' + ln.state)) + (ln.to && ln.state === 'filled' ? ' → ' + esc(ln.to) : '') + '</span></div>';
   let view = null, msg = '', big = false;   // null = the list; an entry id = that read; big = the photo at full size
   function open() { let el = document.getElementById('proof-scanhist'); if (!el) { el = document.createElement('div'); el.id = 'proof-scanhist'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('scan.hist.title')); document.body.appendChild(el);
       let sx = null; el.addEventListener('touchstart', ev => { sx = ev.touches && ev.touches[0] ? ev.touches[0].clientX : null; }, { passive: true });
@@ -11724,9 +11727,14 @@ PROOF_MODULES.define('autofill-test', core => {
     return out; }
   // 1.03.0 (no. 331 stage 4, K335): a scan / Fieldpiece screen fills only a BLANK side of its kind, never one already entered. With two of a
   // kind (Fan 1 / Fan 2): the blank one whose rating matches the screen's rated µF, else the first blank one; none blank = not filled.
-  function capPickSide(d, kind, rated) { const of = d.list.filter(s => d.sides[s] && capKind(s) === kind); if (!of.length) return capId(kind, 1);
-    const blank = of.filter(s => !capMeas(d.sides[s])); if (!blank.length) return ''; const rn = Number(rated);
+  function capPickSide(d, kind, rated, which) { const of = d.list.filter(s => d.sides[s] && capKind(s) === kind); if (!of.length) return capId(kind, 1);
+    const used = c => (which === 'bench' ? String(c.bench || '').trim() !== '' : (capResult(c, '').measured !== null || String(c.volts || '').trim() !== '' || String(c.amps || '').trim() !== ''));   /* 1.05.0: a bench screen fills an empty BENCH (a bench after an under-load fail is normal) */
+    const blank = of.filter(s => !used(d.sides[s])); if (!blank.length) return ''; const rn = Number(rated);
     return (capPos(rated) && blank.find(s => capPos(d.sides[s].rating) && Math.abs(Number(d.sides[s].rating) - rn) < 1e-9)) || blank[0]; }
+  // 1.05.0 (no. 334 stage 2): the side a kept screen would REPLACE (the entered one whose rating matches, else the first of the kind) and the
+  // next free number for 'Add as Fan 2'
+  function capFullSide(d, kind, rated) { const of = d.list.filter(s => d.sides[s] && capKind(s) === kind), rn = Number(rated); return (capPos(rated) && of.find(s => capPos(d.sides[s].rating) && Math.abs(Number(d.sides[s].rating) - rn) < 1e-9)) || of[0] || ''; }
+  function capNextId(d, kind) { let n = 1; while (d.list.indexOf(capId(kind, n)) >= 0) n++; return capId(kind, n); }
   function closeCap() { const o = document.getElementById('proof-cap'); if (o) o.remove(); }
   // 1.04.0 (no. 334, Danny 2026-12-05 + Task no. 333 K336): ONE LIVE APPLY PATH. No hidden draft and no wheel 'Use': every change (a wheel
   // stop, a Type box, a chip, bench, Replaced, + side / Remove, the rating) goes straight through capPut, so Entry, the tester and the report
@@ -12847,11 +12855,11 @@ PROOF_MODULES.define('autofill-test', core => {
   // the sheet: every Field's Name / Short label / Aliases (not calculated ones) + the rating and capacitor names.
   const SCAN_RATES = [['Compressor RLA Rated', 'RLA'], ['Compressor LRA Rated', 'LRA'], ['Outdoor Fan FLA Rated', 'ODF FLA'], ['Indoor Blower FLA Rated', 'IDF FLA'], ['Herm Capacitor Rated', 'Herm cap'], ['Outdoor Fan Capacitor Rated', 'ODF cap'],
     ['Indoor Fan Capacitor Rated', 'IDF cap'], ['Target Subcooling', 'Target SC'], ['Rated filter size', 'Filter size'], ['Outdoor Fan HP Rated', 'ODF HP'], ['Max Fuse', 'Max fuse'], ['Max Breaker', 'Max breaker']];
-  const SCAN_CAP = [['Capacitor Rated', 'rated'], ['Capacitor Variation', 'var'], ['Capacitor Volts', 'volts'], ['Capacitor Amps', 'amps'], ['Capacitor Under Test', 'side']];
+  const SCAN_CAP = [['Capacitor Rated', 'rated'], ['Capacitor Variation', 'var'], ['Capacitor Volts', 'volts'], ['Capacitor Amps', 'amps'], ['Capacitor Under Test', 'side'], ['Capacitor Bench', 'bench'], ['Capacitance', 'bench'], ['Capacitor MFD', 'bench']];   // 1.05.0: a Fieldpiece BENCH / capacitance reading (one µF, no volts / amps)
   // 0.61.1 (no. 217 B, F): a label that goes to ONE unit's Field: the unit whose Model / Serial came just before it on the same read (else the
   // read's first unit, else Outdoor). The per-unit names (Condenser Mfg date, Air handler Product no. ...) are sent too and win.
   const SCAN_GEN = [['Manufactured date', 'mfg', F => /mfg|manufact/i.test(F.name || '')], ['Product No.', 'pn', F => /product\s*(no|number)/i.test(F.name || '')], ['MCA', 'mca', F => /(^|\s)mca$/i.test(String(F.name || '').trim()) && !/heat\s*kit/i.test(F.name || '')]];
-  const SCAN_KINDS = { tag: 'This is an equipment data tag or nameplate: model, serial, RLA, FLA, capacitor, refrigerant, charge.', joblink: 'This is a screenshot of the Fieldpiece Job Link app: capacitor under load, refrigerant side, air side (dry bulb, wet bulb), electrical or refrigerant diagnostics.',
+  const SCAN_KINDS = { tag: 'This is an equipment data tag or nameplate: model, serial, RLA, FLA, capacitor, refrigerant, charge.', joblink: 'This is a screenshot of the Fieldpiece Job Link app (or a Fieldpiece meter): capacitor under load, a bench capacitance reading in MFD / µF (write it as Capacitor Bench: <µF>), refrigerant side, air side (dry bulb, wet bulb), electrical or refrigerant diagnostics.',
     wo: 'This is a screenshot of a service work order: customer, address, contacts, problem code, site note, equipment.', daylist: 'This is a screenshot of a day list or a customer list: one card per customer.', other: '' };   // 0.74.0 (no. 236): wo, daylist
   // 0.74.0 (no. 236 S1, Task no. 230 W1-W7): a WORK ORDER read. The door adds the work-order rules (kind 'wo'); the page then cleans the lines
   // (testable, Q3): 'Last, First' -> 'First Last' (a comma and no company word), '-Main' / '-101' after the name -> the unit, a condo unit in
@@ -13044,10 +13052,14 @@ PROOF_MODULES.define('autofill-test', core => {
     if (Object.keys(cap).length) { const CF = capFieldOf(), sideW = String(cap.side || '').toLowerCase(); let side = /indoor|blower|idf|evap/.test(sideW) ? 'IDF' : /fan|odf|cond/.test(sideW) ? 'FAN' : /comp|herm/.test(sideW) ? 'HERM' : '', guessed = !side;
       const r0 = String(cap.rated || ''), dual = /^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/.exec(r0), rn = Number(scanNum(r0) || (dual ? dual[1] : ''));
       if (!side) side = dual ? 'HERM' : rn && rn < 15 ? 'FAN' : 'HERM';
-      rows.push({ read: read.id, lab: 'Capacitor test', cap: { rated: r0, var: cap.var || '', volts: cap.volts || '', amps: cap.amps || '', side, dual: dual ? [dual[1], dual[2]] : null }, guessed, t: CF ? { k: 'cap', id: CF.id, label: CF.name } : null }); }
+      const bench = scanNum(cap.bench || '') || '', isBench = !!bench && !(Number(scanNum(cap.volts)) > 0) && !scanNum(cap.amps); if (isBench && !side && !rn) side = Number(bench) < 15 ? 'FAN' : 'HERM';
+      rows.push({ read: read.id, lab: isBench ? T('scan.capbench') : 'Capacitor test', cap: { rated: r0, var: cap.var || '', volts: cap.volts || '', amps: cap.amps || '', side, bench: isBench ? bench : '', dual: dual ? [dual[1], dual[2]] : null }, guessed, t: CF ? { k: 'cap', id: CF.id, label: CF.name } : null }); }   /* 1.05.0: a bench screen */
     if (read.kind === 'wo') { const k = woFix(rows, read); rows.length = 0; k.forEach(x => rows.push(x)); }   // 0.74.0
     const simD = {}; const capSim = r => { const id = r.t.id; if (!simD[id]) simD[id] = (call.__cap && call.__cap[id]) ? JSON.parse(JSON.stringify(call.__cap[id])) : capInit(id); const d = simD[id], c = r.cap;
-      const rated = c.dual ? (c.side === 'FAN' ? c.dual[1] : c.dual[0]) : (scanNum(c.rated) || ''), s = capPickSide(d, capKind(c.side), rated); if (!s) return ''; if (!d.sides[s]) { d.sides[s] = capNewSide(d.method); d.list = capSort(d.list.concat([s])); } d.sides[s].volts = d.sides[s].volts || 'x'; return s; };   // 1.03.0: which side each screen fills, in order
+      if (c.bench && r.guessed) { const bn = Number(c.bench), hit = d.list.find(s => d.sides[s] && capPos(d.sides[s].rating) && (capPos(c.rated) ? Number(scanNum(c.rated)) === Number(d.sides[s].rating) : Math.abs(bn - Number(d.sides[s].rating)) <= 0.25 * Number(d.sides[s].rating))); if (hit) { c.side = capKind(hit); r.guessed = false; } }   /* 1.05.0: the rated µF on file names the side */
+      const rated = c.dual ? (c.side === 'FAN' ? c.dual[1] : c.dual[0]) : (scanNum(c.rated) || ''), which = c.bench ? 'bench' : '';
+      let s = r.capMode === 'add' ? capNextId(d, capKind(c.side)) : r.capMode === 'replace' ? capFullSide(d, capKind(c.side), rated) : capPickSide(d, capKind(c.side), rated, which); r.capFull = r.capMode ? '' : (s ? '' : capFullSide(d, capKind(c.side), rated)); r.capNext = capNextId(d, capKind(c.side));
+      if (!s) return ''; if (!d.sides[s]) { d.sides[s] = capNewSide(d.method); d.list = capSort(d.list.concat([s])); } if (which === 'bench') d.sides[s].bench = d.sides[s].bench || 'x'; else d.sides[s].volts = d.sides[s].volts || 'x'; r.capTo = s; return s; };   // 1.03.0: which side each screen fills, in order
     rows.forEach(r => { r.on = !!r.t; r.why = ''; r.sys = scanCur();
       if (r.own) { r.on = false; r.why = 'own'; return; }
       if (!r.t) { r.why = 'nobox'; return; }
@@ -13075,6 +13087,7 @@ PROOF_MODULES.define('autofill-test', core => {
     try { const pc = (ONFILE.pieces || []).find(x => x.place === f.place && x.system === f.system && x.status === 'active' && x.cols && String(x.cols[col] == null ? '' : x.cols[col]).trim()); if (pc && pc.slot) return pc.slot; } catch (e) {}
     return SCAN_SLOT_COL(col); }
   const SCAN_CAP_COL = { HERM: 'Herm cap', FAN: 'ODF cap', IDF: 'IDF cap' };
+  const scanCapName = s => { if (!s) return ''; const k = capKind(s), n = capNum(s), base = k === 'HERM' ? 'Herm' : k === 'FAN' ? 'Fan' : 'Indoor fan'; return n > 1 ? base + ' ' + n : base; };   // 1.05.0: 'Fan 2' in the scan words
   function scanOld() { const S0 = scanS, f = call.__file; if (!S0 || !f || !f.spec || S0.sys !== scanCur()) return [];
     const units = {};
     S0.rows.forEach(r => { if (!r.on || !r.t || r.t.k !== 'f') return; const F = scanFieldOf(r.t.id); if (!F || !F.equip || !/model|serial/i.test(F.name || '')) return;
@@ -13094,7 +13107,7 @@ PROOF_MODULES.define('autofill-test', core => {
     return out; }
   const scanTarget = r => !r.t ? T('scan.nobox') : r.t.k === 'ct' ? 'Call type' + (r.src ? ' (' + String(r.src).replace(/\s*\(\s*\d+:\d+\s*\)/g, '') + ')' : '') : r.t.k === 'r' ? ((scanFieldOf(r.t.Fid) || {}).name || r.t.Fid) + ' · ' + (RATING_HEAD[r.t.c] || r.t.c) : r.t.k === 'cap' ? (r.t.label || 'Capacitor test') : ((scanFieldOf(r.t.id) || {}).name || r.t.id);
   // R9 (Task no. 215): a dual 35/5 shows the side's own rated µF
-  const scanCapText = c => [c.rated && ((c.dual ? (c.side === 'FAN' ? c.dual[1] : c.dual[0]) + ' µF rated (' + c.rated + ')' : c.rated + ' µF rated')), c.var && (c.var + ' %'), c.volts && (c.volts + ' V'), c.amps && (c.amps + ' A')].filter(Boolean).join(', ');
+  const scanCapText = c => [c.rated && ((c.dual ? (c.side === 'FAN' ? c.dual[1] : c.dual[0]) + ' µF rated (' + c.rated + ')' : c.rated + ' µF rated')), c.var && (c.var + ' %'), c.volts && (c.volts + ' V'), c.amps && (c.amps + ' A'), c.bench && (c.bench + ' µF bench')].filter(Boolean).join(', ');
   function scanSys() { return sysShow(sysLabelNow()); }
   function closeScan() { const e = document.getElementById('proof-scan'); if (e) e.remove(); try { undoChip(); } catch (x) {} }   // 0.61.1 (E): the x keeps the review (and a read still running)
   function scanDiscard() { const S0 = scanS; if (!S0) return; try { woRelease((S0.pics || []).map(p => p.phKey), { to: 'np' }); } catch (e) {} try { (S0.pics || []).forEach(p => phKindDone(p.phKey, '')); } catch (e) {}   /* 0.93.0: a photo waiting for its kind stays with the call */
@@ -13135,7 +13148,7 @@ PROOF_MODULES.define('autofill-test', core => {
           (r.chk ? '<div class="ps-to ps-chk">' + esc(T('scan.chkline', { fp: r.val, calc: r.chkCalc == null ? '\u2013' : r.chkCalc })) + (r.chkDiff ? ' <span class="ps-was ps-warn">(' + esc(T('scan.chkdiff')) + ')</span>' : '') + '<div class="ps-was">' + esc(T(r.on ? 'scan.chkon' : 'scan.chktick', { box: scanTarget(r) })) + '</div></div>' :
           '<button type="button" class="ps-to" data-goto="' + i + '">→ ' + esc(scanTarget(r)) + '</button>') + (r.notlist ? '<div class="ps-sides ps-lchips">' + r.notlist.map(x => '<button type="button" data-lv="' + i + ':' + esc(x) + '">' + esc(x) + '</button>').join('') + '</div>' : '') +   /* 0.95.1 (#9): the list's values */
           (scanRepl(r) && !r.notlist ? '<div class="ps-repl' + (r.on ? ' on' : '') + '">' + esc(T('scan.replaces', { old: r.cur, v: r.val })) + '</div>' : '') +   /* 0.95.1 (#10) */
-          '<div class="ps-to-x">' + (r.why === 'covered' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.covered')) + ')</span>' : r.why === 'own' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.own')) + ')</span>' : r.why === 'capfull' ? ' <span class="ps-was">(' + esc(T('scan.capfull')) + ')</span>' : '') + (scanRepl(r) && (r.why === 'was' || r.why === 'file') ? '' : r.why === 'was' ? ' <span class="ps-was">(' + esc(T('scan.was', { v: r.cur })) + ')</span>' : r.why === 'file' ? ' <span class="ps-was">(' + esc(T('scan.file', { v: r.cur })) + ')</span>' : r.why === 'same' ? ' <span class="ps-was">(' + esc(T('scan.same')) + ')</span>' : r.why === 'guess' ? ' <span class="ps-was">(' + esc(T('scan.guess')) + ')</span>' : r.why === 'noplace' ? ' <span class="ps-was">(' + esc(T('use.noplace')) + ')</span>' : r.why === 'wrongunit' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.wrongunit', { u: T('scan.unit.' + (r.wrongunit === 'outdoor' ? 'outdoor' : 'indoor')) })) + ')</span>' : '') + '</div>' +
+          '<div class="ps-to-x">' + (r.why === 'covered' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.covered')) + ')</span>' : r.why === 'own' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.own')) + ')</span>' : r.why === 'capfull' ? ' <span class="ps-was">(' + esc(T('scan.capkept', { side: scanCapName(r.capFull) })) + ')</span><div class="ps-sides ps-capfix"><button type="button" data-capr="' + i + ':replace">' + esc(T('scan.capreplace')) + '</button><button type="button" data-capr="' + i + ':add">' + esc(T('scan.capadd', { side: scanCapName(r.capNext) })) + '</button></div>' : '') + (scanRepl(r) && (r.why === 'was' || r.why === 'file') ? '' : r.why === 'was' ? ' <span class="ps-was">(' + esc(T('scan.was', { v: r.cur })) + ')</span>' : r.why === 'file' ? ' <span class="ps-was">(' + esc(T('scan.file', { v: r.cur })) + ')</span>' : r.why === 'same' ? ' <span class="ps-was">(' + esc(T('scan.same')) + ')</span>' : r.why === 'guess' ? ' <span class="ps-was">(' + esc(T('scan.guess')) + ')</span>' : r.why === 'noplace' ? ' <span class="ps-was">(' + esc(T('use.noplace')) + ')</span>' : r.why === 'wrongunit' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.wrongunit', { u: T('scan.unit.' + (r.wrongunit === 'outdoor' ? 'outdoor' : 'indoor')) })) + ')</span>' : '') + '</div>' +
             (scanS.gotoOn === i && !r.cap && !r.chk ? scanGotoHtml(r, i) : '') +   /* 0.95.1 (#4): goes to ... */
             (r.pick || r.picked ? '<div class="ps-sides ps-units"><span class="ps-was">' + esc(T('scan.whichunit')) + '</span>' + ['outdoor', 'indoor1'].map(sl => '<button type="button" data-unit="' + i + ':' + sl + '"' + (r.picked === sl ? ' class="on"' : '') + '>' + esc(T('scan.unit.' + (sl === 'outdoor' ? 'outdoor' : 'indoor'))) + '</button>').join('') + '</div>' : '') + '</div></div>').join('') +
           (O.length ? '<div class="ps-oldhead">' + esc(T('scan.oldunit', { model: O[0].old || '?' })) + '</div>' + O.map(o => '<div class="ps-row ps-old' + (o.on ? ' on' : '') + '"><button type="button" class="ps-tick" role="checkbox" aria-checked="' + o.on + '" data-old="' + esc(o.key) + '">' + (o.on ? '✓' : '') + '</button>' +
@@ -13166,6 +13179,7 @@ PROOF_MODULES.define('autofill-test', core => {
           if (r.on && r.volts) scanS.rows.forEach(x => { if (x !== r && x.volts && x.t && JSON.stringify(x.t) === JSON.stringify(r.t)) x.on = false; });   // 0.93.0 (1c): 208 V or 230 V, one of them
           scanKeep(); paint(); } return; }
       if (b.dataset.old != null) { const o = scanOld().find(x => x.key === b.dataset.old); if (o) { scanS.oldPick[o.key] = !o.on; scanKeep(); paint(); } return; }
+      if (b.dataset.capr) { const [i, m] = b.dataset.capr.split(':'), r = scanS.rows[Number(i)]; if (r && r.cap) { r.capMode = m; r.why = ''; r.on = true; scanKeep(); paint(); } return; }   /* 1.05.0: Replace with this reading / Add as Fan 2 */
       if (b.dataset.side) { const [i, sd] = b.dataset.side.split(':'), r = scanS.rows[Number(i)]; if (r && r.cap) { r.cap.side = sd; if (r.why === 'guess') { r.why = ''; r.on = true; } scanKeep(); paint(); } return; }
       const a = b.dataset.s; if (!a) return;
       if (a === 'close') { closeScan(); return; }
@@ -13341,11 +13355,12 @@ PROOF_MODULES.define('autofill-test', core => {
       if (r.t.k === 'r') { const F = scanFieldOf(r.t.Fid); if (!f || !F) return; f.spec = f.spec || {}; const cols = Object.assign({}, ((f.spec[F.id] || {}).cols) || {}); cols[r.t.c] = String(r.val).trim(); const col = F.saveCols.find(k => cols[k]) || r.t.c;
         f.spec[F.id] = { cols, v: cols[col], word: /^target/i.test(col) ? 'target' : 'rated', unit: unitText(F.unit).trim() }; delete call.__from[sk + ':' + F.id]; call.__from[sk + ':' + F.id + '#' + r.t.c] = { text: tag, v: String(r.val).trim(), rate: r.t.c, scan: rd.mode || 'photo' }; n++; return; }
       if (r.t.k === 'cap') { const id = r.t.id, c = r.cap, d = (call.__cap && call.__cap[id]) ? JSON.parse(JSON.stringify(call.__cap[id])) : capInit(id);   /* 1.03.0: the sides from file (Fan 1 / Fan 2) */
-        const rated0 = c.dual ? (capKind(c.side) === 'FAN' ? c.dual[1] : c.dual[0]) : (scanNum(c.rated) || ''), side = capPickSide(d, capKind(c.side), rated0); if (!side) return;   /* 1.03.0 (K335): never overwrite an entered side */
+        const rated0 = c.dual ? (capKind(c.side) === 'FAN' ? c.dual[1] : c.dual[0]) : (scanNum(c.rated) || ''), side = r.capMode === 'add' ? capNextId(d, capKind(c.side)) : r.capMode === 'replace' ? capFullSide(d, capKind(c.side), rated0) : capPickSide(d, capKind(c.side), rated0, c.bench ? 'bench' : '');
+        if (!side) { r.capKept = T('scan.capkept', { side: scanCapName(capFullSide(d, capKind(c.side), rated0)) }); return; }   /* 1.03.0 (K335): never overwrite an entered side; 1.05.0: said honestly (review + Scan history); Replace / Add on a tap */
         if (d.list.indexOf(side) < 0) { d.list = capSort(d.list.concat([side])); d.sides[side] = capNewSide(d.method); }
         const sd = d.sides[side], rated = c.dual ? (side === 'FAN' ? c.dual[1] : c.dual[0]) : (scanNum(c.rated) || ''), vn = Number(scanNum(c.var)), vo = scanNum(c.volts), am = scanNum(c.amps);
         sd.rating = String(rated || sd.rating || '');
-        if (vo && am) { sd.mode = 'live'; sd.volts = vo; sd.amps = am; sd.uf = ''; } else if (rated && isFinite(vn) && c.var !== '') { sd.mode = 'live'; sd.volts = ''; sd.amps = ''; sd.uf = String(Math.round(Number(rated) * (1 + vn / 100) * 10) / 10); }   /* 1.04.0: rated + variation (no volts / amps) = an UNDER-LOAD µF (the Capacitor Under Load screen's result), never 'direct' (= bench now) */
+        if (c.bench) { sd.bench = String(Number(c.bench)); } else if (vo && am) { sd.mode = 'live'; sd.volts = vo; sd.amps = am; sd.uf = ''; } else if (rated && isFinite(vn) && c.var !== '') { sd.mode = 'live'; sd.volts = ''; sd.amps = ''; sd.uf = String(Math.round(Number(rated) * (1 + vn / 100) * 10) / 10); }   /* 1.04.0: rated + variation (no volts / amps) = an UNDER-LOAD µF (the Capacitor Under Load screen's result), never 'direct' (= bench now) */
         const txt = capReport(d); if (!txt) return; if (!(id in snap.call)) snap.call[id] = call[id]; { const V = capVals(), lv = String(setOf('line voltage field') || 'f:lineVoltage').trim(); [V.volts, V.amps, lv].forEach(x => { if (!(x in snap.call)) snap.call[x] = call[x]; }); } capPut(id, d, true);   /* 1.03.0: one write path (the Entry boxes, the old one-box Fields, Line Voltage) */ call.__from[sk + ':' + id] = { text: tag, v: txt, scan: rd.mode || 'photo' }; n++; } });
     // C: the old unit's ratings ticked to clear leave this visit (and the capacitor box's pre-picked rated µF of that side, if not tested)
     O.forEach(o => { if (o.box) { if (!(o.Fid in snap.call)) snap.call[o.Fid] = call[o.Fid]; delete call[o.Fid]; try { refreshDiff(o.Fid); } catch (e) {} n++; return; }
@@ -13364,7 +13379,7 @@ PROOF_MODULES.define('autofill-test', core => {
     { const xs = S0.reads.map(rd => ({ at: stampNow(), kind: rd.kind || '', mode: rd.mode || '', text: String(rd.text || '').trim().slice(0, 4000) })).filter(x => x.text);   // 0.76.0 (R3): Scan extras at Fill, for THIS call only
       if (xs.length) { if (other) call.__scanOther.extras = (call.__scanOther.extras || []).concat(xs).slice(-20); else call.__extras = (call.__extras || []).concat(xs).slice(-20); } }
     if (other || snap.other) lsSet(K.call, call);
-    MC('scan-history', 'fill', S0.reads.map(x => x.id), S0.rows.map(r => ({ read: r.read, lab: r.lab, val: r.cap ? scanCapText(r.cap) : r.val, on: !!(r.on && r.t), to: r.t ? scanTarget(r) : '' })));   // hook: scan-history (0.93.0)
+    MC('scan-history', 'fill', S0.reads.map(x => x.id), S0.rows.map(r => ({ read: r.read, lab: r.lab, val: r.cap ? scanCapText(r.cap) : r.val, on: !!(r.on && r.t) && !r.capKept, kept: r.capKept || (r.cap && r.why === 'capfull' ? T('scan.capkept', { side: scanCapName(r.capFull) }) : ''), cap: !!r.cap, to: r.t ? scanTarget(r) : '' })));   /* 1.05.0: 'kept: Fan already entered', never 'filled' */   // hook: scan-history (0.93.0)
     woRelease((S0.pics || []).map(p => p.phKey), other ? { to: 'next', from: callPid(), addr: (S0.match && S0.match.q && S0.match.q.address) || '' } : { to: 'here' });   // 0.85.3 (#1); 0.89.1 (Task S0#1): the scanned address goes with it
     const hadPics = (S0.pics || []).length > 0; S0.undo = n ? snap : null; S0.rows = []; S0.reads = []; S0.pics = []; S0.oldPick = {}; S0.pend = null; S0.pends = {}; S0.busyFirst = 0; clearTimeout(S0.autoT); scanKeep(S0); S0.status = (n ? T('scan.filled', { n, sys: scanSys() }) : T('scan.nothing')) + (ctMsg ? ' ' + ctMsg : '') + (other ? ' ' + T('wo.held') : '') + (hadPics && M('scan-history').open ? ' ' + T('scan.kepthist') : ''); say(S0.status, n ? 'done' : '', 6000);   /* 0.95.1 (03B 6c): where the photos went */
     undoChip(); }
