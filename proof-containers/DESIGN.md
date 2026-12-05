@@ -1390,3 +1390,6 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 - 1.01.0 (stage 2): capResult uses a side's own c.tol; openCap(F, { side, key }) opens on a side and a wheel (door core.cap.open); a .pc-type box beside each wheel; core capLineV (volts with no amps -> an empty Line Voltage, call.__capLineV per system).
 - 1.02.0 (stage 3): capBenchRes (c.bench), c.replaced, capHalfAsk (d.none), capCols() -> the save's values (per-side main-app columns); door capSides adds replaced / bench.
 - 1.03.0 (stage 4): capPickSide(d, kind, rated) = a blank side of that kind (rating match first); core/07 review capSim (in-order side assignment, 'capfull') and apply via capPut (snapshot of the mirrored Fields for Undo).
+
+## 1.04.0 (Prompts no. 334 stage 1: capacitor tester polish)
+- core/04 openCap: no draft; commit() = capPut on every change (Entry repaint batched 120 ms); a snapshot on open for Undo (cap, the mirrored Fields, Line Voltage meta, include). capMigrate (direct -> bench), capChoice (the report choice per side, Settings default auto), capFill (Labels patterns with [optional] parts), capCols writes every result always.
