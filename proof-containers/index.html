@@ -4284,7 +4284,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.00.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.01.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4294,7 +4294,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.00.0', stamp: '2026-12-05 01:00:42', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.01.0', stamp: '2026-12-05 01:12:26', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -9743,13 +9743,16 @@ PROOF_MODULES.define('pt', core => {
 //  Off:     Settings 'Capacitor split boxes' = no -> the old one-box rows, as 0.99.
 // =====================================================================================================================================
 PROOF_MODULES.define('cap-split', core => {
-  core.addSettings({ 'capacitor split boxes': 'yes', 'capacitor field': 'f:capTest', 'capacitor value fields': 'f:capVolts, f:capAmps, f:capUf', 'capacitor default sides': 'Herm, Fan' },
-    { 'capacitor split boxes': ['yes', 'no'], 'capacitor field': '*', 'capacitor value fields': '*', 'capacitor default sides': '*' });
+  core.addSettings({ 'capacitor range hints': 'yes', 'capacitor wheel': 'amps, uf', 'capacitor volts to line voltage': 'yes', 'line voltage field': 'f:lineVoltage', 'capacitor split boxes': 'yes', 'capacitor field': 'f:capTest', 'capacitor value fields': 'f:capVolts, f:capAmps, f:capUf', 'capacitor default sides': 'Herm, Fan' },
+    { 'capacitor range hints': ['yes', 'no'], 'capacitor wheel': '*', 'capacitor volts to line voltage': ['yes', 'no'], 'line voltage field': '*', 'capacitor split boxes': ['yes', 'no'], 'capacitor field': '*', 'capacitor value fields': '*', 'capacitor default sides': '*' });
   core.addLabels({
     'cap.rated': ['Rated {list} µF', '1.00.0 Entry: the Capacitor box before any test (the ratings on file, greyed); {list} = 45 + 5'],
     'cap.ratedfan': ['Rated {list} µF fan', '1.00.0 Entry: the Capacitor box before any test when the unit has only a fan capacitor'],
     'cap.side.HERM': ['Herm', '1.00.0 Entry: the Herm side of a split capacitor box'], 'cap.side.FAN': ['Fan', '1.00.0 Entry: the fan side'],
-    'cap.side.IDF': ['IDF', '1.00.0 Entry: the indoor fan side'], 'cap.wait': ['–', '1.00.0 Entry: a µF box while the side has no reading'] });
+    'cap.side.IDF': ['IDF', '1.00.0 Entry: the indoor fan side'], 'cap.wait': ['–', '1.00.0 Entry: a µF box while the side has no reading'],
+    'cap.type': ['Type', '1.01.0 tester: the typing box next to the volts / amps / µF wheels'], 'cap.typerated': ['Type µF', '1.01.0 tester: a typed custom rating next to the rating wheel'],
+    'cap.sidetol': ['Tolerance', '1.01.0 tester: this side\'s own tolerance'], 'cap.sametol': ['Same as all ({t})', '1.01.0 tester: this side uses the test\'s tolerance'],
+    'cap.linev': ['from capacitor', '1.01.0 Entry: a Line Voltage that came from capacitor volts with no amps (the contactor load side)'] });
   const on = () => String(core.setOf('capacitor split boxes') || 'yes').trim().toLowerCase() !== 'no';
   const CID = () => String(core.setOf('capacitor field') || 'f:capTest').trim() || 'f:capTest';
   const V = () => core.cap.vals();
@@ -9761,6 +9764,10 @@ PROOF_MODULES.define('cap-split', core => {
   const sideName = (d, s) => { const k = core.cap.kind(s), n = (d.list || []).filter(x => core.cap.kind(x) === k).length, num = Number((String(s).match(/(\d+)$/) || [0, 1])[1]);
     return core.T('cap.side.' + k) + (n > 1 ? ' ' + num : ''); };
   const sides = d => (d.list || []).filter(s => d.sides && d.sides[s]);
+  const wheelKeys = () => String(core.setOf('capacitor wheel') || '').toLowerCase().split(',').map(x => x.trim()).map(x => (/^(µf|uf|measured)/.test(x) ? 'uf' : /^volt/.test(x) ? 'volts' : /^amp/.test(x) ? 'amps' : x)).filter(Boolean);
+  const hintsOn = () => String(core.setOf('capacitor range hints') || 'yes').trim().toLowerCase() !== 'no';
+  const hintOf = (d, s, k) => { if (!hintsOn() || (k !== 'volts' && k !== 'amps')) return null; const r = core.cap.result(d.sides[s], d.tolerance), x = k === 'amps' ? r.amps : r.volts; if (!x) return null;
+    const n = k === 'amps' ? 2 : 0; return [fmt(Math.max(x[0], x[1]), n), fmt(Math.min(x[0], x[1]), n)]; };
   const fmt = (x, n) => (x == null || !isFinite(x) ? '' : Number(x).toFixed(n));
   // ---- the ratings before any test ---------------------------------------------------------------------------------------------
   function ratedText(d) { const l = sides(d).filter(s => S(d.sides[s].rating)); if (!l.length) return '';
@@ -9781,6 +9788,8 @@ PROOF_MODULES.define('cap-split', core => {
       '.pcs-uf{font-size:14px;line-height:15px;padding-top:7px;white-space:nowrap}.pcs-pc{font-size:10px;line-height:11px;white-space:nowrap}' +
       '.pcs-pass{color:#10b981}.pcs-fail{color:#ef4444}.pcs-wait{color:#8a97a8}' +
       '.proof-box.pcs-rated::placeholder{color:#8a97a8;opacity:.8;font-style:italic}' +
+      '.pcs-hi,.pcs-lo{position:absolute;right:3px;font-size:9px;line-height:10px;color:#8a97a8;pointer-events:none;white-space:nowrap}.pcs-hi{top:1px}.pcs-lo{bottom:1px}.pcs-c.pcs-whl input{cursor:pointer}' +
+      '#proof-cap .pc-type{width:64px;margin-left:8px;padding:6px;border:1px solid #64748b;border-radius:6px;background:transparent;color:inherit;font:inherit;align-self:center}body.light-theme .pcs-hi,body.light-theme .pcs-lo{color:#475569}' +
       'body.light-theme .pcs-c{background:#fff;border-color:#94a3b8}body.light-theme .pcs-tag,body.light-theme .pcs-wait{color:#475569}body.light-theme .pcs-pass{color:#047857}body.light-theme .pcs-fail{color:#b91c1c}body.light-theme .proof-box.pcs-rated::placeholder{color:#475569;opacity:1}';   /* the light theme: readable (test-contrast 4.5) */
     document.head.appendChild(st); }
   // ---- paint ----------------------------------------------------------------------------------------------------------------------
@@ -9792,7 +9801,7 @@ PROOF_MODULES.define('cap-split', core => {
     if (r.measured === null) return '<span class="pcs-tag">' + core.esc(name) + '</span><span class="pcs-uf pcs-wait">' + core.esc(core.T('cap.wait')) + '</span>';
     const cls = r.status === 'pass' ? 'pcs-pass' : r.status === 'fail' ? 'pcs-fail' : 'pcs-wait', pc = r.percent === null ? '' : (r.percent >= 0 ? '+' : '') + r.percent.toFixed(1) + '%';
     return '<span class="pcs-tag">' + core.esc(name) + '</span><span class="pcs-uf ' + cls + '">' + fmt(r.measured, 2) + '</span><span class="pcs-pc ' + cls + '">' + core.esc(pc + (r.status === 'pass' ? ' ✓' : r.status === 'fail' ? ' ✗' : '')) + '</span>'; }
-  function paint() { if (busy) return; busy = true; try { paint1(); } finally { busy = false; } }
+  function paint() { if (busy) return; busy = true; try { paint1(); try { lineMark(); } catch (e) {} } finally { busy = false; } }
   function paint1() { const f = frame(); if (!f) return;
     const offAll = () => { f.querySelectorAll('.pcs').forEach(x => x.remove()); f.querySelectorAll('.proof-box.pcs-hid').forEach(b => b.classList.remove('pcs-hid')); f.querySelectorAll('.pcs-on').forEach(b => b.classList.remove('pcs-on')); };
     const cb = boxOf(CID());
@@ -9804,18 +9813,25 @@ PROOF_MODULES.define('cap-split', core => {
       const host = box.closest('.grid-split-partition') || box.parentElement; let ov = host && host.querySelector('.pcs[data-for="' + id + '"]'); const sig = k + ':' + l.map(s => s + '/' + (k === 'uf' ? d.sides[s].mode : '') + '/' + sideName(d, s)).join(',');
       if (!ov || ov.dataset.sig !== sig) { if (ov) ov.remove(); ov = document.createElement('div'); ov.className = 'pcs'; ov.dataset.for = id; ov.dataset.k = k; ov.dataset.sig = sig;
         ov.innerHTML = l.map(s => { const edit = k !== 'uf' || d.sides[s].mode === 'direct';
-          return '<div class="pcs-c" data-side="' + s + '">' + (edit ? '<span class="pcs-tag">' + core.esc(sideName(d, s)) + '</span><input type="text" inputmode="decimal" autocomplete="off" data-side="' + s + '" data-k="' + k + '" aria-label="' + core.esc(sideName(d, s) + ' ' + k) + '">' : '') + '</div>'; }).join('');
+          const whl = edit && wheelKeys().indexOf(k) >= 0;
+          return '<div class="pcs-c' + (whl ? ' pcs-whl' : '') + '" data-side="' + s + '">' + (edit ? '<span class="pcs-tag">' + core.esc(sideName(d, s)) + '</span><span class="pcs-hi"></span><span class="pcs-lo"></span><input type="text" inputmode="' + (whl ? 'none' : 'decimal') + '"' + (whl ? ' readonly' : '') + ' autocomplete="off" data-side="' + s + '" data-k="' + k + '" aria-label="' + core.esc(sideName(d, s) + ' ' + k) + '">' : '') + '</div>'; }).join('');
         host.appendChild(ov); }
       box.classList.add('pcs-hid'); host.classList.add('pcs-on'); place(box, ov);
       ov.querySelectorAll('.pcs-c').forEach(cell => { const s = cell.dataset.side, c = d.sides[s]; if (!c) return; const inp = cell.querySelector('input');
-        if (inp) { if (document.activeElement !== inp) { const want = S(c[k]); if (inp.value !== want) inp.value = want; } inp.placeholder = ''; }
+        if (inp) { if (document.activeElement !== inp) { const want = S(c[k]); if (inp.value !== want) inp.value = want; } inp.placeholder = '';
+          const h = hintOf(d, s, k), hi = cell.querySelector('.pcs-hi'), lo = cell.querySelector('.pcs-lo'); if (hi) hi.textContent = h ? h[0] : ''; if (lo) lo.textContent = h ? h[1] : ''; }
         else { const h = ufCell(d, s); if (cell.dataset.h !== h) { cell.innerHTML = h; cell.dataset.h = h; } } }); });
   }
+  function lineMark() { const id = String(core.setOf('line voltage field') || 'f:lineVoltage').trim(), b = boxOf(id); if (!b) return; const m0 = (core.getMeta('capLineV') || {})[id], v = core.val(id);
+    const face = b.closest('.proof-face') || b.parentElement; if (!face) return; let m = face.querySelector('.pcs-linev'); const on = !!m0 && m0 === v;
+    if (on && !m) { m = document.createElement('span'); m.className = 'proof-calc-mark proof-mfg-src pcs-linev'; m.textContent = core.T('cap.linev'); face.appendChild(m); } if (!on && m) m.remove(); }
+  document.addEventListener('click', e => { const t = e.target && e.target.closest && e.target.closest('.pcs-c'); if (!t) return; const ov = t.closest('.pcs'), k = ov && ov.dataset.k, inp = t.querySelector('input');
+    if (inp && !inp.readOnly) return; e.stopPropagation(); e.preventDefault(); core.cap.open(CID(), { side: t.dataset.side, key: inp ? k : '' }); }, true);   // a wheel box (Settings 'Capacitor wheel') or a µF result: the tester on that side
   // ---- typing ----------------------------------------------------------------------------------------------------------------------
   function typed(inp, done) { const s = inp.dataset.side, k = inp.dataset.k, d = data(); if (!d.sides[s]) return; const v = S(inp.value).replace(',', '.');
     if (k === 'volts' || k === 'amps') d.sides[s].mode = 'live';
     d.sides[s][k] = v; core.cap.put(CID(), d, !done); if (!done) paint(); }
-  document.addEventListener('input', e => { const t = e.target; if (t && t.matches && t.matches('.pcs input')) typed(t, false); }, true);
+  document.addEventListener('input', e => { const t = e.target; if (t && t.matches && t.matches('.pcs input')) typed(t, false); else if (t && t.dataset && t.dataset.key === String(core.setOf('line voltage field') || 'f:lineVoltage').trim()) setTimeout(() => { try { lineMark(); } catch (x) {} }, 0); }, true);
   document.addEventListener('change', e => { const t = e.target; if (t && t.matches && t.matches('.pcs input')) typed(t, true); }, true);
   // ---- when to paint ---------------------------------------------------------------------------------------------------------------
   let q = 0; const later = () => { if (q) return; q = 1; setTimeout(() => { q = 0; try { paint(); } catch (e) {} }, 30); };
@@ -10441,7 +10457,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.00.0';
+  const PROOF_VERSION = '1.01.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -11597,6 +11613,7 @@ PROOF_MODULES.define('autofill-test', core => {
   const capLabel = (d, id) => { const k = capKind(id), base = k === 'FAN' ? 'ODF' : k; return capCount(d, id) > 1 ? base + ' ' + capNum(id) : base; };
   const capName = (d, id) => { const k = capKind(id), base = k === 'HERM' ? 'Herm' : k === 'FAN' ? 'Fan' : 'Indoor fan'; return capCount(d, id) > 1 ? base + ' ' + capNum(id) : base; };
   function capResult(c, t) {   // the main app's capResult; µF from volts + amps = the calc-engine rule capacitorUf
+    if (c && capPos(c.tol)) t = c.tol;   // 1.01.0 (no. 331, K335): a side's own tolerance (the main app's separateTolerance)
     const rating = Number(c.rating), tol = Number(t), okTol = capPos(t) && tol < 100;
     const uf = c.mode === 'live' ? (capPos(c.volts) && capNon(c.amps) ? Number(CALC_RULES.capacitoruf.fn(Number(c.volts), Number(c.amps))) : null) : (capNon(c.uf) ? Number(c.uf) : null);
     const lo = okTol && capPos(c.rating) ? rating * (1 - tol / 100) : null, hi = lo !== null ? rating * (1 + tol / 100) : null;
@@ -11611,7 +11628,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (!all.length) return '';
     return all.map(({ s, c, r }) => { const pr = r.percent !== null ? ' (' + pcOf(r) + ')' : '', st = r.status === 'pass' ? setOf('capacitor in range word') : r.status === 'fail' ? 'outside tolerance' : '';
       let t = capName(d, s) + ' ' + (capPos(c.rating) ? c.rating + ' µF rated, ' : '') + r.measured.toFixed(2) + ' µF measured' + pr + (st ? ', ' + st : '');
-      if (d.reportDetails) { const bits = []; if (c.mode === 'live') bits.push(c.volts + ' V / ' + c.amps + ' A'); if (capPos(d.tolerance)) bits.push('tolerance ±' + d.tolerance + '%'); if (bits.length) t += ' [' + bits.join('; ') + ']'; }
+      if (d.reportDetails) { const bits = []; if (c.mode === 'live') bits.push(c.volts + ' V / ' + c.amps + ' A'); if (capPos(c.tol) || capPos(d.tolerance)) bits.push('tolerance ±' + (capPos(c.tol) ? c.tol : d.tolerance) + '%'); if (bits.length) t += ' [' + bits.join('; ') + ']'; }
       return t; }).join('; ') + '.';
   }
   const capRatings = s => (capKind(s) === 'FAN' ? [3, 4, 5, 6, 7.5, 10, 12.5, 15, 16, 17.5, 20] : [3, 4, 5, 6, 7.5, 10, 12.5, 15, 16, 17.5, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80]).slice().reverse().map(String);
@@ -11639,15 +11656,20 @@ PROOF_MODULES.define('autofill-test', core => {
   const capVals = () => { const l = String(setOf('capacitor value fields') || 'f:capVolts, f:capAmps, f:capUf').split(',').map(x => x.trim()); return { volts: l[0] || 'f:capVolts', amps: l[1] || 'f:capAmps', uf: l[2] || 'f:capUf' }; };
   function capMirror(d) { const V = capVals(), s = d && (d.list || []).find(x => d.sides[x] && (String(d.sides[x].volts || '').trim() || String(d.sides[x].amps || '').trim()));
     const c = s ? d.sides[s] : null; [['volts', V.volts], ['amps', V.amps]].forEach(([k, id]) => { const v = c ? String(c[k] || '').trim() : ''; if (v) call[id] = v; else delete call[id]; }); }
-  function capPut(Fid, d, quiet) { call.__cap = call.__cap || {}; if (d) call.__cap[Fid] = d; else delete call.__cap[Fid];
+  // 1.01.0 (no. 331 #9): volts with NO amps on a side = a line-voltage record at the contactor load side, never a failed test: it also goes
+  // into an EMPTY Line Voltage (Settings 'Capacitor volts to line voltage', 'Line voltage field'), marked (call.__capLineV) while it came from here
+  function capLineV(d) { if (String(setOf('capacitor volts to line voltage') || 'yes').trim().toLowerCase() === 'no') return; const id = String(setOf('line voltage field') || 'f:lineVoltage').trim() || 'f:lineVoltage';
+    const s = d && (d.list || []).find(x => d.sides[x] && capPos(d.sides[x].volts) && !String(d.sides[x].amps || '').trim()), v = s ? String(d.sides[s].volts).trim() : '', cur = String(call[id] == null ? '' : call[id]).trim(); call.__capLineV = call.__capLineV || {}; const mine = call.__capLineV[id];
+    if (v && (!cur || cur === mine)) { call[id] = v; call.__capLineV[id] = v; } else if (!v && mine && cur === mine) { delete call[id]; delete call.__capLineV[id]; } else if (mine && cur !== mine) delete call.__capLineV[id]; }
+  function capPut(Fid, d, quiet) { call.__cap = call.__cap || {}; if (d) call.__cap[Fid] = d; else delete call.__cap[Fid]; try { capLineV(d); } catch (e) {}
     const txt = d ? capReport(d) : ''; if (txt) { call[Fid] = txt; includeOnUse(Fid); } else delete call[Fid]; capMirror(d); lsSet(K.call, call); if (!quiet) refreshEd(); }
   function closeCap() { const o = document.getElementById('proof-cap'); if (o) o.remove(); }
-  function openCap(F) { try { closeWheel(); } catch (e) {}   /* 0.85.3 (Task no. 272 #5): one bottom box at a time, no touch guard left behind */
+  function openCap(F, at) { try { closeWheel(); } catch (e) {}   /* 1.01.0: at = { side, key } (an Entry box: that side, that wheel) */   /* 0.85.3 (Task no. 272 #5): one bottom box at a time, no touch guard left behind */
     closeCap(); closePick(); closeAsk(); closeFilter();
     const kept = (call.__cap || {})[F.id], d = kept ? JSON.parse(JSON.stringify(kept)) : capBlank();
     if (!kept) { const nd = capInit(F.id); d.list = nd.list; d.sides = nd.sides; }   // 1.00.0: the sides from file (lists, 'none', a dual); C7a: the rated µF pre-picked
 
-    let active = d.list[0], pend = null, setOpen = false;
+    let active = (at && at.side && d.sides[at.side]) ? at.side : d.list[0], pend = null, setOpen = false;
     const el = document.createElement('div'); el.id = 'proof-cap'; el.setAttribute('role', 'dialog');
     const mark = r => (r.status === 'pass' ? [ICON.check, '#10b981', 'pass'] : r.status === 'fail' ? [ICON.cross, '#ef4444', 'fail'] : [ICON.dot, '#8a97a8', 'pending']);
     function settle() { if (pend) { pend.c[pend.key] = pend.before; pend = null; } }
@@ -11674,6 +11696,7 @@ PROOF_MODULES.define('autofill-test', core => {
         '<label class="pc-chk"><input type="checkbox" class="pc-det"' + (d.reportDetails ? ' checked' : '') + '> Include volts, amps and tolerance in report</label></details>' +
         '<div class="pc-side"><div class="pc-row"><button type="button" class="pc-rated">' + (capPos(c.rating) ? 'Rated: ' + esc(c.rating) + ' µF ' : 'Choose rated µF ') + ICON.caret + '</button>' +
         '<select class="pc-mode" aria-label="' + esc(lab) + ' measurement">' + opt('live', 'From volts + amps', c.mode) + opt('direct', 'Enter measured µF', c.mode) + '</select><button type="button" class="pc-remove">Remove</button></div>' +
+        '<div class="pc-row"><label class="pc-stol">' + esc(T('cap.sidetol')) + ' <select class="pc-ctol">' + opt('', T('cap.sametol', { t: capPos(d.tolerance) ? '±' + d.tolerance + '%' : '–' }), c.tol || '') + capTols().concat(c.tol && capTols().indexOf(String(c.tol)) < 0 ? [String(c.tol)] : []).map(t => opt(t, '±' + t + '%', c.tol || '')).join('') + '</select></label></div>' +   /* 1.01.0 (K335): per-side tolerance */
         '<div class="pc-pick" data-for="rating"></div>' + (c.mode === 'live' ? valRow('volts') + valRow('amps') : valRow('uf')) + '</div>' +
         '<div class="pc-rt">Report</div><div class="pc-report"></div><div class="pc-btns"><button type="button" data-a="cancel">Cancel</button><button type="button" data-a="clear">Clear test</button><button type="button" data-a="use" class="pc-primary">Use results</button></div>';
       const det = el.querySelector('.pc-settings'); det.addEventListener('toggle', () => { setOpen = det.open; });
@@ -11681,6 +11704,7 @@ PROOF_MODULES.define('autofill-test', core => {
       el.querySelector('.pc-tol').onchange = e => { d.tolerance = e.target.value; paint(); };
       el.querySelector('.pc-det').onchange = e => { d.reportDetails = e.target.checked; paint(); };
       el.querySelector('.pc-mode').onchange = e => { c.mode = e.target.value; render(); };
+      el.querySelector('.pc-ctol').onchange = e => { if (e.target.value) c.tol = e.target.value; else delete c.tol; paint(); };
       paint();
     }
     function openNum(key) {   // the main app's number picker: whole + decimal wheels, live result while turning, kept only on Use
@@ -11688,9 +11712,12 @@ PROOF_MODULES.define('autofill-test', core => {
       const start = String(c[key] || '').trim() !== '' ? Number(c[key]) : capStart(c, active, key), sc = Math.pow(10, N.prec), v0 = Math.round(start * sc) / sc;
       pend = { c, key, before: c[key] };
       host.innerHTML = '<div class="pc-wheels">' + wheelHtml('whole', range(N.max, N.min)) + '<span class="pc-dot">.</span>' + wheelHtml('frac', fracs(N.prec)) + '<span class="pc-unit">' + N.unit + '</span></div><div class="pc-btns"><button type="button" data-w="cancel">Cancel</button><button type="button" data-w="use" class="pc-primary">Use</button></div>';
+      host.querySelector('.pc-wheels').insertAdjacentHTML('beforeend', '<input type="text" inputmode="decimal" class="pc-type" aria-label="' + esc(T('cap.type')) + '" placeholder="' + esc(T('cap.type')) + '">');   // 1.01.0 (K335): typing next to the wheels
       const W = host.querySelector('.pc-list[data-part="whole"]'), Fr = host.querySelector('.pc-list[data-part="frac"]');
       wheelGo(W, String(Math.trunc(v0))); wheelGo(Fr, String(Math.round((v0 - Math.trunc(v0)) * sc)).padStart(N.prec, '0'));
-      const now = () => String(Number(wheelAt(W) + '.' + wheelAt(Fr)));
+      const ty = host.querySelector('.pc-type'), typedV = () => { const v = String(ty ? ty.value : '').trim().replace(',', '.'); return v !== '' && isFinite(Number(v)) && Number(v) >= N.min && Number(v) <= N.max ? String(Number(v)) : ''; };
+      const now = () => typedV() || String(Number(wheelAt(W) + '.' + wheelAt(Fr)));
+      if (ty) { ty.addEventListener('input', () => { const v = typedV(); if (v) { c[key] = v; paint(); } }); ty.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const v = typedV(); if (v) { c[key] = v; pend = null; render(); } } }); ty.addEventListener('click', e => e.stopPropagation()); }
       const turnNow = () => { c[key] = now(); paint(); }; wheelWire(W, turnNow); wheelWire(Fr, turnNow);
       host.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; e.stopPropagation(); if (b.dataset.w === 'use') { c[key] = now(); pend = null; render(); } else { settle(); render(); } });
       host.scrollIntoView({ block: 'nearest' });
@@ -11699,8 +11726,11 @@ PROOF_MODULES.define('autofill-test', core => {
       const c = d.sides[active], host = el.querySelector('.pc-pick[data-for="rating"]'); closePicks(); settle();
       const list = capRatings(active); if (capPos(c.rating) && list.indexOf(String(c.rating)) < 0) list.push(String(c.rating));
       host.innerHTML = '<div class="pc-wheels">' + wheelHtml('rating', list, v => v + ' µF') + '</div><div class="pc-btns"><button type="button" data-w="cancel">Cancel</button><button type="button" data-w="use" class="pc-primary">Use</button></div>';
+      host.querySelector('.pc-wheels').insertAdjacentHTML('beforeend', '<input type="text" inputmode="decimal" class="pc-type" aria-label="' + esc(T('cap.typerated')) + '" placeholder="' + esc(T('cap.typerated')) + '">');   // 1.01.0 (K335): a typed custom rating
       const W = host.querySelector('.pc-list'); wheelGo(W, capPos(c.rating) ? String(c.rating) : capKind(active) === 'HERM' ? '45' : '5'); wheelWire(W, () => {});
-      host.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; e.stopPropagation(); if (b.dataset.w === 'use') c.rating = wheelAt(W); render(); });
+      const ty = host.querySelector('.pc-type'), tv = () => { const v = String(ty ? ty.value : '').trim().replace(',', '.'); return capPos(v) && Number(v) <= 200 ? String(Number(v)) : ''; };
+      if (ty) { ty.addEventListener('click', e => e.stopPropagation()); ty.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (tv()) { c.rating = tv(); render(); } } }); }
+      host.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; e.stopPropagation(); if (b.dataset.w === 'use') c.rating = tv() || wheelAt(W); render(); });
       host.scrollIntoView({ block: 'nearest' });
     }
     function closePicks() { el.querySelectorAll('.pc-pick').forEach(x => { x.innerHTML = ''; }); }
@@ -11717,7 +11747,7 @@ PROOF_MODULES.define('autofill-test', core => {
       if (a === 'use') { settle(); const txt = capReport(d); if (!txt) { say('Enter at least one valid measurement.', 'warn'); return; }
         capPut(F.id, JSON.parse(JSON.stringify(d)), true); closeCap(); refreshEd(); }   // 1.00.0: one source (the Entry boxes show it)
     });
-    document.body.appendChild(el); render();
+    document.body.appendChild(el); render(); if (at && at.key) { try { if (at.key === 'rating') openRating(); else if (CAP_NUM[at.key]) { if (at.key === 'uf' && d.sides[active].mode !== 'direct') { d.sides[active].mode = 'direct'; render(); } openNum(at.key); } } catch (e) {} }
   }
   // Use results / Done: the line goes in the report (the main app's tool sets the value approved and in the report)
   function includeOnUse(id) { callView.included = callView.included || {}; callView.included[id] = true; saveView(); }
@@ -16154,7 +16184,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // (equipment lines, ratings, readings, comments) and their file snapshot, card choices, ⋯ tags, comment states. The system on screen lives
   // in the flat call (as before C7d); the others wait in call.__sys.store and are swapped in on a tap. One Visits row per system with entries
   // (the first system always): the call's Visit Id for the system the call started on, '<id>-<System Id>' for the others; the same Call token.
-  const SYS_MAPS = ['__diffs', '__adds', '__ok', '__def', '__pre', '__cm', '__cap', '__followIds', '__src', '__dok', '__off'];   // 0.99.1: + the page's default ticks / the tech's unticks (0.98.0), per system
+  const SYS_MAPS = ['__diffs', '__adds', '__ok', '__def', '__pre', '__cm', '__cap', '__followIds', '__src', '__dok', '__off', '__capLineV'];   // 0.99.1: + the page's default ticks / the tech's unticks (0.98.0), per system
   // 0.92.1 (no. 306 C2, Antigravity K310 (3)): a Field with a BLANK Scope is per system (as the Fields tab says: house / call shared, the
   // rest per system); before, blank counted as shared, so equipment lines without a Scope stayed on the screen when the system changed. A key
   // with no Fields row at all is shared, as before.
@@ -16274,7 +16304,7 @@ PROOF_MODULES.define('autofill-test', core => {
       specRated: id => { const F = (FCTL || []).find(x => x.id === id) || fieldById(id), sp = (F && hintOf(F)) || specOf(id); return sp && sp.v != null && String(sp.v).trim() !== '' ? String(sp.v).trim() : ''; },
       capSides: id => { const d = (call.__cap || {})[id]; if (!d || !d.sides) return []; return d.list.filter(s => d.sides[s]).map(s => { const c = d.sides[s], r = capResult(c, d.tolerance); return { side: s, name: capName(d, s), rating: c.rating, measured: r.measured, status: r.status, percent: r.percent }; }).filter(x => x.measured !== null); },
       cap: Object.freeze({ init: id => capInit(id), get: id => { const d = (call.__cap || {})[id]; return d ? JSON.parse(JSON.stringify(d)) : null; }, put: (id, d, quiet) => capPut(id, d ? JSON.parse(JSON.stringify(d)) : null, quiet),   // 1.00.0 (no. 331): module cap-split
-        result: (c, t) => capResult(c, t), name: (d, s) => capName(d, s), label: (d, s) => capLabel(d, s), kind: s => capKind(s), report: d => capReport(d), vals: () => capVals(), refresh: () => refreshEd(), open: id => { const F = (FCTL || []).find(x => x.id === id) || fieldById(id); if (F) openCap(F); } }),
+        result: (c, t) => capResult(c, t), name: (d, s) => capName(d, s), label: (d, s) => capLabel(d, s), kind: s => capKind(s), report: d => capReport(d), vals: () => capVals(), refresh: () => refreshEd(), open: (id, at) => { const F = (FCTL || []).find(x => x.id === id) || fieldById(id); if (F) openCap(F, at); }, bull: (c, k) => capBull(c, k), tols: () => capTols() }),
       goView: v => goView(v), hasView: v => (engineState.rows || []).some(r => r.view === v), scrollEl: () => document.getElementById('viewport-outer-scroller'),   // 0.95.0 (same-spot)
       scopeOf: id => String(((SCOPE || {})[id]) || ((FCTL || []).find(x => x.id === id) || {}).scope || '').toLowerCase(), sysOrder: () => (call.__sys && call.__sys.order ? call.__sys.order.slice() : []), sysArea: id => ((call.__sys || {}).areas || {})[id] || '',
       addSettings: (start, values) => { Object.keys(start || {}).forEach(k => { if (!(k in SETTING_START)) SETTING_START[k] = start[k]; }); Object.keys(values || {}).forEach(k => { if (!(k in SETTING_VALUES)) SETTING_VALUES[k] = values[k]; }); },
