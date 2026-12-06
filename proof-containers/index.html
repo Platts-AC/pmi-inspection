@@ -4285,7 +4285,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.11.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.11.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4295,7 +4295,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.11.0', stamp: '2026-12-06 00:00:31', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.11.1', stamp: '2026-12-06 00:08:04', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -9322,7 +9322,7 @@ PROOF_MODULES.define('previous-visits', core => {
         const key = s.proofLine || (ri + ':' + si), can = show < 3 && hits.length > show, isOpen = can && opened.indexOf(key) >= 0, k = Math.min(hits.length, isOpen ? 3 : show); if (!k) return;
         const more = can ? (isOpen ? '\u25b4' : '\u25be ' + core.T('pv.more', { n: Math.min(3, hits.length) - show })) : '';
         const html = hits.slice(0, k).map((h, i) => '<div class="proof-pv-strip"><span class="proof-pv-txt" data-pvd="' + core.esc(h.d) + '" data-pvv="' + core.esc(h.t) + '">' + core.esc(core.T('pv.rib', { d: h.d, v: h.t })) + '</span>'
-          + (i === 0 && more ? '<button type="button" class="proof-pv-arrow" aria-label="More visits">' + core.esc(more) + '</button>' : '') + (i === 0 && cmp ? '<button type="button" class="proof-pv-cmp" aria-label="Compare">\u2261</button>' : '') + '</div>').join('');
+          + (i === 0 && more ? '<button type="button" class="proof-pv-arrow" aria-label="' + core.esc(core.T('pv.morelab')) + '">' + core.esc(more) + '</button>' : '') + (i === 0 && cmp ? '<button type="button" class="proof-pv-cmp" aria-label="' + core.esc(core.T('pv.cmplab')) + '">\u2261</button>' : '') + '</div>').join('');
         let rib = el.nextElementSibling; if (!(rib && rib.classList.contains('proof-pv-rib'))) { rib = document.createElement('div'); rib.className = 'proof-pv-rib'; el.after(rib); }
         if (rib.dataset.pvLine !== key) rib.dataset.pvLine = key; if (rib.dataset.pvHtml !== html) { rib.innerHTML = html; rib.dataset.pvHtml = html; } keep.add(rib); add += k * RH; });
       if (add) { const h0 = parseFloat(band.style.height) || band.getBoundingClientRect().height; band.style.height = (h0 + add) + 'px'; band.dataset.pvAdd = String(add); band.dataset.pvSet = band.style.height; } });
@@ -10344,7 +10344,7 @@ PROOF_MODULES.define('follow-ups', core => {
     let el = document.getElementById('proof-follow'); if (!el) { el = document.createElement('div'); el.id = 'proof-follow'; document.body.appendChild(el); }
     const l = followList();
     el.innerHTML = '<div class="pf-title">Follow-ups on this phone</div>' + (l.length ? l.map((x, i) => '<div class="pf-row"><button type="button" class="pf-item" data-i="' + i + '"><b>' + esc(x.name) + '</b> · ' + esc(x.date) + (x.call && x.call.__test ? ' · ' + esc(T('follow.test')) : '') + '<br>' +
-      x.qs.map(q => esc(q.name + ': on file ' + q.file + ', entered ' + q.entered) + (q.note ? '<br><i>' + esc(q.note) + '</i>' : '')).join('<br>') + '</button><button type="button" class="pf-rm" data-frm="' + i + '">' + esc(T('follow.rm')) + '</button></div>').join('') : '<div class="pf-none">No open follow-ups.</div>') + '<button type="button" class="pf-close">Close</button>';
+      x.qs.map(q => esc(q.name + ': on file ' + q.file + ', entered ' + q.entered) + (q.note ? '<br><i>' + esc(q.note) + '</i>' : '')).join('<br>') + '</button><button type="button" class="pf-rm" data-frm="' + i + '">' + esc(T('follow.rm')) + '</button></div>').join('') : '<div class="pf-none">No open follow-ups.</div>') + '<button type="button" class="pf-close">' + core.esc(core.T('ui.close')) + '</button>';
     el.style.display = '';
   }
   function closeFollowList() { const el = document.getElementById('proof-follow'); if (el) el.style.display = 'none'; }
@@ -10516,7 +10516,7 @@ PROOF_MODULES.define('scan-history', core => {
     view = null; msg = ''; paint(); }
   function step(d) { const L = list(), i = L.findIndex(z => z.id === view), j = i + d; if (i < 0 || j < 0 || j >= L.length) return; view = L[j].id; msg = ''; big = false; paint(); }
   function close() { const el = document.getElementById('proof-scanhist'); if (el) el.remove(); view = null; msg = ''; }
-  function paint() { const el = document.getElementById('proof-scanhist'); if (!el) return; const L = list(), x = '<button type="button" data-h="close" aria-label="Close">×</button>';
+  function paint() { const el = document.getElementById('proof-scanhist'); if (!el) return; const L = list(), x = '<button type="button" data-h="close" aria-label="' + core.esc(core.T('ui.close')) + '">×</button>';
     if (!view) { el.innerHTML = '<div class="sh-head"><b>' + esc(T('scan.hist.title')) + '</b>' + x + '</div>' + (L.length ? L.map(e => '<div class="sh-item" data-e="' + esc(e.id) + '" role="button" tabindex="0">' + (e.thumb ? '<img alt="" src="' + e.thumb + '">' : '<span class="sh-nopic">' + esc(e.mode === 'voice' ? '🎤' : '✎') + '</span>') +
         '<div><b>' + esc((e.sysLab || '') + ' · ' + (e.time || '')) + '</b>' + (kindName(e.kind) ? ' · ' + esc(kindName(e.kind)) : '') + '<br><span>' + esc(e.unread ? T('scan.hist.unread') : facts(e)) + '</span><br><span>' + esc(['filled', 'skipped', 'read', 'discarded'].map(s => { const n = e.lines.filter(l => l.state === s).length; return n ? n + ' ' + T('scan.hist.' + s) : ''; }).filter(Boolean).join(', ')) + '</span></div></div>').join('') : '<p>' + esc(T('scan.hist.empty')) + '</p>'); return; }
     const e = L.find(z => z.id === view); if (!e) { view = null; paint(); return; } const ph = e.phKey ? core.scanPhoto(e.phKey) : null, at = L.indexOf(e);
@@ -10605,7 +10605,7 @@ PROOF_MODULES.define('autofill-test', core => {
     pg.innerHTML = '<h1>Autofill test (proof ' + PROOF_VERSION + ')</h1><p class="af-note">Tap each box. Does a saved phone or address bar appear? Tell Chat 03 the letters.</p><p class="af-note af-chosen">C is the chosen fix (round 7: now on every value box of the real page).</p>' +
       group('Name', ['A', 'B', 'C', 'D', 'E', 'F'], 'Name boxes (round 8)') + group('Address', ['A', 'B', 'C', 'D', 'E', 'F'], 'Address boxes (round 8)') + group('Phone', ['A', 'B', 'C', 'D', 'E'], 'Phone boxes (round 6)') +
       '<p class="af-key">A plain box (the old way) · B hint "Type here", normal keypad · C one-time-code in a form · D read-only until tapped · E B + C + D · F hint "Search", one-time-code in a form (the real Find boxes now)</p>' +
-      '<p><a href="' + location.pathname + '">Back to the proof page</a></p>';
+      '<p><a href="' + location.pathname + '">' + core.esc(core.T('af.back')) + '</a></p>';
     document.body.appendChild(pg);
     pg.querySelectorAll('input[data-ro]').forEach(i => { i.addEventListener('focus', () => i.removeAttribute('readonly')); i.addEventListener('blur', () => i.setAttribute('readonly', '')); });
   }
@@ -10655,7 +10655,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.11.0';
+  const PROOF_VERSION = '1.11.1';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -10900,6 +10900,64 @@ PROOF_MODULES.define('autofill-test', core => {
     'use.from': ['From', 'The brought-in card: in front of where it came from'],
     'ct.none': ['No call types on the sheet (a Call types tab).', 'Call type question: no list'],
     'ct.noscreen': ['No call types on the sheet (a Call types tab and a Screen with the call-types Slot).', 'Call type screen: no list'],
+    'ui.cancel': ['Cancel', '1.11.1 (no. 347): Shared Cancel button (core/03, 04, 06, 17)'],
+    'ui.done': ['Done', '1.11.1 (no. 347): Shared Done button (core/03, 04, 12, 17)'],
+    'ui.close': ['Close', '1.11.1 (no. 347): Shared Close button (core/04, 08, 12, 15, modules 50, 65)'],
+    'ui.clear': ['Clear', '1.11.1 (no. 347): Shared Clear button (core/03, 04)'],
+    'ui.remove': ['Remove', '1.11.1 (no. 347): Shared Remove button (core/04, 09)'],
+    'ui.save': ['Save', '1.11.1 (no. 347): Shared Save button (core/12)'],
+    'ui.undo': ['Undo', '1.11.1 (no. 347): Shared Undo button (core/09)'],
+    'ui.find': ['Find', '1.11.1 (no. 347): Find button fallback (core/02)'],
+    'c03.usetab': ['Use this tab', '1.11.1 (no. 347): Layout tab picker button (core/03)'],
+    'c03.continue': ['Continue here', '1.11.1 (no. 347): Layout tab picker continue (core/03)'],
+    'c03.savelist': ['Save to my list', '1.11.1 (no. 347): Comments picker save button (core/03)'],
+    'c03.makedef': ['Make default', '1.11.1 (no. 347): Comments picker default button (core/03)'],
+    'c03.manual': ['Manual', '1.11.1 (no. 347): Calculated box manual badge (core/03)'],
+    'c03.default': ['Default', '1.11.1 (no. 347): Calculated box default badge (core/03)'],
+    'c03.typecom': ['Type a comment', '1.11.1 (no. 347): Comment box placeholder (core/03)'],
+    'flt.width': ['Width', '1.11.1 (no. 347): Filter wheel column (core/04)'],
+    'flt.length': ['Length', '1.11.1 (no. 347): Filter wheel column (core/04)'],
+    'flt.thick': ['Thick', '1.11.1 (no. 347): Filter wheel column (core/04)'],
+    'flt.frac': ['Fractions', '1.11.1 (no. 347): Filter wheel toggle (core/04)'],
+    'flt.add': ['Add another', '1.11.1 (no. 347): Filter picker add button (core/04)'],
+    'flt.type': ['Type instead', '1.11.1 (no. 347): Filter picker type toggle (core/04)'],
+    'flt.eg': ['e.g. 20x25x1', '1.11.1 (no. 347): Filter text placeholder (core/04)'],
+    'cap.addodf': ['ODF', '1.11.1 (no. 347): Cap tester add-side short name (core/04)'],
+    'menu.brought': ['Brought in', '1.11.1 (no. 347): Field menu carried-over heading (core/04)'],
+    'menu.openvisit': ['Open that visit', '1.11.1 (no. 347): Field menu: open the source visit (core/04)'],
+    'sys.incall': ['Include on all systems', '1.11.1 (no. 347): Report / field menu action (core/04, 14)'],
+    'sys.remall': ['Remove from all systems', '1.11.1 (no. 347): Field menu action (core/04)'],
+    'ct.choose': ['Choose the call type', '1.11.1 (no. 347): Call-type button label (core/04)'],
+    'ct.title': ['Call type', '1.11.1 (no. 347): Call-type picker title (core/06)'],
+    'ct.filter': ['Type to filter', '1.11.1 (no. 347): Call-type filter placeholder (core/06)'],
+    'ui.down': ['Down', '1.11.1 (no. 347): Report line: move down (core/04)'],
+    'rep.drop': ['Drop from the report', '1.11.1 (no. 347): Report line remove button (core/04)'],
+    'site.edit': ['Edit site', '1.11.1 (no. 347): Condo / site header button (core/06)'],
+    'site.history': ['History', '1.11.1 (no. 347): Condo / site header button (core/06)'],
+    'site.rooms': ['Rooms', '1.11.1 (no. 347): Condo rooms row title (core/06)'],
+    'site.onfile': ['On file', '1.11.1 (no. 347): Condo on-file row title (core/06)'],
+    'site.bldg': ['Building', '1.11.1 (no. 347): Site builder singular label (core/09)'],
+    'site.bldgs': ['Buildings', '1.11.1 (no. 347): Site builder plural label (core/09)'],
+    'site.rem': ['Remove this site', '1.11.1 (no. 347): Site builder delete button (core/09)'],
+    'site.test': ['TEST', '1.11.1 (no. 347): Test-place badge (core/09)'],
+    'adj.tap': ['Tap a cell to adjust just that one', '1.11.1 (no. 347): Adjust mode hint (core/08)'],
+    'adj.back': ['Back to the sheet', '1.11.1 (no. 347): Adjust mode reset button (core/08)'],
+    'adj.savetweaks': ['Save tweaks', '1.11.1 (no. 347): Adjust bar save button (core/17)'],
+    'adj.notes': ['Tap to see all the notes (tap again for one line)', '1.11.1 (no. 347): Footer notes toggle (core/17)'],
+    'tol.call': ['Tolerance for this call', '1.11.1 (no. 347): SC / SH per-call tolerance button (core/11)'],
+    'ui.revert': ['Revert', '1.11.1 (no. 347): Inspector revert button (core/12)'],
+    'ui.notkept': ['Not kept after Reload', '1.11.1 (no. 347): Inspector warning (core/12)'],
+    'ui.version': ['Version ', '1.11.1 (no. 347): Version badge prefix, with its trailing space (core/12)'],
+    'ui.backsheet': ["Back to the sheet's choice", '1.11.1 (no. 347): Reset override dot (core/12)'],
+    'diff.onfile': ['ON FILE', '1.11.1 (no. 347): File-check card column header (core/13)'],
+    'diff.entered': ['YOU ENTERED', '1.11.1 (no. 347): File-check card column header (core/13)'],
+    'ph.prev': ['Previous', '1.11.1 (no. 347): Photo viewer previous button (core/15)'],
+    'ph.next': ['Next', '1.11.1 (no. 347): Photo viewer next button (core/15)'],
+    'pan.drag': ['Drag', '1.11.1 (no. 347): Panel drag handle (core/16)'],
+    'pv.morelab': ['More visits', '1.11.1 (no. 347): Previous-visits arrow (modules/20)'],
+    'pv.cmplab': ['Compare', '1.11.1 (no. 347): Previous-visits compare button (modules/20)'],
+    'af.back': ['Back to the proof page', '1.11.1 (no. 347): Autofill test return link (modules/90)'],
+    'door.urlph': ['https://script.google.com/macros/s/.../exec', '1.11.1 (no. 347): Door address box placeholder (core/05)'],
     'new.saved': ['This call is saved for {place}.', 'New call question: the open call is saved'],
     'new.entries': ['This call has entries for {place} (not saved yet).', 'New call question: the open call has entries'],
     'new.ask': ['Start a new call for {place}?', 'New call question: the question'],
@@ -11328,7 +11386,7 @@ PROOF_MODULES.define('autofill-test', core => {
     // Save on New customer) ends it, see loadSite
     const show = isLiveInteraction && custMode() !== 'no' && callView.needCust && !hasCustomer() && currentView === 'entry';
     if (!show) { if (el) el.style.display = 'none'; return; }
-    if (!el) { el = document.createElement('button'); el.type = 'button'; el.id = 'proof-nocust'; el.innerHTML = 'No customer yet \u00b7 <b>Find</b>';
+    if (!el) { el = document.createElement('button'); el.type = 'button'; el.id = 'proof-nocust'; el.innerHTML = 'No customer yet \u00b7 <b>' + esc(T('ui.find')) + '</b>';
       el.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); goView('find'); }); }
     // in the page's flow right under the frozen top rows (it takes its own room, so nothing is covered) and sticky there when scrolled
     const frame = document.getElementById('viewport-canvas-frame'); if (!frame) return; let top = 0, after = null;
@@ -11470,8 +11528,8 @@ PROOF_MODULES.define('autofill-test', core => {
   function tabCover(kind) {
     const old = document.getElementById('proof-tabcover'); if (old) old.remove();
     const el = document.createElement('div'); el.id = 'proof-tabcover'; el.setAttribute('role', 'dialog');
-    el.innerHTML = kind === 'moved' ? '<div class="ptc-box"><p>This page moved to another tab. You can close this tab.</p><button type="button" data-t="use">Use this tab</button></div>'
-      : '<div class="ptc-box"><p>This page is also open in another tab.</p><button type="button" data-t="here">Continue here</button></div>';
+    el.innerHTML = kind === 'moved' ? '<div class="ptc-box"><p>This page moved to another tab. You can close this tab.</p><button type="button" data-t="use">' + esc(T('c03.usetab')) + '</button></div>'
+      : '<div class="ptc-box"><p>This page is also open in another tab.</p><button type="button" data-t="here">' + esc(T('c03.continue')) + '</button></div>';
     el.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; e.stopPropagation(); tabClaim(); try { location.reload(); } catch (x) {} });
     (document.body || document.documentElement).appendChild(el);
   }
@@ -11668,7 +11726,7 @@ PROOF_MODULES.define('autofill-test', core => {
     document.querySelectorAll('.proof-box').forEach(b => { if (b.dataset.key !== F.id) return;
       const ph = need === 'Needs ' ? '' : need; if (b.placeholder !== ph) b.placeholder = ph;
       const face = b.closest('.proof-face') || b.parentElement; let m = face && face.querySelector('.proof-calc-mark');
-      if (manual && !m && face) { m = document.createElement('span'); m.className = 'proof-calc-mark'; m.textContent = 'Manual'; face.appendChild(m); }
+      if (manual && !m && face) { m = document.createElement('span'); m.className = 'proof-calc-mark'; m.textContent = T('c03.manual'); face.appendChild(m); }
       if (!manual && m) m.remove(); });
   }
   // fold-section: Structure 'Fold' (open / closed) on a Section's first Line = the engine's own collapsible Section (as the main app's
@@ -11762,7 +11820,7 @@ PROOF_MODULES.define('autofill-test', core => {
       const face = b.closest('.proof-face') || b.parentElement; if (!face) return; face.classList.add('proof-cm'); face.classList.toggle('is-approved', okOf(F.id) && !!String(call[F.id] || '').trim());
       if (!face.querySelector('.proof-cm-edit')) { const e = document.createElement('button'); e.type = 'button'; e.className = 'proof-cm-edit'; e.setAttribute('aria-label', 'Choose comments'); e.innerHTML = ICON.caret; face.appendChild(e); }
       const show = !!String(call[F.id] || '').trim() && untouchedDefault(F.id); let m = face.querySelector('.proof-calc-mark');   /* 0.22.1 (fix 8): only an untouched default */
-      face.classList.toggle('has-mark', show); if (!fitQ) { fitQ = 1; setTimeout(() => { fitQ = 0; fitBoxLinesAll(); }, 0); }   /* 0.98.0: one fit for all boxes, with the growths redone */ if (show && !m) { m = document.createElement('span'); m.className = 'proof-calc-mark'; face.appendChild(m); } if (m) { if (show) m.textContent = 'Default'; else m.remove(); } }));
+      face.classList.toggle('has-mark', show); if (!fitQ) { fitQ = 1; setTimeout(() => { fitQ = 0; fitBoxLinesAll(); }, 0); }   /* 0.98.0: one fit for all boxes, with the growths redone */ if (show && !m) { m = document.createElement('span'); m.className = 'proof-calc-mark'; face.appendChild(m); } if (m) { if (show) m.textContent = T('c03.default'); else m.remove(); } }));
   }
   // the pick list: comments on / off, my own comment (Save to my list), Make default (this template, this phone), Clear, Cancel, Done = ticked
   function closePick() { const o = document.getElementById('proof-pick'); if (o) o.remove(); }
@@ -11772,8 +11830,8 @@ PROOF_MODULES.define('autofill-test', core => {
     // 0.22.2 (F22, the main app): picks are numbered 1, 2, 3 in the order tapped and joined in that order (cur = that order)
     const items = () => (dir ? choicesRaw(F).map((x, i) => ({ x, i })).sort((a, b) => ((a.x.d === dir ? 0 : 1) - (b.x.d === dir ? 0 : 1)) || (a.i - b.i)).map(o => o.x.t) : choicesOf(F)).map(t => { const n = cur.indexOf(t); return '<button type="button" class="pp-item' + (n >= 0 ? ' on' : '') + '" data-text="' + esc(t) + '">' + esc(t) + (n >= 0 ? '<span class="pp-num">' + (n + 1) + '</span>' : '') + '</button>'; }).join('');
     el.innerHTML = '<div class="pp-title">' + esc(F.name) + '</div><div class="pp-who">Defaults for ' + esc(DEVICE) + ' · template ' + esc(tplKey() || 'none') + '</div><div class="pp-list">' + items() + '</div>' +
-      '<div class="pp-add"><input class="pp-new" placeholder="Type a comment" autocomplete="off"><button type="button" data-pp="mine">Save to my list</button></div>' +
-      '<div class="pp-btns"><button type="button" data-pp="def">Make default</button><button type="button" data-pp="clear">Clear</button></div><div class="pp-btns"><button type="button" data-pp="cancel">Cancel</button><button type="button" data-pp="done">Done</button></div>';
+      '<div class="pp-add"><input class="pp-new" placeholder="' + esc(T('c03.typecom')) + '" autocomplete="off"><button type="button" data-pp="mine">' + esc(T('c03.savelist')) + '</button></div>' +
+      '<div class="pp-btns"><button type="button" data-pp="def">' + esc(T('c03.makedef')) + '</button><button type="button" data-pp="clear">' + esc(T('ui.clear')) + '</button></div><div class="pp-btns"><button type="button" data-pp="cancel">' + esc(T('ui.cancel')) + '</button><button type="button" data-pp="done">' + esc(T('ui.done')) + '</button></div>';
     const picked = () => cur.slice();
     const relist = () => { el.querySelector('.pp-list').innerHTML = items(); };
     el.addEventListener('click', e => { const it = e.target.closest('.pp-item'); if (it) { e.stopPropagation(); const t = it.dataset.text, n = cur.indexOf(t); if (n >= 0) cur.splice(n, 1); else cur.push(t); relist(); return; }
@@ -12103,11 +12161,11 @@ PROOF_MODULES.define('autofill-test', core => {
     let fr = !!lsGet(K.filterFr, false) || [base].concat(parsed).some(z => z && (z.wf !== '0' || z.lf !== '0'));
     const el = document.createElement('div'); el.id = 'proof-filter'; el.setAttribute('role', 'dialog');
     el.innerHTML = '<div class="pp-title">' + esc(F.name) + '</div><div class="pf-read"></div><div class="pf-done"></div>' +
-      '<div class="pc-wheels pf-wheels"><div class="pf-col"><span>Width</span><div class="pf-pair">' + wheelHtml('w', F_WHOLE) + wheelHtml('wf', F_FR, v => (v === '0' ? '—' : v)) + '</div></div>' +
-      '<div class="pf-col"><span>Length</span><div class="pf-pair">' + wheelHtml('l', F_WHOLE) + wheelHtml('lf', F_FR, v => (v === '0' ? '—' : v)) + '</div></div><div class="pf-col"><span>Thick</span>' + wheelHtml('t', F_THICK) + '</div></div>' +
-      '<label class="pc-chk"><input type="checkbox" class="pf-frac"> Fractions</label><div class="pf-typing"><input class="pf-type" placeholder="e.g. 20x25x1" autocomplete="off"></div>' +
-      '<div class="pc-btns"><button type="button" data-f="add">Add another</button><button type="button" data-f="type">Type instead</button></div>' +
-      '<div class="pc-btns"><button type="button" data-f="cancel">Cancel</button><button type="button" data-f="clear">Clear</button><button type="button" data-f="done" class="pc-primary">Done</button></div>';
+      '<div class="pc-wheels pf-wheels"><div class="pf-col"><span>' + esc(T('flt.width')) + '</span><div class="pf-pair">' + wheelHtml('w', F_WHOLE) + wheelHtml('wf', F_FR, v => (v === '0' ? '—' : v)) + '</div></div>' +
+      '<div class="pf-col"><span>' + esc(T('flt.length')) + '</span><div class="pf-pair">' + wheelHtml('l', F_WHOLE) + wheelHtml('lf', F_FR, v => (v === '0' ? '—' : v)) + '</div></div><div class="pf-col"><span>' + esc(T('flt.thick')) + '</span>' + wheelHtml('t', F_THICK) + '</div></div>' +
+      '<label class="pc-chk"><input type="checkbox" class="pf-frac">' + esc(T('flt.frac')) + '</label><div class="pf-typing"><input class="pf-type" placeholder="' + esc(T('flt.eg')) + '" autocomplete="off"></div>' +
+      '<div class="pc-btns"><button type="button" data-f="add">' + esc(T('flt.add')) + '</button><button type="button" data-f="type">' + esc(T('flt.type')) + '</button></div>' +
+      '<div class="pc-btns"><button type="button" data-f="cancel">' + esc(T('ui.cancel')) + '</button><button type="button" data-f="clear">' + esc(T('ui.clear')) + '</button><button type="button" data-f="done" class="pc-primary">' + esc(T('ui.done')) + '</button></div>';
     document.body.appendChild(el);
     const Ls = {}; ['w', 'wf', 'l', 'lf', 't'].forEach(k => { Ls[k] = el.querySelector('.pc-list[data-part="' + k + '"]'); });
     const typing = el.querySelector('.pf-typing'), inp = el.querySelector('.pf-type'); let typed = startTyped;
@@ -12117,7 +12175,7 @@ PROOF_MODULES.define('autofill-test', core => {
       el.querySelector('.pf-read').textContent = text() || '—'; el.querySelector('.pf-frac').checked = fr;
       el.querySelectorAll('.pc-list[data-part="wf"], .pc-list[data-part="lf"]').forEach(x => { x.parentElement.style.display = fr ? '' : 'none'; });
       el.querySelector('.pf-wheels').style.display = typed ? 'none' : ''; typing.style.display = typed ? '' : 'none';
-      el.querySelector('.pf-done').innerHTML = typed ? '' : done.map((s, i) => '<div class="pf-row">Size ' + (i + 1) + ': ' + esc(s) + ' <button type="button" data-rm="' + i + '">Remove</button></div>').join('');
+      el.querySelector('.pf-done').innerHTML = typed ? '' : done.map((s, i) => '<div class="pf-row">Size ' + (i + 1) + ': ' + esc(s) + ' <button type="button" data-rm="' + i + '">' + esc(T('ui.remove')) + '</button></div>').join('');
     }
     wheelGo(Ls.w, base.w); wheelGo(Ls.wf, base.wf); wheelGo(Ls.l, base.l); wheelGo(Ls.lf, base.lf); wheelGo(Ls.t, base.t);
     Object.keys(Ls).forEach(k => wheelWire(Ls[k], paintF));
@@ -12158,7 +12216,7 @@ PROOF_MODULES.define('autofill-test', core => {
   window.EngineSlots['f-plus'] = { render(p) { const F = p.proofField; if (!F || !commentOf(F)) return '<div class="proof-cell proof-piece"></div>';   // the main app: + only on a comment Field
     return '<div class="proof-cell proof-piece" style="' + btnStyle(p) + '"><button type="button" class="proof-fbtn" data-fact="plus" data-fid="' + esc(F.id) + '" aria-label="Edit ' + esc(F.name) + ' comments">+</button></div>'; } };
   window.EngineSlots['f-menu'] = { render(p) { const F = p.proofField; if (!F) return '';
-    if (F.find === 'calltype') return '<div class="proof-cell proof-piece" style="' + btnStyle(p) + '"><button type="button" class="proof-fbtn" data-fact="ct" data-fid="' + esc(F.id) + '" aria-label="Choose the call type">' + ICON.caret + '</button></div>';   // 0.23.0 (B)
+    if (F.find === 'calltype') return '<div class="proof-cell proof-piece" style="' + btnStyle(p) + '"><button type="button" class="proof-fbtn" data-fact="ct" data-fid="' + esc(F.id) + '" aria-label="' + esc(T('ct.choose')) + '">' + ICON.caret + '</button></div>';   // 0.23.0 (B)
     return '<div class="proof-cell proof-piece" style="' + btnStyle(p) + '"><button type="button" class="proof-fbtn" data-fact="menu" data-fid="' + esc(F.id) + '" aria-label="Options for ' + esc(F.name) + '">' + ICON.more + '</button></div>'; } };
   window.EngineSlots['f-spacer'] = { render(p) { const F = p.proofField; if (!F || !fromOf(F.id)) return '<div class="proof-cell proof-piece"></div>';   // 0.49.0 (PART M): a line with no ⋯ gets one (yellow) while it holds a brought-in value or rating
     return '<div class="proof-cell proof-piece" style="' + btnStyle(p) + '"><button type="button" class="proof-fbtn proof-fb-from" data-fact="menu" data-fid="' + esc(F.id) + '" aria-label="Options for ' + esc(F.name) + '">' + ICON.more + '</button></div>'; } };
@@ -12202,10 +12260,10 @@ PROOF_MODULES.define('autofill-test', core => {
     closeFMenu(); closePick(); closeAsk(); closeCap(); closeFilter();
     const pinned = isPinned(F.id), el = document.createElement('div'); el.id = 'proof-fmenu'; el.setAttribute('role', 'dialog');
     const groups = [F, nameOfLine(F)].filter(Boolean).map(G => ({ G, o: preOptions(G), cur: (call.__pre || {})[G.id] })).filter(g => g.o.length);   // 0.31.0 (CT-28): the line's choices, before or while typing
-    const fr = fromOf(F.id), frHtml = fr ? '<div class="pp-sub">Brought in</div><div class="pp-from">' + esc(fromCardText(fr)) + '</div>' + (fr.vid && fr.place ? '<button type="button" data-m="openvisit">Open that visit<small>That visit in History (read only); Back returns here</small></button>' : '') : '';   // 0.49.0 (PART M)
+    const fr = fromOf(F.id), frHtml = fr ? '<div class="pp-sub">' + esc(T('menu.brought')) + '</div><div class="pp-from">' + esc(fromCardText(fr)) + '</div>' + (fr.vid && fr.place ? '<button type="button" data-m="openvisit">' + esc(T('menu.openvisit')) + '<small>That visit in History (read only); Back returns here</small></button>' : '') : '';   // 0.49.0 (PART M)
     el.innerHTML = '<div class="pp-title">' + esc(lineName(F)) + '</div>' + (M('previous-visits').menuHtml ? M('previous-visits').menuHtml(F) : '') /* hook: previous-visits (was last-hints) */ + frHtml + menuExtra(F) + groups.map(g => (groups.length > 1 || g.G !== F ? '<div class="pp-sub">' + esc(g.G.name) + '</div>' : '') + fileHead(g.G) + g.o.map(o => '<button type="button" data-m="pc:' + esc(g.G.id) + ':' + o[0] + '"' + (g.cur === o[0] ? ' class="on"' : '') + '>' + (g.cur === o[0] ? '\u2713 ' : '') + esc(o[1]) + '<small>' + esc(o[2]) + '</small></button>').join('')).join('') + (F.inReport === 'no' ? '' : '<button type="button" data-m="pin">' + esc(pinned ? T('menu.unpin') : T('menu.pin')) + '<small>' + esc(T('menu.tpl', { t: tplKey() || 'none' })) + '</small></button>') +   /* 0.67.0 (Task no. 225 R1): no pin for In report = no */
-      (call.__sys && call.__sys.order.length > 1 ? '<button type="button" data-m="incall">Include on all systems<small>This line in every system\'s report</small></button><button type="button" data-m="excall">Remove from all systems<small>This line out of every system\'s report</small></button>' : '') +   /* 0.34.0 (B1) */
-      '<button type="button" data-m="close">Close</button>';
+      (call.__sys && call.__sys.order.length > 1 ? '<button type="button" data-m="incall">' + esc(T('sys.incall')) + '<small>This line in every system\'s report</small></button><button type="button" data-m="excall">' + esc(T('sys.remall')) + '<small>This line out of every system\'s report</small></button>' : '') +   /* 0.34.0 (B1) */
+      '<button type="button" data-m="close">' + esc(T('ui.close')) + '</button>';
     el.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; e.stopPropagation(); if (b.dataset.m === 'pin') { togglePin(F.id); try { paintInc(); paintReport(); } catch (x) {} }
       else if (b.dataset.m === 'incall' || b.dataset.m === 'excall') { includeAll(F.id, b.dataset.m === 'incall'); }
       else if (b.dataset.m === 'note') { closeFMenu(); try { M('pmi-notes').open(true, F.id); } catch (x) {} return; }
@@ -12265,7 +12323,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (!items.length) return '<div class="proof-report-body"><span class="proof-report-empty">' + esc(setOf('report empty text')) + '</span></div>';
     const all = items.some(x => x.pending && x.v) ? '<button type="button" class="proof-rp-all" data-act="all">' + esc(T('rp.approveall')) + '</button>' : '';
     return '<div class="proof-report-body">' + (repHead() ? '<div class="proof-rp-head">' + esc(repHead()) + '</div>' : '') + all + items.map(x => '<div class="proof-rp-row' + (x.pending ? ' pending' : '') + '" data-id="' + esc(x.id) + '"' + (x.noteLine ? ' data-note="1"' : '') /* hook: pmi-notes */ + '><span class="proof-rp-text" data-act="open">' + (x.pending ? esc(BUL() + x.label + ': ') + '<span class="proof-rp-tag">' + esc(T('rp.pending')) + '</span>' : esc(lineOf(x))) + '</span>' +   // 0.71.0: the amber PENDING tag
-      '<span class="proof-rp-btns">' + '<button type="button" data-act="up" aria-label="Up">' + ICON.up + '</button><button type="button" data-act="down" aria-label="Down">' + ICON.down + '</button>' /* 1.09.0 (no. 340 #6): a note has the arrows too */ + '<button type="button" data-act="x" aria-label="Drop from the report">' + ICON.cross + '</button></span></div>' +
+      '<span class="proof-rp-btns">' + '<button type="button" data-act="up" aria-label="Up">' + ICON.up + '</button><button type="button" data-act="down" aria-label="' + esc(T('ui.down')) + '">' + ICON.down + '</button>' /* 1.09.0 (no. 340 #6): a note has the arrows too */ + '<button type="button" data-act="x" aria-label="' + esc(T('rep.drop')) + '">' + ICON.cross + '</button></span></div>' +
       (rpOpen === x.id && x.pending ? '<div class="proof-rp-open" data-id="' + esc(x.id) + '"><div class="rp-val">' + esc(x.v || T('rp.novalue')) + '</div>' + (x.v ? '<button type="button" data-act="approve">' + esc(T('rp.approve')) + '</button>' : '') + '<button type="button" data-act="edit">' + esc(T('rp.edit')) + '</button></div>' : '')).join('') + '</div>';
   }
   const paintReport = () => document.querySelectorAll('#viewport-canvas-frame .proof-report-body').forEach(el => { el.outerHTML = reportHtml(); });
@@ -12460,7 +12518,7 @@ PROOF_MODULES.define('autofill-test', core => {
       '<div class="ps-dev">' + esc(T('auth.device', { d: DEVICE_LABEL })) + '</div><div class="ps-gmsg"></div><div class="ps-gslot"></div><div class="ps-acts">' +
       (gValid() && !passOk(a) ? '<button type="button" data-g="pass">' + esc(T('auth.askpass')) + '</button>' : '') + (a.who || gValid() ? '<button type="button" data-g="out">' + esc(T('auth.signout')) + '</button>' : '') + '</div>' +
       '<div class="ps-door"><label>' + esc(T('door.label')) + '</label><span class="ps-doornow">' + esc(DOOR_LINK ? T('door.set', { l: DOOR_LINK.replace(/^https:\/\/script\.google(usercontent)?\.com\//, '').slice(0, 14) + '…' + DOOR_LINK.slice(-10) }) : T('door.none')) + '</span>' +
-      '<input type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec" data-g="doorin"><button type="button" data-g="doorpaste">' + esc(T('door.paste')) + '</button><button type="button" data-g="doorsave">' + esc(T('door.save')) + '</button></div>' +   // 0.78.0 (no. 248 (a))
+      '<input type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="' + esc(T('door.urlph')) + '" data-g="doorin"><button type="button" data-g="doorpaste">' + esc(T('door.paste')) + '</button><button type="button" data-g="doorsave">' + esc(T('door.save')) + '</button></div>' +   // 0.78.0 (no. 248 (a))
       '<div class="ps-test"><button type="button" data-g="test" class="' + (testMode ? 'on' : '') + '">' + esc(T(testMode ? 'test.on' : 'test.off')) + '</button><span>' + esc(T('test.what')) + '</span></div>';   // 0.76.0 (no. 238 F4)
     const slot = el.querySelector('.ps-gslot'); if (keep) slot.replaceWith(keep); else slot.outerHTML = '<div class="ps-gbtn"></div>';
     // 0.73.1 (Danny 11:29): signed in = a 'Switch account' button; Google's own button shows after it is tapped (Google's button text cannot be changed)
@@ -12724,7 +12782,7 @@ PROOF_MODULES.define('autofill-test', core => {
     return m.map(x => '<button type="button" class="proof-ct-item' + (x.type === callView.callType ? ' ct-on' : '') + '" data-type="' + esc(x.type) + '"><b>' + esc(x.type) + '</b>' + (x.via ? ' <i>Matches: ' + esc(x.via) + '</i>' : '') + '</button>').join('');
   }
   window.EngineSlots['call-types'] = { render() {
-    return '<div class="proof-ct"><form class="proof-form" autocomplete="off" onsubmit="return false"><input class="proof-ct-filter" value="' + esc(ctFilter) + '" placeholder="Type to filter" autocomplete="one-time-code" autocorrect="off" spellcheck="false" autocapitalize="off" data-lpignore="true" data-form-type="other"></form><div class="proof-ct-list">' + ctListHtml() + '</div></div>';
+    return '<div class="proof-ct"><form class="proof-form" autocomplete="off" onsubmit="return false"><input class="proof-ct-filter" value="' + esc(ctFilter) + '" placeholder="' + esc(T('ct.filter')) + '" autocomplete="one-time-code" autocorrect="off" spellcheck="false" autocapitalize="off" data-lpignore="true" data-form-type="other"></form><div class="proof-ct-list">' + ctListHtml() + '</div></div>';
   } };
   const paintCt = () => document.querySelectorAll('.proof-ct-list').forEach(el => { el.innerHTML = ctListHtml(); });
   document.addEventListener('input', e => { if (e.target && e.target.classList && e.target.classList.contains('proof-ct-filter')) { ctFilter = e.target.value; paintCt(); } });
@@ -12748,7 +12806,7 @@ PROOF_MODULES.define('autofill-test', core => {
     const list = activeTypes(); if (!list.length) { say(T('ct.none'), 'warn'); return; }
     closeCtWheel(); try { closePick(); closeAsk(); closeCap(); closeFilter(); closeFMenu(); } catch (e) {}
     const el = document.createElement('div'); el.id = 'proof-ctwheel'; el.setAttribute('role', 'dialog');
-    el.innerHTML = '<div class="pp-title">Call type</div>' + wheelHtml('ct', list.map(t => t.type)) + '<div class="pc-btns"><button type="button" data-w="cancel">Cancel</button><button type="button" data-w="use" class="pc-primary">Use</button></div>';
+    el.innerHTML = '<div class="pp-title">' + esc(T('ct.title')) + '</div>' + wheelHtml('ct', list.map(t => t.type)) + '<div class="pc-btns"><button type="button" data-w="cancel">' + esc(T('ui.cancel')) + '</button><button type="button" data-w="use" class="pc-primary">Use</button></div>';
     document.body.appendChild(el); const l = el.querySelector('.pc-list'); wheelGo(l, callView.callType || list[0].type); wheelWire(l, () => {});
     el.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; e.stopPropagation();
       if (b.dataset.w === 'use') { const t = list.find(x => x.type === wheelAt(l)); closeCtWheel(); if (t) pickCallType(t); } else closeCtWheel(); });
@@ -12811,14 +12869,14 @@ PROOF_MODULES.define('autofill-test', core => {
   window.EngineSlots['condo-grid'] = { render() {
     condoCells = []; const S = condo.site && placeById(condo.site), B = condo.bld && placeById(condo.bld);
     if (!ONFILE || (!S && !B)) return '<div class="proof-cd"><div class="proof-empty">Pick a site or a building in Find first.</div></div>';
-    const ed = S && siteView ? '<button type="button" class="proof-cd-edit" data-cdedit="1">Edit site</button>' : '';   // 0.40.0 (no. 180 stage 2): change the saved site
-    const hb = histView ? '<button type="button" class="proof-cd-edit proof-cd-hist" data-chist="1">History</button>' : '';   // 0.42.0 (C7f): this building's (or site's) visits
+    const ed = S && siteView ? '<button type="button" class="proof-cd-edit" data-cdedit="1">' + esc(T('site.edit')) + '</button>' : '';   // 0.40.0 (no. 180 stage 2): change the saved site
+    const hb = histView ? '<button type="button" class="proof-cd-edit proof-cd-hist" data-chist="1">' + esc(T('site.history')) + '</button>' : '';   // 0.42.0 (C7f): this building's (or site's) visits
     const crumb = '<div class="proof-cd-crumb">' + (findHist ? '' : ed) + hb + esc((S && S.cols['Name']) || '') + (B ? (S ? ' › ' : '') + esc(B.cols['Name'] || B.cols['Address'] || B.id) : '') + '</div>';
     if (!B) return '<div class="proof-cd">' + crumb + '<div class="proof-cd-list">' + condoBuildingsOf(S).map(x => '<button type="button" class="proof-cd-b" data-b="' + esc(x.id) + '"><b>' + esc(x.cols['Name'] || x.id) + '</b>' + (x.cols['Address'] ? '<i>' + esc(x.cols['Address']) + '</i>' : '') + '</button>').join('') + '</div></div>';
     const g = condoUnits(B), put = u => { condoCells.push(u); return condoCell(u, condoCells.length - 1); };
     const rows = g.floors.map(r => '<div class="proof-cd-row proof-cd-floor" style="--n:' + Math.max(4, r.units.length) + '"><span class="proof-cd-fl">' + esc(r.floor) + '</span>' + r.units.map(put).join('') + '</div>').join('');   // 0.39.0 (no. 180, 4): one line per floor, all its units side by side
-    const sp = g.specials.length ? '<div class="proof-cd-row proof-cd-sprow"><span class="proof-cd-fl">Rooms</span>' + g.specials.map(put).join('') + '</div>' : '';
-    const ot = g.other.length ? '<div class="proof-cd-row proof-cd-other"><span class="proof-cd-fl">On file</span>' + g.other.map(put).join('') + '</div>' : '';
+    const sp = g.specials.length ? '<div class="proof-cd-row proof-cd-sprow"><span class="proof-cd-fl">' + esc(T('site.rooms')) + '</span>' + g.specials.map(put).join('') + '</div>' : '';
+    const ot = g.other.length ? '<div class="proof-cd-row proof-cd-other"><span class="proof-cd-fl">' + esc(T('site.onfile')) + '</span>' + g.other.map(put).join('') + '</div>' : '';
     return '<div class="proof-cd">' + crumb + '<div class="proof-cd-list">' + (rows || '<div class="proof-empty">No floors for this building yet' + (ed ? ': tap Edit site to add them.' : ' on the Place rules tab.') + '</div>') + sp + ot + '</div></div>';
   } };
   function fitCondo() {   // 0.39.0 (no. 180, 4): a floor stays ONE line: the numbers shrink until none is cut (the CSS size first; bigger in landscape)
@@ -13872,7 +13930,7 @@ PROOF_MODULES.define('autofill-test', core => {
     const st = (w, t) => '<div class="pg-step"><span>' + t + '</span><button type="button" data-g="' + w + ':-1" aria-label="' + t + ' smaller">−</button><button type="button" data-g="' + w + ':1" aria-label="' + t + ' bigger">+</button></div>';
     el.innerHTML = '<div class="pp-title">' + esc(row.name || 'Section') + ': the whole section</div>' + st('fs', 'Text size') + st('lw', 'Label width') + st('vw', 'Value width') +
       '<div class="pg-now" aria-live="polite">Changes stay on this phone; Save tweaks (Tools) keeps them on the sheet.</div>' +
-      '<button type="button" data-g="one">One item...<small>Tap a cell to adjust just that one</small></button><button type="button" data-g="reset">Back to the sheet<small>This section\'s text size and widths as the sheet says</small></button><button type="button" data-g="close">Close</button>';
+      '<button type="button" data-g="one">One item...<small>' + esc(T('adj.tap')) + '</small></button><button type="button" data-g="reset">' + esc(T('adj.back')) + '<small>This section\'s text size and widths as the sheet says</small></button><button type="button" data-g="close">' + esc(T('ui.close')) + '</button>';
     el.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; e.stopPropagation(); const g = b.dataset.g;
       if (g === 'close') { closeGMenu(); return; }
       if (g === 'one') { closeGMenu(); try { window.EngineActions['proof-adjust'](); } catch (x) {} say('Tap the cell to adjust.', 'info', 4000); return; }
@@ -14081,20 +14139,20 @@ PROOF_MODULES.define('autofill-test', core => {
   window.EngineSlots['site-builder'] = { render() {
     const d = sbGet(); if (!d) return '<div class="proof-sb"><div class="proof-empty">Tap New customer, then A condo / site.</div></div>';
     const num = ' inputmode="numeric"';
-    const gone = (what, i, x, w) => '<div class="proof-sb-card proof-sb-gone"><div class="proof-sb-h"><span>' + what + ' ' + (i + 1) + ' (' + esc(String(x.name || x.label || '').trim()) + '): will be removed (Active no; its units and visits stay)</span><button type="button" class="proof-sb-add" data-sbx="' + w + '" data-i="' + i + '">Undo</button></div></div>';   // 0.40.0
-    const bl = d.buildings.map((x, i) => x.remove ? gone('Building', i, x, 'unb') : '<div class="proof-sb-card"><div class="proof-sb-h"><b>Building ' + (i + 1) + '</b>' + (d.buildings.filter(y => !y.remove).length > 1 ? '<button type="button" class="proof-sb-x" data-sbx="rmb" data-i="' + i + '">Remove</button>' : '') + '</div>'
+    const gone = (what, i, x, w) => '<div class="proof-sb-card proof-sb-gone"><div class="proof-sb-h"><span>' + what + ' ' + (i + 1) + ' (' + esc(String(x.name || x.label || '').trim()) + '): will be removed (Active no; its units and visits stay)</span><button type="button" class="proof-sb-add" data-sbx="' + w + '" data-i="' + i + '">' + esc(T('ui.undo')) + '</button></div></div>';   // 0.40.0
+    const bl = d.buildings.map((x, i) => x.remove ? gone('Building', i, x, 'unb') : '<div class="proof-sb-card"><div class="proof-sb-h"><b>Building ' + (i + 1) + '</b>' + (d.buildings.filter(y => !y.remove).length > 1 ? '<button type="button" class="proof-sb-x" data-sbx="rmb" data-i="' + i + '">' + esc(T('ui.remove')) + '</button>' : '') + '</div>'
       + '<label>Name' + sbIn('b.' + i + '.name', x.name, 'e.g. North tower') + '</label><label>Address' + sbIn('b.' + i + '.address', x.address, 'e.g. 1805 Ocean Dr') + '</label>'
       + '<div class="proof-sb-two"><label>Floors from' + sbIn('b.' + i + '.floorFrom', x.floorFrom, 'e.g. 1', num) + '</label><label>to' + sbIn('b.' + i + '.floorTo', x.floorTo, 'e.g. 12', num) + '</label></div>'
       + '<div class="proof-sb-two"><label>Units per floor' + sbIn('b.' + i + '.units', x.units, 'e.g. 4', num) + '</label><label>Prefix' + sbIn('b.' + i + '.prefix', x.prefix, 'none') + '</label></div>'
       + '<label>Unit numbers (blank = 01, 02 …; one number = where they start)' + sbIn('b.' + i + '.numbers', x.numbers, 'e.g. 01 or 1 or A') + '</label>' + (x.more ? '<div class="proof-sb-warn">This building has ' + (x.more + 1) + ' floor rules on the sheet; only the first one is shown and changed here.</div>' : '') + '</div>').join('');
     const opt = (sel) => d.buildings.map((x, i) => x.remove ? '' : '<option value="' + (i + 1) + '"' + (Number(sel) === i + 1 ? ' selected' : '') + '>' + esc(String(x.name || '').trim() || 'Building ' + (i + 1)) + '</option>').join('');   // 0.41.0 (R6): not a building marked for removal
-    const rm = d.rooms.map((r, i) => r.remove ? gone('Room', i, r, 'unr') : '<div class="proof-sb-card"><div class="proof-sb-h"><b>Room ' + (i + 1) + '</b><button type="button" class="proof-sb-x" data-sbx="rmr" data-i="' + i + '">Remove</button></div>'
-      + '<label>Name' + sbIn('r.' + i + '.label', r.label, 'e.g. Lobby, Elevator room') + '</label><div class="proof-sb-two"><label>Building<select class="proof-sb-in" data-sb="r.' + i + '.building">' + opt(r.building) + '</select></label><label>Floor' + sbIn('r.' + i + '.floor', r.floor, 'e.g. 1, PH, Roof', ' inputmode="text" autocapitalize="characters"') + '</label></div></div>').join('');
+    const rm = d.rooms.map((r, i) => r.remove ? gone('Room', i, r, 'unr') : '<div class="proof-sb-card"><div class="proof-sb-h"><b>Room ' + (i + 1) + '</b><button type="button" class="proof-sb-x" data-sbx="rmr" data-i="' + i + '">' + esc(T('ui.remove')) + '</button></div>'
+      + '<label>Name' + sbIn('r.' + i + '.label', r.label, 'e.g. Lobby, Elevator room') + '</label><div class="proof-sb-two"><label>' + esc(T('site.bldg')) + '<select class="proof-sb-in" data-sb="r.' + i + '.building">' + opt(r.building) + '</select></label><label>Floor' + sbIn('r.' + i + '.floor', r.floor, 'e.g. 1, PH, Roof', ' inputmode="text" autocapitalize="characters"') + '</label></div></div>').join('');
     const dl = '<div class="proof-sb-draft"><span>' + esc(T(d.edit ? 'sb.lineedit' : 'sb.line', { n: String((d.edit && d.orig && d.orig.name) || d.name || '').trim() || T('sb.noname'), a: sbAge(d) })) + '</span><button type="button" class="proof-sb-x proof-sb-discard" data-sbx="discard">' + esc(T('sb.discard')) + '</button></div>';   // 0.92.0 (no. 298 A)
     const top = dl + (d.edit ? '<div class="proof-sb-edit">Editing ' + esc(String((d.orig || {}).name || d.name)) + '. Nothing is written until Save site.</div>' : '');   // 0.40.0
-    const bottom = d.edit ? '<button type="button" class="proof-sb-x proof-sb-rmsite" data-sbx="rmsite">Remove this site</button>' : '';
+    const bottom = d.edit ? '<button type="button" class="proof-sb-x proof-sb-rmsite" data-sbx="rmsite">' + esc(T('site.rem')) + '</button>' : '';
     return '<div class="proof-sb"><form class="proof-form" autocomplete="off" onsubmit="return false">' + top + '<label>Site name' + sbIn('name', d.name, 'e.g. Oceana') + '</label><label>Site access codes (all buildings)' + sbIn('access', d.access, 'optional') + '</label>'
-      + '<div class="proof-sb-sec">Buildings</div>' + bl + '<button type="button" class="proof-sb-add" data-sbx="addb">+ Add building</button>'
+      + '<div class="proof-sb-sec">' + esc(T('site.bldgs')) + '</div>' + bl + '<button type="button" class="proof-sb-add" data-sbx="addb">+ Add building</button>'
       + '<div class="proof-sb-sec">Special rooms (Lobby, Elevator room …)</div>' + rm + '<button type="button" class="proof-sb-add" data-sbx="addr">+ Add room</button>'
       + '<div class="proof-sb-sum">' + sbSummary(d) + '</div>' + bottom + '</form></div>';
   } };
@@ -14273,7 +14331,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (!all.length) return '<div class="proof-empty">' + esc(T(!ONFILE && loading > 0 ? 'find.loading' : hasNewCustomer() ? 'find.none.new' : 'find.none')) + '</div>';   // 0.95.0: no places yet and the first read running = 'Loading customers…'
     const m = all.slice(0, LIST_MAX);
     const count = esc((nearMe && !typed().some(Boolean) ? T('find.near') + ' ' : '') + (all.length > LIST_MAX ? T('find.more', { max: LIST_MAX, n: all.length }) : all.length === 1 ? T('find.one') : T('find.many', { n: all.length })));
-    return '<div class="proof-count">' + count + '</div><div class="proof-list">' + m.map(x => '<button type="button" class="proof-hit" data-i="' + x.i + '">' + (histView && x.h.place && x.h.place.id && !/^NU-/.test(x.h.place.id) ? '<span class="proof-hist-b" role="button" data-hp="' + x.i + '">' + esc(T('find.histpill')) + '</span>' : '') + (isTestP(x.h.place) ? '<span class="proof-testtag">TEST</span>' : '') + '<em class="proof-why">' + esc(T('find.matched')) + ' ' + x.why.map(w => PART_WORD[w]).join(', ') + (x.likely ? ' ' + esc(T('find.likely')) : '') + '</em><b>' + esc(cardMain(x.h)) + '</b>' + (x.h.onPhone ? ' <i>' + esc(T('find.onphone')) + '</i>' : '') +
+    return '<div class="proof-count">' + count + '</div><div class="proof-list">' + m.map(x => '<button type="button" class="proof-hit" data-i="' + x.i + '">' + (histView && x.h.place && x.h.place.id && !/^NU-/.test(x.h.place.id) ? '<span class="proof-hist-b" role="button" data-hp="' + x.i + '">' + esc(T('find.histpill')) + '</span>' : '') + (isTestP(x.h.place) ? '<span class="proof-testtag">' + esc(T('site.test')) + '</span>' : '') + '<em class="proof-why">' + esc(T('find.matched')) + ' ' + x.why.map(w => PART_WORD[w]).join(', ') + (x.likely ? ' ' + esc(T('find.likely')) : '') + '</em><b>' + esc(cardMain(x.h)) + '</b>' + (x.h.onPhone ? ' <i>' + esc(T('find.onphone')) + '</i>' : '') +
       cardLines(x.h) + (x.dist != null ? '<em class="proof-dist">' + esc(miles(x.dist)) + '</em>' : '') + '</button>').join('') + '</div>';
   }
   const paintResults = () => document.querySelectorAll('.proof-results').forEach(el => { el.innerHTML = resultsHtml(); });
@@ -15259,7 +15317,7 @@ PROOF_MODULES.define('autofill-test', core => {
       const ok = F && !isDraft(p.proofKey) && !edOf(p), L = ok ? actLinks(F, String(call[F.id] == null ? '' : call[F.id]).trim()) : []; let el = cell.querySelector(':scope > .proof-acts'), h = '', under = false, n = 0;
       if (L.length) { h = L.map(x => '<a href="' + esc(x[0]) + '" data-act="' + x[1] + '" aria-label="' + esc(x[2]) + '"' + (x[3] ? ' target="_blank" rel="noopener"' : '') + '>' + ACT_SVG[x[1]] + '</a>').join('');
         under = String(F.compareAs || '').toLowerCase() !== 'address' && (contactPlace() === 'under' || bx.getBoundingClientRect().width < insideMin()); n = L.length; if ((String(F.compareAs || '').toLowerCase() !== 'address' && contactPlace() === 'menu') || contactPlace() === 'tap') { h = ''; n = 0; under = false; } }   /* 1.10.0 (no. 343 #1): tap the value = no icons at all (the value is the button) */   // 1.08.0 (no. 340 #3): Settings 'Contact buttons' = inside (default) / under / menu   // Q-268-1 (Danny: A): Maps inside the Address box; Phone / Email in a thin row UNDER the box
-      else if (ok && TOL_RULE[F.id]) { h = '<button type="button" class="proof-tol" data-tolr="' + TOL_RULE[F.id] + '" aria-label="Tolerance for this call">\u00b1' + fmtN(tolOf(TOL_RULE[F.id])) + '</button>'; n = 1; }
+      else if (ok && TOL_RULE[F.id]) { h = '<button type="button" class="proof-tol" data-tolr="' + TOL_RULE[F.id] + '" aria-label="' + esc(T('tol.call')) + '">\u00b1' + fmtN(tolOf(TOL_RULE[F.id])) + '</button>'; n = 1; }
       else if (ok && F.id === 'f:scFinding') { const d = rangeOf('subcooling'); if (d === 'high' || d === 'low') { h = '<button type="button" class="proof-scchip" data-scdir="' + d + '">' + esc(T('sc.chip.' + d)) + '</button>'; under = true; } }
       if (!h) { if (el) el.remove(); if (bx.dataset.acts) delete bx.dataset.acts; return; }
       if (!el) { el = document.createElement('span'); el.className = 'proof-acts'; cell.appendChild(el); } if (el.innerHTML !== h) el.innerHTML = h; el.classList.toggle('under', under);
@@ -15827,10 +15885,10 @@ PROOF_MODULES.define('autofill-test', core => {
   function makeBar() {
     if (bar) return bar;
     bar = document.createElement('div'); bar.id = 'proof-bar';
-    bar.innerHTML = '<div class="pb-top"><span id="pb-sel"></span><button type="button" data-pb="close" aria-label="Close">' + ICON.cross + '</button></div>' +
+    bar.innerHTML = '<div class="pb-top"><span id="pb-sel"></span><button type="button" data-pb="close" aria-label="' + esc(T('ui.close')) + '">' + ICON.cross + '</button></div>' +
       '<div class="pb-groups">' + GROUPS.map(g => '<button type="button" data-pb="group" data-g="' + g[0] + '">' + g[1] + '</button>').join('') + '</div>' +
       '<div class="pb-body" id="pb-body"></div>' +
-      '<div class="pb-foot"><button type="button" data-pb="revert">Revert</button><span id="pb-status"></span><button type="button" data-pb="save" class="pb-save">Save</button></div>';
+      '<div class="pb-foot"><button type="button" data-pb="revert">' + esc(T('ui.revert')) + '</button><span id="pb-status"></span><button type="button" data-pb="save" class="pb-save">' + esc(T('ui.save')) + '</button></div>';
     // Round 4: a bar button acts on PRESS (pointerdown). On phones the keyboard closing moved the bar before a release
     // landed, so Done "did nothing". preventDefault also keeps the Label box from losing focus to the button.
     let lastPress = 0;
@@ -15929,7 +15987,7 @@ PROOF_MODULES.define('autofill-test', core => {
       '<button type="button" data-pb="mid" class="pb-mid' + (changed ? ' changed' : '') + '" title="Back to the default (' + fmtNum(def) + ')"><b class="pb-num">' + fmtNum(cur) + '</b><small class="pb-chg">' + (changed ? fmtChg(d) : 'default') + '</small></button>' +
       '<button type="button" data-pb="' + plus + '"' + (plusOff ? ' disabled' : '') + '>+</button>';
   }
-  const dotHtml = prop => '<button type="button" data-pb="dot" data-prop="' + prop + '" class="pb-dot" title="Back to the sheet\'s choice" aria-label="Back to the sheet\'s choice"><i></i></button>';
+  const dotHtml = prop => '<button type="button" data-pb="dot" data-prop="' + prop + '" class="pb-dot" title="' + esc(T('ui.backsheet')) + '" aria-label="' + esc(T('ui.backsheet')) + '"><i></i></button>';
   function barSync() {
     if (!bar || !barOpen) return;
     bar.classList.toggle('pb-change-only', MID_STYLE === 'change');
@@ -15949,14 +16007,14 @@ PROOF_MODULES.define('autofill-test', core => {
     else if (barGroup === 'label') {
       const cur = document.getElementById('pb-label');
       if (cur && document.activeElement === cur) { barStatus(); return; }   // never rebuild the box being typed in
-      body.innerHTML = pr.label === null ? '<div class="pb-hint">This one has no label.</div>' : '<input id="pb-label" type="text" autocomplete="off" autocorrect="off" spellcheck="false" value="' + esc(pr.label) + '"><button type="button" data-pb="done">Done</button>';
+      body.innerHTML = pr.label === null ? '<div class="pb-hint">This one has no label.</div>' : '<input id="pb-label" type="text" autocomplete="off" autocorrect="off" spellcheck="false" value="' + esc(pr.label) + '"><button type="button" data-pb="done">' + esc(T('ui.done')) + '</button>';
     }
     barStatus(); placeBar();
   }
   function barStatus() {
     const st = bar && document.getElementById('pb-status'); if (!st) return;
     const n = info.readAt ? changedFrom(applied).length : 0, fresh = note && note.until > Date.now();
-    if (structChanged()) { st.textContent = 'Not kept after Reload'; st.title = NOT_KEPT; st.className = 'warn'; return; }
+    if (structChanged()) { st.textContent = T('ui.notkept'); st.title = NOT_KEPT; st.className = 'warn'; return; }
     st.title = '';
     if (fresh) { st.textContent = note.text + (n ? ' · ' + n + ' not saved' : ''); st.className = note.kind === 'warn' ? 'warn' : 'done'; return; }
     st.textContent = n ? n + ' not saved' : 'All saved'; st.className = '';
@@ -16147,7 +16205,7 @@ PROOF_MODULES.define('autofill-test', core => {
     let d = e.querySelector('.proof-door'); const n = doorNum(doorSeen); let su = ''; try { su = scriptUrl(); } catch (x) {}
     if (!su) { if (d) d.remove(); }
     else { if (!d) { d = document.createElement('span'); d.className = 'proof-door'; const lab = Array.from(e.querySelectorAll('span,div')).filter(x => !x.children.length && x.textContent.trim()).pop(); (lab || e).appendChild(d); /* on the version's own line */ } const t = ' \u00b7 ' + (n ? ddv(n) : 'D--'); if (d.textContent !== t) d.textContent = t;
-      d.classList.toggle('old', !!n && n < DOOR_NEED); d.classList.toggle('wait', !n); d.classList.toggle('cur', n >= DOOR_NEED); if (!staleV) e.title = 'Version ' + PROOF_VERSION + ' · script ' + (doorSeen || 'not answered yet'); }
+      d.classList.toggle('old', !!n && n < DOOR_NEED); d.classList.toggle('wait', !n); d.classList.toggle('cur', n >= DOOR_NEED); if (!staleV) e.title = T('ui.version') + PROOF_VERSION + ' · script ' + (doorSeen || 'not answered yet'); }
     badgeFit(e);
     try { if (window.ResizeObserver && part.__badgeRO !== e) { if (part.__ro) part.__ro.disconnect(); part.__badgeRO = e; part.__ro = new ResizeObserver(() => { try { badgeFit(e); } catch (x) {} }); part.__ro.observe(part); } } catch (x) {}   // 0.33.1 (C3): its cell's size changes later = fit again (the 375 px clip)
     paintViewLine();
@@ -16374,7 +16432,7 @@ PROOF_MODULES.define('autofill-test', core => {
     const d = (call.__diffs || {})[id]; if (!d) { if (next) next(); return; }
     let el = document.getElementById('proof-diff'); if (!el) { el = document.createElement('div'); el.id = 'proof-diff'; document.body.appendChild(el); }
     const contact = d.tab === 'Places' && /^(Phone|Email) \d+ name$/.test(String((d.cols || [])[0] || '')), house = d.tab === 'Places', btn = (c, t, cls) => '<button type="button" data-choice="' + c + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(t) + '</button>';   /* 0.58.1: the words may come from the Labels tab */
-    el.innerHTML = '<div class="pd-title">' + esc((() => { try { const F = (FCTL || []).find(x => x.id === id); return F && F.equip ? equipLabel(F, d.name) : d.name; } catch (e) { return d.name; } })()) + ': different from file</div><div class="pd-cols"><div><div class="pd-h">ON FILE</div><div class="pd-v pd-file">' + esc(d.file) + '</div></div><div><div class="pd-h">YOU ENTERED</div><div class="pd-v pd-entered">' + esc(d.entered) + '</div></div></div>' +
+    el.innerHTML = '<div class="pd-title">' + esc((() => { try { const F = (FCTL || []).find(x => x.id === id); return F && F.equip ? equipLabel(F, d.name) : d.name; } catch (e) { return d.name; } })()) + ': different from file</div><div class="pd-cols"><div><div class="pd-h">' + esc(T('diff.onfile')) + '</div><div class="pd-v pd-file">' + esc(d.file) + '</div></div><div><div class="pd-h">' + esc(T('diff.entered')) + '</div><div class="pd-v pd-entered">' + esc(d.entered) + '</div></div></div>' +
       (d.hint ? '<div class="pd-hint">' + esc(d.hint) + '</div>' : '') + (d.conflict ? '<div class="pd-hint pd-conflict">' + esc(d.conflict) + '</div>' : '') + '<div class="pd-photo-view"></div>' +
       '<div class="pd-btns">' + (d.plan ? btn('keep', T('diff.keepmine')) + btn('take', T('diff.takesheet')) + btn('later', T('diff.later')) + (mode === 'close' ? btn('back', T('diff.back'), 'pd-back') : '') + '</div>' : '') + (d.plan ? '' : btn('typo', T('diff.typo')) + (contact ? '' : btn(house ? 'newCust' : 'newEquip', house ? T('diff.newcust') : T('diff.newequip'))) + (mode === 'close' ? btn('leave', T('diff.leave')) + btn('follow', T('diff.follow')) : (d.followup ? btn('leave', T('diff.leave')) : '') + btn('later', T('diff.later'))) +   /* 0.58.1 (B, Task R2): the Labels tab */   /* 0.29.0: a reopened follow-up can be settled with Leave as is */
       '<label class="pd-photo">' + esc(T('diff.photo')) + '<input type="file" accept="image/*" hidden></label>' + (mode === 'close' ? btn('back', T('diff.back'), 'pd-back') : '') + '</div>');   // 0.33.1 (R3): a plan line has its own 3 choices
@@ -16647,7 +16705,7 @@ PROOF_MODULES.define('autofill-test', core => {
     const add = s && ((call.__file && call.__file.place) || call.__placeId) ? (() => { let top = T('sys.add'); const sub = String(T('sys.add2') || '').trim(); if (sub && top.toLowerCase().endsWith(' ' + sub.toLowerCase())) top = top.slice(0, -sub.length).trim();   /* 1.10.0 (no. 343 #2): two lines like a SYS pill ('+ Add system' on the sheet still splits) */
       return '<button type="button" class="add" style="font-size:' + (af || 11) + 'px;min-height:' + (ah || 32) + 'px;padding:0 8px;line-height:1.05">' + esc(top) + (sub ? '<small style="font-size:' + (asf || 10) + 'px">' + esc(sub) + '</small>' : '') + '</button>'; })() : '';
     const hb = '';   // 0.44.0 (no. 189, Q2): History left the systems strip (the top-row History button, 0.45.0)   // 0.33.0: the flow (0.33.1, R7: a phone customer too)
-    const same = s && ids.length > 1 ? '<button type="button" class="same">Include on all systems</button>' : '';   // 0.34.0 (B1): the Report page only (0.35.0: add only)
+    const same = s && ids.length > 1 ? '<button type="button" class="same">' + esc(T('sys.incall')) + '</button>' : '';   // 0.34.0 (B1): the Report page only (0.35.0: add only)
     els.forEach(e => { const rep = !!e.closest('[data-pid="systems.report"]'), html = '<div class="proof-sys-list">' + btns + '</div><div class="proof-sys-end">' + (rep ? same : add + hb) + '</div>';   /* 0.35.0: the '+N hidden' chip no longer comes here (it took the system buttons' room) */   // 0.34.0 (B5): the end buttons stay whole at the right
       if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; }
       const l = e.querySelector('.proof-sys-list'), on = l && l.querySelector('button.on'); if (l && on) { const a = on.offsetLeft - l.offsetLeft, z = a + on.offsetWidth;   // the selected one scrolled into view (sideways only)
@@ -16996,7 +17054,7 @@ PROOF_MODULES.define('autofill-test', core => {
   function phPaint() { const el = document.getElementById('proof-photosbox'); if (!el || el.style.display === 'none') return; const f = document.activeElement; if (f && el.contains(f) && f.tagName === 'INPUT' && f.type === 'text') return;
     const sys = (call.__sys && call.__sys.cur) || 'A', all = phMine(), list = (phAllSys ? all : all.filter(x => x.systemId === sys)).slice().reverse(), labs = phLabels();
     const st = x => x.state === 'sent' ? T('ph.sent') : x.state === 'waiting' ? T('ph.waiting') + (x.err ? ' (' + x.err.slice(0, 80) + ')' : '') : x.state === 'test' ? 'test mode' : T('ph.notsent', { w: x.err || '?' });
-    el.innerHTML = '<div class="pp-head"><b>' + esc(T('ph.title')) + '</b><span>' + esc(callTitle() || '') + '</span><button type="button" class="pp-x" data-p="close" aria-label="Close">×</button></div>' +
+    el.innerHTML = '<div class="pp-head"><b>' + esc(T('ph.title')) + '</b><span>' + esc(callTitle() || '') + '</span><button type="button" class="pp-x" data-p="close" aria-label="' + esc(T('ui.close')) + '">×</button></div>' +
       '<div class="pp-acts"><label class="pp-btn">' + esc(T('ph.take')) + '<input type="file" accept="image/*" capture="environment" hidden data-p="cam"></label><label class="pp-btn">' + esc(T('ph.album')) + '<input type="file" accept="image/*" multiple hidden data-p="album"></label>' +
       (call.__sys && call.__sys.order && call.__sys.order.length > 1 ? '<button type="button" class="pp-btn" data-p="all">' + esc(T(phAllSys ? 'ph.this' : 'ph.all')) + '</button>' : '') + '</div>' +
       '<div class="pp-status">' + esc(phStatus()) + '</div><div class="pp-grid">' + list.map(x => '<div class="pp-item" data-st="' + x.state + '">' + (phSrc(x) ? '<img alt="" data-pv="' + x.id + '" src="' + esc(phSrc(x)) + '">' : '<div class="pp-nopic">' + esc(T(phGone[x.id] || !x.fileId ? 'ph.nopic' : 'ph.getting')) + '</div>') + '<div class="pp-state">' + esc(x.sysLabel + ' · ' + st(x)) + '</div>' +
@@ -17044,9 +17102,9 @@ PROOF_MODULES.define('autofill-test', core => {
   const phPinch = { s: 1, x: 0, y: 0, g: null, moved: false };   // 0.85.1
   function phViewPaint() { const v = document.getElementById('proof-photoview'); if (!v || v.style.display === 'none' || !phVi) return; if (v.dataset.pvi !== phVi) { v.dataset.pvi = phVi; phPinch.s = 1; phPinch.x = phPinch.y = 0; v.classList.remove('pinched'); } const l = phViewList(), i = l.findIndex(x => x.id === phVi), x = l[i]; if (!x) { phViewClose(); return; }
     const src = phSrc(x); if (!src && x.fileId && !phRemote[x.id] && !phGone[x.id]) { say(T('ph.lost'), 'info', 4000); phFetch(x, false); }
-    v.innerHTML = '<div class="pv-top"><span>' + (i + 1) + ' / ' + l.length + '</span><button type="button" data-v="close" aria-label="Close">×</button></div><div class="pv-img">' + (src ? '<img alt="" data-pv="' + x.id + '" data-full="1" src="' + esc(src) + '">' : '<div class="pp-nopic">' + esc(T(phGone[x.id] || !x.fileId ? 'ph.nopic' : 'ph.getting')) + '</div>') + '</div>' +
+    v.innerHTML = '<div class="pv-top"><span>' + (i + 1) + ' / ' + l.length + '</span><button type="button" data-v="close" aria-label="' + esc(T('ui.close')) + '">×</button></div><div class="pv-img">' + (src ? '<img alt="" data-pv="' + x.id + '" data-full="1" src="' + esc(src) + '">' : '<div class="pp-nopic">' + esc(T(phGone[x.id] || !x.fileId ? 'ph.nopic' : 'ph.getting')) + '</div>') + '</div>' +
       '<div class="pv-cap"><b>' + esc(x.label) + '</b>' + (x.note ? ' · ' + esc(x.note) : '') + '<br><span>' + esc(x.sysLabel + ' · ' + x.taken) + '</span>' + (x.scanKey && M('scan-history').capFor ? MC('scan-history', 'capFor', x.scanKey) || '' : '') /* hook: scan-history (0.93.0): what the scan read */ + '</div>' +
-      (l.length > 1 ? '<button type="button" class="pv-prev" data-v="prev" aria-label="Previous">‹</button><button type="button" class="pv-next" data-v="next" aria-label="Next">›</button>' : ''); }
+      (l.length > 1 ? '<button type="button" class="pv-prev" data-v="prev" aria-label="' + esc(T('ph.prev')) + '">‹</button><button type="button" class="pv-next" data-v="next" aria-label="' + esc(T('ph.next')) + '">›</button>' : ''); }
   function phViewStep(n) { const l = phViewList(), i = l.findIndex(x => x.id === phVi); if (!l.length) return; phVi = l[(i + n + l.length) % l.length].id; const v = document.getElementById('proof-photoview'); if (v) v.classList.remove('zoom'); phViewPaint(); }
   document.addEventListener('click', e => { const im = e.target && e.target.closest && e.target.closest('#proof-scan img[data-scv]'); if (!im) return; e.preventDefault(); e.stopPropagation(); scanView(im.dataset.scv); }, true);   // 0.85.0
   function phViewClose() { const v = document.getElementById('proof-photoview'); if (v) { v.style.display = 'none'; v.dataset.pvi = ''; v.classList.remove('pinched'); } phPinch.s = 1; phPinch.x = phPinch.y = 0; phPinch.g = null; phPinch.moved = false; phVi = null; phTemp = null; }   // 0.85.3 (#4): never reopens zoomed
@@ -17279,7 +17337,7 @@ PROOF_MODULES.define('autofill-test', core => {
     pClamp(el); }
   function pBar(el, k) { const s = pSet(k), b = document.createElement('div'); b.className = 'proof-pbar' + (s.drag === 'grip' ? ' grip-only' : s.drag === 'off' ? ' no-drag' : s.drag === 'top edge' || s.drag === 'move + stretch' ? ' p-stretch' : ''); b.dataset.panelbar = k;
     const g = pGet(k) || {}, mode = g.mode || 'normal';
-    b.innerHTML = (s.drag !== 'off' ? '<span class="pg-grip" aria-label="Drag" title="Drag">⠿</span>' : '') + '<span class="pg-fill"></span>' +
+    b.innerHTML = (s.drag !== 'off' ? '<span class="pg-grip" aria-label="' + esc(T('pan.drag')) + '" title="' + esc(T('pan.drag')) + '">⠿</span>' : '') + '<span class="pg-fill"></span>' +
       (s.collapse === 'yes' ? '<button type="button" data-pg="collapse" aria-label="' + (mode === 'collapsed' ? 'Back to normal' : 'Collapse') + '">' + (mode === 'collapsed' ? '▴' : '▾') + '</button>' : '') +
       (s.expand === 'yes' ? '<button type="button" data-pg="expand" aria-label="' + (mode === 'expanded' ? 'Back to normal' : 'Expand') + '">' + (mode === 'expanded' ? '⤡' : '⤢') + '</button>' : '');
     return b; }
@@ -17624,7 +17682,7 @@ PROOF_MODULES.define('autofill-test', core => {
     const W = p.proofWheel, cur = String(box.value || '').trim(), at = W.items.indexOf(cur) >= 0 ? W.items.indexOf(cur) : W.start;
     const el = document.createElement('div'); el.id = 'proof-wheel'; el.setAttribute('role', 'dialog');
     const label = (p.proofLabel || (p.proofField && p.proofField.name) || '') + (p.proofField && p.proofField.unit ? ' (' + p.proofField.unit + ')' : '');
-    el.innerHTML = '<div class="pw-top"><button type="button" data-pw="cancel">Cancel</button><span class="pw-title">' + esc(label) + '</span><button type="button" data-pw="done" class="pw-done">Done</button></div>' +
+    el.innerHTML = '<div class="pw-top"><button type="button" data-pw="cancel">' + esc(T('ui.cancel')) + '</button><span class="pw-title">' + esc(label) + '</span><button type="button" data-pw="done" class="pw-done">' + esc(T('ui.done')) + '</button></div>' +
       '<div class="pw-list">' + W.items.map((x, i) => '<button type="button" class="pw-item" data-i="' + i + '">' + esc(x) + '</button>').join('') + '</div><div class="pw-mark"></div>';
     try { const lt = M('previous-visits').wheelLine ? M('previous-visits').wheelLine(p.proofField) : ''; /* hook: previous-visits */ if (lt) el.querySelector('.pw-top').insertAdjacentHTML('afterend', '<div class="pw-last">' + esc(lt) + '</div>'); } catch (e) {}   // hook: last-hints
     document.body.appendChild(el); document.body.classList.add('proof-wheel-open');
@@ -17712,7 +17770,7 @@ PROOF_MODULES.define('autofill-test', core => {
   function footRoom(n) { try { const sc = document.getElementById('viewport-outer-scroller'); if (sc && n) sc.style.paddingBottom = (n.offsetHeight + 20) + 'px'; } catch (e) {} }
   function paintNotes() {
     let n = document.getElementById('proof-notes');
-    if (!n) { n = document.createElement('div'); n.id = 'proof-notes'; n.className = 'small'; n.title = 'Tap to see all the notes (tap again for one line)';   /* 0.22.2 (F23): one line by default */ n.addEventListener('click', e => {
+    if (!n) { n = document.createElement('div'); n.id = 'proof-notes'; n.className = 'small'; n.title = T('adj.notes');   /* 0.22.2 (F23): one line by default */ n.addEventListener('click', e => {
       if (e.target && e.target.id === 'proof-save-now') { e.stopPropagation(); window.EngineActions['proof-save-tweaks'](); return; }   // the inspector can cover the Tools row on a phone
       n.classList.toggle('small'); footRoom(n); }); document.body.appendChild(n); }
     const viewFirst = usesB2 && !document.querySelector('#viewport-canvas-frame .proof-viewcell') ? viewText() + ' · ' : '';   // 0.22.3: no view-line row = the view starts the footer
@@ -17721,7 +17779,7 @@ PROOF_MODULES.define('autofill-test', core => {
       (info.offline ? ' · sheet not read (' + offWhy() + ') ' + hhmm(info.readAt) : ' · read ' + (info.readAt ? hhmm(info.readAt) : '-')) + ' · ' + info.rows + ' rows, ' + (info.refused + (notes || []).filter(x => /^(Sites|Call types|Comments) row \d+ refused/.test(String(x && x._note || x))).length) + ' refused' + (hf ? ' · ' + hf + ' text cell' + (hf > 1 ? 's' : '') + ' read' : '') + ' · ' + info.tweaks + ' tweaks applied' + (info.pending ? ' (not saved yet)' : '') + (usesB2 ? ' · view ' + viewWord() + ', template ' + (callView.tpl || 'none') + (callView.callType ? ', call type ' + callView.callType : '') : '');   // C1b: the call type
     const unsaved = info.readAt ? changedFrom(applied).length : 0;
     const lost = info.readAt && structChanged();
-    n.innerHTML = '<b>' + esc(head) + '</b>' + (unsaved ? '<br><span class="proof-last">' + unsaved + ' change(s) not saved yet.</span> <button type="button" id="proof-save-now">Save tweaks</button>' : '') + (lost ? '<br><span class="proof-warn">' + esc(NOT_KEPT) + '</span>' : '') + (info.sourceText ? '<br>' + esc(info.sourceText) : '') + (signedIn() && authGet().roleBad ? '<br><span class="proof-warn">' + esc(T('role.badfoot', { r: authGet().roleBad })) + '</span>' : '') + (signNote() ? '<br><span class="proof-warn">' + esc(signFrom() > 1 ? T('read.signin', { t: hhmm(new Date(signFrom())) }) : T('read.signin0')) + '</span>' : '') + (Object.keys(readCut).length ? '<br><span class="proof-warn">' + esc(Object.keys(readCut).map(t => readCut[t] === 'big' ? T('read.big', { t }) : readCut[t] === 1 ? T('read.cut', { t }) : T('read.fail', { t, w: String(readCut[t]).slice(0, 60) })).join(' ')) + '</span>' : '') + (lastAction ? '<br><span class="proof-last">' + esc(lastAction) + '</span>' : '') + (visitNote() ? '<br><span class="proof-warn">' + esc(visitNote()) + '</span>' : '') + notes.map(x => '<br>' + esc(x)).join('');
+    n.innerHTML = '<b>' + esc(head) + '</b>' + (unsaved ? '<br><span class="proof-last">' + unsaved + ' change(s) not saved yet.</span> <button type="button" id="proof-save-now">' + esc(T('adj.savetweaks')) + '</button>' : '') + (lost ? '<br><span class="proof-warn">' + esc(NOT_KEPT) + '</span>' : '') + (info.sourceText ? '<br>' + esc(info.sourceText) : '') + (signedIn() && authGet().roleBad ? '<br><span class="proof-warn">' + esc(T('role.badfoot', { r: authGet().roleBad })) + '</span>' : '') + (signNote() ? '<br><span class="proof-warn">' + esc(signFrom() > 1 ? T('read.signin', { t: hhmm(new Date(signFrom())) }) : T('read.signin0')) + '</span>' : '') + (Object.keys(readCut).length ? '<br><span class="proof-warn">' + esc(Object.keys(readCut).map(t => readCut[t] === 'big' ? T('read.big', { t }) : readCut[t] === 1 ? T('read.cut', { t }) : T('read.fail', { t, w: String(readCut[t]).slice(0, 60) })).join(' ')) + '</span>' : '') + (lastAction ? '<br><span class="proof-last">' + esc(lastAction) + '</span>' : '') + (visitNote() ? '<br><span class="proof-warn">' + esc(visitNote()) + '</span>' : '') + notes.map(x => '<br>' + esc(x)).join('');
     footRoom(n);
   }
 
