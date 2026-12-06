@@ -1436,3 +1436,11 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 - core/14: doorPost(op, body, ms), scanLabels(kind), scanModel(), scanBenchRows(items, kind, unit) (the review mapping without a page
   system: scanRows on a 'BENCH' system), mod(name). modules/67-scan-bench.js: load / run / judge (label contains, box contains or '-' =
   skip, value numeric equal) / save; Settings 'Bench folder'; Labels bench.*. modules/65: the 'Scan bench' button (data-h bench).
+
+## 1.15.0 (Prompts no. 351 stage 1) + door 37 (held)
+- Code.gs: doPost 'empty request'; benchPhoto_ -> drivePreview_(id, px) (Drive v3 thumbnailLink with ScriptApp.getOAuthToken, '=s<px>')
+  for non jpeg / png / webp or > PHOTO_MAX_; benchSave_ writes by the tab's header and appends missing BENCH_COLS_. Harness: ScriptApp,
+  fake preview link (file.preview / previewMime; drive.px).
+- core/14: doorPost lost / needSignIn -> authRefused; scanShrink(blob); scanBenchRows val never undefined. modules/67: fresh(), readPic /
+  one (retry once, save each), run (Stop, skip done, summary), doneGet / doneSet (localStorage 'proofc-bench-done' per version + folder),
+  wake lock (Settings 'Bench keep screen on'), closeFor(['scan']) on open.
