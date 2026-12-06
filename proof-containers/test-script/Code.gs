@@ -1,4 +1,4 @@
-// DOOR 37 - 2026-12-06 - scan bench (HEIC / big pictures as Drive previews, empty request, Bench reads App version / Status / Error) + reader rules (tag pressures, charge unit, capacitor screen, empty reason)
+// DOOR 38 - 2026-12-06 - daily read limits + bench folder from Settings; scan: printed words + unit per line, no box = set aside, tag wording list from the sheet, row-by-row tag transcript (2nd read), legible, bench links + Mapped column
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
 // door-35 (proof 0.95.1, Prompts no. 320 item 8; PASTE NEEDED): a cell the sheet's DATA VALIDATION refuses (e.g. Equipment Metering 'TXV/EXV'
@@ -149,14 +149,14 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-37', DOOR_NO_ = 37;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-38', DOOR_NO_ = 38;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
 var LEGACY_TAB = 'Visits (legacy)', HISTORY_MAX = 100;
 var MAX_VISIT_BODY = 80000;    // characters in one Visits save
 var MAX_AI_BODY = 7500000;     // test-door-13: an 'ai' request (a picture or a recording, base64)
-var AI_KEY_PROPERTY = 'GEMINI_KEY', AI_MODELS = ['gemini-2.5-flash', 'gemini-3.5-flash'], AI_DAILY_LIMIT = 150, AI_DAILY_TOTAL = 300, AI_ID_KEEP = 600, AI_ID_WAIT = 25;   // test-door-14: the door's total a day; an answer kept 10 min under its read id; a repeat waits up to 25 s
+var AI_KEY_PROPERTY = 'GEMINI_KEY', AI_MODELS = ['gemini-2.5-flash', 'gemini-3.5-flash'], AI_DAILY_LIMIT = 400, AI_DAILY_TOTAL = 800 /* door-38 (Danny 2026-12-06 10:17): the FALLBACKS; Settings 'AI reads a day per person' / 'AI reads a day total' are read first (aiLimits_) */, AI_ID_KEEP = 600, AI_ID_WAIT = 25;   // test-door-14: the door's total a day; an answer kept 10 min under its read id; a repeat waits up to 25 s
 var MAX_VISIT_VALUES = 400;    // Field + rating values in one Visits save
 var CLIENT_ID_HOURS = 6;       // a repeated save (same client id) within this time = the same row, nothing new
 var CHANGE_TABS = { 'Places': 'Place Id', 'Equipment': 'Piece Id' };   // the tabs a file change may touch, and their id column
@@ -341,7 +341,7 @@ function actionSession_(b) { var tok = String(b.idToken || '').trim();
 
 // test-door-23 (Task no. 239 R1): an ALLOWLIST: only the tabs the page reads (layout, look, Fields, the place tabs Find needs before a sign-in),
 // never Access, Changes, Visits, Visits (legacy), Lists or an 'undo ...' copy. Caps: 40 tabs, 5,000 rows a tab, 400,000 cells in one answer.
-var READ_ALLOW_ = { 'bench': 1, 'bench reads': 1, /* door-36 (proof 1.14.0, no. 350): the scan bench */ 'structure': 1, 'items': 1, 'items (round a)': 1, 'fields': 1, 'profile sizes': 1, 'settings': 1, 'sites': 1, 'call types': 1, 'places': 1, 'place rules': 1,
+var READ_ALLOW_ = { 'tag words': 1, /* door-38 */ 'bench': 1, 'bench reads': 1, /* door-36 (proof 1.14.0, no. 350): the scan bench */ 'structure': 1, 'items': 1, 'items (round a)': 1, 'fields': 1, 'profile sizes': 1, 'settings': 1, 'sites': 1, 'call types': 1, 'places': 1, 'place rules': 1,
   'equipment': 1, 'templates': 1, 'theme': 1, 'colors': 1, 'labels': 1, 'icons': 1, 'comments': 1, 'panels': 1, 'aliases': 1, 'tweaks': 1 };
 var READ_MAX_ROWS_ = 5000, READ_MAX_CELLS_ = 400000;
 function readOk_(n) { var k = normC_(n), m = /^layout ([a-z]+)$/.exec(k); return has_(READ_ALLOW_, k) || !!(m && PROFILES.hasOwnProperty(m[1])); }   // test-door-26 (P6): only the 4 profile Layout tabs
@@ -861,7 +861,8 @@ function doPost(e) {
 function aiClip_(v, n) { v = String(v == null ? '' : v); return v.length > n ? v.slice(0, n) : v; }
 // test-door-34 (proof 0.93.0, Prompts no. 310, the SCAN round): the reader answers a JSON object (kind, unit, lines with sure / unit / volts);
 // auto = the page did not pick a kind (the reader says what the picture is; the work-order rules are there in case it is one).
-function aiPrompt_(mode, labels, hint, kind, auto) {
+function aiPrompt_(mode, labels, hint, kind, auto, words) {
+  words = Array.isArray(words) ? words : [];   // door-38
   if (kind === 'daylist') return aiDayList_(mode, hint);   // test-door-22
   var has = function (l) { l = String(l).toLowerCase(); return labels.some(function (x) { return String(x).toLowerCase() === l; }); };   // test-door-14 (F): a rule only for the labels the page sends
   return 'You help an HVAC technician fill an inspection form. ' +
@@ -883,7 +884,18 @@ function aiPrompt_(mode, labels, hint, kind, auto) {
     'If you can read NO value at all, reply with lines [] and "reason": a few words why (blurred, too dark, no values shown, not equipment). ' +   // door-36 (no. 350: the same screen read once as 1 line, once as 11)
     'CUT-OFF LABELS: give what you can read with sure false; a value you cannot see at all is never given, never worked out and never taken from another row. ' +
     'VOLTAGE COLUMNS (208 V / 230 V, or 208/230 and 240): when one column is circled, ticked or marked, give ONLY that column\'s values, with its volts, and only when that whole row (the heater model, kW, MCA, MOCP) is readable; if the marked row is cut off, give none of that row. When NO column is marked, give BOTH columns\' values, each with its volts and sure false. ' +
-    'Use ONLY these labels, written exactly as listed: ' + labels.join(' | ') + '. ' +
+    'LABELS: ' + labels.join(' | ') + '. ' +
+    // door-38 (proof 1.17.0, Prompts no. 352; Danny: a reading with no box must be SET ASIDE, never put in the nearest box)
+    'For EVERY line also give "printed" = the words printed beside that value on the screen or tag, copied as they are (for example AAC Inrush, MIN CKT AMP, MFS/MCB, Voltage Across Capacitor), and "uom" = the unit printed with the value (AAC, VAC, uF, MFD, PSIG, LBS, OZ, KG, HP, kW, %; "" when none). ' +
+    'Use a label from the LABELS list ONLY when the printed words mean exactly that reading or rating, and then set "listed" true. When NO listed label means exactly what is printed, do NOT pick the nearest one: put the printed words in "label" and set "listed" false. A wrong box is worse than no box. ' +
+    'A blank on a meter screen (--, ---, ENTER, LINK TOOL, an empty tile) is not a value: leave that line out. ' +
+    'INRUSH (AAC Inrush, Inrush Current) is the start-up surge, never a running amps reading: give it as Compressor Inrush Amps when that label is listed, else with its printed words and listed false. A 0.0 VAC shown beside an amps reading is not a Line Voltage: leave it out. ' +
+    'A Fieldpiece ELECTRICAL screen\'s top tile is amps or volts by its own unit (AAC, VAC, AAC Inrush): never a capacitance (uF / MFD). The capacitance is only the value printed as MFD or uF in the Capacitor Under Load part. An amps reading whose screen does not name the motor keeps its printed words with listed false (never guess Compressor or Outdoor Fan). ' +
+    'A photo of a capacitor\'s own label (45/5 uF 440VAC +-6%): give the rated values; the printed tolerance (+-6%) is NOT a Capacitor Variation: leave it out. ' +
+    'A DATA TAG IS READ ROW BY ROW: a value belongs to the words printed on ITS OWN row, never the row above or below. MCA, MIN CKT AMP, Max fuse, MFS/MCB and Max breaker are each ONE number of amps, never nnn/nnn (187/253 is a voltage range). Give EVERY printed row of a tag (breaker, design pressures, subcooling, blower amps too), each once. A second compressor or circuit on one tag: give its lines too, with "printed" saying which circuit. ' +
+    'A tag that shows a COMPRESSOR (RLA or LRA) is never a furnace or an air handler: its "unit" is condenser, heat pump, package unit or mini-split. A heater kit\'s own serial number is not the unit\'s serial: listed false. ' +
+    '"legible" (top level) is clear, faint or partly hidden. When a tag is faint, glared, weathered or partly covered, set sure false on every value you cannot read clearly; never fill in a model, serial or number you cannot actually see. Unreadable = lines [] with a reason. ' +
+    (words.length ? 'TAG WORDING (the owner\'s list; it wins over your own guess): ' + words.join(' ; ') + '. ' : '') +
     'Readings: write just the number (digits and a decimal point), no unit words. Temperatures are in degrees Fahrenheit. Pressures are psig. ' +
     'For model and serial numbers write the text exactly as printed. ' +
     'On a data plate: RLA is Compressor RLA Rated; an FLA goes by its motor name (see the FLA rule below), and a model or serial number belongs to the unit the plate is on (use the matching Model or Serial label). ' +
@@ -909,7 +921,7 @@ function aiPrompt_(mode, labels, hint, kind, auto) {
     'A Model is ONLY the text printed under or after a MODEL, MODEL NO., MODEL NUMBER or M/N label. A short code printed beside a part name (for example next to the words Evaporator Coil, Coil, Blower or Heater) is NOT a model number: leave it out. ' +
     'A Target label (Target Superheat, Target Subcooling) takes ONLY a value printed with the word Target (or Design or Desired) on the screen or the tag. A line marked Actual, Measured or Calculated (for example Actual Superheat 20.7, Actual Subcooling 11.2) is the measured reading: give it with the plain label (Superheat, Subcooling, Indoor Superheat, Indoor Subcooling), never with a Target label. If a screen shows no Target line, give no Target value. ' +
     'On a thermostat photo, the room temperature is NOT Return Dry Bulb (it is not a return air reading): leave it out. ' +
-    'A capacitor TEST is valid ONLY when the screen shows VOLTS above zero (with the amps and the variation after Calculate). The rated MFD and tolerance are always shown and prove nothing. A screen with volts 0.0, or with only amps, is NOT a capacitor test: do not give Capacitor Rated or Capacitor Variation from it (ignore its old variation percent); give the amps as Compressor Amps Measured or Outdoor Fan Amps Measured, judging by size (a compressor draws much more than a fan, and fans differ), and add the words "(unsure)" at the end of that line. ' +
+    'A capacitor TEST is valid ONLY when the screen shows VOLTS above zero (with the amps and the variation after Calculate). The rated MFD and tolerance are always shown and prove nothing. A screen with volts 0.0, or with only amps, is NOT a capacitor test: do not give Capacitor Rated or Capacitor Variation from it (ignore its old variation percent); give the amps under the motor the SCREEN names (Compressor Amps Measured, Outdoor Fan Amps Measured); when the screen names no motor, keep the printed words with listed false (door-38: never by size, never the words (unsure) in a value). ' +
     'If the same screenshot or the same reading appears twice, give it once. ' +
     'On a condenser tag, the line "Indoor TXV sub cooling 8 F" is Target Subcooling (8). ' +
     'Tonnage only when the tag prints it (as tons or a size); do not decode it from the model number. ' + (has('Heat kit kW') ? '' : 'Never give heater kW. ') +
@@ -995,6 +1007,9 @@ function addPlaces_(b) {   // test-door-22 (proof 0.75.0): the Day list Check sc
 }
 // test-door-14 (R1): the reads of the day, in Script properties keyed by the Eastern day ('ai-2026-11-28-dan' per tech, 'ai-2026-11-28-*' for
 // the door); old days are cleared. aiReserve_ takes one read under the lock (a few ms) or says why not; aiGiveBack_ returns it when the read failed.
+// door-38: SHEET FIRST: the day's read limits from the Settings tab (a whole number 1..5000); blank / missing / bad = the code's 400 / 800
+function aiLimits_() { try { var ss = book_(), one = function (k, d) { var v = String(settingOf_(ss, k) || '').trim(), n = Number(v); return v !== '' && isFinite(n) && n >= 1 && n <= 5000 && Math.floor(n) === n ? n : d; };
+    AI_DAILY_LIMIT = one('AI reads a day per person', 400); AI_DAILY_TOTAL = one('AI reads a day total', 800); } catch (e) { AI_DAILY_LIMIT = 400; AI_DAILY_TOTAL = 800; } }
 function aiDay_() { return now_().slice(0, 10); }
 function aiKeys_(who) { var d = aiDay_(); return { me: 'ai-' + d + '-' + (String(who || 'tech').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 30) || 'tech'), all: 'ai-' + d + '-*', day: d }; }
 function aiCount_(pr, ks, by) {
@@ -1037,15 +1052,20 @@ function authorizeAi() {
   return r.getResponseCode();
 }
 function actionAi_(b) {
+  aiLimits_();   // door-38
   var key = PropertiesService.getScriptProperties().getProperty(AI_KEY_PROPERTY);
   if (!key) return { ok: false, error: 'The reader is not set up yet (Script property GEMINI_KEY).', setup: true };
   var mode = String(b.mode || '');
   if (['photo', 'voice', 'text'].indexOf(mode) < 0) return { ok: false, error: 'Unknown mode.' };
   var labels = (Array.isArray(b.labels) ? b.labels : []).slice(0, 300).map(function (x) { return aiClip_(String(x).replace(/[|\n\r]/g, ' '), 60); }).filter(String);
-  if (!labels.length) return { ok: false, error: 'No labels were sent.' };
+  if (!labels.length && !(b.rows === true && mode === 'photo')) return { ok: false, error: 'No labels were sent.' };
   var kind = String(b.kind || ''); if (kind !== 'wo' && kind !== 'daylist') kind = '';   // test-door-22
   var auto = b.fmt === 'json2' && !kind && !String(b.hint || '').trim(), hint0 = aiClip_(String(b.hint || '').replace(/[\n\r]+/g, ' '), 200);   // test-door-34: the page picked no kind
-  var parts = [{ text: aiPrompt_(mode, labels, hint0, kind, auto) }];
+  // door-38: the sheet's 'Tag words' list (words on the tag -> box / no box [only on <unit>]), sent by the page, clipped
+  var words = (Array.isArray(b.words) ? b.words : []).slice(0, 80).map(function (w) { if (!w || typeof w !== 'object') return ''; var a = aiClip_(String(w.w || '').replace(/[|;\n\r]/g, ' ').trim(), 40), bx = aiClip_(String(w.box || '').replace(/[|;\n\r]/g, ' ').trim(), 60), on = aiClip_(String(w.on || '').replace(/[|;\n\r]/g, ' ').trim(), 30); if (!a || !bx) return '';
+    return '"' + a + '" = ' + (/^no box$/i.test(bx) ? 'no box (listed false)' : bx) + (on ? ' (only on a ' + on + ' tag)' : ''); }).filter(String);
+  var rowsMode = b.rows === true && mode === 'photo';   // door-38: the 2nd, different read of a TAG: a plain row-by-row transcript (no labels)
+  var parts = [{ text: rowsMode ? AI_ROWS_PROMPT_ : aiPrompt_(mode, labels, hint0, kind, auto, words) }];
   if (mode === 'text') {
     var tx = String(b.text || '').trim();
     if (!tx) return { ok: false, error: 'There is no text.' };
@@ -1064,24 +1084,26 @@ function actionAi_(b) {
     if (got === 'wait') { got = aiIdWait_(sid); if (!got) return { ok: false, busy: true, readId: id, error: 'Still reading. Tap Try again in a moment.' }; }
     if (got) { got.repeat = true; return got; } }
   var why = aiReserve_(who); if (why) { if (sid) aiIdDone_(sid, null); return { ok: false, error: why, limit: /limit/.test(why) }; }
-  var res = aiCall_(b, key, parts, kind !== 'daylist');
+  var res = aiCall_(b, key, parts, kind !== 'daylist' && !rowsMode);
+  if (rowsMode && res.ok) { res.rows = String(res.text || '').split(/\n/).map(function (x) { return aiClip_(x.replace(/^[\s*\-\u2022]+/, '').trim(), 160); }).filter(String).slice(0, 120); res.text = ''; }
   // test-door-34: the reader says it is a DAY LIST (the page picked no kind): the same picture is read again with the day-list reader (a 2nd read)
-  if (res.ok && auto && res.kind === 'daylist' && mode !== 'voice') { var why2 = aiReserve_(who);
+  if (res.ok && auto && !rowsMode && res.kind === 'daylist' && mode !== 'voice') { var why2 = aiReserve_(who);
     if (!why2) { var p2 = [{ text: aiDayList_(mode, hint0) }].concat(parts.slice(1)), r2 = aiCall_(b, key, p2, false); if (r2.ok) { r2.kind = 'daylist'; r2.reads = 2; res = r2; } else aiGiveBack_(who); } }
   if (!res.ok) aiGiveBack_(who);   // test-door-14 (R1): a failed read does not count
   if (sid) { res.readId = id; aiIdDone_(sid, res); }
   return res;
 }
 // test-door-34: json = ask for the JSON reply (schema + a fixed thinking budget on 2.5 models); a 400 for the schema = once more without it
-var AI_SCHEMA_ = { type: 'OBJECT', properties: { kind: { type: 'STRING' }, unit: { type: 'STRING' }, reason: { type: 'STRING' } /* door-37 */, lines: { type: 'ARRAY', items: { type: 'OBJECT', properties: { label: { type: 'STRING' }, value: { type: 'STRING' }, sure: { type: 'BOOLEAN' }, unit: { type: 'STRING' }, volts: { type: 'STRING' } }, required: ['label', 'value'] } } }, required: ['lines'] };
+var AI_ROWS_PROMPT_ = 'The image is a photo of an equipment data tag or nameplate. TRANSCRIBE IT ROW BY ROW: one line per printed row, as "WORDS PRINTED: value", copied exactly, top to bottom, every row. Do not explain, do not rename, do not skip rows. A row you cannot read clearly: write its words then "?" (never guess a value). If nothing is readable, reply with the single word UNREADABLE.';   // door-38
+var AI_SCHEMA_ = { type: 'OBJECT', properties: { kind: { type: 'STRING' }, unit: { type: 'STRING' }, reason: { type: 'STRING' } /* door-37 */, legible: { type: 'STRING' } /* door-38 */, lines: { type: 'ARRAY', items: { type: 'OBJECT', properties: { label: { type: 'STRING' }, value: { type: 'STRING' }, sure: { type: 'BOOLEAN' }, unit: { type: 'STRING' }, volts: { type: 'STRING' }, printed: { type: 'STRING' }, uom: { type: 'STRING' }, listed: { type: 'BOOLEAN' } /* door-38 */ }, required: ['label', 'value'] } } }, required: ['lines'] };
 function aiGen_(model, json) { var g = { temperature: 0 }; if (!json) return g; g.responseMimeType = 'application/json'; g.responseSchema = AI_SCHEMA_; if (/^gemini-2\.5/.test(model)) g.thinkingConfig = { thinkingBudget: 1024 }; return g; }
 // test-door-34: the reader's text -> { text (the old 'Label: value' lines, sure ones only, for pages before proof 0.93.0), items, kind, unit }; plain lines stay as they are
 function aiParse_(text) { var t = String(text || '').replace(/```[a-z]*/g, '').trim(), j = null; if (/^\{/.test(t)) { try { j = JSON.parse(t); } catch (e) { j = null; } }
   if (!j || !Array.isArray(j.lines)) return { text: t };
   var items = j.lines.filter(function (x) { return x && typeof x === 'object' && String(x.label || '').trim() && String(x.value == null ? '' : x.value).trim(); }).slice(0, 120).map(function (x) {
-    return { label: aiClip_(String(x.label).trim(), 60), value: aiClip_(String(x.value).trim().replace(/\.$/, ''), 200), sure: x.sure !== false, unit: aiClip_(String(x.unit || '').trim(), 30), volts: /^(208|230|240)$/.test(String(x.volts || '').trim()) ? String(x.volts).trim() : '' }; });
-  var legacy = items.filter(function (x) { return x.sure && !x.volts; }).map(function (x) { return x.label + ': ' + x.value; }).join('\n');
-  return { text: legacy, items: items, kind: aiClip_(String(j.kind || '').trim().toLowerCase(), 20), unit: aiClip_(String(j.unit || '').trim().toLowerCase(), 30), reason: aiClip_(String(j.reason || '').trim(), 200) /* door-37: why nothing was read */ }; }
+    return { label: aiClip_(String(x.label).trim(), 60), value: aiClip_(String(x.value).trim().replace(/\.$/, ''), 200), sure: x.sure !== false, unit: aiClip_(String(x.unit || '').trim(), 30), volts: /^(208|230|240)$/.test(String(x.volts || '').trim()) ? String(x.volts).trim() : '', printed: aiClip_(String(x.printed || '').trim(), 60), uom: aiClip_(String(x.uom || '').trim(), 12), listed: x.listed !== false /* door-38 */ }; });
+  var legacy = items.filter(function (x) { return x.sure && !x.volts && x.listed; }).map(function (x) { return x.label + ': ' + x.value; }).join('\n');
+  return { text: legacy, items: items, kind: aiClip_(String(j.kind || '').trim().toLowerCase(), 20), unit: aiClip_(String(j.unit || '').trim().toLowerCase(), 30), reason: aiClip_(String(j.reason || '').trim(), 200) /* door-37: why nothing was read */, legible: aiClip_(String(j.legible || '').trim().toLowerCase(), 20) /* door-38 */ }; }
 function aiCall_(b, key, parts, json) {
   var want = String(b.model || ''), models = AI_MODELS.indexOf(want) >= 0 ? [want].concat(AI_MODELS.filter(function (m) { return m !== want; })) : AI_MODELS.slice();
   var lastErr = 'The AI service did not answer.';
@@ -1098,11 +1120,11 @@ function aiCall_(b, key, parts, json) {
     if (code === 200) {   // test-door-14 (R3): a 200 is billed: never a 2nd model after it (an empty answer = nothing read)
       var c0 = j && j.candidates && j.candidates[0], text = (c0 && c0.content) ? (c0.content.parts || []).filter(function (p) { return !p.thought; }).map(function (p) { return p.text || ''; }).join('\n').replace(/```[a-z]*/g, '').trim() : '';
       var um = (j && j.usageMetadata) || {}, pr = json ? aiParse_(text) : { text: text }, out = { ok: true, text: aiClip_(pr.text, 4000), model: models[i] };
-      if (pr.items) { out.items = pr.items; out.kind = pr.kind; out.unit = pr.unit; if (pr.reason) out.reason = pr.reason; }
+      if (pr.items) { out.items = pr.items; out.kind = pr.kind; out.unit = pr.unit; if (pr.reason) out.reason = pr.reason; if (pr.legible) out.legible = pr.legible; }
       out.facts = { finish: String((c0 && c0.finishReason) || ''), thoughts: um.thoughtsTokenCount || 0, out: um.candidatesTokenCount || 0, json: !!pr.items };   // test-door-34: why a read was short (shown in Scan history)
       return out;
     }
-    if (code === 400 && json && !b.__noSchema && /schema|json|mime|thinking|generation ?config/i.test(String((j && j.error && j.error.message) || ''))) { b.__noSchema = 1; var r1 = aiCall_(b, key, parts, false); if (r1.ok) { var p1 = aiParse_(r1.text); if (p1.items) { r1.text = p1.text; r1.items = p1.items; r1.kind = p1.kind; r1.unit = p1.unit; if (p1.reason) r1.reason = p1.reason; } } return r1; }   // test-door-34: the schema refused (not billed): the same prompt without it
+    if (code === 400 && json && !b.__noSchema && /schema|json|mime|thinking|generation ?config/i.test(String((j && j.error && j.error.message) || ''))) { b.__noSchema = 1; var r1 = aiCall_(b, key, parts, false); if (r1.ok) { var p1 = aiParse_(r1.text); if (p1.items) { r1.text = p1.text; r1.items = p1.items; r1.kind = p1.kind; r1.unit = p1.unit; if (p1.reason) r1.reason = p1.reason; if (p1.legible) r1.legible = p1.legible; } } return r1; }   // test-door-34: the schema refused (not billed): the same prompt without it
     lastErr = (j && j.error && j.error.message) ? aiClip_(j.error.message, 200) : 'Service error ' + code;
     if (code === 429) return { ok: false, error: 'The service is busy or over its limit. Try again in a minute.' };
     if ([404, 500, 503].indexOf(code) < 0) return { ok: false, error: lastErr };   // test-door-14 (R3): only 'model not there / down' tries the other model
@@ -1261,10 +1283,11 @@ function photoGet_(b) { book_(); var id = String(b.fileId || '').replace(/[^A-Za
 // screenshots / data tags, never customer photos) through the same op 'ai' and scores the lines against the 'Bench' tab; the raw answers go
 // to the 'Bench reads' tab. benchList / benchPhoto only read that folder (its id comes from the page: Settings 'Bench folder'); benchSave
 // only appends to 'Bench reads' (made once). Nothing else on the sheet is touched.
-var BENCH_TAB_ = 'Bench reads', BENCH_COLS_ = ['Read at', 'Photo', 'Photo file', 'Model', 'Kind', 'Lines', 'Right', 'Expected', 'Score', 'Answer', 'App version', 'Status', 'Error'] /* door-37: + App version, Status, Error */, BENCH_MAX_ = 100;
-function benchFolder_(b) { var id = String(b.folder || '').trim(); if (!/^[A-Za-z0-9_-]{10,}$/.test(id)) return null; try { var f = DriveApp.getFolderById(id); return f.isTrashed() ? null : f; } catch (e) { return null; } }
+var BENCH_TAB_ = 'Bench reads', BENCH_COLS_ = ['Read at', 'Photo', 'Photo file', 'Model', 'Kind', 'Lines', 'Right', 'Expected', 'Score', 'Answer', 'App version', 'Status', 'Error', 'Mapped'] /* door-37: + App version, Status, Error; door-38: + Mapped (what the app did with each line) */, BENCH_MAX_ = 100;
+function benchFolder_(b) { var id = ''; try { id = String(settingOf_(book_(), 'Bench folder') || '').trim(); } catch (e) { id = ''; }   // door-38 (Task no. 353 F, Danny 10:29): the folder comes from the SHEET's Settings on the door side, never from the request (b.folder is ignored)
+  if (!/^[A-Za-z0-9_-]{10,}$/.test(id)) return null; try { var f = DriveApp.getFolderById(id); return f.isTrashed() ? null : f; } catch (e) { return null; } }
 function benchList_(b) { var f = benchFolder_(b); if (!f) return { ok: false, error: 'The bench folder could not be opened (Settings Bench folder).' };
-  var it = f.getFiles(), out = []; while (it.hasNext() && out.length < BENCH_MAX_) { var x = it.next(); if (x.isTrashed()) continue; var m = String(x.getMimeType() || ''); if (!/^image\//.test(m)) continue; out.push({ id: x.getId(), name: String(x.getName() || ''), mime: m, size: x.getSize() }); }
+  var it = f.getFiles(), out = []; while (it.hasNext() && out.length < BENCH_MAX_) { var x = it.next(); if (x.isTrashed()) continue; var m = String(x.getMimeType() || ''); if (!/^image\//.test(m)) continue; out.push({ id: x.getId(), name: String(x.getName() || ''), mime: m, size: x.getSize(), url: String(x.getUrl ? x.getUrl() : '') /* door-38: Drive's own link */ }); }
   out.sort(function (a, c) { return a.name < c.name ? -1 : a.name > c.name ? 1 : 0; }); return { ok: true, version: SCRIPT_VERSION, folder: f.getId(), files: out }; }
 function benchPhoto_(b) { var f = benchFolder_(b), x = null; if (!f) return { ok: false, error: 'The bench folder could not be opened.' };
   try { x = DriveApp.getFileById(String(b.id || '')); } catch (e) { x = null; } if (!x || x.isTrashed() || !photoInRoot_(x, f.getId())) return { ok: false, error: 'That picture is not in the bench folder.' };

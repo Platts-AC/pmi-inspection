@@ -1453,3 +1453,14 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 - core/02 Settings: factory charge unit / decimals, capacitor check percent. core/01 Labels scan.plaus.cap / modelpn / air / deltat / unit,
   scan.printed, scan.tagonly, scan.capmeter, scan.empty, scan.cap.*. core/14 scanBenchRows carries the check text. modules/67 empty reads.
 - Code.gs door 37: prompt lines, AI_SCHEMA_ reason, aiParse_ / aiCall_ pass reason.
+
+## 1.17.0 (Prompts no. 352 stage 1; Task no. 353) + door 38
+- Code.gs: aiPrompt_(…, words) LABELS / printed / uom / listed / legible rules; AI_ROWS_PROMPT_ + b.rows (plain text, res.rows); AI_SCHEMA_
+  printed / uom / listed / legible; aiLimits_() (Settings first); benchFolder_ = settingOf_(book_(), 'Bench folder'); benchList url;
+  BENCH_COLS_ + Mapped; READ_ALLOW_ + 'tag words'. Harness: o.aiRows + script.rowCalls (the transcript never eats an o.ai answer), getUrl.
+- core/07: scanBlank, UOM, TAGWORDS_START / tagWords / tagWordOf, inrushField; scanLinesOf carries printed / uom / listed / raw; scanRows
+  per line: list -> listed false -> inrush -> unit misfit -> 0 V -> amps by printed words (scanAmpsRoute returns { motor, guess });
+  scanTagFix (file slot, unit2, circuit2, transcript compare + not placed); scanPlaus2 air by printed + the order check; scanAi wantRows /
+  fin() (the second read), no stacked reads. core/03: TAGWORDS, percentOf, calcIn ('rated:<col>'). core/10: gviz('Tag words') +
+  parseTagWords (kept in the phone's bundle). core/02 Settings: scan blank words, inrush amps field, scan amps by size, scan tag second read.
+- modules/67: words + second read + Mapped + the limit stop (Labels bench.limit).
