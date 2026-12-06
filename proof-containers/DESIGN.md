@@ -1414,3 +1414,6 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 
 ## 1.09.0 (Prompts no. 340 stage 2)
 - modules/45-pmi-notes.js: a note line '[<Visits column>] text' = under that Field's report item (items() places it after the line and its earlier notes; ids 'note:<hash of the line>'); core.reportOrder (callView.order) re-sorts when a note was moved with the arrows. canNote(F) / open(true, fid) from core/04 menuExtra. A Recap-shown call: only the [ ] lines become notes; the Recap item keeps the rest. modules/12 Repair: the [ ] prefix dropped from the recap lines.
+
+## 1.10.0 (Prompts no. 343)
+- modules/32-entry-ui.js: the contact menu (Settings Contact buttons = tap the value; core.actLinks / contactPlace doors; reuses #proof-fmenu with class pp-contact). modules/45-pmi-notes.js: hideBox (core/17 visPlan), view / merge (core/03 boxValOf, core/09 input, core.boxView / boxMerge for the pop-up). core/01 noTags (History hg, Compare). modules/12: Summary notes placed by each Field's line (mark) or its equipment head; Repair notes under the model / serial line. core/14 paintStrip: the two-line Add system.
