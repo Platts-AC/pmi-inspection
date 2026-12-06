@@ -1,3 +1,4 @@
+// DOOR 37 - 2026-12-06 - scan bench (HEIC / big pictures as Drive previews, empty request, Bench reads App version / Status / Error) + reader rules (tag pressures, charge unit, capacitor screen, empty reason)
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
 // door-35 (proof 0.95.1, Prompts no. 320 item 8; PASTE NEEDED): a cell the sheet's DATA VALIDATION refuses (e.g. Equipment Metering 'TXV/EXV'
@@ -148,7 +149,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-36', DOOR_NO_ = 36;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-37', DOOR_NO_ = 37;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
@@ -826,6 +827,7 @@ function doPost(e) {
   try {
     var body = (e && e.postData && e.postData.contents) || ''; SS_CACHE_ = null; SCRIPT_VERSION = verNow_(); REFUSED_ = [];
     if (body.length > MAX_AI_BODY || (body.length > MAX_VISIT_BODY && body.indexOf('"op":"ai"') < 0 && body.indexOf('"op":"photo"') < 0)) return out_({ ok: false, error: 'too big' });   // test-door-13: an 'ai' read may be bigger (a picture); door-29: a photo too
+    if (!String(body).trim()) return out_({ ok: false, empty: true, error: 'empty request' });   // door-37 (no. 351): a request cut off by the phone (was 'bad token')
     var b = JSON.parse(body || '{}');
     if (body.length > MAX_VISIT_BODY && b.op !== 'ai' && b.op !== 'photo') return out_({ ok: false, error: 'too big' });   // test-door-23 (R11): before session / readTabs too
     if (b.token !== TOKEN) return out_({ ok: false, error: 'bad token' });
@@ -870,7 +872,15 @@ function aiPrompt_(mode, labels, hint, kind, auto) {
     '"kind" is what the picture is: tag (an equipment data tag or nameplate), joblink (a Fieldpiece Job Link or other meter app screen), gauge (a gauge, meter or controller screen), wo (a service work order or customer screen), daylist (a list of several customer or work-order cards), other. ' +
     '"unit" is the type of the unit the plate is on: condenser, heat pump, package unit, mini-split, air handler, fan coil, furnace, coil (or "" when it is not an equipment plate). ' +
     'Each line: "label" copied from the list below; "value" as printed; "sure" is false when the value is on a part of the label that is cut off at the edge of the photo, covered, blurred or only partly shown, or when you are not certain of it; "unit" is the unit that line belongs to when the photo shows two units (else ""); "volts" is 208 or 230 when the value comes from a column or line for one voltage (else ""). ' +
-    'EVERY VALUE: give every value the screen, tag or page shows (a Fieldpiece screen with ten readings = ten lines); never stop after the first. ' +   // door-36 (no. 350: the same screen read once as 1 line, once as 11)
+    'EVERY VALUE: give every value the screen, tag or page shows (a Fieldpiece screen with ten readings = ten lines); never stop after the first. ' +
+    // door-37 (proof 1.16.0, Prompts no. 351 stage 2; bench run 1, Scratch 307)
+    'A DATA TAG shows ratings, never measured readings: its design or test pressures are Design Pressure High and Design Pressure Low (never Suction pressure, Liquid pressure or any other reading label); leave out any other reading label on a tag. ' +
+    'FACTORY CHARGE (or REFRIGERANT CHARGE): give the number WITH its unit exactly as printed (69.6 oz, 8.90 lb, 6 lb 4 oz, 5.96 kg); this is the one value that keeps its unit. ' +
+    'A Fieldpiece refrigerant (superheat / subcooling) screen: an air temperature on it takes ONLY the name the screen prints beside it; if the screen prints no name for it, give it as Air Temperature with sure false (never Return Dry Bulb by guess). ' +
+    'Delta T is a temperature difference (degrees); Delta P is a pressure difference: read the letter on the screen, never swap them. ' +
+    'A capacitor screen: give the rated MFD, the variation percent and the capacitance exactly as the screen shows them after Calculate; the volts across the capacitor are Capacitor Volts, never Line Voltage (send no Line Voltage line from a capacitor screen). ' +
+    'A value printed for two voltages in one cell (30/30, 27/29.9) is two lines with volts 208 and 230. Never write (unsure) or similar inside a value: set sure false instead. Never give the same reading twice. Manufactured date as printed. ' +
+    'If you can read NO value at all, reply with lines [] and "reason": a few words why (blurred, too dark, no values shown, not equipment). ' +   // door-36 (no. 350: the same screen read once as 1 line, once as 11)
     'CUT-OFF LABELS: give what you can read with sure false; a value you cannot see at all is never given, never worked out and never taken from another row. ' +
     'VOLTAGE COLUMNS (208 V / 230 V, or 208/230 and 240): when one column is circled, ticked or marked, give ONLY that column\'s values, with its volts, and only when that whole row (the heater model, kW, MCA, MOCP) is readable; if the marked row is cut off, give none of that row. When NO column is marked, give BOTH columns\' values, each with its volts and sure false. ' +
     'Use ONLY these labels, written exactly as listed: ' + labels.join(' | ') + '. ' +
@@ -1063,7 +1073,7 @@ function actionAi_(b) {
   return res;
 }
 // test-door-34: json = ask for the JSON reply (schema + a fixed thinking budget on 2.5 models); a 400 for the schema = once more without it
-var AI_SCHEMA_ = { type: 'OBJECT', properties: { kind: { type: 'STRING' }, unit: { type: 'STRING' }, lines: { type: 'ARRAY', items: { type: 'OBJECT', properties: { label: { type: 'STRING' }, value: { type: 'STRING' }, sure: { type: 'BOOLEAN' }, unit: { type: 'STRING' }, volts: { type: 'STRING' } }, required: ['label', 'value'] } } }, required: ['lines'] };
+var AI_SCHEMA_ = { type: 'OBJECT', properties: { kind: { type: 'STRING' }, unit: { type: 'STRING' }, reason: { type: 'STRING' } /* door-37 */, lines: { type: 'ARRAY', items: { type: 'OBJECT', properties: { label: { type: 'STRING' }, value: { type: 'STRING' }, sure: { type: 'BOOLEAN' }, unit: { type: 'STRING' }, volts: { type: 'STRING' } }, required: ['label', 'value'] } } }, required: ['lines'] };
 function aiGen_(model, json) { var g = { temperature: 0 }; if (!json) return g; g.responseMimeType = 'application/json'; g.responseSchema = AI_SCHEMA_; if (/^gemini-2\.5/.test(model)) g.thinkingConfig = { thinkingBudget: 1024 }; return g; }
 // test-door-34: the reader's text -> { text (the old 'Label: value' lines, sure ones only, for pages before proof 0.93.0), items, kind, unit }; plain lines stay as they are
 function aiParse_(text) { var t = String(text || '').replace(/```[a-z]*/g, '').trim(), j = null; if (/^\{/.test(t)) { try { j = JSON.parse(t); } catch (e) { j = null; } }
@@ -1071,7 +1081,7 @@ function aiParse_(text) { var t = String(text || '').replace(/```[a-z]*/g, '').t
   var items = j.lines.filter(function (x) { return x && typeof x === 'object' && String(x.label || '').trim() && String(x.value == null ? '' : x.value).trim(); }).slice(0, 120).map(function (x) {
     return { label: aiClip_(String(x.label).trim(), 60), value: aiClip_(String(x.value).trim().replace(/\.$/, ''), 200), sure: x.sure !== false, unit: aiClip_(String(x.unit || '').trim(), 30), volts: /^(208|230|240)$/.test(String(x.volts || '').trim()) ? String(x.volts).trim() : '' }; });
   var legacy = items.filter(function (x) { return x.sure && !x.volts; }).map(function (x) { return x.label + ': ' + x.value; }).join('\n');
-  return { text: legacy, items: items, kind: aiClip_(String(j.kind || '').trim().toLowerCase(), 20), unit: aiClip_(String(j.unit || '').trim().toLowerCase(), 30) }; }
+  return { text: legacy, items: items, kind: aiClip_(String(j.kind || '').trim().toLowerCase(), 20), unit: aiClip_(String(j.unit || '').trim().toLowerCase(), 30), reason: aiClip_(String(j.reason || '').trim(), 200) /* door-37: why nothing was read */ }; }
 function aiCall_(b, key, parts, json) {
   var want = String(b.model || ''), models = AI_MODELS.indexOf(want) >= 0 ? [want].concat(AI_MODELS.filter(function (m) { return m !== want; })) : AI_MODELS.slice();
   var lastErr = 'The AI service did not answer.';
@@ -1088,11 +1098,11 @@ function aiCall_(b, key, parts, json) {
     if (code === 200) {   // test-door-14 (R3): a 200 is billed: never a 2nd model after it (an empty answer = nothing read)
       var c0 = j && j.candidates && j.candidates[0], text = (c0 && c0.content) ? (c0.content.parts || []).filter(function (p) { return !p.thought; }).map(function (p) { return p.text || ''; }).join('\n').replace(/```[a-z]*/g, '').trim() : '';
       var um = (j && j.usageMetadata) || {}, pr = json ? aiParse_(text) : { text: text }, out = { ok: true, text: aiClip_(pr.text, 4000), model: models[i] };
-      if (pr.items) { out.items = pr.items; out.kind = pr.kind; out.unit = pr.unit; }
+      if (pr.items) { out.items = pr.items; out.kind = pr.kind; out.unit = pr.unit; if (pr.reason) out.reason = pr.reason; }
       out.facts = { finish: String((c0 && c0.finishReason) || ''), thoughts: um.thoughtsTokenCount || 0, out: um.candidatesTokenCount || 0, json: !!pr.items };   // test-door-34: why a read was short (shown in Scan history)
       return out;
     }
-    if (code === 400 && json && !b.__noSchema && /schema|json|mime|thinking|generation ?config/i.test(String((j && j.error && j.error.message) || ''))) { b.__noSchema = 1; var r1 = aiCall_(b, key, parts, false); if (r1.ok) { var p1 = aiParse_(r1.text); if (p1.items) { r1.text = p1.text; r1.items = p1.items; r1.kind = p1.kind; r1.unit = p1.unit; } } return r1; }   // test-door-34: the schema refused (not billed): the same prompt without it
+    if (code === 400 && json && !b.__noSchema && /schema|json|mime|thinking|generation ?config/i.test(String((j && j.error && j.error.message) || ''))) { b.__noSchema = 1; var r1 = aiCall_(b, key, parts, false); if (r1.ok) { var p1 = aiParse_(r1.text); if (p1.items) { r1.text = p1.text; r1.items = p1.items; r1.kind = p1.kind; r1.unit = p1.unit; if (p1.reason) r1.reason = p1.reason; } } return r1; }   // test-door-34: the schema refused (not billed): the same prompt without it
     lastErr = (j && j.error && j.error.message) ? aiClip_(j.error.message, 200) : 'Service error ' + code;
     if (code === 429) return { ok: false, error: 'The service is busy or over its limit. Try again in a minute.' };
     if ([404, 500, 503].indexOf(code) < 0) return { ok: false, error: lastErr };   // test-door-14 (R3): only 'model not there / down' tries the other model
@@ -1251,19 +1261,33 @@ function photoGet_(b) { book_(); var id = String(b.fileId || '').replace(/[^A-Za
 // screenshots / data tags, never customer photos) through the same op 'ai' and scores the lines against the 'Bench' tab; the raw answers go
 // to the 'Bench reads' tab. benchList / benchPhoto only read that folder (its id comes from the page: Settings 'Bench folder'); benchSave
 // only appends to 'Bench reads' (made once). Nothing else on the sheet is touched.
-var BENCH_TAB_ = 'Bench reads', BENCH_COLS_ = ['Read at', 'Photo', 'Photo file', 'Model', 'Kind', 'Lines', 'Right', 'Expected', 'Score', 'Answer'], BENCH_MAX_ = 100;
+var BENCH_TAB_ = 'Bench reads', BENCH_COLS_ = ['Read at', 'Photo', 'Photo file', 'Model', 'Kind', 'Lines', 'Right', 'Expected', 'Score', 'Answer', 'App version', 'Status', 'Error'] /* door-37: + App version, Status, Error */, BENCH_MAX_ = 100;
 function benchFolder_(b) { var id = String(b.folder || '').trim(); if (!/^[A-Za-z0-9_-]{10,}$/.test(id)) return null; try { var f = DriveApp.getFolderById(id); return f.isTrashed() ? null : f; } catch (e) { return null; } }
 function benchList_(b) { var f = benchFolder_(b); if (!f) return { ok: false, error: 'The bench folder could not be opened (Settings Bench folder).' };
   var it = f.getFiles(), out = []; while (it.hasNext() && out.length < BENCH_MAX_) { var x = it.next(); if (x.isTrashed()) continue; var m = String(x.getMimeType() || ''); if (!/^image\//.test(m)) continue; out.push({ id: x.getId(), name: String(x.getName() || ''), mime: m, size: x.getSize() }); }
   out.sort(function (a, c) { return a.name < c.name ? -1 : a.name > c.name ? 1 : 0; }); return { ok: true, version: SCRIPT_VERSION, folder: f.getId(), files: out }; }
 function benchPhoto_(b) { var f = benchFolder_(b), x = null; if (!f) return { ok: false, error: 'The bench folder could not be opened.' };
   try { x = DriveApp.getFileById(String(b.id || '')); } catch (e) { x = null; } if (!x || x.isTrashed() || !photoInRoot_(x, f.getId())) return { ok: false, error: 'That picture is not in the bench folder.' };
-  if (x.getSize() > PHOTO_MAX_) return { ok: false, error: 'That picture is too large.' }; var bl = x.getBlob(); return { ok: true, id: x.getId(), name: String(x.getName() || ''), mime: String(bl.getContentType() || x.getMimeType()), data: Utilities.base64Encode(bl.getBytes()) }; }
+  // door-37 (no. 351): HEIC (iPhone camera originals) and pictures over 4 MB come as Drive's own JPEG preview at the page's 'Scan max px'
+  var m = String(x.getMimeType() || '').toLowerCase(), plain = ['image/jpeg', 'image/png', 'image/webp'].indexOf(m) >= 0, big = x.getSize() > PHOTO_MAX_;
+  if (!plain || big) { var px = Math.max(320, Math.min(4000, Number(b.px) || 2048)), pv = drivePreview_(x.getId(), px);
+    if (pv) return { ok: true, id: x.getId(), name: String(x.getName() || ''), mime: pv.mime, data: Utilities.base64Encode(pv.bytes), preview: true, from: m };
+    if (big) return { ok: false, error: 'That picture is too large (4 MB at most) and Drive has no preview of it.' } }
+  var bl = x.getBlob(); return { ok: true, id: x.getId(), name: String(x.getName() || ''), mime: String(bl.getContentType() || x.getMimeType()), data: Utilities.base64Encode(bl.getBytes()) }; }
+// door-37: Drive's preview of a file as a picture at px (Drive makes one for HEIC too); the script's own sign-in; null = none (the page then tries)
+function drivePreview_(id, px) { try { var h = { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() };
+    var r = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(id) + '?fields=thumbnailLink&supportsAllDrives=true', { headers: h, muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) return null; var l = String((JSON.parse(r.getContentText()) || {}).thumbnailLink || ''); if (!l) return null;
+    var t = UrlFetchApp.fetch(l.replace(/=s\d+$/, '') + '=s' + px, { headers: h, muteHttpExceptions: true }); if (t.getResponseCode() !== 200) return null;
+    var bl = t.getBlob(), by = bl.getBytes(), mt = String(bl.getContentType() || 'image/jpeg').toLowerCase().split(';')[0]; if (!by || !by.length || by.length > PHOTO_MAX_ || !/^image\//.test(mt)) return null; return { mime: mt, bytes: by }; } catch (e) { return null; } }
 function benchSave_(b) { var rows = Array.isArray(b.rows) ? b.rows.slice(0, BENCH_MAX_) : []; if (!rows.length) return out_({ ok: false, error: 'Nothing to save.' });
   var lock = LockService.getScriptLock(); try { lock.waitLock(15000); } catch (e) { return out_({ ok: false, error: 'busy, try again' }); }
   try { var ss = book_(), sh = ss.getSheetByName(BENCH_TAB_); if (!sh) { sh = ss.insertSheet(BENCH_TAB_); sh.getRange(1, 1, 1, BENCH_COLS_.length).setValues([BENCH_COLS_]); }
-    var vals = rows.map(function (r) { return BENCH_COLS_.map(function (c) { var v = r && r[c] != null ? r[c] : ''; v = String(v); return v.length > 45000 ? v.slice(0, 45000) : v; }); });
-    sh.getRange(sh.getLastRow() + 1, 1, vals.length, BENCH_COLS_.length).setValues(vals); return out_({ ok: true, version: SCRIPT_VERSION, saved: vals.length }); }
+    // door-37: by the tab's own header; a missing column (a door-36 tab) is added at the end, so old rows keep their places
+    var lc = Math.max(1, sh.getLastColumn()), head = sh.getRange(1, 1, 1, lc).getValues()[0].map(function (x) { return String(x).trim(); }), add = BENCH_COLS_.filter(function (c) { return head.indexOf(c) < 0; });
+    if (add.length) { sh.getRange(1, head.length + 1, 1, add.length).setValues([add]); head = head.concat(add); }
+    var vals = rows.map(function (r) { return head.map(function (c) { var v = r && BENCH_COLS_.indexOf(c) >= 0 && r[c] != null ? r[c] : ''; v = String(v); return v.length > 45000 ? v.slice(0, 45000) : v; }); });
+    sh.getRange(sh.getLastRow() + 1, 1, vals.length, head.length).setValues(vals); return out_({ ok: true, version: SCRIPT_VERSION, saved: vals.length }); }
   finally { lock.releaseLock(); } }
 
 // =====================================================================================================================================

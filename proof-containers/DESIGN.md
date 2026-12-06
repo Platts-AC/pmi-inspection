@@ -1444,3 +1444,12 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 - core/14: doorPost lost / needSignIn -> authRefused; scanShrink(blob); scanBenchRows val never undefined. modules/67: fresh(), readPic /
   one (retry once, save each), run (Stop, skip done, summary), doneGet / doneSet (localStorage 'proofc-bench-done' per version + folder),
   wake lock (Settings 'Bench keep screen on'), closeFor(['scan']) on open.
+
+## 1.16.0 (Prompts no. 351 stage 2) + door 37
+- core/07: scanTidy(lines, read) inside scanLinesOf (g, j, i, b via scanCharge + CHG_LB); scanRows: Delta T / P guard, tag-only (a),
+  cap row 'meas' (the meter µF when volts > 0); scanPlaus: scanCapPlaus (e: scanCapNums m1 / m2 / calc, Settings 'Capacitor check percent')
+  and scanPlaus2 (c, d, f); empty read = min lines 1 + T('scan.empty'); scanFill: meter result -> sd.uf + sd.meter { v, a }.
+- core/04 capResult: a side whose meter { v, a } still equals its volts / amps uses its uf (the meter result), else 2652 x A / V.
+- core/02 Settings: factory charge unit / decimals, capacitor check percent. core/01 Labels scan.plaus.cap / modelpn / air / deltat / unit,
+  scan.printed, scan.tagonly, scan.capmeter, scan.empty, scan.cap.*. core/14 scanBenchRows carries the check text. modules/67 empty reads.
+- Code.gs door 37: prompt lines, AI_SCHEMA_ reason, aiParse_ / aiCall_ pass reason.
