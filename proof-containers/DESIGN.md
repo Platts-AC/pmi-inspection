@@ -1426,3 +1426,6 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 
 ## 1.12.0 (Prompts no. 348)
 - core/02 setNum(key, default, lo, hi) + numChk; the limits read it where they are used (core/03 LIST_MAX_, 07 scan, 08 HOLD_MS_ / compare, 15 PH_* / the auto-save loop; modules 06, 30, 50). core/14 modSizes(): the module <style> elements (those added by startModules) are rewritten from their original text with Module font scale and Min touch target px; run after the modules start and after each sheet read.
+
+## 1.13.0 (Prompts no. 350 stage 1)
+- core/07: scanMinLines(kind) + the 'short' second read inside scanAi (again.short keeps the first answer; the longer one wins); scanPlaus(rows, lines, read) after the review rows are built (r.plaus = range / volts / same; unticked). FCTL carries hmin / hmax. tools/scan-bench/fixtures.json + test-proof-scanbench.js = the mapping bench.
