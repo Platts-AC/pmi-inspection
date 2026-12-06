@@ -1408,3 +1408,6 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 
 ## 1.07.1 (Prompts no. 339)
 - modules/28 paint: a focused split box is redrawn when the store value differs from its own last typing (input.dataset.mine); typed() calls #proof-cap.__sync. core/04: capBlurEntry() on openCap / openNum / openRating; el.__sync merges call.__cap into the tester's copy IN PLACE (an open wheel's side object stays); pick.__flush applies the wheel's shown value on check / Done / outside tap / closePicks.
+
+## 1.08.0 (Prompts no. 340 stage 1)
+- modules/32-entry-ui.js: the long-text pop-up (Fields Edit in = pop-up; FCTL carries editIn / find), the round's Labels / Settings. core/04 openFMenu: lineName (equipLabel), fileHead, menuExtra (pop.edit, contact links). core/11: contactPlace(), fillPlaceLines() / placeLineVals() (call.__autoFill keeps what was filled). core/14 paintStrip: the Add system size from Settings; switchSystem fills the lines. core/13 the card title with the Type.

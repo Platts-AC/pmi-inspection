@@ -4285,7 +4285,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.07.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.08.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4295,7 +4295,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.07.1', stamp: '2026-12-05 17:45:20', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.08.0', stamp: '2026-12-05 20:40:10', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10029,6 +10029,68 @@ PROOF_MODULES.define('paused-calls', core => {
   return { canPause: () => { fresh(); return L.length < MAX_PAUSED; }, pause, resume, remove, list: () => L.map(e => ({ id: e.id, title: e.title, systems: e.systems, at: e.at, tok: e.tok })), hasTok, open };
 });
 
+// ---- module file: modules/32-entry-ui.js
+// =====================================================================================================================================
+// MODULE entry-ui (proof 1.08.0, Prompts no. 340 stage 1; Danny's Scratch pad 285-287).
+// CONTRACT
+//  Does:    LONG TEXT POP-UP: a box whose Field has Fields 'Edit in' = pop-up (Site notes, Access codes, Problem reported, Recap, Next
+//           step, Parts used on the live sheet) never opens the keyboard in its one-line box: a tap opens a pop-up with the WHOLE text
+//           (scrolls, editable, above the iPhone keyboard); Done keeps the change (as if typed in the box: the file check, the save),
+//           Cancel drops it. The line's ... menu has 'Edit the whole text' too (core/04 menuExtra). The box shows the start of the text
+//           with '...'.
+//           Owns the words / switches of the round: Labels sys.add, diff.head, diff.now, pop.*; Settings 'Add system font', 'Add system
+//           height', 'Contact buttons' (read by core/14 paintStrip, core/11 paintActs, core/04 openFMenu).
+//  Reads:   core.fieldDef / val / T / esc / setOf, the page's boxes (.proof-box[data-key]).
+//  Writes:  the box's value + its input / focusout events (the same path as typing), then core.setVal (keeps line breaks).
+//  Never:   opens for a box without 'Edit in' = pop-up; no door change.
+// =====================================================================================================================================
+PROOF_MODULES.define('entry-ui', core => {
+  core.addLabels({ 'sys.add': ['+ Add system', '1.08.0 Entry: the button at the end of the systems strip'],
+    'diff.head': ['If you change this value', '1.08.0 a line\'s ... menu: the heading above the file choices'],
+    'diff.now': ['This call: {v} - On file: {f}', '1.08.0 a line\'s ... menu: when this call\'s value is not the file\'s'],
+    'pop.edit': ['Edit the whole text', '1.08.0 a line\'s ... menu (Fields Edit in = pop-up)'], 'pop.done': ['Done', '1.08.0 long text pop-up: keeps the change'],
+    'pop.cancel': ['Cancel', '1.08.0 long text pop-up: drops the change'], 'pop.ph': ['Type here', '1.08.0 long text pop-up: an empty text'] });
+  core.addSettings({ 'add system font': '11', 'add system height': '26', 'contact buttons': 'inside', 'contact inside min width': '160' }, { 'add system font': '*', 'add system height': '*', 'contact buttons': ['inside', 'under', 'menu'], 'contact inside min width': '*' },
+    (() => { const px = v => (/^\d+(\.\d+)?$/.test(String(v).trim()) && Number(v) >= 6 && Number(v) <= 60 ? '' : 'must be a size from 6 to 60 (px)'); return { 'add system font': px, 'add system height': px, 'contact inside min width': v => (/^\d+$/.test(String(v).trim()) && Number(v) >= 80 && Number(v) <= 1000 ? '' : 'must be a width from 80 to 1000 (px)') }; })());
+  const st = document.createElement('style');
+  st.textContent = '#proof-longtext{position:fixed;left:6px;right:6px;bottom:8px;z-index:2147483000;display:flex;flex-direction:column;gap:8px;background:#0f213a;border:1px solid #22d3ee;border-radius:12px;padding:10px;color:#e2e8f0;font:inherit}'
+    + '#proof-longtext .lt-title{font-weight:700}#proof-longtext textarea{flex:1 1 auto;min-height:120px;resize:none;width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid #2b4f7e;background:#07111f;color:#e2e8f0;font:inherit;line-height:1.35}'
+    + '#proof-longtext .lt-btns{display:flex;gap:8px}#proof-longtext .lt-btns button{flex:1;min-height:44px;border-radius:8px;border:1px solid #2b4f7e;background:#0f213a;color:#e2e8f0;font:inherit;font-weight:600}#proof-longtext .lt-done{border-color:#22d3ee;color:#22d3ee}'
+    + '#viewport-canvas-frame .proof-box[data-pop]{text-overflow:ellipsis;cursor:pointer}' +
+    '#proof-fmenu a.pp-act{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid #2b4f7e;color:#e2e8f0;text-decoration:none}';   /* only Theme role colours (popup, frame, text, box, sel): the Theme tab recolours them, light theme included */
+  document.head.appendChild(st);
+  const popOf = b => { const k = b && b.dataset && b.dataset.key, F = k && core.fieldDef(k); return F && F.editIn === 'pop-up' && !b.closest('.pcs') ? F : null; };
+  const isBox = t => t && t.closest && t.closest('#viewport-canvas-frame .proof-box[data-key]');
+  const box = () => document.getElementById('proof-longtext');
+  function mark() { document.querySelectorAll('#viewport-canvas-frame .proof-box[data-key]').forEach(b => { const on = !!popOf(b); if (on && !b.dataset.pop) { b.dataset.pop = '1'; b.setAttribute('inputmode', 'none'); } }); }
+  // the pop-up follows the visual viewport (above the iPhone keyboard), as the Notes box
+  function place() { const el = box(), vv = window.visualViewport; if (!el) return; const gap = vv ? Math.max(0, window.innerHeight - (vv.offsetTop + vv.height)) : 0, h = (vv ? vv.height : window.innerHeight);
+    el.style.bottom = Math.round(gap + 8) + 'px'; el.style.maxHeight = Math.round(h * 0.8) + 'px'; el.style.height = Math.round(Math.min(h * 0.8, Math.max(220, h * 0.55))) + 'px'; }
+  if (window.visualViewport) { window.visualViewport.addEventListener('resize', place); window.visualViewport.addEventListener('scroll', place); }
+  function close() { const el = box(); if (el) el.remove(); }
+  function openPop(id) { const F = core.fieldDef(id); if (!F) return; core.closeBoxes(); close(); const el = document.createElement('div'); el.id = 'proof-longtext'; el.setAttribute('role', 'dialog'); el.dataset.fid = id; el.dataset.sys = core.curSys() || '';
+    const full = core.val(id);
+    el.innerHTML = '<div class="lt-title">' + core.esc(F.short || F.name) + '</div><textarea data-lt="1" placeholder="' + core.esc(core.T('pop.ph')) + '" autocomplete="off" autocorrect="on" spellcheck="true">' + core.esc(full) + '</textarea>'
+      + '<div class="lt-btns"><button type="button" data-lta="cancel">' + core.esc(core.T('pop.cancel')) + '</button><button type="button" class="lt-done" data-lta="done">' + core.esc(core.T('pop.done')) + '</button></div>';
+    document.body.appendChild(el); place(); }
+  function done() { const el = box(); if (!el) return; const id = el.dataset.fid, v = el.querySelector('textarea').value.replace(/\s+$/, ''); close();
+    if (el.dataset.sys !== (core.curSys() || '')) return;   // another system came in meanwhile: nothing written into it
+    const b = Array.from(document.querySelectorAll('#viewport-canvas-frame .proof-box[data-key="' + id + '"]')).find(x => x.offsetParent) || document.querySelector('#viewport-canvas-frame .proof-box[data-key="' + id + '"]');
+    if (b) { b.value = v; b.dispatchEvent(new Event('input', { bubbles: true })); }   // the same path as typing (save, calcs, the report)
+    core.setVal(id, v);   // a one-line box drops line breaks: the call keeps them
+    if (b) b.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));   // leaving the box: the file check (Site notes / Access codes on Places)
+    try { core.applyVis(); core.paintReport(); } catch (e) {} }
+  // a tap on such a box: no keyboard, the pop-up (pointerdown keeps the focus off; focusin = a keyboard / other way in)
+  document.addEventListener('pointerdown', e => { const b = isBox(e.target); if (b && popOf(b)) { e.preventDefault(); } }, true);
+  document.addEventListener('click', e => { const t = e.target; if (!t || !t.closest) return; const b = isBox(t);
+    if (b && popOf(b)) { e.preventDefault(); e.stopPropagation(); openPop(b.dataset.key); return; }
+    const a = t.closest('#proof-longtext [data-lta]'); if (a) { e.stopPropagation(); if (a.dataset.lta === 'done') done(); else close(); } }, true);
+  document.addEventListener('focusin', e => { const b = isBox(e.target); if (b && popOf(b)) { try { b.blur(); } catch (x) {} if (!box()) openPop(b.dataset.key); } }, true);
+  core.on('view', () => close()); core.on('call', () => close()); core.on('system', () => close()); core.on('shown', () => mark());
+  const mo = new MutationObserver(() => { clearTimeout(mo.t); mo.t = setTimeout(mark, 50); }); try { mo.observe(document.getElementById('viewport-canvas-frame') || document.body, { childList: true, subtree: true }); } catch (e) {}
+  return { openPop, close, done };
+});
+
 // ---- module file: modules/40-template-sections.js
 // =====================================================================================================================================
 // MODULE template-sections (parity stage 4, proof 0.89.0, Prompts no. 278; main app app/src/bridge/37j-empty-section.js (+ 37h ttAutoOn),
@@ -10538,7 +10600,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.07.1';
+  const PROOF_VERSION = '1.08.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -10574,7 +10636,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // 0.12.2 (R7): which Field a picked house fills, and word capitals, come from the Fields column 'Find fill' (name, address, phone).
   // This list is part of the one allowed second home (old Layout tabs, and a Fields tab made before the column existed).
   const FIND_FILL_FALLBACK = { 'f:customer': 'name', 'f:address': 'address', 'f:phone': 'phone' };
-  const FIND_FILLS = { name: 1, address: 1, phone: 1, email: 1, calltype: 1 } /* email: round C1a; calltype: C1b (the Field that shows the call type) */, FIND_BOX_FILL = { 'find.name': 'name', 'find.address': 'address', 'find.phone': 'phone' };
+  const FIND_FILLS = { name: 1, address: 1, phone: 1, email: 1, calltype: 1, site: 1, building: 1, unit: 1, system: 1, 'service area': 1 } /* 1.08.0 (no. 340 #7): the place / system lines */ /* email: round C1a; calltype: C1b (the Field that shows the call type) */, FIND_BOX_FILL = { 'find.name': 'name', 'find.address': 'address', 'find.phone': 'phone' };
   const findFillOf = p => p.proofField ? (p.proofField.find || '') : (FIND_BOX_FILL[p.proofKey] || FIND_FILL_FALLBACK[p.proofKey] || '');
   const TYPES = { button: 1, text: 1, logo: 1, badge: 1, picture: 1 };   // picture: 0.50.0 (no. 195, PART B)
   const TOOL_ACTIONS = { 'reload-layout': 1, 'proof-save-tweaks': 1, 'proof-clear-tweaks': 1, 'proof-profile': 1, 'toggle-tray': 1, 'proof-adjust': 1, 'refresh-page': 1 };
@@ -12021,6 +12083,7 @@ PROOF_MODULES.define('autofill-test', core => {
   function applyEquip() { eachCell(engineState, p => { const F = p.proofField || (p.proofLabelOf && fieldById(p.proofLabelOf)); if (!F || !F.equip) return;
     if (p.proofLabelOf && p.slot !== 'box') { if (p._eqBase == null) p._eqBase = p.label; p.label = equipLabel(F, p._eqBase); }
     if (p.slot === 'box') { if (p._eqBase == null) p._eqBase = p.proofLabel || F.name; p.proofLabel = equipLabel(F, p._eqBase); } }); }
+  const lineName = F => { const n = fieldName(F.id); return F.equip ? equipLabel(F, n) : n; };   // 1.08.0 (no. 340 #4): 'Package unit Mfg date' on a package unit
   function fieldById(id) { let f = null; eachCell(engineState, p => { if (!f && p.proofField && p.proofField.id === id) f = p.proofField; }); return f; }
   const btnStyle = p => cellStyle(p) + ';display:flex;align-items:center;justify-content:center';
   window.EngineSlots['f-plus'] = { render(p) { const F = p.proofField; if (!F || !commentOf(F)) return '<div class="proof-cell proof-piece"></div>';   // the main app: + only on a comment Field
@@ -12057,17 +12120,26 @@ PROOF_MODULES.define('autofill-test', core => {
     Object.keys(pre).forEach(k => { const b = document.querySelector('#viewport-canvas-frame .proof-box[data-key="' + k + '"]'); if (!b) return; const host = b.parentElement; if (!host) return;
       let t = host.querySelector('.proof-pretag'); if (!t) { t = document.createElement('span'); t.className = 'proof-pretag'; t.dataset.key = k; host.appendChild(t); if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; }
       const w = preWord(pre[k]); if (t.textContent !== w) t.textContent = w; }); }   // 0.58.1 (B): the Labels tab
+  // 1.08.0 (no. 340 #5): the file choices get a heading (Labels diff.head) and, when this call's value is not the file's, 'This call: X -
+  // On file: Y' (Labels diff.now) first
+  function fileHead(G) { const fv = String(fileValOf(G.id) == null ? '' : fileValOf(G.id)).trim(), cv = String(call[G.id] == null ? '' : call[G.id]).trim();
+    return '<div class="pp-sub pp-fhead">' + esc(T('diff.head')) + '</div>' + (cv && fv && cv.toLowerCase() !== fv.toLowerCase() ? '<div class="pp-from pp-fnow">' + esc(T('diff.now', { v: cv, f: fv })) + '</div>' : ''); }
+  // 1.08.0 (no. 340 #2 / #3): 'Edit the whole text' (Fields Edit in = pop-up) and, with Settings 'Contact buttons' = menu, Call / Text / Email
+  function menuExtra(F) { let h = ''; try { if (F.editIn === 'pop-up' && M('entry-ui').openPop) h += '<button type="button" data-m="pop">' + esc(T('pop.edit')) + '</button>'; } catch (e) {}
+    if (contactPlace() === 'menu') { const L = actLinks(F, String(call[F.id] == null ? '' : call[F.id]).trim()).filter(x => x[1] !== 'map'); h += L.map(x => '<a class="pp-act" href="' + esc(x[0]) + '" data-act="' + x[1] + '">' + ACT_SVG[x[1]] + ' ' + esc(x[2]) + '</a>').join(''); }
+    return h; }
   function closeFMenu() { const o = document.getElementById('proof-fmenu'); if (o) o.remove(); }
   function openFMenu(F) { try { closeWheel(); } catch (e) {}   /* 0.85.3 (Task no. 272 #5): one bottom box at a time, no touch guard left behind */   // the main app's field menu: Pin / Unpin for future reports (here: for this template), Close
     closeFMenu(); closePick(); closeAsk(); closeCap(); closeFilter();
     const pinned = isPinned(F.id), el = document.createElement('div'); el.id = 'proof-fmenu'; el.setAttribute('role', 'dialog');
     const groups = [F, nameOfLine(F)].filter(Boolean).map(G => ({ G, o: preOptions(G), cur: (call.__pre || {})[G.id] })).filter(g => g.o.length);   // 0.31.0 (CT-28): the line's choices, before or while typing
     const fr = fromOf(F.id), frHtml = fr ? '<div class="pp-sub">Brought in</div><div class="pp-from">' + esc(fromCardText(fr)) + '</div>' + (fr.vid && fr.place ? '<button type="button" data-m="openvisit">Open that visit<small>That visit in History (read only); Back returns here</small></button>' : '') : '';   // 0.49.0 (PART M)
-    el.innerHTML = '<div class="pp-title">' + esc(fieldName(F.id)) + '</div>' + (M('previous-visits').menuHtml ? M('previous-visits').menuHtml(F) : '') /* hook: previous-visits (was last-hints) */ + frHtml + groups.map(g => (groups.length > 1 || g.G !== F ? '<div class="pp-sub">' + esc(g.G.name) + '</div>' : '') + g.o.map(o => '<button type="button" data-m="pc:' + esc(g.G.id) + ':' + o[0] + '"' + (g.cur === o[0] ? ' class="on"' : '') + '>' + (g.cur === o[0] ? '\u2713 ' : '') + esc(o[1]) + '<small>' + esc(o[2]) + '</small></button>').join('')).join('') + (F.inReport === 'no' ? '' : '<button type="button" data-m="pin">' + esc(pinned ? T('menu.unpin') : T('menu.pin')) + '<small>' + esc(T('menu.tpl', { t: tplKey() || 'none' })) + '</small></button>') +   /* 0.67.0 (Task no. 225 R1): no pin for In report = no */
+    el.innerHTML = '<div class="pp-title">' + esc(lineName(F)) + '</div>' + (M('previous-visits').menuHtml ? M('previous-visits').menuHtml(F) : '') /* hook: previous-visits (was last-hints) */ + frHtml + menuExtra(F) + groups.map(g => (groups.length > 1 || g.G !== F ? '<div class="pp-sub">' + esc(g.G.name) + '</div>' : '') + fileHead(g.G) + g.o.map(o => '<button type="button" data-m="pc:' + esc(g.G.id) + ':' + o[0] + '"' + (g.cur === o[0] ? ' class="on"' : '') + '>' + (g.cur === o[0] ? '\u2713 ' : '') + esc(o[1]) + '<small>' + esc(o[2]) + '</small></button>').join('')).join('') + (F.inReport === 'no' ? '' : '<button type="button" data-m="pin">' + esc(pinned ? T('menu.unpin') : T('menu.pin')) + '<small>' + esc(T('menu.tpl', { t: tplKey() || 'none' })) + '</small></button>') +   /* 0.67.0 (Task no. 225 R1): no pin for In report = no */
       (call.__sys && call.__sys.order.length > 1 ? '<button type="button" data-m="incall">Include on all systems<small>This line in every system\'s report</small></button><button type="button" data-m="excall">Remove from all systems<small>This line out of every system\'s report</small></button>' : '') +   /* 0.34.0 (B1) */
       '<button type="button" data-m="close">Close</button>';
     el.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; e.stopPropagation(); if (b.dataset.m === 'pin') { togglePin(F.id); try { paintInc(); paintReport(); } catch (x) {} }
       else if (b.dataset.m === 'incall' || b.dataset.m === 'excall') { includeAll(F.id, b.dataset.m === 'incall'); }
+      else if (b.dataset.m === 'pop') { closeFMenu(); try { M('entry-ui').openPop(F.id); } catch (x) {} return; }
       else if (b.dataset.m === 'openvisit') { const f2 = fromOf(F.id); closeFMenu(); if (f2) openTagVisit(f2); return; }
       else if (/^pc:/.test(b.dataset.m)) { const m = /^pc:(.+):([A-Za-z]+)$/.exec(b.dataset.m); if (m) setPre(m[1], m[2]); } closeFMenu(); });
     document.body.appendChild(el);
@@ -14204,7 +14276,7 @@ PROOF_MODULES.define('autofill-test', core => {
     const hf = houseFields || Object.keys(FIND_FILL_FALLBACK).map(id => ({ id, find: FIND_FILL_FALLBACK[id] }));
     hf.forEach(f => { delete call[f.id]; }); delete call.__file; delete call.__sys;   // 0.32.0 (C7d): a new pick = a new systems list
     FCTL.forEach(F => { if (F.saveTab || (F.prefill && F.prefill !== 'no')) delete call[F.id]; }); delete call.__cap; delete call.__equip;   // 0.26.0 (R2): every pick starts from no file facts
-    if (x.place) prefillPlace(x.place); else hf.forEach(f => { if (f.find && x[f.find]) call[f.id] = x[f.find]; });   // C7a: a place = the Fields tab's Pre-fill
+    if (x.place) { prefillPlace(x.place); try { call.__placeId = x.place.id; delete call.__autoFill; fillPlaceLines(); } catch (e) {} } else hf.forEach(f => { if (f.find && x[f.find]) call[f.id] = x[f.find]; });   // C7a: a place = the Fields tab's Pre-fill
     call.__placeId = x.place ? x.place.id : (x.onPhone ? (/^P-/.test(x.placeId || '') ? x.placeId : 'PH-' + x.id) : (x.id || ''));   // 0.30.0 (R4): a phone customer the sheet already has keeps its Place Id   // C7b: the Visits row's Place Id (a phone-made customer: PH-<id>, given a Places row in C7c / C7e)
     if (!x.place) eachCell(engineState, p => { if (p.slot !== 'box' || FIND_KEYS[p.proofKey] || isDraft(p.proofKey)) return; const ff = findFillOf(p); if (ff && x[ff] != null) call[p.proofField ? p.proofField.id : p.proofKey] = x[ff]; });
     if (extra) Object.keys(extra).forEach(k => { call[k] = extra[k]; });
@@ -14471,7 +14543,7 @@ PROOF_MODULES.define('autofill-test', core => {
   }
   const STRUCTURE_COLS = ['Screen', 'Section', 'Column', 'Line name', 'Cells', 'Cell widths', 'Line height', 'Column width', 'Freeze', 'Fold', 'Widths like'];   // Widths like: 0.51.0 (PART H)   // Fold: C2a
   const ITEM_SKIP = { 'Id': 1, 'Line': 1, 'Cell': 1, 'Weight': 1, 'Field': 1, 'Recipe': 1, 'Join with': 1, 'Join sep': 1, 'Label size': 1 };   // placing / recipe columns (every other column is look); a cell's width lives on Structure 'Cell widths' (Danny, Q-015)
-  const FIELDS_COLS = ['Field Id', 'Name', 'Short label', 'Aliases', 'Kind', 'Unit', 'Hard min', 'Hard max', 'Report wording', 'Scope', 'Notes', 'Find fill', 'Calc', 'Equipment', 'Pre-fill', 'File check', 'Save to', 'Visits column', 'In report', 'Compare as', 'History view', 'Fit text', 'Card label', 'Compare tolerance', 'Everything group', 'Compare order', 'Decimals', 'Compare with'];   /* 0.97.0 (no. 324): Compare order / Decimals / Compare with */   // Everything group: 0.60.1 (H7)   // Compare tolerance: 0.55.0 (H8)   // Card label: 0.53.0 (PART J)   // Fit text: 0.51.0 (PART J)   // Compare as: 0.27.0 (C7c-1); History view 0.46.0 (0.50.0: it was missing here)
+  const FIELDS_COLS = ['Field Id', 'Name', 'Short label', 'Aliases', 'Kind', 'Unit', 'Hard min', 'Hard max', 'Report wording', 'Scope', 'Notes', 'Find fill', 'Calc', 'Equipment', 'Pre-fill', 'File check', 'Save to', 'Visits column', 'In report', 'Compare as', 'History view', 'Fit text', 'Card label', 'Compare tolerance', 'Everything group', 'Compare order', 'Decimals', 'Compare with', 'Edit in'];   /* 1.08.0 (no. 340 #2): Edit in = pop-up (the whole text in a pop-up) */   /* 0.97.0 (no. 324): Compare order / Decimals / Compare with */   // Everything group: 0.60.1 (H7)   // Compare tolerance: 0.55.0 (H8)   // Card label: 0.53.0 (PART J)   // Fit text: 0.51.0 (PART J)   // Compare as: 0.27.0 (C7c-1); History view 0.46.0 (0.50.0: it was missing here)
   const CMP_KINDS = ['phone', 'email', 'address', 'name', 'model', 'serial', 'mfg date', 'refrigerant', 'metering', 'rating', 'dual cap', 'filter size', 'tonnage', 'unit label', 'equipment type', 'text'];   // 0.27.0: the same-or-different rule kinds   // the last 5: C7a (0.24.0)   // Equipment: C4b   // Calc: C2a   // Find fill: 0.12.2 (R7)   // Blueprint P7
   const SIZES_COLS = ['Profile', 'Target', 'Font size', 'Line height', 'Pad X', 'Pad Y', 'Min size', 'Max size', 'Notes'];   // Blueprint P12
   const ITEM_B1_COLS = ['Field', 'Recipe', 'Join with', 'Join sep', 'Label size', 'Box lines'];   // Box lines: C3c   // Blueprint P18 (B1) + BD-6
@@ -14552,7 +14624,7 @@ PROOF_MODULES.define('autofill-test', core => {
             if (liq) ins[0] = g2(liq, 'Field Id'); }   // 0.44.0 (PART 6): an older sheet's 'f:dischargePressure' = the liquid pressure field (no fallback to discharge)
           calc = { rule, inputs: ins }; } }
       const ffCol = 'Find fill' in r, ff = ffCol ? g2(r, 'Find fill').toLowerCase() : (FIND_FILL_FALLBACK[id] || '');   // 0.12.2 (R7); no column = today's fill (migration)
-      if (ffCol && ff && !FIND_FILLS[ff] && !why.length) why.push('Find fill "' + g2(r, 'Find fill') + '" must be name, address, phone, email or calltype (or blank)');
+      if (ffCol && ff && !FIND_FILLS[ff] && !why.length) why.push('Find fill "' + g2(r, 'Find fill') + '" must be name, address, phone, email, calltype, site, building, unit, system or service area (or blank)');
       if (!why.length) {
         if (!id) why.push('no Field Id');
         else if (converted(r, 'Field Id')) why.push('Field Id "' + id + '" looks like a date or number. ' + PT_HINT('Field Id'));
@@ -14580,7 +14652,7 @@ PROOF_MODULES.define('autofill-test', core => {
       { const st = g2(r, 'Save to'), m = st ? SAVE_TO_RE.exec(st) : null;   // C7a
         Object.assign(map[id], { compareAs: g2(r, 'Compare as').toLowerCase(), prefill: g2(r, 'Pre-fill').toLowerCase(), fileCheck: g2(r, 'File check').toLowerCase(), inReport: g2(r, 'In report').toLowerCase(), visitsCol: g2(r, 'Visits column'), lastVisit: g2(r, 'Last visit').toLowerCase(), cmpOrder: (() => { const t = g2(r, 'Compare order'), n = Number(String(t).replace(',', '.')); if (t !== '' && !isFinite(n)) msgs.push({ _note: where + ' "' + id + '": Compare order "' + t + '" is not a number (put after the numbered ones).' }); return t !== '' && isFinite(n) ? n : null; })(),
           dec: (() => { const t = g2(r, 'Decimals'); if (t === '') return null; const n = Number(t); if (!(Number.isInteger(n) && n >= 0 && n <= 3)) { msgs.push({ _note: where + ' "' + id + '": Decimals "' + t + '" must be 0, 1, 2 or 3 (shown as saved).' }); return null; } return n; })(),
-          cmpWith: g2(r, 'Compare with'),   /* 0.97.0 (no. 324): the order in Compare, the decimals of a reading, its rated / target Field */
+          cmpWith: g2(r, 'Compare with'), editIn: (() => { const t = g2(r, 'Edit in').toLowerCase(); if (t && t !== 'pop-up' && t !== 'box') { msgs.push({ _note: where + ' "' + id + '": Edit in "' + g2(r, 'Edit in') + '" must be pop-up or blank (read as blank).' }); return ''; } return t === 'pop-up' ? 'pop-up' : ''; })(),   /* 0.97.0 (no. 324): the order in Compare, the decimals of a reading, its rated / target Field */
           compare: g2(r, 'Compare').toLowerCase(), /* 0.90.0 (no. 286): ribbon / off, yes / no (blank = the module's defaults) */ fit: /^(yes|y|true|1)$/i.test(g2(r, 'Fit text')), hview: 'History view' in r ? g2(r, 'History view').toLowerCase() : null, evg: (() => { const t = g2(r, 'Everything group'); if (!t) return ''; const k = evGroupKey(t); if (!k) msgs.push({ _note: where + ' "' + id + '": Everything group "' + t + '" is not a group (Job, Customer and place, Equipment, Readings and checks, Other); Other is used.' }); return k || 'other'; })(),   // 0.46.0 (no. 189, PART 4): specs / readings / blank; null = no column (an older sheet)
           saveTab: m ? m[1] : '', saveCols: m ? m[2].split(',').map(x => x.trim()).filter(Boolean) : [] }); }
       { const hv = map[id].hview; if (hv && hv !== 'specs' && hv !== 'readings') { msgs.push({ _note: where + ': History view "' + g2(r, 'History view') + '" must be specs, readings or blank (read as blank).' }); map[id].hview = ''; } }   // 0.48.0 (PART C)
@@ -14665,7 +14737,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (FD) FD.msgs.forEach(m => out.push(m));
     out._house = FD ? Object.keys(FD.map).map(k => FD.map[k]).filter(f => f.scope === 'house').map(f => ({ id: f.id, find: f.find || '' })) : null;   // 0.13.1 (R6)
     out._scope = FD ? Object.fromEntries(Object.keys(FD.map).map(k => [k, FD.map[k].scope || ''])) : null;   // 0.32.0 (C7d)
-    out._fctl = FD ? Object.keys(FD.map).map(k => FD.map[k]).filter(f => f.saveTab || f.inReport || f.visitsCol).map(f => ({ id: f.id, name: f.name, aliases: f.aliases || '', short: f.short || '', card: f.card || '', tol: f.tol == null ? null : f.tol, unit: f.unit, equip: f.equip || '', prefill: f.prefill, saveTab: f.saveTab, saveCols: f.saveCols, inReport: f.inReport, kind: f.kind, visitsCol: f.visitsCol || '', fileCheck: f.fileCheck || '', compareAs: f.compareAs || '', hview: f.hview == null ? null : f.hview, evg: f.evg || '', compare: f.compare || '', cmpOrder: f.cmpOrder == null ? null : f.cmpOrder, dec: f.dec == null ? null : f.dec, cmpWith: f.cmpWith || '', section: f.section || '', calc: f.calc || null })) : null;   /* 0.97.0: + Compare fields */   // C7a; C7b: every Field with a Visits column
+    out._fctl = FD ? Object.keys(FD.map).map(k => FD.map[k]).filter(f => f.saveTab || f.inReport || f.visitsCol).map(f => ({ id: f.id, name: f.name, find: f.find || '', editIn: f.editIn || '', /* 1.08.0 (no. 340 #2 / #7) */ aliases: f.aliases || '', short: f.short || '', card: f.card || '', tol: f.tol == null ? null : f.tol, unit: f.unit, equip: f.equip || '', prefill: f.prefill, saveTab: f.saveTab, saveCols: f.saveCols, inReport: f.inReport, kind: f.kind, visitsCol: f.visitsCol || '', fileCheck: f.fileCheck || '', compareAs: f.compareAs || '', hview: f.hview == null ? null : f.hview, evg: f.evg || '', compare: f.compare || '', cmpOrder: f.cmpOrder == null ? null : f.cmpOrder, dec: f.dec == null ? null : f.dec, cmpWith: f.cmpWith || '', section: f.section || '', calc: f.calc || null })) : null;   /* 0.97.0: + Compare fields */   // C7a; C7b: every Field with a Visits column
     const ids = {};
     items.forEach((r, i) => {
       const where = 'Items row ' + (i + 2), why = formulaErrors(r);
@@ -15000,6 +15072,16 @@ PROOF_MODULES.define('autofill-test', core => {
     return String(typed || '').split(/\s*\u00b7\s*/).map(x => x.trim()).filter(x => x && !inhParts.some(y => like(x, y)) && !ownParts.some(y => alnum(y) === alnum(x))).join(' \u00b7 ');
   }
   const phoneCols = c => Object.keys(c).filter(k => /^Phone \d+$/.test(k)).sort((a, b) => Number(a.slice(6)) - Number(b.slice(6)));   // 0.26.0 (R10): every 'Phone N' column on Places
+  // 1.08.0 (no. 340 #7): Fields 'Find fill' site / building (the Name of the Places row at that Level above the place), unit (its Unit
+  // label; blank = the current system's Service area), system (the system's name on the strip), service area. Filled when the line is
+  // blank or still holds what was filled before (a typed value stays); follows the SYS switch.
+  const LINE_FILLS = { site: 1, building: 1, unit: 1, system: 1, 'service area': 1 };
+  function placeLineVals() { const P = call.__file && call.__file.place ? placeById(call.__file.place) : null, up = []; let q = P, g = 0; while (q && g++ < 6) { up.push(q); q = q.parent ? placeById(q.parent) : null; }
+    const at = lv => { const x = up.find(y => y.level === lv); return x ? String(x.cols['Name'] || '') : ''; }, s = call.__sys, cur = s && s.cur, area = s && cur ? String((s.areas || {})[cur] || '') : '';
+    return { site: at('site'), building: at('building'), unit: (P ? String(placeCols(P)['Unit label'] || '') : '') || area, system: s && cur ? String(sysShow((s.labels || {})[cur] || '') || '') : '', 'service area': area }; }
+  function fillPlaceLines() { if (!FCTL || !(call.__file && call.__file.place) || !FCTL.some(F => LINE_FILLS[F.find])) return; try { ensureSys(); } catch (e) {} const v = placeLineVals(), auto = call.__autoFill || {};   /* nothing to fill = nothing touched */
+    FCTL.forEach(F => { if (!LINE_FILLS[F.find]) return; const cur = String(call[F.id] == null ? '' : call[F.id]); if (cur && cur !== auto[F.id]) return; const w = v[F.find] || ''; if (w) call[F.id] = w; else delete call[F.id]; auto[F.id] = w; });
+    call.__autoFill = auto; }
   function placesForFind() {   // what Find lists: houses, buildings, units and specials (a site leads to its buildings, which carry its name)
     return ONFILE.list.filter(P => P.active && (P.level !== 'site' || (condoView && condoBuildingsOf(P).length))).map(P => { const c = placeCols(P), site = P.level === 'building' && P.parent && placeById(P.parent);   // 0.36.0 (C7e): a site with buildings too (it opens the condo picker)
       const isUnit = P.level === 'unit' || P.level === 'special', bld = isUnit && P.parent && placeById(P.parent), usite = bld && bld.parent && placeById(bld.parent);   // 0.26.0 (R11)
@@ -15096,11 +15178,13 @@ PROOF_MODULES.define('autofill-test', core => {
     const d = rangeOf('subcooling'), c = document.querySelector('#viewport-canvas-frame .proof-acts .proof-scchip');
     if (c && (d === 'high' || d === 'low') && c.dataset.scdir !== d) { c.dataset.scdir = d; c.textContent = T('sc.chip.' + d); }
     if (!!c !== (d === 'high' || d === 'low')) { const a = document.activeElement; if (!isBox(a)) paintActs(); } }   // 0.85.0 (no. 269): the \u00b1 chip of a target box
+  const contactPlace = () => { const v = String(setOf('contact buttons') || '').trim().toLowerCase(); return v === 'under' || v === 'menu' ? v : 'inside'; };
+  const insideMin = () => { const n = Number(setOf('contact inside min width')); return isFinite(n) && n > 0 ? n : 160; };   // a box narrower than this keeps its icons under it (Phone 2 at 375 px: the number must show whole)
   function paintActs() {
     document.querySelectorAll('#viewport-canvas-frame .proof-box').forEach(bx => { const p = boxCell(bx), F = p && p.proofField, cell = bx.closest('.proof-cell'); if (!cell) return;
       const ok = F && !isDraft(p.proofKey) && !edOf(p), L = ok ? actLinks(F, String(call[F.id] == null ? '' : call[F.id]).trim()) : []; let el = cell.querySelector(':scope > .proof-acts'), h = '', under = false, n = 0;
       if (L.length) { h = L.map(x => '<a href="' + esc(x[0]) + '" data-act="' + x[1] + '" aria-label="' + esc(x[2]) + '"' + (x[3] ? ' target="_blank" rel="noopener"' : '') + '>' + ACT_SVG[x[1]] + '</a>').join('');
-        under = String(F.compareAs || '').toLowerCase() !== 'address'; n = L.length; }   // Q-268-1 (Danny: A): Maps inside the Address box; Phone / Email in a thin row UNDER the box
+        under = String(F.compareAs || '').toLowerCase() !== 'address' && (contactPlace() === 'under' || bx.getBoundingClientRect().width < insideMin()); n = L.length; if (String(F.compareAs || '').toLowerCase() !== 'address' && contactPlace() === 'menu') { h = ''; n = 0; } }   // 1.08.0 (no. 340 #3): Settings 'Contact buttons' = inside (default) / under / menu   // Q-268-1 (Danny: A): Maps inside the Address box; Phone / Email in a thin row UNDER the box
       else if (ok && TOL_RULE[F.id]) { h = '<button type="button" class="proof-tol" data-tolr="' + TOL_RULE[F.id] + '" aria-label="Tolerance for this call">\u00b1' + fmtN(tolOf(TOL_RULE[F.id])) + '</button>'; n = 1; }
       else if (ok && F.id === 'f:scFinding') { const d = rangeOf('subcooling'); if (d === 'high' || d === 'low') { h = '<button type="button" class="proof-scchip" data-scdir="' + d + '">' + esc(T('sc.chip.' + d)) + '</button>'; under = true; } }
       if (!h) { if (el) el.remove(); if (bx.dataset.acts) delete bx.dataset.acts; return; }
@@ -16216,7 +16300,7 @@ PROOF_MODULES.define('autofill-test', core => {
     const d = (call.__diffs || {})[id]; if (!d) { if (next) next(); return; }
     let el = document.getElementById('proof-diff'); if (!el) { el = document.createElement('div'); el.id = 'proof-diff'; document.body.appendChild(el); }
     const contact = d.tab === 'Places' && /^(Phone|Email) \d+ name$/.test(String((d.cols || [])[0] || '')), house = d.tab === 'Places', btn = (c, t, cls) => '<button type="button" data-choice="' + c + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(t) + '</button>';   /* 0.58.1: the words may come from the Labels tab */
-    el.innerHTML = '<div class="pd-title">' + esc(d.name) + ': different from file</div><div class="pd-cols"><div><div class="pd-h">ON FILE</div><div class="pd-v pd-file">' + esc(d.file) + '</div></div><div><div class="pd-h">YOU ENTERED</div><div class="pd-v pd-entered">' + esc(d.entered) + '</div></div></div>' +
+    el.innerHTML = '<div class="pd-title">' + esc((() => { try { const F = (FCTL || []).find(x => x.id === id); return F && F.equip ? equipLabel(F, d.name) : d.name; } catch (e) { return d.name; } })()) + ': different from file</div><div class="pd-cols"><div><div class="pd-h">ON FILE</div><div class="pd-v pd-file">' + esc(d.file) + '</div></div><div><div class="pd-h">YOU ENTERED</div><div class="pd-v pd-entered">' + esc(d.entered) + '</div></div></div>' +
       (d.hint ? '<div class="pd-hint">' + esc(d.hint) + '</div>' : '') + (d.conflict ? '<div class="pd-hint pd-conflict">' + esc(d.conflict) + '</div>' : '') + '<div class="pd-photo-view"></div>' +
       '<div class="pd-btns">' + (d.plan ? btn('keep', T('diff.keepmine')) + btn('take', T('diff.takesheet')) + btn('later', T('diff.later')) + (mode === 'close' ? btn('back', T('diff.back'), 'pd-back') : '') + '</div>' : '') + (d.plan ? '' : btn('typo', T('diff.typo')) + (contact ? '' : btn(house ? 'newCust' : 'newEquip', house ? T('diff.newcust') : T('diff.newequip'))) + (mode === 'close' ? btn('leave', T('diff.leave')) + btn('follow', T('diff.follow')) : (d.followup ? btn('leave', T('diff.leave')) : '') + btn('later', T('diff.later'))) +   /* 0.58.1 (B, Task R2): the Labels tab */   /* 0.29.0: a reopened follow-up can be settled with Leave as is */
       '<label class="pd-photo">' + esc(T('diff.photo')) + '<input type="file" accept="image/*" hidden></label>' + (mode === 'close' ? btn('back', T('diff.back'), 'pd-back') : '') + '</div>');   // 0.33.1 (R3): a plan line has its own 3 choices
@@ -16485,7 +16569,8 @@ PROOF_MODULES.define('autofill-test', core => {
     const s = call.__file || call.__placeId || call.__sys ? ensureSys() : null, ids = s ? s.order : ['A'], cur = s ? s.cur : 'A';   // 0.33.1 (R7): a phone customer too
     const btns = ids.map(id => '<button type="button" data-sys="' + esc(id) + '" class="' + (id === cur ? 'on' : '') + (s && sysHasEntries(id) ? ' has' : '') + '">' + esc(sysShow(s ? s.labels[id] : 'System 1')) +
       (s && s.areas[id] ? '<small>' + esc(s.areas[id]) + '</small>' : '') + '</button>').join('');
-    const add = s && ((call.__file && call.__file.place) || call.__placeId) ? '<button type="button" class="add">+ Add system</button>' : '';
+    const sn = k => { const t = setOf(k), n = Number(t); return t != null && String(t).trim() !== '' && isFinite(n) && n >= 6 && n <= 60 ? n : null; }, af = sn('add system font'), ah = sn('add system height');   /* 1.08.0 (no. 340 #1): smaller, from the sheet */
+    const add = s && ((call.__file && call.__file.place) || call.__placeId) ? '<button type="button" class="add" style="font-size:' + (af || 11) + 'px;min-height:' + (ah || 26) + 'px;padding:0 9px">' + esc(T('sys.add')) + '</button>' : '';
     const hb = '';   // 0.44.0 (no. 189, Q2): History left the systems strip (the top-row History button, 0.45.0)   // 0.33.0: the flow (0.33.1, R7: a phone customer too)
     const same = s && ids.length > 1 ? '<button type="button" class="same">Include on all systems</button>' : '';   // 0.34.0 (B1): the Report page only (0.35.0: add only)
     els.forEach(e => { const rep = !!e.closest('[data-pid="systems.report"]'), html = '<div class="proof-sys-list">' + btns + '</div><div class="proof-sys-end">' + (rep ? same : add + hb) + '</div>';   /* 0.35.0: the '+N hidden' chip no longer comes here (it took the system buttons' room) */   // 0.34.0 (B5): the end buttons stay whole at the right
@@ -16579,7 +16664,7 @@ PROOF_MODULES.define('autofill-test', core => {
     const s = ensureSys(); if (!s || id === s.cur || s.order.indexOf(id) < 0) return;
     if (!sysReady()) { say(T('sys.loading'), 'warn', 4000); return; }   // 0.92.1 (no. 306 C2, K310): a tap while the sheet is still being read (weak signal) swapped with no scopes: SYS 1's equipment ended on SYS 2's row
     try { blurNow(); if (!quiet) closeCard(); closeFMenu(); } catch (e) {} try { if (document.getElementById('proof-cap')) closeCap(); } catch (e) {} mEmit('system', id);   /* 1.06.1 (Task K340 a5): the capacitor tester never writes into the other system (it is already saved: it just closes) */ /* hook: modules (0.89.2, Task no. 284 #1): before the swap */ if (!quiet) closeAllBoxes(); try { saveCall('switch'); } catch (e) {}
-    swapTo(id); if (!s.store[id]) { try { applyDefaults(); } catch (e) {} } runCalcs(); lsSet(K.call, call); try { saveView(); } catch (e) {}   // 0.34.0 (B1): the report choices moved too   // (R4 (3) of the 0.33.0 review: not reproduced, a comment the tech cleared stays cleared; unchanged)
+    swapTo(id); if (!s.store[id]) { try { applyDefaults(); } catch (e) {} } try { fillPlaceLines(); } catch (e) {} runCalcs();   /* 1.08.0 (no. 340 #7) */ lsSet(K.call, call); try { saveView(); } catch (e) {}   // 0.34.0 (B1): the report choices moved too   // (R4 (3) of the 0.33.0 review: not reproduced, a comment the tech cleared stays cleared; unchanged)
     if (quiet) { try { renderCanvas(); paintStrip(); paintDiffs(); } catch (e) {} } else goView(currentView === 'report' ? 'report' : 'entry');
     say(sysShow(s.labels[id]) + (s.areas[id] ? ' · ' + s.areas[id] : ''), 'done', 1500);
   }
