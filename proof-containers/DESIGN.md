@@ -1423,3 +1423,6 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 
 ## 1.11.0 (Prompts no. 346)
 - core/11 placeLineVals: a Level house place = site / building / unit from its Address (Settings 'House as its own site', 'House building name'); fillPlaceLines returns whether it changed; core.fillLines() (door) fills + redraws, called by entry-ui on 'shown'.
+
+## 1.12.0 (Prompts no. 348)
+- core/02 setNum(key, default, lo, hi) + numChk; the limits read it where they are used (core/03 LIST_MAX_, 07 scan, 08 HOLD_MS_ / compare, 15 PH_* / the auto-save loop; modules 06, 30, 50). core/14 modSizes(): the module <style> elements (those added by startModules) are rewritten from their original text with Module font scale and Min touch target px; run after the modules start and after each sheet read.

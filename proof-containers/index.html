@@ -4285,7 +4285,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.11.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.12.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4295,7 +4295,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.11.1', stamp: '2026-12-06 00:08:04', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.12.0', stamp: '2026-12-06 00:20:58', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -8984,7 +8984,7 @@ PROOF_MODULES.define('install', core => {
 //           read only puts the system / scroll back if the tech has not moved yet).
 // =====================================================================================================================================
 PROOF_MODULES.define('same-spot', core => {
-  const KEY = 'proofc-spot', MAX = 12 * 3600000;
+  const KEY = 'proofc-spot', MAX_ = () => { const n = Number(core.setOf('resume spot hours')); return (isFinite(n) && n >= 0 && n <= 168 ? n : 12) * 3600000; };   // 1.12.0 (no. 348): Settings 'Resume spot hours'
   core.addSettings({ 'start on the same view': 'yes' }, { 'start on the same view': ['yes', 'no'] });
   const tok = () => { try { return core.visitToken() || ''; } catch (e) { return ''; } };
   let restoring = true, moved = false, last = null, tmr = 0;
@@ -8994,7 +8994,7 @@ PROOF_MODULES.define('same-spot', core => {
   const later = () => { clearTimeout(tmr); tmr = setTimeout(save, 400); };
   const was = read();
   function putBack(first) { restoring = true;
-    if (core.setOf('start on the same view') === 'no' || !was || Date.now() - (was.at || 0) > MAX || String(was.tok || '') !== tok()) { restoring = false; return; }
+    if (core.setOf('start on the same view') === 'no' || !was || Date.now() - (was.at || 0) > MAX_() || String(was.tok || '') !== tok()) { restoring = false; return; }
     if (first && was.view && was.view !== core.page() && core.hasView(was.view)) { try { core.goView(was.view); } catch (e) {} }
     if (was.sys && core.sysOrder().indexOf(was.sys) >= 0 && core.curSys() !== was.sys) { try { core.switchSystem(was.sys); } catch (e) {} }
     const y = Number(was.y) || 0; [250, 700, 1400].forEach(ms => setTimeout(() => { const el = sc(); if (el && !moved && y && Math.abs(el.scrollTop - y) > 4) el.scrollTop = y; }, ms));
@@ -9950,7 +9950,7 @@ PROOF_MODULES.define('cap-split', core => {
 //  Never:   closes, reopens or revises a call on the sheet (that needs door ops: no. 277 hard stop); never mixes two calls' values.
 // =====================================================================================================================================
 PROOF_MODULES.define('paused-calls', core => {
-  const KEY = 'proof-containers.paused.v1', MAX_PAUSED = 5;
+  const KEY = 'proof-containers.paused.v1', MAXP = () => { const n = Number(core.setOf('max paused calls')); return isFinite(n) && n >= 1 && n <= 50 ? n : 5; };   // 1.12.0 (no. 348): Settings 'Max paused calls'
   core.addLabels({ 'pc.ask': ['Pause this call or finish it? It is saved either way.', 'New, when the open call has entries'], 'pc.pause': ['Pause it (kept on this phone to resume later)', 'New question: park the call'], 'pc.finish': ['Finish it (the screen is cleared)', 'New question: today\'s New'],
     'pc.paused': ['Paused: {t}', 'Message after a pause'], 'pc.resumed': ['Resumed: {t}', 'Message after a resume'], 'pc.full': ['{n} calls are paused already: resume or delete one first.', 'A 6th pause'],
     'pc.title': ['Paused calls', 'The list title'], 'pc.chip': ['{n} paused', 'The small button when calls are paused'], 'pc.resume': ['Resume', 'List button'], 'pc.del': ['Delete', 'List button'], 'pc.delyes': ['Yes, delete (from this phone)', 'Delete question: the delete button'], 'pc.keep': ['Keep it', 'Delete question: keeps the call'],
@@ -9979,7 +9979,7 @@ PROOF_MODULES.define('paused-calls', core => {
   function entry() { const s = core.snapshot(); return { id: 'pz' + Date.now().toString(36), at: Date.now(), title: titleNow(), type: core.callType(), systems: core.sysCount(), tok: core.visitToken() || ((s.call.__visit || {}).token || ''), snap: s }; }
   function pause(o) { o = o || {}; fresh(); if (!core.hasEntries()) { if (!o.quiet) core.say(core.T('pc.empty'), 'warn', 4000); return null; }
     if (core.liveCall().__test) { core.say(core.T('pc.notest'), 'warn', 6000); return null; }   // 0.92.0 (no. 298): a test call is never paused
-    if (L.length >= MAX_PAUSED) { core.say(core.T('pc.full', { n: L.length }), 'warn', 7000); return null; }
+    if (L.length >= MAXP()) { core.say(core.T('pc.full', { n: L.length }), 'warn', 7000); return null; }
     try { core.saveCall('pause'); } catch (e) {}   // the normal live save first (queued when there is no signal)
     const e = entry(); if (!e.tok) { try { e.tok = ((core.snapshot().call.__visit) || {}).token || ''; } catch (x) {} }
     L.unshift(e); keep(); if (!o.keepOpen) core.clearCall(); if (!o.quiet) core.say(core.T('pc.paused', { t: e.title }), 'done', 4000); return e; }
@@ -9989,7 +9989,7 @@ PROOF_MODULES.define('paused-calls', core => {
     const real = !e.snap.call.__test, testCall = core.liveCall().__test && core.hasEntries();
     if (!o.asked && real && core.testMode()) { closeList(); core.ask(core.T('pc.resq'), [[core.T(testCall ? 'pc.offclearresume' : 'pc.offresume', { t: e.title }), () => { core.setTest(false, { noAsk: true }); if (testCall) core.clearCall(); resume(id, { asked: true }); }], [core.T('pc.cancel'), () => {}]]); return false; }
     if (!o.asked && testCall) { closeList(); core.ask(core.T('pc.clearq', { t: e.title }), [[core.T('pc.clearresume', { t: e.title }), () => { core.clearCall(); resume(id, { asked: true }); }], [core.T('pc.cancel'), () => {}]]); return false; }
-    if (core.hasEntries()) { if (L.length - 1 >= MAX_PAUSED) { core.say(core.T('pc.full', { n: L.length }), 'warn', 7000); return false; } try { core.saveCall('pause'); } catch (x) {} const cur = entry(); L.splice(i, 1); L.unshift(cur); }
+    if (core.hasEntries()) { if (L.length - 1 >= MAXP()) { core.say(core.T('pc.full', { n: L.length }), 'warn', 7000); return false; } try { core.saveCall('pause'); } catch (x) {} const cur = entry(); L.splice(i, 1); L.unshift(cur); }
     else L.splice(i, 1);
     keep(); closeList(); core.loadCall(e.snap.call, e.snap.view); core.say(core.T('pc.resumed', { t: e.title }), 'done', 4000); return true; }
   function remove(id) { fresh(); L = L.filter(x => x.id !== id); keep(); if (L.length) paintList(); else closeList(); }   /* 0.90.2 (no. 291 #1): the last one gone = the list closes (no empty list) */
@@ -10031,7 +10031,7 @@ PROOF_MODULES.define('paused-calls', core => {
       try { if (core.settleSnap(c, x.vid, x.r)) ch = true; } catch (err) {} });   // 0.92.1: on the row's own system
     if (ch) keep(); });
   setTimeout(chip, 0);
-  return { canPause: () => { fresh(); return L.length < MAX_PAUSED; }, pause, resume, remove, list: () => L.map(e => ({ id: e.id, title: e.title, systems: e.systems, at: e.at, tok: e.tok })), hasTok, open };
+  return { canPause: () => { fresh(); return L.length < MAXP(); }, pause, resume, remove, list: () => L.map(e => ({ id: e.id, title: e.title, systems: e.systems, at: e.at, tok: e.tok })), hasTok, open };
 });
 
 // ---- module file: modules/32-entry-ui.js
@@ -10317,6 +10317,7 @@ PROOF_MODULES.define('pmi-notes', core => {
 //  Moved:   core/14-systems-followups.js 292-330 + core/15-photos-visits.js 155-178 (0.90.2), unchanged but for the names through core.
 // =====================================================================================================================================
 PROOF_MODULES.define('follow-ups', core => {
+  const maxF = () => { const n = Number(core.setOf('max follow-ups')); return isFinite(n) && n >= 1 && n <= 500 ? n : 50; };   // 1.12.0 (no. 348): Settings 'Max follow-ups'
   const { esc, T, say, lsGet, lsSet } = core;
   // ---------- Round C7c-3 (0.29.0, Prompts no. 164, stage 3): FOLLOW-UPS. A call closed with 'Follow up' answers stays on THIS phone in a
   // list (key followups.v1: Visit Id, place, the open questions, the whole call and its view). Tools > Follow-ups and a line on Find open the
@@ -10331,7 +10332,7 @@ PROOF_MODULES.define('follow-ups', core => {
     const call = core.liveCall(), callView = core.liveView();   // 0.91.0: through core
     if (!call.__visit) return; const vid = call.__visit.id, open = followOf(call).filter(d => d.choice === 'follow' || d.choice === 'later' || d.choice === 'open');
     let l = followList().filter(x => x.vid !== vid); const en = open.length ? followEntry(call, callView) : null; if (en) l.unshift(en);
-    lsSet(K_FOLLOW, l.slice(0, 50)); paintFollow();
+    lsSet(K_FOLLOW, l.slice(0, maxF())); paintFollow();
   }
   function followEntry(c, view) {   // 0.30.1: one Follow-ups entry for a call (the one on screen, or a kept copy, R9)
     if (!c || !c.__visit) return null; const open = followOf(c).filter(d => d.choice === 'follow' || d.choice === 'later' || d.choice === 'open'); if (!open.length) return null; const f = c.__file || {};
@@ -10394,7 +10395,7 @@ PROOF_MODULES.define('follow-ups', core => {
     el.style.display = '';
   }
   window.__proofFollow = { list: followList };   // for the tests only
-  function addEntry(vid, c, view) { const l = followList().filter(x => x.vid !== vid), en = followEntry(c, view); if (en) { l.unshift(en); lsSet(K_FOLLOW, l.slice(0, 50)); } try { paintFollow(); } catch (e) {} }   // core/13 (0.90.2), moved as is
+  function addEntry(vid, c, view) { const l = followList().filter(x => x.vid !== vid), en = followEntry(c, view); if (en) { l.unshift(en); lsSet(K_FOLLOW, l.slice(0, maxF())); } try { paintFollow(); } catch (e) {} }   // core/13 (0.90.2), moved as is
   return { list: followList, sync: syncFollow, addEntry, paint: paintFollow, note: followNote, open: openFollowList, close: closeFollowList };
 });
 
@@ -10655,7 +10656,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.11.1';
+  const PROOF_VERSION = '1.12.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -11317,14 +11318,15 @@ PROOF_MODULES.define('autofill-test', core => {
   // ---------- 0.22.3 (Prompts no. 151): the 'Settings' tab (columns Setting, Value), read like Sites / Call types ----------
   // Customer required: no / remind (start value: blank or missing) / yes
   let SETTINGS = {};
-  const SETTING_VALUES = { 'start from saved copy': ['yes', 'no'], /* 0.95.0 (no. 316 S2) */ 'maps app': ['google', 'apple'], /* 0.84.0 (no. 268) */ 'scan tag': ['off', 'on'], 'save scanned photos': ['yes', 'no'], 'sc tolerance': '*', 'sh tolerance': '*', 'sc report line': '*', 'sh report line': '*', /* 0.85.0 (no. 269) */ 'undo seconds': '*', 'ai model': ['gemini-2.5-flash', 'gemini-3.5-flash'], 'history default view': '*', 'source tag pattern': '*', 'gear text step': '*', 'gear width step': '*', 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
+  const SETTING_VALUES = { 'auto-save seconds': '*', 'photo max px': '*', 'photo quality': '*', 'max photos per visit': '*', 'scan max photos': '*', 'scan max px': '*', 'scan timeout seconds': '*', 'max paused calls': '*', 'resume spot hours': '*', 'long press ms': '*', 'max compare visits': '*', 'find max results': '*', 'max follow-ups': '*', 'module font scale': '*', 'min touch target px': '*', 'start from saved copy': ['yes', 'no'], /* 0.95.0 (no. 316 S2) */ 'maps app': ['google', 'apple'], /* 0.84.0 (no. 268) */ 'scan tag': ['off', 'on'], 'save scanned photos': ['yes', 'no'], 'sc tolerance': '*', 'sh tolerance': '*', 'sc report line': '*', 'sh report line': '*', /* 0.85.0 (no. 269) */ 'undo seconds': '*', 'ai model': ['gemini-2.5-flash', 'gemini-3.5-flash'], 'history default view': '*', 'source tag pattern': '*', 'gear text step': '*', 'gear width step': '*', 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
     'script url': '*', 'save chip': '*', 'tech name': '*', 'location at save': ['only when i used gps on the call', 'silent read at save if i did not use gps', 'off'], 'reveal chip': '*', 'template owner': '*', 'sign-in required for writes': ['yes', 'no'], 'message line': ['top', 'off'], 'message lines': ['1', '2', '3'], 'animations': ['follow phone', 'always', 'never'], 'animation speed': '*', 'logo': '*', 'accent color': '*', 'theme': ['phone', 'dark', 'light'], 'header height': '*', 'our company': '*', 'company words': '*',
     'defaults start ticked': ['yes', 'no'], 'report empty readings': ['pending', 'hide'],   /* 0.98.0 (no. 326 A) */
     'section gear': ['on', 'off'], 'placeholder lightness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'placeholder boldness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'system label': '*', 'compare equipment columns': '*', 'area temp compare tolerance': '*', 'report bullet': '*', 'report section style': ['upper', 'as typed'], 'report empty text': '*', 'capacitor in range word': '*', 'capacitor default method': ['live', 'under load', 'bench', 'bench test'], 'capacitor default tolerance': '*', 'capacitor tolerances': '*', 'capacitor report details': ['yes', 'no'], 'filter default size': '*', 'filter widths': '*', 'filter thicknesses': '*', 'outdoor types': '*', 'indoor 1 types': '*', 'indoor 2 types': '*',   /* 0.56.0 (no. 202 H3, H5, H9, H10) */ 'find card main': '*', 'find card lines': '*', 'history card lines': '*' };   // 0.51.0 (no. 195 stage 3, PARTS G, I, K)   // 0.47.0 (no. 192, CARRY 45 (2)): Reveal chip   // 0.38.0 (C7e): Location at save   // '*' = free text, kept as typed (C7b, 0.25.0)   // Debug boxes: 0.22.4; Report format: 0.24.0 (C7a)
-  const SETTING_START = { 'defaults start ticked': 'yes', 'report empty readings': 'pending', /* 0.98.0 (no. 326 A) */ 'start from saved copy': 'yes', 'scan tag': 'off', 'save scanned photos': 'yes', 'sc tolerance': '3', 'sh tolerance': '5', 'sc report line': '', 'sh report line': '', /* 0.85.0 (no. 269) */ 'maps app': 'google', /* 0.84.0 (no. 268): Google Maps (Apple = Apple Maps on an iPhone / Mac) */ 'photo labels': 'Data tag, Before, After, Problem, Other', /* 0.82.0 */ 'undo seconds': '30', 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '', 'message line': 'top', 'message lines': '2', 'animations': 'follow phone', 'animation speed': '1', 'logo': '', 'accent color': '', 'theme': 'phone', 'header height': '100', 'our company': "Platt's AC", 'company words': '' };
+  const SETTING_START = { 'auto-save seconds': '30', 'photo max px': '2048', 'photo quality': '0.85', 'max photos per visit': '30', 'scan max photos': '6', 'scan max px': '2048', 'scan timeout seconds': '60', 'max paused calls': '5', 'resume spot hours': '12', 'long press ms': '520', 'max compare visits': '3', 'find max results': '50', 'max follow-ups': '50', 'module font scale': '1', 'min touch target px': '44', /* 1.12.0 (no. 348): sizes / limits from the sheet */ 'defaults start ticked': 'yes', 'report empty readings': 'pending', /* 0.98.0 (no. 326 A) */ 'start from saved copy': 'yes', 'scan tag': 'off', 'save scanned photos': 'yes', 'sc tolerance': '3', 'sh tolerance': '5', 'sc report line': '', 'sh report line': '', /* 0.85.0 (no. 269) */ 'maps app': 'google', /* 0.84.0 (no. 268): Google Maps (Apple = Apple Maps on an iPhone / Mac) */ 'photo labels': 'Data tag, Before, After, Problem, Other', /* 0.82.0 */ 'undo seconds': '30', 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'reveal chip': 'on', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '', 'message line': 'top', 'message lines': '2', 'animations': 'follow phone', 'animation speed': '1', 'logo': '', 'accent color': '', 'theme': 'phone', 'header height': '100', 'our company': "Platt's AC", 'company words': '' };
   // 0.56.0 (no. 202 H9, H10, H5): checks for the free-text settings (a bad value = a footer note + the built-in value)
   const numList = t => String(t).split(',').map(x => x.trim()).filter(Boolean);
-  const SETTING_CHECK = {
+  const numChk = (lo, hi) => v => { const n = Number(String(v).replace(',', '.')); return isFinite(n) && n >= lo && n <= hi ? '' : 'must be a number from ' + lo + ' to ' + hi; };   // 1.12.0 (no. 348)
+  const SETTING_CHECK = { 'auto-save seconds': numChk(5, 600), 'photo max px': numChk(320, 8000), 'photo quality': numChk(0.3, 1), 'max photos per visit': numChk(1, 500), 'scan max photos': numChk(1, 20), 'scan max px': numChk(320, 8000), 'scan timeout seconds': numChk(10, 600), 'max paused calls': numChk(1, 50), 'resume spot hours': numChk(0, 168), 'long press ms': numChk(200, 3000), 'max compare visits': numChk(1, 10), 'find max results': numChk(1, 500), 'max follow-ups': numChk(1, 500), 'module font scale': numChk(0.5, 2), 'min touch target px': numChk(0, 80), 
     // 0.60.1 (no. 212 B, C, D): History default view, Source tag pattern, Gear steps
     'source tag pattern': v => { const bad = (String(v).match(/\{[^}]*\}/g) || []).filter(x => TAG_KEYS.indexOf(x.slice(1, -1).trim().toLowerCase()) < 0); return bad.length ? 'unknown placeholder ' + bad.join(', ') + ' (use ' + TAG_KEYS.map(k => '{' + k + '}').join(' ') + ')' : (/\{/.test(v) ? '' : 'has no {placeholder}'); },
     'gear text step': v => { const n = Number(String(v).replace(',', '.')); return isFinite(n) ? '' : 'must be a number (px, 0.5 to 4)'; },
@@ -11350,6 +11352,7 @@ PROOF_MODULES.define('autofill-test', core => {
   const histDefault = () => histViewKey(setOf('history default view')) || 'report';
   const gearStep = (k, lo, hi, whole) => { const n = Number(String(setOf(k) || '1').replace(',', '.')); let v = isFinite(n) ? n : 1; if (whole) v = Math.round(v); return Math.max(lo, Math.min(hi, v)); };
   const setOf = k => { const v = SETTINGS[k]; return v == null || String(v).trim() === '' ? SETTING_START[k] : String(v).trim(); };
+  const setNum = (k, d, lo, hi) => { const n = Number(String(setOf(k) == null ? '' : setOf(k)).replace(',', '.')); return String(setOf(k) == null ? '' : setOf(k)).trim() !== '' && isFinite(n) && n >= lo && n <= hi ? n : d; };   // 1.12.0 (no. 348): a number from Settings (bad = the built-in value; the footer note comes from SETTING_CHECK)
   function filterCheck(out, notes) {   // 0.58.1 (C, Task R3): 'Filter default size' against the SHEET's Filter widths / thicknesses (read first)
     const v = out['filter default size']; if (!v) return; const W0 = F_WHOLE, T0 = F_THICK; try { F_WHOLE = filterWidths(out['filter widths'] || SETTING_START['filter widths']) || F_WHOLE_B;
       const t = numList(out['filter thicknesses'] || SETTING_START['filter thicknesses']).filter(x => /^\d$/.test(x)); F_THICK = t.length ? t.map(Number).sort((a, b) => b - a).map(String) : F_THICK_B;
@@ -11624,7 +11627,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // (Name box: name, Address box: address, Phone box: phone digits); every typed word must appear in that part. A site is listed when
   // at least one typed box matches; each hit says what matched. Order: exact address or full phone first, then more matching boxes,
   // then Address > Phone > Name; ties keep the sheet order. St / Street, Ave / Avenue ... count as the same word.
-  const LIST_MAX = 50;
+  const LIST_MAX_ = () => setNum('find max results', 50, 1, 500);   // 1.12.0 (no. 348): Settings 'Find max results'
   const typed = () => ['find.name', 'find.address', 'find.phone'].map(k => String(find[k] || '').trim().toLowerCase());
   // 0.13.1 (R4): every typed word must START a word of that part (whole-word start); the street words below equal their short form
   // both ways (St = Street); north / south / east / west stay words. (R2) the Phone box uses digits only, from 3 digits on.
@@ -13544,7 +13547,7 @@ PROOF_MODULES.define('autofill-test', core => {
     return n; }
   // 0.61.1 (A, Task R3): every read has a read id; a repeat (automatic after a network error, or Try again) sends the SAME id, so the door
   // answers from its store and Gemini is asked once. The page waits 60 s (AbortController), then offers Try again.
-  const scanWaitMs = () => { try { const t = Number(localStorage.getItem('proofc-scan-wait')); if (t > 0) return t; } catch (e) {} return 60000; };   // the tests shorten it
+  const scanWaitMs = () => { try { const t = Number(localStorage.getItem('proofc-scan-wait')); if (t > 0) return t; } catch (e) {} return setNum('scan timeout seconds', 60, 10, 600) * 1000; };   // the tests shorten it
   function scanAi(mode, extra, kind, meta, again) {
     const S0 = (again && again.S0) || scanState(), url = scriptUrl();   /* 0.92.1: a repeat keeps its own review (system) */ if (!url || (typeof navigator !== 'undefined' && navigator.onLine === false)) { S0.status = T('scan.offline'); S0.paint && S0.paint(); return Promise.resolve(false); }
     if (needSign() && !signedIn()) { S0.status = T('auth.first'); S0.paint && S0.paint(); return Promise.resolve(false); }   // 0.68.0
@@ -13631,7 +13634,7 @@ PROOF_MODULES.define('autofill-test', core => {
     tick(); }
   // G (Task R8): the canvases are emptied after use (Safari keeps their memory otherwise)
   const scanShrink = file => new Promise((ok, no) => { const img = new Image(), u = URL.createObjectURL(file);
-    img.onload = () => { const sc = Math.min(1, 2048 / Math.max(img.width, img.height)) /* 0.93.0 (no. 310 1a): 2048 px (was 1600): small print on a busy tag */, c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc)); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+    img.onload = () => { const sc = Math.min(1, setNum('scan max px', 2048, 320, 8000) / Math.max(img.width, img.height)) /* 0.93.0 (no. 310 1a): 2048 px (was 1600): small print on a busy tag */, c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc)); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
       const ts = Math.min(1, 240 / Math.max(c.width, c.height)), t = document.createElement('canvas'); t.width = Math.max(1, Math.round(c.width * ts)); t.height = Math.max(1, Math.round(c.height * ts)); t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
       const out = { data: c.toDataURL('image/jpeg', 0.85).split(',')[1], thumb: t.toDataURL('image/jpeg', 0.6) }; c.width = c.height = 0; t.width = t.height = 0; window.__scanCanvases = (window.__scanCanvases || 0) + 1; ok(out); };
     img.onerror = () => { URL.revokeObjectURL(u); no(new Error('could not be opened')); }; img.src = u; });
@@ -13640,7 +13643,7 @@ PROOF_MODULES.define('autofill-test', core => {
   function scanSave(files, kind) { if (String(setOf('save scanned photos')).toLowerCase() === 'no') return { keys: [], done: Promise.resolve([]) };
     const keys = files.map((f, i) => 'SC' + Date.now().toString(36) + '-' + i), lab = T('ph.scanlab.' + (kind || 'auto')) || T('ph.scanlab.other');
     return { keys, done: phAdd(files, { scan: 1, label: lab, noPlace: kind === 'daylist', keys, kind: kind || 'auto' }).catch(() => []) }; }   // 0.93.0: 'auto' = held on the phone until the reader says the kind (core/15 phKindDone)
-  function scanPhotos(files, kind) { files = files.slice(0, 6); if (!files.length || !scanStart()) return; const sv = scanSave(files, kind); const S0 = scanS, gen = S0.gen; S0.busy++; S0.errs = []; let i = 0, got = 0;
+  function scanPhotos(files, kind) { files = files.slice(0, setNum('scan max photos', 6, 1, 20));   /* 1.12.0: Settings */ if (!files.length || !scanStart()) return; const sv = scanSave(files, kind); const S0 = scanS, gen = S0.gen; S0.busy++; S0.errs = []; let i = 0, got = 0;
     const next = () => { if (S0.gen !== gen) return; if (i >= files.length) { S0.busy = Math.max(0, S0.busy - 1);
         if (S0.errs.length) S0.status = T('scan.photosdone', { n: got, m: files.length }); S0.paint && S0.paint(); return; }
       S0.status = T('scan.reading', { n: i + 1, m: files.length }); S0.paint && S0.paint(); const nm = files[i].name || ('#' + (i + 1));
@@ -13887,7 +13890,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (tk) { const id = tk.dataset.htick, pk = hist.pick || [], r = histRows().find(x => hg(x, 'Visit Id') === id), i = pk.indexOf(id);   // 0.43.0: tick for Compare
       if (i >= 0) pk.splice(i, 1); else { const f = pk.length && histRows().find(x => hg(x, 'Visit Id') === pk[0]);
         if (f && r && (hg(f, 'Place Id') !== hg(r, 'Place Id') || (hg(f, 'System Id') || 'A') !== (hg(r, 'System Id') || 'A'))) { say(T('cmp.onesys', { name: (sysName(f) || 'this one') + (hg(f, 'Address') && hg(f, 'Place Id') !== hg(r, 'Place Id') ? ' at ' + hg(f, 'Address') : '') }), 'warn', 5000); return; }
-        if (pk.length >= 3) { say(T('cmp.max'), 'warn', 4000); return; } pk.push(id); }
+        if (pk.length >= setNum('max compare visits', 3, 1, 10)) { say(T('cmp.max'), 'warn', 4000); return; } pk.push(id); }
       hist.pick = pk; }
     else if (t.dataset.hcmp) { if ((hist.pick || []).length < 2) return; hist.mode = 'cmp'; }
     else if (t.dataset.hclear) hist.pick = [];
@@ -14013,7 +14016,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // 0.49.0 (no. 195, PART D): PRESS AND HOLD any button = a small bubble with its name (the Label, else the action's plain name); a normal
   // tap still does the button's job; after a hold the tap that follows the release is swallowed (the hold was only a look). No iPhone
   // copy / select menu on buttons (CSS -webkit-touch-callout / user-select, plus contextmenu).
-  const HOLD_MS = 520, ACT_NAMES = { 'google-signin': 'Sign in', 'open-templates': 'Templates', 'set-view:entry': 'Entry', 'set-view:report': 'Report', 'set-view:find': 'Find', 'reload-layout': 'Reload the layout', 'toggle-tray': 'Tools', 'new-call': 'New call', 'open-history': 'History', 'toggle-live': 'Live / edit', 'toggle-theme': 'Light / dark', 'proof-badge': 'Version', 'toggle-inspector': 'Advanced' };
+  const HOLD_MS_ = () => setNum('long press ms', 520, 200, 3000), ACT_NAMES = { 'google-signin': 'Sign in', 'open-templates': 'Templates', 'set-view:entry': 'Entry', 'set-view:report': 'Report', 'set-view:find': 'Find', 'reload-layout': 'Reload the layout', 'toggle-tray': 'Tools', 'new-call': 'New call', 'open-history': 'History', 'toggle-live': 'Live / edit', 'toggle-theme': 'Light / dark', 'proof-badge': 'Version', 'toggle-inspector': 'Advanced' };
   const plainAct = a => ACT_NAMES[a] || String(a || '').replace(/^set-view:/, '').replace(/^set-template:/, 'Template ').replace(/[-_:]+/g, ' ').replace(/^./, c => c.toUpperCase());
   function holdName(el) { const part = el.closest('[data-pid]'); let p = null; if (part) eachCell(engineState, q => { if (!p && q.proofId === part.dataset.pid) p = q; });
     const lab = String((p && p.label) || '').trim() || String(el.getAttribute('aria-label') || '').trim() || String(el.innerText || '').replace(/\s+/g, ' ').trim();
@@ -14025,7 +14028,7 @@ PROOF_MODULES.define('autofill-test', core => {
     clearTimeout(bb.__t); bb.__t = setTimeout(() => { bb.hidden = true; }, 1800); }
   const holdTarget = t => t && t.closest && t.closest('#viewport-canvas-frame button, #viewport-canvas-frame .proof-savechip');
   document.addEventListener('pointerdown', e => { const el = holdTarget(e.target); clearTimeout(holdT); if (!el || el.disabled) return; holdAt = { x: e.clientX, y: e.clientY, el };
-    holdT = setTimeout(() => { holdT = null; if (!holdAt || holdAt.el !== el) return; holdShown = el; holdBubble(el, holdName(el)); }, HOLD_MS); }, true);
+    holdT = setTimeout(() => { holdT = null; if (!holdAt || holdAt.el !== el) return; holdShown = el; holdBubble(el, holdName(el)); }, HOLD_MS_()); }, true);
   document.addEventListener('pointermove', e => { if (holdAt && (Math.abs(e.clientX - holdAt.x) > 10 || Math.abs(e.clientY - holdAt.y) > 10)) { clearTimeout(holdT); holdT = null; holdAt = null; } }, true);
   document.addEventListener('pointerup', () => { clearTimeout(holdT); holdT = null; holdAt = null; if (holdShown) { holdSwallow = { el: holdShown, until: Date.now() + 600 }; holdShown = null; } }, true);   // however long the hold: the release does nothing
   document.addEventListener('pointercancel', () => { clearTimeout(holdT); holdT = null; holdAt = null; holdShown = null; holdSwallow = null; }, true);   // a cancelled hold never swallows the next tap
@@ -14329,8 +14332,8 @@ PROOF_MODULES.define('autofill-test', core => {
     if (!all) return '<div class="proof-count proof-hint">' + esc(T('find.type')) + '</div>';
     const q = typed(); if (!all.length && q[2] && !q[0] && !q[1] && digits(q[2]).length < 3) return '<div class="proof-count proof-hint">' + esc(T('find.digits')) + '</div>';   // 0.13.1 (R2)
     if (!all.length) return '<div class="proof-empty">' + esc(T(!ONFILE && loading > 0 ? 'find.loading' : hasNewCustomer() ? 'find.none.new' : 'find.none')) + '</div>';   // 0.95.0: no places yet and the first read running = 'Loading customers…'
-    const m = all.slice(0, LIST_MAX);
-    const count = esc((nearMe && !typed().some(Boolean) ? T('find.near') + ' ' : '') + (all.length > LIST_MAX ? T('find.more', { max: LIST_MAX, n: all.length }) : all.length === 1 ? T('find.one') : T('find.many', { n: all.length })));
+    const m = all.slice(0, LIST_MAX_());
+    const count = esc((nearMe && !typed().some(Boolean) ? T('find.near') + ' ' : '') + (all.length > LIST_MAX_() ? T('find.more', { max: LIST_MAX_(), n: all.length }) : all.length === 1 ? T('find.one') : T('find.many', { n: all.length })));
     return '<div class="proof-count">' + count + '</div><div class="proof-list">' + m.map(x => '<button type="button" class="proof-hit" data-i="' + x.i + '">' + (histView && x.h.place && x.h.place.id && !/^NU-/.test(x.h.place.id) ? '<span class="proof-hist-b" role="button" data-hp="' + x.i + '">' + esc(T('find.histpill')) + '</span>' : '') + (isTestP(x.h.place) ? '<span class="proof-testtag">' + esc(T('site.test')) + '</span>' : '') + '<em class="proof-why">' + esc(T('find.matched')) + ' ' + x.why.map(w => PART_WORD[w]).join(', ') + (x.likely ? ' ' + esc(T('find.likely')) : '') + '</em><b>' + esc(cardMain(x.h)) + '</b>' + (x.h.onPhone ? ' <i>' + esc(T('find.onphone')) + '</i>' : '') +
       cardLines(x.h) + (x.dist != null ? '<em class="proof-dist">' + esc(miles(x.dist)) + '</em>' : '') + '</button>').join('') + '</div>';
   }
@@ -15697,6 +15700,7 @@ PROOF_MODULES.define('autofill-test', core => {
     setTimeout(() => { try { roleRefresh(); } catch (e) {} }, 0);   // 0.72.0: the Role and the look, quietly (signed in only)
     ALIASES = Array.isArray(L.rows._aliases) ? L.rows._aliases : [];   // 0.74.0
     SHEET_ICONS = L.rows._icons || {}; LABELS = L.rows._labels || {}; PANELS = L.rows._panels || {}; try { panelsRefresh(); } catch (e) {} TPLTAB = L.rows._tpls || null; FTPL = null; try { movePins(); setTimeout(() => { try { pinsAsk(); } catch (e) {} }, 900); } catch (e) {} if (tabOn()) (CALL_TYPES || []).forEach(t => { const x = 'Call types row ' + t.row + ': template "' + t.template + '" is not a column on the Templates tab (every Field shown, no pins).'; if (t.template && !tplCol(t.template) && !localTpls().some(k => sameName(k, t.template)) && n.indexOf(x) < 0) n.push(x); }); THEME = lookTheme(L.rows._theme || {}, L.rows._colors || null); { const hv = SETTINGS['history default view']; if (hv && !histViewKey(hv)) n.push('Settings: History default view "' + hv + '" is not one of the History view chips (' + HIST_VIEWS.map(x => LBT(x[1])).join(', ') + '); Report is used.'); }   // 0.60.1 (B): checked here, with the Labels names
+    try { modSizes(); } catch (e) {}   /* 1.12.0 (no. 348): the module sizes follow the sheet */
     try { applyTheme(); thNotes.forEach(x => { if (n.indexOf(x) < 0) n.push(x); }); } catch (e) {} try { applyAnim(); } catch (e) {}   // 0.59.0; 0.71.0 applyAnim   // 0.57.0   // 0.50.0 (PART A): from the copy that won (none = the built-in icons)
     ONFILE = L.rows._places || null; FCTL = Array.isArray(L.rows._fctl) ? L.rows._fctl : []; SCOPE = L.rows._scope && typeof L.rows._scope === 'object' ? L.rows._scope : {};   // C7a; 0.32.0 SCOPE
     MISSING = Array.isArray(L.rows._missing) ? L.rows._missing : [];   // 0.26.1
@@ -16786,6 +16790,7 @@ PROOF_MODULES.define('autofill-test', core => {
       noTags: v => noTags(v), boxView: (id, v) => { const w = MC('pmi-notes', 'view', id, v); return w == null ? v : w; }, boxMerge: (id, v) => { const w = MC('pmi-notes', 'merge', id, v); return w == null ? v : w; },   /* 1.10.0 (no. 343 #4) */
       actLinks: (F, v) => actLinks(F, v), contactPlace: () => contactPlace(),   /* 1.10.0 (no. 343 #1): the contact menu (module entry-ui) */
       fillLines: () => { let ch = false; try { ch = !!fillPlaceLines(); } catch (e) {} if (ch) { lsSet(K.call, call); try { renderCanvas(); paintStrip(); } catch (e) {} } return ch; },   /* 1.11.0 (no. 346): an open call shown with blank place lines fills them */
+      modSizes: () => modSizes(),
       reportOrder: () => (callView.order || []).slice(),   /* 1.09.0 (no. 340 #6): the report's own order (the arrows), notes included */
       setValChecked: (id, v) => { if (v === '' || v == null) delete call[id]; else call[id] = v; lsSet(K.call, call); try { refreshDiff(id); paintDiffs(); } catch (e) {} },   /* 0.98.1: + the file check of that box (mfg-date) */ applyVis: () => applyVis(), bullet: () => BUL(),
       closeBoxes: () => closeAllBoxes(),
@@ -16796,7 +16801,16 @@ PROOF_MODULES.define('autofill-test', core => {
       closeFor: names => { const F = { wheel: closeWheel, signin: closeSignin, tpl: closeTpl, scan: closeScan, check: closeCheck }; try { names.forEach(n => F[n]()); } catch (e) {} },   // one try, as the old lines
       toggleTray: () => toggleTray(),
     });
-    window.PROOF_MODULES.start(core, only); }
+    const st0 = new Set(Array.from(document.querySelectorAll('style'))); window.PROOF_MODULES.start(core, only);
+    MOD_STYLES = Array.from(document.querySelectorAll('style')).filter(e => !st0.has(e) && !e.id); modSizes(); }
+  // 1.12.0 (no. 348, Task K348 B): Settings 'Module font scale' (1 = today) scales every module's font sizes; 'Min touch target px' (44)
+  // makes a module button smaller than that grow to it (0 = off). Run after the modules start and after each sheet read.
+  let MOD_STYLES = [];
+  function modSizes() { const sc = setNum('module font scale', 1, 0.5, 2), tg = setNum('min touch target px', 44, 0, 80), r = n => Math.round(n * sc * 10) / 10;
+    MOD_STYLES.forEach(e => { if (e.dataset.orig == null) e.dataset.orig = e.textContent; let t = e.dataset.orig;
+      if (sc !== 1) t = t.replace(/font-size:\s*(\d+(?:\.\d+)?)px/g, (m, n) => 'font-size:' + r(+n) + 'px').replace(/(font:[^;{}]*?)(\d+(?:\.\d+)?)px/g, (m, a, n) => a + r(+n) + 'px');
+      if (tg > 0) t = t.replace(/([^{}]*button[^{}]*)\{([^}]*)\}/g, (m, sel, d) => sel + '{' + d.replace(/min-height:\s*(\d+(?:\.\d+)?)px/g, (q, n) => 'min-height:' + Math.max(+n, tg) + 'px') + '}');
+      if (e.textContent !== t) e.textContent = t; }); }
   function switchSystem(id, quiet) {
     const s = ensureSys(); if (!s || id === s.cur || s.order.indexOf(id) < 0) return;
     if (!sysReady()) { say(T('sys.loading'), 'warn', 4000); return; }   // 0.92.1 (no. 306 C2, K310): a tap while the sheet is still being read (weak signal) swapped with no scopes: SYS 1's equipment ended on SYS 2's row
@@ -16946,7 +16960,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // signal / not signed in / no place yet = it waits on the phone; test mode = never sent. A label / note changed after sending = op
   // photoEdit. A tap on a thumbnail = full screen (label + note, < >, swipe, double-tap zoom, X). The phone keeps this call's photos until
   // a new call starts (30 at most on the phone; waiting ones are never dropped).
-  const PH_DB = 'proofc-photos', PH_ST = 'p', PH_CAP = 30, PH_EDGE = 2048, PH_Q = 0.85, PH_WAIT = 90000;   // 0.82.1 (T3): a photo may take 90 s on LTE
+  const PH_DB = 'proofc-photos', PH_ST = 'p', PH_WAIT = 90000, PH_CAP = () => setNum('max photos per visit', 30, 1, 500), PH_EDGE = () => setNum('photo max px', 2048, 320, 8000), PH_Q = () => setNum('photo quality', 0.85, 0.3, 1);   /* 1.12.0 (no. 348): Settings */   // 0.82.1 (T3): a photo may take 90 s on LTE
   let phStop = '';   // 0.82.1 (T3): 'door' = the door has no photo op (until a Reload); 'auth' = refused sign-in / role (until a sign-in)
   let PH = [], phDb = null, phBusy = false, phAllSys = false, phLoaded = false; const phUrl = {}, phRemote = {}, phBad = {}, phGone = {};   // 0.83.1 (no. 263): phBad = the phone copy did not show; phGone = the door could not give it either
   const phOpen = () => phDb ? Promise.resolve(phDb) : new Promise((ok, no) => { try { const r = indexedDB.open(PH_DB, 1); r.onupgradeneeded = () => r.result.createObjectStore(PH_ST, { keyPath: 'id' }); r.onsuccess = () => { phDb = r.result; ok(phDb); }; r.onerror = () => no(r.error); } catch (e) { no(e); } });
@@ -17006,11 +17020,11 @@ PROOF_MODULES.define('autofill-test', core => {
     if (/^blob:/.test(im.getAttribute('src') || '')) { phBad[x.id] = 1; if (phUrl[x.id]) { try { URL.revokeObjectURL(phUrl[x.id]); } catch (e2) {} delete phUrl[x.id]; } if (x.fileId && !phRemote[x.id]) phFetch(x, !im.dataset.full); else { phPaint(); phViewPaint(); } }
     else if (/^data:/.test(im.getAttribute('src') || '')) { delete phRemote[x.id]; if (phKind[x.id] === 't' && x.fileId) phFetch(x, false); else { phGone[x.id] = 1; phPaint(); phViewPaint(); } } }, true);   // a thumbnail Drive could not make yet: the file itself
   // 0.82.1 (T5): createImageBitmap first (less memory for a 48 MP iPhone photo), the Image way as the fallback
-  const phShrinkBm = async file => { if (typeof createImageBitmap !== 'function') throw new Error('no bitmap'); const bm = await createImageBitmap(file); try { const sc = Math.min(1, PH_EDGE / Math.max(bm.width, bm.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(bm.width * sc)); c.height = Math.max(1, Math.round(bm.height * sc)); c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
-      return await new Promise((ok, no) => c.toBlob(bl => { const w = c.width, h = c.height; c.width = c.height = 0; bl ? ok({ blob: bl, w, h }) : no(new Error('no blob')); }, 'image/jpeg', PH_Q)); } finally { try { bm.close(); } catch (e) {} } };
+  const phShrinkBm = async file => { if (typeof createImageBitmap !== 'function') throw new Error('no bitmap'); const bm = await createImageBitmap(file); try { const sc = Math.min(1, PH_EDGE() / Math.max(bm.width, bm.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(bm.width * sc)); c.height = Math.max(1, Math.round(bm.height * sc)); c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+      return await new Promise((ok, no) => c.toBlob(bl => { const w = c.width, h = c.height; c.width = c.height = 0; bl ? ok({ blob: bl, w, h }) : no(new Error('no blob')); }, 'image/jpeg', PH_Q())); } finally { try { bm.close(); } catch (e) {} } };
   const phShrinkImg = file => new Promise((ok, no) => { const img = new Image(), u = URL.createObjectURL(file);
-    img.onload = () => { const sc = Math.min(1, PH_EDGE / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc)); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
-      c.toBlob(bl => { const w = c.width, h = c.height; c.width = c.height = 0; bl ? ok({ blob: bl, w, h }) : no(new Error('no blob')); }, 'image/jpeg', PH_Q); };
+    img.onload = () => { const sc = Math.min(1, PH_EDGE() / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc)); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      c.toBlob(bl => { const w = c.width, h = c.height; c.width = c.height = 0; bl ? ok({ blob: bl, w, h }) : no(new Error('no blob')); }, 'image/jpeg', PH_Q()); };
     img.onerror = () => { URL.revokeObjectURL(u); no(new Error('could not be opened')); }; img.src = u; });
   const phB64 = bl => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => no(r.error); r.readAsDataURL(bl); });
   const phStamp = d => ymd(d) + ' ' + hms(d);
@@ -17018,7 +17032,7 @@ PROOF_MODULES.define('autofill-test', core => {
   async function phAdd(files, o) { o = o || {}; files = Array.from(files || []).filter(f => /^image\//.test(f.type || 'image/')); if (!files.length) return [];
     if (!o.scan && !call.__visit && !callPid()) { say(T('ph.nocall'), 'warn', 7000); return []; } const made = [];
     for (const [fi, f] of files.entries()) {
-      if (PH.length >= PH_CAP) { const old = PH.filter(x => x.state === 'sent' && x.tok !== phTok()).concat(PH.filter(x => x.state === 'sent'))[0]; if (old) { phDel(old.id); PH = PH.filter(x => x !== old); } else { say(T('ph.full'), 'warn', 9000); break; } }
+      if (PH.length >= PH_CAP()) { const old = PH.filter(x => x.state === 'sent' && x.tok !== phTok()).concat(PH.filter(x => x.state === 'sent'))[0]; if (old) { phDel(old.id); PH = PH.filter(x => x !== old); } else { say(T('ph.full'), 'warn', 9000); break; } }
       let sh = null; try { sh = await phShrinkBm(f); } catch (e) { try { sh = await phShrinkImg(f); } catch (e2) { say(T('ph.bad'), 'warn', 7000); continue; } }
       if (files.length > 1) await new Promise(r => setTimeout(r, 150));   // 0.82.1 (T5): a breath between album files (iPhone memory)
       const np = !!o.noPlace, V = np ? null : visitOf(), sys = (call.__sys && call.__sys.cur) || 'A', d = new Date(), P0 = np ? null : placeById(callPid());
@@ -17242,7 +17256,7 @@ PROOF_MODULES.define('autofill-test', core => {
   window.EngineSlots['save-chip'] = { render(p) { return '<div class="proof-cell proof-savechip" role="button" tabindex="0" style="font-size:' + Math.min(11, p.fontSize || 10) + 'px">' + esc(chipText()) + '</div>'; } };
   document.addEventListener('click', e => { const c = e.target && e.target.closest && e.target.closest('.proof-savechip'); if (!c || !isLiveInteraction) return; e.stopPropagation(); if (histQuiet()) { say('History is read only: nothing to save here.', 'info', 4000); return; } /* 0.49.0 (R1 (3)) */ saveCall('tap'); flushOutbox(); }, true);
   const timerTick = () => { try { saveCall('timer'); flushOutbox(); } catch (e) {} };   // (saveCall itself stays quiet in History, 0.47.0)   // 0.44.0 (R3): no save while History shows
-  setInterval(timerTick, 30000); window.__proofTimerTick = timerTick;   // (the tests call the 30 s tick directly)
+  (function tick() { setTimeout(() => { timerTick(); tick(); }, setNum('auto-save seconds', 30, 5, 600) * 1000); })(); window.__proofTimerTick = timerTick;   /* 1.12.0 (no. 348): Settings 'Auto-save seconds' */   // (the tests call the 30 s tick directly)
   window.addEventListener('online', () => flushOutbox());
   document.addEventListener('visibilitychange', () => { try { if (document.hidden) saveCall('hidden'); else flushOutbox(); } catch (e) {} });
   window.addEventListener('pagehide', () => { try { saveCall('hidden'); } catch (e) {} });
