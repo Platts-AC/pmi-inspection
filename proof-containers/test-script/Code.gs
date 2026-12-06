@@ -1,4 +1,4 @@
-// DOOR 38 - 2026-12-06 - daily read limits + bench folder from Settings; scan: printed words + unit per line, no box = set aside, tag wording list from the sheet, row-by-row tag transcript (2nd read), legible, bench links + Mapped column
+// DOOR 39 - 2026-12-06 - reader rule: on a Capacitor Under Load screen the capacitance comes only from that part (the Electrical top tile is never uF); a charge needs a number
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
 // door-35 (proof 0.95.1, Prompts no. 320 item 8; PASTE NEEDED): a cell the sheet's DATA VALIDATION refuses (e.g. Equipment Metering 'TXV/EXV'
@@ -149,7 +149,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-38', DOOR_NO_ = 38;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-39', DOOR_NO_ = 39;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
@@ -891,6 +891,9 @@ function aiPrompt_(mode, labels, hint, kind, auto, words) {
     'A blank on a meter screen (--, ---, ENTER, LINK TOOL, an empty tile) is not a value: leave that line out. ' +
     'INRUSH (AAC Inrush, Inrush Current) is the start-up surge, never a running amps reading: give it as Compressor Inrush Amps when that label is listed, else with its printed words and listed false. A 0.0 VAC shown beside an amps reading is not a Line Voltage: leave it out. ' +
     'A Fieldpiece ELECTRICAL screen\'s top tile is amps or volts by its own unit (AAC, VAC, AAC Inrush): never a capacitance (uF / MFD). The capacitance is only the value printed as MFD or uF in the Capacitor Under Load part. An amps reading whose screen does not name the motor keeps its printed words with listed false (never guess Compressor or Outdoor Fan). ' +
+    // door-39 (proof 1.19.0, Prompts no. 354 d / h; bench runs 3 + 4: IMG_8612 gave the top tile as 'Capacitance' and left out the rated / result rows)
+    'A screen with a CAPACITOR UNDER LOAD part: the capacitance, the rated MFD and the variation come ONLY from that part, and you must give ALL of its rows that show a number (Capacitor Rated, the MFD result as Capacitor MFD, Capacitor Variation, Capacitor Volts, Capacitor Amps), each with its printed words. The big ELECTRICAL tile at the top of that screen is the live amps or volts: it is NEVER Capacitance, Capacitor MFD or uF, whatever number it shows. ' +
+    'FACTORY CHARGE needs a weight: the refrigerant name alone (R-410A) is the Refrigerant line, never the Factory charge. ' +
     'A photo of a capacitor\'s own label (45/5 uF 440VAC +-6%): give the rated values; the printed tolerance (+-6%) is NOT a Capacitor Variation: leave it out. ' +
     'A DATA TAG IS READ ROW BY ROW: a value belongs to the words printed on ITS OWN row, never the row above or below. MCA, MIN CKT AMP, Max fuse, MFS/MCB and Max breaker are each ONE number of amps, never nnn/nnn (187/253 is a voltage range). Give EVERY printed row of a tag (breaker, design pressures, subcooling, blower amps too), each once. A second compressor or circuit on one tag: give its lines too, with "printed" saying which circuit. ' +
     'A tag that shows a COMPRESSOR (RLA or LRA) is never a furnace or an air handler: its "unit" is condenser, heat pump, package unit or mini-split. A heater kit\'s own serial number is not the unit\'s serial: listed false. ' +

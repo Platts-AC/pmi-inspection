@@ -1469,3 +1469,10 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 - modules/67: #proof-bench = .bn-top (flex none) + .bn-list (the only scroller; scrollTop kept over paint); a.bn-pic (f.url); bad(x) =
   plaus / aside / unsure -> span.bn-flag + .bn-nflag (Labels bench.flags); why() (Labels bench.needsignin / bench.owneronly).
   core/14: signedIn(), roleKnown(). modules/65: .sh-benchwhy.
+
+## 1.19.0 (Prompts no. 354) + door 39
+- core/07: scanTidy nonum; cap lines by printed words (rated / variation / voltage across / start winding), cap.__top (the top tile) ->
+  aside 'toptile' or a lone bench (r.lone; capSim -> plaus 'toptile'); legible only without read.rows; scanTagFix(…, V) transcript rows:
+  mine (on its line, plausWith both values) / placed by Tag words (second) / shown rating-like / fine; scanPlaus2 free checks (mcalow,
+  fusesize, lra); review .ps-row.fine + .ps-finebtn (scanS.showFine; CSS in make.py). modules/67: bModel() (Settings 'Bench AI model'),
+  fine rows folded. Code.gs door 39: two prompt sentences only.
