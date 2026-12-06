@@ -148,7 +148,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-35', DOOR_NO_ = 35;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-36', DOOR_NO_ = 36;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
@@ -302,7 +302,7 @@ function accessMap_() { var T = tabOf_(ss_(), 'Access'), out = {}; if (!T) retur
     var known = !ro || has_(ROLE_RANK_, ro);   // test-door-27 (Q3): blank = tech (old rows); a typo = viewer, never tech
     out[e] = { person: String(cp >= 0 ? r[cp] : '').trim() || String(r[ce]).trim(), role: !ro ? 'tech' : known ? ro : 'viewer', roleBad: known ? '' : String(cr >= 0 ? r[cr] : '').trim().slice(0, 40), look: look }; }); return out; }
 function ownerFallback_(email) { var o = settingOf_(ss_(), 'Template owner').split(',').map(normC_).filter(function (x) { return x; }); return o.indexOf(normC_(email)) >= 0; }   // test-door-20: one round only
-var NEED_ = { history: 'viewer', photoGet: 'viewer', tplSave: 'owner', addPlaces: 'tech', saveVisit: 'tech', newSite: 'tech', editSite: 'tech', ai: 'tech', whereAmI: 'tech', replace: 'tech', clear: 'tech' };
+var NEED_ = { benchList: 'owner', benchPhoto: 'owner', benchSave: 'owner', /* door-36 */ history: 'viewer', photoGet: 'viewer', tplSave: 'owner', addPlaces: 'tech', saveVisit: 'tech', newSite: 'tech', editSite: 'tech', ai: 'tech', whereAmI: 'tech', replace: 'tech', clear: 'tech' };
 function roleOk_(who, op) { var need = has_(NEED_, op) ? NEED_[op] : 'tech'; if (op === 'tplSave' && who.role !== 'viewer' && ownerFallback_(who.email)) return true;   // test-door-21 (R3): B37 here only
   return ROLE_RANK_[who.role] >= ROLE_RANK_[need]; }
 function verifyGoogleToken_(tok) {
@@ -340,7 +340,7 @@ function actionSession_(b) { var tok = String(b.idToken || '').trim();
 
 // test-door-23 (Task no. 239 R1): an ALLOWLIST: only the tabs the page reads (layout, look, Fields, the place tabs Find needs before a sign-in),
 // never Access, Changes, Visits, Visits (legacy), Lists or an 'undo ...' copy. Caps: 40 tabs, 5,000 rows a tab, 400,000 cells in one answer.
-var READ_ALLOW_ = { 'structure': 1, 'items': 1, 'items (round a)': 1, 'fields': 1, 'profile sizes': 1, 'settings': 1, 'sites': 1, 'call types': 1, 'places': 1, 'place rules': 1,
+var READ_ALLOW_ = { 'bench': 1, 'bench reads': 1, /* door-36 (proof 1.14.0, no. 350): the scan bench */ 'structure': 1, 'items': 1, 'items (round a)': 1, 'fields': 1, 'profile sizes': 1, 'settings': 1, 'sites': 1, 'call types': 1, 'places': 1, 'place rules': 1,
   'equipment': 1, 'templates': 1, 'theme': 1, 'colors': 1, 'labels': 1, 'icons': 1, 'comments': 1, 'panels': 1, 'aliases': 1, 'tweaks': 1 };
 var READ_MAX_ROWS_ = 5000, READ_MAX_CELLS_ = 400000;
 function readOk_(n) { var k = normC_(n), m = /^layout ([a-z]+)$/.exec(k); return has_(READ_ALLOW_, k) || !!(m && PROFILES.hasOwnProperty(m[1])); }   // test-door-26 (P6): only the 4 profile Layout tabs
@@ -840,6 +840,9 @@ function doPost(e) {
     if (b.op === 'photo') return out_(photo_(b));   // door-29
     if (b.op === 'photoEdit') return out_(photoEdit_(b));
     if (b.op === 'photoGet') return out_(photoGet_(b));
+    if (b.op === 'benchList') return out_(benchList_(b));   // door-36 (proof 1.14.0, Prompts no. 350): the scan bench, owner only, read only
+    if (b.op === 'benchPhoto') return out_(benchPhoto_(b));
+    if (b.op === 'benchSave') return benchSave_(b);
     if (body.length > MAX_VISIT_BODY) return out_({ ok: false, error: 'too big' });
     if (b.op === 'saveVisit') return visitsSave_(b, body);
     if (b.op === 'newSite') return newSite_(b);   // test-door-7 part 2 (proof 0.37.0): the site builder
@@ -867,6 +870,7 @@ function aiPrompt_(mode, labels, hint, kind, auto) {
     '"kind" is what the picture is: tag (an equipment data tag or nameplate), joblink (a Fieldpiece Job Link or other meter app screen), gauge (a gauge, meter or controller screen), wo (a service work order or customer screen), daylist (a list of several customer or work-order cards), other. ' +
     '"unit" is the type of the unit the plate is on: condenser, heat pump, package unit, mini-split, air handler, fan coil, furnace, coil (or "" when it is not an equipment plate). ' +
     'Each line: "label" copied from the list below; "value" as printed; "sure" is false when the value is on a part of the label that is cut off at the edge of the photo, covered, blurred or only partly shown, or when you are not certain of it; "unit" is the unit that line belongs to when the photo shows two units (else ""); "volts" is 208 or 230 when the value comes from a column or line for one voltage (else ""). ' +
+    'EVERY VALUE: give every value the screen, tag or page shows (a Fieldpiece screen with ten readings = ten lines); never stop after the first. ' +   // door-36 (no. 350: the same screen read once as 1 line, once as 11)
     'CUT-OFF LABELS: give what you can read with sure false; a value you cannot see at all is never given, never worked out and never taken from another row. ' +
     'VOLTAGE COLUMNS (208 V / 230 V, or 208/230 and 240): when one column is circled, ticked or marked, give ONLY that column\'s values, with its volts, and only when that whole row (the heater model, kW, MCA, MOCP) is readable; if the marked row is cut off, give none of that row. When NO column is marked, give BOTH columns\' values, each with its volts and sure false. ' +
     'Use ONLY these labels, written exactly as listed: ' + labels.join(' | ') + '. ' +
@@ -1241,6 +1245,26 @@ function photoGet_(b) { book_(); var id = String(b.fileId || '').replace(/[^A-Za
   if (!bl) { if (f.getSize() > PHOTO_MAX_) return { ok: false, error: 'That photo is too large to bring over.' }; bl = f.getBlob(); }
   return { ok: true, fileId: id, mime: bl.getContentType ? String(bl.getContentType() || f.getMimeType()) : String(f.getMimeType()), thumb: !!(b.thumb && bl !== null && bl.getBytes().length !== f.getSize()), data: Utilities.base64Encode(bl.getBytes()) };
 }
+
+// =====================================================================================================================================
+// door-36 (proof 1.14.0, Prompts no. 350 stage 2): THE SCAN BENCH. The owner's app reads every picture in ONE Drive folder (equipment-only
+// screenshots / data tags, never customer photos) through the same op 'ai' and scores the lines against the 'Bench' tab; the raw answers go
+// to the 'Bench reads' tab. benchList / benchPhoto only read that folder (its id comes from the page: Settings 'Bench folder'); benchSave
+// only appends to 'Bench reads' (made once). Nothing else on the sheet is touched.
+var BENCH_TAB_ = 'Bench reads', BENCH_COLS_ = ['Read at', 'Photo', 'Photo file', 'Model', 'Kind', 'Lines', 'Right', 'Expected', 'Score', 'Answer'], BENCH_MAX_ = 100;
+function benchFolder_(b) { var id = String(b.folder || '').trim(); if (!/^[A-Za-z0-9_-]{10,}$/.test(id)) return null; try { var f = DriveApp.getFolderById(id); return f.isTrashed() ? null : f; } catch (e) { return null; } }
+function benchList_(b) { var f = benchFolder_(b); if (!f) return { ok: false, error: 'The bench folder could not be opened (Settings Bench folder).' };
+  var it = f.getFiles(), out = []; while (it.hasNext() && out.length < BENCH_MAX_) { var x = it.next(); if (x.isTrashed()) continue; var m = String(x.getMimeType() || ''); if (!/^image\//.test(m)) continue; out.push({ id: x.getId(), name: String(x.getName() || ''), mime: m, size: x.getSize() }); }
+  out.sort(function (a, c) { return a.name < c.name ? -1 : a.name > c.name ? 1 : 0; }); return { ok: true, version: SCRIPT_VERSION, folder: f.getId(), files: out }; }
+function benchPhoto_(b) { var f = benchFolder_(b), x = null; if (!f) return { ok: false, error: 'The bench folder could not be opened.' };
+  try { x = DriveApp.getFileById(String(b.id || '')); } catch (e) { x = null; } if (!x || x.isTrashed() || !photoInRoot_(x, f.getId())) return { ok: false, error: 'That picture is not in the bench folder.' };
+  if (x.getSize() > PHOTO_MAX_) return { ok: false, error: 'That picture is too large.' }; var bl = x.getBlob(); return { ok: true, id: x.getId(), name: String(x.getName() || ''), mime: String(bl.getContentType() || x.getMimeType()), data: Utilities.base64Encode(bl.getBytes()) }; }
+function benchSave_(b) { var rows = Array.isArray(b.rows) ? b.rows.slice(0, BENCH_MAX_) : []; if (!rows.length) return out_({ ok: false, error: 'Nothing to save.' });
+  var lock = LockService.getScriptLock(); try { lock.waitLock(15000); } catch (e) { return out_({ ok: false, error: 'busy, try again' }); }
+  try { var ss = book_(), sh = ss.getSheetByName(BENCH_TAB_); if (!sh) { sh = ss.insertSheet(BENCH_TAB_); sh.getRange(1, 1, 1, BENCH_COLS_.length).setValues([BENCH_COLS_]); }
+    var vals = rows.map(function (r) { return BENCH_COLS_.map(function (c) { var v = r && r[c] != null ? r[c] : ''; v = String(v); return v.length > 45000 ? v.slice(0, 45000) : v; }); });
+    sh.getRange(sh.getLastRow() + 1, 1, vals.length, BENCH_COLS_.length).setValues(vals); return out_({ ok: true, version: SCRIPT_VERSION, saved: vals.length }); }
+  finally { lock.releaseLock(); } }
 
 // =====================================================================================================================================
 // door-31 (Prompts no. 266, Task no. 265 Round 1): PARITY MIGRATION. Run from the Apps Script editor (Run menu) of the door whose sheet

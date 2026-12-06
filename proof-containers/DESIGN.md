@@ -1429,3 +1429,10 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 
 ## 1.13.0 (Prompts no. 350 stage 1)
 - core/07: scanMinLines(kind) + the 'short' second read inside scanAi (again.short keeps the first answer; the longer one wins); scanPlaus(rows, lines, read) after the review rows are built (r.plaus = range / volts / same; unticked). FCTL carries hmin / hmax. tools/scan-bench/fixtures.json + test-proof-scanbench.js = the mapping bench.
+
+## 1.14.0 (Prompts no. 350 stage 2) + door 36
+- test-script/Code.gs: benchFolder_ / benchList_ / benchPhoto_ / benchSave_ (NEED_ owner; photoInRoot_ keeps benchPhoto inside the folder;
+  BENCH_TAB_ 'Bench reads', BENCH_COLS_). READ_ALLOW_ + 'bench', 'bench reads'. Prompt line 'EVERY VALUE'. test-harness fake folder getFiles.
+- core/14: doorPost(op, body, ms), scanLabels(kind), scanModel(), scanBenchRows(items, kind, unit) (the review mapping without a page
+  system: scanRows on a 'BENCH' system), mod(name). modules/67-scan-bench.js: load / run / judge (label contains, box contains or '-' =
+  skip, value numeric equal) / save; Settings 'Bench folder'; Labels bench.*. modules/65: the 'Scan bench' button (data-h bench).

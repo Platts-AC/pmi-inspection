@@ -4285,7 +4285,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.13.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.14.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4295,7 +4295,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.13.0', stamp: '2026-12-06 06:44:29', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.14.0', stamp: '2026-12-06 07:00:45', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10510,7 +10510,7 @@ PROOF_MODULES.define('scan-history', core => {
       let sx = null; el.addEventListener('touchstart', ev => { sx = ev.touches && ev.touches[0] ? ev.touches[0].clientX : null; }, { passive: true });
       el.addEventListener('touchend', ev => { if (sx == null || !view) return; const ex = ev.changedTouches && ev.changedTouches[0] ? ev.changedTouches[0].clientX : sx; if (Math.abs(ex - sx) > 60) step(ex < sx ? 1 : -1); sx = null; }, { passive: true });
       el.addEventListener('click', ev => { const b = ev.target.closest('button,[data-e],[data-h]'); if (!b) return; ev.stopPropagation();
-        if (b.dataset.h === 'close') { close(); return; } if (b.dataset.h === 'back') { view = null; msg = ''; paint(); return; }
+        if (b.dataset.h === 'close') { close(); return; } if (b.dataset.h === 'bench') { close(); try { core.mod('scan-bench').open(); } catch (x) {} return; } if (b.dataset.h === 'back') { view = null; msg = ''; paint(); return; }
         if (b.dataset.h === 'prev' || b.dataset.h === 'next') { step(b.dataset.h === 'next' ? 1 : -1); return; } if (b.dataset.h === 'zoom') { big = !big; paint(); return; }
         if (b.dataset.e) { view = b.dataset.e; msg = ''; paint(); return; }
         if (b.dataset.h === 'rescan' || b.dataset.hk) { const e = list().find(x => x.id === view); if (!e) return; const why = core.scanFrom(e.phKey, b.dataset.hk || '', e.sys); if (why) { msg = why; paint(); } else close(); } }); }
@@ -10518,7 +10518,8 @@ PROOF_MODULES.define('scan-history', core => {
   function step(d) { const L = list(), i = L.findIndex(z => z.id === view), j = i + d; if (i < 0 || j < 0 || j >= L.length) return; view = L[j].id; msg = ''; big = false; paint(); }
   function close() { const el = document.getElementById('proof-scanhist'); if (el) el.remove(); view = null; msg = ''; }
   function paint() { const el = document.getElementById('proof-scanhist'); if (!el) return; const L = list(), x = '<button type="button" data-h="close" aria-label="' + core.esc(core.T('ui.close')) + '">×</button>';
-    if (!view) { el.innerHTML = '<div class="sh-head"><b>' + esc(T('scan.hist.title')) + '</b>' + x + '</div>' + (L.length ? L.map(e => '<div class="sh-item" data-e="' + esc(e.id) + '" role="button" tabindex="0">' + (e.thumb ? '<img alt="" src="' + e.thumb + '">' : '<span class="sh-nopic">' + esc(e.mode === 'voice' ? '🎤' : '✎') + '</span>') +
+    if (!view) { const bn = (() => { try { return core.mod('scan-bench').can() ? '<button type="button" class="sh-bench" data-h="bench">' + esc(T('bench.open')) + '</button>' : ''; } catch (e) { return ''; } })();   /* 1.14.0 (no. 350): the scan bench (owner, Settings Bench folder) */
+      el.innerHTML = '<div class="sh-head"><b>' + esc(T('scan.hist.title')) + '</b>' + bn + x + '</div>' + (L.length ? L.map(e => '<div class="sh-item" data-e="' + esc(e.id) + '" role="button" tabindex="0">' + (e.thumb ? '<img alt="" src="' + e.thumb + '">' : '<span class="sh-nopic">' + esc(e.mode === 'voice' ? '🎤' : '✎') + '</span>') +
         '<div><b>' + esc((e.sysLab || '') + ' · ' + (e.time || '')) + '</b>' + (kindName(e.kind) ? ' · ' + esc(kindName(e.kind)) : '') + '<br><span>' + esc(e.unread ? T('scan.hist.unread') : facts(e)) + '</span><br><span>' + esc(['filled', 'skipped', 'read', 'discarded'].map(s => { const n = e.lines.filter(l => l.state === s).length; return n ? n + ' ' + T('scan.hist.' + s) : ''; }).filter(Boolean).join(', ')) + '</span></div></div>').join('') : '<p>' + esc(T('scan.hist.empty')) + '</p>'); return; }
     const e = L.find(z => z.id === view); if (!e) { view = null; paint(); return; } const ph = e.phKey ? core.scanPhoto(e.phKey) : null, at = L.indexOf(e);
     // 0.95.1 (03B 6a / 6b): < > (and a swipe) step through this call's reads; the photo is a third of the screen (tap = full size)
@@ -10571,6 +10572,70 @@ PROOF_MODULES.define('save-refused', core => {
   ['shown', 'view', 'system', 'call'].forEach(ev => core.on(ev, () => setTimeout(paint, 0)));
   document.addEventListener('input', e => { if (e.target && e.target.classList && e.target.classList.contains('proof-box')) setTimeout(paint, 0); }, true);
   return { reply, paint, list: get };
+});
+
+// ---- module file: modules/67-scan-bench.js
+// =====================================================================================================================================
+// MODULE scan-bench (proof 1.14.0, Prompts no. 350 stage 2; Danny 2026-12-05: 'get the screenshots correct first'): THE LIVE READ BENCH.
+//  Does:    from Scan history ('Scan bench', shown when Settings 'Bench folder' holds a Drive folder id): reads EVERY picture in that folder
+//           (equipment-only screenshots / data tags) through the SAME door read as a scan (op 'ai', Settings 'AI model', the same labels),
+//           maps each answer through the SAME review path (core.scanBenchRows) and scores it against the 'Bench' tab (Photo file | Label |
+//           Expected box | Expected value; 'Expected box' = skip / - = must not go to a box). Shows each picture's score and the total;
+//           Save = every raw answer + its score to the 'Bench reads' tab (door-36 benchSave; those answers become mapping fixtures).
+//  Reads:   core.doorPost (door-36 ops benchList / benchPhoto / benchSave, readTabs 'Bench', ai), core.scanLabels / scanModel /
+//           scanBenchRows, core.setOf / T / esc / addLabels / addSettings.
+//  Never:   touches the call, its boxes, Visits or Photos; reads only that folder (the door checks it); runs only when the owner taps Run.
+// =====================================================================================================================================
+PROOF_MODULES.define('scan-bench', core => {
+  const T = core.T, esc = core.esc;
+  core.addLabels({ 'bench.open': ['Scan bench', '1.14.0 Scan history: opens the scan bench (Settings Bench folder)'], 'bench.title': ['Scan bench', '1.14.0 the bench screen title'],
+    'bench.run': ['Run the bench', '1.14.0 reads every picture in the bench folder'], 'bench.save': ['Save to Bench reads', '1.14.0 writes every answer + score to the Bench reads tab'],
+    'bench.close': ['Close', '1.14.0 bench: close'], 'bench.list': ['{n} pictures in the bench folder, {e} expected lines on the Bench tab.', '1.14.0 bench: before Run'],
+    'bench.reading': ['Reading {i} of {n}: {f}', '1.14.0 bench: progress'], 'bench.total': ['SCORE {a} of {b} expected lines right ({p} %)', '1.14.0 bench: the total'],
+    'bench.saved': ['Saved {n} reads to Bench reads.', '1.14.0 bench: after Save'], 'bench.nodoor': ['The bench needs door 36 (paste the new Code.gs).', '1.14.0 bench: an older door'],
+    'bench.none': ['No pictures in the bench folder.', '1.14.0 bench: an empty folder'], 'bench.noexp': ['no expected lines', '1.14.0 bench: a picture with no Bench tab rows'] });
+  core.addSettings({ 'bench folder': '' }, { 'bench folder': '*' });
+  const st = document.createElement('style');
+  st.textContent = '#proof-bench{position:fixed;inset:8px;z-index:2147483000;display:flex;flex-direction:column;gap:8px;background:var(--th-popup, #0f213a);border:1px solid var(--th-frame, #2b4f7e);border-radius:12px;padding:10px;color:var(--th-text, #e2e8f0);font:inherit;overflow:auto}'
+    + '#proof-bench .bn-btns{display:flex;gap:8px;flex-wrap:wrap}#proof-bench .bn-btns button{flex:1;min-height:44px;border-radius:8px;border:1px solid var(--th-frame, #2b4f7e);background:var(--th-button, #0f213a);color:var(--th-text, #e2e8f0);font:inherit}'
+    + '#proof-bench .bn-row{border-top:1px solid var(--th-line, #334155);padding:6px 0}#proof-bench .bn-bad{color:var(--th-fail, #ef4444)}#proof-bench .bn-good{color:var(--th-pass, #10b981)}#proof-bench .bn-faint{color:var(--th-faint, #94a3b8)}'
+    + '#proof-scanhist .sh-bench{margin-left:auto;margin-right:6px;min-height:36px;border-radius:8px;border:1px solid var(--th-frame, #2b4f7e);background:var(--th-button, #0f213a);color:var(--th-text, #e2e8f0);font:inherit;padding:0 10px}';
+  document.head.appendChild(st);
+  const folder = () => String(core.setOf('bench folder') || '').trim();
+  const can = () => /^[A-Za-z0-9_-]{10,}$/.test(folder());
+  let S = { files: [], exp: [], res: [], status: '', running: false, total: null };
+  const numOf = v => { const m = String(v == null ? '' : v).replace(',', '.').match(/-?\d+(\.\d+)?/); return m ? Number(m[0]) : null; };
+  const same = (a, b) => { const x = numOf(a), y = numOf(b); if (x != null && y != null) return Math.abs(x - y) < 1e-6; return String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase(); };
+  // one expected line against the mapped rows: the row whose label holds the expected Label; right box (or none for skip / -) + value
+  function judge(rows, e) { const lab = String(e.label || '').toLowerCase(), r = rows.find(x => String(x.lab || '').toLowerCase().indexOf(lab) >= 0), box = String(e.box || '').trim().toLowerCase();
+    if (box === 'skip' || box === '-') return !r || !r.on || !r.to;
+    if (!r) return false; const okBox = !box || String(r.to || '').toLowerCase().indexOf(box) >= 0 || String(r.toId || '').toLowerCase() === box; return okBox && (e.value === '' || e.value == null || same(r.val, e.value) || (r.cap && String(r.cap).indexOf(String(e.value)) >= 0)); }
+  async function load() { S.status = '…'; paint(); const [l, t] = await Promise.all([core.doorPost('benchList', { folder: folder() }), core.doorPost('readTabs', { tabs: ['Bench'] })]);
+    if (!l || !l.ok) { S.status = l && /unknown|op/i.test(String(l.error || '')) ? T('bench.nodoor') : String((l && l.error) || T('bench.nodoor')); paint(); return; }
+    S.files = l.files || []; const g = ((t && t.tabs) || {})['Bench'] || [], h = (g[0] || []).map(x => String(x).trim().toLowerCase()), c = n => h.indexOf(n);
+    S.exp = g.slice(1).map(r => ({ photo: String(r[c('photo file')] || '').trim(), label: String(r[c('label')] || '').trim(), box: String(r[c('expected box')] || '').trim(), value: String(r[c('expected value')] == null ? '' : r[c('expected value')]).trim() })).filter(x => x.photo && x.label);
+    S.status = S.files.length ? T('bench.list', { n: S.files.length, e: S.exp.length }) : T('bench.none'); paint(); }
+  async function readOne(f) { const p = await core.doorPost('benchPhoto', { folder: folder(), id: f.id }, 60000); if (!p || !p.ok) return { f, err: (p && p.error) || 'no picture' };
+    const readId = 'B' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), body = { mode: 'photo', mime: p.mime, data: p.data, labels: core.scanLabels(''), hint: '', kind: '', fmt: 'json2', model: core.scanModel(), readId };
+    let a = null; for (let i = 0; i < 9; i++) { a = await core.doorPost('ai', body, 90000); if (!(a && !a.ok && a.busy)) break; await new Promise(r => setTimeout(r, 15000)); }   // the door's 'busy': the same read id again (never charged twice)
+    if (!a || !a.ok) return { f, err: (a && a.error) || 'no answer' };
+    const rows = core.scanBenchRows(a.items || [], a.kind || '', a.unit || ''), ex = S.exp.filter(e => e.photo.toLowerCase() === String(f.name).toLowerCase()), right = ex.filter(e => judge(rows, e)).length;
+    return { f, a, rows, ex, right, model: a.model || core.scanModel(), kind: a.kind || '' }; }
+  async function run() { if (S.running) return; S.running = true; S.res = []; S.total = null; paint();
+    for (let i = 0; i < S.files.length; i++) { S.status = T('bench.reading', { i: i + 1, n: S.files.length, f: S.files[i].name }); paint(); S.res.push(await readOne(S.files[i])); paint(); }
+    const a = S.res.reduce((s, r) => s + (r.right || 0), 0), b = S.res.reduce((s, r) => s + ((r.ex || []).length), 0); S.total = { a, b }; S.status = T('bench.total', { a, b, p: b ? Math.round(a / b * 100) : 0 }); S.running = false; paint(); }
+  async function save() { const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
+    const rows = S.res.filter(r => r.a).map(r => ({ 'Read at': now, 'Photo': r.f.name, 'Photo file': r.f.id, 'Model': r.model, 'Kind': r.kind, 'Lines': String((r.a.items || []).length), 'Right': String(r.right), 'Expected': String(r.ex.length), 'Score': r.ex.length ? r.right + ' / ' + r.ex.length : '', 'Answer': JSON.stringify({ kind: r.a.kind || '', unit: r.a.unit || '', lines: r.a.items || [] }) }));
+    const d = await core.doorPost('benchSave', { rows }); S.status = d && d.ok ? T('bench.saved', { n: d.saved }) : String((d && d.error) || 'not saved'); paint(); }
+  function paint() { const el = document.getElementById('proof-bench'); if (!el) return;
+    el.innerHTML = '<b>' + esc(T('bench.title')) + '</b><div class="bn-status">' + esc(S.status) + '</div>'
+      + '<div class="bn-btns"><button type="button" data-bn="run"' + (S.running || !S.files.length ? ' disabled' : '') + '>' + esc(T('bench.run')) + '</button>' + (S.total ? '<button type="button" data-bn="save">' + esc(T('bench.save')) + '</button>' : '') + '<button type="button" data-bn="close">' + esc(T('bench.close')) + '</button></div>'
+      + S.res.map(r => '<div class="bn-row"><div><b>' + esc(r.f.name) + '</b> ' + (r.err ? '<span class="bn-bad">' + esc(r.err) + '</span>' : r.ex.length ? '<span class="' + (r.right === r.ex.length ? 'bn-good' : 'bn-bad') + '">' + r.right + ' / ' + r.ex.length + '</span>' : '<span class="bn-faint">' + esc(T('bench.noexp')) + '</span>') + '</div>'
+        + (r.rows ? '<div class="bn-faint">' + r.rows.map(x => esc(x.lab + ': ' + x.val + (x.to ? ' -> ' + x.to : ''))).join(' · ') + '</div>' : '') + '</div>').join(''); }
+  function open() { let el = document.getElementById('proof-bench'); if (!el) { el = document.createElement('div'); el.id = 'proof-bench'; el.setAttribute('role', 'dialog'); document.body.appendChild(el);
+      el.addEventListener('click', e => { const b = e.target.closest('[data-bn]'); if (!b) return; e.stopPropagation(); if (b.dataset.bn === 'close') el.remove(); else if (b.dataset.bn === 'run') run(); else if (b.dataset.bn === 'save') save(); }); }
+    S = { files: [], exp: [], res: [], status: '', running: false, total: null }; paint(); load(); }
+  return { open, can, judge };
 });
 
 // ---- module file: modules/90-autofill-test.js
@@ -10656,7 +10721,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.13.0';
+  const PROOF_VERSION = '1.14.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -16817,6 +16882,10 @@ PROOF_MODULES.define('autofill-test', core => {
       actLinks: (F, v) => actLinks(F, v), contactPlace: () => contactPlace(),   /* 1.10.0 (no. 343 #1): the contact menu (module entry-ui) */
       fillLines: () => { let ch = false; try { ch = !!fillPlaceLines(); } catch (e) {} if (ch) { lsSet(K.call, call); try { renderCanvas(); paintStrip(); } catch (e) {} } return ch; },   /* 1.11.0 (no. 346): an open call shown with blank place lines fills them */
       modSizes: () => modSizes(),
+      // 1.14.0 (no. 350 stage 2): the scan bench (module scan-bench): a door call, and the SAME read / review path as a scan
+      doorPost: async (op, body, ms) => { const url = scriptUrl(); if (!url) return { ok: false, error: T('scan.offline') }; try { const r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign(authB(), body || {}, { op })) }), ms || 60000); return await r.json(); } catch (e) { return { ok: false, error: String(e && e.message || e) }; } },
+      scanLabels: kind => scanVocab(kind || '').labels, scanModel: () => setOf('ai model'), scanBenchRows: (items, kind, unit) => scanRows('', { id: 'BENCH', kind: kind || 'other', unit: unit || '', items: items || [] }, scanVocab(kind || '')).map(r => ({ lab: r.lab, val: r.val, to: r.t ? (r.t.label || (scanFieldOf(r.t.id) || {}).name || r.t.id || '') : '', toId: r.t ? r.t.id || '' : '', on: !!r.on, cap: r.cap ? scanCapText(r.cap) : '' })),
+      mod: n => window.PROOF_MODULES.get(n),
       reportOrder: () => (callView.order || []).slice(),   /* 1.09.0 (no. 340 #6): the report's own order (the arrows), notes included */
       setValChecked: (id, v) => { if (v === '' || v == null) delete call[id]; else call[id] = v; lsSet(K.call, call); try { refreshDiff(id); paintDiffs(); } catch (e) {} },   /* 0.98.1: + the file check of that box (mfg-date) */ applyVis: () => applyVis(), bullet: () => BUL(),
       closeBoxes: () => closeAllBoxes(),
