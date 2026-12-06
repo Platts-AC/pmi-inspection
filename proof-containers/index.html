@@ -4285,7 +4285,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.08.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.09.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4295,7 +4295,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.08.0', stamp: '2026-12-05 20:40:10', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.09.0', stamp: '2026-12-05 20:46:39', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -9188,7 +9188,7 @@ PROOF_MODULES.define('report-style', core => {
     return out; }
   function repairLines(id) {
     const n = posOf(id), out = [], v = k => core.val(k);
-    const date = usDate(v('f:date')), area = v('f:serviceArea') || core.sysArea(id), recap = v('f:recap').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+    const date = usDate(v('f:date')), area = v('f:serviceArea') || core.sysArea(id), recap = v('f:recap').split(/\r?\n/).map(x => x.trim().replace(/^\[[^\]]*\]\s*/, '')).filter(Boolean);   /* 1.09.0: a line note '[Line] text' = its text */
     const eq = ['f:outdoorModel', 'f:outdoorSerial', 'f:indoor1Model', 'f:indoor1Serial', 'f:indoor2Model', 'f:indoor2Serial'].filter(k => v(k) && core.fieldDef(k));
     if (!recap.length && !eq.length && !v('f:outcome') && !v('f:nextStep') && !core.reportItems().some(x => !x.pending)) return null;
     if (date) out.push(T('rep.date') + ': ' + date);
@@ -10180,6 +10180,12 @@ PROOF_MODULES.define('template-sections', core => {
 //           (above the iPhone keyboard).
 //  Shared:  the button carries the class .proof-mod-chip: the SHARED slot for a module button on a Section title (proof.js paintFolds
 //           keeps 'N of M filled' left of it; template-sections never treats a tap on it as a title tap).
+//  1.09.0 (Prompts no. 340 #6, Danny Scratch 288): NOTES ANYWHERE. 'Add a note' in EVERY line's ... menu (core/04 menuExtra -> canNote /
+//           open(true, fid)): the note is kept in the same Recap cell as '[Line] text' (Line = that Field's Visits column; a note from the
+//           '+ Note' chip has no [ ]), shows on the report UNDER its line by default, and has the up / down arrows like any line (its place
+//           is kept in the report order, core.reportOrder). On a call that SHOWS Recap (Repair, No cool) the [Line] notes go under their
+//           lines and the Recap line keeps the rest. Summary / Repair report formats: the note's text in their notes place.
+//           The '[Line] ' form is the saved data format (code-only: it is parsed back, not shown).
 //  Never:   shows the Recap box on a PMI call, adds a 'Recap:' line, or touches Recap on a Recap-form call; no sheet or door change.
 // =====================================================================================================================================
 PROOF_MODULES.define('pmi-notes', core => {
@@ -10187,18 +10193,24 @@ PROOF_MODULES.define('pmi-notes', core => {
   core.addLabels({ 'pn.add': ['+ Note', 'Entry: the button on the title of the Recap Section (a PMI call with no notes)'], 'pn.count': ['Notes {n}', 'Entry: that button once there are notes'],
     'pn.title': ['Notes', 'Notes box: the title'], 'pn.sub': ['One note per line. Each one goes at the bottom of the report.', 'Notes box: the line under the title'],
     'pn.addline': ['+ Add a note', 'Notes box: adds a note'], 'pn.done': ['Done', 'Notes box: closes it'], 'pn.ph': ['Type a note', 'Notes box: an empty note'],
-    'pn.del': ['Delete this note', 'Notes box: the × by a note'] });
+    'pn.del': ['Delete this note', 'Notes box: the × by a note'], 'pn.menu': ['Add a note', '1.09.0 a line\'s ... menu: a note under that line'], 'pn.under': ['Under {line}', '1.09.0 Notes box: the line a note goes under'] });
   const st = document.createElement('style');
   st.textContent = '#viewport-canvas-frame .proof-mod-chip{position:absolute;top:50%;transform:translateY(-50%);z-index:5;min-height:30px;padding:0 10px;border-radius:15px;border:1px solid #22d3ee;background:#06283a;color:#a5f3fc;font:600 12px/1 system-ui,sans-serif;white-space:nowrap;display:inline-flex;align-items:center;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}'
     + '#proof-pnotes{position:fixed;left:6px;right:6px;bottom:8px;z-index:2147483000;max-height:80vh;overflow-y:auto;overscroll-behavior:contain;background:#0b1626;border:1px solid #22d3ee;border-radius:12px;padding:10px;font:15px system-ui,sans-serif;color:#e2e8f0}'
     + '#proof-pnotes .pn-title{font-weight:700;font-size:16px}#proof-pnotes .pn-sub{font-size:13px;color:#94a3b8;margin:2px 0 8px}#proof-pnotes .pn-row{display:flex;gap:6px;margin:0 0 6px}'
     + '#proof-pnotes input{flex:1 1 auto;min-width:0;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid #2b4f7e;background:#07111f;color:#e2e8f0}'
     + '#proof-pnotes button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#e2e8f0;font:600 14px system-ui,sans-serif}#proof-pnotes .pn-x{min-width:40px;padding:0;color:#fecaca;border-color:#7f1d1d}'
-    + '#proof-pnotes .pn-btns{display:flex;gap:8px;margin-top:4px}#proof-pnotes .pn-btns button{flex:1}#proof-pnotes .pn-done{border-color:#22d3ee;color:#22d3ee}'
+    + '#proof-pnotes .pn-under{color:#94a3b8;margin:0 0 2px 2px}' +   /* 1.09.0: the line a note goes under (Theme role colour) */
+    '#proof-pnotes .pn-btns{display:flex;gap:8px;margin-top:4px}#proof-pnotes .pn-btns button{flex:1}#proof-pnotes .pn-done{border-color:#22d3ee;color:#22d3ee}'
     + 'body.light-theme #viewport-canvas-frame .proof-mod-chip{background:#ecfeff;color:#0e7490;border-color:#0e7490}body.light-theme #proof-pnotes{background:#fff;color:#0f172a}body.light-theme #proof-pnotes .pn-sub{color:#475569}'
     + 'body.light-theme #proof-pnotes input,body.light-theme #proof-pnotes button{background:#fff;color:#0f172a;border-color:#94a3b8}body.light-theme #proof-pnotes .pn-done{color:#0e7490;border-color:#0e7490}body.light-theme #proof-pnotes .pn-x{color:#b91c1c}';
   document.head.appendChild(st);
   const on = () => !!core.tpl() && !!core.fieldDef(NF) && !core.fieldShown(NF);
+  const recapShown = () => !!core.tpl() && !!core.fieldDef(NF) && core.fieldShown(NF);   // 1.09.0: Repair / No cool (Recap is a box)
+  const ANCH = /^\[([^\]]+)\]\s*(.*)$/, parse = t => { const m = ANCH.exec(t); return m ? { at: m[1].trim(), text: m[2].trim() } : { at: '', text: t }; };
+  const colOf = F => (F && (F.visitsCol || F.name)) || '', fidOf = at => { const F = at ? core.fieldByCol(at) : null; return F ? F.id : ''; };
+  const hash = t => { let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  const canNote = F => !!F && F.id !== NF && (on() || recapShown());
   const split = v => String(v == null ? '' : v).split(/\r?\n/).map(x => x.trim()).filter(Boolean);
   const notes = () => split(core.val(NF));
   // 0.89.1 (Task S4#1): the notes taken out of the report are kept PER SYSTEM ({ systemId: [text] }; a 0.89.0 list = the first system's)
@@ -10206,9 +10218,19 @@ PROOF_MODULES.define('pmi-notes', core => {
   const offAll = () => { const o = core.getMeta('notesOff'); return Array.isArray(o) ? { A: o } : (o && typeof o === 'object' ? o : {}); };
   const offList = () => { const l = offAll()[sysKey()]; return Array.isArray(l) ? l : []; };
   const offSet = l => { const o = offAll(); if (l.length) o[sysKey()] = l; else delete o[sysKey()]; core.setMeta('notesOff', Object.keys(o).length ? o : null); };
-  function items(list) { if (!on()) return list; const F = core.fieldDef(NF), off = offList(), out = list.filter(x => x.id !== NF);
-    notes().forEach((t, i) => { if (off.indexOf(t) >= 0) return; out.push({ id: 'note:' + i, F, label: '', v: t, pending: false, at: 1e6 + i, note: t, noteLine: core.bullet().replace(/\s*$/, ' ') + t /* 0.94.0: the bullet carries its space now */ }); });
-    return out; }
+  function items(list) { const pmi = on(); if (!pmi && !recapShown()) return list; const F = core.fieldDef(NF), off = offList(); let lines = notes(), out;
+    if (pmi) out = list.filter(x => x.id !== NF);
+    else { const rest = lines.filter(t => !ANCH.test(t)); lines = lines.filter(t => ANCH.test(t)); if (!lines.length) return list;   // Recap shown: the [Line] notes go under their lines, the Recap line keeps the rest
+      out = list.map(x => (x.id === NF ? Object.assign({}, x, { v: rest.join('\n') }) : x)).filter(x => x.id !== NF || x.v); }
+    const seen = {}, L = out.slice(), tail = [];
+    lines.filter(t => off.indexOf(t) < 0).forEach(t => { const p = parse(t); let id = 'note:' + hash(t); seen[id] = (seen[id] || 0) + 1; if (seen[id] > 1) id += '-' + seen[id];
+      const n = { id, F, label: '', v: p.text, pending: false, at: 1e6, note: p.text, raw: t, under: fidOf(p.at), noteLine: core.bullet().replace(/\s*$/, ' ') + p.text /* 0.94.0: the bullet carries its space now */ };
+      let i = -1; if (n.under) L.forEach((x, k) => { if (x.id === n.under || (x.noteLine && x.under === n.under)) i = k; });   // under its line (after the notes already there)
+      if (i >= 0) L.splice(i + 1, 0, n); else tail.push(n); });
+    const all = L.concat(tail), ord = core.reportOrder ? core.reportOrder() : [];   // the arrows: the report order holds the notes too
+    if (!ord.length || !all.some(x => x.noteLine && ord.indexOf(x.id) >= 0)) return all;
+    let last = -1, j = 0; const k = new Map(); all.forEach(x => { const i = ord.indexOf(x.id); if (i >= 0) { last = i; j = 0; k.set(x, i); } else { j++; k.set(x, last + j / 1000); } });
+    return all.slice().sort((a, b) => k.get(a) - k.get(b)); }
   function beforeFolds() { const fr = document.getElementById('viewport-canvas-frame'); if (!fr) return; const ri = on() ? core.rowOfField(NF) : -1, bands = fr.querySelectorAll(':scope > .grid-row-band'), keep = new Set();
     const b = ri >= 0 ? bands[ri] : null, head = b && b.style.display !== 'none' ? b.querySelector('.grid-stack-row') : null;
     if (head) { let c = head.querySelector(':scope > .proof-mod-chip'); if (!c) { c = document.createElement('span'); c.setAttribute('role', 'button'); c.tabIndex = 0; c.className = 'proof-mod-chip proof-pn-chip';   /* a span: the page's press flash (buttons only) would move it */ if (getComputedStyle(head).position === 'static') head.style.position = 'relative'; head.appendChild(c); }
@@ -10224,12 +10246,13 @@ PROOF_MODULES.define('pmi-notes', core => {
     const b = Math.round(gap + 8) + 'px', mh = Math.round((vv ? vv.height : window.innerHeight) * 0.8) + 'px'; if (el.style.bottom !== b) el.style.bottom = b; if (el.style.maxHeight !== mh) el.style.maxHeight = mh; }
   if (window.visualViewport) { window.visualViewport.addEventListener('resize', place); window.visualViewport.addEventListener('scroll', place); }
   core.on('view', () => close()); core.on('call', () => close()); core.on('system', () => close());   // 0.89.2: 'system' comes BEFORE the swap
-  function write(final) { const el = box(); if (!el) return; if (el.dataset.sys !== sysKey()) return; /* 0.89.2 (Task no. 284 #1): only into the system it was opened on */ const v = Array.from(el.querySelectorAll('input[data-pn]')).map(i => i.value.trim()).filter(Boolean).join('\n');
+  function write(final) { const el = box(); if (!el) return; if (el.dataset.sys !== sysKey()) return; /* 0.89.2 (Task no. 284 #1): only into the system it was opened on */ const v = Array.from(el.querySelectorAll('input[data-pn]')).map(i => (i.value.trim() ? rowAt(i) + i.value.trim() : '')).filter(Boolean).join('\n');   /* 1.09.0: a note under a line keeps its [Line] */
     if (v !== String(core.val(NF))) core.setVal(NF, v); if (final) { /* nothing more: the call is kept by setVal, the save timer sends it */ } }
-  function open(focusNew) { core.closeBoxes(); let el = box(); if (!el) { el = document.createElement('div'); el.id = 'proof-pnotes'; el.setAttribute('role', 'dialog'); document.body.appendChild(el); }
-    el.dataset.sys = sysKey(); const L = notes(); if (focusNew || !L.length) L.push('');
+  const rowAt = el => el.dataset.at ? '[' + el.dataset.at + '] ' : '';
+  function open(focusNew, fid) { const keep = box() && fid == null ? Array.from(box().querySelectorAll('input[data-pn]')).map(i => i.dataset.at || '') : null; core.closeBoxes(); let el = box(); if (!el) { el = document.createElement('div'); el.id = 'proof-pnotes'; el.setAttribute('role', 'dialog'); document.body.appendChild(el); }
+    el.dataset.sys = sysKey(); const L = notes(); if (focusNew || !L.length) L.push(fid ? '[' + colOf(core.fieldDef(fid)) + '] ' : (keep && keep.length && keep[keep.length - 1] && focusNew ? '[' + keep[keep.length - 1] + '] ' : ''));   /* 1.09.0: a note from a line's ... = under that line */
     el.innerHTML = '<div class="pn-title">' + core.esc(core.T('pn.title')) + '</div><div class="pn-sub">' + core.esc(core.T('pn.sub')) + '</div>'
-      + L.map((t, i) => '<div class="pn-row"><input type="text" data-pn="' + i + '" value="' + core.esc(t) + '" placeholder="' + core.esc(core.T('pn.ph')) + '" autocomplete="off" autocorrect="on" spellcheck="true"><button type="button" class="pn-x" data-pnx="' + i + '" aria-label="' + core.esc(core.T('pn.del')) + '">×</button></div>').join('')
+      + L.map((t, i) => { const p = parse(t), F2 = p.at ? core.fieldDef(fidOf(p.at)) : null; return (p.at ? '<div class="pn-under">' + core.esc(core.T('pn.under', { line: (F2 && (F2.short || F2.name)) || p.at })) + '</div>' : '') + '<div class="pn-row"><input type="text" data-pn="' + i + '"' + (p.at ? ' data-at="' + core.esc(p.at) + '"' : '') + ' value="' + core.esc(p.text) + '" placeholder="' + core.esc(core.T('pn.ph')) + '" autocomplete="off" autocorrect="on" spellcheck="true"><button type="button" class="pn-x" data-pnx="' + i + '" aria-label="' + core.esc(core.T('pn.del')) + '">×</button></div>'; }).join('')
       + '<div class="pn-btns"><button type="button" data-pna="add">' + core.esc(core.T('pn.addline')) + '</button><button type="button" class="pn-done" data-pna="done">' + core.esc(core.T('pn.done')) + '</button></div>';
     place(); const last = el.querySelector('input[data-pn="' + (L.length - 1) + '"]'); if (last && !last.value) setTimeout(() => { try { last.focus(); } catch (e) {} }, 30); }
   document.addEventListener('input', e => { if (e.target && e.target.closest && e.target.closest('#proof-pnotes')) write(false); }, true);
@@ -10239,9 +10262,9 @@ PROOF_MODULES.define('pmi-notes', core => {
     const x = t.closest('#proof-pnotes [data-pnx]'); if (x) { e.stopPropagation(); const r = x.closest('.pn-row'); if (r) r.remove(); write(false); if (!box().querySelector('input[data-pn]')) open(true); return; }
     const a = t.closest('#proof-pnotes [data-pna]'); if (a) { e.stopPropagation(); if (a.dataset.pna === 'add') { write(false); open(true); } else close(); return; }
     const rx = t.closest('.proof-report-body .proof-rp-row[data-note] [data-act="x"]'); if (rx) { e.preventDefault(); e.stopPropagation(); const row = rx.closest('.proof-rp-row'), it = items([]).find(y => y.id === row.dataset.id);
-      if (it) { const off = offList().filter(n => notes().indexOf(n) >= 0); off.push(it.note); offSet(off); } core.paintReport(); } }, true);
+      if (it) { const off = offList().filter(n => notes().indexOf(n) >= 0); off.push(it.raw || it.note); offSet(off); } core.paintReport(); } }, true);
   // only Done closes the box (a tap outside does nothing: it would close it while the keyboard is being put away)
-  return { items, beforeFolds, notes, on, open, close };
+  return { items, beforeFolds, notes, on, open, close, canNote };
 });
 
 // ---- module file: modules/50-follow-ups.js
@@ -10600,7 +10623,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.08.0';
+  const PROOF_VERSION = '1.09.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -12125,7 +12148,7 @@ PROOF_MODULES.define('autofill-test', core => {
   function fileHead(G) { const fv = String(fileValOf(G.id) == null ? '' : fileValOf(G.id)).trim(), cv = String(call[G.id] == null ? '' : call[G.id]).trim();
     return '<div class="pp-sub pp-fhead">' + esc(T('diff.head')) + '</div>' + (cv && fv && cv.toLowerCase() !== fv.toLowerCase() ? '<div class="pp-from pp-fnow">' + esc(T('diff.now', { v: cv, f: fv })) + '</div>' : ''); }
   // 1.08.0 (no. 340 #2 / #3): 'Edit the whole text' (Fields Edit in = pop-up) and, with Settings 'Contact buttons' = menu, Call / Text / Email
-  function menuExtra(F) { let h = ''; try { if (F.editIn === 'pop-up' && M('entry-ui').openPop) h += '<button type="button" data-m="pop">' + esc(T('pop.edit')) + '</button>'; } catch (e) {}
+  function menuExtra(F) { let h = ''; try { if (M('pmi-notes').canNote && M('pmi-notes').canNote(F)) h += '<button type="button" data-m="note">' + esc(T('pn.menu')) + '</button>'; } catch (e) {}   /* 1.09.0 (no. 340 #6): a note under this line */ try { if (F.editIn === 'pop-up' && M('entry-ui').openPop) h += '<button type="button" data-m="pop">' + esc(T('pop.edit')) + '</button>'; } catch (e) {}
     if (contactPlace() === 'menu') { const L = actLinks(F, String(call[F.id] == null ? '' : call[F.id]).trim()).filter(x => x[1] !== 'map'); h += L.map(x => '<a class="pp-act" href="' + esc(x[0]) + '" data-act="' + x[1] + '">' + ACT_SVG[x[1]] + ' ' + esc(x[2]) + '</a>').join(''); }
     return h; }
   function closeFMenu() { const o = document.getElementById('proof-fmenu'); if (o) o.remove(); }
@@ -12139,6 +12162,7 @@ PROOF_MODULES.define('autofill-test', core => {
       '<button type="button" data-m="close">Close</button>';
     el.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; e.stopPropagation(); if (b.dataset.m === 'pin') { togglePin(F.id); try { paintInc(); paintReport(); } catch (x) {} }
       else if (b.dataset.m === 'incall' || b.dataset.m === 'excall') { includeAll(F.id, b.dataset.m === 'incall'); }
+      else if (b.dataset.m === 'note') { closeFMenu(); try { M('pmi-notes').open(true, F.id); } catch (x) {} return; }
       else if (b.dataset.m === 'pop') { closeFMenu(); try { M('entry-ui').openPop(F.id); } catch (x) {} return; }
       else if (b.dataset.m === 'openvisit') { const f2 = fromOf(F.id); closeFMenu(); if (f2) openTagVisit(f2); return; }
       else if (/^pc:/.test(b.dataset.m)) { const m = /^pc:(.+):([A-Za-z]+)$/.exec(b.dataset.m); if (m) setPre(m[1], m[2]); } closeFMenu(); });
@@ -12195,7 +12219,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (!items.length) return '<div class="proof-report-body"><span class="proof-report-empty">' + esc(setOf('report empty text')) + '</span></div>';
     const all = items.some(x => x.pending && x.v) ? '<button type="button" class="proof-rp-all" data-act="all">' + esc(T('rp.approveall')) + '</button>' : '';
     return '<div class="proof-report-body">' + (repHead() ? '<div class="proof-rp-head">' + esc(repHead()) + '</div>' : '') + all + items.map(x => '<div class="proof-rp-row' + (x.pending ? ' pending' : '') + '" data-id="' + esc(x.id) + '"' + (x.noteLine ? ' data-note="1"' : '') /* hook: pmi-notes */ + '><span class="proof-rp-text" data-act="open">' + (x.pending ? esc(BUL() + x.label + ': ') + '<span class="proof-rp-tag">' + esc(T('rp.pending')) + '</span>' : esc(lineOf(x))) + '</span>' +   // 0.71.0: the amber PENDING tag
-      '<span class="proof-rp-btns">' + (x.noteLine ? '' : '<button type="button" data-act="up" aria-label="Up">' + ICON.up + '</button><button type="button" data-act="down" aria-label="Down">' + ICON.down + '</button>') /* hook: pmi-notes (a note: X only) */ + '<button type="button" data-act="x" aria-label="Drop from the report">' + ICON.cross + '</button></span></div>' +
+      '<span class="proof-rp-btns">' + '<button type="button" data-act="up" aria-label="Up">' + ICON.up + '</button><button type="button" data-act="down" aria-label="Down">' + ICON.down + '</button>' /* 1.09.0 (no. 340 #6): a note has the arrows too */ + '<button type="button" data-act="x" aria-label="Drop from the report">' + ICON.cross + '</button></span></div>' +
       (rpOpen === x.id && x.pending ? '<div class="proof-rp-open" data-id="' + esc(x.id) + '"><div class="rp-val">' + esc(x.v || T('rp.novalue')) + '</div>' + (x.v ? '<button type="button" data-act="approve">' + esc(T('rp.approve')) + '</button>' : '') + '<button type="button" data-act="edit">' + esc(T('rp.edit')) + '</button></div>' : '')).join('') + '</div>';
   }
   const paintReport = () => document.querySelectorAll('#viewport-canvas-frame .proof-report-body').forEach(el => { el.outerHTML = reportHtml(); });
@@ -16650,6 +16674,7 @@ PROOF_MODULES.define('autofill-test', core => {
       ownValue: id => { const v = callVal(id); if (!v || untouchedDefault(id)) return false; const fv = fileValOf(id); return !(fv != null && String(fv).trim() === v); },
       rowOfField: id => (engineState.rows || []).findIndex(r => (r.containers || []).some(c => (c.stacks || []).some(st => (st.splits || []).some(p => p.slot === 'box' && p.proofField && p.proofField.id === id && !isDraft(p.proofKey))))),
       setVal: (id, v) => { if (v === '' || v == null) delete call[id]; else call[id] = v; lsSet(K.call, call); },
+      reportOrder: () => (callView.order || []).slice(),   /* 1.09.0 (no. 340 #6): the report's own order (the arrows), notes included */
       setValChecked: (id, v) => { if (v === '' || v == null) delete call[id]; else call[id] = v; lsSet(K.call, call); try { refreshDiff(id); paintDiffs(); } catch (e) {} },   /* 0.98.1: + the file check of that box (mfg-date) */ applyVis: () => applyVis(), bullet: () => BUL(),
       closeBoxes: () => closeAllBoxes(),
       // follow-ups (0.91.0, split stage 2, no. 292): the call / view on screen, the reopen steps exactly as before, the file-check cards

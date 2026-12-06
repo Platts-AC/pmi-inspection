@@ -1411,3 +1411,6 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 
 ## 1.08.0 (Prompts no. 340 stage 1)
 - modules/32-entry-ui.js: the long-text pop-up (Fields Edit in = pop-up; FCTL carries editIn / find), the round's Labels / Settings. core/04 openFMenu: lineName (equipLabel), fileHead, menuExtra (pop.edit, contact links). core/11: contactPlace(), fillPlaceLines() / placeLineVals() (call.__autoFill keeps what was filled). core/14 paintStrip: the Add system size from Settings; switchSystem fills the lines. core/13 the card title with the Type.
+
+## 1.09.0 (Prompts no. 340 stage 2)
+- modules/45-pmi-notes.js: a note line '[<Visits column>] text' = under that Field's report item (items() places it after the line and its earlier notes; ids 'note:<hash of the line>'); core.reportOrder (callView.order) re-sorts when a note was moved with the arrows. canNote(F) / open(true, fid) from core/04 menuExtra. A Recap-shown call: only the [ ] lines become notes; the Recap item keeps the rest. modules/12 Repair: the [ ] prefix dropped from the recap lines.
