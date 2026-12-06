@@ -1464,3 +1464,8 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   fin() (the second read), no stacked reads. core/03: TAGWORDS, percentOf, calcIn ('rated:<col>'). core/10: gviz('Tag words') +
   parseTagWords (kept in the phone's bundle). core/02 Settings: scan blank words, inrush amps field, scan amps by size, scan tag second read.
 - modules/67: words + second read + Mapped + the limit stop (Labels bench.limit).
+
+## 1.18.0 (Prompts no. 352 stage 2)
+- modules/67: #proof-bench = .bn-top (flex none) + .bn-list (the only scroller; scrollTop kept over paint); a.bn-pic (f.url); bad(x) =
+  plaus / aside / unsure -> span.bn-flag + .bn-nflag (Labels bench.flags); why() (Labels bench.needsignin / bench.owneronly).
+  core/14: signedIn(), roleKnown(). modules/65: .sh-benchwhy.

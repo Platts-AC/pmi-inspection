@@ -4285,7 +4285,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.17.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.18.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4295,7 +4295,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.17.0', stamp: '2026-12-06 10:56:41', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.18.0', stamp: '2026-12-06 10:59:41', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10518,7 +10518,7 @@ PROOF_MODULES.define('scan-history', core => {
   function step(d) { const L = list(), i = L.findIndex(z => z.id === view), j = i + d; if (i < 0 || j < 0 || j >= L.length) return; view = L[j].id; msg = ''; big = false; paint(); }
   function close() { const el = document.getElementById('proof-scanhist'); if (el) el.remove(); view = null; msg = ''; }
   function paint() { const el = document.getElementById('proof-scanhist'); if (!el) return; const L = list(), x = '<button type="button" data-h="close" aria-label="' + core.esc(core.T('ui.close')) + '">×</button>';
-    if (!view) { const bn = (() => { try { return core.mod('scan-bench').can() ? '<button type="button" class="sh-bench" data-h="bench">' + esc(T('bench.open')) + '</button>' : ''; } catch (e) { return ''; } })();   /* 1.14.0 (no. 350): the scan bench (owner, Settings Bench folder) */
+    if (!view) { const bn = (() => { try { const why = core.mod('scan-bench').why(); return why ? '<span class="sh-benchwhy">' + esc(why) + '</span>' : core.mod('scan-bench').can() ? '<button type="button" class="sh-bench" data-h="bench">' + esc(T('bench.open')) + '</button>' : ''; } catch (e) { return ''; } })();   /* 1.18.0 (no. 352 stage 2): not signed in / not the owner = it says so */   /* 1.14.0 (no. 350): the scan bench (owner, Settings Bench folder) */
       el.innerHTML = '<div class="sh-head"><b>' + esc(T('scan.hist.title')) + '</b>' + bn + x + '</div>' + (L.length ? L.map(e => '<div class="sh-item" data-e="' + esc(e.id) + '" role="button" tabindex="0">' + (e.thumb ? '<img alt="" src="' + e.thumb + '">' : '<span class="sh-nopic">' + esc(e.mode === 'voice' ? '🎤' : '✎') + '</span>') +
         '<div><b>' + esc((e.sysLab || '') + ' · ' + (e.time || '')) + '</b>' + (kindName(e.kind) ? ' · ' + esc(kindName(e.kind)) : '') + '<br><span>' + esc(e.unread ? T('scan.hist.unread') : facts(e)) + '</span><br><span>' + esc(['filled', 'skipped', 'read', 'discarded'].map(s => { const n = e.lines.filter(l => l.state === s).length; return n ? n + ' ' + T('scan.hist.' + s) : ''; }).filter(Boolean).join(', ')) + '</span></div></div>').join('') : '<p>' + esc(T('scan.hist.empty')) + '</p>'); return; }
     const e = L.find(z => z.id === view); if (!e) { view = null; paint(); return; } const ph = e.phKey ? core.scanPhoto(e.phKey) : null, at = L.indexOf(e);
@@ -10599,9 +10599,11 @@ PROOF_MODULES.define('scan-bench', core => {
     'bench.unsaved': ['Save the {n} rows not saved yet', '1.15.0 bench: rows the door did not take'], 'bench.conv': ['could not open this picture ({m}) on this phone', '1.15.0 bench: a picture the phone cannot convert'],
     'bench.signin': ['Sign in again, then Run (it goes on where it stopped).', '1.15.0 bench: the pass ran out'], 'bench.failed': ['Failed: {list}', '1.15.0 bench: the failed pictures + why'] });
   core.addLabels({ 'bench.limit': ['{m} The run stopped here; nothing is lost. Run goes on where it stopped (tomorrow, or after Settings \'AI reads a day per person\' / \'AI reads a day total\' are raised).', '1.17.0 bench: the door\'s daily read limit'] });
+  core.addLabels({ 'bench.needsignin': ['Sign in to see the Scan bench', '1.18.0 Scan history: nobody is signed in'], 'bench.owneronly': ['Scan bench: owner only', '1.18.0 Scan history: signed in, not the owner'], 'bench.flags': ['{n} to check', '1.18.0 bench: lines of a picture that are check / no box / unsure'], 'bench.openpic': ['Open {f} in Drive', '1.18.0 bench: the picture link'] });
   core.addSettings({ 'bench folder': '', 'bench keep screen on': 'yes' }, { 'bench folder': '*', 'bench keep screen on': ['yes', 'no'] });
   const st = document.createElement('style');
-  st.textContent = '#proof-bench{position:fixed;inset:8px;z-index:2147483000;display:flex;flex-direction:column;gap:8px;background:var(--th-popup, #0f213a);border:1px solid var(--th-frame, #2b4f7e);border-radius:12px;padding:10px;color:var(--th-text, #e2e8f0);font:inherit;overflow:auto}'
+  st.textContent = '#proof-bench{position:fixed;inset:8px;z-index:2147483000;display:flex;flex-direction:column;gap:8px;background:var(--th-popup, #0f213a);border:1px solid var(--th-frame, #2b4f7e);border-radius:12px;padding:10px;color:var(--th-text, #e2e8f0);font:inherit;overflow:hidden}'
+    + '#proof-bench .bn-top{flex:none;display:flex;flex-direction:column;gap:8px}#proof-bench .bn-list{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}#proof-bench .bn-flag{color:var(--th-lit, #f59e0b)}#proof-bench a.bn-pic{color:var(--th-text, #e2e8f0);text-decoration:underline}#proof-scanhist .sh-benchwhy{margin-left:auto;margin-right:6px;color:var(--th-faint, #94a3b8)}'   /* 1.18.0: the top stays, only the list scrolls */
     + '#proof-bench .bn-btns{display:flex;gap:8px;flex-wrap:wrap}#proof-bench .bn-btns button{flex:1;min-height:44px;border-radius:8px;border:1px solid var(--th-frame, #2b4f7e);background:var(--th-button, #0f213a);color:var(--th-text, #e2e8f0);font:inherit}'
     + '#proof-bench .bn-row{border-top:1px solid var(--th-line, #334155);padding:6px 0}#proof-bench .bn-bad{color:var(--th-fail, #ef4444)}#proof-bench .bn-good{color:var(--th-pass, #10b981)}#proof-bench .bn-faint{color:var(--th-faint, #94a3b8)}#proof-bench .bn-again{display:flex;gap:6px;align-items:center}'
     + '#proof-scanhist .sh-bench{margin-left:auto;margin-right:6px;min-height:36px;border-radius:8px;border:1px solid var(--th-frame, #2b4f7e);background:var(--th-button, #0f213a);color:var(--th-text, #e2e8f0);font:inherit;padding:0 10px}';
@@ -10657,19 +10659,25 @@ PROOF_MODULES.define('scan-bench', core => {
     S.sum = T('bench.sum', { r: ok.length, s: skip, f: bad.length }) + (bad.length ? ' · ' + T('bench.failed', { list: bad.map(r => r.f.name + ' (' + r.err + ')').join(', ') }) : '');
     S.status = S.limit ? T('bench.limit', { m: S.limit }) : S.signin ? T('bench.signin') : S.stop ? T('bench.stopped') : T('bench.total', { a, b, p: b ? Math.round(a / b * 100) : 0 }); S.running = false; wake(false); paint(); }
   async function save() { if (!S.unsaved.length) return; const rows = S.unsaved.slice(), d = await core.doorPost('benchSave', { rows }); if (d && d.ok) S.unsaved = []; S.status = d && d.ok ? T('bench.saved', { n: d.saved }) : String((d && d.error) || 'not saved'); paint(); }
-  function paint() { const el = document.getElementById('proof-bench'); if (!el) return;
-    el.innerHTML = '<b>' + esc(T('bench.title')) + '</b><div class="bn-status">' + esc(S.status) + '</div>' + (S.sum ? '<div class="bn-sum">' + esc(S.sum) + '</div>' : '')
+  // 1.18.0 (no. 352 stage 2, Danny 09:36): the TOP (title, status, Read again, Stop / Run, Close) stays; only the list of reads scrolls (its place kept over a repaint)
+  const bad = x => !!(x.plaus || x.aside || x.unsure);
+  function paint() { const el = document.getElementById('proof-bench'); if (!el) return; const old = el.querySelector('.bn-list'), sc = old ? old.scrollTop : 0;
+    el.innerHTML = '<div class="bn-top"><b>' + esc(T('bench.title')) + '</b><div class="bn-status">' + esc(S.status) + '</div>' + (S.sum ? '<div class="bn-sum">' + esc(S.sum) + '</div>' : '')
       + '<label class="bn-again"><input type="checkbox" data-bn="again"' + (S.again ? ' checked' : '') + (S.running ? ' disabled' : '') + '> ' + esc(T('bench.again')) + '</label>'
       + '<div class="bn-btns">' + (S.running ? '<button type="button" data-bn="stop"' + (S.stop ? ' disabled' : '') + '>' + esc(T('bench.stop')) + '</button>' : '<button type="button" data-bn="run"' + (!S.files.length ? ' disabled' : '') + '>' + esc(T('bench.run')) + '</button>')
-      + (S.unsaved.length ? '<button type="button" data-bn="save">' + esc(T('bench.unsaved', { n: S.unsaved.length })) + '</button>' : '') + '<button type="button" data-bn="close">' + esc(T('bench.close')) + '</button></div>'
-      + S.res.map(r => '<div class="bn-row"><div><b>' + esc(r.f.name) + '</b> ' + (r.err ? '<span class="bn-bad">' + esc(r.err) + '</span>' : r.ex.length ? '<span class="' + (r.right === r.ex.length ? 'bn-good' : 'bn-bad') + '">' + r.right + ' / ' + r.ex.length + '</span>' : '<span class="bn-faint">' + esc(T('bench.noexp')) + '</span>') + '</div>'
-        + (r.empty ? '<div class="bn-bad">' + esc(T('scan.empty', { why: r.empty })) + '</div>' : '') + (r.rows ? '<div class="bn-faint">' + r.rows.map(x => esc(x.lab + ': ' + (x.val == null || x.val === '' ? '-' : x.val) + (x.to ? ' -> ' + x.to : '') + (x.plaus ? ' [' + x.plaus + ']' : ''))).join(' · ') + '</div>' : '') + '</div>').join(''); }
+      + (S.unsaved.length ? '<button type="button" data-bn="save">' + esc(T('bench.unsaved', { n: S.unsaved.length })) + '</button>' : '') + '<button type="button" data-bn="close">' + esc(T('bench.close')) + '</button></div></div><div class="bn-list">'
+      + S.res.map(r => { const nb = (r.rows || []).filter(bad).length, nm = /^https:\/\//.test(String(r.f.url || '')) ? '<a class="bn-pic" href="' + esc(r.f.url) + '" target="_blank" rel="noopener" title="' + esc(T('bench.openpic', { f: r.f.name })) + '"><b>' + esc(r.f.name) + '</b></a>' : '<b>' + esc(r.f.name) + '</b>';
+        return '<div class="bn-row"><div>' + nm + ' ' + (r.err ? '<span class="bn-bad">' + esc(r.err) + '</span>' : r.ex.length ? '<span class="' + (r.right === r.ex.length ? 'bn-good' : 'bn-bad') + '">' + r.right + ' / ' + r.ex.length + '</span>' : '<span class="bn-faint">' + esc(T('bench.noexp')) + '</span>') + (nb ? ' <span class="bn-flag bn-nflag">' + esc(T('bench.flags', { n: nb })) + '</span>' : '') + '</div>'
+        + (r.empty ? '<div class="bn-bad">' + esc(T('scan.empty', { why: r.empty })) + '</div>' : '') + (r.rows ? '<div class="bn-faint">' + r.rows.map(x => '<span' + (bad(x) ? ' class="bn-flag"' : '') + '>' + esc(x.lab + ': ' + (x.val == null || x.val === '' ? '-' : x.val) + ' -> ' + (x.to || x.aside || '-') + (x.unsure ? ' [' + T('scan.unsure') + ']' : '') + (x.plaus ? ' [' + x.plaus + ']' : '')) + '</span>').join(' · ') + '</div>' : '') + '</div>'; }).join('') + '</div>';
+    const nl = el.querySelector('.bn-list'); if (nl) nl.scrollTop = sc; }
   function open() { let el = document.getElementById('proof-bench'); if (!el) { el = document.createElement('div'); el.id = 'proof-bench'; el.setAttribute('role', 'dialog'); document.body.appendChild(el);
       el.addEventListener('click', e => { const b = e.target.closest('[data-bn]'); if (!b) return; e.stopPropagation(); const k = b.dataset.bn;
         if (k === 'close') { S.stop = true; wake(false); el.remove(); } else if (k === 'run') run(); else if (k === 'stop') { S.stop = true; paint(); } else if (k === 'save') save(); else if (k === 'again') S.again = !!b.checked; }); }
     core.closeFor(['scan']);   // 1.15.0: the scan sheet closes (it stayed over the bottom of the bench)
     S = fresh(); paint(); load(); }
-  return { open, can, judge };
+  // 1.18.0: why the Scan bench button is not shown (Scan history says it): nobody signed in, or signed in but not the owner
+  const why = () => { try { if (!core.signedIn()) return T('bench.needsignin'); const r = core.roleKnown(); if (can() && r && r !== 'owner') return T('bench.owneronly');   /* a role the door has not told yet = the button (the door decides) */ } catch (e) {} return ''; };
+  return { open, can, judge, why };
 });
 
 // ---- module file: modules/90-autofill-test.js
@@ -10755,7 +10763,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.17.0';
+  const PROOF_VERSION = '1.18.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -17060,7 +17068,7 @@ PROOF_MODULES.define('autofill-test', core => {
       modSizes: () => modSizes(),
       // 1.14.0 (no. 350 stage 2): the scan bench (module scan-bench): a door call, and the SAME read / review path as a scan
       doorPost: async (op, body, ms) => { const url = scriptUrl(); if (!url) return { ok: false, error: T('scan.offline') }; try { const r = await withTimeout(fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign(authB(), body || {}, { op })) }), ms || 60000); const j = await r.json(); if (j && j.needSignIn) authRefused(j); return j; } catch (e) { return { ok: false, lost: true, error: String(e && e.message || e) }; } },   /* 1.15.0: lost = no answer (the phone cut it off); a refused pass is dropped as everywhere */
-      scanLabels: kind => scanVocab(kind || '').labels, scanModel: () => setOf('ai model'), scanShrink: blob => scanShrink(blob), scanWords: () => tagWords(), scanBenchRows: (items, kind, unit, more) => scanRows('', Object.assign({ id: 'BENCH', kind: kind || 'other', unit: unit || '', items: items || [] }, more || {}), scanVocab(kind || '')).map(r => ({ aside: r.aside ? T('scan.aside' + (r.aside === 'nobox' ? '' : '.' + r.aside), { u: r.misfit || '' }) : r.motor ? T('scan.motor') : '', unsure: !!r.unsure, lab: r.lab, val: r.val == null || r.val === '' ? (r.cap ? scanCapText(r.cap) : '-') : r.val,   /* 1.15.0: never 'undefined' */ to: r.t ? (r.t.label || (scanFieldOf(r.t.id) || {}).name || r.t.id || '') : '', toId: r.t ? r.t.id || '' : '', on: !!r.on, cap: r.cap ? scanCapText(r.cap) : '', plaus: r.plaus ? T('scan.plaus.' + r.plaus, { other: r.plausWith || '' }) : r.tagonly ? T('scan.tagonly') : '' })),
+      scanLabels: kind => scanVocab(kind || '').labels, scanModel: () => setOf('ai model'), scanShrink: blob => scanShrink(blob), signedIn: () => signedIn(), roleKnown: () => String(authGet().role || ''), /* 1.18.0: '' = signed in, the door has not said the role yet */ scanWords: () => tagWords(), scanBenchRows: (items, kind, unit, more) => scanRows('', Object.assign({ id: 'BENCH', kind: kind || 'other', unit: unit || '', items: items || [] }, more || {}), scanVocab(kind || '')).map(r => ({ aside: r.aside ? T('scan.aside' + (r.aside === 'nobox' ? '' : '.' + r.aside), { u: r.misfit || '' }) : r.motor ? T('scan.motor') : '', unsure: !!r.unsure, lab: r.lab, val: r.val == null || r.val === '' ? (r.cap ? scanCapText(r.cap) : '-') : r.val,   /* 1.15.0: never 'undefined' */ to: r.t ? (r.t.label || (scanFieldOf(r.t.id) || {}).name || r.t.id || '') : '', toId: r.t ? r.t.id || '' : '', on: !!r.on, cap: r.cap ? scanCapText(r.cap) : '', plaus: r.plaus ? T('scan.plaus.' + r.plaus, { other: r.plausWith || '' }) : r.tagonly ? T('scan.tagonly') : '' })),
       mod: n => window.PROOF_MODULES.get(n),
       reportOrder: () => (callView.order || []).slice(),   /* 1.09.0 (no. 340 #6): the report's own order (the arrows), notes included */
       setValChecked: (id, v) => { if (v === '' || v == null) delete call[id]; else call[id] = v; lsSet(K.call, call); try { refreshDiff(id); paintDiffs(); } catch (e) {} },   /* 0.98.1: + the file check of that box (mfg-date) */ applyVis: () => applyVis(), bullet: () => BUL(),
