@@ -4285,7 +4285,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.10.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.11.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4295,7 +4295,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.10.1', stamp: '2026-12-05 23:27:49', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.11.0', stamp: '2026-12-06 00:00:31', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10057,7 +10057,7 @@ PROOF_MODULES.define('entry-ui', core => {
     'diff.now': ['This call: {v} - On file: {f}', '1.08.0 a line\'s ... menu: when this call\'s value is not the file\'s'],
     'pop.edit': ['Edit the whole text', '1.08.0 a line\'s ... menu (Fields Edit in = pop-up)'], 'pop.done': ['Done', '1.08.0 long text pop-up: keeps the change'],
     'pop.cancel': ['Cancel', '1.08.0 long text pop-up: drops the change'], 'pop.ph': ['Type here', '1.08.0 long text pop-up: an empty text'] });
-  core.addSettings({ 'add system font': '11', 'add system height': '32', 'add system small font': '10', 'contact buttons': 'inside', 'contact inside min width': '160' }, { 'add system font': '*', 'add system height': '*', 'add system small font': '*', 'contact buttons': ['inside', 'under', 'menu', 'tap the value'], 'contact inside min width': '*' },
+  core.addSettings({ 'house as its own site': 'yes', 'house building name': '', 'add system font': '11', 'add system height': '32', 'add system small font': '10', 'contact buttons': 'inside', 'contact inside min width': '160' }, { 'house as its own site': ['yes', 'no'], 'house building name': '*', 'add system font': '*', 'add system height': '*', 'add system small font': '*', 'contact buttons': ['inside', 'under', 'menu', 'tap the value'], 'contact inside min width': '*' },
     (() => { const px = v => (/^\d+(\.\d+)?$/.test(String(v).trim()) && Number(v) >= 6 && Number(v) <= 60 ? '' : 'must be a size from 6 to 60 (px)'); return { 'add system font': px, 'add system height': px, 'add system small font': px, 'contact inside min width': v => (/^\d+$/.test(String(v).trim()) && Number(v) >= 80 && Number(v) <= 1000 ? '' : 'must be a width from 80 to 1000 (px)') }; })());
   const st = document.createElement('style');
   st.textContent = '#proof-longtext{position:fixed;left:6px;right:6px;bottom:8px;z-index:2147483000;display:flex;flex-direction:column;gap:8px;background:var(--th-popup, #0f213a);border:1px solid var(--th-sel, #22d3ee);border-radius:12px;padding:10px;color:var(--th-text, #e2e8f0);font:inherit}'
@@ -10113,7 +10113,7 @@ PROOF_MODULES.define('entry-ui', core => {
   document.addEventListener('click', e => { const b = isBox(e.target); if (b && tapF(b)) { e.preventDefault(); e.stopPropagation(); openContact(b); } }, true);
   document.addEventListener('focusout', e => { const b = isBox(e.target); if (b && b.dataset.editing) { delete b.dataset.editing; setTimeout(markTap, 0); } }, true);
   document.addEventListener('input', e => { if (isBox(e.target)) setTimeout(markTap, 0); }, true);
-  core.on('view', () => close()); core.on('call', () => close()); core.on('system', () => close()); core.on('shown', () => { mark(); markTap(); });
+  core.on('view', () => close()); core.on('call', () => close()); core.on('system', () => close()); core.on('shown', () => { mark(); markTap(); try { if (core.live() && core.fillLines) core.fillLines(); } catch (e) {} });   /* 1.11.0 (no. 346): the place lines of an open call */
   const mo = new MutationObserver(() => { clearTimeout(mo.t); mo.t = setTimeout(() => { mark(); markTap(); }, 50); }); try { mo.observe(document.getElementById('viewport-canvas-frame') || document.body, { childList: true, subtree: true }); } catch (e) {}
   return { openPop, close, done, openContact };
 });
@@ -10655,7 +10655,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.10.1';
+  const PROOF_VERSION = '1.11.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -15149,10 +15149,13 @@ PROOF_MODULES.define('autofill-test', core => {
   const LINE_FILLS = { site: 1, building: 1, unit: 1, system: 1, 'service area': 1 };
   function placeLineVals() { const P = call.__file && call.__file.place ? placeById(call.__file.place) : null, up = []; let q = P, g = 0; while (q && g++ < 6) { up.push(q); q = q.parent ? placeById(q.parent) : null; }
     const at = lv => { const x = up.find(y => y.level === lv); return x ? String(x.cols['Name'] || '') : ''; }, s = call.__sys, cur = s && s.cur, area = s && cur ? String((s.areas || {})[cur] || '') : '';
+    if (P && P.level === 'house' && String(setOf('house as its own site') || 'yes').trim().toLowerCase() !== 'no') {   // 1.11.0 (no. 346, Danny 2026-11-16 'five levels the same for every place'): a house row is its own SITE, BUILDING and UNIT, named by its address (never the customer: owners change)
+      const addr = String(placeCols(P)['Address'] || '').trim(), street = addr.split(',')[0].trim(), bn = String(setOf('house building name') || '').trim();
+      return { site: street, building: bn || street, unit: addr, system: s && cur ? String(sysShow((s.labels || {})[cur] || '') || '') : '', 'service area': area }; }
     return { site: at('site'), building: at('building'), unit: (P ? String(placeCols(P)['Unit label'] || '') : '') || area, system: s && cur ? String(sysShow((s.labels || {})[cur] || '') || '') : '', 'service area': area }; }
   function fillPlaceLines() { if (!FCTL || !(call.__file && call.__file.place) || !FCTL.some(F => LINE_FILLS[F.find])) return; try { ensureSys(); } catch (e) {} const v = placeLineVals(), auto = call.__autoFill || {};   /* nothing to fill = nothing touched */
-    FCTL.forEach(F => { if (!LINE_FILLS[F.find]) return; const cur = String(call[F.id] == null ? '' : call[F.id]); if (cur && cur !== auto[F.id]) return; const w = v[F.find] || ''; if (w) call[F.id] = w; else delete call[F.id]; auto[F.id] = w; });
-    call.__autoFill = auto; }
+    let ch = false; FCTL.forEach(F => { if (!LINE_FILLS[F.find]) return; const cur = String(call[F.id] == null ? '' : call[F.id]); if (cur && cur !== auto[F.id]) return; const w = v[F.find] || ''; if (w !== cur) ch = true; if (w) call[F.id] = w; else delete call[F.id]; auto[F.id] = w; });
+    call.__autoFill = auto; return ch; }
   function placesForFind() {   // what Find lists: houses, buildings, units and specials (a site leads to its buildings, which carry its name)
     return ONFILE.list.filter(P => P.active && (P.level !== 'site' || (condoView && condoBuildingsOf(P).length))).map(P => { const c = placeCols(P), site = P.level === 'building' && P.parent && placeById(P.parent);   // 0.36.0 (C7e): a site with buildings too (it opens the condo picker)
       const isUnit = P.level === 'unit' || P.level === 'special', bld = isUnit && P.parent && placeById(P.parent), usite = bld && bld.parent && placeById(bld.parent);   // 0.26.0 (R11)
@@ -16724,6 +16727,7 @@ PROOF_MODULES.define('autofill-test', core => {
       setVal: (id, v) => { if (v === '' || v == null) delete call[id]; else call[id] = v; lsSet(K.call, call); },
       noTags: v => noTags(v), boxView: (id, v) => { const w = MC('pmi-notes', 'view', id, v); return w == null ? v : w; }, boxMerge: (id, v) => { const w = MC('pmi-notes', 'merge', id, v); return w == null ? v : w; },   /* 1.10.0 (no. 343 #4) */
       actLinks: (F, v) => actLinks(F, v), contactPlace: () => contactPlace(),   /* 1.10.0 (no. 343 #1): the contact menu (module entry-ui) */
+      fillLines: () => { let ch = false; try { ch = !!fillPlaceLines(); } catch (e) {} if (ch) { lsSet(K.call, call); try { renderCanvas(); paintStrip(); } catch (e) {} } return ch; },   /* 1.11.0 (no. 346): an open call shown with blank place lines fills them */
       reportOrder: () => (callView.order || []).slice(),   /* 1.09.0 (no. 340 #6): the report's own order (the arrows), notes included */
       setValChecked: (id, v) => { if (v === '' || v == null) delete call[id]; else call[id] = v; lsSet(K.call, call); try { refreshDiff(id); paintDiffs(); } catch (e) {} },   /* 0.98.1: + the file check of that box (mfg-date) */ applyVis: () => applyVis(), bullet: () => BUL(),
       closeBoxes: () => closeAllBoxes(),

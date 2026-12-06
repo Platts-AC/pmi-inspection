@@ -1420,3 +1420,6 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 
 ## 1.10.1 (Prompts no. 344)
 - core/02 themeVars(): <style id="proof-theme-vars"> = --th-<role> for every TH_ROLES row, dark (body:not(.light-theme)) and light (body.light-theme), from THEME or the defaults; written at start and on every applyTheme. Module CSS uses var(--th-<role>, #hex) (the scan skips var() declarations). New roles pass / fail / lit / ontext. tools/sheet-first-scan.js: only var(--th-*, #hex) fallbacks are sheet-backed; the TH_ROLES block is skipped.
+
+## 1.11.0 (Prompts no. 346)
+- core/11 placeLineVals: a Level house place = site / building / unit from its Address (Settings 'House as its own site', 'House building name'); fillPlaceLines returns whether it changed; core.fillLines() (door) fills + redraws, called by entry-ui on 'shown'.
