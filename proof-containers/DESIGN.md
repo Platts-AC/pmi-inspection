@@ -1417,3 +1417,6 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 
 ## 1.10.0 (Prompts no. 343)
 - modules/32-entry-ui.js: the contact menu (Settings Contact buttons = tap the value; core.actLinks / contactPlace doors; reuses #proof-fmenu with class pp-contact). modules/45-pmi-notes.js: hideBox (core/17 visPlan), view / merge (core/03 boxValOf, core/09 input, core.boxView / boxMerge for the pop-up). core/01 noTags (History hg, Compare). modules/12: Summary notes placed by each Field's line (mark) or its equipment head; Repair notes under the model / serial line. core/14 paintStrip: the two-line Add system.
+
+## 1.10.1 (Prompts no. 344)
+- core/02 themeVars(): <style id="proof-theme-vars"> = --th-<role> for every TH_ROLES row, dark (body:not(.light-theme)) and light (body.light-theme), from THEME or the defaults; written at start and on every applyTheme. Module CSS uses var(--th-<role>, #hex) (the scan skips var() declarations). New roles pass / fail / lit / ontext. tools/sheet-first-scan.js: only var(--th-*, #hex) fallbacks are sheet-backed; the TH_ROLES block is skipped.
