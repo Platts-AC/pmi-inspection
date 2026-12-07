@@ -1485,6 +1485,18 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.21.1 (Prompts no. 357), door 40 unchanged
+Scan round 7 (bench run 7: no wrong value ticked; this round removes taps). core/07-scan.js only, plus two Settings and one Label.
+- scanTagFix, the second read: rows are cleaned first (two 'number word' pairs in one row split; 'MODEL X' with no colon; a row that starts with its
+  value kept whole; a refrigerant name is not a number). `same(line)` decides: numbers, the charge in lb / oz / kg (CHG_X), deg C against deg F, a
+  model / serial held anywhere in the row. A 'differ' needs: not an 'a/b' row, not a value another placed line carries, not a line another row
+  confirmed (`conf2`), and for a key-word-only match one rating word + one plain value. TAGROW_KEYS are whole words (+ 'part').
+- Circuits: Settings 'Scan circuit words' / 'Scan circuit boxes' (sheet first; fallbacks in core/02).
+- A tag line on a reading box with Equipment (History view 'readings') -> that Field's rated column by its words, else `tagonly`.
+- `plaus: 'nosecond'` (Labels scan.plaus.nosecond): a model / serial left pending by the second read.
+- scanRows(text, read, V) -> scanRows0(..., call): `read.bench` gives a clean call with an empty place (the Scan bench).
+Code-only: the lb / oz / kg / deg C factors (physics), the refrigerant pattern R-<digits><letter>, the second read's key words (as 1.21.0).
+
 ## 1.21.0 (Prompts no. 356), door 40 unchanged
 - core/07: scanTagFix: same key + different values -> plaus 'twovals' (both); volts groups -> plaus 'volts2' (Settings 'Tag supply
   voltage'); TAGROW_KEYS / keysOf, value-first rows, cand / byKey, r.pend -> tworeads (both values) or r.skip2 (clear) / faint;
