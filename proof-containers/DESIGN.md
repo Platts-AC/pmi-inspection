@@ -1484,3 +1484,10 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   same amps twice; heat table fold (noteOnly row); scanPlaus: L0 (no heat lines) for multiV, 'same' not for fuse / breaker / heat;
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
+
+## 1.21.0 (Prompts no. 356), door 40 unchanged
+- core/07: scanTagFix: same key + different values -> plaus 'twovals' (both); volts groups -> plaus 'volts2' (Settings 'Tag supply
+  voltage'); TAGROW_KEYS / keysOf, value-first rows, cand / byKey, r.pend -> tworeads (both values) or r.skip2 (clear) / faint;
+  scanPlaus2 'fusemca'; scanCharge colon + 'n (m) OZ (KG)'; scanCapText '(= x uF by rated + %)'; the same amps twice also for a motor row.
+- core/10: Save to 'show: Equipment.<cols>' -> F.showCols (saveTab '', saveCols []); core/11: f.specShow, specOf falls back to it;
+  window.__proofFctl (tests). modules/67 + core/14: skip2 in Mapped.
