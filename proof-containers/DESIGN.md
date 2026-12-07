@@ -1476,3 +1476,11 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   mine (on its line, plausWith both values) / placed by Tag words (second) / shown rating-like / fine; scanPlaus2 free checks (mcalow,
   fusesize, lra); review .ps-row.fine + .ps-finebtn (scanS.showFine; CSS in make.py). modules/67: bModel() (Settings 'Bench AI model'),
   fine rows folded. Code.gs door 39: two prompt sentences only.
+
+## 1.20.0 (Prompts no. 355) + door 40
+- core/07: isHeatW, tagTol (Settings 'Tag check tolerance amps'); scanTidy: fuse-or-breaker line -> two lines (l.fb), heat kW watts; scanRows
+  per line: isHeat (no twin, no gen, no Tag words), Delta T, the Tag words cover rule (60 %), number box / number rating (aside notnum),
+  capHint + 'Capacitor Rated MFD', tag-photo capacitor volts; after the loop: bench vs rated (+ variation) -> aside notuf / capOff; the
+  same amps twice; heat table fold (noteOnly row); scanPlaus: L0 (no heat lines) for multiV, 'same' not for fuse / breaker / heat;
+  scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
+- Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.

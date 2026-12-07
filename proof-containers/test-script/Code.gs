@@ -1,4 +1,4 @@
-// DOOR 39 - 2026-12-06 - reader rule: on a Capacitor Under Load screen the capacitance comes only from that part (the Electrical top tile is never uF); a charge needs a number
+// DOOR 40 - 2026-12-06 - reader wording: tag rows as plain 'LABEL: value' (no 'WORDS PRINTED'), printed words on every line, heat-kit table lines, a capacitor's voltage rating, fuse vs breaker
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
 // door-35 (proof 0.95.1, Prompts no. 320 item 8; PASTE NEEDED): a cell the sheet's DATA VALIDATION refuses (e.g. Equipment Metering 'TXV/EXV'
@@ -149,7 +149,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-39', DOOR_NO_ = 39;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-40', DOOR_NO_ = 40;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
@@ -891,6 +891,11 @@ function aiPrompt_(mode, labels, hint, kind, auto, words) {
     'A blank on a meter screen (--, ---, ENTER, LINK TOOL, an empty tile) is not a value: leave that line out. ' +
     'INRUSH (AAC Inrush, Inrush Current) is the start-up surge, never a running amps reading: give it as Compressor Inrush Amps when that label is listed, else with its printed words and listed false. A 0.0 VAC shown beside an amps reading is not a Line Voltage: leave it out. ' +
     'A Fieldpiece ELECTRICAL screen\'s top tile is amps or volts by its own unit (AAC, VAC, AAC Inrush): never a capacitance (uF / MFD). The capacitance is only the value printed as MFD or uF in the Capacitor Under Load part. An amps reading whose screen does not name the motor keeps its printed words with listed false (never guess Compressor or Outdoor Fan). ' +
+    // door-40 (proof 1.20.0, Prompts no. 355; bench run 5)
+    '"printed" must be filled on EVERY line (the tag\'s or screen\'s own words beside that value); never leave it empty. ' +
+    'A HEATER / HEAT KIT TABLE on a tag (rows of heater models with kW, MIN CKT AMP, MFS/MCB per kit) is NOT the unit\'s own rating: give those rows only as Heat kit, Heat kit kW, Heat kit MCA, Heat kit MOCP, and never as MCA, Max fuse or Max breaker. The unit\'s own MCA and fuse are printed outside that table; if you cannot find them, leave them out. ' +
+    'MAX FUSE is the fuse line, MAX BREAKER the breaker line; one value printed for both (MAX FUSE OR CKT BKR, MFS/MCB) is given once as Max fuse with its printed words. The MCA is always smaller than the max fuse: if your MCA is the larger number you have swapped two rows; look again. ' +
+    'The 370 or 440 VAC printed on a capacitor is its voltage RATING: leave it out (never Capacitor Volts, never Capacitor Rated). A box that takes a number gets a number: never a word such as LABEL or SEE CHART; leave that line out. ' +
     // door-39 (proof 1.19.0, Prompts no. 354 d / h; bench runs 3 + 4: IMG_8612 gave the top tile as 'Capacitance' and left out the rated / result rows)
     'A screen with a CAPACITOR UNDER LOAD part: the capacitance, the rated MFD and the variation come ONLY from that part, and you must give ALL of its rows that show a number (Capacitor Rated, the MFD result as Capacitor MFD, Capacitor Variation, Capacitor Volts, Capacitor Amps), each with its printed words. The big ELECTRICAL tile at the top of that screen is the live amps or volts: it is NEVER Capacitance, Capacitor MFD or uF, whatever number it shows. ' +
     'FACTORY CHARGE needs a weight: the refrigerant name alone (R-410A) is the Refrigerant line, never the Factory charge. ' +
@@ -1097,7 +1102,7 @@ function actionAi_(b) {
   return res;
 }
 // test-door-34: json = ask for the JSON reply (schema + a fixed thinking budget on 2.5 models); a 400 for the schema = once more without it
-var AI_ROWS_PROMPT_ = 'The image is a photo of an equipment data tag or nameplate. TRANSCRIBE IT ROW BY ROW: one line per printed row, as "WORDS PRINTED: value", copied exactly, top to bottom, every row. Do not explain, do not rename, do not skip rows. A row you cannot read clearly: write its words then "?" (never guess a value). If nothing is readable, reply with the single word UNREADABLE.';   // door-38
+var AI_ROWS_PROMPT_ = 'The image is a photo of an equipment data tag or nameplate. TRANSCRIBE IT ROW BY ROW, top to bottom, every row. Write each row on its own line as the label printed on the tag, then a colon, then the value printed beside it, copied exactly (for example  MIN CKT AMP: 29.0  or  COMPRESSOR RLA: 15.9). A row that holds several label-and-value pairs: one line per pair. Start each line with the tag\'s own label text; add no words of your own, no prefix and no question marks. A value you cannot read clearly: write the label, the colon, then a single ? in place of the value (never guess a value). A line of plain text with no value: copy it as it is. If nothing is readable, reply with the single word UNREADABLE.';   // door-38; door-40 (proof 1.20.0, no. 355): the old example 'WORDS PRINTED: value' was copied literally by gemini-2.5 onto every row
 var AI_SCHEMA_ = { type: 'OBJECT', properties: { kind: { type: 'STRING' }, unit: { type: 'STRING' }, reason: { type: 'STRING' } /* door-37 */, legible: { type: 'STRING' } /* door-38 */, lines: { type: 'ARRAY', items: { type: 'OBJECT', properties: { label: { type: 'STRING' }, value: { type: 'STRING' }, sure: { type: 'BOOLEAN' }, unit: { type: 'STRING' }, volts: { type: 'STRING' }, printed: { type: 'STRING' }, uom: { type: 'STRING' }, listed: { type: 'BOOLEAN' } /* door-38 */ }, required: ['label', 'value'] } } }, required: ['lines'] };
 function aiGen_(model, json) { var g = { temperature: 0 }; if (!json) return g; g.responseMimeType = 'application/json'; g.responseSchema = AI_SCHEMA_; if (/^gemini-2\.5/.test(model)) g.thinkingConfig = { thinkingBudget: 1024 }; return g; }
 // test-door-34: the reader's text -> { text (the old 'Label: value' lines, sure ones only, for pages before proof 0.93.0), items, kind, unit }; plain lines stay as they are
