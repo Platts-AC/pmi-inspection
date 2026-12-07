@@ -1485,6 +1485,23 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.22.0 (Prompts no. 358) + door 41: the Equipment library lookup (read only)
+Where: the end of core/07-scan.js (one section); door: library_() in test-script/Code.gs; harness: o.books (other spreadsheets openById may open).
+- Data: LIB (the door's answer, kept under 'proofc-library.v1') -> libParse() -> LIBX { rows: [{ tab, id, model, prod, verified, needs, cells }],
+  map: [{ tab, cols, eq, how }] }. libBoot() runs after every applied sheet copy (core/12), libFetch() at most once a minute.
+- libHits(model, prod): exact on letters + digits (the product no. first), else near (one character off / the same start, 6+ characters).
+- libTarget(slot, column): the Field with Save to Equipment.<column> AND Equipment = the model box's slot; a 'spec' Field = its rated column
+  ({ k: 'r' }), else the box ({ k: 'f' }). No such Field = the value is not offered (Brand, Tons, Voltage, Phase have no Field today).
+- libLines(): review rows shaped as scan rows (read id 'LIB...', mode 'library', r.lib = the library Row Id), so the review sheet, the tick rules,
+  the list check, Fill, Undo and the Save path are the scan's own. plaus codes: libnv, libfile, libnear, libtwo, libneeds, libmodel, libcheck.
+- paintLibChips() (called from paintFromTags): the chip; libOpen(fieldId): the review; libAfterScan(): the row joins a tag read's review.
+- paintSrcColours(): the bar (box-shadow, Theme roles Faint / Accent cyan / Amber) from call.__from[..].scan ('library' / a scan mode) or the value on file.
+- Danny 09:46 / Task no. 359: libTabsOf(slot) (Settings 'Library tabs by slot') limits the search; a map row's Slot sends a value to another
+  piece (Metering -> Indoor 1, How 'indoor part'); no Field for the column on that piece = an aside row 'nofield' (shown, never filled);
+  blank words (unknown / NA / none); 'by voltage' takes the volts from the column names; LIB_MAP_START only when LIB.map is null (no tab).
+Code-only: the match rule; the How kinds; 'near' = one character off or the same start; the chip's box shape (its font size = Settings 'Library
+chip font size', its colours = Theme roles).
+
 ## 1.21.1 (Prompts no. 357), door 40 unchanged
 Scan round 7 (bench run 7: no wrong value ticked; this round removes taps). core/07-scan.js only, plus two Settings and one Label.
 - scanTagFix, the second read: rows are cleaned first (two 'number word' pairs in one row split; 'MODEL X' with no colon; a row that starts with its

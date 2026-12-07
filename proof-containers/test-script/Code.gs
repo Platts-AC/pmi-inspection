@@ -1,4 +1,4 @@
-// DOOR 40 - 2026-12-06 - reader wording: tag rows as plain 'LABEL: value' (no 'WORDS PRINTED'), printed words on every line, heat-kit table lines, a capacitor's voltage rating, fuse vs breaker
+// DOOR 41 - 2026-12-07 - new READ-ONLY op 'library': reads the 'PMI Equipment library' sheet (id + tabs from the live sheet's Settings) and the 'Library map' tab; nothing is written
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
 // door-35 (proof 0.95.1, Prompts no. 320 item 8; PASTE NEEDED): a cell the sheet's DATA VALIDATION refuses (e.g. Equipment Metering 'TXV/EXV'
@@ -149,7 +149,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-40', DOOR_NO_ = 40;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-41', DOOR_NO_ = 41;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
@@ -303,7 +303,7 @@ function accessMap_() { var T = tabOf_(ss_(), 'Access'), out = {}; if (!T) retur
     var known = !ro || has_(ROLE_RANK_, ro);   // test-door-27 (Q3): blank = tech (old rows); a typo = viewer, never tech
     out[e] = { person: String(cp >= 0 ? r[cp] : '').trim() || String(r[ce]).trim(), role: !ro ? 'tech' : known ? ro : 'viewer', roleBad: known ? '' : String(cr >= 0 ? r[cr] : '').trim().slice(0, 40), look: look }; }); return out; }
 function ownerFallback_(email) { var o = settingOf_(ss_(), 'Template owner').split(',').map(normC_).filter(function (x) { return x; }); return o.indexOf(normC_(email)) >= 0; }   // test-door-20: one round only
-var NEED_ = { benchList: 'owner', benchPhoto: 'owner', benchSave: 'owner', /* door-36 */ history: 'viewer', photoGet: 'viewer', tplSave: 'owner', addPlaces: 'tech', saveVisit: 'tech', newSite: 'tech', editSite: 'tech', ai: 'tech', whereAmI: 'tech', replace: 'tech', clear: 'tech' };
+var NEED_ = { library: 'viewer', /* door-41: read only, equipment specs only */ benchList: 'owner', benchPhoto: 'owner', benchSave: 'owner', /* door-36 */ history: 'viewer', photoGet: 'viewer', tplSave: 'owner', addPlaces: 'tech', saveVisit: 'tech', newSite: 'tech', editSite: 'tech', ai: 'tech', whereAmI: 'tech', replace: 'tech', clear: 'tech' };
 function roleOk_(who, op) { var need = has_(NEED_, op) ? NEED_[op] : 'tech'; if (op === 'tplSave' && who.role !== 'viewer' && ownerFallback_(who.email)) return true;   // test-door-21 (R3): B37 here only
   return ROLE_RANK_[who.role] >= ROLE_RANK_[need]; }
 function verifyGoogleToken_(tok) {
@@ -842,6 +842,7 @@ function doPost(e) {
     if (b.op === 'photo') return out_(photo_(b));   // door-29
     if (b.op === 'photoEdit') return out_(photoEdit_(b));
     if (b.op === 'photoGet') return out_(photoGet_(b));
+    if (b.op === 'library') return out_(library_(b));   // door-41 (proof 1.22.0, Prompts no. 358): the Equipment library, read only
     if (b.op === 'benchList') return out_(benchList_(b));   // door-36 (proof 1.14.0, Prompts no. 350): the scan bench, owner only, read only
     if (b.op === 'benchPhoto') return out_(benchPhoto_(b));
     if (b.op === 'benchSave') return benchSave_(b);
@@ -1292,6 +1293,26 @@ function photoGet_(b) { book_(); var id = String(b.fileId || '').replace(/[^A-Za
 // to the 'Bench reads' tab. benchList / benchPhoto only read that folder (its id comes from the page: Settings 'Bench folder'); benchSave
 // only appends to 'Bench reads' (made once). Nothing else on the sheet is touched.
 var BENCH_TAB_ = 'Bench reads', BENCH_COLS_ = ['Read at', 'Photo', 'Photo file', 'Model', 'Kind', 'Lines', 'Right', 'Expected', 'Score', 'Answer', 'App version', 'Status', 'Error', 'Mapped'] /* door-37: + App version, Status, Error; door-38: + Mapped (what the app did with each line) */, BENCH_MAX_ = 100;
+// door-41 (proof 1.22.0, Prompts no. 358; Danny 2026-12-07): the EQUIPMENT LIBRARY, READ ONLY. The library is ANOTHER spreadsheet ('PMI Equipment
+// library': one row per model ever seen). Its id comes from the live / test sheet's own Settings 'Equipment library sheet' on the door side, never
+// from the request (b.sheet / b.id are ignored); only the tabs named in Settings 'Equipment library tabs' are read (code fallback LIB_TABS_), each as
+// its header row + rows (display values). The same answer carries this sheet's 'Library map' tab (which library column goes to which Equipment
+// column). This op writes NOTHING, anywhere: there is no write code for the library in this door. Blank Settings = { ok, off: true }.
+var LIB_TABS_ = 'Condensers, Heat pumps, Air handlers, Furnaces, Package units, Mini-splits', LIB_MAX_TABS_ = 12, LIB_MAX_ROWS_ = 3000, LIB_MAX_COLS_ = 80;
+function library_(b) {
+  var bk = book_(), id = '', names = '';
+  try { id = String(settingOf_(bk, 'Equipment library sheet') || '').trim(); names = String(settingOf_(bk, 'Equipment library tabs') || '').trim(); } catch (e) { id = ''; }
+  var map = null; try { var M = bk.getSheetByName('Library map'); if (M && M.getLastRow() >= 1) { var mg = M.getRange(1, 1, Math.min(M.getLastRow(), 500), Math.min(M.getLastColumn(), 12)).getDisplayValues(); map = { head: mg[0].map(function (h) { return String(h).trim(); }), rows: mg.slice(1).filter(function (r) { return r.join('').trim() !== ''; }) }; } } catch (e) { map = null; }
+  if (!id) return { ok: true, version: SCRIPT_VERSION, off: true, tabs: {}, map: map };
+  if (!/^[A-Za-z0-9_-]{20,}$/.test(id)) return { ok: false, error: 'Settings Equipment library sheet is not a sheet id.' };
+  var ss = null; try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; }
+  if (!ss) return { ok: false, error: 'The Equipment library sheet could not be opened (Settings Equipment library sheet).' };
+  var list = (names || LIB_TABS_).split(',').map(function (x) { return String(x).trim(); }).filter(function (x) { return x && !/^undo\b/i.test(x); }).slice(0, LIB_MAX_TABS_), out = {}, missing = [];
+  list.forEach(function (n) { var sh = null; try { sh = ss.getSheetByName(n); } catch (e) { sh = null; } if (!sh) { missing.push(n); return; }
+    var lr = Math.min(sh.getLastRow(), LIB_MAX_ROWS_ + 1), lc = Math.min(sh.getLastColumn(), LIB_MAX_COLS_); if (lr < 1 || lc < 1) { out[n] = { head: [], rows: [] }; return; }
+    var g = sh.getRange(1, 1, lr, lc).getDisplayValues(); out[n] = { head: g[0].map(function (h) { return String(h).trim(); }), rows: g.slice(1).filter(function (r) { return r.join('').trim() !== ''; }) }; });
+  return { ok: true, version: SCRIPT_VERSION, tabs: out, missing: missing, map: map };
+}
 function benchFolder_(b) { var id = ''; try { id = String(settingOf_(book_(), 'Bench folder') || '').trim(); } catch (e) { id = ''; }   // door-38 (Task no. 353 F, Danny 10:29): the folder comes from the SHEET's Settings on the door side, never from the request (b.folder is ignored)
   if (!/^[A-Za-z0-9_-]{10,}$/.test(id)) return null; try { var f = DriveApp.getFolderById(id); return f.isTrashed() ? null : f; } catch (e) { return null; } }
 function benchList_(b) { var f = benchFolder_(b); if (!f) return { ok: false, error: 'The bench folder could not be opened (Settings Bench folder).' };
