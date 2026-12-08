@@ -1,4 +1,4 @@
-// DOOR 41 - 2026-12-07 - new READ-ONLY op 'library': reads the 'PMI Equipment library' sheet (id + tabs from the live sheet's Settings) and the 'Library map' tab; nothing is written
+// DOOR 42 - 2026-12-07 - a NEW place's equipment in the same save: a new piece goes ONLY to the call's own place (the one this save made, or the open one), takes the RATINGS a reviewed scan gives it (flag rating) and logs them to Changes; nothing else changed
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
 // door-35 (proof 0.95.1, Prompts no. 320 item 8; PASTE NEEDED): a cell the sheet's DATA VALIDATION refuses (e.g. Equipment Metering 'TXV/EXV'
@@ -149,7 +149,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-41', DOOR_NO_ = 41;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-42', DOOR_NO_ = 42;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
@@ -165,6 +165,9 @@ var MAX_CHANGES = 60;          // file changes in one save
 var PIECE_COPY = ['Place Id', 'System Id', 'System label', 'Service area', 'Slot', 'Type'];   // a new piece keeps these from the one it replaces; ratings start BLANK (CT-19)
 var PIECE_IDENT = ['Brand', 'Model', 'Serial', 'Mfg date', 'Refrigerant', 'Metering', 'Notes', 'Place Id', 'System Id', 'System label', 'Service area', 'Slot', 'Type',
   'Product no.', 'MCA', 'Factory charge', 'Blower HP', 'Motor type', 'Heat kit', 'Heat kit kW', 'Heat kit MCA', 'Heat kit MOCP', 'Location'];   // test-door-23 (Task no. 239 R4): + Location   // test-door-15 (Task no. 219 R3): the data-tag facts of a piece (proof 0.62.0 Fields) too; still never a rating   // test-door-6 (R9): the ONLY columns a new piece takes from the page (never ratings)
+// door-42 (proof 1.23.0, Prompts no. 360; Danny's live call 2026-12-07): the rating columns a NEW piece may take, and only when the change says
+// rating: true (the page sends that for a rating the tech ticked in a scan / library review; R9 stays for everything else: no old unit's ratings)
+var PIECE_RATING_ = ['RLA', 'LRA', 'ODF FLA', 'ODF HP', 'IDF FLA', 'Herm cap', 'ODF cap', 'IDF cap', 'Target SC', 'Filter size', 'Rated static', 'Max fuse', 'Max breaker', 'Tons'];
 var FOLLOW_COLOR = '#fde68a';  // the Visits 'Follow-up' column's color when it holds a question
 // test-door-3 (R5): the ONLY columns of Places / Equipment that hold numbers; every other column is Plain text, whatever its old cell held
 // (so '0405', '0012345', '1/12' keep their form). A number column gets a number only when the value is a plain number.
@@ -549,12 +552,14 @@ function fileChanges_(ss, b, fixed, at) {
     if (!t || t.col(String(c.col)) < 0) { res.status = 'missing'; return; }
     if (c.choice === 'addPiece' && c.tab === 'Equipment') {   // test-door-5 (C7d): a new piece; sent again = the same row, its cell set in place
       var aid = String(c.newId || c.record || ''); if (!/^EQ-[A-Za-z0-9-]{4,80}$/.test(aid)) { res.status = 'missing'; return; }
-      if (PIECE_IDENT.indexOf(String(c.col)) < 0) { res.status = 'missing'; return; }   // test-door-6 (R9): never a rating
+      if (PIECE_IDENT.indexOf(String(c.col)) < 0 && !(c.rating === true && PIECE_RATING_.indexOf(String(c.col)) >= 0)) { res.status = 'missing'; return; }   // test-door-6 (R9): never a rating; door-42: except one a reviewed scan gave (rating: true)
       var ar = t.rowOf('Piece Id', aid), nv5 = res['new'], ov5 = String(c.old == null ? '' : c.old).trim();
       if (ar) { var av = t.get(ar, c.col); if (normC_(av) === normC_(nv5)) { res.status = 'already'; res.newId = aid; return; }
         if (normC_(av) !== normC_(ov5)) { res.status = 'changed'; res.now = av; res.newId = aid; return; }   // test-door-6 (R3): the old-value guard
         t.set(ar, c.col, nv5); log('Equipment', aid, c.col, av, nv5, 'New equipment'); res.status = 'applied'; res.newId = aid; return; }
-      var pc5 = c.piece || {}, pl5 = String(pc5['Place Id'] || fixed['Place Id'] || '').trim(), sy5 = String(pc5['System Id'] || '').trim(), sl5 = String(pc5['Slot'] || '').trim();
+      var pc5 = c.piece || {}, pl5 = String(pc5['Place Id'] || fixed['Place Id'] || '').trim(); if (!pl5 || /^(NU|PH)-/.test(pl5)) pl5 = String(out.placeId || '').trim();   // door-42: the place THIS save just made (a new customer / a new unit): its equipment in the same save
+      { var own5 = String(out.placeId || fixed['Place Id'] || '').trim(); if (own5 && !/^(NU|PH)-/.test(own5)) pl5 = own5; }   // door-42 (Task no. 361 B): a new piece is written ONLY to the call's own place (the one this save made, else the visit's Place Id), never to a Place Id the request names by itself
+      var sy5 = String(pc5['System Id'] || '').trim(), sl5 = String(pc5['Slot'] || '').trim();
       if (!pl5 || !sy5 || !sl5) { res.status = 'missing'; return; }
       var ic5 = t.col('Piece Id'), pc_ = t.col('Place Id'), sc5 = t.col('System Id'), lc5 = t.col('Slot'), stc5 = t.col('Status'), clash = '';
       t.all().forEach(function (x) { if (!clash && String(x[pc_]).trim() === pl5 && String(x[sc5]).trim() === sy5 && String(x[lc5]).trim() === sl5 && normC_(x[stc5]) === 'active') clash = String(x[ic5]).trim(); });
@@ -563,6 +568,7 @@ function fileChanges_(ss, b, fixed, at) {
       Object.keys(pc5).forEach(function (k) { if (t.col(k) >= 0 && !(k in o5) && PIECE_IDENT.indexOf(k) >= 0) o5[k] = String(pc5[k] == null ? '' : pc5[k]).trim(); }); o5[String(c.col)] = nv5;   // test-door-6 (R9)
       t.append(o5); log('Equipment', aid, 'Piece', '', aid + ' (' + sy5 + ' ' + sl5 + ')', 'New equipment');
       PIECE_IDENT.forEach(function (k) { if (META_COLS_.indexOf(k) < 0 && t.col(k) >= 0 && String(o5[k] == null ? '' : o5[k]).trim()) log('Equipment', aid, k, '', o5[k], 'New equipment'); });   // test-door-6 (R3): every field it is made with
+      if (c.rating === true && PIECE_IDENT.indexOf(String(c.col)) < 0 && String(nv5).trim()) log('Equipment', aid, c.col, '', nv5, 'New equipment');   // door-42 (Task no. 361 A3): the rating the piece is MADE with is in Changes too
       res.status = 'applied'; res.newId = aid; return;
     }
     var r = t.rowOf(idCol, c.record); if (!r) { res.status = 'missing'; return; }

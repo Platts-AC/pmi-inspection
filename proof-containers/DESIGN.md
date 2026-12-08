@@ -1485,6 +1485,26 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.23.0 (Prompts no. 360) + door 42: the live-call flow
+Task's pre-release review (Prompts no. 361, K364) fixed before the release (Danny 2026-12-07 19:12, still 1.23.0 / door 42, never published before):
+- woAttach: a place attached AFTER a tag scan / typed values keeps EVERY non-blank value already on the call (model, serial, MCA, charge, readings, capacitor entries, sources), not only this Fill's ids. Undo right after a Fill that attached a place puts the whole call back (no place yet).
+- core/13 settleOn: a scanned rating the door answers 'changed' is never marked applied: the normal conflict card opens (Keep mine / Take the sheet's / Later) and it counts in 'N to check'. Card title 'Rated <column>' is code-only (the column name comes from the sheet).
+- Door 42: the rating a new piece is made with is logged to Changes; a new piece is written only to the call's own place (the place this save made, else the visit's Place Id).
+- Tests: test-proof-livecall.js T11-T13, test-proof-door6.js B9.
+- core/07 scanFill: `other` (the 0.76.0 'another customer' hold) is gone; with a place open and a foreign work order the review carries
+  `woAsk` (two buttons in the sheet: newcall / sameplace). After the fill, with NO place: woSettle() -> woView(match) { exact, bld, also } ->
+  woAttach(place, keptIds) (loadSiteNow with the scanned values as `extra`, then the held ratings and call.__from put back) or a unit in
+  waiting (NU-<building>-<label>, as condoPick) or nothing (the door makes the house at Save). woMatchHtml = one status line (+ 'Also on file').
+- Ratings: specBag() (core/11) = call.__file.spec, or call.__spec[<system>] while the call has no place; specOf / the tick pass / Fill / the
+  Visits rating values read it. call.__from[sys:Fid#col] keeps `was` (the file's value before this call's scans).
+- core/14 sysChanges: a save that will make a place (newPlaceOf()) gets an 'add' plan { np: true }: addPiece changes for the typed identity lines
+  and for every held rating (rating: true), with NO Place Id (door 42 uses the place the save made). No bare piece for an np plan.
+- core/13 fileChanges: + one change per scanned rating on a piece ON FILE (key Fid#col; add / typo with the old-value guard); settleOn marks it.
+- Door 42 (test-script/Code.gs oneChange_ addPiece): PIECE_RATING_ columns when c.rating === true; a blank / NU- / PH- Place Id = out.placeId.
+- core/09: start-new-customer skips the house-or-condo question when the typed address answers it; openSiteBuilder parks a draft of another name
+  (K_SITEPARK) instead of asking.
+- Target SC: the 1.21.1 'no tag line on a reading box' rule now needs Pre-fill 'spec' (a measured box); Pre-fill 'yes' = a tag box.
+
 ## 1.22.0 (Prompts no. 358) + door 41: the Equipment library lookup (read only)
 Where: the end of core/07-scan.js (one section); door: library_() in test-script/Code.gs; harness: o.books (other spreadsheets openById may open).
 - Data: LIB (the door's answer, kept under 'proofc-library.v1') -> libParse() -> LIBX { rows: [{ tab, id, model, prod, verified, needs, cells }],
