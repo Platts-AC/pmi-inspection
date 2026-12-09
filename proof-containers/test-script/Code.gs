@@ -1,4 +1,4 @@
-// DOOR 42 - 2026-12-07 - a NEW place's equipment in the same save: a new piece goes ONLY to the call's own place (the one this save made, or the open one), takes the RATINGS a reviewed scan gives it (flag rating) and logs them to Changes; nothing else changed
+// DOOR 43 - 2026-12-09 - a new house whose street is spelled another way (Aliases tab, Kind 'street': A1A = Hwy A1A) is the SAME house, not a second Places row; a new piece may carry Voltage and Phase; nothing else changed
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
 // door-35 (proof 0.95.1, Prompts no. 320 item 8; PASTE NEEDED): a cell the sheet's DATA VALIDATION refuses (e.g. Equipment Metering 'TXV/EXV'
@@ -149,7 +149,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-42', DOOR_NO_ = 42;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-43', DOOR_NO_ = 43;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
@@ -164,7 +164,7 @@ var CHANGES_TAB = 'Changes';
 var MAX_CHANGES = 60;          // file changes in one save
 var PIECE_COPY = ['Place Id', 'System Id', 'System label', 'Service area', 'Slot', 'Type'];   // a new piece keeps these from the one it replaces; ratings start BLANK (CT-19)
 var PIECE_IDENT = ['Brand', 'Model', 'Serial', 'Mfg date', 'Refrigerant', 'Metering', 'Notes', 'Place Id', 'System Id', 'System label', 'Service area', 'Slot', 'Type',
-  'Product no.', 'MCA', 'Factory charge', 'Blower HP', 'Motor type', 'Heat kit', 'Heat kit kW', 'Heat kit MCA', 'Heat kit MOCP', 'Location'];   // test-door-23 (Task no. 239 R4): + Location   // test-door-15 (Task no. 219 R3): the data-tag facts of a piece (proof 0.62.0 Fields) too; still never a rating   // test-door-6 (R9): the ONLY columns a new piece takes from the page (never ratings)
+  'Product no.', 'MCA', 'Factory charge', 'Blower HP', 'Motor type', 'Heat kit', 'Heat kit kW', 'Heat kit MCA', 'Heat kit MOCP', 'Location', 'Voltage', 'Phase'];   // door-43: + Voltage, Phase (data-tag facts, not ratings)   // test-door-23 (Task no. 239 R4): + Location   // test-door-15 (Task no. 219 R3): the data-tag facts of a piece (proof 0.62.0 Fields) too; still never a rating   // test-door-6 (R9): the ONLY columns a new piece takes from the page (never ratings)
 // door-42 (proof 1.23.0, Prompts no. 360; Danny's live call 2026-12-07): the rating columns a NEW piece may take, and only when the change says
 // rating: true (the page sends that for a rating the tech ticked in a scan / library review; R9 stays for everything else: no old unit's ratings)
 var PIECE_RATING_ = ['RLA', 'LRA', 'ODF FLA', 'ODF HP', 'IDF FLA', 'Herm cap', 'ODF cap', 'IDF cap', 'Target SC', 'Filter size', 'Rated static', 'Max fuse', 'Max breaker', 'Tons'];
@@ -214,6 +214,12 @@ function addrKey_(a) {   // test-door-3 (R4): '123 Test St' -> '123 test', '400 
   while (w.length > 2 && STREET_WORDS[w[w.length - 1]]) w.pop();
   return (w.join(' ') + (unit ? ' #' + unit : '')).trim();
 }
+// door-43 (Prompts no. 363 item 1): street names that are the same street (Aliases tab: Kind 'street', Short = Long; 'A1A' = 'Hwy A1A').
+// Used ONLY to compare (is this new house already on file?); the Address key written on file is never changed by it.
+function streetAliases_(ss) { var m = {}; try { var A = tabOf_(ss, 'Aliases'); if (!A) return m; var kc = A.col('Kind'), sc = A.col('Short'), lc = A.col('Long'); if (kc < 0 || sc < 0 || lc < 0) return m;
+    A.all().forEach(function (x) { if (String(x[kc]).trim().toLowerCase() !== 'street') return; var s = addrKey_('1 ' + x[sc]).slice(2), l = addrKey_('1 ' + x[lc]).slice(2); if (s && l && s !== l) m[s] = l; }); } catch (e) {} return m; }
+function aliasKey_(key, m) { var k = String(key == null ? '' : key).trim().toLowerCase(), u = '', i = k.indexOf(' #'); if (i >= 0) { u = k.slice(i); k = k.slice(0, i); }
+  var sp = k.indexOf(' '); if (sp < 0) return k + u; var num = k.slice(0, sp), rest = k.slice(sp + 1), n = 0; while (m[rest] && n++ < 3) rest = m[rest]; return num + ' ' + rest + u; }
 var digits_ = function (v) { var d = String(v == null ? '' : v).replace(/\D/g, ''); return d.length === 11 && d[0] === '1' ? d.slice(1) : d; };   // R10
 
 // ===================================== TWEAKS SAVER =================================================
@@ -533,11 +539,11 @@ function fileChanges_(ss, b, fixed, at) {
     np = null;
   }
   if (np && np.cols && String(np.cols['Customer'] || '').trim() && String(np.cols['Address'] || '').trim()) {
-    var P = T('Places'), pid = 'P-' + vid.replace(/^V-/, ''), key = addrKey_(np.cols['Address']);
+    var P = T('Places'), pid = 'P-' + vid.replace(/^V-/, ''), key = addrKey_(np.cols['Address']), sal = streetAliases_(ss), keyA = aliasKey_(key, sal);   // door-43: the same street under another name
     if (P && !P.rowOf('Place Id', pid)) {   // test-door-3 (R4): ONE row per house: a Places row with the same Address key is that customer's row
       var ic = P.col('Place Id'), kc = P.col('Address key'), ac = P.col('Address'), lc2 = P.col('Level'), hit = '';
       P.all().forEach(function (x) { if (hit || !key) return; var lv = lc2 < 0 ? '' : String(x[lc2]).trim(); if (lv === 'site' || lv === 'building') return;
-        var k = kc >= 0 && String(x[kc]).trim() ? String(x[kc]).trim().toLowerCase() : addrKey_(ac >= 0 ? x[ac] : ''); if (k === key) hit = String(x[ic]).trim(); });
+        var k = kc >= 0 && String(x[kc]).trim() ? String(x[kc]).trim().toLowerCase() : addrKey_(ac >= 0 ? x[ac] : ''); if (k === key || aliasKey_(k, sal) === keyA) hit = String(x[ic]).trim(); });
       if (hit) pid = hit;
       else { var o = { 'Place Id': pid, 'Level': 'house', 'Active': 'yes', 'Created by': who, 'Created at': at, 'Name': String(np.cols['Customer']), 'Address key': key };
         Object.keys(np.cols).forEach(function (k) { if (P.col(k) >= 0 && k !== 'Place Id') o[k] = np.cols[k]; }); P.append(o); log('Places', pid, 'Place', String(np.from || ''), pid, 'New customer'); } }

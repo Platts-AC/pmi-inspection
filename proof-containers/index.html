@@ -4287,7 +4287,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.23.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.24.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4297,7 +4297,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.23.0', stamp: '2026-12-07 19:17:03', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.24.0', stamp: '2026-12-09 08:57:52', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10767,7 +10767,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.23.0';
+  const PROOF_VERSION = '1.24.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -11777,13 +11777,27 @@ PROOF_MODULES.define('autofill-test', core => {
   // (R5) exact = the house number + street equal (unit after # / Apt / Unit / Suite, city after a comma and a zip ignored), or the
   // last 7 digits of the phone equal.
   // 0.22.4 (F11): the street types of the main app 01.12.00 (bridge/38-house-search.js), long form = short form
-  const ABBR = { street: 'st', avenue: 'ave', road: 'rd', drive: 'dr', boulevard: 'blvd', lane: 'ln', court: 'ct', place: 'pl', terrace: 'ter', circle: 'cir', highway: 'hwy', parkway: 'pkwy', trail: 'trl' };
-  const LONG = Object.keys(ABBR).reduce((o, k) => { o[ABBR[k]] = k; return o; }, {});
+  // 1.24.0 (no. 363 item 1, Danny Q2: ON THE SHEET): the street types come from the Aliases tab, Kind 'street type' (Short = Long: St = Street,
+  // Av = Avenue, Way = Way); this code list is ONLY the fallback when the tab has no such rows. ABBR = long -> its first short, LONG = every
+  // short -> long, ST_TYPES = every long word. addrWords() rebuilds them when a layout copy is applied (core/12 show).
+  const ABBR0 = { street: 'st', avenue: 'ave', road: 'rd', drive: 'dr', boulevard: 'blvd', lane: 'ln', court: 'ct', place: 'pl', terrace: 'ter', circle: 'cir', highway: 'hwy', parkway: 'pkwy', trail: 'trl' };
+  const TYPES0 = ['way', 'loop', 'square', 'path', 'pike', 'alley', 'cove', 'pass', 'ridge', 'bend', 'crossing', 'point', 'plaza'], LONG0 = { av: 'avenue', str: 'street', terr: 'terrace' };
+  let ABBR = {}, LONG = {}, ST_TYPES = [], ST_ALIAS = [];
+  function addrWords() { const w1 = t => String(t || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean), ty = (ALIASES || []).filter(x => x.kind === 'street type' && w1(x.short).length === 1 && w1(x.long).length === 1);
+    ABBR = {}; LONG = {}; ST_TYPES = [];
+    if (ty.length) ty.forEach(x => { const s = w1(x.short)[0], l = w1(x.long)[0]; if (ST_TYPES.indexOf(l) < 0) ST_TYPES.push(l); if (s !== l) { if (!LONG[s]) LONG[s] = l; if (!ABBR[l]) ABBR[l] = s; } });
+    else { Object.keys(ABBR0).forEach(k => { ABBR[k] = ABBR0[k]; LONG[ABBR0[k]] = k; }); Object.keys(LONG0).forEach(k => { LONG[k] = LONG0[k]; }); ST_TYPES = Object.keys(ABBR0).concat(TYPES0); }
+    // street names (Kind 'street': Short = Long, 'A1A' = 'Hwy A1A'): both sides as whole street names, their type words in the long form
+    const key = t => w1(t).map(x => LONG[x] || x).join(' '); ST_ALIAS = (ALIASES || []).filter(x => x.kind === 'street').map(x => ({ s: key(x.short), l: key(x.long) })).filter(x => x.s && x.l && x.s !== x.l); }
+  // a street line's words (after the house number / direction) -> the name on file ('a1a' -> 'highway a1a'); a few hops at most
+  function streetAlias(ws) { let k = ws.join(' '); for (let i = 0; i < 3; i++) { const a = ST_AL().find(x => x.s === k); if (!a) break; k = a.l; } return k.split(' ').filter(Boolean); }
   const words = t => String(t || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
-  const short = w => ABBR[w] || w;
+  const short = w => { const l = LONG[w] || w; return ABBR[l] || l; };
   const digits = t => String(t || '').replace(/\D/g, '');
+  const ST_AL = () => ST_ALIAS;
   let TAGWORDS = null;   // 1.17.0 (no. 352 f): the 'Tag words' tab (Words on the tag | Box | Only on | Notes); null = the code's starting lines
   let ALIASES = [];   // 0.74.0 (no. 236): the Aliases tab (Kind | Short | Long): city words for work-order reads
+  addrWords();
   const parseAliases = rows => (rows || []).map(r => ({ kind: String(r['Kind'] || '').trim().toLowerCase(), short: String(r['Short'] || '').trim(), long: String(r['Long'] || '').trim() })).filter(x => x.kind && x.short && x.long);
   let SITES = null;   // round C1a: the Sites tab (null = no tab: the built-in HOUSES)
   let houseFields = null;   // 0.13.1 (R6): the house-Scope Fields [{ id, find }] of the layout that won (null = old tabs)
@@ -11792,12 +11806,12 @@ PROOF_MODULES.define('autofill-test', core => {
   const PART_W = { address: 3, phone: 2, name: 1, near: 0 }, PART_WORD = { address: 'Address', phone: 'Phone', name: 'Name', near: 'Near me' };   // 0.38.0: near
   function hasAll(text, typedText) {
     const have = []; words(text).forEach(w => { have.push(w); if (ABBR[w]) have.push(ABBR[w]); if (LONG[w]) have.push(LONG[w]); if (/^0+\d/.test(w)) have.push(w.replace(/^0+/, '')); });   // 0.26.0 (R6): '405' finds unit 0405
+    if (ST_ALIAS.length) { const canon = ' ' + words(text).map(w => LONG[w] || w).join(' ') + ' '; ST_ALIAS.forEach(a => { if (canon.indexOf(' ' + a.l + ' ') >= 0 || canon.indexOf(' ' + a.s + ' ') >= 0) (a.s + ' ' + a.l).split(' ').forEach(w => { if (have.indexOf(w) < 0) have.push(w); if (ABBR[w] && have.indexOf(ABBR[w]) < 0) have.push(ABBR[w]); }); }); }   // 1.24.0: typing 'Jimmy Buffett' finds 'Hwy A1A' (Aliases Kind 'street')
     const t = words(typedText); return !!t.length && t.every(q => have.some(h => h.indexOf(q) === 0));
   }
   // 0.22.4 (F11, the main app's rule): an address = house number + direction + street name + street type (St = Street ...; unit after
   // # / Apt / Unit / Suite, city after a comma and a zip ignored; words after the type ignored). Two addresses: exact = all equal; likely =
   // number and name equal and the type (or the direction) missing on one side ('1827 Oak' and '1827 Oak Street'); else no match.
-  const ST_TYPES = Object.keys(ABBR).concat(['way', 'loop', 'square', 'path', 'pike', 'alley', 'cove', 'pass', 'ridge', 'bend', 'crossing', 'point', 'plaza']);
   const DIRS = { n: 'north', s: 'south', e: 'east', w: 'west', ne: 'northeast', nw: 'northwest', se: 'southeast', sw: 'southwest' };
   // 0.76.2 (no. 242 P3): '#301' first; a unit WORD only when a number follows ('Unit 4', 'Suite 200', 'PH1'), so a street named '... Unit Hwy' is not a unit
   const unitTok = t => { const s0 = String(t || ''), h = /#\s*([a-z0-9-]+)/i.exec(s0); if (h) return h[1]; const w = /\b(?:apt|apartment|unit|ste|suite)\b\.?\s*#?\s*([a-z]{0,2}\d[a-z0-9-]*)/i.exec(s0); return w ? w[1] : ''; };
@@ -11805,10 +11819,11 @@ PROOF_MODULES.define('autofill-test', core => {
   function addrParts(a) {
     const unit = unitOf(a);
     let w = words(String(a || '').split(/[#,\n]/)[0]); const cut = w.findIndex((x, i) => i >= 2 && /^(apt|apartment|unit|ste|suite)$/.test(x) && /\d/.test(w[i + 1] || ''));   /* 0.76.2: only before a number */ if (cut > 0) w = w.slice(0, cut);
-    w = w.map(x => LONG[x] || (x === 'av' ? 'avenue' : x === 'str' ? 'street' : x === 'terr' ? 'terrace' : x));
+    w = w.map(x => LONG[x] || x);
     if (w.length > 2 && /^\d{5}$/.test(w[w.length - 1])) w.pop();
     if (!/^\d+[a-z]?$/.test(w[0] || '')) return null;
-    let rest = w.slice(1), dir = ''; const d0 = DIRS[rest[0]] || (Object.values(DIRS).indexOf(rest[0]) >= 0 ? rest[0] : ''); if (d0 && rest.length > 1) { dir = d0; rest = rest.slice(1); }
+    let rest = w.slice(1), dir = ''; if (ST_ALIAS.length) rest = streetAlias(rest);   /* 1.24.0 (no. 363): 'A1A' = 'SR A1A' = 'Hwy A1A' (Aliases Kind 'street'), before the name / type split */
+    const d0 = DIRS[rest[0]] || (Object.values(DIRS).indexOf(rest[0]) >= 0 ? rest[0] : ''); if (d0 && rest.length > 1 && !(ST_ALIAS.length && ST_ALIAS.some(a => a.l === rest.join(' ')))) { dir = d0; rest = rest.slice(1); if (ST_ALIAS.length) rest = streetAlias(rest); }
     const ti = rest.findIndex((x, i) => i >= 1 && ST_TYPES.indexOf(x) >= 0), type = ti > 0 ? rest[ti] : ''; const name = (ti > 0 ? rest.slice(0, ti) : rest).join(' ');
     return name ? { num: w[0], dir, name, type, unit } : null;
   }
@@ -16208,7 +16223,10 @@ PROOF_MODULES.define('autofill-test', core => {
     if (bun.rows) return { rows: bun.rows, profile, source: 'bundle', sourceText: bun.sourceText };
     if (bun.failed) {
       notes.push('Structure + Items not used (' + bun.why + ').');
-      const sb = savedBundle(profile); if (sb && !/could not load|no answer/.test(bun.why)) { notes.push(...sb.notes); return { rows: sb.rows, profile, source: 'saved', sourceText: sb.text + ' (saved ' + new Date(sb.at).toLocaleString() + ').' }; }
+      // 1.24.0 (no. 363 item 2, Danny 2026-12-09: Entry once drew the small old layout after New): a sheet layout kept on this phone ALWAYS wins
+      // over the old 'Layout <profile>' tab, layout-profiles.csv and the built-in copy, also when the read failed for no signal ('could not
+      // load' / 'no answer': before, that case went on to the OLD tab, and when that one small read got through, its layout was drawn)
+      const sb = savedBundle(profile); if (sb) { const net = /could not load|no answer/.test(bun.why); notes.push(...sb.notes); return { rows: sb.rows, profile, source: 'saved', offline: net || undefined, sourceText: sb.text + ' (saved ' + new Date(sb.at).toLocaleString() + ').' }; }
     }
     return readOldTab(profile, notes);
   }
@@ -16307,6 +16325,7 @@ PROOF_MODULES.define('autofill-test', core => {
   function selectedId() { const sel = engineState.activeSelection; if (!sel || sel.tier !== 'split') return ''; const p = engineState.rows[sel.rowIndex]?.containers[sel.containerIndex]?.stacks[sel.stackIndex]?.splits[sel.splitIndex]; return (p && p.proofId) || ''; }
   function reselect(id) { if (!id) return; engineState.rows.forEach((r, ri) => r.containers.forEach((c, ci) => c.stacks.forEach((st, si) => st.splits.forEach((x, pi) => { if (x.proofId === id) engineState.activeSelection = { rowIndex: ri, containerIndex: ci, stackIndex: si, splitIndex: pi, tier: 'split' }; })))); }
   function show(L, T, n, reason, wanted) {   // build the page from a layout read + tweak rows and draw it (no network)
+    if ((reason === 'late' || reason === 'retry') && (info.source === 'bundle' || info.source === 'saved') && (L.source === 'live' || L.source === 'csv' || L.source === 'builtin')) return false;   // 1.24.0 (no. 363 item 2): a read in the background never swaps the sheet layout on screen for an old Layout tab / the built-in copy
     if (reason !== 'look') lastShow = { L, T, n: n.slice(), wanted };   // 0.73.0: a new personal look redraws from the same read
     if (T.from === 'sheet' || T.from === 'script') savedMap[L.profile] = keyMap(T.rows);
     else if (reason === 'clear') savedMap[L.profile] = {};
@@ -16326,7 +16345,7 @@ PROOF_MODULES.define('autofill-test', core => {
     try { lookTop(b.state); } catch (e) {}   // 0.73.0: Theme dark / light, Header height
     try { paintLine(); } catch (e) {}   // 0.70.0: the message line follows Settings 'Message line' / 'Message lines'
     setTimeout(() => { try { roleRefresh(); } catch (e) {} }, 0);   // 0.72.0: the Role and the look, quietly (signed in only)
-    ALIASES = Array.isArray(L.rows._aliases) ? L.rows._aliases : []; TAGWORDS = Array.isArray(L.rows._tagwords) ? L.rows._tagwords : null;   /* 1.17.0 */   // 0.74.0
+    ALIASES = Array.isArray(L.rows._aliases) ? L.rows._aliases : []; try { addrWords(); } catch (e) {}   /* 1.24.0: street types + street names from the Aliases tab */ TAGWORDS = Array.isArray(L.rows._tagwords) ? L.rows._tagwords : null;   /* 1.17.0 */   // 0.74.0
     SHEET_ICONS = L.rows._icons || {}; LABELS = L.rows._labels || {}; PANELS = L.rows._panels || {}; try { panelsRefresh(); } catch (e) {} TPLTAB = L.rows._tpls || null; FTPL = null; try { movePins(); setTimeout(() => { try { pinsAsk(); } catch (e) {} }, 900); } catch (e) {} if (tabOn()) (CALL_TYPES || []).forEach(t => { const x = 'Call types row ' + t.row + ': template "' + t.template + '" is not a column on the Templates tab (every Field shown, no pins).'; if (t.template && !tplCol(t.template) && !localTpls().some(k => sameName(k, t.template)) && n.indexOf(x) < 0) n.push(x); }); THEME = lookTheme(L.rows._theme || {}, L.rows._colors || null); { const hv = SETTINGS['history default view']; if (hv && !histViewKey(hv)) n.push('Settings: History default view "' + hv + '" is not one of the History view chips (' + HIST_VIEWS.map(x => LBT(x[1])).join(', ') + '); Report is used.'); }   // 0.60.1 (B): checked here, with the Labels names
     try { modSizes(); } catch (e) {}   /* 1.12.0 (no. 348): the module sizes follow the sheet */
     try { applyTheme(); thNotes.forEach(x => { if (n.indexOf(x) < 0) n.push(x); }); } catch (e) {} try { applyAnim(); } catch (e) {}   // 0.59.0; 0.71.0 applyAnim   // 0.57.0   // 0.50.0 (PART A): from the copy that won (none = the built-in icons)

@@ -1485,6 +1485,14 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.24.0 LIVE-CALL ROUND 2, STAGE 1 + DOOR 43 (Prompts no. 363 items 1 + 2; Danny's real test 2026-12-09), released 2026-12-09
+- STREET NAMES (item 1): the Aliases tab's Kind 'street' rows (Short = Long: A1A = Hwy A1A, SR A1A, Highway A1A, the memorial name) are read everywhere an address is compared (core/03 addrParts: work-order match, FIND, the unit-under-building check, the day list, the file check), both ways. FIND while typing knows them too. Same street + another unit is still never a match; still no list from a work order.
+- STREET TYPES (Danny Q2: on the sheet): Aliases Kind 'street type' (St = Street, Av = Avenue, Way = Way). The code list is ONLY the fallback when the tab has no such rows (never merged).
+- STARTER LAYOUT (item 2): cause found and reproduced: when Structure + Items could not be read ('could not load' / 'no answer', weak signal) the page skipped the copy on the phone and read the OLD 'Layout phone' tab live; when that one small read got through, the small old layout (no Scan / History) was drawn. Now a sheet layout kept on the phone always wins over an old Layout tab, layout-profiles.csv and the built-in copy; a background read never swaps the sheet layout for one of those.
+- DOOR 43: a new house whose street is spelled another way (Aliases Kind 'street') is the same Places row, not a second house (the Address key on file is not rewritten); a new piece may carry Voltage and Phase (for stage 2). The page works fully on door 42; only that same-house check waits for door 43.
+- CODE-ONLY: the direction words (N = North ...) stay in the code (03C / Danny: allowed). The door's own street-word list (STREET_WORDS, used for the Address key on file) is unchanged.
+- Tests: test-proof-livecall2.js A1-A6, B1 (all fail on 1.23.0); harness option tabDown (only some reads fail).
+
 ## 1.23.0 (Prompts no. 360) + door 42: the live-call flow
 Task's pre-release review (Prompts no. 361, K364) fixed before the release (Danny 2026-12-07 19:12, still 1.23.0 / door 42, never published before):
 - woAttach: a place attached AFTER a tag scan / typed values keeps EVERY non-blank value already on the call (model, serial, MCA, charge, readings, capacitor entries, sources), not only this Fill's ids. Undo right after a Fill that attached a place puts the whole call back (no place yet).
