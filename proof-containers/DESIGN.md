@@ -1485,6 +1485,18 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.26.7 SHEET GAPS CLOSED: 6 MORE POP-UPS ON PANELS, SETTINGS FIXES, FOOTER / OUTSIDE-TAP FIXES (Container Engine Brain, Prompts no. 16 row 17), released 2026-12-12; no door change (door 43)
+- Antigravity's sheet map (row 15 M) gap 1: the 6 pop-ups that had no Panels row are Panels rows behind 'Engine popup box': 'long text'
+  (#proof-longtext), 'scan bench' (#proof-bench), 'compare visits' (#proof-compare), 'compare date' (#proof-hc-pop), 'photo viewer'
+  (#proof-photoview), 'two tabs' (#proof-tabcover). Start values = today's look and closing (no outside-tap close); 'two tabs' cannot be
+  closed by the frame (its button decides).
+- Gap 3: Settings 'Photo labels' was in the start values but not in the known list (a sheet row was refused): now accepted. Start values for
+  'Sign-in required for writes' and 'Template owner' (blank = today's). Dead 'Reveal chip' removed (unused since 0.65.0).
+- Antigravity row 11 M: Corner px alone no longer wipes the box's own shadow; with the switch on the Paused list opens 8 px above the footer
+  line and a row behind the switch is never dragged over it; scan Close on outside tap = yes: a tap inside Scan history no longer closes the
+  Scan sheet hidden behind it.
+- Tests: test-proof-enginebox1.js E28-E32 (fail on 1.26.6); E3: on, the Paused list sits above the footer line.
+
 ## 1.26.6 SCAN HISTORY AS A NORMAL WINDOW: TITLE ROW STAYS, CORNER RESIZE (Container Engine Brain, Prompts no. 12 row 13), released 2026-12-12; no door change (door 43)
 - Danny (15:22, iPhone): 'I can't drag it ... like a normal window'. Live sheet: Panels row 15 (scan history) Drag off -> title bar (E01
   Builder, Danny's OK; undo on Brain Project facts row 16).
