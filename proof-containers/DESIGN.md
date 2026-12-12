@@ -1485,6 +1485,16 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.26.9 FOOTER / MESSAGE-LINE FIXES + STRONGER TESTS (Container Engine Brain, Prompts no. 22 row 23; Antigravity row 21 M + Task row 22 M), released 2026-12-12; no door change (door 43)
+- Long text with the switch on and no Panels row sits 8 px above the footer line (1.26.8: 10 px over it on desktop). Switch off = 1.26.7.
+- A row behind the switch is never placed or dragged under the top message line, and is never taller than the room between the message
+  line and the footer line (Start at bottom + Height % 98 slid 18 px under the line; a very tall box could reach over the footer).
+- pEng = switch on and behind the switch (same result, simpler). Two tabs with a Panels bar: the bar on the top edge, screen-wide (was
+  mid-screen, 402 px on 390). The sticky bar of Follow-ups / Photos uses the box's own top padding (no fixed -14 / -12 px).
+- Tests: G3 uses the real follow-ups line, G4 checks Photos too, G5 runs the compare date row's close action (closePop) and checks the
+  two-tabs bar on the top edge; new G11 (Long text above the footer), G12 (Height % 98 under message line / over footer). G5 / G11 / G12 fail
+  on 1.26.8 (bb3f66f). Test hook window.__proofPanels.close(k).
+
 ## 1.26.8 STAGE 2: FOLLOW-UPS + PHOTOS IN THE ENGINE BOX, + THE 9 QUEUED FIXES (Container Engine Brain, Prompts no. 20 row 21; fixes = row 20 J), released 2026-12-12; no door change (door 43)
 - Stage 2: Panels rows 'follow-ups' (#proof-follow) and 'photos' (#proof-photosbox) get the engine rules when Settings 'Engine popup box' = on
   (6th PANEL_DEFS value 'engine': used with the switch off too, exactly as 1.26.7): start under the message line, keep their height when
