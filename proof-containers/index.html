@@ -1113,6 +1113,7 @@ body.proof-autofill-mode > *:not(#proof-autofill){display:none !important}
 #proof-msg.open::after{content:'\25B4'}
 body.proof-msgtop #viewport-canvas-frame{margin-top:0 !important;padding-top:var(--pmsg,24px) !important}   /* 0.70.0: the page starts below the message line (and the old 20 px top gap is gone) */
 body.proof-msgtop #proof-follow{top:var(--pmsg,0px)}
+body.proof-msgtop #proof-scanhist{top:var(--pmsg,0px)}   /* 1.26.3 (Container Engine no. 5, Danny's iPhone): Scan history starts under the message line (its title row was under it) */
 body.proof-msgtop #proof-storewarn{top:calc(var(--pmsg,24px) + 2px)}   /* 0.70.0: the storage banner under the message line */
 /* round 5 (1): minus | middle (real number big, change or 'default' small and grey; orange when changed) | plus */
 #proof-bar .pb-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:2px 6px}
@@ -4287,7 +4288,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.26.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.26.3", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4297,7 +4298,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.26.2', stamp: '2026-12-12 13:10:39', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.26.3', stamp: '2026-12-12 13:58:10', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10771,7 +10772,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.26.2';
+  const PROOF_VERSION = '1.26.3';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -18034,6 +18035,8 @@ PROOF_MODULES.define('autofill-test', core => {
   const pEng = k => !!(pDef(k) || [])[5];   // 1.26.1: a row behind the switch (the fixes below act on these rows only; the other rows = 1.25.0)
   // 1.26.1 (no. 3, check a / b): a box whose own CSS stretches it (scan history: inset 0) keeps the height it had when it is given a top
   // (moved / dragged) instead of shrinking to its content
+  // 1.26.3 (no. 5, Danny's iPhone): Settings 'Message line' = top: a row behind the switch never starts under that line (its bottom, --pmsg)
+  const pMsgB = k => { if (!pEng(k) || !document.body.classList.contains('proof-msgtop')) return 0; return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pmsg')) || 0; };
   function pKeepH(el, k, h) { if (!pEng(k) || el.style.height) return; const now = el.getBoundingClientRect().height; if (now < h - 1) el.style.height = Math.min(h, pView().h) + 'px'; }
   const PANEL_BASE = { drag: 'off', start: 'bottom', h: '', remember: 'no', collapse: 'no', expand: 'no', hExp: '100', hCol: '30', scroll: 'no', snap: 'no', dim: 'no', outside: 'yes', off: 'no', keep: '48' };
   const PANEL_COLS = [['Drag', 'drag', ['title bar', 'grip', 'top edge', 'move + stretch', 'off']],   // 1.07.0 (no. 338 #6): 'move + stretch' = the grip (dots) MOVES it, the rest of the bar STRETCHES it taller; both remembered
@@ -18100,8 +18103,8 @@ PROOF_MODULES.define('autofill-test', core => {
     if (hp) { el.style.maxHeight = Math.round(v.h * hp / 100) + 'px'; if (mode !== 'normal') el.style.height = Math.round(v.h * hp / 100) + 'px'; el.style.overflowY = 'auto'; el.style.overscrollBehavior = 'contain'; }   // a set height always scrolls inside (nothing is cut off)
     const r = el.getBoundingClientRect(), w = r.width, h = r.height;
     if (g.x != null) { Object.assign(el.style, { left: (v.left + g.x * v.w / 100) + 'px', top: (mode === 'tucked' ? v.bottom - pBarH(el) : v.top + g.y * v.h / 100) + 'px', right: 'auto', bottom: 'auto', width: Math.min(w, v.w) + 'px' }); pKeepH(el, k, h); }   // 0.64.1 (R1): a tucked panel sits on the bottom whatever the screen
-    else if (s.start === 'top') { Object.assign(el.style, { top: (v.top + 8) + 'px', bottom: 'auto' }); pKeepH(el, k, h); }   // 1.26.2 (no. 4): keep the height (scan history)
-    else if (s.start === 'middle') { Object.assign(el.style, { top: Math.max(v.top, v.top + (v.h - h) / 2) + 'px', bottom: 'auto' }); pKeepH(el, k, h); }   // 1.26.2: centred on the height it keeps
+    else if (s.start === 'top') { Object.assign(el.style, { top: Math.max(v.top + 8, pMsgB(k)) + 'px', bottom: 'auto' }); pKeepH(el, k, h); }   // 1.26.2 (no. 4): keep the height (scan history); 1.26.3: under the message line
+    else if (s.start === 'middle') { Object.assign(el.style, { top: Math.max(v.top, pMsgB(k), v.top + (v.h - h) / 2) + 'px', bottom: 'auto' }); pKeepH(el, k, h); }   // 1.26.2: centred on the height it keeps
     else if (hp && pEng(k)) { el.style.top = 'auto'; pKeepH(el, k, h); }   // 1.26.1 (no. 3, check a): Start at bottom with a height = on the bottom (scan history's CSS top 0 is not kept)
     pClamp(el); }
   function pBar(el, k) { const s = pSet(k), b = document.createElement('div'); b.className = 'proof-pbar' + (s.drag === 'grip' ? ' grip-only' : s.drag === 'off' ? ' no-drag' : s.drag === 'top edge' || s.drag === 'move + stretch' ? ' p-stretch' : ''); b.dataset.panelbar = k;

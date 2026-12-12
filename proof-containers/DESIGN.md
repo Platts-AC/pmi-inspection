@@ -1485,6 +1485,15 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.26.3 SCAN HISTORY UNDER THE MESSAGE LINE (Container Engine Brain, Prompts no. 5 row 6), released 2026-12-12; no door change (door 43)
+- Danny's iPhone (13:35): Scan history's title row (Scan bench, x) sat UNDER the message line at the top. make.py: with Settings 'Message
+  line' = top, #proof-scanhist starts at the line's bottom (var(--pmsg), like Follow-ups). Acts with the switch OFF too (a pre-existing gap
+  since 0.93.0). With the switch on, Start at top / middle never start under that line (core/16 pMsgB; rows behind the switch only).
+- The phone and the Panels row: on a phone-sized touch browser (390 x 844, iPhone UA) the frame works (middle + 50 % = centred, 50 % high;
+  E16). Danny's phone screenshot shows the switch-off look and no line under the SYS strip (Settings row 113), so that phone was most likely
+  still on its sheet copy from before the rows were added (the sheet is read again by Reload, and in the background only when no box is open).
+- Tests: test-proof-enginebox1.js E16 (fails on 1.26.2); E1 / E9 / E14 expect Scan history under the message line now.
+
 ## 1.26.2 ENGINE POP-UP BOX FIX + SYSTEMS STRIP LINE (Container Engine Brain, Prompts no. 4 row 5), released 2026-12-12; no door change (door 43)
 - Scan history (its CSS fills the screen) with a Height % and Start at middle or top now keeps that height (it shrank to its list) and
   middle is centred (it sat above the middle). pKeepH in the 'top' and 'middle' branches of pGeom; rows behind the switch only (Antigravity
