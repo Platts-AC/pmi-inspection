@@ -1485,7 +1485,7 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
-## 1.26.7 SHEET GAPS CLOSED: 6 MORE POP-UPS ON PANELS, SETTINGS FIXES, FOOTER / OUTSIDE-TAP FIXES (Container Engine Brain, Prompts no. 16 row 17), released 2026-12-12; no door change (door 43)
+## 1.26.7 SHEET GAPS CLOSED: 6 MORE POP-UPS ON PANELS, SETTINGS FIXES, FOOTER / OUTSIDE-TAP FIXES (Container Engine Brain, Prompts no. 17 row 18), released 2026-12-12; no door change (door 43)
 - Antigravity's sheet map (row 15 M) gap 1: the 6 pop-ups that had no Panels row are Panels rows behind 'Engine popup box': 'long text'
   (#proof-longtext), 'scan bench' (#proof-bench), 'compare visits' (#proof-compare), 'compare date' (#proof-hc-pop), 'photo viewer'
   (#proof-photoview), 'two tabs' (#proof-tabcover). Start values = today's look and closing (no outside-tap close); 'two tabs' cannot be

@@ -4298,7 +4298,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.26.7', stamp: '2026-12-12 16:19:52', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.26.7', stamp: '2026-12-12 16:40:43', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -18045,7 +18045,7 @@ PROOF_MODULES.define('autofill-test', core => {
     ['pmi notes', 'proof-pnotes', 'the Notes box of a PMI call (+ Note)', { scroll: 'yes', outside: 'no' }, () => MC('pmi-notes', 'close'), true, '.proof-pn-chip'],
     ['paused calls', 'proof-paused', 'the Paused calls list (the paused chip stays as is)', { scroll: 'yes', outside: 'no' }, () => MC('paused-calls', 'close'), true, '#proof-pausedchip'],
     ['scan history', 'proof-scanhist', 'the Scan history screen', { scroll: 'yes', outside: 'no', frame: '2', corner: '12', shadow: 'strong', resize: 'yes' }, () => MC('scan-history', 'close'), true, ''],
-    // 1.26.7 (Container Engine Prompts no. 16; Antigravity's map row 15 M gap 1): the 6 pop-ups that had no Panels row, behind the same switch.
+    // 1.26.7 (Container Engine Prompts no. 17; Antigravity's map row 15 M gap 1): the 6 pop-ups that had no Panels row, behind the same switch.
     // Start values = today's look and today's closing (no outside-tap close); a Panels row changes only what it fills.
     ['long text', 'proof-longtext', 'the long-text pop-up of a text box', { outside: 'no' }, () => MC('entry-ui', 'close'), true, ''],
     ['scan bench', 'proof-bench', 'the Scan bench screen', { outside: 'no' }, () => { const b = document.querySelector('#proof-bench [data-bn="close"]'); if (b) b.click(); }, true, ''],
