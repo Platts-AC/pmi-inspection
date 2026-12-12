@@ -1485,6 +1485,23 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.26.8 STAGE 2: FOLLOW-UPS + PHOTOS IN THE ENGINE BOX, + THE 9 QUEUED FIXES (Container Engine Brain, Prompts no. 20 row 21; fixes = row 20 J), released 2026-12-12; no door change (door 43)
+- Stage 2: Panels rows 'follow-ups' (#proof-follow) and 'photos' (#proof-photosbox) get the engine rules when Settings 'Engine popup box' = on
+  (6th PANEL_DEFS value 'engine': used with the switch off too, exactly as 1.26.7): start under the message line, keep their height when
+  dragged / placed (the whole-screen 'leftover size' fix of 1.26.1), never dragged over the footer line, placed again on a keyboard; their
+  openers (the Photos button; the follow-ups line / note / Tools > Follow-ups) are never an outside tap. Start values = today's look (whole
+  screen, no outside-tap close). With the switch on and a Panels bar, the bar stays at the top while the list scrolls (as Scan history).
+- Fix 1: Compare date (#proof-hc-pop) and Two tabs (#proof-tabcover) with a Panels bar: a title bar across the top, the box under it (was a
+  thin strip beside the box).
+- Fix 2: Long text keeps its Panels place when the keyboard opens / closes (its own placing waits for the frame; the frame runs it first,
+  so it is the same size every time it is placed again).
+- Fix 3 + 8: Snap to edge and the on-screen check (pClamp) stop on the footer line for rows behind the switch (pClamp uses the bounds).
+- Fix 4: the plain Paused list (no Height %) moves above the keyboard and back.
+- Fix 6: Scan bench and Compare date close through their own module (scan-bench close, history-compare closePop), not a button click / remove.
+- Fix 7: one footer measure (pBotB uses pFootH). Fix 9: stale comments; tests E28 (the Photos chips show the sheet's labels), E29 (the REAL
+  pop-ups), E30 (computed shadow).
+- Tests: test-proof-enginebox2.js G1-G10 (fail on 1.26.7 7e71d0a: 10 of 10), E28 / E29 / E30 updated in test-proof-enginebox1.js; helper test-png.js.
+
 ## 1.26.7 SHEET GAPS CLOSED: 6 MORE POP-UPS ON PANELS, SETTINGS FIXES, FOOTER / OUTSIDE-TAP FIXES (Container Engine Brain, Prompts no. 17 row 18), released 2026-12-12; no door change (door 43)
 - Antigravity's sheet map (row 15 M) gap 1: the 6 pop-ups that had no Panels row are Panels rows behind 'Engine popup box': 'long text'
   (#proof-longtext), 'scan bench' (#proof-bench), 'compare visits' (#proof-compare), 'compare date' (#proof-hc-pop), 'photo viewer'
