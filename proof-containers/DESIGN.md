@@ -1485,6 +1485,16 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.26.2 ENGINE POP-UP BOX FIX + SYSTEMS STRIP LINE (Container Engine Brain, Prompts no. 4 row 5), released 2026-12-12; no door change (door 43)
+- Scan history (its CSS fills the screen) with a Height % and Start at middle or top now keeps that height (it shrank to its list) and
+  middle is centred (it sat above the middle). pKeepH in the 'top' and 'middle' branches of pGeom; rows behind the switch only (Antigravity
+  row 4 col M point 9; Danny saw it on the live page on a desktop). Checked on a phone (390 x 844) and a desktop window (1600 x 900).
+- Tests: test-proof-enginebox1.js E14 (fails on 1.26.1). No new fixed px; switch start value still off.
+- NEW Settings 'Systems strip border px' (0 to 6; start 0 = no line = today): a line of that width in the Theme's Frame colour under the
+  sticky row that holds the systems strip (SYS 1 ...), so its reserved spot reads as one (Danny 2026-12-12, desktop). !important because the
+  engine's clean view makes every section frame transparent (!important). Not behind the 'Engine popup box' switch (its own row).
+- Tests: test-proof-enginebox1.js E15 (fails on 1.26.1).
+
 ## 1.26.1 ENGINE POP-UP BOX FIXES (Container Engine Brain, Prompts no. 3 row 4), released 2026-12-12; no door change (door 43)
 - (a) Scan history (its CSS fills the screen): Start at bottom with Height % or Collapse now sits at the BOTTOM (was pinned to the top).
 - (b) Dragging Scan history never shrinks it: a box its CSS stretches keeps its height when it is moved (pKeepH; rows behind the switch only).
