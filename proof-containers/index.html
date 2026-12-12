@@ -1113,7 +1113,7 @@ body.proof-autofill-mode > *:not(#proof-autofill){display:none !important}
 #proof-msg.open::after{content:'\25B4'}
 body.proof-msgtop #viewport-canvas-frame{margin-top:0 !important;padding-top:var(--pmsg,24px) !important}   /* 0.70.0: the page starts below the message line (and the old 20 px top gap is gone) */
 body.proof-msgtop #proof-follow{top:var(--pmsg,0px)}
-body.proof-msgtop #proof-scanhist{top:var(--pmsg,0px)}body:has(#proof-scanhist[data-panel]) #proof-scan{visibility:hidden!important}   /* 1.26.4 (Danny's iPhone 14:02): switch on, the Scan sheet steps aside while Scan history is open (a half-size history box ended where the Scan sheet began, so its list looked cut off); back when it closes */   /* 1.26.3 (Container Engine no. 6, Danny's iPhone): Scan history starts under the message line (its title row was under it) */
+body.proof-msgtop #proof-scanhist{top:var(--pmsg,0px)}#viewport-canvas-frame .grid-row-band.row-sticky.proof-join-t{border-top-left-radius:0!important;border-top-right-radius:0!important}#viewport-canvas-frame .grid-row-band.row-sticky.proof-join-b{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}   /* 1.26.5 (Danny's iPhone 14:45): two top rows that touch (scrolled) have square corners where they meet: no corner triangles the page shows through */body:has(#proof-scanhist[data-panel]) #proof-scan{opacity:0!important;pointer-events:none!important}   /* 1.26.5 (Antigravity row 9 M item 1): opacity, not visibility: the Panels frame still sees it open, so a collapsed / dragged Scan sheet keeps its size */   /* 1.26.4 (Danny's iPhone 14:02): switch on, the Scan sheet steps aside while Scan history is open (a half-size history box ended where the Scan sheet began, so its list looked cut off); back when it closes */   /* 1.26.3 (Container Engine no. 6, Danny's iPhone): Scan history starts under the message line (its title row was under it) */
 body.proof-msgtop #proof-storewarn{top:calc(var(--pmsg,24px) + 2px)}   /* 0.70.0: the storage banner under the message line */
 /* round 5 (1): minus | middle (real number big, change or 'default' small and grey; orange when changed) | plus */
 #proof-bar .pb-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:2px 6px}
@@ -4288,7 +4288,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.26.4", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.26.5", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4298,7 +4298,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.26.4', stamp: '2026-12-12 14:11:38', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.26.5', stamp: '2026-12-12 14:54:41', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10288,7 +10288,7 @@ PROOF_MODULES.define('pmi-notes', core => {
   function write(final) { const el = box(); if (!el) return; if (el.dataset.sys !== sysKey()) return; /* 0.89.2 (Task no. 284 #1): only into the system it was opened on */ const v = Array.from(el.querySelectorAll('input[data-pn]')).map(i => (i.value.trim() ? rowAt(i) + i.value.trim() : '')).filter(Boolean).join('\n');   /* 1.09.0: a note under a line keeps its [Line] */
     if (v !== String(core.val(NF))) core.setVal(NF, v); if (final) { /* nothing more: the call is kept by setVal, the save timer sends it */ } }
   const rowAt = el => el.dataset.at ? '[' + el.dataset.at + '] ' : '';
-  function open(focusNew, fid) { const keep = box() && fid == null ? Array.from(box().querySelectorAll('input[data-pn]')).map(i => i.dataset.at || '') : null; core.closeBoxes(); let el = box(); if (!el) { el = document.createElement('div'); el.id = 'proof-pnotes'; el.setAttribute('role', 'dialog'); document.body.appendChild(el); }
+  function open(focusNew, fid) { const keep = box() && fid == null ? Array.from(box().querySelectorAll('input[data-pn]')).map(i => i.dataset.at || '') : null; core.closeBoxes(); let el = box(); if (!el) { el = document.createElement('div'); el.id = 'proof-pnotes'; el.setAttribute('role', 'dialog'); el.__place = place; /* 1.26.5: the Panels frame calls it again after clearing its place */ document.body.appendChild(el); }
     el.dataset.sys = sysKey(); const L = notes(); if (focusNew || !L.length) L.push(fid ? '[' + colOf(core.fieldDef(fid)) + '] ' : (keep && keep.length && keep[keep.length - 1] && focusNew ? '[' + keep[keep.length - 1] + '] ' : ''));   /* 1.09.0: a note from a line's ... = under that line */
     el.innerHTML = '<div class="pn-title">' + core.esc(core.T('pn.title')) + '</div><div class="pn-sub">' + core.esc(core.T('pn.sub')) + '</div>'
       + L.map((t, i) => { const p = parse(t), F2 = p.at ? core.fieldDef(fidOf(p.at)) : null; return (p.at ? '<div class="pn-under">' + core.esc(core.T('pn.under', { line: (F2 && (F2.short || F2.name)) || p.at })) + '</div>' : '') + '<div class="pn-row"><input type="text" data-pn="' + i + '"' + (p.at ? ' data-at="' + core.esc(p.at) + '"' : '') + ' value="' + core.esc(p.text) + '" placeholder="' + core.esc(core.T('pn.ph')) + '" autocomplete="off" autocorrect="on" spellcheck="true"><button type="button" class="pn-x" data-pnx="' + i + '" aria-label="' + core.esc(core.T('pn.del')) + '">×</button></div>'; }).join('')
@@ -10773,7 +10773,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.26.4';
+  const PROOF_VERSION = '1.26.5';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -16799,8 +16799,15 @@ PROOF_MODULES.define('autofill-test', core => {
       if (!el.offsetParent && getComputedStyle(el).display === 'none') return;
       el.style.top = top + 'px'; el.style.zIndex = String(z--); top += el.getBoundingClientRect().height;
     });
-    paintBand();
+    paintBand(); joinFrozen();
   }
+  // 1.26.5 (Danny's iPhone 14:45): the top rows are rounded cards; scrolled, they touch and their round corners left small triangles where the
+  // page showed through (a blue highlighted line peeked). Two rows that touch get square corners where they meet; apart (at the top of the
+  // page) they keep their round corners.
+  function joinFrozen() { const B = Array.from(document.querySelectorAll('#viewport-canvas-frame .grid-row-band.row-sticky')).filter(b => b.offsetParent || getComputedStyle(b).display !== 'none');
+    const R = B.map(b => b.getBoundingClientRect()); B.forEach((b, i) => { const up = i > 0 && R[i].height && R[i - 1].height && Math.abs(R[i].top - R[i - 1].bottom) <= 1, dn = i < B.length - 1 && R[i].height && R[i + 1].height && Math.abs(R[i + 1].top - R[i].bottom) <= 1;
+      if (b.classList.contains('proof-join-t') !== up) b.classList.toggle('proof-join-t', up); if (b.classList.contains('proof-join-b') !== dn) b.classList.toggle('proof-join-b', dn); }); }
+  { let q = 0; document.addEventListener('scroll', () => { if (q) return; q = requestAnimationFrame(() => { q = 0; try { joinFrozen(); } catch (e) {} }); }, { capture: true, passive: true }); }
   if (window.ResizeObserver) { let q = 0; stackSeen = new WeakSet(); stackRO = new ResizeObserver(() => { if (q) return; q = requestAnimationFrame(() => { q = 0; try { stackFrozen(); } catch (e) {} }); }); }
   // 0.92.0 (no. 298 F1, Danny 05:37): the message line's slot above the frozen rows was see-through (the page scrolled behind it): a solid
   // band in the page's own colour fills it (under the message line and the test strip, over the page)
@@ -18036,7 +18043,7 @@ PROOF_MODULES.define('autofill-test', core => {
     // 1.26.1 (no. 3, check d): the 7th value = the box's own opener (a tap on it is never an 'outside' tap: no close-then-reopen)
     ['pmi notes', 'proof-pnotes', 'the Notes box of a PMI call (+ Note)', { scroll: 'yes', outside: 'no' }, () => MC('pmi-notes', 'close'), true, '.proof-pn-chip'],
     ['paused calls', 'proof-paused', 'the Paused calls list (the paused chip stays as is)', { scroll: 'yes', outside: 'no' }, () => MC('paused-calls', 'close'), true, '#proof-pausedchip'],
-    ['scan history', 'proof-scanhist', 'the Scan history screen', { scroll: 'yes', outside: 'no' }, () => MC('scan-history', 'close'), true, '']];
+    ['scan history', 'proof-scanhist', 'the Scan history screen', { scroll: 'yes', outside: 'no', frame: '2', corner: '12', shadow: 'strong' }, () => MC('scan-history', 'close'), true, '']];   // 1.26.5: its own window look (Danny 14:44); the row's Frame px 0 / Corner px 0 / Shadow none = the 1.26.4 look
   const pEngine = () => String(setOf('engine popup box') || 'off').trim().toLowerCase() === 'on';   // 1.26.0: the switch (Settings; start value off)
   const pUsed = d => !d[5] || pEngine();   // a row behind the switch is used only when it is on
   const pEng = k => !!(pDef(k) || [])[5];   // 1.26.1: a row behind the switch (the fixes below act on these rows only; the other rows = 1.25.0)
@@ -18045,11 +18052,14 @@ PROOF_MODULES.define('autofill-test', core => {
   // 1.26.3 (no. 6, Danny's iPhone): Settings 'Message line' = top: a row behind the switch never starts under that line (its bottom, --pmsg)
   const pMsgB = k => { if (!pEng(k) || !document.body.classList.contains('proof-msgtop')) return 0; return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pmsg')) || 0; };
   function pKeepH(el, k, h) { if (!pEng(k) || el.style.height) return; const now = el.getBoundingClientRect().height; if (now < h - 1) el.style.height = Math.min(h, pView().h) + 'px'; }
-  const PANEL_BASE = { drag: 'off', start: 'bottom', h: '', remember: 'no', collapse: 'no', expand: 'no', hExp: '100', hCol: '30', scroll: 'no', snap: 'no', dim: 'no', outside: 'yes', off: 'no', keep: '48' };
+  const PANEL_BASE = { drag: 'off', start: 'bottom', h: '', remember: 'no', collapse: 'no', expand: 'no', hExp: '100', hCol: '30', scroll: 'no', snap: 'no', dim: 'no', outside: 'yes', off: 'no', keep: '48', frame: '', corner: '', shadow: '' };   // 1.26.5: frame / corner / shadow blank = the box's own CSS look
   const PANEL_COLS = [['Drag', 'drag', ['title bar', 'grip', 'top edge', 'move + stretch', 'off']],   // 1.07.0 (no. 338 #6): 'move + stretch' = the grip (dots) MOVES it, the rest of the bar STRETCHES it taller; both remembered
       // 1.06.1 (no. 336): 'top edge' = drag the bar UP to make the panel TALLER (bottom stays)
    ['Start at', 'start', ['top', 'middle', 'bottom', 'last place']], ['Height %', 'h', [10, 100]], ['Remember place', 'remember', 'yn'], ['Collapse', 'collapse', 'yn'],
-    ['Expand', 'expand', 'yn'], ['Height % expanded', 'hExp', [30, 100]], ['Height % collapsed', 'hCol', [10, 90]], ['Scroll inside', 'scroll', 'yn'], ['Snap to edge', 'snap', 'yn'], ['Dim behind', 'dim', 'yn'], ['Close on outside tap', 'outside', 'yn'], ['Off screen', 'off', 'yn'], ['Keep visible px', 'keep', [24, 200]]];   // the last 2: 0.64.0 (no. 220 E, CARRY 59)
+    ['Expand', 'expand', 'yn'], ['Height % expanded', 'hExp', [30, 100]], ['Height % collapsed', 'hCol', [10, 90]], ['Scroll inside', 'scroll', 'yn'], ['Snap to edge', 'snap', 'yn'], ['Dim behind', 'dim', 'yn'], ['Close on outside tap', 'outside', 'yn'], ['Off screen', 'off', 'yn'], ['Keep visible px', 'keep', [24, 200]],
+    // 1.26.5 (Container Engine Prompts no. 10, Danny 14:44: 'like it was packaged as a different window'): the box's own window look. Frame px = a line
+    // inside its edge in the Theme's Frame colour; Corner px = rounded corners; Shadow = none / soft / strong under it. Blank = its own CSS look.
+    ['Frame px', 'frame', [0, 6]], ['Corner px', 'corner', [0, 24]], ['Shadow', 'shadow', ['none', 'soft', 'strong']]];   // the last 2: 0.64.0 (no. 220 E, CARRY 59)
   let PANELS = {};
   const pDef = k => PANEL_DEFS.find(d => d[0] === k);
   const pToday = k => Object.assign({}, PANEL_BASE, (pDef(k) || [])[3] || {});
@@ -18086,6 +18096,16 @@ PROOF_MODULES.define('autofill-test', core => {
     const cs = getComputedStyle(pSafeC), n = x => parseFloat(x) || 0; return { t: n(cs.paddingTop), r: n(cs.paddingRight), b: n(cs.paddingBottom), l: n(cs.paddingLeft) }; }
   function pView() { const vv = window.visualViewport, sf = pSafe(); const top = (vv ? vv.offsetTop : 0) + sf.t, left = (vv ? vv.offsetLeft : 0) + sf.l, w = (vv ? vv.width : innerWidth) - sf.l - sf.r, h = (vv ? vv.height : innerHeight) - sf.t - sf.b; return { top, left, w, h, bottom: top + h, right: left + w }; }
   const P_PROPS = ['top', 'bottom', 'left', 'right', 'width', 'height', 'maxHeight', 'overflowY', 'overscrollBehavior'];
+  // 1.26.5: the window look from the row (Frame px / Corner px / Shadow); an inset line, so the box keeps its size. The 2 shadow strengths
+  // are fixed values (the sheet picks none / soft / strong).
+  const P_SHADOW = { soft: '0 6px 18px rgba(0,0,0,.35)', strong: '0 12px 36px rgba(0,0,0,.6), 0 0 0 1px rgba(0,0,0,.25)' };
+  function pLook(el, k) { const s = k ? pSet(k) : {}, f = Number(s.frame) || 0, sh = P_SHADOW[s.shadow] || '', any = !!(s.frame || s.corner || s.shadow);
+    if (!any) { if (el.dataset.plook) { el.style.boxShadow = ''; el.style.borderRadius = ''; delete el.dataset.plook; } return; }
+    el.dataset.plook = '1'; el.style.boxShadow = [f ? 'inset 0 0 0 ' + f + 'px var(--th-frame, #2b4f7e)' : '', sh].filter(Boolean).join(', ') || 'none'; el.style.borderRadius = s.corner !== '' ? Number(s.corner) + 'px' : ''; }
+  // 1.26.5 (Antigravity row 9 col M item 4): a row behind the switch that sits on the bottom (its CSS bottom > 0: the PMI notes box, the
+  // Paused list) stays above the footer status line and the keyboard when the frame places it
+  function pBotB(el, k) { if (!pEng(k)) return null; const ib = el.style.bottom; el.style.bottom = ''; const cb = parseFloat(getComputedStyle(el).bottom) || 0; el.style.bottom = ib;   /* its CSS bottom (not one placed before) */ if (cb <= 0) return null; const vv = window.visualViewport, gap = vv ? Math.max(0, innerHeight - (vv.offsetTop + vv.height)) : 0;
+    const f = document.getElementById('proof-notes'), fh = !gap && f && getComputedStyle(f).display !== 'none' ? Math.max(0, innerHeight - f.getBoundingClientRect().top) : 0; return Math.round(cb + gap + fh); }
   function pClear(el) { if (!el.dataset.pg) return; P_PROPS.forEach(p => { el.style[p] = ''; }); delete el.dataset.pg; }
   // 0.64.0 (no. 220 E, CARRY 59): with Off screen = yes a dragged panel may go partly off the left, right and bottom (it keeps its width) as
   // long as 'Keep visible px' (48) of it stays on the screen sideways and its bar stays at the bottom; dropped down there = TUCKED (only the
@@ -18101,7 +18121,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (Math.abs(x - r.left) > .5 || Math.abs(y - r.top) > .5 || r.height > v.h) { el.dataset.pg = '1'; el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.width = w + 'px'; if (r.height > v.h) { el.style.maxHeight = v.h + 'px'; el.style.overflowY = 'auto'; } } }
   function pGeom(el, k) { const s = pSet(k), t = pToday(k), g = pGet(k) || {}, mode = g.mode || 'normal', v = pView();
     const plain = mode === 'normal' && !s.h && g.hh == null && s.scroll === t.scroll && !g.moved && (s.start === 'bottom' || (s.start === 'last place' && g.x == null));
-    pClear(el); if (plain) return;
+    pClear(el); if (plain) { try { if (pEng(k) && el.__place) el.__place(); } catch (e) {} return; }   // 1.26.5: the box's own placing again (pClear took its bottom away)
     el.dataset.pg = '1';
     if (s.scroll !== t.scroll) { el.style.overflowY = s.scroll === 'yes' ? 'auto' : 'visible'; if (s.scroll === 'yes') el.style.overscrollBehavior = 'contain'; }
     if (mode === 'expanded' && Number(s.hExp) >= 100) { Object.assign(el.style, { top: v.top + 'px', left: v.left + 'px', right: 'auto', bottom: 'auto', width: v.w + 'px', height: v.h + 'px', maxHeight: v.h + 'px', overflowY: 'auto', overscrollBehavior: 'contain' }); return; }
@@ -18112,7 +18132,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (g.x != null) { Object.assign(el.style, { left: (v.left + g.x * v.w / 100) + 'px', top: (mode === 'tucked' ? v.bottom - pBarH(el) : v.top + g.y * v.h / 100) + 'px', right: 'auto', bottom: 'auto', width: Math.min(w, v.w) + 'px' }); pKeepH(el, k, h); }   // 0.64.1 (R1): a tucked panel sits on the bottom whatever the screen
     else if (s.start === 'top') { Object.assign(el.style, { top: Math.max(v.top + 8, pMsgB(k)) + 'px', bottom: 'auto' }); pKeepH(el, k, h); }   // 1.26.2 (no. 4): keep the height (scan history); 1.26.3: under the message line
     else if (s.start === 'middle') { Object.assign(el.style, { top: Math.max(v.top, pMsgB(k), v.top + (v.h - h) / 2) + 'px', bottom: 'auto' }); pKeepH(el, k, h); }   // 1.26.2: centred on the height it keeps
-    else if (hp && pEng(k)) { el.style.top = 'auto'; pKeepH(el, k, h); }   // 1.26.1 (no. 3, check a): Start at bottom with a height = on the bottom (scan history's CSS top 0 is not kept)
+    else if (hp && pEng(k)) { el.style.top = 'auto'; const bb = pBotB(el, k); if (bb != null) el.style.bottom = bb + 'px'; pKeepH(el, k, h); }   // 1.26.1 (no. 3, check a): Start at bottom with a height = on the bottom (scan history's CSS top 0 is not kept)
     pClamp(el); }
   function pBar(el, k) { const s = pSet(k), b = document.createElement('div'); b.className = 'proof-pbar' + (s.drag === 'grip' ? ' grip-only' : s.drag === 'off' ? ' no-drag' : s.drag === 'top edge' || s.drag === 'move + stretch' ? ' p-stretch' : ''); b.dataset.panelbar = k;
     const g = pGet(k) || {}, mode = g.mode || 'normal';
@@ -18128,14 +18148,14 @@ PROOF_MODULES.define('autofill-test', core => {
   const pVisible = el => { if (!el || !el.isConnected || el.hidden) return false; const cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden'; };
   function pApply(k, el) { const s = pSet(k), want = s.drag !== 'off' || s.collapse === 'yes' || s.expand === 'yes';
     let b = el.querySelector(':scope > .proof-pbar'); const keep = b ? Array.from(b.querySelectorAll(':scope > .pg-keep')) : []; if (b) b.remove(); if (want) { const nb = pBar(el, k); keep.forEach(x => nb.insertBefore(x, nb.querySelector('.pg-fill'))); el.insertBefore(nb, el.firstChild); try { if (el.__intoBar) el.__intoBar(nb); } catch (x) {} }   /* 1.07.0 (no. 338 #7): what the panel put in its bar (the capacitor side tabs) stays */
-    el.dataset.panel = k; pGeom(el, k); pDim(k); }
+    el.dataset.panel = k; pGeom(el, k); pLook(el, k); pDim(k); }
   function panelOn(k, el) { if (!pOpen[k] || pOpen[k].el !== el) { if (pOpen[k] && pOpen[k].mo) pOpen[k].mo.disconnect();
       const mo = new MutationObserver(() => { if (!pVisible(el)) { panelsScan(); return; } if (pOpen[k] && pOpen[k].el === el && !pOpen[k].shown) { panelOn(k, el); return; } const s = pSet(k), want = s.drag !== 'off' || s.collapse === 'yes' || s.expand === 'yes'; if (want && !el.querySelector(':scope > .proof-pbar')) { const nb = pBar(el, k); el.insertBefore(nb, el.firstChild); try { if (el.__intoBar) el.__intoBar(nb); } catch (x) {} } });
       mo.observe(el, { childList: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] }); pOpen[k] = { el, mo, shown: false }; }   // 0.63.1 (R4): class / hidden too
     if (!pVisible(el)) { pOpen[k].shown = false; pOpen[k].cur = null; pOpen[k].mode = null; pOpen[k].back = null; pDim(k); return; }
     if (!pOpen[k].shown) { pOpen[k].shown = true; pApply(k, el); } }
   function panelsScan() { PANEL_DEFS.forEach(d => { const [k, id] = d, el = document.getElementById(id), used = pUsed(d);
-      if (el && used) panelOn(k, el); else if (pOpen[k]) { if (pOpen[k].mo) pOpen[k].mo.disconnect(); if (!used && el && el.dataset.panel === k) { pClear(el); const b = el.querySelector(':scope > .proof-pbar'); if (b) b.remove(); delete el.dataset.panel; }   /* 1.26.0: switched off while open = today's box again */ delete pOpen[k]; } }); pDim(); }
+      if (el && used) panelOn(k, el); else if (pOpen[k]) { if (pOpen[k].mo) pOpen[k].mo.disconnect(); if (!used && el && el.dataset.panel === k) { pClear(el); pLook(el, null); const b = el.querySelector(':scope > .proof-pbar'); if (b) b.remove(); delete el.dataset.panel; }   /* 1.26.0: switched off while open = today's box again */ delete pOpen[k]; } }); pDim(); }
   function panelsRefresh() { if (PANEL_DEFS.some(d => d[5] && (pEngine() ? !!document.getElementById(d[1]) && !pOpen[d[0]] : !!pOpen[d[0]]))) panelsScan();   // 1.26.0: 'Engine popup box' changed by a sheet read
     Object.keys(pOpen).forEach(k => { const o = pOpen[k]; if (pVisible(o.el)) pApply(k, o.el); }); pDim(); }
   try { new MutationObserver(() => panelsScan()).observe(document.body, { childList: true }); } catch (e) {}

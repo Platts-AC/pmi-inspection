@@ -1485,6 +1485,21 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.26.5 OWN-WINDOW LOOK, SQUARE JOINED CORNERS, NOTES ABOVE FOOTER WITH PANELS, SCAN SHEET KEEPS ITS SIZE (Container Engine Brain, Prompts no. 10 row 11), released 2026-12-12; no door change (door 43)
+- Danny's iPhone (14:45): the small gaps at the SYS strip = the round corners of the top rows. Scrolled, the header card and the SYS strip
+  touch and their round corners left little triangles the page showed through (a blue highlighted line peeked). core/12 joinFrozen (from
+  stackFrozen and on scroll): two top rows that touch get square corners where they meet (make.py .proof-join-t / .proof-join-b); apart (top
+  of the page) they keep their round corners.
+- Danny (14:44, 'like it was packaged as a different window'): Panels tab columns 'Frame px' (0-6, a line inside the edge in the Theme's
+  Frame colour), 'Corner px' (0-24) and 'Shadow' (none / soft / strong). Blank = the box's own CSS look. The 'scan history' row (behind the
+  switch) starts as its own window: 2 / 12 / strong; 0 / 0 / none = the 1.26.4 look. The 2 shadow strengths are fixed values (the sheet picks).
+- Antigravity row 9 M item 4: switch on + a PMI notes row Start at bottom with a Height % (or Collapse): the box dropped to bottom 8 px over the
+  footer line. core/16 pBotB: a row behind the switch whose CSS sits on the bottom stays 8 px above the footer line and the keyboard; a plain
+  row calls the box's own placing again (el.__place, PMI notes).
+- Antigravity row 9 M item 1: the Scan sheet hidden behind Scan history lost its collapsed / dragged size. Now hidden by opacity 0 + no taps
+  (the Panels frame still sees it open), so it comes back as it was.
+- Tests: test-proof-enginebox1.js E21-E24 (fail on 1.26.4); E20 reads 'hidden' as opacity 0 + no taps too.
+
 ## 1.26.4 SCAN SHEET STEPS ASIDE, TOP ROWS RE-STACK, TEST BADGE, NOTES ABOVE FOOTER (Container Engine Brain, Prompts no. 8 row 9), released 2026-12-12; no door change (door 43)
 - Danny's iPhone (14:02): with the switch on and Scan history at middle / 50 %, its bottom ended right where the Scan sheet ("Scan into this
   call") began, so the list looked covered. It was not under it (history z 2147483003 > Scan sheet z 2147483001); the two just met. make.py:
