@@ -1485,7 +1485,7 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
-## 1.26.3 SCAN HISTORY UNDER THE MESSAGE LINE (Container Engine Brain, Prompts no. 5 row 6), released 2026-12-12; no door change (door 43)
+## 1.26.3 SCAN HISTORY UNDER THE MESSAGE LINE (Container Engine Brain, Prompts no. 6 row 7), released 2026-12-12; no door change (door 43)
 - Danny's iPhone (13:35): Scan history's title row (Scan bench, x) sat UNDER the message line at the top. make.py: with Settings 'Message
   line' = top, #proof-scanhist starts at the line's bottom (var(--pmsg), like Follow-ups). Acts with the switch OFF too (a pre-existing gap
   since 0.93.0). With the switch on, Start at top / middle never start under that line (core/16 pMsgB; rows behind the switch only).
