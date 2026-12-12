@@ -1485,6 +1485,21 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.26.0 ENGINE POP-UP BOX, STAGE 1 (Container Engine Brain, Prompts no. 2 row 3), released 2026-12-12; no door change (door 43)
+- SWITCH: Settings 'Engine popup box' (off / on; start value off). Off = today's code path: the 3 boxes below are never touched by the Panels frame.
+- ON: 3 pop-ups that skipped the Panels frame are Panels rows (core/16 PANEL_DEFS, 6th value true = behind the switch): 'pmi notes' (#proof-pnotes,
+  modules/45), 'paused calls' (#proof-paused, modules/30; the chip #proof-pausedchip is unchanged), 'scan history' (#proof-scanhist, modules/65,
+  CSS in make.py). Close through MC(module, 'close') (paused-calls now exposes close()). Start values = today's look: Start at bottom, Scroll inside
+  yes, Close on outside tap no, Drag off, Dim no. A Panels row turns on drag / collapse / expand / dim / remember place / outside tap.
+- The 3 names are always known to the Panels tab (no 'not a panel this page knows' note when the rows are pasted before the switch is on).
+- Outside tap: the 3 join the frame's own outside-tap list (only with the switch on and the row = yes); a tap on a question (#proof-ask) is never outside.
+- PMI notes' keyboard lift (place()) leaves the box alone once the frame has placed it (dragged / sized; dataset.pg) with the switch on.
+- A sheet read that changes the switch re-scans the panels (panelsRefresh); switched off while open = the frame's bar / inline sizes are taken off.
+- SHEET FIRST: no new fixed px; every frame value comes from the Panels row, the code's start values only when the cell is blank. No value without a sheet key.
+- MIGRATIONS: no stored key changed; saved Panels places (proofc-panels.v1) and Tweaks are kept as they are (new rows only add entries).
+- KNOWN: Scan history fills the screen (inset 0), so Drag only helps once its row sets Height % or Collapse; collapsed, it sits at the top.
+- Tests: test-proof-enginebox1.js E1-E6 (E2-E6 fail on 1.25.0; E1 = the off guard).
+
 ## 1.25.0 LIVE-CALL ROUND 2, STAGE 2 (Prompts no. 363 items 3-7), released 2026-12-09; no door change (door 43 from stage 1)
 - COMPANY + PERSON (item 3, Danny Q3): two name lines on a work order: the company (a line the read calls Company / Business / Bill to, else a company word: the code list + Settings 'Company words') = Customer; no company = the TOP line. The other name = Phone 1 name (Phone 2 name when the read already names phone 1; no free name box = set aside unticked). The same name twice = one line. Never 'pick one' in the work-order flow.
 - AIR HANDLER TAG (item 4; the real read was not available, built on a fake read of that shape): (a) cause of the unticked MCA / breaker: a tag that only PRINTS '208/230' as its voltage was treated as a two-column tag ('which voltage?'); now two columns are needed in the read itself (a 208 / 230 mark or an 'X/Y' pair). Settings 'Tag one voltage column' = check brings the old caution back. (b) a column of the Equipment tab that more than one piece has a Field for (Brand, Voltage, Phase ...) is a generic line: the bare word goes to the scanned unit's own box. (c) on a data tag a line aimed at another piece's box moves to the scanned piece's box of the same column when the sheet has one (Air handler Max breaker / Refrigerant); with no such box an indoor tag's number aimed at the condenser's box comes in unticked ('check: this box belongs to the outdoor unit').
