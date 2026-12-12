@@ -1100,7 +1100,7 @@ body.proof-autofill-mode > *:not(#proof-autofill){display:none !important}
 #proof-signin .ps-gbtn.ps-hide{display:none}#proof-signin .ps-door{margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,.3);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px}#proof-signin .ps-door label{font-weight:700}#proof-signin .ps-door input{flex:1 1 220px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid #475569;background:#0b1220;color:#e2e8f0;font:16px system-ui,sans-serif}
 /* 0.81.1 (no. 259 F1): 16px = iOS Safari never zooms into the box on focus (a zoom moved the visible area: the box jumped) */#proof-signin .ps-door button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #64748b;background:transparent;color:inherit;font-weight:700}   /* 0.78.0 */
 #proof-signin .ps-test{margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,.3);display:flex;gap:10px;align-items:center;font-size:12px;opacity:.95}#proof-signin .ps-test button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #f59e0b;background:transparent;color:inherit;font-weight:700;flex:none}#proof-signin .ps-test button.on{background:#f59e0b;color:#1c1203}#proof-testbar{position:fixed;top:var(--pline,0px);right:6px;z-index:2147483646;height:22px;box-sizing:border-box;padding:0 10px;border-radius:0 0 8px 8px;background:#f59e0b;color:#1c1203;font:700 11px/22px system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;pointer-events:auto}   /* 0.77.0 (S8): one declaration each */
-#proof-testbar::before{content:'';position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}   /* 0.77.1 (C5): a 44 px tall tap area, the look unchanged */#proof-scan .ps-mline.held{color:#f59e0b}#proof-signin .ps-switch{display:block;margin:8px 0;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #5eead4;background:#0f213a;color:#e2e8f0;font:600 15px system-ui,sans-serif}   /* 0.73.1 */
+#proof-testbar::before{content:'';position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}   /* 0.77.1 (C5): a 44 px tall tap area, the look unchanged */body:has(#inspector-window:not(.hidden):not(.is-pill)) #proof-testbar{visibility:hidden!important;pointer-events:none!important}   /* 1.26.4 (Task row 6 M item 2): the TEST MODE badge steps aside while the Advanced inspector is open (it covered the inspector's buttons) */#proof-scan .ps-mline.held{color:#f59e0b}#proof-signin .ps-switch{display:block;margin:8px 0;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #5eead4;background:#0f213a;color:#e2e8f0;font:600 15px system-ui,sans-serif}   /* 0.73.1 */
 #proof-scan .ps-match{margin:8px 0;padding:8px;border:1px solid #2b4f7e;border-radius:8px;background:#0f213a}#proof-scan .ps-mline{margin:4px 0;font:14px/1.35 system-ui,sans-serif;color:#e2e8f0}#proof-scan .ps-mline.ok{color:#6ee7b7}#proof-scan .ps-mline.maybe{color:#fbbf24}#proof-scan .ps-mline button{margin-left:10px;margin-top:4px;margin-bottom:4px;position:relative;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#e2e8f0;font:600 13px system-ui,sans-serif}#proof-scan .ps-warn{color:#fbbf24}   /* 0.74.0 */
 #proof-check{position:fixed;left:0;right:0;bottom:0;z-index:2147483001;max-height:92vh;max-height:min(92dvh,calc(100dvh - var(--pmsg,0px)));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#0b1220;color:#e5e7eb;border-top:2px solid #5eead4;border-radius:14px 14px 0 0;padding:12px 12px calc(16px + env(safe-area-inset-bottom,0px));font:15px system-ui,sans-serif;box-shadow:0 -8px 24px rgba(0,0,0,.5)}#proof-check .pt-head{display:flex;justify-content:space-between;align-items:center}#proof-check .pt-head button{min-width:44px;min-height:44px;border:0;background:transparent;color:#e2e8f0;font-size:24px}#proof-check .pc-h{margin:12px 0 6px;font-weight:700;color:#5eead4}#proof-check .pc-row{margin:6px 0;padding:8px;border:1px solid #2b4f7e;border-radius:8px;background:#0f213a}#proof-check .pc-sub,#proof-check .pc-on,#proof-check .pc-st{font-size:13px;color:#94a3b8;margin-top:2px}#proof-check .pc-on{color:#6ee7b7}#proof-check .pc-st{color:#fbbf24}#proof-check .pc-btns{display:flex;gap:8px;margin-top:6px}#proof-check button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #2b4f7e;background:#0b1220;color:#e2e8f0;font:600 14px system-ui,sans-serif}#proof-check button:disabled{opacity:.45}#proof-check .pc-side{display:flex;gap:8px;margin-top:6px;font-size:13px}#proof-check .pc-side>div{flex:1;padding:6px;border-radius:6px;background:#0b1220}#proof-check .pc-r{color:#fbbf24}   /* 0.75.0 the Day list Check screen */
 #proof-check ~ #proof-ask,#proof-scan ~ #proof-ask,#proof-follow ~ #proof-ask,#proof-signin ~ #proof-ask,#proof-tpl ~ #proof-ask{z-index:2147483002}   /* 0.75.0: a question over the Check / Scan screen */
@@ -1113,7 +1113,7 @@ body.proof-autofill-mode > *:not(#proof-autofill){display:none !important}
 #proof-msg.open::after{content:'\25B4'}
 body.proof-msgtop #viewport-canvas-frame{margin-top:0 !important;padding-top:var(--pmsg,24px) !important}   /* 0.70.0: the page starts below the message line (and the old 20 px top gap is gone) */
 body.proof-msgtop #proof-follow{top:var(--pmsg,0px)}
-body.proof-msgtop #proof-scanhist{top:var(--pmsg,0px)}   /* 1.26.3 (Container Engine no. 6, Danny's iPhone): Scan history starts under the message line (its title row was under it) */
+body.proof-msgtop #proof-scanhist{top:var(--pmsg,0px)}body:has(#proof-scanhist[data-panel]) #proof-scan{visibility:hidden!important}   /* 1.26.4 (Danny's iPhone 14:02): switch on, the Scan sheet steps aside while Scan history is open (a half-size history box ended where the Scan sheet began, so its list looked cut off); back when it closes */   /* 1.26.3 (Container Engine no. 6, Danny's iPhone): Scan history starts under the message line (its title row was under it) */
 body.proof-msgtop #proof-storewarn{top:calc(var(--pmsg,24px) + 2px)}   /* 0.70.0: the storage banner under the message line */
 /* round 5 (1): minus | middle (real number big, change or 'default' small and grey; orange when changed) | plus */
 #proof-bar .pb-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:2px 6px}
@@ -4288,7 +4288,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.26.3", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.26.4", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4298,7 +4298,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.26.3', stamp: '2026-12-12 13:58:29', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.26.4', stamp: '2026-12-12 14:11:38', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10281,7 +10281,8 @@ PROOF_MODULES.define('pmi-notes', core => {
   // 0.89.1 (Task S4#2): the box sits above the iPhone keyboard (the visual viewport's bottom) and closes, keeping what was typed, on
   // another screen or another call
   function place() { const el = box(), vv = window.visualViewport; if (!el) return; if (el.dataset.pg && String(core.setOf('engine popup box') || '').trim().toLowerCase() === 'on') return;   /* 1.26.0: the Panels frame places it (dragged / sized); it keeps it on screen */ const gap = vv ? Math.max(0, window.innerHeight - (vv.offsetTop + vv.height)) : 0;
-    const b = Math.round(gap + 8) + 'px', mh = Math.round((vv ? vv.height : window.innerHeight) * 0.8) + 'px'; if (el.style.bottom !== b) el.style.bottom = b; if (el.style.maxHeight !== mh) el.style.maxHeight = mh; }
+    const f = document.getElementById('proof-notes'), fh = !gap && f && getComputedStyle(f).display !== 'none' ? Math.max(0, window.innerHeight - f.getBoundingClientRect().top) : 0;   /* 1.26.4 (Task row 6 M item 3): above the footer status line when it shows (no keyboard) */
+    const b = Math.round(gap + 8 + fh) + 'px', mh = Math.round((vv ? vv.height : window.innerHeight) * 0.8) + 'px'; if (el.style.bottom !== b) el.style.bottom = b; if (el.style.maxHeight !== mh) el.style.maxHeight = mh; }
   if (window.visualViewport) { window.visualViewport.addEventListener('resize', place); window.visualViewport.addEventListener('scroll', place); }
   core.on('view', () => close()); core.on('call', () => close()); core.on('system', () => close());   // 0.89.2: 'system' comes BEFORE the swap
   function write(final) { const el = box(); if (!el) return; if (el.dataset.sys !== sysKey()) return; /* 0.89.2 (Task no. 284 #1): only into the system it was opened on */ const v = Array.from(el.querySelectorAll('input[data-pn]')).map(i => (i.value.trim() ? rowAt(i) + i.value.trim() : '')).filter(Boolean).join('\n');   /* 1.09.0: a note under a line keeps its [Line] */
@@ -10772,7 +10773,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.26.3';
+  const PROOF_VERSION = '1.26.4';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -16787,14 +16788,20 @@ PROOF_MODULES.define('autofill-test', core => {
   }
   // Round 6: the engine pins every frozen section at top: 0 (engine/12-borders-and-frozen-region.css:38, shared with the main
   // app, so not changed): here each visible frozen section gets its top from the heights of the frozen sections above it.
+  // 1.26.4 (Container Engine Prompts no. 8, Task row 6 col M item 1): a top row that changes height with no element changed (a late font,
+  // a window resize, a style) left the rows under it at the old place: a gap where the page showed through, or an overlap. A
+  // ResizeObserver on the frozen rows re-stacks them whenever one changes size.
+  var stackRO = null, stackSeen = null;   // var: stackFrozen may run before this line (no TDZ)
   function stackFrozen() {
     let top = msgPad, z = 40;   // 0.70.0: below the message line's slot
     document.querySelectorAll('#viewport-canvas-frame .grid-row-band.row-sticky').forEach(el => {
+      if (stackRO && !stackSeen.has(el)) { stackSeen.add(el); try { stackRO.observe(el); } catch (e) {} }
       if (!el.offsetParent && getComputedStyle(el).display === 'none') return;
       el.style.top = top + 'px'; el.style.zIndex = String(z--); top += el.getBoundingClientRect().height;
     });
     paintBand();
   }
+  if (window.ResizeObserver) { let q = 0; stackSeen = new WeakSet(); stackRO = new ResizeObserver(() => { if (q) return; q = requestAnimationFrame(() => { q = 0; try { stackFrozen(); } catch (e) {} }); }); }
   // 0.92.0 (no. 298 F1, Danny 05:37): the message line's slot above the frozen rows was see-through (the page scrolled behind it): a solid
   // band in the page's own colour fills it (under the message line and the test strip, over the page)
   ['resize', 'orientationchange'].forEach(ev => window.addEventListener(ev, () => setTimeout(() => { try { paintBand(); } catch (e) {} }, 60)));   // 0.92.1 (no. 306 A9)

@@ -1485,6 +1485,20 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.26.4 SCAN SHEET STEPS ASIDE, TOP ROWS RE-STACK, TEST BADGE, NOTES ABOVE FOOTER (Container Engine Brain, Prompts no. 8 row 9), released 2026-12-12; no door change (door 43)
+- Danny's iPhone (14:02): with the switch on and Scan history at middle / 50 %, its bottom ended right where the Scan sheet ("Scan into this
+  call") began, so the list looked covered. It was not under it (history z 2147483003 > Scan sheet z 2147483001); the two just met. make.py:
+  switch on, the Scan sheet is hidden while Scan history is open (body:has(#proof-scanhist[data-panel])) and back when it closes. Switch
+  off = untouched. No sheet key: a fixed rule that only acts with Settings 'Engine popup box' on.
+- Task's hands-on test (row 6 col M item 1, SYS strip gap when scrolled): could NOT be reproduced on the test sheet (the rows touch). One
+  real cause found and fixed: a top row that changes height with no element changed (a late font, a window resize, a style) left the rows
+  under it at the old place (gap or overlap). core/12 stackFrozen: a ResizeObserver on the frozen rows re-stacks them. Task to re-check live.
+- Task item 2: the orange TEST MODE badge covered the Advanced inspector's buttons. make.py: hidden (and not tappable) while the inspector
+  is open (not closed, not the pill); back when it closes.
+- Task item 3: the PMI notes box (bottom 8 px) sat over the footer status line. modules/45-pmi-notes place(): 8 px above the footer line
+  when it shows and no keyboard is up (switch off, and switch on with no Panels place).
+- Tests: test-proof-enginebox1.js E17-E20 (fail on 1.26.3 / 1.26.2); E1 expects the notes box above the footer line.
+
 ## 1.26.3 SCAN HISTORY UNDER THE MESSAGE LINE (Container Engine Brain, Prompts no. 6 row 7), released 2026-12-12; no door change (door 43)
 - Danny's iPhone (13:35): Scan history's title row (Scan bench, x) sat UNDER the message line at the top. make.py: with Settings 'Message
   line' = top, #proof-scanhist starts at the line's bottom (var(--pmsg), like Follow-ups). Acts with the switch OFF too (a pre-existing gap
