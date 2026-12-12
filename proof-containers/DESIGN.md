@@ -1485,6 +1485,18 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.26.1 ENGINE POP-UP BOX FIXES (Container Engine Brain, Prompts no. 3 row 4), released 2026-12-12; no door change (door 43)
+- (a) Scan history (its CSS fills the screen): Start at bottom with Height % or Collapse now sits at the BOTTOM (was pinned to the top).
+- (b) Dragging Scan history never shrinks it: a box its CSS stretches keeps its height when it is moved (pKeepH; rows behind the switch only).
+- (c) PMI notes and the keyboard: a frame-placed box (moved / Start at / Height %) goes back to its place when the keyboard closes (the
+  visual-viewport resize places rows behind the switch again from their row / kept place instead of only clamping).
+- (d) Close on outside tap = yes: pressing the box's own opener (the paused chip, the + Note chip) is not an outside tap (no close-then-reopen).
+- (e) core/12 UI_OPEN has 'proof-paused': a background sheet read waits while the Paused list is open (was missing since 0.88.0; acts with the switch off too).
+- core/16: PANEL_DEFS 7th value = the opener; pEng(k); pKeepH(el, k, h) in pGeom (moved + Start at bottom with a height) and pStart.
+- (a)-(d) act only with Settings 'Engine popup box' = on and only on its 3 rows; the other Panels rows are as in 1.25.0 (follow-ups / photos
+  have the same inset-0 gap as (a): left for a later round).
+- Tests: test-proof-enginebox1.js E7-E13 (E7-E9, E11-E13 fail on 1.26.0; E10 on -> off cleanup is a guard). No new fixed px; no new sheet key.
+
 ## 1.26.0 ENGINE POP-UP BOX, STAGE 1 (Container Engine Brain, Prompts no. 2 row 3), released 2026-12-12; no door change (door 43)
 - SWITCH: Settings 'Engine popup box' (off / on; start value off). Off = today's code path: the 3 boxes below are never touched by the Panels frame.
 - ON: 3 pop-ups that skipped the Panels frame are Panels rows (core/16 PANEL_DEFS, 6th value true = behind the switch): 'pmi notes' (#proof-pnotes,
@@ -1497,7 +1509,7 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
 - A sheet read that changes the switch re-scans the panels (panelsRefresh); switched off while open = the frame's bar / inline sizes are taken off.
 - SHEET FIRST: no new fixed px; every frame value comes from the Panels row, the code's start values only when the cell is blank. No value without a sheet key.
 - MIGRATIONS: no stored key changed; saved Panels places (proofc-panels.v1) and Tweaks are kept as they are (new rows only add entries).
-- KNOWN: Scan history fills the screen (inset 0), so Drag only helps once its row sets Height % or Collapse; collapsed, it sits at the top.
+- KNOWN: Scan history fills the screen (inset 0), so Drag only helps once its row sets Height % or Collapse; collapsed, it sits at the top (fixed in 1.26.1: at the bottom).
 - Tests: test-proof-enginebox1.js E1-E6 (E2-E6 fail on 1.25.0; E1 = the off guard).
 
 ## 1.25.0 LIVE-CALL ROUND 2, STAGE 2 (Prompts no. 363 items 3-7), released 2026-12-09; no door change (door 43 from stage 1)
