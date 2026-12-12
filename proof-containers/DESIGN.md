@@ -1485,6 +1485,17 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.26.6 SCAN HISTORY AS A NORMAL WINDOW: TITLE ROW STAYS, CORNER RESIZE (Container Engine Brain, Prompts no. 12 row 13), released 2026-12-12; no door change (door 43)
+- Danny (15:22, iPhone): 'I can't drag it ... like a normal window'. Live sheet: Panels row 15 (scan history) Drag off -> title bar (E01
+  Builder, Danny's OK; undo on Brain Project facts row 16).
+- With the switch on, Scan history's Panels bar and its title row (Scan bench, x) stay at the top of the box while the list scrolls (make.py,
+  sticky; -12 px = the box's padding so nothing shows above them).
+- Panels column 'Resize' (yes / no; start no = no handle, today). The 'scan history' row starts yes: a corner handle at the bottom-right
+  (fixed on the screen at the box's corner, put back when the box redraws). Drag it = wider / narrower and taller / shorter, the top-left
+  corner stays (min 200 x 140, kept on the screen); the size is kept while open and, with Remember place = yes, next time. Label 'pan.resize'.
+  Fixed values (named): handle 28 px, min 200 x 140.
+- Tests: test-proof-enginebox1.js E25, E26 (fail on 1.26.5).
+
 ## 1.26.5 OWN-WINDOW LOOK, SQUARE JOINED CORNERS, NOTES ABOVE FOOTER WITH PANELS, SCAN SHEET KEEPS ITS SIZE (Container Engine Brain, Prompts no. 10 row 11), released 2026-12-12; no door change (door 43)
 - Danny's iPhone (14:45): the small gaps at the SYS strip = the round corners of the top rows. Scrolled, the header card and the SYS strip
   touch and their round corners left little triangles the page showed through (a blue highlighted line peeked). core/12 joinFrozen (from
