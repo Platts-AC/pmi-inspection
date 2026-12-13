@@ -1191,7 +1191,7 @@ body.light-theme .ps-row.nobox .ps-lab,body.light-theme .ps-row.nobox .ps-val,bo
 #proof-scan .ps-row.on .ps-tick{background:#0f766e;color:#f0fdfa}#proof-scan .ps-tick[disabled]{border-color:#475569}
 #proof-scan .ps-mid{flex:1;min-width:0}#proof-scan .ps-lab{font-size:13px;color:#94a3b8}#proof-scan input.ps-val{width:100%;box-sizing:border-box;margin:2px 0;padding:6px 8px;border-radius:8px;border:1px solid #334155;background:#07111f;color:#e5e7eb;font:600 16px system-ui,sans-serif}
 #proof-scan div.ps-val{font:600 15px system-ui,sans-serif;margin:2px 0}#proof-scan .ps-to{font-size:12px;color:#93c5fd;overflow-wrap:anywhere}#proof-scan button.ps-to{display:block;background:none;border:0;padding:6px 0;min-height:32px;text-align:left;text-decoration:underline dotted;cursor:pointer;font:12px system-ui,sans-serif;color:#93c5fd}#proof-scan .ps-to-x{font-size:12px}#proof-scan .ps-chk{color:#cbd5e1}#proof-scan .ps-goto select{min-height:36px;max-width:100%;border-radius:8px;background:#1f2937;color:#e5e7eb;border:1px solid #334155;font:13px system-ui,sans-serif}#proof-scan .ps-pic{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:4px}#proof-scan .ps-pic.unread img{opacity:.55;border-color:#fbbf24}#proof-scan .ps-unread{font:700 12px system-ui,sans-serif;color:#fbbf24}#proof-scan .ps-pic button{min-height:36px;border-radius:8px;border:1px solid #fbbf24;background:#1f2937;color:#fbbf24;font:600 12px system-ui,sans-serif}#proof-scan .ps-was{color:#fbbf24}
-#proof-scan .ps-notlist{color:#fff;background:#b91c1c;border-radius:6px;padding:1px 6px;font-size:12px;font-weight:700}#proof-scan .ps-lchips button{border-color:#dc2626}#proof-scan .ps-repl{margin:4px 0 2px;padding:5px 8px;border-radius:8px;background:#78350f;color:#fde68a;border:1px solid #f59e0b;font:700 14px system-ui,sans-serif}#proof-scan .ps-repl.on{background:#b45309;color:#fff}   /* 0.95.1 (no. 320 #9 / #10) */
+#proof-scan .ps-notlist{color:#fff;background:#b91c1c;border-radius:6px;padding:1px 6px;font-size:12px;font-weight:700}#proof-scan .ps-lchips button{border-color:#dc2626}#proof-scan .ps-dupc{flex-wrap:wrap}#proof-scan .ps-dupv{display:inline-flex;gap:2px;align-items:center;margin-right:6px}#proof-scan .ps-dupv button.on{border-color:#f59e0b}#proof-scan .ps-dupph{font-size:12px;min-height:32px;opacity:.85;text-decoration:underline}#proof-scan .ps-repl{margin:4px 0 2px;padding:5px 8px;border-radius:8px;background:#78350f;color:#fde68a;border:1px solid #f59e0b;font:700 14px system-ui,sans-serif}#proof-scan .ps-repl.on{background:#b45309;color:#fff}   /* 0.95.1 (no. 320 #9 / #10) */
 #viewport-canvas-frame .proof-cell.proof-refused{outline:3px solid #dc2626!important;outline-offset:-3px;position:relative}#viewport-canvas-frame .proof-cell.proof-refused::after{content:attr(data-refused);position:absolute;left:2px;right:2px;bottom:1px;z-index:3;font:700 10px/1.2 system-ui,sans-serif;color:#fff;background:#dc2626;border-radius:4px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}   /* 0.95.1 (no. 320 #8): a box the sheet refused */
 #proof-scan .ps-foot{position:sticky;bottom:0;display:flex;gap:8px;justify-content:flex-end;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:#0b1220;border-top:1px solid #1f2937;margin-top:6px}
 #proof-scan .ps-foot .ps-primary{background:#0f766e;border-color:#5eead4;color:#f0fdfa}#proof-scan .ps-foot button[disabled]{opacity:.5}
@@ -4318,7 +4318,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.31.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.31.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4328,7 +4328,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.31.1', stamp: '2026-12-13 02:57:06', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.31.2', stamp: '2026-12-13 03:51:13', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10851,7 +10851,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.31.1';
+  const PROOF_VERSION = '1.31.2';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -11085,7 +11085,7 @@ PROOF_MODULES.define('autofill-test', core => {
     'scan.unread': ['Not read', '0.95.1 Scan: a picture whose read never came back'], 'scan.readagain': ['Read again', '0.95.1 Scan: read that picture again (pick how)'],
     'scan.letdecide': ['Let it decide', '0.95.1 Scan: Rescan / Read again without a kind'], 'scan.bysize': ['by size', '0.95.1 Scan: amps put on a motor by their size (check it)'],
     'scan.goesto': ['Goes to:', '0.95.1 Scan: the box choice of a line'], 'scan.otherbox': ['Other box\u2026', '0.95.1 Scan: every Entry box'], 'scan.skip': ['Skip', '0.95.1 Scan: leave the line out'],
-    'scan.dup': ['two values: pick one', '0.95.1 Scan: two lines for the same box'], 'scan.check': ['check', '0.95.1 Scan: a line temperature that does not fit its saturation'],
+    'scan.dup': ['two values: pick one', '0.95.1 Scan: two lines for the same box'], 'scan.dupphoto': ['photo {n}', '1.31.2 Scan: the photo a "pick one" value came from (tap = see it)'], 'scan.check': ['check', '0.95.1 Scan: a line temperature that does not fit its saturation'],
     'scan.chkline': ['Fieldpiece {fp}, calc {calc}', '0.95.1 Scan: a SH / SC read from the screen against the app\u2019s own'], 'scan.chkdiff': ['more than 1 \u00b0F apart', '0.95.1 Scan: the check differs'],
     'scan.ampsline': ['Amps (running)', '0.95.1 Scan: the amps of a capacitor screen with no volts = a running draw'], 'scan.chktick': ['Tick to put this reading in {box} as measured.', '0.98.0 Scan: a Fieldpiece SH / SC line (no. 326 B)'], 'scan.chkon': ['Goes into {box} as measured (the calculation is not used).', '0.98.0 Scan: a ticked SH / SC line'],
     'scan.kepthist': ['The photos are kept in History.', '0.95.1 Scan: after Fill'],
@@ -13518,7 +13518,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // 0.61.1 (no. 217 B, F): a label that goes to ONE unit's Field: the unit whose Model / Serial came just before it on the same read (else the
   // read's first unit, else Outdoor). The per-unit names (Condenser Mfg date, Air handler Product no. ...) are sent too and win.
   const SCAN_GEN = [['Manufactured date', 'mfg', F => /mfg|manufact/i.test(F.name || '')], ['Product No.', 'pn', F => /product\s*(no|number)/i.test(F.name || '')], ['MCA', 'mca', F => /(^|\s)mca$/i.test(String(F.name || '').trim()) && !/heat\s*kit/i.test(F.name || '')]];
-  const SCAN_KINDS = { tag: 'This is an equipment data tag or nameplate: model, serial, RLA, FLA, capacitor, refrigerant, charge.', joblink: 'This is a screenshot of the Fieldpiece Job Link app (or a Fieldpiece meter): capacitor under load, a bench capacitance reading in MFD / µF (write it as Capacitor Bench: <µF>), refrigerant side, air side (dry bulb, wet bulb), electrical or refrigerant diagnostics.',
+  const SCAN_KINDS = { tag: 'This is an equipment data tag or nameplate: model, serial, RLA, FLA, capacitor, refrigerant, charge.', joblink: 'This is a screenshot of the Fieldpiece Job Link app (or a Fieldpiece meter): capacitor under load, a bench capacitance reading in MFD / µF (write it as Capacitor Bench: <µF>), refrigerant side, air side (dry bulb, wet bulb), electrical or refrigerant diagnostics. The Air Side Diagnostics box: its Dry Bulb is Diagnostics Dry Bulb and its Target Dry Bulb is Target Dry Bulb (never Return or Supply Dry Bulb). Skip a number cut off at the top or bottom edge of the screenshot.',
     wo: 'This is a screenshot of a service work order: customer, address, contacts, problem code, site note, equipment.', daylist: 'This is a screenshot of a day list or a customer list: one card per customer.', other: '' };   // 0.74.0 (no. 236): wo, daylist
   // 0.74.0 (no. 236 S1, Task no. 230 W1-W7): a WORK ORDER read. The door adds the work-order rules (kind 'wo'); the page then cleans the lines
   // (testable, Q3): 'Last, First' -> 'First Last' (a comma and no company word), '-Main' / '-101' after the name -> the unit, a condo unit in
@@ -13536,7 +13536,8 @@ PROOF_MODULES.define('autofill-test', core => {
   function woName(v) {   // -> { name, unit }
     let t = String(v || '').trim(), unit = ''; const suf = /(\S)\s*-\s*(main|ph\s?\d+[a-z]?|[a-z]?\d+[a-z]?)\s*$/i.exec(t);
     // 0.76.1 (R10): '-101' / '-PH1' = the unit; never a name that is only digits around the dash ('7-11')
-    if (suf && !(/^\d+$/.test(t.slice(0, suf.index + 1).trim()) && /^\d+$/.test(suf[2]))) { if (!/^main$/i.test(suf[2])) unit = suf[2].replace(/\s/g, '').toUpperCase(); t = t.slice(0, suf.index + 1).trim(); }
+    if (suf && /^\d{1,2}$/.test(suf[2])) { /* 1.31.2 (Danny 2026-12-13 dry run: 'One Main Financial-2' = their 2nd site, not Unit 2): a 1-2 digit number after the dash stays in the name; '-101' / '-PH1' / '-12A' are still units */ }
+    else if (suf && !(/^\d+$/.test(t.slice(0, suf.index + 1).trim()) && /^\d+$/.test(suf[2]))) { if (!/^main$/i.test(suf[2])) unit = suf[2].replace(/\s/g, '').toUpperCase(); t = t.slice(0, suf.index + 1).trim(); }
     if (t.indexOf(',') > 0 && !isCompany(t)) { let i = t.indexOf(','), last = t.slice(0, i).trim(), first = t.slice(i + 1).trim(), sx = '';
       const SX = /^(jr|sr|ii|iii|iv)\.?$/i;   // 0.76.1 (R10): 'Smith, John, Jr.' / 'Smith Jr, John' / 'John Smith, Jr.' keep the suffix at the end
       if (SX.test(first)) { t = last + ', ' + first; } else {
@@ -13625,6 +13626,9 @@ PROOF_MODULES.define('autofill-test', core => {
     // a CHECK line (shown beside the calculation, never filled), so 'Actual Superheat 11.6' is never taken for a line temperature again
     const byName = rx => (FCTL || []).find(F => !skip(F) && rx.test(String(F.name || ''))) || null;
     SCAN_FP_ALIAS.forEach(([rx, names]) => { const F = byName(rx); if (F) names.forEach(n => add(n, { k: 'f', id: F.id }, true)); });
+    // 1.31.2 (Danny 2026-12-13 dry run): the Fieldpiece Air Side Diagnostics box. Its Target Dry Bulb is never filled (it went into Supply);
+    // its Dry Bulb is the supply air, used only when no Air Side table line gave a Supply Dry Bulb (it went into Return)
+    SCAN_SKIP.forEach(n => add(n, { k: 'skip' }, true)); { const F = byName(/^supply\s*(air\s*)?(dry\s*bulb|db)$/i); if (F) SCAN_DIAG_DB.forEach(n => add(n, { k: 'f', id: F.id, weak: true }, true)); }
     SCAN_SHSC.forEach(([rule, names]) => { const F = (FCTL || []).find(x => (x.calc && x.calc.rule && String(x.calc.rule.name).toLowerCase() === rule) || new RegExp('^' + rule + '$', 'i').test(String(x.name || ''))); if (!F) return;
       const t = skip(F) ? { k: 'chk', id: F.id, rule } : { k: 'f', id: F.id }; names.concat([F.name]).forEach(n => add(n, t, true)); });
     SCAN_MOTORS.forEach(([m, rx, names]) => { const F = scanAmpsField(m); if (F) names.forEach(n => add(n, { k: 'f', id: F.id }, true)); });
@@ -13634,6 +13638,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // 0.95.1 (no. 320): the Fieldpiece 'Refrigerant Diagnostics' screen's names; SH / SC; the motors an amps reading belongs to
   const SCAN_FP_ALIAS = [[/^outdoor\s*(ambient|air|temp)/i, ['Outdoor Dry Bulb', 'ODB', 'Outdoor Temperature', 'Outdoor Air Temperature']], [/^(condenser\s*td|ctoa)/i, ['CTOA', 'Condenser TD', 'Condenser Temperature Over Ambient']],   /* 0.97.1 (no. 324 stage 2) */ [/^target\s*(sc|subcool)/i, ['Target Subcooling', 'Target SC']],
     [/^target\s*(sh|superheat)/i, ['Target Superheat', 'Target SH']], [/^metering/i, ['Metering Device', 'Metering']]];
+  const SCAN_SKIP = ['Target Dry Bulb', 'Target Evaporator Exit Dry Bulb'], SCAN_DIAG_DB = ['Diagnostics Dry Bulb', 'Air Side Diagnostics Dry Bulb'];   // 1.31.2
   const SCAN_SHSC = [['superheat', ['Superheat', 'Actual Superheat', 'SH', 'Actual SH']], ['subcooling', ['Subcooling', 'Actual Subcooling', 'SC', 'Actual SC']]];
   const SCAN_MOTORS = [['comp', /compressor|\bcomp\b|herm|\brla\b/i,   /* 1.17.0: 'start winding' names no motor (IMG_2093 was a fan) */ ['Compressor Amps', 'Compressor Amps Measured', 'Compressor Amp Draw']],
     ['odf', /outdoor\s*fan|\bodf\b|condenser\s*fan|\bofm\b/i, ['Outdoor Fan Amps', 'Outdoor Fan Amps Measured', 'Outdoor Fan Motor Amps']],
@@ -13772,7 +13777,7 @@ PROOF_MODULES.define('autofill-test', core => {
   function scanRows0(text, read, V, call) {   // one read's answer -> review rows
     const lines = scanLinesOf(text, read), rows = [], cap = {}, f = call.__file, readSlot = scanSlotOfUnit(read && read.unit); let isInrush = false, capHint = null, capOff = '';
     let lastSlot = '', firstSlot = '';
-    lines.forEach(ln => { const lab = ln.lab, val = ln.val, t0 = V.map[scanNorm(lab)], slot = scanSlotOfUnit(ln.unit) || readSlot, ex = { unsure: !ln.sure, volts: ln.volts }; if (slot) ex.slot0 = slot; if (ln.orig) ex.orig = ln.orig; if (ln.plaus) ex.plaus = ln.plaus; let t = t0;
+    lines.forEach(ln => { const lab = ln.lab, val = ln.val, t0 = V.map[scanNorm(lab)], slot = scanSlotOfUnit(ln.unit) || readSlot, ex = { unsure: !ln.sure, volts: ln.volts }; if (slot) ex.slot0 = slot; if (ln.orig) ex.orig = ln.orig; if (ln.plaus) ex.plaus = ln.plaus; let t = t0; if (t && t.k === 'skip') return;   /* 1.31.2: Target Dry Bulb = never a box */
       if (ln.nonum) { rows.push(Object.assign({ read: read.id, lab, val, t: null, aside: 'nonum' }, ex)); return; }
       if (ln.printed) ex.printed = ln.printed; if (ln.raw) ex.raw = ln.raw; const um = UOM(ln.uom), words = ln.printed || lab;
       // 1.17.0: the owner's Tag words list wins; then 'listed false' = no box; inrush has its own box (or none); a unit that does not fit = set aside
@@ -14099,7 +14104,7 @@ PROOF_MODULES.define('autofill-test', core => {
           '<div class="ps-mid"><div class="ps-lab">' + esc(r.lab) + (r.volts ? ' <span class="ps-volts">' + esc(T('scan.volts', { v: r.volts })) + '</span>' : '') + (r.unsure ? ' <span class="ps-unsure">' + esc(T('scan.unsure')) + '</span>' : '') + (r.bysize ? ' <span class="ps-unsure">' + esc(T('scan.bysize')) + '</span>' : '') + (r.dup ? ' <span class="ps-unsure">' + esc(T('scan.dup')) + '</span>' : '') + (r.check ? ' <span class="ps-unsure">' + esc(T('scan.check')) + '</span>' : '') + (r.plaus ? ' <span class="ps-unsure ps-plaus">' + esc(T('scan.plaus.' + r.plaus, { other: r.plausWith || '' })) + '</span>' : '') + (r.orig ? ' <span class="ps-volts">' + esc(T('scan.printed', { v: r.orig })) + '</span>' : '') + (r.split ? ' <span class="ps-volts">' + esc(T('scan.split.' + r.split)) + '</span>' : '') + (r.tagonly ? ' <span class="ps-unsure">' + esc(T('scan.tagonly')) + '</span>' : '') + (r.aside ? ' <span class="ps-unsure ps-aside">' + esc(T('scan.aside' + (r.aside === 'nobox' ? '' : '.' + r.aside), { u: r.misfit || '' })) + '</span>' : '') + (r.motor ? ' <span class="ps-unsure ps-motor">' + esc(T('scan.motor')) + '</span>' : '') + (r.faint ? ' <span class="ps-unsure">' + esc(T('scan.faint')) + '</span>' : '') + (r.libSame ? ' <span class="ps-volts ps-libsame">' + esc(T('scan.lib.same')) + '</span>' : '') + (r.skip2 && !r.plaus ? ' <span class="ps-volts ps-skip2">' + esc(T('scan.second.skipped')) + '</span>' : '') + (r.second ? ' <span class="ps-unsure ps-second">' + esc(T('scan.second')) + '</span>' : '') + (r.printed && scanNorm(r.printed) !== scanNorm(r.lab) ? ' <span class="ps-volts">' + esc(T('scan.printedas', { v: r.printed })) + '</span>' : '') + (r.capNote ? ' <span class="ps-unsure ps-capnote">' + esc(r.capNote) + '</span>' : '') + (r.notlist ? ' <span class="ps-notlist">' + esc(T('scan.notlist')) + '</span>' : '') + '</div>' + (r.cap ? '<div class="ps-val">' + esc(scanCapText(r.cap)) + '</div><div class="ps-sides">' + ['HERM', 'FAN', 'IDF'].map(sd => '<button type="button" data-side="' + i + ':' + sd + '"' + (r.cap.side === sd ? ' class="on"' : '') + '>' + sd + '</button>').join('') + '</div>'
             : '<input class="ps-val" data-val="' + i + '" value="' + esc(r.val) + '" aria-label="' + esc(r.lab) + '">') +
           (r.chk ? '<div class="ps-to ps-chk">' + esc(T('scan.chkline', { fp: r.val, calc: r.chkCalc == null ? '\u2013' : r.chkCalc })) + (r.chkDiff ? ' <span class="ps-was ps-warn">(' + esc(T('scan.chkdiff')) + ')</span>' : '') + '<div class="ps-was">' + esc(T(r.on ? 'scan.chkon' : 'scan.chktick', { box: scanTarget(r) })) + '</div></div>' :
-          '<button type="button" class="ps-to" data-goto="' + i + '">→ ' + esc(scanTarget(r)) + '</button>') + (r.notlist ? '<div class="ps-sides ps-lchips">' + r.notlist.map(x => '<button type="button" data-lv="' + i + ':' + esc(x) + '">' + esc(x) + '</button>').join('') + '</div>' : '') +   /* 0.95.1 (#9): the list's values */
+          '<button type="button" class="ps-to" data-goto="' + i + '">→ ' + esc(scanTarget(r)) + '</button>') + (r.dup ? scanDupHtml(r, i) : '') + (r.notlist ? '<div class="ps-sides ps-lchips">' + r.notlist.map(x => '<button type="button" data-lv="' + i + ':' + esc(x) + '">' + esc(x) + '</button>').join('') + '</div>' : '') +   /* 0.95.1 (#9): the list's values */
           (scanRepl(r) && !r.notlist ? '<div class="ps-repl' + (r.on ? ' on' : '') + '">' + esc(T('scan.replaces', { old: r.cur, v: r.val })) + '</div>' : '') +   /* 0.95.1 (#10) */
           '<div class="ps-to-x">' + (r.why === 'covered' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.covered')) + ')</span>' : r.why === 'own' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.own')) + ')</span>' : r.why === 'capfull' ? ' <span class="ps-was">(' + esc(T('scan.capkept', { side: scanCapName(r.capFull) })) + ')</span><div class="ps-sides ps-capfix"><button type="button" data-capr="' + i + ':replace">' + esc(T('scan.capreplace')) + '</button><button type="button" data-capr="' + i + ':add">' + esc(T('scan.capadd', { side: scanCapName(r.capNext) })) + '</button></div>' : '') + (scanRepl(r) && (r.why === 'was' || r.why === 'file') ? '' : r.why === 'was' ? ' <span class="ps-was">(' + esc(T('scan.was', { v: r.cur })) + ')</span>' : r.why === 'file' ? ' <span class="ps-was">(' + esc(T('scan.file', { v: r.cur })) + ')</span>' : r.why === 'same' ? ' <span class="ps-was">(' + esc(T('scan.same')) + ')</span>' : r.why === 'guess' ? ' <span class="ps-was">(' + esc(T('scan.guess')) + ')</span>' : r.why === 'noplace' ? ' <span class="ps-was">(' + esc(T('use.noplace')) + ')</span>' : r.why === 'wrongunit' ? ' <span class="ps-was ps-warn">(' + esc(T('scan.wrongunit', { u: T('scan.unit.' + (r.wrongunit === 'outdoor' ? 'outdoor' : 'indoor')) })) + ')</span>' : '') + '</div>' +
             ((scanS.gotoOn === i || r.motor) && !r.cap && !r.chk ? scanGotoHtml(r, i) : '') +   /* 0.95.1 (#4): goes to ... */
@@ -14128,8 +14133,11 @@ PROOF_MODULES.define('autofill-test', core => {
       if (b.dataset.goto != null) { const i = Number(b.dataset.goto); scanS.gotoOn = scanS.gotoOn === i ? -1 : i; paint(); return; }   // 0.95.1 (#4)
       if (b.dataset.gto) { const [i, id] = b.dataset.gto.split('|'), r = scanS.rows[Number(i)]; if (r) { scanMoveTo(r, id); scanSanity(scanS); scanS.gotoOn = -1; scanKeep(); paint(); } return; }
       if (b.dataset.unit) { const [i, sl] = b.dataset.unit.split(':'), r = scanS.rows[Number(i)]; if (r) { scanPickUnit(r, sl); scanKeep(); paint(); } return; }   // 0.93.0: which unit
+      if (b.dataset.dupv) { scanDupPick(Number(b.dataset.dupv.split(':')[1])); scanKeep(); paint(); return; }   // 1.31.2
+      if (b.dataset.scvb) { try { scanView(b.dataset.scvb); } catch (q) {} return; }   // 1.31.2: that photo, full screen
       if (b.dataset.lv) { const k = b.dataset.lv.indexOf(':'), r = scanS.rows[Number(b.dataset.lv.slice(0, k))]; if (r) { r.val = b.dataset.lv.slice(k + 1); delete r.notlist; r.why = r.cur && cmpTrim(r.cur) === cmpTrim(r.val) ? 'same' : r.cur ? 'was' : ''; r.on = r.why !== 'same'; scanKeep(); paint(); } return; }   // 0.95.1 (#9): a list value picked
       if (b.dataset.tick != null) { const r = scanS.rows[Number(b.dataset.tick)]; if (r && r.t && (r.notlist || !scanListOk(r)) && !r.on) { r.notlist = r.notlist || scanListOf(r.t.k === 'f' ? (scanFieldOf(r.t.id) || {}).name : r.t.c); r.why = 'notlist'; paint(); return; }   /* 0.95.1 (#9): never ticked with a value the sheet's list refuses */
+        if (r && r.t && r.dupOff && !r.on) { scanDupPick(Number(b.dataset.tick)); scanKeep(); paint(); return; }   /* 1.31.2: ticking a value set aside by 'pick one' swaps the pick */
         if (r && r.t) { r.on = !r.on;
           if (r.on && r.volts) scanS.rows.forEach(x => { if (x !== r && x.volts && x.t && JSON.stringify(x.t) === JSON.stringify(r.t)) x.on = false; });   // 0.93.0 (1c): 208 V or 230 V, one of them
           scanKeep(); paint(); } return; }
@@ -14265,6 +14273,12 @@ PROOF_MODULES.define('autofill-test', core => {
     return '<div class="ps-sides ps-goto"><span class="ps-was">' + esc(T('scan.goesto')) + '</span>' + like.map(F => '<button type="button" data-gto="' + i + '|' + esc(F.id) + '"' + (r.t && r.t.id === F.id ? ' class="on"' : '') + '>' + esc(F.name) + '</button>').join('') +
       '<select data-gsel="' + i + '" aria-label="' + esc(T('scan.otherbox')) + '"><option value="">' + esc(T('scan.otherbox')) + '</option>' + all.map(F => '<option value="' + esc(F.id) + '">' + esc(F.name) + '</option>').join('') + '</select>' +
       '<button type="button" data-gto="' + i + '|skip">' + esc(T('scan.skip')) + '</button></div>'; }
+  // 1.31.2 (Danny 2026-12-13 dry run: 'two values: pick one' showed no choices): each value of the same box, with the photo it came from;
+  // a tap on the value picks it (the others step aside), a tap on 'photo n' opens that photo
+  const scanPicN = r => { const rd = (scanS.reads || []).find(x => x.id === r.read), pics = scanS.pics || [], j = rd && rd.pic ? pics.findIndex(p => p.id === rd.pic) : -1; return j >= 0 ? { n: j + 1, id: pics[j].id } : null; };
+  function scanDupHtml(r, i) { const k = scanDupKey(r), R = scanS.rows; if (!k) return ''; const g = R.map((x, j) => [x, j]).filter(([x]) => scanDupKey(x) === k && !x.skipped);
+    return '<div class="ps-sides ps-dupc">' + g.map(([x, j]) => { const ph = scanPicN(x); return '<span class="ps-dupv"><button type="button" data-dupv="' + i + ':' + j + '"' + (x === r ? ' class="on"' : '') + '>' + esc(String(x.val)) + '</button>' + (ph ? '<button type="button" class="ps-dupph" data-scvb="' + esc(ph.id) + '">' + esc(T('scan.dupphoto', { n: ph.n })) + '</button>' : '') + '</span>'; }).join('') + '</div>'; }
+  function scanDupPick(j) { const r = scanS.rows[j]; if (!r) return; const k = scanDupKey(r); scanS.rows.forEach(x => { if (x !== r && scanDupKey(x) === k && !x.moved) { x.on = false; x.skipped = true; x.dupOff = true; x.dup = false; } }); r.dup = false; r.skipped = false; r.dupOff = false; r.on = !(r.cur && cmpTrim(r.cur) === cmpTrim(r.val)); }
   function scanMoveTo(r, id) { if (id === 'skip') { r.on = false; r.skipped = true; return; } const F = scanFieldOf(id); if (!F) return; r.t = { k: 'f', id: F.id, label: F.name }; r.moved = true; r.motor = false; r.aside = ''; r.bysize = false; r.dup = false; r.check = false; r.skipped = false;
     const num = F.unit ? scanNum(r.val) : null; if (num != null) r.val = num; const cur = String(call[F.id] == null ? '' : call[F.id]).trim(); r.cur = cur; r.why = cur && cmpTrim(cur) === cmpTrim(r.val) ? 'same' : cur ? 'was' : ''; r.on = true; scanListFix(r, F.name, [cur]); }
   // 0.95.1 (no. 320 #5, Danny's 'Refrigerant Side' screen: SH 11.6 / SC 9.6 went INTO the line temps and overwrote 48.8 / 80.4):
@@ -14272,8 +14286,10 @@ PROOF_MODULES.define('autofill-test', core => {
   // (c) a line temperature more than 30 °F from its saturation, or a SH / SC it would make below 0 or over 40 = unticked 'check';
   // (a) a SH / SC from the screen is shown against the app's own calculation ('Fieldpiece 11.6, calc 11.6'), flagged when more than 1 °F apart
   const scanFieldBy = rx => (FCTL || []).find(F => rx.test(String(F.name || ''))) || null;
+  const scanDupKey = r => r.t && r.t.k !== 'cap' && r.t.k !== 'ct' ? r.t.k + ':' + (r.t.id || '') + ':' + (r.t.c || '') : '';
   function scanSanity(S0) { const R = S0.rows; R.forEach(r => { r.dup = false; if (r.check && !r.moved) r.check = false; });
-    const key = r => r.t && r.t.k !== 'cap' && r.t.k !== 'ct' ? r.t.k + ':' + (r.t.id || '') + ':' + (r.t.c || '') : '';
+    R.forEach(r => { if (!r.t || !r.t.weak || r.moved) return; const strong = R.some(x => x !== r && x.t && x.t.id === r.t.id && !x.t.weak && !x.skipped); if (strong) { r.on = false; r.skipped = true; r.weakOff = true; } else if (r.weakOff) { r.skipped = false; r.weakOff = false; } });   // 1.31.2: the Diagnostics Dry Bulb only when no table line gave the Supply Dry Bulb
+    const key = scanDupKey;
     const groups = {}; R.forEach(r => { const k = key(r); if (!k || r.volts || r.skipped) return; (groups[k] = groups[k] || []).push(r); });
     Object.keys(groups).forEach(k => { const g = groups[k]; if (g.length < 2) return; const vals = new Set(g.map(r => cmpTrim(String(r.val)))); if (vals.size > 1) g.forEach(r => { if (!r.moved) { r.dup = true; r.on = false; } }); else g.slice(1).forEach(r => { r.on = false; r.why = 'same'; }); });
     const sl = scanFieldBy(/suction\s*line/i), ll = scanFieldBy(/liquid\s*line/i), vs = scanFieldBy(/(vapou?r|suction|evap\w*)\s*sat/i), ls = scanFieldBy(/(liquid|cond\w*)\s*sat/i);

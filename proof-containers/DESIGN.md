@@ -1485,6 +1485,17 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.31.2 SCAN FIXES FROM DANNY'S DRY RUN (Danny 2026-12-13 03:40 'Go ahead and fix this thing if you can'), released 2026-12-13; no door change (door 43)
+- Work order: a 1-2 digit number after a dash stays in the customer name ('Made-up Financial-2' = their 2nd site, not Unit 2, and no '#2'
+  in the address). '-101', '-PH1', '-12A' are still units. (Code rule, no sheet key yet: no Settings row says which suffixes are units.)
+- Job Link Air Side Diagnostics: 'Target Dry Bulb' (and 'Target Evaporator Exit Dry Bulb') is never a scan row. The box's own 'Dry Bulb'
+  (read as 'Diagnostics Dry Bulb') goes to Supply Dry Bulb only when the Air Side table gave no Supply Dry Bulb; otherwise it is set aside.
+  The reader is told to skip a number cut off at the top or bottom edge. (Code lists SCAN_SKIP / SCAN_DIAG_DB, no sheet key yet: the scan
+  label lists come from the Fields names, these are Fieldpiece screen words.)
+- 'two values: pick one': each value is now a button with its photo number ('58.2' 'photo 1' '78.2' 'photo 2'). Tap a value = it is picked,
+  the others are set aside; tick a set-aside one = swap. Tap 'photo n' = that photo full screen. New label key scan.dupphoto ('photo {n}').
+- Tests: test-proof-scan5.js X1-X3 (port 12720; fail 3/3 on 1.31.1). Engine unchanged.
+
 ## 1.31.1 FIX ROUND ON 1.31.0 (Antigravity no. 50 M51 + no. 48 M49, Task no. 51 M52), released 2026-12-13; no door change (door 43)
 - Tools > Adjust no longer closes a number wheel drawn by the grid (opening Adjust, a redraw and a tap on the Adjust bar all kept closing
   it), so its cells can be adjusted (M51 4A).
