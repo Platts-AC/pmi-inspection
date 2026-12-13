@@ -1485,6 +1485,18 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.33.3 CHIPS IN A GRID, AMBER ON EVERY PICKED PIECE (Danny 2026-12-13 08:25-08:27 'go on both of them'; Antigravity M71), released 2026-12-13; no door change (door 44)
+- No sideways chip strip any more: the chips sit in a grid (4 across, uniform size, smaller text, each with its own border), all on screen
+  at once. The groups and Select several sit in a 5-across grid (2 rows). Shorter chip names ('Herm V value', 'Visit date').
+- The colour swatches sit in fixed cells (4 across) inside the controls area, so Save never moves (Antigravity M71: at 390 px they wrapped
+  to 5 rows and pushed Save down 46 px). The D-pad is a little shorter in the gear box.
+- Select several: every picked piece on the page shows the amber outline. A value inside a capacitor box (its typing box) is drawn with
+  the outline inside its edge (outside it was cut off by the box, so only the small numbers showed it).
+- The chips are only redrawn when they really change (a redraw under the finger stopped the box scrolling on iPhone).
+- No checker prompts this round (Danny 08:27: small fix rounds skip Task / Antigravity; his own test).
+- Tests: test-proof-gridpop10.js K12 extended (every chip / group inside the box, no sideways scroll, own border, Nudge / Colour / Size
+  switches never move Save, amber on both picked values, inside the edge) = fails on 1.33.2. Engine unchanged.
+
 ## 1.33.2 GEAR BOX IN FIXED ROWS (Danny 2026-12-13 08:12 'go ahead. Let's get this fixed'; Antigravity M69), released 2026-12-13; no door change (door 44)
 - The section gear box's Adjust parts sit in fixed rows that never move when the pick changes: the groups row (all 9 groups always there:
   one that does not apply is GREY, never hidden, so Width no longer comes and goes; a Settings 'Adjust groups ...' list greys the others),
