@@ -1022,6 +1022,7 @@ body.light-theme #proof-gmenu{background:#f8fafc;color:#0f172a}body.light-theme 
 .proof-gpop .proof-pgrid .grid-row-band.proof-pin-top{position:sticky!important;top:calc(var(--pframe,0px) - 12px);z-index:3;background:inherit!important}
 .proof-gpop:has(> .proof-pbar) .proof-pgrid .grid-row-band.proof-pin-top{top:calc(var(--pframe,0px) + 32px)}
 .proof-gpop .proof-pgrid .grid-row-band.proof-pin-bottom{position:sticky!important;bottom:calc(var(--pframe,0px) - 12px);z-index:3;background:inherit!important;padding-top:6px!important;padding-bottom:12px!important;margin-bottom:-12px!important}
+.proof-gpop.proof-psnap{scroll-snap-type:y proximity}.proof-gpop.proof-psnap .proof-pgrid .grid-row-band:not(.proof-pin-top):not(.proof-pin-bottom) .grid-stack-row,.proof-gpop.proof-psnap .pb-pieces button,.proof-gpop.proof-psnap .pb-ctl,.proof-gpop.proof-psnap .pb-poscap{scroll-snap-align:start}   /* 1.33.6: a box with pinned rows snaps a row fully into view */
 .proof-gpop .proof-pgrid .grid-row-band:not(.proof-pin-bottom){isolation:isolate}   /* 1.27.2 (no. 32 #7): a cell's own layer (z 5) never shows over the pinned bottom */
 .proof-gpop .proof-ppart > *:not(.pp-sub):not(.pp-from),.proof-gpop .proof-ppart button:not(.pp-chip):not(.pc-item):not(.pw-item):not(.pp-x),.proof-gpop .proof-ppart .pg-step span{font-size:inherit!important;text-align:inherit!important}   /* 1.28.0 (no. 34 #3): every part's words follow its cell (blank Font size = today's size per part, core/01 POP_FS) */
 #proof-pick.proof-gpop{overflow-y:auto;overscroll-behavior:contain}   /* 1.28.1 (Antigravity 2B): the grid comments list scrolls as a whole (Done always reachable) */
@@ -4424,7 +4425,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.33.5", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.33.6", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4434,7 +4435,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.33.5', stamp: '2026-12-13 09:09:46', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.33.6', stamp: '2026-12-13 09:22:57', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10957,7 +10958,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.33.5';
+  const PROOF_VERSION = '1.33.6';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -17329,7 +17330,13 @@ PROOF_MODULES.define('autofill-test', core => {
       if (cs.position === 'absolute') { pzSet(el, 'top', v === 'bottom' ? 'auto' : v === 'top' ? '2px' : '0px'); pzSet(el, 'bottom', v === 'top' ? 'auto' : v === 'bottom' ? '2px' : '0px'); if (v === 'middle') { pzSet(el, 'margin-top', 'auto'); pzSet(el, 'margin-bottom', 'auto'); pzSet(el, 'height', 'fit-content'); } }
       else if (pc && /flex/.test(pc.display) && /column/.test(pc.flexDirection)) { pzSet(el, 'margin-top', v === 'top' ? '0px' : 'auto'); pzSet(el, 'margin-bottom', v === 'bottom' ? '0px' : 'auto'); }
       else if (pc && /flex/.test(pc.display)) pzSet(el, 'align-self', v === 'top' ? 'flex-start' : v === 'bottom' ? 'flex-end' : 'center');
-      else { if (inl) pzSet(el, 'display', 'inline-block'); pzSet(el, 'vertical-align', v); } } }
+      else { if (inl) pzSet(el, 'display', 'inline-block'); pzSet(el, 'vertical-align', v); }
+      // 1.33.6 (Danny 09:14 'it stays put no matter which one I click'): a piece that FILLS what holds it (the capacitor box's typing box) has no
+      // room to move, so its words move inside it: the free height goes above (bottom) or below (top) the words
+      const ph = el.parentElement ? el.parentElement.clientHeight : 0, h = el.offsetHeight;
+      if (v !== 'middle' && h && (/^(INPUT|TEXTAREA)$/.test(el.tagName) || (ph && h >= ph - 4))) { const lh = (parseFloat(cs.fontSize) || 12) * 1.1, bw = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0), free = Math.max(0, Math.floor(h - bw - lh));   /* the words' own height; the rest is room to move */
+        if (free > 1) { pzSet(el, 'box-sizing', 'border-box'); pzSet(el, 'height', h + 'px'); pzSet(el, 'padding-top', (v === 'bottom' ? free : 0) + 'px'); pzSet(el, 'padding-bottom', (v === 'top' ? free : 0) + 'px');
+          if (!/^(INPUT|TEXTAREA)$/.test(el.tagName) && /flex/.test(cs.display)) pzSet(el, 'align-items', v === 'top' ? 'flex-start' : 'flex-end'); } } } }
   function pzSelKeys() { const S = new Set(); if (!barOpen) return S; if (isBatchMode) pzMulti.forEach(k => S.add(k)); else if (pzSel && pzSel.pid === selectedId()) S.add(pzSel.pid + '#' + pzSel.id); return S; }
   function pzHasLooks() { let any = false; eachCell(engineState, p => { if (!any && p.pieces && Object.keys(p.pieces).length) any = true; }); return any; }
   function pzApply() { const fr = document.getElementById('viewport-canvas-frame'); if (!fr || pzBusy) return; pzBusy = true;
@@ -18918,6 +18925,14 @@ PROOF_MODULES.define('autofill-test', core => {
     if (share.size) Array.from(g.querySelectorAll('.grid-stack-row')).forEach(s => { s.style.flex = '0 0 auto'; s.style.minHeight = Math.round(share.get(s) || 0) + 'px'; s.style.height = 'auto'; });   // 1.29.0 (Antigravity M38): measured with the pop-up's own gaps (class set above)
     Object.keys(NODE).forEach(n => NODE[n].sc.forEach(([x, t]) => { x.scrollTop = t; }));   // 1.30.0: a wheel keeps its place
     if (st0) el.scrollTop = st0;   // 1.28.1 (Task M37): a redraw (Delete, a tick) keeps the scroll place
+    // 1.33.6 (Danny 09:14, IMG_5639: a chip row half under the pinned groups row): a box with a pinned top (Freeze yes) / bottom (Freeze bottom)
+    // SNAPS: when a scroll stops, the next row sits fully below the pinned top (never half under it)
+    { const pt = g.querySelector(':scope > .grid-row-band.proof-pin-top'), pb = g.querySelector(':scope > .grid-row-band.proof-pin-bottom'); el.classList.toggle('proof-psnap', !!(pt || pb));
+      // the snap line = where the pinned rows really sit in the box (measured; again on each scroll, as the top row sticks once scrolled)
+      const pad = () => { if (!el.isConnected || !g.isConnected) return; const er = el.getBoundingClientRect(), y0 = er.top + el.clientTop, y1 = y0 + el.clientHeight, H = el.clientHeight;
+        const top = pt && pt.isConnected ? Math.round(pt.getBoundingClientRect().bottom - y0) : 0, bot = pb && pb.isConnected ? Math.round(y1 - pb.getBoundingClientRect().top) : 0;
+        const T = top > 0 && top < H * 0.8 ? (top + 4) + 'px' : '', B = bot > 0 && bot < H * 0.8 ? (bot + 4) + 'px' : ''; if (el.style.scrollPaddingTop !== T) el.style.scrollPaddingTop = T; if (el.style.scrollPaddingBottom !== B) el.style.scrollPaddingBottom = B; };
+      if (pt || pb) { pad(); if (!el.__psnap) { el.__psnap = 1; el.addEventListener('scroll', () => { try { el.__padfn && el.__padfn(); } catch (e) {} }, { passive: true }); } el.__padfn = pad; } else el.__padfn = null; }
     el.classList.add('proof-gpop'); el.dataset.inside = 'grid'; el.__pop = { k, parts, list }; el.dataset.popShown = String(maxN); return true; }
   // 1.27.1 (no. 26 stage A part 2): adjust INSIDE a grid pop-up. With the Adjust bar open (Tools > Adjust, or the gear's 'One item...'), a tap
   // on a cell of an open grid pop-up selects that cell (its buttons do not act) and the bar changes it like a main-screen cell (Width, Size,

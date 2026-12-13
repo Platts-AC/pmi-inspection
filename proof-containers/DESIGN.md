@@ -1485,6 +1485,15 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.33.6 UP / DOWN REALLY MOVES THE VALUE; NO ROW HALF UNDER THE PINNED GROUPS (Danny 2026-12-13 09:14, IMG_5639-5641), released 2026-12-13; no door change (door 45)
+- Bug: a capacitor value (its typing box) fills its box, so top / bottom had no room and nothing moved. Now a piece that fills what holds it
+  moves its WORDS inside it: top = words at the top of the box, bottom = at the bottom (the box keeps its size and border).
+- A grid pop-up with pinned rows (Freeze yes / bottom) snaps when a scroll stops, so the next row sits fully below the pinned top (no chip row
+  half under the groups row). The snap line is measured where the pinned rows really sit (again on each scroll).
+- Values with no sheet key: the words' own height (font size x 1.1) used to work out the room; the 4 px gap under the pinned row.
+- Tests: test-proof-gridpop11.js + M9 (Select several, both capacitor values: top / bottom / middle) + M10 (40 % box scrolled 12 / 30 / 50 px:
+  no row half under the pinned groups). Both fail on 1.33.5. Lanes gridpop11 / 10 / 9 / 2 / 6 = 51 PASS / 0 FAIL.
+
 ## 1.33.5 ALL 9 LINE-UP SQUARES WORK, PIECES TOO (Danny 2026-12-13 09:02, IMG_5638), released 2026-12-13; DOOR 45 (only for saving a piece's up / down)
 - Bug: in the gear box the line-up squares were 44 px tall in 34 px rows (the bar's 44 px button rule won), so the middle row covered the top
   and bottom rows and only left / center / right could be tapped. Now every square is 34 px and takes its own tap.
