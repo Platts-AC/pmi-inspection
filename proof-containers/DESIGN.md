@@ -1485,6 +1485,17 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.30.2 FIX ROUND ON 1.30.0 (Antigravity no. 43 M44 fix-first + Task no. 44 M45), released 2026-12-13; no door change (door 43)
+- PMI Notes on the grid: X on a note now rebuilds the box, so a later redraw can no longer bring the deleted note back (it was also saved
+  back onto the call) or leave an empty Line (M44 2A).
+- Tools > Adjust: a tap on the Adjust bar no longer closes the filter size editor or the call-type wheel (M44 2B).
+- A sheet that leaves out 'filter read' or 'filter list' = today's box + a message (the box's code looks them up later) (M45).
+- PMI Notes / + Add system with NO numbered Lines in the rows = today's box + a message (was silent) (M45).
+- A redraw keeps focus on a button / select inside a grid pop-up; inline handlers of the box's own elements are no longer stripped (M45).
+- Tests: test-proof-gridpop7.js V4 / V5 now check the call type / filter size really landed on the call (test hook __proofBoxes.val /
+  callType); new V8 (notes X + redraw), V9 (Adjust bar tap keeps filter / call-type wheel), V10 (missing 'filter read', no numbered Lines):
+  V8-V10 fail on 1.30.1. V2 header says 10 notes. Engine unchanged.
+
 ## 1.30.1 ONE X ON THE TITLE BAR, ALWAYS AT THE TOP (Danny 2026-12-12 23:34: 'the X scrolls away ... keep it uniform'), released 2026-12-12; no door change (door 43)
 - Every Panels box's title bar (the bar with the grip / X) now stays at the top of the box while its insides scroll, switch on or off
   (before: only Scan history, and Follow-ups / Photos with the switch on).

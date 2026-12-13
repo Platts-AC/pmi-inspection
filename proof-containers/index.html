@@ -4315,7 +4315,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.30.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.30.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4325,7 +4325,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.30.1', stamp: '2026-12-12 23:42:37', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.30.2', stamp: '2026-12-13 00:04:49', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10348,7 +10348,7 @@ PROOF_MODULES.define('pmi-notes', core => {
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.closest && e.target.closest('#proof-pnotes input')) { e.preventDefault(); write(false); open(true); } }, true);
   document.addEventListener('click', e => { const t = e.target; if (!t || !t.closest) return;
     const chip = t.closest('#viewport-canvas-frame .proof-pn-chip'); if (chip) { e.preventDefault(); e.stopPropagation(); open(false); return; }
-    const x = t.closest('#proof-pnotes [data-pnx]'); if (x) { e.stopPropagation(); const r = x.closest('.pn-row'); if (r) r.remove(); write(false); if (!box().querySelector('input[data-pn]')) open(true); return; }
+    const x = t.closest('#proof-pnotes [data-pnx]'); if (x) { e.stopPropagation(); const r = x.closest('.pn-row'); if (r) r.remove(); write(false); if (!box().querySelector('input[data-pn]')) open(true); else if (box().dataset.inside === 'grid') open(false); return; }   /* 1.30.2 (Antigravity M44 2A): on the grid the box is rebuilt, so a redraw can't bring the deleted note back */
     const a = t.closest('#proof-pnotes [data-pna]'); if (a) { e.stopPropagation(); if (a.dataset.pna === 'add') { write(false); open(true); } else close(); return; }
     const rx = t.closest('.proof-report-body .proof-rp-row[data-note] [data-act="x"]'); if (rx) { e.preventDefault(); e.stopPropagation(); const row = rx.closest('.proof-rp-row'), it = items([]).find(y => y.id === row.dataset.id);
       if (it) { const off = offList().filter(n => notes().indexOf(n) >= 0); off.push(it.raw || it.note); offSet(off); } core.paintReport(); } }, true);
@@ -10848,7 +10848,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.30.1';
+  const PROOF_VERSION = '1.30.2';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -12464,7 +12464,7 @@ PROOF_MODULES.define('autofill-test', core => {
   const fFormat = (z, fr) => { const dd = (w, f) => w + (fr && f && f !== '0' ? ' ' + f : ''); return dd(z.w, z.wf) + 'x' + dd(z.l, z.lf) + 'x' + z.t; };
   const fSplit = t => String(t || '').split(/\s*(?:,|;|\band\b|&|\+)\s*/i).map(x => x.trim()).filter(Boolean);
   function closeFilter() { const o = document.getElementById('proof-filter'); if (o) o.remove(); }
-  window.__proofBoxes = { filter: F => openFilter(F), ct: () => openCallType('wheel') };   // 1.30.0: for the tests only
+  window.__proofBoxes = { filter: F => openFilter(F), ct: () => openCallType('wheel'), val: id => call[id], callType: () => callView.callType };   // 1.30.0: for the tests only (1.30.2: what landed on the call)
   function openFilter(F) { try { closeWheel(); } catch (e) {}   /* 0.85.3 (Task no. 272 #5): one bottom box at a time, no touch guard left behind */
     closeFilter(); closePick(); closeAsk(); closeCap();
     filterLists(); const have = fSplit(call[F.id]), parsed = have.map(fParse); let done = [], cur = null, startTyped = false;
@@ -12614,7 +12614,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (p && p.proofField && p.proofField.find === 'calltype' && !isDraft(p.proofKey)) { e.preventDefault(); e.stopPropagation(); b.blur(); openCallType(p.proofCt); return; }   // 0.23.0 (B)
     const st = edOf(p); if (!st || !p.proofField || isDraft(p.proofKey)) return;
     e.preventDefault(); e.stopPropagation(); b.blur(); if (st === 'capacitor') openCap(p.proofField); else openFilter(p.proofField); }, true);
-  document.addEventListener('pointerdown', e => { ['proof-cap', 'proof-filter'].forEach(id => { const o = document.getElementById(id); if (o && !o.contains(e.target) && pOut(id === 'proof-cap' ? 'capacitor' : 'filter') && !(e.target.closest && e.target.closest('.proof-box, .pcs, .proof-pdim'))) { e.preventDefault(); e.stopPropagation(); if (id === 'proof-cap' && o.querySelector('.pc-pick:not(:empty)')) { o.querySelectorAll('.pc-pick').forEach(x => { try { if (x.__flush) x.__flush(); } catch (q) {} x.innerHTML = ''; }); return; } if (id === 'proof-cap') closeCap(); else closeFilter(); } }); }, true);   /* 1.06.1 (K340 b3): with a wheel open an outside tap closes only the wheel; the Entry capacitor boxes (.pcs) are not 'outside' */
+  document.addEventListener('pointerdown', e => { ['proof-cap', 'proof-filter'].forEach(id => { const o = document.getElementById(id); if (o && !o.contains(e.target) && pOut(id === 'proof-cap' ? 'capacitor' : 'filter') && !popHold(e.target) && !(e.target.closest && e.target.closest('.proof-box, .pcs, .proof-pdim'))) { e.preventDefault(); e.stopPropagation(); if (id === 'proof-cap' && o.querySelector('.pc-pick:not(:empty)')) { o.querySelectorAll('.pc-pick').forEach(x => { try { if (x.__flush) x.__flush(); } catch (q) {} x.innerHTML = ''; }); return; } if (id === 'proof-cap') closeCap(); else closeFilter(); } }); }, true);   /* 1.06.1 (K340 b3): with a wheel open an outside tap closes only the wheel; the Entry capacitor boxes (.pcs) are not 'outside' */
   // Pending (the main app 37h / report.js): an included Field that is empty, or a comment not ticked yet, is 'Pending' on the Report page
   // and is left out of the copied text. The Report page order is Entry order unless arrows changed it (callView.order, per call).
   function reportItems() {
@@ -13134,7 +13134,7 @@ PROOF_MODULES.define('autofill-test', core => {
     el.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; e.stopPropagation();
       if (b.dataset.w === 'use') { const t = list.find(x => x.type === wheelAt(l)); closeCtWheel(); if (t) pickCallType(t); } else closeCtWheel(); });
   }
-  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-ctwheel'); if (o && !o.contains(e.target) && pOut('call type wheel')) { e.preventDefault(); e.stopPropagation(); closeCtWheel(); } }, true);
+  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-ctwheel'); if (o && !o.contains(e.target) && pOut('call type wheel') && !popHold(e.target)) {   /* 1.30.2 (Antigravity M44 2B): a tap on the Adjust bar keeps it */ e.preventDefault(); e.stopPropagation(); closeCtWheel(); } }, true);
   window.EngineActions['open-call-type'] = () => {
     if (!ctView || !activeTypes().length) { say(T('ct.noscreen'), 'warn'); return; }
     ctFilter = ''; ctFrom = currentView !== ctView ? currentView : ctFrom; goView(ctView);   // 0.14.1: Back returns here
@@ -18446,7 +18446,7 @@ PROOF_MODULES.define('autofill-test', core => {
   const popView = k => String(pSet(k).inside || '');   // Task M29 fix 4: the Screen named in Inside
   const popInside = k => { const v = popView(k); return !!v && popKind(v) === 'pop ' + k && (engineState.rows || []).some(r => r.view === v); };
   const popWarned = POP_WARNED;   // 1.28.0 (no. 34 #5): emptied on every sheet read (core/01)
-  const POP_NEED = 'button,a,input,textarea,select';   // 1.30.0: an element part holding one of these must show (else today's box)
+  const POP_NEED = 'button,a,input,textarea,select', POP_MUST = { 'filter read': 1, 'filter list': 1 };   // 1.30.2 (Task M45): parts the box's own code looks up later must show too   // 1.30.0: an element part holding one of these must show (else today's box)
   function popGrid(el, k, parts, list) { const st0 = el.scrollTop; if (!popInside(k)) { const v = popView(k); if (v && popKind(v) === 'pop ' + k && !popWarned[v]) { popWarned[v] = 1; say('Panels Inside "' + v + '": no Structure rows have that Screen; today\'s box used.', 'warn', 6000); } return false; }
     if (pSet(k).closex === 'yes' && Object.keys(parts).some(n => /^[a-z-]+ x$/.test(n) && parts[n])) { parts = Object.assign({}, parts); Object.keys(parts).forEach(n => { if (/^[a-z-]+ x$/.test(n)) parts[n] = ''; }); }   // 1.30.1 (Danny 23:34): Panels Close X = yes puts THE X on the title bar (it stays at the top); a box's own X part then drops out (one X, the same place on every pop-up)   // 1.27.2 (no. 32 #5): a typo Screen says so
     if (!el.isConnected) document.body.appendChild(el);
@@ -18461,7 +18461,7 @@ PROOF_MODULES.define('autofill-test', core => {
     // items past the last numbered Line = the 'prefix more' part ('2 more' + Show all = today's whole list), never lost in silence
     const LS = list && POP_LISTS['pop ' + k]; let maxN = 0;
     if (LS) { (engineState.rows || []).forEach(r => { if (r.view !== view) return; (r.containers || []).forEach(c => (c.stacks || []).forEach(st => (st.splits || []).forEach(q => { const l = q.slot === 'pop-part' && popListPart(q.proofKey); if (l && l.n > maxN) maxN = l.n; }))); });
-      if (list.more === null && list.count > maxN) { g.remove(); el.classList.remove('proof-gpop'); return false; }   // 1.30.0: a list with no 'more' (editable notes, choices): more items than Lines = today's box
+      if (list.more === null && list.count > maxN) { g.remove(); el.classList.remove('proof-gpop'); if (!maxN && !popWarned[view + ' #']) { popWarned[view + ' #'] = 1; say('Pop-up "' + view + '": no numbered Lines (' + LS[0] + ' 1: ...) in its rows; today\'s box used.', 'warn', 6000); } return false; }   /* 1.30.2 (Task M45): never silent when the sheet has none */   // 1.30.0: a list with no 'more' (editable notes, choices): more items than Lines = today's box
       parts[LS[0] + ' more'] = SP[LS[0] + ' more'] = list.count > maxN && list.more ? list.more(maxN, list.count) : ''; }
     POP_DRAW = view; POP_NOW = { parts: SP, used: {} };
     H.stackHidden = (st, row) => { if (row.view !== view) return true; const sp = st.splits || []; return sp.length > 0 && sp.every(q => q.slot === 'pop-part' && !parts[q.proofKey]); };   // 1.27.2 (no. 32 #4, #8): other rows draw nothing; a Line hides only when ALL its cells are empty parts
@@ -18470,12 +18470,13 @@ PROOF_MODULES.define('autofill-test', core => {
     finally { g.removeAttribute('id'); if (main) main.id = 'viewport-canvas-frame'; POP_DRAW = ''; POP_NOW = null; H.stackHidden = hk; try { renderMinimap(); renderSectionButtons(); } catch (e) {} }
     g.querySelectorAll('.grid-row-band').forEach(b => { if (b.style.display === 'none') b.classList.add('proof-pgone'); });   // 1.27.2 (no. 32 #3): what counts is what the box SHOWS (a hidden 2nd design never counts)
     const used = {}; g.querySelectorAll('.grid-row-band:not(.proof-pgone) .proof-ppart[data-part]').forEach(q => { used[q.dataset.part] = 1; });
-    const lost = Object.keys(parts).filter(n => { const l = popListPart(n); return parts[n] && !(l && l.n > maxN) && (NODE[n] ? !!(NODE[n].v.matches(POP_NEED) || NODE[n].v.querySelector(POP_NEED)) : /<(button|a)[\s>]/i.test(parts[n]) || n === 'ask text') && !used[n]; });   // 1.28.0: list items past the last Line go to 'more'   // a button (or the question's words) that the rows do not show
+    const lost = Object.keys(parts).filter(n => { const l = popListPart(n); return parts[n] && !(l && l.n > maxN) && (POP_MUST[n] || NODE[n] ? !!(POP_MUST[n] || NODE[n].v.matches(POP_NEED) || NODE[n].v.querySelector(POP_NEED)) : /<(button|a)[\s>]/i.test(parts[n]) || n === 'ask text') && !used[n]; });   // 1.28.0: list items past the last Line go to 'more'   // a button (or the question's words) that the rows do not show
     if (!ok || lost.length) { g.remove(); el.classList.remove('proof-gpop'); if (lost.length) say('Pop-up "' + view + '": ' + lost.join(', ') + ' not in its rows (Structure / Items); today\'s box used.', 'warn', 6000); return false; }
-    g.querySelectorAll('i[data-popnode]').forEach(ph => { const o = NODE[ph.dataset.popnode]; if (!o) return; let n = o.v; if (o.v.__popWrap) { n = document.createElement('div'); n.className = 'proof-pwrap ' + o.v.__popWrap; n.appendChild(o.v); } ph.replaceWith(n); });   // 1.30.0: the element itself goes into its cell
     const RS = engineState.rows || [];   // 1.27.1: one band per row, in row order (before the hidden ones go)
     Array.from(g.children).filter(b => b.classList.contains('grid-row-band')).forEach((b, i) => { if (RS[i] && RS[i].proofPin === 'bottom') b.classList.add('proof-pin-bottom'); else if (RS[i] && RS[i].sticky) b.classList.add('proof-pin-top'); });   // 1.29.0: Freeze yes = the Section stays at the box's top while it scrolls (Scan history's title row)
     g.querySelectorAll('.grid-split-partition[onclick]').forEach(c => { const m = /handleSplitClick\((\d+),\s*(\d+),\s*(\d+),\s*(\d+)/.exec(c.getAttribute('onclick') || ''); if (m) c.dataset.addr = m.slice(1).join(','); });   // 1.27.1: the cell's address, for Adjust
+    g.querySelectorAll('[onclick]').forEach(x => x.removeAttribute('onclick'));   // taps go to the parts' own buttons (adjusting: core/16 capture click below)   /* 1.30.2 (Task M45): stripped BEFORE the box's own elements move in (their inline handlers stay) */
+    g.querySelectorAll('i[data-popnode]').forEach(ph => { const o = NODE[ph.dataset.popnode]; if (!o) return; let n = o.v; if (o.v.__popWrap) { n = document.createElement('div'); n.className = 'proof-pwrap ' + o.v.__popWrap; n.appendChild(o.v); } ph.replaceWith(n); });   // 1.30.0: the element itself goes into its cell
     // 1.29.1 (Antigravity M41 #1): each Line's sheet share is measured while its Section still has the sheet's height and no Line's words can stretch
     // the others (a tall photo list or many scan lines used to blow up the title / buttons / nav Lines); the share is the least the Line takes
     el.classList.add('proof-gpop'); const share = new Map();
@@ -18483,7 +18484,6 @@ PROOF_MODULES.define('autofill-test', core => {
     g.querySelectorAll('.grid-row-band').forEach(b => { if (b.style.display === 'none') { b.remove(); return; } const h = b.style.height; if (h && h !== 'auto') { b.style.minHeight = h; b.style.height = 'auto'; } });
     g.querySelectorAll('.proof-ppart[data-empty]').forEach(q => { const c = q.closest('.grid-split-partition'); if (c) c.remove(); });
     g.querySelectorAll('.grid-stack-row').forEach(s => { if (!s.querySelector('.grid-split-partition')) s.remove(); }); g.querySelectorAll('.grid-row-band').forEach(b => { if (!b.querySelector('.grid-split-partition')) b.remove(); });   // 1.27.2 (no. 32 #8): no empty line / gap left
-    g.querySelectorAll('[onclick]').forEach(x => x.removeAttribute('onclick'));   // taps go to the parts' own buttons (adjusting: core/16 capture click below)
     // 1.28.1 (no. 37 #1): a Line grows to fit its words (the sheet's Line height is the least it takes), so wrapped text never runs into the next Line
     if (share.size) Array.from(g.querySelectorAll('.grid-stack-row')).forEach(s => { s.style.flex = '0 0 auto'; s.style.minHeight = Math.round(share.get(s) || 0) + 'px'; s.style.height = 'auto'; });   // 1.29.0 (Antigravity M38): measured with the pop-up's own gaps (class set above)
     Object.keys(NODE).forEach(n => NODE[n].sc.forEach(([x, t]) => { x.scrollTop = t; }));   // 1.30.0: a wheel keeps its place
@@ -18494,7 +18494,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // Align, Label, Nudge; Save tweaks keeps it). Every redraw of the main screen redraws the open grid pop-ups, so the change shows at once.
   const popAdj = () => document.body.classList.contains('proof-adjusting');
   const popHold = t => popAdj() && !!(t && t.closest && t.closest('#proof-bar, .proof-gpop'));   // a tap on the bar never closes the pop-up being adjusted
-  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu'], ['paused calls', 'proof-paused'], ['follow-ups', 'proof-follow'], ['pick list', 'proof-pick'], ['photos', 'proof-photosbox'], ['scan history', 'proof-scanhist'], ['long text', 'proof-longtext'], ['pmi notes', 'proof-pnotes'], ['add system', 'proof-addsys'], ['call type wheel', 'proof-ctwheel'], ['filter', 'proof-filter']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop && pVisible(el) && !(document.activeElement && el.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) {   /* 1.29.1 (Antigravity M41 #2, Task M42): never redrawn while typing in it (a photo note is kept) */   /* 1.28.1 (Antigravity 6C): a hidden box is not redrawn */ const st = el.scrollTop, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts, el.__pop.list)) { el.remove(); return; } el.scrollTop = st; Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
+  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu'], ['paused calls', 'proof-paused'], ['follow-ups', 'proof-follow'], ['pick list', 'proof-pick'], ['photos', 'proof-photosbox'], ['scan history', 'proof-scanhist'], ['long text', 'proof-longtext'], ['pmi notes', 'proof-pnotes'], ['add system', 'proof-addsys'], ['call type wheel', 'proof-ctwheel'], ['filter', 'proof-filter']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop && pVisible(el) && !(document.activeElement && el.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) {   /* 1.29.1 (Antigravity M41 #2, Task M42): never redrawn while typing in it (a photo note is kept) */   /* 1.28.1 (Antigravity 6C): a hidden box is not redrawn */ const st = el.scrollTop, fa = document.activeElement && el.contains(document.activeElement) ? document.activeElement : null, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts, el.__pop.list)) { el.remove(); return; } el.scrollTop = st; if (fa && fa.isConnected && el.contains(fa) && document.activeElement !== fa) try { fa.focus({ preventScroll: true }); } catch (x) {}   /* 1.30.2 (Task M45): a focused button / select keeps focus */ Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
   document.addEventListener('click', e => { if (!popAdj()) return; const c = e.target && e.target.closest && e.target.closest('.proof-gpop .grid-split-partition[data-addr]'); if (!c) return;
     e.preventDefault(); e.stopPropagation(); const [r, ci, si, pi] = c.dataset.addr.split(',').map(Number); engineState.activeSelection = { rowIndex: r, containerIndex: ci, stackIndex: si, splitIndex: pi, tier: 'split' };
     try { renderCanvas(); } catch (x) {} try { barSync(); } catch (x) {} }, true);
