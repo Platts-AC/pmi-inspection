@@ -1485,6 +1485,22 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.33.0 PIECES INSIDE A CELL + SELECT SEVERAL (Container Engine Prompts no. 66; Danny 2026-12-13 07:11 'Yeah, proceed'), released 2026-12-13; DOOR 44
+- Adjust (the section gear box and Tools > Adjust): the 1st tap on a box picks the whole box, a 2nd tap on the same box picks the PIECE under
+  the finger: on the capacitor boxes each side's name ('Herm V'), value, high / low hints, % and icon; on a value box its value and its unit;
+  the last-visit line under a Line ('Nov 27' and '74 °F', tap the line itself). Chips under the groups name them all (Whole + each piece).
+- A piece has its own groups: Size, Nudge (D-pad), Align, Colour (Theme roles: Text, Faint, Bright, Highlight, Info, Amber, Warning, OK,
+  Pass, Fail, or As drawn), Bold, Hide (faint while adjusting, hidden after). Only that piece changes (the other side and the box stay).
+- SELECT SEVERAL (button after the groups): the engine's own multi-select. Tap each box (2nd tap = its piece), then one change goes to
+  all of them (each box keeps its own size limits). Purple outline on the picked boxes, amber on picked pieces. Off / Close = cleared.
+- Saved by Save tweaks as rows '<Id>#<piece>' (Property fontSize, nudgeX, nudgeY, align, pzColor, pzBold, pzHide). DOOR 44 takes them (and
+  the small-label nudge that 1.27.1 added but door 43 refused). With door 43 the other tweaks are saved and the piece looks stay on the
+  phone (it says so).
+- Settings (sheet first, blank = today): 'Adjust groups piece' (e.g. 'size, colour'), 'Adjust piece colours' (a list of Theme roles).
+- Hold-to-repeat (Task M66, Antigravity M65): stops on any release (anywhere on the page), a slide off the arrow, a blur, or the box closing.
+  The slide-off check measured the arrow after the redraw (0 x 0), so it never fired: fixed.
+- Tests: test-proof-gridpop10.js K1-K9 (fail on 1.32.2, pass now); gridpop9 H9 holds 1200 ms. Engine unchanged.
+
 ## 1.32.2 NUDGE = D-PAD (Danny 2026-12-13 06:45 'go ahead and proceed'), released 2026-12-13; no door change (door 43)
 - Adjust > Nudge (the bar and the section gear box) is a D-pad: up, down, left, right arrows and a centre 0 (back to none), the same layout as
   the engine inspector's Micro-nudge pad. Up moves the text UP (before, '+' on the up / down row moved it down). Hold an arrow to keep moving.

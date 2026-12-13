@@ -1070,6 +1070,15 @@ body.proof-typing #proof-notes{display:none}
 #proof-bar .pb-groups button{flex:1 1 0;padding:0 2px;font-size:13px}
 #proof-bar .pb-body{display:flex;align-items:center;gap:8px;min-height:48px}
 #proof-bar .pb-body button{flex:1 1 0}
+#proof-bar .pb-body{flex-wrap:wrap}
+#proof-bar .pb-pieces{display:flex;flex-wrap:wrap;gap:4px;width:100%;margin:0 0 4px}
+#proof-bar .pb-pieces button{flex:0 1 auto;min-height:34px;padding:0 8px;font-size:12px}
+#proof-bar .pb-pieces button.pb-pzset{border-style:dashed;border-color:#f59e0b}
+#proof-bar .pb-cols{display:flex;flex-wrap:wrap;gap:4px;width:100%}
+#proof-bar .pb-cols button{flex:0 1 auto;min-height:36px;padding:0 8px;font-size:12px;display:inline-flex;align-items:center;gap:5px}
+#proof-bar .pb-cols button i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #64748b}
+#proof-bar .pb-groups button.pb-multi{flex:0 0 auto;padding:0 8px;border-color:#7e22ce}
+#proof-bar .pb-groups button.pb-multi.on{background:#581c87;border-color:#c084fc;color:#fff}
 #proof-bar .pb-val{flex:1 1 0;text-align:center;font-weight:600}
 #proof-bar .pb-hint{color:#94a3b8;font-size:13px}
 #proof-bar #pb-label{flex:3 1 0;min-width:0;height:44px;border-radius:10px;border:1px solid #22d3ee;background:#060c16;color:#fff;font-size:16px;padding:0 10px}
@@ -1240,6 +1249,15 @@ body.light-theme .proof-box{color:#0f172a}
 #proof-gmenu.proof-gscope .pb-groups button{flex:1 1 0;padding:0 2px;font-size:13px}
 #proof-gmenu.proof-gscope .pb-body{display:flex;align-items:center;gap:8px;min-height:48px}
 #proof-gmenu.proof-gscope .pb-body button{flex:1 1 0}
+#proof-gmenu.proof-gscope .pb-body{flex-wrap:wrap}
+#proof-gmenu.proof-gscope .pb-pieces{display:flex;flex-wrap:wrap;gap:4px;width:100%;margin:0 0 4px}
+#proof-gmenu.proof-gscope .pb-pieces button{flex:0 1 auto;min-height:34px;padding:0 8px;font-size:12px}
+#proof-gmenu.proof-gscope .pb-pieces button.pb-pzset{border-style:dashed;border-color:#f59e0b}
+#proof-gmenu.proof-gscope .pb-cols{display:flex;flex-wrap:wrap;gap:4px;width:100%}
+#proof-gmenu.proof-gscope .pb-cols button{flex:0 1 auto;min-height:36px;padding:0 8px;font-size:12px;display:inline-flex;align-items:center;gap:5px}
+#proof-gmenu.proof-gscope .pb-cols button i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #64748b}
+#proof-gmenu.proof-gscope .pb-groups button.pb-multi{flex:0 0 auto;padding:0 8px;border-color:#7e22ce}
+#proof-gmenu.proof-gscope .pb-groups button.pb-multi.on{background:#581c87;border-color:#c084fc;color:#fff}
 #proof-gmenu.proof-gscope .pb-val{flex:1 1 0;text-align:center;font-weight:600}
 #proof-gmenu.proof-gscope .pb-hint{color:#94a3b8;font-size:13px}
 #proof-gmenu.proof-gscope #pb-label{flex:3 1 0;min-width:0;height:44px;border-radius:10px;border:1px solid #22d3ee;background:#060c16;color:#fff;font-size:16px;padding:0 10px}
@@ -1259,7 +1277,7 @@ body.light-theme .proof-box{color:#0f172a}
 #proof-gmenu.proof-gscope.pb-change-only .pb-mid .pb-chg{font-size:18px;color:inherit}
 #proof-gmenu.proof-gscope .pb-dot{flex:0 0 44px;display:flex;align-items:center;justify-content:center;padding:0}
 #proof-gmenu.proof-gscope .pb-dot i{display:block;width:12px;height:12px;border-radius:50%;background:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.25)}
-#proof-gmenu.proof-gscope .proof-ppart[data-part="gear options"]{min-height:60px}#proof-gmenu.proof-gscope .pb-groups,#proof-gmenu.proof-gscope .pb-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#proof-gmenu.proof-gscope .pg-map{font-size:12px;opacity:.8;overflow-wrap:anywhere}#proof-gmenu.proof-gscope [data-pb="group"][hidden],#proof-bar [data-pb="group"][hidden]{display:none!important}body.proof-gkeep #viewport-canvas-frame .grid-split-partition :not(.proof-gear):not(.proof-gear *){pointer-events:none!important}body.proof-gkeep #viewport-canvas-frame .proof-gear{pointer-events:auto!important}body.proof-gkeep #viewport-canvas-frame .proof-gband .grid-split-partition[data-pid]{outline:1px dashed rgba(148,163,184,.55);outline-offset:-1px;cursor:pointer}body.proof-gkeep #viewport-canvas-frame .grid-split-partition.proof-gsel{outline:2px solid #f59e0b!important;outline-offset:-1px}
+#proof-gmenu.proof-gscope .proof-ppart[data-part="gear options"]{min-height:60px}#proof-gmenu.proof-gscope .pb-groups,#proof-gmenu.proof-gscope .pb-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#proof-gmenu.proof-gscope .pg-map{font-size:12px;opacity:.8;overflow-wrap:anywhere}#proof-gmenu.proof-gscope [data-pb="group"][hidden],#proof-bar [data-pb="group"][hidden]{display:none!important}body.proof-gkeep #viewport-canvas-frame .grid-split-partition :not(.proof-gear):not(.proof-gear *){pointer-events:none!important}body.proof-gkeep #viewport-canvas-frame .proof-gear{pointer-events:auto!important}body.proof-gkeep #viewport-canvas-frame .proof-gband .grid-split-partition[data-pid]{outline:1px dashed rgba(148,163,184,.55);outline-offset:-1px;cursor:pointer}body.proof-gkeep #viewport-canvas-frame .grid-split-partition.proof-gsel{outline:2px solid #f59e0b!important;outline-offset:-1px}#viewport-canvas-frame .proof-pzsel{outline:2px solid #f59e0b!important;outline-offset:1px;border-radius:3px}#viewport-canvas-frame .grid-split-partition.proof-pzmulti{outline:2px solid #c084fc!important;outline-offset:-2px;background:rgba(168,85,247,.18)!important}
 /* 0.53.0 light theme, made by lightgen.py from the rules above */
 body.light-theme #viewport-canvas-frame .proof-face{border:1px solid #bacade!important;background-color:#f0f5fc!important}
 body.light-theme #viewport-canvas-frame .proof-piece{color:#415670!important}
@@ -1478,6 +1496,7 @@ body.light-theme #proof-bar{background-color:#eff4fa!important;color:#3d5677!imp
 body.light-theme #proof-bar button{border:1px solid #bacade!important;background-color:#eef3fa!important;color:#3d5677!important}
 body.light-theme #proof-bar button.on{background-color:#d3eef7!important;color:#545454!important}
 body.light-theme #proof-bar .pb-top{color:#47556a!important}
+body.light-theme #proof-bar .pb-groups button.pb-multi.on{background-color:#e4cef5!important;color:#545454!important}
 body.light-theme #proof-bar .pb-hint{color:#47556a!important}
 body.light-theme #proof-bar #pb-label{background-color:#f2f5fb!important;color:#545454!important}
 body.light-theme #proof-bar #pb-status{color:#47556a!important}
@@ -1610,6 +1629,7 @@ body.light-theme #proof-gmenu.proof-gscope .pb-nrow i{color:#47556a!important}
 body.light-theme #proof-gmenu.proof-gscope button[data-pb]{border:1px solid #bacade!important;background-color:#eef3fa!important;color:#3d5677!important}
 body.light-theme #proof-gmenu.proof-gscope button[data-pb].on{background-color:#d3eef7!important;color:#545454!important}
 body.light-theme #proof-gmenu.proof-gscope .pb-top{color:#47556a!important}
+body.light-theme #proof-gmenu.proof-gscope .pb-groups button.pb-multi.on{background-color:#e4cef5!important;color:#545454!important}
 body.light-theme #proof-gmenu.proof-gscope .pb-hint{color:#47556a!important}
 body.light-theme #proof-gmenu.proof-gscope #pb-label{background-color:#f2f5fb!important;color:#545454!important}
 body.light-theme #proof-gmenu.proof-gscope #pb-status{color:#47556a!important}
@@ -4371,7 +4391,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.32.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.33.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4381,7 +4401,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.32.2', stamp: '2026-12-13 06:52:05', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.33.0', stamp: '2026-12-13 07:38:21', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10904,7 +10924,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.32.2';
+  const PROOF_VERSION = '1.33.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -11265,6 +11285,7 @@ PROOF_MODULES.define('autofill-test', core => {
     'site.rem': ['Remove this site', '1.11.1 (no. 347): Site builder delete button (core/09)'],
     'site.test': ['TEST', '1.11.1 (no. 347): Test-place badge (core/09)'],
     'adj.tap': ['Tap a cell to adjust just that one', '1.11.1 (no. 347): Adjust mode hint (core/08)'],
+    'adj.multi': ['Select several', '1.33.0 (Container Engine no. 66): the Adjust toggle that picks several boxes / pieces for one change'],
     'adj.back': ['Back to the sheet', '1.11.1 (no. 347): Adjust mode reset button (core/08)'],
     'adj.savetweaks': ['Save tweaks', '1.11.1 (no. 347): Adjust bar save button (core/17)'],
     'adj.notes': ['Tap to see all the notes (tap again for one line)', '1.11.1 (no. 347): Footer notes toggle (core/17)'],
@@ -11649,16 +11670,19 @@ PROOF_MODULES.define('autofill-test', core => {
   // ---------- 0.22.3 (Prompts no. 151): the 'Settings' tab (columns Setting, Value), read like Sites / Call types ----------
   // Customer required: no / remind (start value: blank or missing) / yes
   let SETTINGS = {};
-  const SETTING_VALUES = { 'adjust groups box': '*', 'adjust groups label': '*', 'adjust groups button': '*', 'adjust groups title': '*', 'adjust groups badge': '*', /* 1.32.0 (Container Engine no. 60): which Adjust groups show for each kind of piece */ 'engine popup box': ['off', 'on'], /* 1.26.0 (Container Engine no. 2) */ 'systems strip border px': '*', /* 1.26.2 */ 'tag one voltage column': ['tick', 'check'], 'product suffix rules': '*', /* 1.25.0 (no. 363) */ 'site draft ask hours': '*', /* 1.23.0 (no. 360) */ 'equipment library sheet': '*', 'equipment library tabs': '*', 'library unverified rows': ['offer', 'hide'], 'library missing chip': ['no', 'yes'], 'entry source colours': ['no', 'yes'], 'library tabs by slot': '*', 'library chip font size': '*', /* 1.22.0 (no. 358) */ 'scan circuit words': '*', 'scan circuit boxes': '*', /* 1.21.1 (no. 357 b) */ 'tag supply voltage': ['', '208', '230', '240', '480'], /* 1.22.0: + 480 (package units) */ /* 1.21.0 (no. 356) */ 'tag check tolerance amps': '*', /* 1.20.0 (no. 355) */ 'scan fine print words': '*', 'scan rating units': '*', 'scan top tile words': '*', 'standard fuse sizes': '*', 'scan own tag checks': ['yes', 'no'], /* 1.19.0 (no. 354) */ 'scan blank words': '*', 'inrush amps field': '*', 'scan amps by size': ['yes', 'no'], 'scan tag second read': ['yes', 'no'], /* 1.17.0 (no. 352) */ 'factory charge unit': ['lb', 'oz', 'kg'], 'factory charge decimals': '*', 'capacitor check percent': '*', /* 1.16.0 (no. 351) */ 'scan min lines': '*', 'scan own checks': ['yes', 'no'], 'scan voltage-column words': '*', 'auto-save seconds': '*', 'photo max px': '*', 'photo labels': '*' /* 1.26.7: was missing (the sheet row was refused) */, 'photo quality': '*', 'max photos per visit': '*', 'scan max photos': '*', 'scan max px': '*', 'scan timeout seconds': '*', 'max paused calls': '*', 'resume spot hours': '*', 'long press ms': '*', 'max compare visits': '*', 'find max results': '*', 'max follow-ups': '*', 'module font scale': '*', 'min touch target px': '*', 'start from saved copy': ['yes', 'no'], /* 0.95.0 (no. 316 S2) */ 'maps app': ['google', 'apple'], /* 0.84.0 (no. 268) */ 'scan tag': ['off', 'on'], 'save scanned photos': ['yes', 'no'], 'sc tolerance': '*', 'sh tolerance': '*', 'sc report line': '*', 'sh report line': '*', /* 0.85.0 (no. 269) */ 'undo seconds': '*', 'ai model': ['gemini-2.5-flash', 'gemini-3.5-flash'], 'history default view': '*', 'source tag pattern': '*', 'gear text step': '*', 'gear width step': '*', 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
+  const SETTING_VALUES = { 'adjust groups piece': '*', 'adjust piece colours': '*', /* 1.33.0 (Container Engine no. 66): a piece's groups + its colour chips */ 'adjust groups box': '*', 'adjust groups label': '*', 'adjust groups button': '*', 'adjust groups title': '*', 'adjust groups badge': '*', /* 1.32.0 (Container Engine no. 60): which Adjust groups show for each kind of piece */ 'engine popup box': ['off', 'on'], /* 1.26.0 (Container Engine no. 2) */ 'systems strip border px': '*', /* 1.26.2 */ 'tag one voltage column': ['tick', 'check'], 'product suffix rules': '*', /* 1.25.0 (no. 363) */ 'site draft ask hours': '*', /* 1.23.0 (no. 360) */ 'equipment library sheet': '*', 'equipment library tabs': '*', 'library unverified rows': ['offer', 'hide'], 'library missing chip': ['no', 'yes'], 'entry source colours': ['no', 'yes'], 'library tabs by slot': '*', 'library chip font size': '*', /* 1.22.0 (no. 358) */ 'scan circuit words': '*', 'scan circuit boxes': '*', /* 1.21.1 (no. 357 b) */ 'tag supply voltage': ['', '208', '230', '240', '480'], /* 1.22.0: + 480 (package units) */ /* 1.21.0 (no. 356) */ 'tag check tolerance amps': '*', /* 1.20.0 (no. 355) */ 'scan fine print words': '*', 'scan rating units': '*', 'scan top tile words': '*', 'standard fuse sizes': '*', 'scan own tag checks': ['yes', 'no'], /* 1.19.0 (no. 354) */ 'scan blank words': '*', 'inrush amps field': '*', 'scan amps by size': ['yes', 'no'], 'scan tag second read': ['yes', 'no'], /* 1.17.0 (no. 352) */ 'factory charge unit': ['lb', 'oz', 'kg'], 'factory charge decimals': '*', 'capacitor check percent': '*', /* 1.16.0 (no. 351) */ 'scan min lines': '*', 'scan own checks': ['yes', 'no'], 'scan voltage-column words': '*', 'auto-save seconds': '*', 'photo max px': '*', 'photo labels': '*' /* 1.26.7: was missing (the sheet row was refused) */, 'photo quality': '*', 'max photos per visit': '*', 'scan max photos': '*', 'scan max px': '*', 'scan timeout seconds': '*', 'max paused calls': '*', 'resume spot hours': '*', 'long press ms': '*', 'max compare visits': '*', 'find max results': '*', 'max follow-ups': '*', 'module font scale': '*', 'min touch target px': '*', 'start from saved copy': ['yes', 'no'], /* 0.95.0 (no. 316 S2) */ 'maps app': ['google', 'apple'], /* 0.84.0 (no. 268) */ 'scan tag': ['off', 'on'], 'save scanned photos': ['yes', 'no'], 'sc tolerance': '*', 'sh tolerance': '*', 'sc report line': '*', 'sh report line': '*', /* 0.85.0 (no. 269) */ 'undo seconds': '*', 'ai model': ['gemini-2.5-flash', 'gemini-3.5-flash'], 'history default view': '*', 'source tag pattern': '*', 'gear text step': '*', 'gear width step': '*', 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
     'script url': '*', 'save chip': '*', 'tech name': '*', 'location at save': ['only when i used gps on the call', 'silent read at save if i did not use gps', 'off'], 'template owner': '*', 'sign-in required for writes': ['yes', 'no'], 'message line': ['top', 'off'], 'message lines': ['1', '2', '3'], 'animations': ['follow phone', 'always', 'never'], 'animation speed': '*', 'logo': '*', 'accent color': '*', 'theme': ['phone', 'dark', 'light'], 'header height': '*', 'our company': '*', 'company words': '*',
     'defaults start ticked': ['yes', 'no'], 'report empty readings': ['pending', 'hide'],   /* 0.98.0 (no. 326 A) */
     'section gear': ['on', 'off'], 'placeholder lightness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'placeholder boldness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'system label': '*', 'compare equipment columns': '*', 'area temp compare tolerance': '*', 'report bullet': '*', 'report section style': ['upper', 'as typed'], 'report empty text': '*', 'capacitor in range word': '*', 'capacitor default method': ['live', 'under load', 'bench', 'bench test'], 'capacitor default tolerance': '*', 'capacitor tolerances': '*', 'capacitor report details': ['yes', 'no'], 'filter default size': '*', 'filter widths': '*', 'filter thicknesses': '*', 'outdoor types': '*', 'indoor 1 types': '*', 'indoor 2 types': '*',   /* 0.56.0 (no. 202 H3, H5, H9, H10) */ 'find card main': '*', 'find card lines': '*', 'history card lines': '*' };   // 0.51.0 (no. 195 stage 3, PARTS G, I, K)   // 1.26.7: 'reveal chip' (0.47.0) removed (it did nothing)   // 0.38.0 (C7e): Location at save   // '*' = free text, kept as typed (C7b, 0.25.0)   // Debug boxes: 0.22.4; Report format: 0.24.0 (C7a)
-  const SETTING_START = { 'adjust groups box': '', 'adjust groups label': '', 'adjust groups button': '', 'adjust groups title': '', 'adjust groups badge': '', /* 1.32.0: blank = today's groups */ 'sign-in required for writes': '', 'template owner': '', /* 1.26.7 (Antigravity map row 15 M): blank = today's */ 'engine popup box': 'off', /* 1.26.0 */ 'systems strip border px': '0', /* 1.26.2 */ 'tag one voltage column': 'tick', 'product suffix rules': '', /* 1.25.0 (no. 363) */ 'site draft ask hours': '12', /* 1.23.0 (no. 360) */ 'equipment library sheet': '', 'equipment library tabs': 'Condensers, Heat pumps, Air handlers, Furnaces, Package units, Mini-splits', 'library unverified rows': 'offer', 'library missing chip': 'no', 'entry source colours': 'no', 'library tabs by slot': 'Outdoor: Condensers, Heat pumps, Package units, Mini-splits; Indoor 1: Air handlers; Indoor 2: Furnaces', 'library chip font size': '10', /* 1.22.0 (no. 358) */ 'scan circuit words': 'circuit 2, circuit b, ckt 2, comp 2, comp b, compressor 2, compressor b, system 2, sys 2', 'scan circuit boxes': 'charge, RLA, LRA', /* 1.21.1 (no. 357 b) */ 'tag supply voltage': '', /* 1.21.0 (no. 356) */ 'tag check tolerance amps': '0.5', /* 1.20.0 (no. 355) */ 'scan fine print words': 'LISTED, AHRI, CERTIFIED, PATENT, SHORT-CIRCUIT, ASHRAE, WARNING, CAUTION, DANGER, ASSEMBLED, CLEARANCE, COMPLIES, INSTALLED, ACCORDANCE, SCRATCH, MADE IN', 'scan rating units': 'A, AMP, AMPS, V, VAC, VOLT, VOLTS, PSI, PSIG, LB, LBS, OZ, KG, KW, HP, UF, MFD', 'scan top tile words': 'Electrical', 'standard fuse sizes': '15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200', 'scan own tag checks': 'yes', /* 1.19.0 (no. 354) */ 'scan blank words': '--, ---, ENTER, LINK TOOL', 'inrush amps field': 'Compressor Inrush Amps', 'scan amps by size': 'no', 'scan tag second read': 'yes', /* 1.17.0 (no. 352) */ 'factory charge unit': 'lb', 'factory charge decimals': '2', 'capacitor check percent': '25', /* 1.16.0 (no. 351) */ 'scan min lines': '', 'scan own checks': 'yes', 'scan voltage-column words': 'mca, mocp, fuse, breaker, heat kit, kw', /* 1.13.0 (no. 350) */ 'auto-save seconds': '30', 'photo max px': '2048', 'photo quality': '0.85', 'max photos per visit': '30', 'scan max photos': '6', 'scan max px': '2048', 'scan timeout seconds': '60', 'max paused calls': '5', 'resume spot hours': '12', 'long press ms': '520', 'max compare visits': '3', 'find max results': '50', 'max follow-ups': '50', 'module font scale': '1', 'min touch target px': '44', /* 1.12.0 (no. 348): sizes / limits from the sheet */ 'defaults start ticked': 'yes', 'report empty readings': 'pending', /* 0.98.0 (no. 326 A) */ 'start from saved copy': 'yes', 'scan tag': 'off', 'save scanned photos': 'yes', 'sc tolerance': '3', 'sh tolerance': '5', 'sc report line': '', 'sh report line': '', /* 0.85.0 (no. 269) */ 'maps app': 'google', /* 0.84.0 (no. 268): Google Maps (Apple = Apple Maps on an iPhone / Mac) */ 'photo labels': 'Data tag, Before, After, Problem, Other', /* 0.82.0 */ 'undo seconds': '30', 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '', 'message line': 'top', 'message lines': '2', 'animations': 'follow phone', 'animation speed': '1', 'logo': '', 'accent color': '', 'theme': 'phone', 'header height': '100', 'our company': "Platt's AC", 'company words': '' };
+  const SETTING_START = { 'adjust groups piece': '', 'adjust piece colours': '', /* 1.33.0: blank = all piece groups / today's colour list */ 'adjust groups box': '', 'adjust groups label': '', 'adjust groups button': '', 'adjust groups title': '', 'adjust groups badge': '', /* 1.32.0: blank = today's groups */ 'sign-in required for writes': '', 'template owner': '', /* 1.26.7 (Antigravity map row 15 M): blank = today's */ 'engine popup box': 'off', /* 1.26.0 */ 'systems strip border px': '0', /* 1.26.2 */ 'tag one voltage column': 'tick', 'product suffix rules': '', /* 1.25.0 (no. 363) */ 'site draft ask hours': '12', /* 1.23.0 (no. 360) */ 'equipment library sheet': '', 'equipment library tabs': 'Condensers, Heat pumps, Air handlers, Furnaces, Package units, Mini-splits', 'library unverified rows': 'offer', 'library missing chip': 'no', 'entry source colours': 'no', 'library tabs by slot': 'Outdoor: Condensers, Heat pumps, Package units, Mini-splits; Indoor 1: Air handlers; Indoor 2: Furnaces', 'library chip font size': '10', /* 1.22.0 (no. 358) */ 'scan circuit words': 'circuit 2, circuit b, ckt 2, comp 2, comp b, compressor 2, compressor b, system 2, sys 2', 'scan circuit boxes': 'charge, RLA, LRA', /* 1.21.1 (no. 357 b) */ 'tag supply voltage': '', /* 1.21.0 (no. 356) */ 'tag check tolerance amps': '0.5', /* 1.20.0 (no. 355) */ 'scan fine print words': 'LISTED, AHRI, CERTIFIED, PATENT, SHORT-CIRCUIT, ASHRAE, WARNING, CAUTION, DANGER, ASSEMBLED, CLEARANCE, COMPLIES, INSTALLED, ACCORDANCE, SCRATCH, MADE IN', 'scan rating units': 'A, AMP, AMPS, V, VAC, VOLT, VOLTS, PSI, PSIG, LB, LBS, OZ, KG, KW, HP, UF, MFD', 'scan top tile words': 'Electrical', 'standard fuse sizes': '15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200', 'scan own tag checks': 'yes', /* 1.19.0 (no. 354) */ 'scan blank words': '--, ---, ENTER, LINK TOOL', 'inrush amps field': 'Compressor Inrush Amps', 'scan amps by size': 'no', 'scan tag second read': 'yes', /* 1.17.0 (no. 352) */ 'factory charge unit': 'lb', 'factory charge decimals': '2', 'capacitor check percent': '25', /* 1.16.0 (no. 351) */ 'scan min lines': '', 'scan own checks': 'yes', 'scan voltage-column words': 'mca, mocp, fuse, breaker, heat kit, kw', /* 1.13.0 (no. 350) */ 'auto-save seconds': '30', 'photo max px': '2048', 'photo quality': '0.85', 'max photos per visit': '30', 'scan max photos': '6', 'scan max px': '2048', 'scan timeout seconds': '60', 'max paused calls': '5', 'resume spot hours': '12', 'long press ms': '520', 'max compare visits': '3', 'find max results': '50', 'max follow-ups': '50', 'module font scale': '1', 'min touch target px': '44', /* 1.12.0 (no. 348): sizes / limits from the sheet */ 'defaults start ticked': 'yes', 'report empty readings': 'pending', /* 0.98.0 (no. 326 A) */ 'start from saved copy': 'yes', 'scan tag': 'off', 'save scanned photos': 'yes', 'sc tolerance': '3', 'sh tolerance': '5', 'sc report line': '', 'sh report line': '', /* 0.85.0 (no. 269) */ 'maps app': 'google', /* 0.84.0 (no. 268): Google Maps (Apple = Apple Maps on an iPhone / Mac) */ 'photo labels': 'Data tag, Before, After, Problem, Other', /* 0.82.0 */ 'undo seconds': '30', 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '', 'message line': 'top', 'message lines': '2', 'animations': 'follow phone', 'animation speed': '1', 'logo': '', 'accent color': '', 'theme': 'phone', 'header height': '100', 'our company': "Platt's AC", 'company words': '' };
   // 0.56.0 (no. 202 H9, H10, H5): checks for the free-text settings (a bad value = a footer note + the built-in value)
   const numList = t => String(t).split(',').map(x => x.trim()).filter(Boolean);
   const numChk = (lo, hi) => v => { const n = Number(String(v).replace(',', '.')); return isFinite(n) && n >= lo && n <= hi ? '' : 'must be a number from ' + lo + ' to ' + hi; };   // 1.12.0 (no. 348)
   const grpChk = v => { const ok = ['width', 'size', 'align', 'wrap', 'label', 'nudge'], bad = String(v).split(/[,;]/).map(x => x.trim().toLowerCase()).filter(x => x && ok.indexOf(x) < 0); return bad.length ? 'not a group: ' + bad.join(', ') + ' (use width, size, align, wrap, label, nudge)' : ''; };   // 1.32.0
-  const SETTING_CHECK = { 'adjust groups box': grpChk, 'adjust groups label': grpChk, 'adjust groups button': grpChk, 'adjust groups title': grpChk, 'adjust groups badge': grpChk, 'auto-save seconds': numChk(5, 600), 'photo max px': numChk(320, 8000), 'photo quality': numChk(0.3, 1), 'max photos per visit': numChk(1, 500), 'scan max photos': numChk(1, 20), 'scan max px': numChk(320, 8000), 'scan timeout seconds': numChk(10, 600), 'max paused calls': numChk(1, 50), 'resume spot hours': numChk(0, 168), 'long press ms': numChk(200, 3000), 'max compare visits': numChk(1, 10), 'find max results': numChk(1, 500), 'max follow-ups': numChk(1, 500), 'systems strip border px': numChk(0, 6), 'module font scale': numChk(0.5, 2), 'min touch target px': numChk(0, 80), 
+  const PZ_GROUP_KEYS = ['size', 'nudge', 'align', 'colour', 'bold', 'hide'];   // 1.33.0 (Container Engine no. 66): a PIECE's groups (Settings 'Adjust groups piece')
+  const pzGrpChk = v => { const bad = String(v).split(/[,;]/).map(x => x.trim().toLowerCase()).filter(x => x && PZ_GROUP_KEYS.indexOf(x) < 0); return bad.length ? 'not a piece group: ' + bad.join(', ') + ' (use ' + PZ_GROUP_KEYS.join(', ') + ')' : ''; };
+  const pzColChk = v => { const bad = String(v).split(/[,;]/).map(x => x.trim().toLowerCase()).filter(x => x && !TH_ROLES.some(R => R[0] === x)); return bad.length ? 'not a Theme role: ' + bad.join(', ') : ''; };
+  const SETTING_CHECK = { 'adjust groups piece': pzGrpChk, 'adjust piece colours': pzColChk, 'adjust groups box': grpChk, 'adjust groups label': grpChk, 'adjust groups button': grpChk, 'adjust groups title': grpChk, 'adjust groups badge': grpChk, 'auto-save seconds': numChk(5, 600), 'photo max px': numChk(320, 8000), 'photo quality': numChk(0.3, 1), 'max photos per visit': numChk(1, 500), 'scan max photos': numChk(1, 20), 'scan max px': numChk(320, 8000), 'scan timeout seconds': numChk(10, 600), 'max paused calls': numChk(1, 50), 'resume spot hours': numChk(0, 168), 'long press ms': numChk(200, 3000), 'max compare visits': numChk(1, 10), 'find max results': numChk(1, 500), 'max follow-ups': numChk(1, 500), 'systems strip border px': numChk(0, 6), 'module font scale': numChk(0.5, 2), 'min touch target px': numChk(0, 80), 
     // 0.60.1 (no. 212 B, C, D): History default view, Source tag pattern, Gear steps
     'source tag pattern': v => { const bad = (String(v).match(/\{[^}]*\}/g) || []).filter(x => TAG_KEYS.indexOf(x.slice(1, -1).trim().toLowerCase()) < 0); return bad.length ? 'unknown placeholder ' + bad.join(', ') + ' (use ' + TAG_KEYS.map(k => '{' + k + '}').join(' ') + ')' : (/\{/.test(v) ? '' : 'has no {placeholder}'); },
     'gear text step': v => { const n = Number(String(v).replace(',', '.')); return isFinite(n) ? '' : 'must be a number (px, 0.5 to 4)'; },
@@ -14859,7 +14883,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (what === 'fs') cells.forEach(p => { if (!(labelPiece(p) || (p.slot === 'box' && p.proofField))) return; /* 0.52.0 (PART C): only the Section's labels and boxes (never its title or empty cells) */ const L = limits(p), v = Math.max(L.lo, Math.min(L.hi, Math.round(((Number(p.fontSize) || 12) + d * gearStep('gear text step', .5, 4)) * 2) / 2)); if (v !== Number(p.fontSize)) { p.fontSize = v; n++; } now = 'text ' + v; });
     else cells.forEach(p => { if (!(what === 'lw' ? labelPiece(p) : valuePiece(p))) return; const v = Math.max(1, Math.min(20, (Number(p.weight) || 1) + d * gearStep('gear width step', 1, 5, true))); if (v !== Number(p.weight)) { p.weight = v; n++; } now = (what === 'lw' ? 'label width ' : 'value width ') + v; });
     if (n) { try { renderCanvas(); } catch (e) {} } return { n, now }; }
-  function secReset(ri) { let n = 0; secCells(ri).forEach(p => { const b0 = base && base[p.proofId]; if (!b0) return; ['fontSize', 'weight'].forEach(k => { if (b0[k] != null && String(propsOf(p)[k]) !== b0[k]) { setProp(p, k, b0[k]); n++; } }); }); if (n) { try { renderCanvas(); } catch (e) {} } return n; }
+  function secReset(ri) { let n = 0; secCells(ri).forEach(p => { if (p.pieces) { delete p.pieces; n++; } /* 1.33.0: the section's piece looks go too */ const b0 = base && base[p.proofId]; if (!b0) return; ['fontSize', 'weight'].forEach(k => { if (b0[k] != null && String(propsOf(p)[k]) !== b0[k]) { setProp(p, k, b0[k]); n++; } }); }); if (n) { try { renderCanvas(); } catch (e) {} } return n; }
   // 1.32.0 (Container Engine no. 60): the SECTION GEAR BOX. When the gear's grid rows (Panels gear Inside) hold the parts 'gear options' (and
   // 'gear selected' / 'gear groups' / 'gear save' / 'gear mapping'), the gear opens Adjust SCOPED to its section: the Adjust bar's own parts
   // move into the box (one set of option code), the bottom bar stays hidden, and only that section's pieces can be picked. Close = all back.
@@ -14868,7 +14892,7 @@ PROOF_MODULES.define('autofill-test', core => {
   function gearUnscope(fromBar) { const g = gearScope; if (!g) return; gearScope = null; const b = makeBar(), top = b.querySelector('.pb-top');
     if (g.sel && top) top.insertBefore(g.sel, top.firstChild); [g.groups, g.body, g.foot].forEach(n => { if (n) b.appendChild(n); });
     if (g.el && g.el.isConnected) g.el.remove(); if (!fromBar && barOpen) closeBar(); try { gearMark(); } catch (e) {} }
-  function gearSync(p) { const g = gearScope; if (!g) return; const nm = p ? (p.label || (p.proofField && p.proofField.name) || p.proofId) : '';
+  function gearSync(p, pz) { const g = gearScope; if (!g) return; const nm = p ? (p.label || (p.proofField && p.proofField.name) || p.proofId) + (pz ? ' \u00b7 ' + pz : '') : '';   // 1.33.0: + the picked piece
     if (g.title) g.title.textContent = p ? g.name + ' \u00b7 ' + nm : g.name + ': whole section';
     const sl = document.getElementById('pb-sel'); if (sl) sl.textContent = p ? 'Selected: ' + nm : 'Tap a piece in ' + g.name;
     if (g.map) { const fd = p && p.proofField, lab = p ? (p.proofLabel || p.label || '') : '', act = p && p.clickAction && p.clickAction !== 'none' ? p.clickAction : '';
@@ -14911,8 +14935,9 @@ PROOF_MODULES.define('autofill-test', core => {
   window.addEventListener('click', e => { const g0 = gearScope; if (!g0 || !e.target || !e.target.closest || !e.target.closest('#viewport-canvas-frame') || e.target.closest('.proof-gear')) return;
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
     const c = e.target.closest('.grid-split-partition[data-pid]'), b = e.target.closest('.grid-row-band');
+    if (b && b === gearBand() && e.target.closest('.proof-pv-rib')) { try { pzRibTap(e); } catch (x) {} return; }   // 1.33.0: the last-visit line = its date / value pieces
     if (!c || b !== gearBand()) { try { barNote('Only ' + g0.name + ' while this is open', 'warn'); } catch (x) {} return; }
-    reselect(c.dataset.pid); try { barSync(); } catch (x) {} gearMark(); }, true);
+    try { pzTap(c, e.clientX, e.clientY); } catch (x) { reselect(c.dataset.pid); try { barSync(); } catch (y) {} gearMark(); } }, true);   // 1.33.0: 2nd tap = the piece; Select several
   document.addEventListener('click', e => { const g = e.target && e.target.closest && e.target.closest('#viewport-canvas-frame .proof-gear'); if (!g) return; e.preventDefault(); e.stopPropagation(); if (Date.now() < tapGuardUntil) return; blurNow(); openGMenu(Number(g.dataset.row)); }, true);
   document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-gmenu'); if (o && !gearScope && !o.contains(e.target) && pOut('gear') && !popHold(e.target) && !(e.target.closest && e.target.closest('.proof-gear'))) { e.preventDefault(); e.stopPropagation(); closeGMenu(); } }, true);
   // 0.51.0 (PART I): how light the grey placeholder text is: Settings 'Placeholder lightness' (0 = dark, 100 = very light; blank = 50), changed on
@@ -16657,6 +16682,12 @@ PROOF_MODULES.define('autofill-test', core => {
     const locWidth = {}; rows.forEach(t => { if (t.prop === 'weight' && byLoc[t.cell]) locWidth[t.cell] = 1; });
     let n = 0;
     rows.forEach(t => {
+      const hx = String(t.cell).indexOf('#');   // 1.33.0 (Container Engine no. 66): '<Id>#<piece>' = a piece's own look inside that cell
+      if (hx > 0) { const q = byId[t.cell.slice(0, hx)], id = t.cell.slice(hx + 1).toLowerCase(), R = PZ_RULES[t.prop];
+        if (!q) { notes.push('Tweak for "' + t.cell + '" ignored: no such cell in this profile.'); return; }
+        if (!PZ_ID.test(id) || !R) { notes.push('Tweak ' + t.cell + ' "' + t.prop + '" ignored: not a piece property.'); return; }
+        const r = R(t.value); if (r.err) { notes.push('Tweak ' + t.cell + ' ' + t.prop + ' "' + t.value + '" ignored: ' + r.err.replace(/^.*? must/, 'must') + '.'); return; }
+        const all = q.pieces || (q.pieces = {}); all[id] = Object.assign(all[id] || {}, { [t.prop]: r.v }); n++; return; }
       let p = t.prop === 'weight' ? (byLoc[t.cell] || byId[t.cell]) : byId[t.cell];
       if (p && t.prop === 'weight' && !byLoc[t.cell] && p.proofLoc && locWidth[p.proofLoc]) return;   // an old Item-Id width tweak: the Cell's own one wins
       if (!p) { notes.push('Tweak for "' + t.cell + '" ignored: no such cell in this profile.'); return; }
@@ -16676,13 +16707,17 @@ PROOF_MODULES.define('autofill-test', core => {
   let info = { profile: '', fellBack: false, rows: 0, refused: 0, tweaks: 0, readAt: null, source: '' };
   let notes = [], lastAction = '';
 
-  function snapshot() { const m = {}; eachCell(engineState, p => { if (p.proofId) m[p.proofId] = propsOf(p); }); return m; }
+  function snapshot() { const m = {}; eachCell(engineState, p => { if (p.proofId) { m[p.proofId] = propsOf(p); m[p.proofId].__pz = JSON.stringify(p.pieces || {}); } }); return m; }   // 1.33.0: + the cell's piece looks
   function changedFrom(ref) {   // rows {cell, prop, value} where the page differs from ref
     const out = [];
     eachCell(engineState, p => {
       const b = p.proofId && ref[p.proofId]; if (!b) return;
       const c = propsOf(p);
       PROPS.forEach(k => { if (c[k] == null || b[k] == null) return; if (String(c[k]) !== String(b[k])) out.push({ cell: tweakKey(p, k), prop: k, value: String(c[k]) }); });   // round B1: width by Line name/Cell
+      // 1.33.0 (Container Engine no. 66): a PIECE's look is a row '<Id>#<piece>' (a look taken off counts as a change against the saved copy only)
+      const cp = p.pieces || {}, bp = b.__pz ? JSON.parse(b.__pz) : {};
+      Object.keys(cp).forEach(id => Object.keys(cp[id]).forEach(k => { if (String(cp[id][k]) !== String((bp[id] || {})[k])) out.push({ cell: p.proofId + '#' + id, prop: k, value: String(cp[id][k]) }); }));
+      Object.keys(bp).forEach(id => Object.keys(bp[id]).forEach(k => { if (!cp[id] || cp[id][k] == null) out.push({ cell: p.proofId + '#' + id, prop: k, value: '', gone: true }); }));
     });
     return out;
   }
@@ -16793,11 +16828,15 @@ PROOF_MODULES.define('autofill-test', core => {
   const savedMap = {};
   const keyMap = rows => { const m = {}; (rows || []).forEach(r => { m[r.cell + '\u0001' + r.prop] = String(r.value); }); return m; };
   async function saveTweaks() {
-    const rows = changedFrom(base), profile = info.profile;
+    const rows = changedFrom(base).filter(r => !r.gone), profile = info.profile;
     setLocal(profile, { rows, state: 'pending', at: Date.now() });
     lastAction = 'Saving ' + rows.length + ' tweak(s) ...'; paintNotes();
+    let held = [];
     try {
-      const d = await post({ op: 'replace', rows });
+      let d; try { d = await post({ op: 'replace', rows }); }
+      catch (e) { held = rows.filter(r => /#/.test(r.cell) || /^subNudge/.test(r.prop)); if (!held.length || !/unknown Property|bad Cell id/.test(e.message)) throw e;   // 1.33.0: a door before 44 does not know piece looks (or the small-label nudge):
+        d = await post({ op: 'replace', rows: rows.filter(r => held.indexOf(r) < 0) }); }                                                                         // the rest is saved, those stay on this phone
+      if (held.length) { applied = snapshot(); info.pending = true; lastAction = 'Saved ' + d.saved + ' tweak(s) to the sheet at ' + hhmm() + '; ' + held.length + ' piece look(s) stay on this phone only: the door (Apps Script) is older than door 44 and does not take them yet.'; paintNotes(); return { ok: false, short: 'Saved; ' + held.length + ' piece look(s) on this phone only (door 44 needed)' }; }
       const now = keyMap(rows), was = savedMap[profile] || {};
       const changed = Object.keys(now).filter(k => was[k] !== now[k]).length + Object.keys(was).filter(k => !(k in now)).length;
       savedMap[profile] = now;
@@ -16874,6 +16913,12 @@ PROOF_MODULES.define('autofill-test', core => {
         window.EngineActions[cell.clickAction](cell, row, e); return;
       }
     }
+    // 1.33.0 (Container Engine no. 66): with Adjust open, Select several toggles cells AND pieces (the engine's own multi-select keys); a 2nd tap
+    // on the selected cell picks the piece under the finger
+    if (barOpen && !isLiveInteraction && e && typeof e.clientX === 'number') { const part = e.currentTarget && e.currentTarget.classList && e.currentTarget.classList.contains('grid-split-partition') ? e.currentTarget : (e.target && e.target.closest ? e.target.closest('.grid-split-partition') : null);
+      if (part && part.dataset.pid && isBatchMode) { e.stopPropagation(); pzTap(part, e.clientX, e.clientY); return; }
+      if (part && part.dataset.pid && part.dataset.pid === selectedId()) { pzTap(part, e.clientX, e.clientY); return; } }
+    if (barOpen) pzSel = null;
     const r = hs.apply(this, arguments);
     if (barOpen) { barSync(); keepSelectedVisible(); }
     return r;
@@ -16904,7 +16949,8 @@ PROOF_MODULES.define('autofill-test', core => {
     if (bar) return bar;
     bar = document.createElement('div'); bar.id = 'proof-bar';
     bar.innerHTML = '<div class="pb-top"><span id="pb-sel"></span><button type="button" data-pb="close" aria-label="' + esc(T('ui.close')) + '">' + ICON.cross + '</button></div>' +
-      '<div class="pb-groups">' + GROUPS.map(g => '<button type="button" data-pb="group" data-g="' + g[0] + '">' + g[1] + '</button>').join('') + '</div>' +
+      '<div class="pb-groups">' + GROUPS.concat(PZ_GROUPS.filter(g => !GROUPS.some(x => x[0] === g[0]))).map(g => '<button type="button" data-pb="group" data-g="' + g[0] + '">' + g[1] + '</button>').join('') +
+      '<button type="button" data-pb="multi" class="pb-multi" aria-pressed="false">' + esc(T('adj.multi')) + '</button></div>' +   /* 1.33.0 (Container Engine no. 66): the piece groups + Select several */
       '<div class="pb-body" id="pb-body"></div>' +
       '<div class="pb-foot"><button type="button" data-pb="revert">' + esc(T('ui.revert')) + '</button><span id="pb-status"></span><button type="button" data-pb="save" class="pb-save">' + esc(T('ui.save')) + '</button></div>';
     // Round 4: a bar button acts on PRESS (pointerdown). On phones the keyboard closing moved the bar before a release
@@ -16916,15 +16962,19 @@ PROOF_MODULES.define('autofill-test', core => {
     return bar;
   }
   // 1.32.0 (Container Engine no. 60): the bar's handlers on a node, so the section gear box that holds the bar's own parts (moved there) acts the same (one set of option code)
+  let repT0 = null, repT = null, repAt = null;
+  function stopRep() { clearTimeout(repT0); clearInterval(repT); repT0 = repT = null; repAt = null; }
+  ['pointerup', 'pointercancel', 'blur'].forEach(t => window.addEventListener(t, stopRep, true)); document.addEventListener('visibilitychange', stopRep);
+  window.addEventListener('pointermove', e => { const a = repAt; if (a && (e.clientX < a.x0 || e.clientX > a.x1 || e.clientY < a.y0 || e.clientY > a.y1)) stopRep(); }, true);
   function wireBar(node) { if (node.__pbWired) return; node.__pbWired = true; const bar = node;
     let lastPress = 0;
     // Round 6: Done acts when the finger LIFTS (pointerup) and the bar stays where it is while a finger is down on it, so the
     // keyboard closing cannot pull the bar away and leave the release over a box (tester F2). Other bar buttons still act on press.
     bar.addEventListener('pointerdown', e => { const b = e.target.closest('button[data-pb]'); if (!b || b.disabled) return; e.preventDefault(); holdBar();
       if (b.dataset.pb === 'done') { doneArmed = true; return; }
-      lastPress = Date.now(); barAct(b);
-      if (b.dataset.pb === 'ng') { const k = b.dataset.k, d = b.dataset.d; clearInterval(bar.__rep); clearTimeout(bar.__rep0); bar.__rep0 = setTimeout(() => { bar.__rep = setInterval(() => { const n = bar.querySelector('button[data-pb="ng"][data-k="' + k + '"][data-d="' + d + '"]'); if (n) barAct(n); else clearInterval(bar.__rep); }, 90); }, 400); } });   // 1.32.2: hold an arrow = keep moving
-    const stopRep = () => { clearTimeout(bar.__rep0); clearInterval(bar.__rep); }; ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => bar.addEventListener(t, stopRep));
+      lastPress = Date.now(); const r0 = b.getBoundingClientRect(); barAct(b);   // the arrow's place BEFORE the edit redraws the buttons
+      if (b.dataset.pb === 'ng') { const k = b.dataset.k, d = b.dataset.d; stopRep(); repAt = { x0: r0.left - 8, x1: r0.right + 8, y0: r0.top - 8, y1: r0.bottom + 8 };
+        repT0 = setTimeout(() => { repT = setInterval(() => { const n = barOpen && bar.isConnected && bar.querySelector('button[data-pb="ng"][data-k="' + k + '"][data-d="' + d + '"]'); if (n) barAct(n); else stopRep(); }, 90); }, 400); } });   // 1.32.2: hold an arrow = keep moving; 1.33.0 (Task M66, Antigravity M65): stops on ANY release (window), a slide off the arrow, a blur, or the box closing
     bar.addEventListener('pointerup', e => { const b = e.target.closest('button[data-pb]'); if (b && b.dataset.pb === 'done' && doneArmed) { doneArmed = false; lastPress = Date.now(); labelDone(); } });
     bar.addEventListener('click', e => { const b = e.target.closest('button[data-pb]'); if (!b) return; e.stopPropagation(); if (Date.now() - lastPress < 800 || b.disabled) return; barAct(b); });
     bar.addEventListener('input', e => { if (e.target.id === 'pb-label') typeLabel(e.target.value); });
@@ -16937,18 +16987,25 @@ PROOF_MODULES.define('autofill-test', core => {
     if (a === 'save') { commitLabel(); barBusy(b, 'Saving...'); return saveTweaks().then(r => { barBusy(b, null); barNote(r.short, r.ok ? 'done' : 'warn'); barSync(); }); }
     if (a === 'revert') { commitLabel(); lastAction = 'Reverted to the saved layout ' + hhmm() + '.'; barBusy(b, 'Reverting...'); return load('revert').then(() => { barBusy(b, null); barNote('Back to saved ' + hhmm(), 'done'); barSync(); }); }
     if (a === 'done') return labelDone();
-    if (!p) return;
-    const box = p.slot === 'box', { lo, hi } = limits(p);
-    if (a === 'mid') { const df = defOf(p); return edit(q => { if (barGroup === 'width') q.weight = Number(df.weight); else q.fontSize = Number(df.fontSize); }); }
-    if (a === 'dot') { const df = defOf(p), k = b.dataset.prop; return edit(q => setProp(q, k, df[k])); }
+    if (a === 'multi') return pzMultiToggle();   // 1.33.0: Select several (the engine's own multi-select)
+    if (a === 'pz') { const id = selectedId(); pzSel = id && b.dataset.id ? { pid: id, id: b.dataset.id } : null; try { pzApply(); } catch (x) {} return barSync(); }   // 1.33.0: a piece chip (Whole = the cell)
+    { const T1 = pzTargets(); if (!T1.cells.length && !T1.pieces.length) return; }
+    // 1.33.0 (Container Engine no. 66): every edit goes to ALL picked cells (each with its own limits) and the same change to the picked PIECES
+    const lim = q => limits(q), sz = q => q.slot === 'box' ? boxSize(q) : (Number(q.fontSize) || 12), cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    if (a === 'mid') return edit(q => { const df = defOf(q); if (barGroup === 'width') q.weight = Number(df.weight); else q.fontSize = Number(df.fontSize); }, o => { o.fontSize = ''; });
+    if (a === 'dot') { const k = b.dataset.prop; return edit(q => setProp(q, k, defOf(q)[k]), o => { if (k in PZ_RULES) o[k] = ''; }); }
     if (a === 'w-') edit(q => { q.weight = Math.max(0.25, +((Number(q.weight) || 1) - 0.25).toFixed(2)); });
     if (a === 'w+') edit(q => { q.weight = Math.min(100, +((Number(q.weight) || 1) + 0.25).toFixed(2)); });
-    if (a === 's-') edit(q => { q.fontSize = Math.max(lo, (box ? boxSize(q) : (Number(q.fontSize) || 12)) - 1); });
-    if (a === 's+') edit(q => { q.fontSize = Math.min(hi, (box ? boxSize(q) : (Number(q.fontSize) || 12)) + 1); });
-    if (a === 'al') edit(q => { q.align = b.dataset.v; });
+    if (a === 's-') edit(q => { q.fontSize = Math.max(lim(q).lo, sz(q) - 1); }, (o, t) => { o.fontSize = String(cl(Math.round((Number(o.fontSize) || pzBase(t)) - 1), 6, 48)); });
+    if (a === 's+') edit(q => { q.fontSize = Math.min(lim(q).hi, sz(q) + 1); }, (o, t) => { o.fontSize = String(cl(Math.round((Number(o.fontSize) || pzBase(t)) + 1), 6, 48)); });
+    if (a === 'al') edit(q => { q.align = b.dataset.v; }, o => { o.align = b.dataset.v; });
     if (a === 'wr') edit(q => { q.wrap = b.dataset.v === 'yes'; });
-    if (a === 'ng0') { const kx = b.dataset.kx, ky = b.dataset.ky; edit(q => { setProp(q, kx, '0'); setProp(q, ky, '0'); }); }
-    if (a === 'ng') { const k = b.dataset.k, d = Number(b.dataset.d) || 0; edit(q => { const cur = Number(propsOf(q)[k]) || 0; setProp(q, k, String(d ? Math.max(-60, Math.min(60, cur + d)) : 0)); }); }   // 1.27.1: nudge 1 px (0 = back to none)
+    if (a === 'ng0') { const kx = b.dataset.kx, ky = b.dataset.ky; edit(q => { setProp(q, kx, '0'); setProp(q, ky, '0'); }, /^sub/.test(kx) ? null : o => { o.nudgeX = ''; o.nudgeY = ''; }); }
+    if (a === 'ng') { const k = b.dataset.k, d = Number(b.dataset.d) || 0; edit(q => { const cur = Number(propsOf(q)[k]) || 0; setProp(q, k, String(d ? Math.max(-60, Math.min(60, cur + d)) : 0)); },   // 1.27.1: nudge 1 px (0 = back to none)
+      /^sub/.test(k) ? null : o => { const v = d ? cl((Number(o[k]) || 0) + d, -60, 60) : 0; o[k] = v ? String(v) : ''; }); }
+    if (a === 'col') edit(null, o => { o.pzColor = b.dataset.v || ''; });
+    if (a === 'bold') edit(null, o => { o.pzBold = b.dataset.v || ''; });
+    if (a === 'hide') edit(null, o => { o.pzHide = b.dataset.v || ''; });
   }
   let barHold = false, holdTimer = null, doneArmed = false;
   function holdBar() { barHold = true; clearTimeout(holdTimer); holdTimer = setTimeout(releaseBar, 1500); }
@@ -16965,7 +17022,9 @@ PROOF_MODULES.define('autofill-test', core => {
     if (label) { btn.dataset.orig = btn.dataset.orig || btn.textContent; btn.textContent = label; btn.classList.add('proof-busy'); }
     else { if (btn.dataset.orig) btn.textContent = btn.dataset.orig; delete btn.dataset.orig; btn.classList.remove('proof-busy'); btn.classList.add('proof-done'); setTimeout(() => btn.classList.remove('proof-done'), 900); }
   }
-  function edit(fn) { const p = selCell(); if (!p) return; fn(p); try { recordHistorySnapshot(); } catch (e) {} saveStateToStorage(); renderCanvas(); barSync(); keepSelectedVisible(); }
+  function edit(fn, fp) { const T0 = pzTargets(); let n = 0;   // 1.33.0: fn = the change for a cell, fp = the same change for a piece (null = not for pieces)
+    if (fn) T0.cells.forEach(q => { fn(q); n++; }); if (fp) T0.pieces.forEach(t => { pzPut(t, fp); n++; }); if (!n) return;
+    try { recordHistorySnapshot(); } catch (e) {} saveStateToStorage(); renderCanvas(); try { pzApply(); } catch (e) {} barSync(); keepSelectedVisible(); }
   let labelDirty = false;
   function selectedTextEl() {
     const el = document.querySelector('#viewport-canvas-frame .grid-split-partition.selected-target'); if (!el) return null;
@@ -17000,10 +17059,12 @@ PROOF_MODULES.define('autofill-test', core => {
     lastAction = 'Adjust: tap a box, then pick Width, Size, Align, Wrap, Label or Nudge.';
   }
   function closeBar(keepEdit) {
+    stopRep(); try { pzEnd(); } catch (e) {}   // 1.33.0: Select several and the picked piece end with Adjust
     if (gearScope) { try { gearUnscope(true); } catch (e) {} }   // 1.32.0: the bar's parts go back from the section gear box
     commitLabel(); barOpen = false; document.body.classList.remove('proof-adjusting'); document.body.classList.remove('proof-gkeep');
     if (bar) bar.style.display = 'none';
     if (!keepEdit) { engineState.activeSelection = null; if (!isLiveInteraction) toggleInteractionState(); else renderCanvas(); }
+    try { pzApply(); } catch (e) {}   // 1.33.0: a hidden piece is hidden again (faint only while adjusting)
     decorate(); paintLine();
     paintNotes();
   }
@@ -17034,35 +17095,42 @@ PROOF_MODULES.define('autofill-test', core => {
   function barSync() {
     if (!bar || !barOpen) return;
     bar.classList.toggle('pb-change-only', MID_STYLE === 'change'); if (gearScope && gearScope.el) gearScope.el.classList.toggle('pb-change-only', MID_STYLE === 'change');   /* 1.32.2 (Task M64): the gear box gets it on its first open too */
-    const p = selCell(), pr = p ? propsOf(p) : null, df = p ? defOf(p) : null, isB = isBadge(p);
-    document.getElementById('pb-sel').textContent = !p ? 'Tap a box to adjust it' : isB ? 'Selected: version badge' : 'Selected: ' + p.proofId + (p.label && !p.slot ? ' (' + p.label + ')' : '');
-    const GF = groupsFor(p); if (p && barGroup && GF.list.indexOf(barGroup) < 0) barGroup = GF.list[0];
-    document.querySelectorAll('#proof-bar [data-pb="group"], #proof-gmenu [data-pb="group"]').forEach(b => { b.classList.toggle('on', b.dataset.g === barGroup); const off = !!p && GF.list.indexOf(b.dataset.g) < 0; b.disabled = off; b.hidden = off && GF.sheet; });   /* 1.32.0: the sheet's list hides the others; today's badge rule only greys them */
-    try { gearSync(p); } catch (e) {}
+    // 1.33.0 (Container Engine no. 66): what is picked: one cell, one PIECE of it, or several (Select several); a piece has its own groups
+    const T0 = pzTargets(), pzMode = T0.pieces.length > 0 && !T0.cells.length, many = isBatchMode, pt = pzMode ? T0.pieces[0] : null;
+    const p = selCell() || T0.cells[0] || (pt && pt.p) || null, pr = p ? propsOf(p) : null, df = p ? defOf(p) : null, isB = isBadge(p);
+    const pzName = t => { const x = pzFind(t); return x ? x.name : t.id; };
+    document.getElementById('pb-sel').textContent = many ? (T0.cells.length + T0.pieces.length ? 'Selected: ' + (T0.cells.length + T0.pieces.length) + ' (Select several)' : 'Select several: tap the boxes or pieces') : !p ? 'Tap a box to adjust it' : isB ? 'Selected: version badge' : 'Selected: ' + p.proofId + (pt ? ' \u00b7 ' + pzName(pt) : (p.label && !p.slot ? ' (' + p.label + ')' : ''));
+    const GF = pzMode ? { list: pzGroupList(), sheet: true } : groupsFor(p), uni = pzMode ? PZ_GROUPS.map(g => g[0]) : GROUPS.map(g => g[0]);
+    if ((p || pt) && barGroup && GF.list.indexOf(barGroup) < 0) barGroup = GF.list[0];
+    document.querySelectorAll('#proof-bar [data-pb="group"], #proof-gmenu [data-pb="group"]').forEach(b => { const g = b.dataset.g, inU = uni.indexOf(g) >= 0; b.classList.toggle('on', g === barGroup); const off = !inU || (!!(p || pt) && GF.list.indexOf(g) < 0); b.disabled = off; b.hidden = !inU || (off && GF.sheet); });   /* 1.32.0: the sheet's list hides the others; today's badge rule only greys them; 1.33.0: a piece shows only the piece groups */
+    document.querySelectorAll('#proof-bar [data-pb="multi"], #proof-gmenu [data-pb="multi"]').forEach(b => { b.classList.toggle('on', many); b.setAttribute('aria-pressed', many ? 'true' : 'false'); });
+    try { gearSync(p, pt ? pzName(pt) : ''); } catch (e) {}
     const boxCell = p && p.slot === 'box', size = p ? (boxCell ? boxSize(p) : Number(p.fontSize) || 12) : 0;
     const { lo, hi } = p ? limits(p) : { lo: SIZE_LO, hi: SIZE_HI };
     const body = document.getElementById('pb-body');
-    if (!p) body.innerHTML = '<div class="pb-hint">' + esc(gearScope ? 'Tap a piece in ' + gearScope.name + '.' : 'Tap any box, label or button on the page.') + '</div>';
-    else if (!barGroup) body.innerHTML = '<div class="pb-hint">Pick Width, Size, Align, Wrap, Label or Nudge.</div>';
-    else if (barGroup === 'width') body.innerHTML = midHtml('w-', 'w+', pr.weight, df.weight, Number(pr.weight) <= 0.25, Number(pr.weight) >= 100);
-    else if (barGroup === 'size') body.innerHTML = midHtml('s-', 's+', size, df.fontSize, size <= lo, size >= hi);
-    else if (barGroup === 'align') body.innerHTML = ['left', 'center', 'right'].map(v => '<button type="button" data-pb="al" data-v="' + v + '" class="' + (pr.align === v ? 'on' : '') + '">' + v[0].toUpperCase() + '</button>').join('') + (pr.align !== df.align ? dotHtml('align') : '');
-    else if (barGroup === 'wrap') body.innerHTML = pr.wrap === null ? '<div class="pb-hint">A value box has no wrap.</div>' : ['yes', 'no'].map(v => '<button type="button" data-pb="wr" data-v="' + v + '" class="' + (pr.wrap === v ? 'on' : '') + '">' + (v === 'yes' ? 'Wrap on' : 'Wrap off') + '</button>').join('') + (pr.wrap !== df.wrap ? dotHtml('wrap') : '');
-    else if (barGroup === 'nudge') { const sl = !!(p.subLabel && p.subLabel.enabled && p.subLabel.text);   // 1.27.1: text left / right, up / down; the small label too when the cell has one
+    const chips = !many && p && !isB ? pzChips(p, pt) : '';
+    if (!p) body.innerHTML = '<div class="pb-hint">' + esc(many ? 'Tap each box (2nd tap = the piece under your finger), then pick a change.' : gearScope ? 'Tap a piece in ' + gearScope.name + '.' : 'Tap any box, label or button on the page.') + '</div>';
+    else if (!barGroup) body.innerHTML = chips + '<div class="pb-hint">Pick ' + GF.list.map(g => (PZ_GROUPS.concat(GROUPS).find(x => x[0] === g) || [g, g])[1]).join(', ') + '.</div>';
+    else if (pzMode) body.innerHTML = chips + pzBody(pt);
+    else if (barGroup === 'width') body.innerHTML = chips + midHtml('w-', 'w+', pr.weight, df.weight, Number(pr.weight) <= 0.25, Number(pr.weight) >= 100);
+    else if (barGroup === 'size') body.innerHTML = chips + midHtml('s-', 's+', size, df.fontSize, size <= lo, size >= hi);
+    else if (barGroup === 'align') body.innerHTML = chips + ['left', 'center', 'right'].map(v => '<button type="button" data-pb="al" data-v="' + v + '" class="' + (pr.align === v ? 'on' : '') + '">' + v[0].toUpperCase() + '</button>').join('') + (pr.align !== df.align ? dotHtml('align') : '');
+    else if (barGroup === 'wrap') body.innerHTML = chips + (pr.wrap === null ? '<div class="pb-hint">A value box has no wrap.</div>' : ['yes', 'no'].map(v => '<button type="button" data-pb="wr" data-v="' + v + '" class="' + (pr.wrap === v ? 'on' : '') + '">' + (v === 'yes' ? 'Wrap on' : 'Wrap off') + '</button>').join('') + (pr.wrap !== df.wrap ? dotHtml('wrap') : ''));
+    else if (barGroup === 'nudge') { const sl = !many && !!(p.subLabel && p.subLabel.enabled && p.subLabel.text);   // 1.27.1: text left / right, up / down; the small label too when the cell has one
       // 1.32.2 (Danny 06:41 'I'd rather have a D pad'; up must move it UP): the engine inspector's 4-way pad with a centre 0 (37-inspector-tab-appearance),
       // on the bar's own 'ng' / 'ng0' actions: up = nudge Y -1 (the engine draws translate(x, y), so minus = up), left = nudge X -1; hold = repeat
-      const ar = (k, d, t, c) => '<button type="button" data-pb="ng" data-k="' + k + '" data-d="' + d + '" aria-label="' + t + '">' + c + '</button>';
-      const pad = (kx, ky, t) => '<div class="pb-dpad"><span>' + t + ' <b>\u2192 ' + (Number(pr[kx]) || 0) + ' \u00b7 \u2191 ' + (-(Number(pr[ky]) || 0)) + '</b></span><div class="pb-dgrid"><i></i>' + ar(ky, -1, t + ' up', '\u25B2') + '<i></i>' +
-        ar(kx, -1, t + ' left', '\u25C0') + '<button type="button" data-pb="ng0" data-kx="' + kx + '" data-ky="' + ky + '" aria-label="' + t + ' back to 0">0</button>' + ar(kx, 1, t + ' right', '\u25B6') +
-        '<i></i>' + ar(ky, 1, t + ' down', '\u25BC') + '<i></i></div></div>';
-      body.innerHTML = '<div class="pb-dpads">' + pad('nudgeX', 'nudgeY', 'Text') + (sl ? pad('subNudgeX', 'subNudgeY', 'Small label') : '') + '</div>'; }
+      body.innerHTML = chips + '<div class="pb-dpads">' + dpad('nudgeX', 'nudgeY', 'Text', pr) + (sl ? dpad('subNudgeX', 'subNudgeY', 'Small label', pr) : '') + '</div>'; }
     else if (barGroup === 'label') {
       const cur = document.getElementById('pb-label');
       if (cur && document.activeElement === cur) { barStatus(); return; }   // never rebuild the box being typed in
-      body.innerHTML = pr.label === null ? '<div class="pb-hint">This one has no label.</div>' : '<input id="pb-label" type="text" autocomplete="off" autocorrect="off" spellcheck="false" value="' + esc(pr.label) + '"><button type="button" data-pb="done">' + esc(T('ui.done')) + '</button>';
+      body.innerHTML = chips + (pr.label === null || many ? '<div class="pb-hint">' + (many ? 'Label is one box at a time.' : 'This one has no label.') + '</div>' : '<input id="pb-label" type="text" autocomplete="off" autocorrect="off" spellcheck="false" value="' + esc(pr.label) + '"><button type="button" data-pb="done">' + esc(T('ui.done')) + '</button>');
     }
     barStatus(); placeBar();
   }
+  const dpadAr = (k, d, t, c) => '<button type="button" data-pb="ng" data-k="' + k + '" data-d="' + d + '" aria-label="' + t + '">' + c + '</button>';
+  const dpad = (kx, ky, t, o) => '<div class="pb-dpad"><span>' + t + ' <b>\u2192 ' + (Number(o[kx]) || 0) + ' \u00b7 \u2191 ' + (-(Number(o[ky]) || 0)) + '</b></span><div class="pb-dgrid"><i></i>' + dpadAr(ky, -1, t + ' up', '\u25B2') + '<i></i>' +
+    dpadAr(kx, -1, t + ' left', '\u25C0') + '<button type="button" data-pb="ng0" data-kx="' + kx + '" data-ky="' + ky + '" aria-label="' + t + ' back to 0">0</button>' + dpadAr(kx, 1, t + ' right', '\u25B6') +
+    '<i></i>' + dpadAr(ky, 1, t + ' down', '\u25BC') + '<i></i></div></div>';
   function barStatus() {
     const st = bar && document.getElementById('pb-status'); if (!st) return;
     const n = info.readAt ? changedFrom(applied).length : 0, fresh = note && note.until > Date.now();
@@ -17094,6 +17162,123 @@ PROOF_MODULES.define('autofill-test', core => {
       if (sc && sc.scrollHeight > sc.clientHeight + 2) sc.scrollTop += dy; else window.scrollBy(0, dy);
     });
   }
+
+  // ---------- 1.33.0 (Container Engine Prompts no. 66; Danny 07:05): PIECES + SELECT SEVERAL ----------
+  // A PIECE is one thing drawn INSIDE a cell: the capacitor box's 'Herm V' name, its value, its high / low hints, its %; a box's value and its
+  // unit (small label); the last-visit line under a Line ('Nov 27' and '74 °F'). With Adjust open: 1st tap on a cell = the whole cell, a 2nd tap
+  // on the same cell = the piece under the finger (or a chip: Whole / each piece). A piece keeps its OWN look on its cell:
+  // p.pieces[id] = { fontSize, nudgeX, nudgeY, align, pzColor (a Theme role), pzBold, pzHide }, drawn after every redraw (applyVis + a watch
+  // on the page for the modules that draw later) and saved by Save tweaks as rows '<Id>#<piece>' (door 44). No looks = the page is not touched.
+  // SELECT SEVERAL = the engine's own multi-select (isBatchMode + multiSelectedKeys: the cells get its '✓ SEL' look) + the picked pieces
+  // (pzMulti 'Id#piece'): one change goes to all of them.
+  const PZ_GROUPS = [['size', 'Size'], ['nudge', 'Nudge'], ['align', 'Align'], ['colour', 'Colour'], ['bold', 'Bold'], ['hide', 'Hide']];
+  const PZ_COLOURS = ['text', 'faint', 'bright', 'hi', 'info', 'amber', 'warn', 'ok', 'pass', 'fail'];   // blank Settings 'Adjust piece colours' = these Theme roles
+  const PZ_RULES = { fontSize: num(6, 48, 'Font size'), nudgeX: num(-60, 60, 'Nudge X'), nudgeY: num(-60, 60, 'Nudge Y'), align: oneOf({ left: 1, center: 1, right: 1 }, 'Align'),
+    pzColor: v => { const x = String(v).trim().toLowerCase(); return TH_ROLES.some(R => R[0] === x) ? { v: x } : { err: 'Colour must be a Theme role (text, faint, warn ...)' }; },
+    pzBold: oneOf({ yes: 1, no: 1 }, 'Bold'), pzHide: oneOf({ yes: 1, no: 1 }, 'Hide') };
+  const PZ_ID = /^[a-z0-9]+(\.[a-z0-9]+)*$/;
+  const pzList0 = k => { const raw = String(setOf(k) || '').trim().toLowerCase(); return raw ? raw.split(/[,;]/).map(x => x.trim()).filter(Boolean) : []; };
+  function pzGroupList() { const L = pzList0('adjust groups piece').filter(x => PZ_GROUPS.some(g => g[0] === x)); return L.length ? L : PZ_GROUPS.map(g => g[0]); }
+  function pzColours() { const L = pzList0('adjust piece colours').filter(x => TH_ROLES.some(R => R[0] === x)); return L.length ? L : PZ_COLOURS; }
+  let pzSel = null;             // { pid, id }: the picked piece of the selected cell (null = the whole cell)
+  const pzMulti = new Set();    // Select several: 'Id#piece'
+  function pzCell(pid) { let f = null; eachCell(engineState, p => { if (!f && p.proofId === pid) f = p; }); return f; }
+  const pzPart = pid => document.querySelector('#viewport-canvas-frame .grid-split-partition[data-pid="' + CSS.escape(pid) + '"]');
+  // the cell that owns a Line's last-visit ribbon: its first box
+  const pzOwner = sr => { const b = sr && sr.querySelector('.grid-split-partition[data-pid] .proof-box, .grid-split-partition[data-pid] .pcs'); return b ? b.closest('.grid-split-partition') : null; };
+  function pzSplitRib(rib) { rib.querySelectorAll('span.proof-pv-txt').forEach(x => { if (x.querySelector('[data-pz]')) return; const d = x.dataset.pvd || '', v = x.dataset.pvv || '', t = x.textContent, i = d ? t.indexOf(d) : -1, j = v ? t.lastIndexOf(v) : -1;
+    if (i < 0 || j < i + d.length) return; x.innerHTML = esc(t.slice(0, i)) + '<span data-pz="visit.date">' + esc(d) + '</span>' + esc(t.slice(i + d.length, j)) + '<span data-pz="visit.value">' + esc(v) + '</span>' + esc(t.slice(j + v.length)); }); }
+  // the pieces of one drawn cell: [{ id, name, els }] (rib = also split the last-visit line into its date and value)
+  function pzList(part, rib) { const out = [], add = (id, name, els) => { els = (els || []).filter(Boolean); if (els.length && !out.some(x => x.id === id)) out.push({ id, name, els }); };
+    part.querySelectorAll('.pcs-c[data-side]').forEach(c => { const s = String(c.dataset.side || '').toLowerCase().replace(/[^a-z0-9]/g, '') || 'side', t = c.querySelector('.pcs-tag'), S = (t && t.textContent.trim()) || c.dataset.side, q = sel => [c.querySelector(sel)];
+      add(s + '.tag', S + ': name', [t]); add(s + '.value', S + ': value', q('.pcs-uf, .pcs-two, input')); add(s + '.pct', S + ': %', q('.pcs-pc')); add(s + '.icon', S + ': icon', Array.from(c.querySelectorAll('.pcs-ic')));
+      add(s + '.high', S + ': high', [c.querySelector('.pcs-hi')].filter(x => x && x.textContent.trim())); add(s + '.low', S + ': low', [c.querySelector('.pcs-lo')].filter(x => x && x.textContent.trim())); });
+    if (!out.length) add('value', 'Value', [part.querySelector('input.proof-box, textarea.proof-box')]);
+    { const u = Array.from(part.querySelectorAll('span.font-mono')).find(x => !x.closest('.pcs') && x.closest('.absolute.inset-0') && x.textContent.trim()); add('unit', part.querySelector('.proof-box') ? 'Unit' : 'Small label', [u]); }
+    const sr = part.closest('.grid-stack-row'), rb = sr && sr.nextElementSibling;
+    if (rb && rb.classList.contains('proof-pv-rib') && pzOwner(sr) === part) { if (rib) pzSplitRib(rb); add('visit.date', 'Last visit: date', Array.from(rb.querySelectorAll('[data-pz="visit.date"]'))); add('visit.value', 'Last visit: value', Array.from(rb.querySelectorAll('[data-pz="visit.value"]'))); }
+    return out; }
+  function pzFind(t) { const part = pzPart(t.p.proofId); return part ? pzList(part, true).find(x => x.id === t.id) || null : null; }
+  const pzArea = r => r.width * r.height;
+  function pzAt(part, x, y) { let best = null, ba = Infinity;   // the smallest piece under the finger (the pieces take no taps themselves: their boxes are measured)
+    pzList(part, true).forEach(pc => pc.els.forEach(el => { const r = el.getBoundingClientRect(); if (!r.width || !r.height || x < r.left - 2 || x > r.right + 2 || y < r.top - 2 || y > r.bottom + 2) return; const a = pzArea(r); if (a < ba) { ba = a; best = pc; } }));
+    return best; }
+  function pzBase(t) { const x = pzFind(t), el = x && x.els[0]; return (el && Number(el.dataset.pzfs)) || (el && parseFloat(getComputedStyle(el).fontSize)) || 12; }
+  function pzTargets() { const cells = [], pieces = [];
+    if (barOpen && isBatchMode) { multiSelectedKeys.forEach(k => { const [r, c, s2, i] = k.split('-').map(Number), p = engineState.rows[r]?.containers[c]?.stacks[s2]?.splits[i]; if (p && p.proofId && cells.indexOf(p) < 0) cells.push(p); });
+      pzMulti.forEach(k => { const i = k.indexOf('#'), p = pzCell(k.slice(0, i)); if (p) pieces.push({ p, id: k.slice(i + 1) }); }); }
+    else { const p = selCell(); if (p) { if (pzSel && pzSel.pid === p.proofId) pieces.push({ p, id: pzSel.id }); else cells.push(p); } }
+    return { cells, pieces }; }
+  function pzPut(t, fp) { const all = t.p.pieces || {}, o = Object.assign({}, all[t.id]); fp(o, t); Object.keys(o).forEach(k => { if (o[k] === '' || o[k] == null) delete o[k]; });
+    if (Object.keys(o).length) all[t.id] = o; else delete all[t.id]; if (Object.keys(all).length) t.p.pieces = all; else delete t.p.pieces; }
+  // a tap with Adjust open (the gear box or Tools > Adjust): Select several toggles; else 1st tap = the cell, 2nd tap = the piece under the finger
+  function pzTap(part, x, y, vis) { const pid = part.dataset.pid, hit = vis || pzAt(part, x, y), ix = (cellIdxOf(part) || []).join('-');
+    if (isBatchMode) { const pk = hit ? pid + '#' + hit.id : '';
+      if (pk && pzMulti.has(pk)) pzMulti.delete(pk);
+      else if (ix && multiSelectedKeys.has(ix)) { multiSelectedKeys.delete(ix); if (pk) pzMulti.add(pk); }
+      else if (pk && (vis || Array.from(pzMulti).some(k => k.indexOf(pid + '#') === 0))) pzMulti.add(pk);
+      else if (ix) multiSelectedKeys.add(ix);
+      if (!selCell()) reselect(pid); try { updateBatchModeUI(); } catch (e) {} if (!isLiveInteraction) { try { renderCanvas(); } catch (e) {} } }   // the live page (gear box) is not redrawn: pzApply marks the cells
+    else if (selectedId() !== pid) { reselect(pid); pzSel = vis ? { pid, id: vis.id } : null; if (!isLiveInteraction) { try { renderCanvas(); } catch (e) {} } }
+    else { pzSel = hit && !(pzSel && pzSel.id === hit.id && !vis) ? { pid, id: hit.id } : null; }
+    try { pzApply(); } catch (e) {} barSync(); try { gearMark(); } catch (e) {} }
+  const cellIdxOf = part => { const m = /handleSplitClick\((\d+), (\d+), (\d+), (\d+)/.exec(part.getAttribute('onclick') || ''); return m ? m.slice(1, 5).map(Number) : null; };
+  // the last-visit line: a tap picks its date / value piece (on the Line's first box)
+  function pzRibTap(e) { const rb = e.target.closest('.proof-pv-rib'), sr = rb && rb.previousElementSibling, own = sr && pzOwner(sr); if (!own) return false;
+    pzSplitRib(rb); const L = pzList(own, true).filter(x => /^visit\./.test(x.id)); let hit = null, ba = Infinity; L.forEach(pc => pc.els.forEach(el => { const r = el.getBoundingClientRect(); if (e.clientX >= r.left - 2 && e.clientX <= r.right + 2 && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4 && pzArea(r) < ba) { ba = pzArea(r); hit = pc; } }));
+    if (!hit) L.forEach(pc => pc.els.forEach(el => { const r = el.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.right) / 2); if (r.width && d < ba) { ba = d; hit = pc; } }));   // none under the finger: the nearest one
+    pzTap(own, e.clientX, e.clientY, hit || L[0] || null); return true; }
+  window.addEventListener('click', e => { if (!barOpen || gearScope || isLiveInteraction || !e.target || !e.target.closest || !e.target.closest('#viewport-canvas-frame .proof-pv-rib')) return;   // Tools > Adjust (Edit)
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); pzRibTap(e); }, true);
+  function pzMultiToggle() { const was = isBatchMode, p = selCell(), t = pzSel;
+    if (!was) { multiSelectedKeys.clear(); pzMulti.clear(); }
+    try { toggleSelectionMode(); } catch (e) { isBatchMode = !was; }
+    if (!was && p) { if (t && t.pid === p.proofId) pzMulti.add(t.pid + '#' + t.id); else { const part = pzPart(p.proofId), ix = part && cellIdxOf(part); if (ix) multiSelectedKeys.add(ix.join('-')); } try { renderCanvas(); } catch (e) {} }   // what was picked stays picked
+    if (was) { pzMulti.clear(); multiSelectedKeys.clear(); pzSel = null; try { renderCanvas(); } catch (e) {} }
+    barNote(isBatchMode ? 'Select several: tap each one, then change it once' : 'One at a time', 'done'); try { pzApply(); } catch (e) {} barSync(); }
+  function pzEnd() { pzSel = null; pzMulti.clear(); if (isBatchMode) { try { toggleSelectionMode(); } catch (e) { isBatchMode = false; } } multiSelectedKeys.clear(); }
+  // the chips under the groups: Whole + each piece of the selected cell
+  function pzChips(p, pt) { const part = pzPart(p.proofId); if (!part) return ''; const L = pzList(part, true); if (!L.length) return '';
+    return '<div class="pb-pieces"><button type="button" data-pb="pz" data-id="" class="' + (pt ? '' : 'on') + '">Whole</button>' + L.map(x => '<button type="button" data-pb="pz" data-id="' + esc(x.id) + '" class="' + (pt && pt.id === x.id ? 'on' : '') + ((p.pieces || {})[x.id] ? ' pb-pzset' : '') + '">' + esc(x.name) + '</button>').join('') + '</div>'; }
+  // a piece's group body (Size / Nudge / Align / Colour / Bold / Hide)
+  function pzBody(t) { const o = (t.p.pieces || {})[t.id] || {}, g = barGroup, base = pzBase(t), cur = Number(o.fontSize) || base;
+    if (g === 'size') return midHtml('s-', 's+', cur, base, cur <= 6, cur >= 48);
+    if (g === 'nudge') return '<div class="pb-dpads">' + dpad('nudgeX', 'nudgeY', 'Piece', o) + '</div>';
+    if (g === 'align') return ['left', 'center', 'right'].map(v => '<button type="button" data-pb="al" data-v="' + v + '" class="' + (o.align === v ? 'on' : '') + '">' + v[0].toUpperCase() + '</button>').join('') + (o.align ? dotHtml('align') : '');
+    if (g === 'colour') return '<div class="pb-cols"><button type="button" data-pb="col" data-v="" class="' + (o.pzColor ? '' : 'on') + '">As drawn</button>' + pzColours().map(k => { const R = TH_ROLES.find(x => x[0] === k); return '<button type="button" data-pb="col" data-v="' + k + '" class="' + (o.pzColor === k ? 'on' : '') + '"><i style="background:var(--th-' + k + ')"></i>' + esc(R ? R[1] : k) + '</button>'; }).join('') + '</div>';
+    if (g === 'bold') return [['yes', 'Bold'], ['no', 'Not bold'], ['', 'As drawn']].map(v => '<button type="button" data-pb="bold" data-v="' + v[0] + '" class="' + ((o.pzBold || '') === v[0] ? 'on' : '') + '">' + v[1] + '</button>').join('');
+    if (g === 'hide') return [['yes', 'Hide'], ['', 'Show']].map(v => '<button type="button" data-pb="hide" data-v="' + v[0] + '" class="' + ((o.pzHide || '') === v[0] ? 'on' : '') + '">' + v[1] + '</button>').join('') + '<div class="pb-hint">A hidden piece shows faint while Adjust is open.</div>';
+    return '<div class="pb-hint">Pick ' + pzGroupList().join(', ') + '.</div>'; }
+  // drawing the looks (and the picked-piece outline) on the page
+  let pzTouched = new Set(), pzBusy = false, pzMo = null, pzRaf = 0;
+  function pzSet(el, k, v) { const o = el.__pz0 || (el.__pz0 = {}); if (!(k in o)) o[k] = [el.style.getPropertyValue(k), el.style.getPropertyPriority(k)]; el.style.setProperty(k, v, 'important'); }
+  function pzRestore(el) { const o = el.__pz0; el.__pz0 = null; el.classList.remove('proof-pzsel'); if (!o) return; Object.keys(o).forEach(k => { if (o[k][0]) el.style.setProperty(k, o[k][0], o[k][1]); else el.style.removeProperty(k); }); }
+  function pzLook(el, o) { el.dataset.pzfs = String(parseFloat(getComputedStyle(el).fontSize) || 12);
+    if (o.fontSize) pzSet(el, 'font-size', o.fontSize + 'px');
+    if (o.pzColor) pzSet(el, 'color', 'var(--th-' + o.pzColor + ')');
+    if (o.pzBold) pzSet(el, 'font-weight', o.pzBold === 'yes' ? '700' : '400');
+    if (o.pzHide === 'yes') { if (barOpen) pzSet(el, 'opacity', '.3'); else pzSet(el, 'visibility', 'hidden'); }
+    const cs = getComputedStyle(el), inl = cs.display === 'inline', pc = el.parentElement ? getComputedStyle(el.parentElement) : null;
+    if (o.nudgeX || o.nudgeY) { if (inl) pzSet(el, 'display', 'inline-block'); pzSet(el, 'transform', 'translate(' + (Number(o.nudgeX) || 0) + 'px, ' + (Number(o.nudgeY) || 0) + 'px)'); }
+    if (o.align) { const a = o.align; if (cs.position === 'absolute') { pzSet(el, 'left', a === 'right' ? 'auto' : a === 'center' ? '0px' : '4px'); pzSet(el, 'right', a === 'left' ? 'auto' : a === 'center' ? '0px' : '3px'); }
+      else if (pc && /flex/.test(pc.display) && el.tagName !== 'INPUT') pzSet(el, 'align-self', a === 'left' ? 'flex-start' : a === 'right' ? 'flex-end' : 'center');
+      else if (inl) pzSet(el, 'display', 'block'); pzSet(el, 'text-align', a); } }
+  function pzSelKeys() { const S = new Set(); if (!barOpen) return S; if (isBatchMode) pzMulti.forEach(k => S.add(k)); else if (pzSel && pzSel.pid === selectedId()) S.add(pzSel.pid + '#' + pzSel.id); return S; }
+  function pzHasLooks() { let any = false; eachCell(engineState, p => { if (!any && p.pieces && Object.keys(p.pieces).length) any = true; }); return any; }
+  function pzApply() { const fr = document.getElementById('viewport-canvas-frame'); if (!fr || pzBusy) return; pzBusy = true;
+    try { pzTouched.forEach(el => { if (el.isConnected) pzRestore(el); }); pzTouched = new Set();
+      { const on = barOpen && isBatchMode; fr.querySelectorAll('.proof-pzmulti').forEach(x => { if (!on || !multiSelectedKeys.has((cellIdxOf(x) || []).join('-'))) x.classList.remove('proof-pzmulti'); });   // Select several: the picked cells (also on the live page)
+        if (on) multiSelectedKeys.forEach(k => { const [r, c, s2, i] = k.split('-'), x = fr.querySelector('.grid-split-partition[onclick^="handleSplitClick(' + r + ', ' + c + ', ' + s2 + ', ' + i + ',"]'); if (x) x.classList.add('proof-pzmulti'); }); }
+      const sel = pzSelKeys(); if (!sel.size && !pzHasLooks()) return;   // no looks, nothing picked: the page is not touched
+      fr.querySelectorAll('.grid-split-partition[data-pid]').forEach(part => { const p = cellOfPart(part); if (!p) return; const L = p.pieces, pre = p.proofId + '#', mine = Array.from(sel).filter(k => k.indexOf(pre) === 0); if (!L && !mine.length) return;
+        pzList(part, !!(mine.some(k => /#visit\./.test(k)) || (L && Object.keys(L).some(k => /^visit\./.test(k))))).forEach(x => { const o = L && L[x.id], on = mine.indexOf(pre + x.id) >= 0; if (!o && !on) return;
+          x.els.forEach(el => { pzTouched.add(el); if (o) pzLook(el, o); if (on) el.classList.add('proof-pzsel'); }); }); }); }
+    finally { pzBusy = false; } }
+  function pzWatch() { const fr = document.getElementById('viewport-canvas-frame'); if (!fr || (pzMo && pzMo.__fr === fr)) return; if (pzMo) pzMo.disconnect();   // the modules draw some pieces after the page (cap boxes, last-visit lines)
+    pzMo = new MutationObserver(() => { if (pzRaf || pzBusy) return; pzRaf = requestAnimationFrame(() => { pzRaf = 0; try { if (pzTouched.size || pzSelKeys().size || pzHasLooks()) pzApply(); } catch (e) {} try { if (barOpen && selCell() && !barHold) barSync(); } catch (e) {} }); });   // a module drew its pieces again: the chips follow
+    pzMo.__fr = fr; pzMo.observe(fr, { childList: true, subtree: true }); }
+  window.__proofPieces = { list: pid => { const part = pzPart(pid); return part ? pzList(part, true).map(x => ({ id: x.id, name: x.name, n: x.els.length })) : null; }, sel: () => pzSel, multi: () => Array.from(pzMulti), cells: () => Array.from(multiSelectedKeys), batch: () => isBatchMode,
+    fs: pid => { const p = pzCell(pid); return p ? (Number(p.fontSize) || 12) : null; }, looks: pid => { const p = pzCell(pid); return p && p.pieces ? JSON.parse(JSON.stringify(p.pieces)) : null; }, apply: () => pzApply(), redraw: () => renderCanvas() };   // test hooks
 
   // ---------- BUTTON FEEDBACK (round 4, item 8) ----------
   // One shared press look (CSS 'proof-flash'), a busy look while a slow action runs ('proof-busy' + 'Reloading...' on the
@@ -18785,6 +18970,7 @@ PROOF_MODULES.define('autofill-test', core => {
     try { paintIcons(); } catch (e) {}   // 0.50.0
     try { paintGears(); phApply(); fitTexts(); } catch (e) {}   // 0.51.0 (PARTS G, I, J)
     try { gearMark(); } catch (e) {}   // 1.32.1: the section gear box's section + picked piece stay marked after a redraw
+    try { pzWatch(); pzApply(); } catch (e) {}   // 1.33.0 (Container Engine no. 66): the pieces' own looks after every redraw
     try { paintViewLine(); paintChip(); paintDiffs(); MC('follow-ups', 'paint'); MC('follow-ups', 'note'); /* hook: follow-ups (0.91.0) */ paintPreTags(); paintStrip(); if (cardFor && cardFor.view !== currentView) closeCard(); } catch (e) {}   // 0.30.1 (R7): another screen closes the card   // 0.22.2 (F12); C7b: the save chip
     const frame = document.getElementById('viewport-canvas-frame'); if (!frame || visBusy) return;
     visBusy = true;

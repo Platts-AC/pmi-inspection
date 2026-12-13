@@ -1,4 +1,4 @@
-// DOOR 43 - 2026-12-09 - a new house whose street is spelled another way (Aliases tab, Kind 'street': A1A = Hwy A1A) is the SAME house, not a second Places row; a new piece may carry Voltage and Phase; nothing else changed
+// DOOR 44 - 2026-12-13 - Save tweaks also keeps a piece's own look (rows '<Id>#<piece>': size, nudge, align, colour, bold, hide) and the small-label nudge; nothing else changed
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
 // door-35 (proof 0.95.1, Prompts no. 320 item 8; PASTE NEEDED): a cell the sheet's DATA VALIDATION refuses (e.g. Equipment Metering 'TXV/EXV'
@@ -143,13 +143,14 @@ var TOKEN = 'd8a44855c9e7e7f923a3bfcf4d753fd66e3040b1';
 var TAB = 'Tweaks';
 var HEAD = ['Device name', 'Profile', 'Cell id', 'Property', 'Value', 'Saved at'];
 var PROFILES = { phone: 1, wide: 1, android: 1, iphone: 1 };
-var PROPS = { weight: 1, fontSize: 1, label: 1, align: 1, wrap: 1, padX: 1, padY: 1, vAlign: 1, nudgeX: 1, nudgeY: 1, accent: 1, subLabel: 1, subLabelSize: 1, subLabelPlace: 1 };
+var PROPS = { weight: 1, fontSize: 1, label: 1, align: 1, wrap: 1, padX: 1, padY: 1, vAlign: 1, nudgeX: 1, nudgeY: 1, accent: 1, subLabel: 1, subLabelSize: 1, subLabelPlace: 1, subNudgeX: 1, subNudgeY: 1 };
+var PIECE_PROPS_ = { fontSize: 1, nudgeX: 1, nudgeY: 1, align: 1, pzColor: 1, pzBold: 1, pzHide: 1 };   // door-44 (Container 1.33.0, Container Engine no. 66): a piece inside a cell ('<Id>#<piece>'); + the small-label nudge (page 1.27.1)
 var PLACES = { 'top-left': 1, 'top-center': 1, 'top-right': 1, 'middle-left': 1, 'middle': 1, 'middle-right': 1, 'bottom-left': 1, 'bottom-center': 1, 'bottom-right': 1 };
 var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-43', DOOR_NO_ = 43;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-44', DOOR_NO_ = 44;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
@@ -240,8 +241,9 @@ function readRows_(sh) {
 function checkRow_(r) {   // returns an error text, or '' when the row is fine
   if (!r || typeof r !== 'object') return 'a row is not an object';
   var cell = String(r.cell || ''), prop = String(r.prop || ''), v = String(r.value == null ? '' : r.value);
-  if (!/^[A-Za-z0-9 ._\/-]{1,80}$/.test(cell)) return 'bad Cell id "' + cell.slice(0, 40) + '"';
-  if (!PROPS[prop]) return 'unknown Property "' + prop.slice(0, 20) + '"';
+  if (!/^[A-Za-z0-9 ._\/-]{1,80}(#[a-z0-9]+(\.[a-z0-9]+)*)?$/.test(cell) || cell.length > 120) return 'bad Cell id "' + cell.slice(0, 40) + '"';   // door-44: + '#<piece>'
+  var piece = cell.indexOf('#') > 0;
+  if (piece ? !PIECE_PROPS_[prop] : !PROPS[prop]) return 'unknown Property "' + prop.slice(0, 20) + '"';
   if (v.length > 120) return 'Value too long for ' + cell;
   if (/^[=+@]/.test(v)) return 'Value may not start with = + or @ (' + cell + ')';
   if (prop === 'weight' && !(Number(v) > 0 && Number(v) <= 100)) return 'weight must be more than 0 and at most 100 (' + cell + ')';
@@ -250,7 +252,9 @@ function checkRow_(r) {   // returns an error text, or '' when the row is fine
   var inRange = function (lo, hi) { var n = Number(v); return v.trim() !== '' && isFinite(n) && n >= lo && n <= hi; };
   if (prop === 'wrap' && !/^(yes|no)$/.test(v)) return 'wrap must be yes or no (' + cell + ')';
   if ((prop === 'padX' || prop === 'padY') && !inRange(0, 40)) return prop + ' must be 0 to 40 (' + cell + ')';
-  if ((prop === 'nudgeX' || prop === 'nudgeY') && !inRange(-60, 60)) return prop + ' must be -60 to 60 (' + cell + ')';
+  if ((prop === 'nudgeX' || prop === 'nudgeY' || prop === 'subNudgeX' || prop === 'subNudgeY') && !inRange(-60, 60)) return prop + ' must be -60 to 60 (' + cell + ')';   // door-44: + the small-label nudge
+  if (prop === 'pzColor' && !/^[a-z0-9]{1,20}$/.test(v)) return 'colour must be a Theme role (' + cell + ')';   // door-44
+  if ((prop === 'pzBold' || prop === 'pzHide') && !/^(yes|no)$/.test(v)) return prop + ' must be yes or no (' + cell + ')';
   if (prop === 'vAlign' && !/^(top|middle|bottom)$/.test(v)) return 'vAlign must be top, middle or bottom (' + cell + ')';
   if (prop === 'accent' && !ACCENTS[v]) return 'accent must be cyan, emerald, amber, purple, rose or empty (' + cell + ')';
   if (prop === 'subLabel' && v.length > 40) return 'sub label longer than 40 letters (' + cell + ')';
