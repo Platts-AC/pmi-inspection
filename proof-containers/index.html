@@ -1009,6 +1009,15 @@ body.light-theme .proof-gear{background:#fff;border-color:#cbd5e1;color:#334155}
 #proof-gmenu .pg-step{display:flex;align-items:center;gap:8px}#proof-gmenu .pg-step span{flex:1}#proof-gmenu .pg-step button{width:48px;text-align:center;font-size:20px;padding:0}
 #proof-gmenu .pg-now{font-size:12px;color:#94a3b8}
 body.light-theme #proof-gmenu{background:#f8fafc;color:#0f172a}body.light-theme #proof-gmenu button{background:#fff;color:#0f172a;border-color:#cbd5e1}
+.proof-gpop .proof-pgrid{display:flex;flex-direction:column;gap:8px;min-width:0}   /* 1.27.0 (Container Engine Prompts no. 26, stage A): a pop-up drawn by the grid (Panels Inside = grid); the look of today's box */
+.proof-gpop .proof-pgrid .grid-row-band{position:relative;display:flex;flex-direction:row;gap:8px;background:none!important;border:0!important;box-shadow:none!important;margin:0!important;padding:0!important;border-radius:0!important;min-width:0;overflow:visible}
+.proof-gpop .proof-pgrid .row-name-tag,.proof-gpop .proof-pgrid .stack-height-tag,.proof-gpop .proof-pgrid .split-width-tag,.proof-gpop .proof-pgrid .cell-corner-tag,.proof-gpop .proof-pgrid .batch-selection-check-badge{display:none!important}
+.proof-gpop .proof-pgrid .grid-container-cell,.proof-gpop .proof-pgrid .grid-stack-row,.proof-gpop .proof-pgrid .grid-split-partition{background:none!important;border:0!important;box-shadow:none!important;outline:0!important;margin:0!important;padding:0!important;min-width:0;min-height:0;overflow:visible}
+.proof-gpop .proof-pgrid .grid-container-cell{display:flex;flex-direction:column;gap:8px}.proof-gpop .proof-pgrid .grid-stack-row{display:flex;flex-direction:row;gap:8px}
+.proof-gpop .proof-pgrid .grid-split-partition{display:flex;align-items:stretch}.proof-gpop .proof-pgrid .grid-split-partition > div{display:flex;width:100%;transform:none!important}
+.proof-gpop .proof-ppart{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0;text-align:left}.proof-gpop .proof-ppart > button{width:100%}
+#proof-ask.proof-gpop .proof-ppart > button{min-height:44px;border-radius:8px;border:1px solid #2b4f7e;background:#0f213a;color:#e2e8f0;font:600 15px system-ui,sans-serif}
+body.light-theme #proof-ask.proof-gpop .proof-ppart > button{background:#fff;color:#0f172a;border-color:#cbd5e1}
 #viewport-canvas-frame .proof-box::placeholder{color:rgba(148,163,184,var(--ph-a,.55));opacity:1}
 body.light-theme #viewport-canvas-frame .proof-box::placeholder{color:rgba(71,85,105,var(--ph-a,.55))}
 /* 0.52.0 (no. 198 stage 1): a long Section title is cut before 'N of M filled' (PART C) */
@@ -1394,6 +1403,7 @@ body.light-theme #proof-gmenu{background-color:#eff4fa!important;box-shadow:0 8p
 body.light-theme #proof-gmenu button{border:1px solid #bacade!important;background-color:#ecf2fa!important;color:#3d5677!important}
 body.light-theme #proof-gmenu button small{color:#47556a!important}
 body.light-theme #proof-gmenu .pg-now{color:#47556a!important}
+body.light-theme #proof-ask.proof-gpop .proof-ppart > button{border:1px solid #bacade!important;background-color:#ecf2fa!important;color:#3d5677!important}
 body.light-theme .proof-fh-bar{background-color:#edfcfa!important;color:#08604e!important}
 body.light-theme .proof-fh-bar button{color:#0c5f52!important}
 body.light-theme #viewport-canvas-frame .proof-systems button.hist{color:#0c5f52!important}
@@ -4289,7 +4299,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.26.9", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.27.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4299,7 +4309,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.26.9', stamp: '2026-12-12 18:07:58', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.27.0', stamp: '2026-12-12 19:37:01', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10779,7 +10789,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.26.9';
+  const PROOF_VERSION = '1.27.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -10820,6 +10830,16 @@ PROOF_MODULES.define('autofill-test', core => {
   const TYPES = { button: 1, text: 1, logo: 1, badge: 1, picture: 1 };   // picture: 0.50.0 (no. 195, PART B)
   const TOOL_ACTIONS = { 'reload-layout': 1, 'proof-save-tweaks': 1, 'proof-clear-tweaks': 1, 'proof-profile': 1, 'toggle-tray': 1, 'proof-adjust': 1, 'refresh-page': 1 };
   const ACTIONS = Object.assign({ 'share-report': 1, /* 0.84.0 */ 'proof-scan': 1, /* 0.61.0 */ 'proof-photos': 1, /* 0.82.0 */ 'open-templates': 1, /* 0.66.0 */ 'google-signin': 1, /* 0.68.0 */ 'toggle-theme': 1, 'ph-minus': 1,   /* 0.54.0 (D, Q5): 'hist-copy' removed (copy from the Report page) */ 'ph-plus': 1, /* 0.51.0 */ /* 0.50.0 (PARTS E, L) */ 'proof-badge': 1, 'proof-find': 1, 'proof-cancel': 1, 'toggle-inspector': 1, 'toggle-live': 1, 'new-call': 1, 'reveal-hidden': 1, 'start-new-customer': 1, 'save-new-customer': 1, 'open-call-type': 1, 'call-type-back': 1, 'condo-back': 1, 'history-back': 1, 'open-history': 1, 'site-back': 1, 'save-site': 1, 'use-location': 1, 'location-menu': 1, 'near-me': 1, 'copy-report': 1, 'open-followups': 1 },   /* 0.29.0: open-followups */ TOOL_ACTIONS);   // C2b: copy-report   // 0.14.1: call-type-back   // C1b: open-call-type   // C1a: Blueprint P8 (Stage C)
+  // 1.27.0 (Container Engine Prompts no. 26, stage A): pop-ups drawn by the main-screen grid. ENG_RENDER = the engine's own renderCanvas,
+  // kept before core/09 wraps it (the wrapper closes the question and paints the main screen). A pop-up's rows: Structure Screen 'pop <panel>';
+  // its pieces: Items Slot 'pop-part', Content = the part's name below. A name not on this list refuses the Item (footer note).
+  const ENG_RENDER = renderCanvas;
+  const POP_PARTS = { 'pop question': ['ask text', 'ask 1', 'ask 2', 'ask 3', 'ask 4', 'ask 5', 'ask 6'],
+    'pop gear': ['gear title', 'gear text size', 'gear label width', 'gear value width', 'gear note', 'gear one', 'gear reset', 'gear close'],
+    'pop field menu': ['fmenu title', 'fmenu list', 'fmenu pin', 'fmenu systems', 'fmenu close'] };
+  // a pop Screen = 'pop <panel>' or a second design 'pop <panel> <more words>' (Task M29 fix 4: Panels Inside picks one); '' = not a pop-up this page knows
+  const popKind = sc => Object.keys(POP_PARTS).filter(k => sc === k || sc.indexOf(k + ' ') === 0).sort((a, b) => b.length - a.length)[0] || '';
+  const POP_PART_OK = {}; Object.keys(POP_PARTS).forEach(k => POP_PARTS[k].forEach(n => { POP_PART_OK[n] = k; }));
   const tplName = x => { const t = String(x == null ? '' : x).trim(); return /^pm$/i.test(t) ? 'PMI' : t; };   // 0.53.0 (no. 198 stage 2, PART N): the template PM is called PMI now; an old 'PM' (phone, old rows) reads as PMI
   const TPL_NAME = /^[A-Za-z0-9][A-Za-z0-9 _.-]{0,29}$/, TPL_ACTION = /^set-template:([A-Za-z0-9][A-Za-z0-9 _.-]{0,29})?$/;   // round B2: set-template:<name> (set-template: alone = no template)
   // What a tweak can change (DESIGN.md). Each rule turns a value into its normal text form, or returns an error.
@@ -12447,9 +12467,12 @@ PROOF_MODULES.define('autofill-test', core => {
     const pinned = isPinned(F.id), el = document.createElement('div'); el.id = 'proof-fmenu'; el.setAttribute('role', 'dialog');
     const groups = [F, nameOfLine(F)].filter(Boolean).map(G => ({ G, o: preOptions(G), cur: (call.__pre || {})[G.id] })).filter(g => g.o.length);   // 0.31.0 (CT-28): the line's choices, before or while typing
     const fr = fromOf(F.id), frHtml = fr ? '<div class="pp-sub">' + esc(T('menu.brought')) + '</div><div class="pp-from">' + esc(fromCardText(fr)) + '</div>' + (fr.vid && fr.place ? '<button type="button" data-m="openvisit">' + esc(T('menu.openvisit')) + '<small>That visit in History (read only); Back returns here</small></button>' : '') : '';   // 0.49.0 (PART M)
-    el.innerHTML = '<div class="pp-title">' + esc(lineName(F)) + '</div>' + (M('previous-visits').menuHtml ? M('previous-visits').menuHtml(F) : '') /* hook: previous-visits (was last-hints) */ + frHtml + menuExtra(F) + groups.map(g => (groups.length > 1 || g.G !== F ? '<div class="pp-sub">' + esc(g.G.name) + '</div>' : '') + fileHead(g.G) + g.o.map(o => '<button type="button" data-m="pc:' + esc(g.G.id) + ':' + o[0] + '"' + (g.cur === o[0] ? ' class="on"' : '') + '>' + (g.cur === o[0] ? '\u2713 ' : '') + esc(o[1]) + '<small>' + esc(o[2]) + '</small></button>').join('')).join('') + (F.inReport === 'no' ? '' : '<button type="button" data-m="pin">' + esc(pinned ? T('menu.unpin') : T('menu.pin')) + '<small>' + esc(T('menu.tpl', { t: tplKey() || 'none' })) + '</small></button>') +   /* 0.67.0 (Task no. 225 R1): no pin for In report = no */
-      (call.__sys && call.__sys.order.length > 1 ? '<button type="button" data-m="incall">' + esc(T('sys.incall')) + '<small>This line in every system\'s report</small></button><button type="button" data-m="excall">' + esc(T('sys.remall')) + '<small>This line out of every system\'s report</small></button>' : '') +   /* 0.34.0 (B1) */
-      '<button type="button" data-m="close">' + esc(T('ui.close')) + '</button>';
+    const parts = { 'fmenu title': '<div class="pp-title">' + esc(lineName(F)) + '</div>',   // 1.27.0 (no. 26 stage A): the parts for Panels Inside = grid (blank = today's box, same order)
+      'fmenu list': (M('previous-visits').menuHtml ? M('previous-visits').menuHtml(F) : '') /* hook: previous-visits (was last-hints) */ + frHtml + menuExtra(F) + groups.map(g => (groups.length > 1 || g.G !== F ? '<div class="pp-sub">' + esc(g.G.name) + '</div>' : '') + fileHead(g.G) + g.o.map(o => '<button type="button" data-m="pc:' + esc(g.G.id) + ':' + o[0] + '"' + (g.cur === o[0] ? ' class="on"' : '') + '>' + (g.cur === o[0] ? '\u2713 ' : '') + esc(o[1]) + '<small>' + esc(o[2]) + '</small></button>').join('')).join(''),
+      'fmenu pin': F.inReport === 'no' ? '' : '<button type="button" data-m="pin">' + esc(pinned ? T('menu.unpin') : T('menu.pin')) + '<small>' + esc(T('menu.tpl', { t: tplKey() || 'none' })) + '</small></button>',   /* 0.67.0 (Task no. 225 R1): no pin for In report = no */
+      'fmenu systems': call.__sys && call.__sys.order.length > 1 ? '<button type="button" data-m="incall">' + esc(T('sys.incall')) + '<small>This line in every system\'s report</small></button><button type="button" data-m="excall">' + esc(T('sys.remall')) + '<small>This line out of every system\'s report</small></button>' : '',   /* 0.34.0 (B1) */
+      'fmenu close': '<button type="button" data-m="close">' + esc(T('ui.close')) + '</button>' };
+    if (!popGrid(el, 'field menu', parts)) el.innerHTML = POP_PARTS['pop field menu'].map(n => parts[n]).join('');
     el.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; e.stopPropagation(); if (b.dataset.m === 'pin') { togglePin(F.id); try { paintInc(); paintReport(); } catch (x) {} }
       else if (b.dataset.m === 'incall' || b.dataset.m === 'excall') { includeAll(F.id, b.dataset.m === 'incall'); }
       else if (b.dataset.m === 'note') { closeFMenu(); try { M('pmi-notes').open(true, F.id); } catch (x) {} return; }
@@ -14618,15 +14641,16 @@ PROOF_MODULES.define('autofill-test', core => {
   function openGMenu(ri) { closeGMenu(); try { closeFMenu(); closeAsk(); } catch (e) {} const row = engineState.rows[ri]; if (!row) return;
     const el = document.createElement('div'); el.id = 'proof-gmenu'; el.setAttribute('role', 'dialog'); el.dataset.row = String(ri);
     const st = (w, t) => '<div class="pg-step"><span>' + t + '</span><button type="button" data-g="' + w + ':-1" aria-label="' + t + ' smaller">−</button><button type="button" data-g="' + w + ':1" aria-label="' + t + ' bigger">+</button></div>';
-    el.innerHTML = '<div class="pp-title">' + esc(row.name || 'Section') + ': the whole section</div>' + st('fs', 'Text size') + st('lw', 'Label width') + st('vw', 'Value width') +
-      '<div class="pg-now" aria-live="polite">Changes stay on this phone; Save tweaks (Tools) keeps them on the sheet.</div>' +
-      '<button type="button" data-g="one">One item...<small>' + esc(T('adj.tap')) + '</small></button><button type="button" data-g="reset">' + esc(T('adj.back')) + '<small>This section\'s text size and widths as the sheet says</small></button><button type="button" data-g="close">' + esc(T('ui.close')) + '</button>';
+    const parts = { 'gear title': '<div class="pp-title">' + esc(row.name || 'Section') + ': the whole section</div>', 'gear text size': st('fs', 'Text size'), 'gear label width': st('lw', 'Label width'), 'gear value width': st('vw', 'Value width'),   // 1.27.0 (no. 26 stage A): the parts for Panels Inside = grid
+      'gear note': '<div class="pg-now" aria-live="polite">Changes stay on this phone; Save tweaks (Tools) keeps them on the sheet.</div>',
+      'gear one': '<button type="button" data-g="one">One item...<small>' + esc(T('adj.tap')) + '</small></button>', 'gear reset': '<button type="button" data-g="reset">' + esc(T('adj.back')) + '<small>This section\'s text size and widths as the sheet says</small></button>', 'gear close': '<button type="button" data-g="close">' + esc(T('ui.close')) + '</button>' };
+    if (!popGrid(el, 'gear', parts)) el.innerHTML = POP_PARTS['pop gear'].map(n => parts[n]).join('');
     el.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; e.stopPropagation(); const g = b.dataset.g;
       if (g === 'close') { closeGMenu(); return; }
       if (g === 'one') { closeGMenu(); try { window.EngineActions['proof-adjust'](); } catch (x) {} say('Tap the cell to adjust.', 'info', 4000); return; }
-      if (g === 'reset') { const n = secReset(ri); el.querySelector('.pg-now').textContent = n ? 'Back to the sheet (' + n + ' change' + (n === 1 ? '' : 's') + ').' : 'Already as the sheet says.'; return; }
+      if (g === 'reset') { const n = secReset(ri); const pn = el.querySelector('.pg-now'); if (pn) pn.textContent = n ? 'Back to the sheet (' + n + ' change' + (n === 1 ? '' : 's') + ').' : 'Already as the sheet says.'; return; }
       const m = /^(fs|lw|vw):(-?1)$/.exec(g); if (!m) return; const r = secStep(ri, m[1], Number(m[2]));
-      el.querySelector('.pg-now').textContent = r.n ? (row.name || 'Section') + ': ' + r.now + ' (this phone; Save tweaks keeps it).' : 'At its limit.'; });
+      const pn = el.querySelector('.pg-now'); if (pn) pn.textContent = r.n ? (row.name || 'Section') + ': ' + r.now + ' (this phone; Save tweaks keeps it).' : 'At its limit.'; });
     document.body.appendChild(el); }
   document.addEventListener('click', e => { const g = e.target && e.target.closest && e.target.closest('#viewport-canvas-frame .proof-gear'); if (!g) return; e.preventDefault(); e.stopPropagation(); if (Date.now() < tapGuardUntil) return; blurNow(); openGMenu(Number(g.dataset.row)); }, true);
   document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-gmenu'); if (o && !o.contains(e.target) && pOut('gear') && !(e.target.closest && e.target.closest('.proof-gear'))) { e.preventDefault(); e.stopPropagation(); closeGMenu(); } }, true);
@@ -15153,7 +15177,9 @@ PROOF_MODULES.define('autofill-test', core => {
   // C1b (F10): a small question over the page (like the wheel): text + buttons; any button closes it
   function ask(text, choices) { try { closeWheel(); } catch (e) {}   /* 0.85.3 (Task no. 272 #5): one bottom box at a time, no touch guard left behind */
     closeAsk(); const el = document.createElement('div'); el.id = 'proof-ask'; el.setAttribute('role', 'dialog');
-    el.innerHTML = '<div class="pa-text">' + esc(text) + '</div><div class="pa-btns">' + choices.map((c, i) => '<button type="button" data-i="' + i + '"' + (c[2] ? ' data-k="' + esc(c[2]) + '"' : '') + '>' + esc(c[0]) + '</button>')   /* 0.92.1 (no. 306 B): an optional key per button (data-k): tests click by it, never by the words */.join('') + '</div>';
+    const bt = choices.map((c, i) => '<button type="button" data-i="' + i + '"' + (c[2] ? ' data-k="' + esc(c[2]) + '"' : '') + '>' + esc(c[0]) + '</button>');   /* 0.92.1 (no. 306 B): an optional key per button (data-k): tests click by it, never by the words */
+    const parts = { 'ask text': '<div class="pa-text">' + esc(text) + '</div>' }; bt.forEach((h, i) => { parts['ask ' + (i + 1)] = h; });   // 1.27.0 (no. 26 stage A): the parts for Panels Inside = grid
+    if (!popGrid(el, 'question', parts)) el.innerHTML = parts['ask text'] + '<div class="pa-btns">' + bt.join('') + '</div>';
     el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); closeAsk(); choices[+b.dataset.i][1](); });
     document.body.appendChild(el);
   }
@@ -15274,8 +15300,10 @@ PROOF_MODULES.define('autofill-test', core => {
       if (!TYPES[type]) why.push('unknown Type "' + type + '"');
       if (type === 'picture') { const dr = []; if (!(/^<svg[\s>]/i.test(content) ? cleanSvg(content, dr) : picUrl(content))) why.push('a picture needs Content = a small SVG (<svg ...>...</svg>) or a Drive picture link'); else if (dr.length) notes.push(where + ': picture: dropped ' + dr.slice(0, 8).join(', ') + ' (only plain shapes are kept).'); }   // 0.50.0 (PART B); 0.52.0 (PART A)
       const fd = r._fieldDef || null;   // round B1: the Field this piece belongs to (made by bundleRows from the Fields tab)
-      if (slot && slot !== 'box' && slot !== 'results' && slot !== 'call-types' && slot !== 'condo-grid' && slot !== 'history' && slot !== 'site-builder' && slot !== 'report-body' && slot !== 'view-line' && slot !== 'save-chip' && slot !== 'check-count' && slot !== 'follow-line' && slot !== 'systems' && !((slot === 'unit' || slot === 'report-value' || FIELD_SLOTS[slot]) && fd)) why.push('unknown Slot "' + slot + '"');
+      if (slot && slot !== 'box' && slot !== 'results' && slot !== 'call-types' && slot !== 'condo-grid' && slot !== 'history' && slot !== 'site-builder' && slot !== 'report-body' && slot !== 'view-line' && slot !== 'save-chip' && slot !== 'check-count' && slot !== 'follow-line' && slot !== 'systems' && slot !== 'pop-part' && !((slot === 'unit' || slot === 'report-value' || FIELD_SLOTS[slot]) && fd)) why.push('unknown Slot "' + slot + '"');
       if (slot === 'box' && !fd && !FIELD_FALLBACK[content] && !FIND_KEYS[content]) why.push('unknown field "' + content + '"');
+      if (/^pop /.test(screen) && !popKind(screen)) why.push('Screen "' + screen + '" is not a pop-up this page knows (' + Object.keys(POP_PARTS).join(', ') + ')');   // 1.27.0 (no. 26 stage A)
+      if (slot === 'pop-part' && (!popKind(screen) || POP_PART_OK[content.toLowerCase()] !== popKind(screen))) why.push('pop-part "' + content + '" is not a part of ' + (popKind(screen) ? '"' + screen + '" (' + POP_PARTS[popKind(screen)].join(', ') + ')' : 'this Screen (pop-parts live on a pop Screen)'));
       if (type === 'button') { const a = content; const ok = ACTIONS[a] || (/^set-view:/.test(a) && screens[a.slice(9)]) || /^set-show:(all|template|values)$/.test(a) || TPL_ACTION.test(a); /* round B2 actions */ if (!ok) why.push('unknown action "' + a + '" (this page may be out of date: tap Reload, or refresh the browser)'); }
       if (!VIS_RULES[vis]) why.push('Visible when must be always, never, when-filled, reserved or history');   // round B2: when-filled, reserved (Blueprint P9)
       if (!/^[A-Za-z0-9 ._\/-]{1,80}$/.test(id)) why.push('the Id may hold only letters, digits, space . _ / - (80 at most)');
@@ -15322,6 +15350,7 @@ PROOF_MODULES.define('autofill-test', core => {
       if (fd) { cell.proofField = fd; if (r._join) cell.proofJoin = r._join; if (r._label) cell.proofLabel = r._label; }
       if (slot === 'box') { cell.slot = 'box'; cell.proofKey = fd && draftScreen && screen === draftScreen ? DRAFT + fd.id : content; cell.label = ''; }   // C1a: a draft box
       else if (slot === 'unit' || slot === 'report-value' || FIELD_SLOTS[slot]) { cell.slot = slot; cell.proofKey = content; cell.label = ''; }   // C4b: f-plus, f-menu, f-equip
+      else if (slot === 'pop-part') { cell.slot = 'pop-part'; cell.proofKey = content.toLowerCase(); cell.label = ''; }   // 1.27.0 (no. 26 stage A): a pop-up's part by name
       else if (slot === 'results' || slot === 'call-types' || slot === 'condo-grid' || slot === 'history' || slot === 'site-builder' || slot === 'report-body' || slot === 'view-line' || slot === 'save-chip' || slot === 'check-count' || slot === 'follow-line' || slot === 'systems') { cell.slot = slot; cell.label = ''; }   // 0.22.3: view-line   // C2b: report-body   // C1b: call-types (a list, like results)
       else if (type === 'picture') { cell.slot = 'picture'; cell.proofPic = content; cell.label = g('Label') || 'Picture'; }   // 0.50.0 (PART B)
       else if (type === 'button') { cell.label = g('Label') || content;
@@ -18072,7 +18101,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // 1.26.3 (no. 6, Danny's iPhone): Settings 'Message line' = top: a row behind the switch never starts under that line (its bottom, --pmsg)
   const pMsgB = k => { if (!pEng(k) || !document.body.classList.contains('proof-msgtop')) return 0; return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pmsg')) || 0; };
   function pKeepH(el, k, h) { if (!pEng(k) || el.style.height) return; const now = el.getBoundingClientRect().height; if (now < h - 1) el.style.height = Math.min(h, pView().h) + 'px'; }
-  const PANEL_BASE = { drag: 'off', start: 'bottom', h: '', remember: 'no', collapse: 'no', expand: 'no', hExp: '100', hCol: '30', scroll: 'no', snap: 'no', dim: 'no', outside: 'yes', off: 'no', keep: '48', frame: '', corner: '', shadow: '', resize: 'no' };   // 1.26.6: Resize start no = no handle (today)   // 1.26.5: frame / corner / shadow blank = the box's own CSS look
+  const PANEL_BASE = { drag: 'off', start: 'bottom', h: '', remember: 'no', collapse: 'no', expand: 'no', hExp: '100', hCol: '30', scroll: 'no', snap: 'no', dim: 'no', outside: 'yes', off: 'no', keep: '48', frame: '', corner: '', shadow: '', resize: 'no', inside: '' };   // 1.26.6: Resize start no = no handle (today)   // 1.26.5: frame / corner / shadow blank = the box's own CSS look
   const PANEL_COLS = [['Drag', 'drag', ['title bar', 'grip', 'top edge', 'move + stretch', 'off']],   // 1.07.0 (no. 338 #6): 'move + stretch' = the grip (dots) MOVES it, the rest of the bar STRETCHES it taller; both remembered
       // 1.06.1 (no. 336): 'top edge' = drag the bar UP to make the panel TALLER (bottom stays)
    ['Start at', 'start', ['top', 'middle', 'bottom', 'last place']], ['Height %', 'h', [10, 100]], ['Remember place', 'remember', 'yn'], ['Collapse', 'collapse', 'yn'],
@@ -18082,7 +18111,10 @@ PROOF_MODULES.define('autofill-test', core => {
     ['Frame px', 'frame', [0, 6]], ['Corner px', 'corner', [0, 24]], ['Shadow', 'shadow', ['none', 'soft', 'strong']],
     // 1.26.6 (Container Engine Prompts no. 12, Danny 15:22 'a normal window'): Resize yes = a handle in the bottom-right corner: drag it to make the box
     // wider / narrower and taller / shorter (its top-left corner stays); the size is kept while it is open, and with Remember place = yes next time
-    ['Resize', 'resize', 'yn']];   // the last 2: 0.64.0 (no. 220 E, CARRY 59)
+    ['Resize', 'resize', 'yn'],
+    // 1.27.0 (Container Engine Prompts no. 26, stage A; Task M29 fix 4): Inside = the Structure Screen that draws the box's insides with the main-screen
+    // grid: 'pop <panel>' or a second design 'pop <panel> <more words>' (e.g. pop question, pop gear b). One cell turns it on and picks the design. Blank = today's insides.
+    ['Inside', 'inside', 'pop']];   // the last 2: 0.64.0 (no. 220 E, CARRY 59)
   let PANELS = {};
   const pDef = k => PANEL_DEFS.find(d => d[0] === k);
   const pToday = k => Object.assign({}, PANEL_BASE, (pDef(k) || [])[3] || {});
@@ -18092,9 +18124,9 @@ PROOF_MODULES.define('autofill-test', core => {
     rows.forEach((r, i) => { const name = String(r['Panel'] == null ? '' : r['Panel']).trim(), k = name.toLowerCase().replace(/\s+/g, ' '); if (!name) return;
       if (!pDef(k)) { notes.push('Panels row ' + (i + 2) + ': "' + name + '" is not a panel this page knows (' + PANEL_DEFS.map(d => d[0]).join(', ') + '); not used.'); return; }
       const o = {}; PANEL_COLS.forEach(([col, key, ok]) => { if (!(col in r)) return; const v0 = String(r[col] == null ? '' : r[col]).trim(), v = v0.toLowerCase().replace(/\s*%$/, ''); if (!v) return;
-        let good = false; if (ok === 'yn') good = v === 'yes' || v === 'no'; else if (Array.isArray(ok) && typeof ok[0] === 'number') { const n = Number(v); good = isFinite(n) && n >= ok[0] && n <= ok[1]; } else good = ok.indexOf(v) >= 0;
-        if (!good) { notes.push('Panels row ' + (i + 2) + ' (' + name + '): ' + col + ' "' + v0 + '" must be ' + (ok === 'yn' ? 'yes or no' : typeof ok[0] === 'number' ? ok[0] + ' to ' + ok[1] : ok.join(', ')) + '; today\'s is used.'); return; }
-        o[key] = typeof ok[0] === 'number' ? String(Math.round(Number(v))) : v; });
+        let good = false; if (ok === 'yn') good = v === 'yes' || v === 'no'; else if (ok === 'pop') good = popKind(v.replace(/\s+/g, ' ')) === 'pop ' + k; else if (Array.isArray(ok) && typeof ok[0] === 'number') { const n = Number(v); good = isFinite(n) && n >= ok[0] && n <= ok[1]; } else good = ok.indexOf(v) >= 0;
+        if (!good) { notes.push('Panels row ' + (i + 2) + ' (' + name + '): ' + col + ' "' + v0 + '" must be ' + (ok === 'yn' ? 'yes or no' : ok === 'pop' ? 'a Structure Screen "pop ' + k + '" (or "pop ' + k + ' <more words>")' : typeof ok[0] === 'number' ? ok[0] + ' to ' + ok[1] : ok.join(', ')) + '; today\'s is used.'); return; }
+        o[key] = ok === 'pop' ? v.replace(/\s+/g, ' ') : typeof ok[0] === 'number' ? String(Math.round(Number(v))) : v; });
       out[k] = o; });
     return out; }
   // places: per phone + profile + panel, as % of the screen
@@ -18264,7 +18296,34 @@ PROOF_MODULES.define('autofill-test', core => {
   // Close on outside tap for the panels that stay open today (file card, add system, scan): only when the tab says yes
   // 1.26.0: the rows behind 'Engine popup box' too (start value no = today; 1.26.8: Follow-ups / Photos with the switch on); a tap on a question (Delete? in the Paused list) is never 'outside'
   document.addEventListener('pointerdown', e => { ['file card', 'add system', 'scan'].filter(k => !(k === 'scan' && document.querySelector('#proof-scanhist[data-panel]'))).concat(pEngine() && !(e.target.closest && e.target.closest('#proof-ask')) ? PANEL_DEFS.filter(d => d[5]).map(d => d[0]).filter(k => !pOpener(k, e.target)) : []).forEach(k => { const o = pOpen[k]; if (!o || !pVisible(o.el) || pSet(k).outside !== 'yes' || o.el.contains(e.target) || (e.target.closest && e.target.closest('#proof-pdim'))) return; try { pDef(k)[4](); } catch (x) {} setTimeout(panelsScan, 0); }); }, true);
-  window.__proofPanels = { close: k => { const d = pDef(k); if (d) d[4](); },   /* 1.26.9: the tests run a row's close action */ set: k => pSet(k), today: k => pToday(k), parsed: () => PANELS, open: () => Object.keys(pOpen).filter(k => pVisible(pOpen[k].el)), mem: () => pMem };   // the tests
+  // 1.27.0 (Container Engine Prompts no. 26, stage A): a pop-up drawn by the main-screen grid (FUNNEL: the grid engine draws it, nothing hand-built).
+  // Panels Inside = grid + Structure rows with Screen 'pop <panel>' -> the engine's own renderCanvas (ENG_RENDER) draws those rows into the box:
+  // Sections = rows, Columns = columns, Lines = stacks, Cells = cells, Line height / Cell widths = the sizes. Items with Slot 'pop-part' hold the
+  // box's parts (today's own buttons, so every tap works as today). An empty part hides its cell (and a Line with only empty parts), like
+  // when-filled. Safety: a part with a button that the rows do not hold -> today's box + a note (no button is ever lost).
+  // The pop rows never show on the main screen. The engine files are not changed (the main PMI app is byte-same).
+  let POP_DRAW = '', POP_NOW = null;
+  { const rv = rowIsVisible; rowIsVisible = function (row) { const v = String((row && row.view) || ''); if (POP_DRAW) return v === POP_DRAW; if (/^pop /.test(v)) return false; return rv.apply(this, arguments); }; }
+  window.EngineSlots['pop-part'] = { render(p) { const k = p.proofKey || '', h = POP_NOW && POP_NOW.parts[k];
+    if (POP_NOW) POP_NOW.used[k] = 1; return '<div class="proof-ppart" data-part="' + esc(k) + '"' + (h ? '' : ' data-empty="1"') + '>' + (h || '') + '</div>'; } };
+  const popView = k => String(pSet(k).inside || '');   // Task M29 fix 4: the Screen named in Inside
+  const popInside = k => { const v = popView(k); return !!v && popKind(v) === 'pop ' + k && (engineState.rows || []).some(r => r.view === v); };
+  function popGrid(el, k, parts) { if (!popInside(k)) return false;
+    if (!el.isConnected) document.body.appendChild(el);
+    const main = document.getElementById('viewport-canvas-frame'), g = document.createElement('div'), H = window.EngineHooks = window.EngineHooks || {}, hk = H.stackHidden, view = popView(k);
+    g.className = 'proof-pgrid'; el.innerHTML = ''; el.appendChild(g);
+    POP_DRAW = view; POP_NOW = { parts, used: {} };
+    H.stackHidden = (st, row) => { if (row.view !== view) return typeof hk === 'function' ? hk(st, row) : false; const ps = (st.splits || []).filter(q => q.slot === 'pop-part'); return ps.length > 0 && ps.every(q => !parts[q.proofKey]); };
+    let ok = true; const used = POP_NOW.used;
+    try { if (main) main.id = 'proof-main-frame-hold'; g.id = 'viewport-canvas-frame'; ENG_RENDER(); } catch (e) { ok = false; }
+    finally { g.removeAttribute('id'); if (main) main.id = 'viewport-canvas-frame'; POP_DRAW = ''; POP_NOW = null; H.stackHidden = hk; try { renderMinimap(); renderSectionButtons(); } catch (e) {} }
+    const lost = Object.keys(parts).filter(n => parts[n] && /<(button|a)[\s>]/.test(parts[n]) && !used[n]);
+    if (!ok || lost.length) { el.innerHTML = ''; el.classList.remove('proof-gpop'); if (lost.length) say('Pop-up "' + view + '": ' + lost.join(', ') + ' not in its rows (Structure / Items); today\'s box used.', 'warn', 6000); return false; }
+    g.querySelectorAll('.grid-row-band').forEach(b => { if (b.style.display === 'none') { b.remove(); return; } const h = b.style.height; if (h && h !== 'auto') { b.style.minHeight = h; b.style.height = 'auto'; } });
+    g.querySelectorAll('.proof-ppart[data-empty]').forEach(q => { const c = q.closest('.grid-split-partition'); if (c) c.remove(); });
+    g.querySelectorAll('[onclick]').forEach(x => x.removeAttribute('onclick'));   // stage A: taps go to the parts' own buttons (tap-to-adjust in pop-ups = 1.27.1)
+    el.classList.add('proof-gpop'); el.dataset.inside = 'grid'; return true; }
+  window.__proofPanels = { close: k => { const d = pDef(k); if (d) d[4](); }, inside: k => popInside(k),   /* 1.26.9: the tests run a row's close action */ set: k => pSet(k), today: k => pToday(k), parsed: () => PANELS, open: () => Object.keys(pOpen).filter(k => pVisible(pOpen[k].el)), mem: () => pMem };   // the tests
   window.__proofSave = { now: why => saveCall(why || 'test'), flush: () => flushOutbox(), outbox, state: () => saveSt, fctl: () => FCTL, rows: () => rowBodies() };   // for the tests only
 
   function reloadTo(v) { say('Reloading the newer version (' + v + ')...', 'warn'); location.replace(location.pathname + '?v=' + encodeURIComponent(v) + '&t=' + Date.now()); }

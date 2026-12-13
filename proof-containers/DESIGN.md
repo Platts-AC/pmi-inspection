@@ -1485,6 +1485,23 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.27.0 POP-UPS DRAWN BY THE GRID, STAGE A (Container Engine Brain, Prompts no. 26 row 27, stage A; Task row 29 M fixes 3 + 4), released 2026-12-12; no door change (door 43)
+- A pop-up's insides can now be drawn by the SAME grid as the main screen: Structure rows with Screen 'pop <panel>' (Sections = rows,
+  Columns = columns, Lines = stacks, Cells / Cell widths / Line height as on the main screen) and Items with Slot 'pop-part' (Content =
+  the part's name). First three: the yes / no question ('pop question': ask text, ask 1..ask 6), the section gear menu ('pop gear': gear
+  title, gear text size, gear label width, gear value width, gear note, gear one, gear reset, gear close) and the field menu ('pop field
+  menu': fmenu title, fmenu list, fmenu pin, fmenu systems, fmenu close).
+- Turned on per pop-up by the new Panels column 'Inside' (U): the Screen to draw it with ('pop question', or a second design such as
+  'pop question b'). Blank = today's box (start value: blank everywhere; the live sheet is not changed).
+- The parts are today's own buttons, so every tap works as today. An empty part hides its cell (a Line with only empty parts hides).
+  Safety: a part with a button that the rows do not hold = today's box + a message (no button is ever lost). Unknown part names, a pop
+  Screen the page does not know, or an Inside value for another pop-up = footer notes.
+- The engine (app/src/engine, shared with the PMI main app) is NOT changed: the Container calls the engine's own renderCanvas into the box
+  (core/16 popGrid) and keeps the pop rows off the main screen (a Container-side rowIsVisible wrapper).
+- Starter rows that redo today's look: fixtures/pop-starter-rows.json (Line names start with the pop-up's name, e.g. 'pop gear · close').
+- Later (1.27.1): tap-to-adjust / Nudge inside pop-ups, options by cell type, a pinned bottom Line (Container-side), Tweaks keep label nudges.
+- Tests: test-proof-gridpop1.js P1-P8 (fail on 1.26.9).
+
 ## 1.26.9 FOOTER / MESSAGE-LINE FIXES + STRONGER TESTS (Container Engine Brain, Prompts no. 22 row 23; Antigravity row 21 M + Task row 22 M), released 2026-12-12; no door change (door 43)
 - Long text with the switch on and no Panels row sits 8 px above the footer line (1.26.8: 10 px over it on desktop). Switch off = 1.26.7.
 - A row behind the switch is never placed or dragged under the top message line, and is never taller than the room between the message
