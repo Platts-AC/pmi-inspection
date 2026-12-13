@@ -1485,6 +1485,20 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.27.1 ADJUST INSIDE GRID POP-UPS + PINNED BOTTOM + SUB LABEL NUDGE KEPT (Container Engine Brain, Prompts no. 26 row 27, stage A part 2; Task row 29 M fixes 1 + 2), released 2026-12-12; no door change (door 43)
+- Freeze bottom (Task M29 fix 1): Structure Freeze = bottom on a pop-up Screen's Section (first Line, like Freeze yes) keeps that Section at the
+  box's bottom while the box scrolls (e.g. a Close line). Done Container-side (row.proofPin + CSS); the engine is not changed. Freeze bottom
+  on a main-screen Section = the row is refused with a footer note (today's rule: yes / no).
+- Save tweaks keeps the small label's nudge (Task M29 fix 2): new Tweaks props subNudgeX / subNudgeY (and optional Items columns 'Sub label
+  nudge X' / 'Sub label nudge Y'). Old Tweaks rows are unchanged. Moving a cell left / right is still a sheet edit (not a Tweak).
+- Adjust bar: new group Nudge (plan rev. 4 point 5): Text left / right and up / down 1 px at a time, the small label too when the cell has
+  one, 0 = back to none. Nothing else added to the bar (the cell-type groups come with no. 27).
+- Adjust inside grid pop-ups: the grid gear menu's 'One item...' opens the Adjust bar and the menu STAYS open; with the bar open the field's
+  ... opens the grid field menu. A tap on a pop-up cell selects it (its button does not act), the bar changes it like any cell, and every
+  redraw of the page redraws the open grid pop-ups (the Panels bar / resize handle stay). Taps on the bar never close the pop-up; the bar
+  sits above pop-ups while adjusting. The yes / no question can't be opened while adjusting yet (its actions don't run in Adjust).
+- Tests: test-proof-gridpop2.js Q1-Q5 (fail on 1.27.0). Lanes (5 closest files, 3 min): 40 pass; r67 UPG needs old builds (known).
+
 ## 1.27.0 POP-UPS DRAWN BY THE GRID, STAGE A (Container Engine Brain, Prompts no. 26 row 27, stage A; Task row 29 M fixes 3 + 4), released 2026-12-12; no door change (door 43)
 - A pop-up's insides can now be drawn by the SAME grid as the main screen: Structure rows with Screen 'pop <panel>' (Sections = rows,
   Columns = columns, Lines = stacks, Cells / Cell widths / Line height as on the main screen) and Items with Slot 'pop-part' (Content =

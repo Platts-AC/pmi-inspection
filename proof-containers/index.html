@@ -1014,7 +1014,11 @@ body.light-theme #proof-gmenu{background:#f8fafc;color:#0f172a}body.light-theme 
 .proof-gpop .proof-pgrid .row-name-tag,.proof-gpop .proof-pgrid .stack-height-tag,.proof-gpop .proof-pgrid .split-width-tag,.proof-gpop .proof-pgrid .cell-corner-tag,.proof-gpop .proof-pgrid .batch-selection-check-badge{display:none!important}
 .proof-gpop .proof-pgrid .grid-container-cell,.proof-gpop .proof-pgrid .grid-stack-row,.proof-gpop .proof-pgrid .grid-split-partition{background:none!important;border:0!important;box-shadow:none!important;outline:0!important;margin:0!important;padding:0!important;min-width:0;min-height:0;overflow:visible}
 .proof-gpop .proof-pgrid .grid-container-cell{display:flex;flex-direction:column;gap:8px}.proof-gpop .proof-pgrid .grid-stack-row{display:flex;flex-direction:row;gap:8px}
-.proof-gpop .proof-pgrid .grid-split-partition{display:flex;align-items:stretch}.proof-gpop .proof-pgrid .grid-split-partition > div{display:flex;width:100%;transform:none!important}
+.proof-gpop .proof-pgrid .grid-split-partition{display:flex;align-items:stretch}.proof-gpop .proof-pgrid .grid-split-partition > div{display:flex;width:100%}
+.proof-gpop .proof-pgrid .grid-row-band.proof-pin-bottom{position:sticky!important;bottom:0;z-index:3;background:inherit!important;padding-top:6px!important}.proof-gpop .proof-pgrid{background:inherit}   /* 1.27.1 (Task M29 fix 1): Freeze bottom = this Section stays at the box's bottom while the box scrolls */
+body.proof-adjusting .proof-gpop .proof-pgrid .grid-split-partition{cursor:pointer;outline:1px dashed rgba(148,163,184,.45)!important;outline-offset:1px}body.proof-adjusting .proof-gpop .proof-pgrid .grid-split-partition.selected-target{outline:2px solid #f59e0b!important}   /* 1.27.1: adjusting inside a grid pop-up */
+body.proof-adjusting #proof-bar{z-index:2147483003}   /* 1.27.1: while adjusting, the bar stays above an open pop-up (it may cover it) */
+#proof-bar .pb-nrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:2px 0}#proof-bar .pb-nrow span{flex:1;font-size:13px;min-width:0}#proof-bar .pb-nrow i{font-style:normal;color:#94a3b8}#proof-bar .pb-nrow b{min-width:22px;text-align:center;font-size:13px}#proof-bar .pb-nrow button{min-width:34px;padding-left:4px;padding-right:4px}#proof-bar .pb-groups{flex-wrap:wrap}   /* 1.27.1: the Nudge group */
 .proof-gpop .proof-ppart{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0;text-align:left}.proof-gpop .proof-ppart > button{width:100%}
 #proof-ask.proof-gpop .proof-ppart > button{min-height:44px;border-radius:8px;border:1px solid #2b4f7e;background:#0f213a;color:#e2e8f0;font:600 15px system-ui,sans-serif}
 body.light-theme #proof-ask.proof-gpop .proof-ppart > button{background:#fff;color:#0f172a;border-color:#cbd5e1}
@@ -1403,6 +1407,7 @@ body.light-theme #proof-gmenu{background-color:#eff4fa!important;box-shadow:0 8p
 body.light-theme #proof-gmenu button{border:1px solid #bacade!important;background-color:#ecf2fa!important;color:#3d5677!important}
 body.light-theme #proof-gmenu button small{color:#47556a!important}
 body.light-theme #proof-gmenu .pg-now{color:#47556a!important}
+body.light-theme #proof-bar .pb-nrow i{color:#47556a!important}
 body.light-theme #proof-ask.proof-gpop .proof-ppart > button{border:1px solid #bacade!important;background-color:#ecf2fa!important;color:#3d5677!important}
 body.light-theme .proof-fh-bar{background-color:#edfcfa!important;color:#08604e!important}
 body.light-theme .proof-fh-bar button{color:#0c5f52!important}
@@ -4299,7 +4304,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.27.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.27.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4309,7 +4314,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.27.0', stamp: '2026-12-12 19:37:01', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.27.1', stamp: '2026-12-12 20:10:26', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10789,7 +10794,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.27.0';
+  const PROOF_VERSION = '1.27.1';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -11437,11 +11442,12 @@ PROOF_MODULES.define('autofill-test', core => {
     accent: v => { const x = String(v).trim().toLowerCase(); return ACCENTS[x] ? { v: x } : { err: 'Accent must be one of: cyan, emerald, amber, purple, rose (or empty)' }; },
     subLabel: v => String(v).length <= 40 ? { v: String(v).trim() } : { err: 'Sub label is longer than 40 letters' },
     subLabelSize: num(6, 24, 'Sub label size'),
-    subLabelPlace: oneOf(PLACES, 'Sub label place')
+    subLabelPlace: oneOf(PLACES, 'Sub label place'),
+    subNudgeX: num(-60, 60, 'Sub label nudge X'), subNudgeY: num(-60, 60, 'Sub label nudge Y')   // 1.27.1 (Container Engine Prompts no. 26, Task M29 fix 2): the small label's nudge is kept by Save tweaks
   };
   const PROPS = Object.keys(RULES);
   const COLPROP = { 'Sub label': 'subLabel', 'Sub label size': 'subLabelSize', 'Sub label place': 'subLabelPlace', 'Wrap': 'wrap', 'Pad X': 'padX', 'Pad Y': 'padY',
-    'V align': 'vAlign', 'Nudge X': 'nudgeX', 'Nudge Y': 'nudgeY', 'Accent': 'accent' };   // round 3 tab columns (all optional)
+    'V align': 'vAlign', 'Nudge X': 'nudgeX', 'Nudge Y': 'nudgeY', 'Accent': 'accent', 'Sub label nudge X': 'subNudgeX', 'Sub label nudge Y': 'subNudgeY' };   // 1.27.1: the last 2 (optional Items columns)   // round 3 tab columns (all optional)
   const placeOf = (a, v) => Object.keys(PLACES).find(k => PLACES[k][0] === a && PLACES[k][1] === (v === 'center' ? 'middle' : v)) || 'top-left';
   function sub(p) { if (!p.subLabel || typeof p.subLabel !== 'object') p.subLabel = { enabled: false, text: '', fontSize: 9, align: 'left', vAlign: 'top', nudgeX: 0, nudgeY: 0 }; return p.subLabel; }
   function setProp(p, k, v) {   // v is already checked by RULES
@@ -11454,6 +11460,7 @@ PROOF_MODULES.define('autofill-test', core => {
     else if (k === 'subLabel') { const s = sub(p); s.text = v; s.enabled = !!v; }
     else if (k === 'subLabelSize') sub(p).fontSize = Number(v);
     else if (k === 'subLabelPlace') { const s = sub(p); s.align = PLACES[v][0]; s.vAlign = PLACES[v][1]; }
+    else if (k === 'subNudgeX') sub(p).nudgeX = Number(v); else if (k === 'subNudgeY') sub(p).nudgeY = Number(v);   // 1.27.1
   }
   const isBadge = p => !!p && p.clickAction === 'proof-badge';
   const BOTH_SWITCH_W = 36;   // 0.12.2 (F1): room for the type / wheel switch in a 'both' value box (switch 30 px + 6 px gap)
@@ -12481,13 +12488,13 @@ PROOF_MODULES.define('autofill-test', core => {
       else if (/^pc:/.test(b.dataset.m)) { const m = /^pc:(.+):([A-Za-z]+)$/.exec(b.dataset.m); if (m) setPre(m[1], m[2]); } closeFMenu(); });
     document.body.appendChild(el);
   }
-  document.addEventListener('click', e => { if (!isLiveInteraction) return; const b = e.target && e.target.closest && e.target.closest('.proof-fbtn'); if (!b) return;
+  document.addEventListener('click', e => { if (!isLiveInteraction && !(popAdj() && e.target && e.target.closest && e.target.closest('.proof-fbtn[data-fact="menu"]') && popInside('field menu'))) return; const b = e.target && e.target.closest && e.target.closest('.proof-fbtn');   /* 1.27.1: with the Adjust bar open, the ⋯ opens a GRID field menu (to adjust it) */ if (!b) return;
     e.preventDefault(); e.stopPropagation(); const F = fieldById(b.dataset.fid); if (!F) return;
     if (b.dataset.fact === 'plus') openPick(F);
     else if (b.dataset.fact === 'menu') openFMenu(F);
     else if (b.dataset.fact === 'ct') { let st = 'list'; eachCell(engineState, q => { if (q.slot === 'box' && q.proofField && q.proofField.id === F.id && q.proofCt) st = q.proofCt; }); openCallType(st); }
     else if (b.dataset.fact === 'equip') { const sl = F.equip, l = EQUIP_TYPES[sl], i = l.indexOf(equipNow(sl)); call.__equip = call.__equip || {}; call.__equip[sl] = l[(i + 1) % l.length]; lsSet(K.call, call); renderCanvas(); } }, true);
-  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-fmenu'); if (o && !o.contains(e.target) && pOut('field menu')) { e.preventDefault(); e.stopPropagation(); closeFMenu(); } }, true);
+  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-fmenu'); if (o && !o.contains(e.target) && pOut('field menu') && !popHold(e.target)) { e.preventDefault(); e.stopPropagation(); closeFMenu(); } }, true);
   // 0.22.1 (no. 149, fix 7 + Danny b): every editable box is 16 px while it is being typed in (iPhone zooms in on a box under 16 px),
   // set the moment it is touched (before the keyboard) and back to the sheet's size when it is left
   function bigFont(b) { if (!b || b.readOnly || !b.classList || !b.classList.contains('proof-box')) return; if (b.dataset.fs == null) b.dataset.fs = b.style.fontSize || ''; b.style.fontSize = '16px'; }
@@ -14647,13 +14654,13 @@ PROOF_MODULES.define('autofill-test', core => {
     if (!popGrid(el, 'gear', parts)) el.innerHTML = POP_PARTS['pop gear'].map(n => parts[n]).join('');
     el.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; e.stopPropagation(); const g = b.dataset.g;
       if (g === 'close') { closeGMenu(); return; }
-      if (g === 'one') { closeGMenu(); try { window.EngineActions['proof-adjust'](); } catch (x) {} say('Tap the cell to adjust.', 'info', 4000); return; }
+      if (g === 'one') { if (!el.classList.contains('proof-gpop')) closeGMenu(); /* 1.27.1: a grid gear menu stays open, so its own cells can be adjusted too */ try { window.EngineActions['proof-adjust'](); } catch (x) {} say('Tap the cell to adjust.', 'info', 4000); return; }
       if (g === 'reset') { const n = secReset(ri); const pn = el.querySelector('.pg-now'); if (pn) pn.textContent = n ? 'Back to the sheet (' + n + ' change' + (n === 1 ? '' : 's') + ').' : 'Already as the sheet says.'; return; }
       const m = /^(fs|lw|vw):(-?1)$/.exec(g); if (!m) return; const r = secStep(ri, m[1], Number(m[2]));
       const pn = el.querySelector('.pg-now'); if (pn) pn.textContent = r.n ? (row.name || 'Section') + ': ' + r.now + ' (this phone; Save tweaks keeps it).' : 'At its limit.'; });
     document.body.appendChild(el); }
   document.addEventListener('click', e => { const g = e.target && e.target.closest && e.target.closest('#viewport-canvas-frame .proof-gear'); if (!g) return; e.preventDefault(); e.stopPropagation(); if (Date.now() < tapGuardUntil) return; blurNow(); openGMenu(Number(g.dataset.row)); }, true);
-  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-gmenu'); if (o && !o.contains(e.target) && pOut('gear') && !(e.target.closest && e.target.closest('.proof-gear'))) { e.preventDefault(); e.stopPropagation(); closeGMenu(); } }, true);
+  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-gmenu'); if (o && !o.contains(e.target) && pOut('gear') && !popHold(e.target) && !(e.target.closest && e.target.closest('.proof-gear'))) { e.preventDefault(); e.stopPropagation(); closeGMenu(); } }, true);
   // 0.51.0 (PART I): how light the grey placeholder text is: Settings 'Placeholder lightness' (0 = dark, 100 = very light; blank = 50), changed on
   // this phone in steps of 10 with the tray's - / + (kept on the phone; blank on the phone = the sheet's value). No slider.
   // 0.53.0 (no. 198 stage 2, PART L): it is 'Placeholder boldness' now (0 = faint ... 100 = bold; + = bolder; blank = 50). An old 'Placeholder
@@ -15061,7 +15068,7 @@ PROOF_MODULES.define('autofill-test', core => {
   let trayPinned = false;
   try { const tt = toggleTray; toggleTray = function () { const sc = document.getElementById('viewport-outer-scroller'); const wasPinned = trayPinned; trayPinned = !document.body.classList.contains('proof-tray-open') && !!(sc && sc.scrollTop > 4);
     if (trayPinned || wasPinned) keepPlace(() => tt.apply(this, arguments)); else tt.apply(this, arguments); }; } catch (e) {}
-  { const rc = renderCanvas; renderCanvas = function () { window.__proofRepaints++; try { closeWheel(); closeAsk(); closePick(); } catch (e) {}   /* 0.12.2 (R6) */ try { applyEquip(); } catch (e) {} /* C4b */ const r = rc.apply(this, arguments); try { decorate(); } catch (e) {} try { paintFolds(); } catch (e) {} try { paintInc(); calcCells().forEach(paintCalcBox); paintCm(); } catch (e) {} try { paintClamp(); fitBoxLines(); syncMirrors(); pinTray(); } catch (e) {} /* 0.22.2 */ try { fitContacts(); } catch (e) {} /* 0.34.0 (B6) */ try { paintDebug(); } catch (e) {} /* 0.22.4 */ try { paintEmptyTa(); } catch (e) {} /* 0.23.0 */ try { paintSpec(); } catch (e) {} /* C7a */ try { paintNoCust(); } catch (e) {} /* 0.22.3 */ try { paintMissing(); } catch (e) {} /* 0.26.1 */ try { fitCondo(); } catch (e) {} /* 0.39.0 */ try { paintSiteTitle(); } catch (e) {} /* 0.41.0 */ return r; }; }
+  { const rc = renderCanvas; renderCanvas = function () { window.__proofRepaints++; try { closeWheel(); if (!(popAdj() && document.querySelector('#proof-ask.proof-gpop'))) closeAsk(); closePick(); } catch (e) {}   /* 0.12.2 (R6); 1.27.1: a grid question being adjusted stays */ try { applyEquip(); } catch (e) {} /* C4b */ const r = rc.apply(this, arguments); try { decorate(); } catch (e) {} try { paintFolds(); } catch (e) {} try { paintInc(); calcCells().forEach(paintCalcBox); paintCm(); } catch (e) {} try { paintClamp(); fitBoxLines(); syncMirrors(); pinTray(); } catch (e) {} /* 0.22.2 */ try { fitContacts(); } catch (e) {} /* 0.34.0 (B6) */ try { paintDebug(); } catch (e) {} /* 0.22.4 */ try { paintEmptyTa(); } catch (e) {} /* 0.23.0 */ try { paintSpec(); } catch (e) {} /* C7a */ try { paintNoCust(); } catch (e) {} /* 0.22.3 */ try { paintMissing(); } catch (e) {} /* 0.26.1 */ try { fitCondo(); } catch (e) {} /* 0.39.0 */ try { paintSiteTitle(); } catch (e) {} /* 0.41.0 */ try { popRepaint(); } catch (e) {} /* 1.27.1: open grid pop-ups follow the change */ return r; }; }
 
   document.addEventListener('input', e => {
     const b = e.target && e.target.closest && e.target.closest('.proof-box'); if (!b) return;
@@ -15186,7 +15193,7 @@ PROOF_MODULES.define('autofill-test', core => {
   function closeAsk() { const o = document.getElementById('proof-ask'); if (o) o.remove(); }
   // 0.14.1 (C1B-52): Escape or a tap outside the question = Cancel (nothing happens, the screen stays)
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('proof-ask')) { e.preventDefault(); closeAsk(); } }, true);
-  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-ask'); if (o && !o.contains(e.target) && pOut('question')) { e.preventDefault(); e.stopPropagation(); closeAsk(); } }, true);
+  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-ask'); if (o && !o.contains(e.target) && pOut('question') && !popHold(e.target)) { e.preventDefault(); e.stopPropagation(); closeAsk(); } }, true);
   // 0.14.1 (C1B-43): after EVERY screen change, taps on buttons and list items are ignored for a moment, so the second tap of a
   // double tap cannot land on whatever the new screen shows at that place. Typing boxes are never blocked.
   const TAP_GUARD_MS = 300; let tapGuardUntil = 0;
@@ -15284,7 +15291,7 @@ PROOF_MODULES.define('autofill-test', core => {
       if (!sizeOk(maxS)) why.push('Max size "' + maxS + '" must be a number from ' + SIZE_LO + ' to ' + SIZE_HI);
       if (minS !== '' && maxS !== '' && sizeOk(minS) && sizeOk(maxS) && Number(minS) > Number(maxS)) why.push('Min size ' + minS + ' is above Max size ' + maxS);
       if (cw !== '' && !(isFinite(Number(cw)) && Number(cw) >= 0.2 && Number(cw) <= 10)) why.push('Column width "' + cw + '" must be a number from 0.2 to 10');
-      if (frz && frz !== 'yes' && frz !== 'no') why.push('Freeze "' + frz + '" must be yes or no');
+      if (frz && frz !== 'yes' && frz !== 'no' && !(frz === 'bottom' && /^pop /.test(screen))) why.push('Freeze "' + frz + '" must be yes or no' + (frz === 'bottom' ? ' (bottom: only on a pop-up Screen)' : ''));   // 1.27.1 (no. 26, Task M29 fix 1): bottom = a pop-up's Section pinned at its bottom
       const lh = g('Line height');   // round 7: the height share of the cell's LINE (stack); first row of the line that has it wins
       if (lh !== '' && !(isFinite(Number(lh)) && Number(lh) >= 0.2 && Number(lh) <= 20)) why.push('Line height "' + lh + '" must be a number from 0.2 to 20');
       const press = g('Press style').toLowerCase();
@@ -15388,6 +15395,7 @@ PROOF_MODULES.define('autofill-test', core => {
       const row = { id: 'PR' + (ri + 1), name: R.name, heightPx: Math.max(56, tall), isAutoHeight: histLine, containers };
       const frozen = freezeOf[R.key] ? freezeOf[R.key] === 'yes' : R.screen === 'all';   // round 6: 'Freeze' (empty = Screen all is frozen)
       if (frozen) row.sticky = true;
+      if (freezeOf[R.key] === 'bottom') row.proofPin = 'bottom';   // 1.27.1: the pop-up draw pins this Section at the box's bottom (Container-side; the engine is not changed)
       if (foldOf[R.key]) row.proofFold = foldOf[R.key];   // C2a: applied per call by applyFolds()
       if (R.screen === 'tray') row.isTray = true; else if (R.screen !== 'all') row.view = R.screen;
       return row;
@@ -15581,7 +15589,7 @@ PROOF_MODULES.define('autofill-test', core => {
         if (!(/^\d+$/.test(cells) && Number(cells) >= 1 && Number(cells) <= MAX_CELLS)) why.push('Cells "' + cells + '" must be a whole number from 1 to ' + MAX_CELLS);
         if (!okNum(lh, 0.2, 20)) why.push('Line height "' + lh + '" must be a number from 0.2 to 20');
         if (!okNum(cw, 0.2, 10)) why.push('Column width "' + cw + '" must be a number from 0.2 to 10');
-        if (frz && frz !== 'yes' && frz !== 'no') why.push('Freeze "' + frz + '" must be yes or no');
+        if (frz && frz !== 'yes' && frz !== 'no' && !(frz === 'bottom' && /^pop /.test(screen))) why.push('Freeze "' + frz + '" must be yes or no' + (frz === 'bottom' ? ' (bottom: only on a pop-up Screen)' : ''));   // 1.27.1 (no. 26, Task M29 fix 1): bottom = a pop-up's Section pinned at its bottom
         if (fold && fold !== 'open' && fold !== 'closed') why.push('Fold "' + g(r, 'Fold') + '" must be open or closed (or blank: cannot fold)');   // C2a
         if (wsRaw !== '' && !(wsWhole || wsOne)) why.push('Cell widths "' + wsRaw + '" must be whole numbers from 1 to 20 with one space between them, one per cell (for example 1 2). ' + CW_HINT);
       }
@@ -16146,14 +16154,15 @@ PROOF_MODULES.define('autofill-test', core => {
     return { weight: String(Number(p.weight) || 1), fontSize: String(Number(p.fontSize) || 12), label: noLabel(p) ? null : String(p.label == null ? '' : p.label), align: p.align || 'center',
       wrap: p.slot ? null : (p.wrap ? 'yes' : 'no'), padX: String(p.padX !== undefined ? Number(p.padX) : 10), padY: String(p.padY !== undefined ? Number(p.padY) : 4),
       vAlign: p.vAlign === 'top' ? 'top' : p.vAlign === 'bottom' ? 'bottom' : 'middle', nudgeX: String(Number(p.nudgeX) || 0), nudgeY: String(Number(p.nudgeY) || 0), accent: p.accent || '',
-      subLabel: s && s.enabled && s.text ? String(s.text) : '', subLabelSize: String((s && Number(s.fontSize)) || 9), subLabelPlace: placeOf((s && s.align) || 'left', (s && s.vAlign) || 'top') };
+      subLabel: s && s.enabled && s.text ? String(s.text) : '', subLabelSize: String((s && Number(s.fontSize)) || 9), subLabelPlace: placeOf((s && s.align) || 'left', (s && s.vAlign) || 'top'),
+      subNudgeX: String((s && Number(s.nudgeX)) || 0), subNudgeY: String((s && Number(s.nudgeY)) || 0) };   // 1.27.1 (Task M29 fix 2): kept by Save tweaks
   }
   // Everything else the inspector can change (row heights, stack and container weights, moving / adding cells, row colors,
-  // cell type or action, sub label nudge): Save tweaks does NOT keep it, so the page warns when it changes (round 3, D).
+  // cell type or action; 1.27.1: the sub label nudge IS kept now): Save tweaks does NOT keep it, so the page warns when it changes (round 3, D).
   function structSig(state) {
     return JSON.stringify((state.rows || []).map(r => [r.name, r.heightPx, !!r.isAutoHeight, r.accent || '', !!r.sticky, !!r.isTray, r.view || '', !!r.isCollapsible, r.hideHeaderCount || 0,
       (r.containers || []).map(c => [Number(c.weight) || 1, (c.stacks || []).map(s => [Number(s.weight) || 1, !!s.isHeader, (s.splits || []).map(p => [p.proofId || '?', p.type || '', p.clickAction || '', p.slot || '',
-        p.proofKey || '', p.icon || '', !!p.isDisabled, p.badgeCount || 0, (p.subLabel && (p.subLabel.nudgeX || 0)) || 0, (p.subLabel && (p.subLabel.nudgeY || 0)) || 0])])])]));
+        p.proofKey || '', p.icon || '', !!p.isDisabled, p.badgeCount || 0])])])]));
   }
   let baseSig = '';
   const NOT_KEPT = 'This change will not be kept after Reload (not saved by Save tweaks).';
@@ -16631,7 +16640,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // Same properties and the same Save tweaks path as the tab columns. While the Label box has focus only the selected cell's
   // text is changed in place (no renderCanvas), so the phone keyboard stays up. The bar sits on the visible screen above the keyboard.
   let barOpen = false, barGroup = 'width', bar = null;
-  const GROUPS = [['width', 'Width'], ['size', 'Size'], ['align', 'Align'], ['wrap', 'Wrap'], ['label', 'Label']];
+  const GROUPS = [['width', 'Width'], ['size', 'Size'], ['align', 'Align'], ['wrap', 'Wrap'], ['label', 'Label'], ['nudge', 'Nudge']];   // 1.27.1 (no. 26 rev. 4 point 5): Nudge = move the text / the small label a few px
   function selCell() {
     const sel = engineState.activeSelection; if (!sel || sel.tier !== 'split') return null;
     const p = engineState.rows[sel.rowIndex]?.containers[sel.containerIndex]?.stacks[sel.stackIndex]?.splits[sel.splitIndex];
@@ -16679,6 +16688,8 @@ PROOF_MODULES.define('autofill-test', core => {
     if (a === 's+') edit(q => { q.fontSize = Math.min(hi, (box ? boxSize(q) : (Number(q.fontSize) || 12)) + 1); });
     if (a === 'al') edit(q => { q.align = b.dataset.v; });
     if (a === 'wr') edit(q => { q.wrap = b.dataset.v === 'yes'; });
+    if (a === 'ng0') { const kx = b.dataset.kx, ky = b.dataset.ky; edit(q => { setProp(q, kx, '0'); setProp(q, ky, '0'); }); }
+    if (a === 'ng') { const k = b.dataset.k, d = Number(b.dataset.d) || 0; edit(q => { const cur = Number(propsOf(q)[k]) || 0; setProp(q, k, String(d ? Math.max(-60, Math.min(60, cur + d)) : 0)); }); }   // 1.27.1: nudge 1 px (0 = back to none)
   }
   let barHold = false, holdTimer = null, doneArmed = false;
   function holdBar() { barHold = true; clearTimeout(holdTimer); holdTimer = setTimeout(releaseBar, 1500); }
@@ -16754,11 +16765,15 @@ PROOF_MODULES.define('autofill-test', core => {
     const { lo, hi } = p ? limits(p) : { lo: SIZE_LO, hi: SIZE_HI };
     const body = document.getElementById('pb-body');
     if (!p) body.innerHTML = '<div class="pb-hint">Tap any box, label or button on the page.</div>';
-    else if (!barGroup) body.innerHTML = '<div class="pb-hint">Pick Width, Size, Align, Wrap or Label.</div>';
+    else if (!barGroup) body.innerHTML = '<div class="pb-hint">Pick Width, Size, Align, Wrap, Label or Nudge.</div>';
     else if (barGroup === 'width') body.innerHTML = midHtml('w-', 'w+', pr.weight, df.weight, Number(pr.weight) <= 0.25, Number(pr.weight) >= 100);
     else if (barGroup === 'size') body.innerHTML = midHtml('s-', 's+', size, df.fontSize, size <= lo, size >= hi);
     else if (barGroup === 'align') body.innerHTML = ['left', 'center', 'right'].map(v => '<button type="button" data-pb="al" data-v="' + v + '" class="' + (pr.align === v ? 'on' : '') + '">' + v[0].toUpperCase() + '</button>').join('') + (pr.align !== df.align ? dotHtml('align') : '');
     else if (barGroup === 'wrap') body.innerHTML = pr.wrap === null ? '<div class="pb-hint">A value box has no wrap.</div>' : ['yes', 'no'].map(v => '<button type="button" data-pb="wr" data-v="' + v + '" class="' + (pr.wrap === v ? 'on' : '') + '">' + (v === 'yes' ? 'Wrap on' : 'Wrap off') + '</button>').join('') + (pr.wrap !== df.wrap ? dotHtml('wrap') : '');
+    else if (barGroup === 'nudge') { const sl = !!(p.subLabel && p.subLabel.enabled && p.subLabel.text);   // 1.27.1: text left / right, up / down; the small label too when the cell has one
+      const one = (k, a) => '<button type="button" data-pb="ng" data-k="' + k + '" data-d="-1" aria-label="' + a + ' less">\u2212</button><b title="' + a + '">' + pr[k] + '</b><button type="button" data-pb="ng" data-k="' + k + '" data-d="1" aria-label="' + a + ' more">+</button>';
+      const row = (kx, ky, t) => '<div class="pb-nrow"><span>' + t + '</span><i>\u2194</i>' + one(kx, t + ' right') + '<i>\u2195</i>' + one(ky, t + ' down') + ((Number(pr[kx]) || Number(pr[ky])) ? '<button type="button" data-pb="ng0" data-kx="' + kx + '" data-ky="' + ky + '">0</button>' : '') + '</div>';
+      body.innerHTML = row('nudgeX', 'nudgeY', 'Text') + (sl ? row('subNudgeX', 'subNudgeY', 'Small label') : ''); }
     else if (barGroup === 'label') {
       const cur = document.getElementById('pb-label');
       if (cur && document.activeElement === cur) { barStatus(); return; }   // never rebuild the box being typed in
@@ -18311,19 +18326,31 @@ PROOF_MODULES.define('autofill-test', core => {
   function popGrid(el, k, parts) { if (!popInside(k)) return false;
     if (!el.isConnected) document.body.appendChild(el);
     const main = document.getElementById('viewport-canvas-frame'), g = document.createElement('div'), H = window.EngineHooks = window.EngineHooks || {}, hk = H.stackHidden, view = popView(k);
-    g.className = 'proof-pgrid'; el.innerHTML = ''; el.appendChild(g);
+    g.className = 'proof-pgrid'; { const old = el.querySelector(':scope > .proof-pgrid'); if (old) old.replaceWith(g); else { el.innerHTML = ''; el.appendChild(g); } }   // 1.27.1: a redraw keeps the Panels bar / resize handle
     POP_DRAW = view; POP_NOW = { parts, used: {} };
     H.stackHidden = (st, row) => { if (row.view !== view) return typeof hk === 'function' ? hk(st, row) : false; const ps = (st.splits || []).filter(q => q.slot === 'pop-part'); return ps.length > 0 && ps.every(q => !parts[q.proofKey]); };
     let ok = true; const used = POP_NOW.used;
     try { if (main) main.id = 'proof-main-frame-hold'; g.id = 'viewport-canvas-frame'; ENG_RENDER(); } catch (e) { ok = false; }
     finally { g.removeAttribute('id'); if (main) main.id = 'viewport-canvas-frame'; POP_DRAW = ''; POP_NOW = null; H.stackHidden = hk; try { renderMinimap(); renderSectionButtons(); } catch (e) {} }
     const lost = Object.keys(parts).filter(n => parts[n] && /<(button|a)[\s>]/.test(parts[n]) && !used[n]);
-    if (!ok || lost.length) { el.innerHTML = ''; el.classList.remove('proof-gpop'); if (lost.length) say('Pop-up "' + view + '": ' + lost.join(', ') + ' not in its rows (Structure / Items); today\'s box used.', 'warn', 6000); return false; }
+    if (!ok || lost.length) { g.remove(); el.classList.remove('proof-gpop'); if (lost.length) say('Pop-up "' + view + '": ' + lost.join(', ') + ' not in its rows (Structure / Items); today\'s box used.', 'warn', 6000); return false; }
+    const RS = engineState.rows || [];   // 1.27.1: one band per row, in row order (before the hidden ones go)
+    Array.from(g.children).filter(b => b.classList.contains('grid-row-band')).forEach((b, i) => { if (RS[i] && RS[i].proofPin === 'bottom') b.classList.add('proof-pin-bottom'); });
+    g.querySelectorAll('.grid-split-partition[onclick]').forEach(c => { const m = /handleSplitClick\((\d+),\s*(\d+),\s*(\d+),\s*(\d+)/.exec(c.getAttribute('onclick') || ''); if (m) c.dataset.addr = m.slice(1).join(','); });   // 1.27.1: the cell's address, for Adjust
     g.querySelectorAll('.grid-row-band').forEach(b => { if (b.style.display === 'none') { b.remove(); return; } const h = b.style.height; if (h && h !== 'auto') { b.style.minHeight = h; b.style.height = 'auto'; } });
     g.querySelectorAll('.proof-ppart[data-empty]').forEach(q => { const c = q.closest('.grid-split-partition'); if (c) c.remove(); });
     g.querySelectorAll('[onclick]').forEach(x => x.removeAttribute('onclick'));   // stage A: taps go to the parts' own buttons (tap-to-adjust in pop-ups = 1.27.1)
-    el.classList.add('proof-gpop'); el.dataset.inside = 'grid'; return true; }
-  window.__proofPanels = { close: k => { const d = pDef(k); if (d) d[4](); }, inside: k => popInside(k),   /* 1.26.9: the tests run a row's close action */ set: k => pSet(k), today: k => pToday(k), parsed: () => PANELS, open: () => Object.keys(pOpen).filter(k => pVisible(pOpen[k].el)), mem: () => pMem };   // the tests
+    el.classList.add('proof-gpop'); el.dataset.inside = 'grid'; el.__pop = { k, parts }; return true; }
+  // 1.27.1 (no. 26 stage A part 2): adjust INSIDE a grid pop-up. With the Adjust bar open (Tools > Adjust, or the gear's 'One item...'), a tap
+  // on a cell of an open grid pop-up selects that cell (its buttons do not act) and the bar changes it like a main-screen cell (Width, Size,
+  // Align, Label, Nudge; Save tweaks keeps it). Every redraw of the main screen redraws the open grid pop-ups, so the change shows at once.
+  const popAdj = () => document.body.classList.contains('proof-adjusting');
+  const popHold = t => popAdj() && !!(t && t.closest && t.closest('#proof-bar, .proof-gpop'));   // a tap on the bar never closes the pop-up being adjusted
+  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop) { const st = el.scrollTop; if (!popGrid(el, k, el.__pop.parts)) { el.remove(); return; } el.scrollTop = st; } }); }
+  document.addEventListener('click', e => { if (!popAdj()) return; const c = e.target && e.target.closest && e.target.closest('.proof-gpop .grid-split-partition[data-addr]'); if (!c) return;
+    e.preventDefault(); e.stopPropagation(); const [r, ci, si, pi] = c.dataset.addr.split(',').map(Number); engineState.activeSelection = { rowIndex: r, containerIndex: ci, stackIndex: si, splitIndex: pi, tier: 'split' };
+    try { renderCanvas(); } catch (x) {} try { barSync(); } catch (x) {} }, true);
+  window.__proofPanels = { close: k => { const d = pDef(k); if (d) d[4](); }, inside: k => popInside(k), repaint: () => popRepaint(),   /* 1.26.9: the tests run a row's close action */ set: k => pSet(k), today: k => pToday(k), parsed: () => PANELS, open: () => Object.keys(pOpen).filter(k => pVisible(pOpen[k].el)), mem: () => pMem };   // the tests
   window.__proofSave = { now: why => saveCall(why || 'test'), flush: () => flushOutbox(), outbox, state: () => saveSt, fctl: () => FCTL, rows: () => rowBodies() };   // for the tests only
 
   function reloadTo(v) { say('Reloading the newer version (' + v + ')...', 'warn'); location.replace(location.pathname + '?v=' + encodeURIComponent(v) + '&t=' + Date.now()); }
