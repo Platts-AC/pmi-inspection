@@ -1485,6 +1485,14 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.30.1 ONE X ON THE TITLE BAR, ALWAYS AT THE TOP (Danny 2026-12-12 23:34: 'the X scrolls away ... keep it uniform'), released 2026-12-12; no door change (door 43)
+- Every Panels box's title bar (the bar with the grip / X) now stays at the top of the box while its insides scroll, switch on or off
+  (before: only Scan history, and Follow-ups / Photos with the switch on).
+- With Panels 'Close X' = yes, a grid pop-up's own X part ('photos x', 'history x') drops out, so there is ONE X, on the title bar, in the
+  same place on every pop-up. Close X blank = today's X stays where it was.
+- Tests: test-proof-gridpop7.js V6 (Photos: one X on the bar, stays at the top scrolled, closes) + V7 (Paused calls, tall Lines, scrolled:
+  X stays at the top); both fail on 1.30.0. Short set 11 files 122/0. Engine unchanged.
+
 ## 1.30.0 LIVE BOXES DRAWN BY THE GRID: LONG TEXT, PMI NOTES, ADD SYSTEM, CALL-TYPE WHEEL, FILTER SIZE (Container Engine, Sheet controls Part D), released 2026-12-12; no door change (door 43)
 - New reusable block: a grid pop-up part may be one of the box's OWN elements (a wheel, a textarea, a note row, a button). It is MOVED into
   its cell, not copied, so its handlers, typed words and a wheel's place survive every redraw; an element that sat in a wrapper (two
