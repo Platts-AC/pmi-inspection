@@ -1485,6 +1485,17 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.36.1 FIX ROUND ON THE LAST GRID BOXES (Container Engine Prompts no. 85; Antigravity M83 + Task M84 + Danny's 'Label bar under the keyboard'), released 2026-12-13; no door change (door 45)
+
+- The gear box on the full-screen photo viewer and Compare visits opens IN FRONT of them (they step under it while it is open; before, it opened hidden behind and the X stopped working).
+- The grid-drawn Compare visits and Scan bench scroll up and down with a long list; their top Section stays pinned (Compare visits' title no longer sits 12 px off the top).
+- Tools > Adjust open: a tap on a button of the grid-drawn Sign in, Templates or file card picks its cell instead of running the button (the Adjust pick runs first, window capture).
+- The gear box's Label text box: when the phone keyboard comes up, the gear box moves up just enough to sit above it; after Done (keyboard down) it goes back where it was. The page never moves.
+- A typo in the Scan sheet's Panels Inside warns once (as the other boxes do); today's Scan sheet is used.
+- Starter rows (fixtures/pop-more-rows.json): Sign in, Templates and Day list get a pinned top Section of their own ('Sign in top', 'Templates top', 'Day list top'); the rest scrolls. Live rows change only on Danny's OK.
+- Values with no sheet key: layout CSS only (stacking order, the 44 px title-bar offset in Compare visits).
+- Tests: test-proof-gridpop16.js F1-F6 (all 6 fail on 1.36.0).
+
 ## 1.36.0 THE LAST BOXES DRAWN BY THE GRID, ROUND 2 OF 2 (Container Engine Prompts no. 82; Danny 2026-12-13 11:22 'Let's get the stuff going'), released 2026-12-13; no door change (door 45)
 - The Scan bench, Compare visits and the Scan sheet can be drawn by the grid (Panels 'Inside' = 'pop scan bench' / 'pop compare visits' /
   'pop scan'). Inside blank = today's boxes exactly. With this, every Panels pop-up can come from the grid.

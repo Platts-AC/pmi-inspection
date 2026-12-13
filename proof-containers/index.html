@@ -952,9 +952,11 @@ body.proof-wheel-open #viewport-outer-scroller{overscroll-behavior:none}   /* 0.
 #proof-scan.proof-gpop .proof-pwrap.ps-foot,#proof-scan.proof-gpop .proof-pwrap.ps-btns,#proof-scan.proof-gpop .proof-pwrap.ps-head,#proof-bench.proof-gpop .proof-pwrap.bn-btns,#proof-bench.proof-gpop .proof-pwrap.bn-top{position:static;display:block;margin:0;padding:0;border:0;background:transparent;width:100%}
 #proof-scan.proof-gpop .proof-pwrap.ps-foot button,#proof-scan.proof-gpop .proof-pwrap.ps-btns button,#proof-bench.proof-gpop .proof-pwrap.bn-btns button{width:100%;margin:0}
 #proof-scan.proof-gpop{padding-bottom:0}
-#proof-compare.proof-gpop > .proof-pgrid{flex:1 1 auto;min-height:0}
-#proof-compare.proof-gpop .cv-wrap{overflow-y:visible}
+#proof-compare.proof-gpop > .proof-pgrid{flex:0 0 auto;min-height:0}
+#proof-compare.proof-gpop .cv-wrap{overflow-y:visible!important}
+#proof-compare.proof-gpop .proof-pgrid .grid-row-band.proof-pin-top{top:0}#proof-compare.proof-gpop:has(> .proof-pbar) .proof-pgrid .grid-row-band.proof-pin-top{top:44px}   /* 1.36.1: Compare visits has no 12 px padding (the general rule pulled its title 12 px off the top) */
 #proof-bench.proof-gpop .bn-list{overflow:visible}
+#proof-compare.proof-gpop,#proof-bench.proof-gpop{overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}   /* 1.36.1 (Antigravity M83 #2, #3): the grid-drawn Compare visits / Scan bench scroll up and down (their top Section stays pinned) */
 #proof-diff.proof-gpop .proof-ppart button,#proof-signin.proof-gpop .proof-ppart > .proof-pwrap.ps-acts button,#proof-tpl.proof-gpop .proof-pwrap.pt-acts button{width:100%;margin:0}
 #proof-cap.proof-gpop .proof-pwrap.pc-top{position:static}#proof-cap.proof-gpop .proof-pwrap.pc-foot{position:static;margin:0!important;padding:0!important;background:transparent!important;border:0!important}#proof-cap.proof-gpop .proof-pwrap.pc-foot button{width:100%}#proof-cap.proof-gpop .grid-stack-row:has(.pc-repick[hidden]):not(:has(.grid-split-partition + .grid-split-partition)){display:none!important}   /* 1.31.0: the capacitor editor on the grid: the footer Line is the grid's (Freeze bottom); a hidden 'pick how' Line takes no room */
 #viewport-canvas-frame .proof-face:focus-within{outline:2px solid #22d3ee;border-color:#22d3ee}
@@ -1051,7 +1053,7 @@ body:not(.proof-adjusting) .proof-gpop .grid-split-partition,body:not(.proof-adj
 /* 1.34.0 (Container Engine no. 77): the gear on a pop-up's bar (left of the X), a corner gear on a band with no title Line, the pop-up being adjusted from its gear */
 .proof-pbar .pg-gear{margin-left:6px;min-width:36px;min-height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--th-frame,#2b4f7e);background:transparent;color:inherit;padding:0 6px;cursor:pointer}
 .proof-gear.proof-gear-corner{top:2px;bottom:auto;margin:0;width:32px;height:32px;z-index:8}
-#proof-gmenu.proof-gpopscope{z-index:2147483003!important}
+#proof-gmenu.proof-gpopscope{z-index:2147483005!important}#proof-photoview.proof-gunder,#proof-compare.proof-gunder{z-index:2147483004!important}   /* 1.36.1 (Antigravity M83 #1, Task M84): the full-screen photo viewer / Compare visits step under their own gear box */
 body.proof-adjusting #viewport-outer-scroller > #viewport-canvas-frame{margin-bottom:60vh!important}   /* 1.34.2: with the Tools tray kept open in Adjust, a short page still scrolls far enough to bring a box above the bar */
 .proof-gtarget .grid-split-partition[data-addr] *{pointer-events:none!important}.proof-gtarget .grid-split-partition[data-addr]{outline:1px dashed rgba(148,163,184,.55);outline-offset:-1px;cursor:pointer}.proof-gtarget .grid-split-partition.proof-gsel{outline:3px solid #f59e0b!important;outline-offset:1px}
 .proof-gpop .proof-ppart .pp-item,.proof-gpop .proof-ppart .pf-item,.proof-gpop .proof-ppart .pf-rm,.proof-gpop .proof-ppart .pf-close,.proof-gpop .proof-ppart .pp-add{margin:0!important;width:100%}.proof-gpop .proof-ppart .pp-add{display:flex}.proof-gpop .proof-ppart .pz-btn{width:100%;min-height:40px}.proof-gpop .proof-ppart .pp-more{display:flex;gap:8px;align-items:center;justify-content:space-between;color:#94a3b8}.proof-gpop .proof-ppart .pp-more button{min-height:36px;padding:0 12px;border-radius:8px}   /* 1.28.0 (no. 26 stage B): list parts fill their cell */
@@ -4452,7 +4454,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.36.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.36.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4462,7 +4464,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.36.0', stamp: '2026-12-13 12:19:58', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.36.1', stamp: '2026-12-13 13:33:07', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10994,7 +10996,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.36.0';
+  const PROOF_VERSION = '1.36.1';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -14307,6 +14309,7 @@ PROOF_MODULES.define('autofill-test', core => {
         '<div class="ps-foot">' + (undoOn ? '<button type="button" data-s="undo">' + esc(T('scan.undo')) + '</button>' : '') + '<button type="button" data-s="cancel">' + esc(R.length || busy ? T('scan.cancel') : T('scan.close')) + '</button>' +
         (R.length && !other ? '<button type="button" data-s="fill" class="ps-primary"' + (n ? '' : ' disabled') + '>' + esc(nRep ? T('scan.fillrep', { n, r: nRep }) : T('scan.fill', { n })) + '</button>' : '') + '</div>';
       // 1.36.0 (Prompts no. 82 round 2): Panels 'scan' Inside = the grid places the sheet's pieces; a piece with no part of its own goes into 'scan other'
+      if (popView('scan') && !popInside('scan')) popGrid(el, 'scan', {});   /* 1.36.1 (Antigravity M83 note): a typo in Inside warns once, as on the other boxes (nothing moves) */
       if (popView('scan') && popInside('scan') && !scanNoGrid) { const q = c => el.querySelector(c) || '', P = {}, used = new Set(), put = (n, x) => { if (x) { P[n] = x; used.add(x); } else P[n] = ''; };
         const hd = el.querySelector(':scope > .ps-head'), b1 = el.querySelector(':scope > .ps-btns'), ta = el.querySelector(':scope > .ps-text'), pb = ta && ta.nextElementSibling && ta.nextElementSibling.classList.contains('ps-btns') ? ta.nextElementSibling : null, rt = q('[data-s="retry"]'), ft = el.querySelector(':scope > .ps-foot');
         put('scan title', hd && hd.querySelector('b')); put('scan history', hd && hd.querySelector('[data-s="hist"]')); put('scan x', hd && hd.querySelector('[data-s="close"]'));
@@ -15014,7 +15017,8 @@ PROOF_MODULES.define('autofill-test', core => {
   // move into the box (one set of option code), the bottom bar stays hidden, and only that section's pieces can be picked. Close = all back.
   let gearScope = null;
   const popHasPart = (k, part) => { const v = popView(k); return !!v && (engineState.rows || []).some(r => r.view === v && (r.containers || []).some(c => (c.stacks || []).some(st => (st.splits || []).some(q => q.slot === 'pop-part' && q.proofKey === part)))); };
-  function gearUnscope(fromBar) { const g = gearScope; if (!g) return; gearScope = null; const b = makeBar(), top = b.querySelector('.pb-top');
+  const gUnder = () => document.querySelectorAll('.proof-gunder').forEach(x => x.classList.remove('proof-gunder'));   /* 1.36.1 (Antigravity M83 #1): the pop-up under a gear box steps below it */
+  function gearUnscope(fromBar) { const g = gearScope; if (!g) return; gearScope = null; gUnder(); const b = makeBar(), top = b.querySelector('.pb-top');
     if (g.el && g.el.__mo) g.el.__mo.disconnect(); if (g.pop) { g.pop.classList.remove('proof-gtarget'); g.pop.querySelectorAll('.proof-gsel').forEach(x => x.classList.remove('proof-gsel')); }   // 1.34.0: a pop-up scope lets go of its pop-up
     if (g.sel && top) top.insertBefore(g.sel, top.firstChild); [g.groups, g.body, g.foot].forEach(n => { if (n) b.appendChild(n); });
     if (g.el && g.el.isConnected) g.el.remove(); if (!fromBar && barOpen) closeBar(); try { gearMark(); } catch (e) {} }
@@ -15025,7 +15029,7 @@ PROOF_MODULES.define('autofill-test', core => {
       g.map.textContent = p ? 'Field: ' + (fd ? (fd.name || fd.id) : '-') + ' \u00b7 Label: ' + (lab || '-') + ' \u00b7 Action: ' + (act || '-') : ''; } try { gearMark(); } catch (e) {} }
   // 1.32.1 (Danny 05:37: no gap, nothing moves): Start at 'section' = the box FLOATS over the page, opened under its section's heading once;
   // the page is never pushed down and the box does not follow the page (it stays where it is or where it is dragged)
-  function closeGMenu() { if (gearScope) { gearUnscope(); return; } const o = document.getElementById('proof-gmenu'); if (o) { if (o.__mo) o.__mo.disconnect(); o.remove(); } }
+  function closeGMenu() { gUnder(); if (gearScope) { gearUnscope(); return; } const o = document.getElementById('proof-gmenu'); if (o) { if (o.__mo) o.__mo.disconnect(); o.remove(); } }
   // 1.34.0 (Container Engine no. 77): the SAME gear box for a grid pop-up (pk = its Panels key, pop = the open box; Panels 'Gear' = yes puts the
   // gear on its title bar): scoped to that pop-up's cells, floating over it; closing the pop-up closes the gear box (the Adjust parts go back)
   let gearOpening = false;
@@ -15035,7 +15039,7 @@ PROOF_MODULES.define('autofill-test', core => {
     const nm = pk ? popName(pk) : (row.name || 'Section'), whole = pk ? T('gear.whole.pop', { name: nm }) : nm + ': whole section';
     const scoped = !plain && popInside('gear') && popHasPart('gear', 'gear options');
     if (scoped) { if (barOpen) closeBar(); openBarKeep(); engineState.activeSelection = null; }   // 1.32.1: the page stays live (no Edit switch)
-    const el = document.createElement('div'); el.id = 'proof-gmenu'; el.setAttribute('role', 'dialog'); el.dataset.row = pk ? 'pop:' + pk : String(ri); if (pk) el.classList.add('proof-gpopscope');   // 1.34.0: above the pop-up
+    const el = document.createElement('div'); el.id = 'proof-gmenu'; el.setAttribute('role', 'dialog'); el.dataset.row = pk ? 'pop:' + pk : String(ri); if (pk) { el.classList.add('proof-gpopscope'); if (pop) pop.classList.add('proof-gunder'); }   // 1.34.0: above the pop-up (1.36.1: full-screen ones step under it)
     el.__anchor = pk ? () => pop : () => { const b = document.querySelectorAll('#viewport-canvas-frame .grid-row-band')[ri], h = b && b.querySelector('.grid-stack-row'); return h || b || null; };   // 1.32.0: Panels Start at 'section'
     const st = (w, t) => '<div class="pg-step"><span>' + t + '</span><button type="button" data-g="' + w + ':-1" aria-label="' + t + ' smaller">−</button><button type="button" data-g="' + w + ':1" aria-label="' + t + ' bigger">+</button></div>';
     const parts = { 'gear title': '<div class="pp-title">' + esc(pk ? whole : nm + ': the whole section') + '</div>', 'gear text size': st('fs', 'Text size'), 'gear label width': st('lw', 'Label width'), 'gear value width': st('vw', 'Value width'),   // 1.27.0 (no. 26 stage A): the parts for Panels Inside = 'pop <panel>'
@@ -18955,13 +18959,19 @@ PROOF_MODULES.define('autofill-test', core => {
   // 1.06.1 (Task K340 a2 / b2): a Type box in the capacitor tester has focus = the tester is fitted ABOVE the keyboard (visual viewport):
   // its bottom on the keyboard's top, its height cut to what is left (it scrolls inside), the focused box kept in view; our own resize
   // handlers leave it alone while it is frozen; on blur (and a short pause) it goes back.
-  function capFit() { const box = document.getElementById('proof-cap'), f = document.activeElement; if (!box || !box.classList.contains('p-frozen')) return; const vv = window.visualViewport, top = vv ? vv.offsetTop : 0, vh = vv ? vv.height : innerHeight;
+  // 1.36.1 (Danny: the Label bar under the keyboard): the gear box does the same while its Label text box (or any box in it) is typed in
+  const KB_FIT = ['proof-cap', 'proof-gmenu'], kbBox = t => KB_FIT.map(i => document.getElementById(i)).find(b => b && t && b.contains(t)) || null;
+  function capFit() { KB_FIT.forEach(i => capFit1(document.getElementById(i))); }
+  function capFit1(box) { const f = document.activeElement; if (!box || !box.classList.contains('p-frozen')) return; const vv = window.visualViewport, top = vv ? vv.offsetTop : 0, vh = vv ? vv.height : innerHeight;
+    if (box.id === 'proof-gmenu') { const room = Math.max(160, vh - 12); if (box.offsetHeight > room) { box.style.maxHeight = room + 'px'; box.style.overflowY = 'auto'; }   // the gear box: moved up only as far as the keyboard needs, never down
+      const h = Math.min(box.offsetHeight, room), cur = box.getBoundingClientRect().top, nt = Math.max(top + 4, Math.min(cur, top + vh - h - 4)); if (Math.abs(nt - cur) > 0.5) { box.style.top = Math.round(nt) + 'px'; box.style.bottom = 'auto'; }
+      if (f && box.contains(f)) { const br = box.getBoundingClientRect(), r = f.getBoundingClientRect(); if (r.bottom > br.bottom) box.scrollTop += r.bottom - br.bottom + 4; else if (r.top < br.top) box.scrollTop -= br.top - r.top + 4; } return; }   // no scrollIntoView: the page never moves
     box.style.maxHeight = Math.max(160, vh - 12) + 'px'; box.style.overflowY = 'auto'; const h = Math.min(box.scrollHeight, Math.max(160, vh - 12)); box.style.top = Math.max(top + 4, top + vh - h - 4) + 'px'; box.style.bottom = 'auto';
     if (f && box.contains(f) && f.scrollIntoView) { try { f.scrollIntoView({ block: 'nearest' }); } catch (e) {} } }
-  document.addEventListener('focusin', e => { const t = e.target, box = document.getElementById('proof-cap'); if (!t || !box || !box.contains(t) || !/^(INPUT|TEXTAREA)$/.test(t.tagName)) return;
+  document.addEventListener('focusin', e => { const t = e.target, box = kbBox(t); if (!t || !box || !/^(INPUT|TEXTAREA)$/.test(t.tagName)) return;
     if (!box.classList.contains('p-frozen')) { box.dataset.frz = JSON.stringify({ top: box.style.top, bottom: box.style.bottom, maxHeight: box.style.maxHeight, overflowY: box.style.overflowY }); box.classList.add('p-frozen'); }
     capFit(); setTimeout(capFit, 300); setTimeout(capFit, 700); }, true);
-  document.addEventListener('focusout', e => { const box = document.getElementById('proof-cap'); if (!box || !box.contains(e.target)) return;
+  document.addEventListener('focusout', e => { const box = kbBox(e.target); if (!box) return;
     setTimeout(() => { const f = document.activeElement; if (f && box.contains(f) && /^(INPUT|TEXTAREA)$/.test(f.tagName)) return; if (!box.classList.contains('p-frozen')) return;
       let o = {}; try { o = JSON.parse(box.dataset.frz || '{}'); } catch (x) {} box.style.top = o.top || ''; box.style.bottom = o.bottom || ''; box.style.maxHeight = o.maxHeight || ''; box.style.overflowY = o.overflowY || ''; box.classList.remove('p-frozen'); delete box.dataset.frz; }, 250); }, true);
   try { window.visualViewport && window.visualViewport.addEventListener('resize', capFit); } catch (e) {}
@@ -19098,8 +19108,9 @@ PROOF_MODULES.define('autofill-test', core => {
   const popHold = t => !!(t && t.closest) && ((popAdj() && !!t.closest('#proof-bar, .proof-gpop')) || !!(gearScope && gearScope.kind === 'pop') || !!t.closest('#proof-gmenu.proof-gpopscope'));   // a tap on the bar never closes the pop-up being adjusted; 1.34.0: nor any tap while a pop-up's gear box is open
   const popKeep = () => popAdj() || !!(gearScope && gearScope.kind === 'pop') || gearOpening;   // 1.34.0: a pop-up being adjusted from its gear stays open through redraws
   function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu'], ['paused calls', 'proof-paused'], ['follow-ups', 'proof-follow'], ['pick list', 'proof-pick'], ['photos', 'proof-photosbox'], ['scan history', 'proof-scanhist'], ['long text', 'proof-longtext'], ['pmi notes', 'proof-pnotes'], ['add system', 'proof-addsys'], ['call type wheel', 'proof-ctwheel'], ['filter', 'proof-filter'], ['capacitor', 'proof-cap'], ['number wheel', 'proof-wheel'], ['file card', 'proof-diff'], ['sign in', 'proof-signin'], ['templates', 'proof-tpl'], ['day list', 'proof-check'], ['compare date', 'proof-hc-pop'], ['photo viewer', 'proof-photoview'], ['two tabs', 'proof-tabcover'], ['scan bench', 'proof-bench'], ['compare visits', 'proof-compare'], ['scan', 'proof-scan']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop && pVisible(el) && !(document.activeElement && el.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) {   /* 1.29.1 (Antigravity M41 #2, Task M42): never redrawn while typing in it (a photo note is kept) */   /* 1.28.1 (Antigravity 6C): a hidden box is not redrawn */ const st = el.scrollTop, fa = document.activeElement && el.contains(document.activeElement) ? document.activeElement : null, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts, el.__pop.list)) { if (k === 'gear' && gearScope) { gearUnscope(); return; } el.remove(); return; }   /* 1.32.1 (Task M62): the Adjust parts go back to the bar */ el.scrollTop = st; if (fa && fa.isConnected && el.contains(fa) && document.activeElement !== fa) try { fa.focus({ preventScroll: true }); } catch (x) {}   /* 1.30.2 (Task M45): a focused button / select keeps focus */ Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
-  document.addEventListener('click', e => { if (!popAdj()) return; const c = e.target && e.target.closest && e.target.closest('.proof-gpop .grid-split-partition[data-addr]'); if (!c) return; if (gearScope && c.closest('#proof-gmenu')) return;   /* 1.32.0 (no. 60 point 7): the scoped gear box never selects its own cells (its buttons act) */
-    e.preventDefault(); e.stopPropagation(); const [r, ci, si, pi] = c.dataset.addr.split(',').map(Number); engineState.activeSelection = { rowIndex: r, containerIndex: ci, stackIndex: si, splitIndex: pi, tier: 'split' };
+  window.addEventListener('click', e => { if (!popAdj()) return; const c = e.target && e.target.closest && e.target.closest('.proof-gpop .grid-split-partition[data-addr]'); if (!c) return; if (gearScope && c.closest('#proof-gmenu')) return;   /* 1.32.0 (no. 60 point 7): the scoped gear box never selects its own cells (its buttons act) */
+    e.preventDefault(); e.stopImmediatePropagation();   /* 1.36.1 (Antigravity M83 #5): window capture, before the boxes' own document listeners (Sign in, Templates, file card ran their buttons) */
+    const [r, ci, si, pi] = c.dataset.addr.split(',').map(Number); engineState.activeSelection = { rowIndex: r, containerIndex: ci, stackIndex: si, splitIndex: pi, tier: 'split' };
     try { renderCanvas(); } catch (x) {} try { barSync(); } catch (x) {} }, true);
   window.__proofPanels = { close: k => { const d = pDef(k); if (d) d[4](); }, inside: k => popInside(k), repaint: () => popRepaint(),   /* 1.26.9: the tests run a row's close action */ set: k => pSet(k), today: k => pToday(k), parsed: () => PANELS, open: () => Object.keys(pOpen).filter(k => pVisible(pOpen[k].el)), mem: () => pMem };   // the tests
   window.__proofSave = { now: why => saveCall(why || 'test'), flush: () => flushOutbox(), outbox, state: () => saveSt, fctl: () => FCTL, rows: () => rowBodies() };   // for the tests only
