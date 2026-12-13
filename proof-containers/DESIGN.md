@@ -1485,6 +1485,20 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.34.2 ADJUST: PAGE STAYS STILL, TRAY BUTTONS ADJUSTABLE, FASTER POP-UPS + PLANNER TESTS (Container Engine Prompts no. 81; Danny 2026-12-13 10:41 'keep moving forward', 10:42 tray 'we'll try that', 10:43 Pop-up parts tab 'Yeah, okay'), released 2026-12-13; no door change (door 45)
+- Tools > Adjust opening / closing keeps the box in the middle of the screen where it was (core/12 pageAnchor / pageRestore; Edit shows hidden
+  Lines above it, the page moved down 120 px). Not the Tools tray or pinned top rows as anchor. A box picked since wins (its own scroll).
+- Edit mode gets 60 vh of scroll room under the page (make.py CSS) so a box near the end can be brought above the bar. No sheet key (layout room only).
+- The Tools tray stays open when Adjust opens (1.27.2 closed it); with Adjust open a tap on a tray button (Save, Reload, Profile, Clear...) PICKS it
+  to adjust; Adjust and Tools still act.
+- Adjust over a grid pop-up: the redraw skips the main rows (empty stand-ins while the pop-up draws; same DOM). Measured 36 ms -> 20 ms a redraw.
+- LIVE sheet (Danny 10:43): new read-only tab 'Pop-up parts' (Pop-up | Part | Kind | Where it goes | Notes | Read only note), 118 rows; undo = delete the tab.
+- Tests: gridpop12 N13 (fails on 1.34.1) no shift when Adjust opens scrolled down; N14 tray stays open + tray buttons picked; N15 pop-up in Adjust
+  draws only its own cells. gridpop3 R1 rewritten: scroll FIRST, then Adjust (fails on 1.34.1); tray stays open. New test-proof-gridpop13.js
+  (port 12770): O1 piece Position + D-pad saved and still there after Reload; O2 Back to the sheet (2 taps) clears piece looks; O3 gear box X then
+  Tools > Adjust = normal bar; O4 gear box reopens scoped; O5 D-pad in the bottom bar. Lanes gridpop13/12/11/10/3/2, r3, r4, r5, r6, r13a =
+  347 PASS / 2 FAIL (r3 6g at 360 + 390 px, keyboard up: fails on 1.33.7 and 1.34.1 too, not this round).
+
 ## 1.34.1 POP-UP GEAR BOX: NO 'SELECT SEVERAL' + 6 MORE TESTS (Task M80; Danny 2026-12-13 10:30 'Go ahead'), released 2026-12-13; no door change (door 45)
 - A pop-up's gear box hides 'Select several' (it picked nothing there and stalled the edits until tapped off); a section's gear box shows it as before.
 - Tests (test-proof-gridpop12.js): N7 (fails on 1.34.0) Select several hidden in a pop-up gear box; N8 the comments list stays open while its

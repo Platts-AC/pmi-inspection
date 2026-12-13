@@ -1032,6 +1032,7 @@ body:not(.proof-adjusting) .proof-gpop .grid-split-partition,body:not(.proof-adj
 .proof-pbar .pg-gear{margin-left:6px;min-width:36px;min-height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--th-frame,#2b4f7e);background:transparent;color:inherit;padding:0 6px;cursor:pointer}
 .proof-gear.proof-gear-corner{top:2px;bottom:auto;margin:0;width:32px;height:32px;z-index:8}
 #proof-gmenu.proof-gpopscope{z-index:2147483003!important}
+body.proof-adjusting #viewport-outer-scroller > #viewport-canvas-frame{margin-bottom:60vh!important}   /* 1.34.2: with the Tools tray kept open in Adjust, a short page still scrolls far enough to bring a box above the bar */
 .proof-gtarget .grid-split-partition[data-addr] *{pointer-events:none!important}.proof-gtarget .grid-split-partition[data-addr]{outline:1px dashed rgba(148,163,184,.55);outline-offset:-1px;cursor:pointer}.proof-gtarget .grid-split-partition.proof-gsel{outline:3px solid #f59e0b!important;outline-offset:1px}
 .proof-gpop .proof-ppart .pp-item,.proof-gpop .proof-ppart .pf-item,.proof-gpop .proof-ppart .pf-rm,.proof-gpop .proof-ppart .pf-close,.proof-gpop .proof-ppart .pp-add{margin:0!important;width:100%}.proof-gpop .proof-ppart .pp-add{display:flex}.proof-gpop .proof-ppart .pz-btn{width:100%;min-height:40px}.proof-gpop .proof-ppart .pp-more{display:flex;gap:8px;align-items:center;justify-content:space-between;color:#94a3b8}.proof-gpop .proof-ppart .pp-more button{min-height:36px;padding:0 12px;border-radius:8px}   /* 1.28.0 (no. 26 stage B): list parts fill their cell */
 .proof-gpop .proof-ppart .pg-step button{font-size:1.33em!important;text-align:center!important}   /* 1.27.2 (no. 32 #2): the part's Font size / Align show */.proof-gpop .proof-pgrid{background:inherit}   /* 1.27.1 (Task M29 fix 1): Freeze bottom = this Section stays at the box's bottom while the box scrolls */
@@ -4430,7 +4431,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.34.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.34.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4440,7 +4441,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.34.1', stamp: '2026-12-13 10:36:03', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.34.2', stamp: '2026-12-13 11:13:04', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10963,7 +10964,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.34.1';
+  const PROOF_VERSION = '1.34.2';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -16979,7 +16980,8 @@ PROOF_MODULES.define('autofill-test', core => {
   { const hs = handleSplitClick; handleSplitClick = function (rIdx, cIdx, sIdx, pIdx, e) {
     if (!isLiveInteraction) {
       const row = engineState.rows[rIdx], cell = row && row.containers[cIdx] && row.containers[cIdx].stacks[sIdx] && row.containers[cIdx].stacks[sIdx].splits[pIdx];
-      if (cell && TOOL_ACTIONS[cell.clickAction] && !(e && e.shiftKey)) {
+      const pickTool = barOpen && row && row.isTray && cell && cell.clickAction !== 'proof-adjust' && cell.clickAction !== 'toggle-tray';   // 1.34.2 (Danny 10:42): with Tools > Adjust open, the tray's Save / Reload / Profile ... buttons are picked to be adjusted (the bar has its own Save); Adjust and Tools still act
+      if (cell && TOOL_ACTIONS[cell.clickAction] && !pickTool && !(e && e.shiftKey)) {
         if (e) e.stopPropagation();
         if (cell.clickAction === 'toggle-tray') { toggleTray(); return; }
         window.EngineActions[cell.clickAction](cell, row, e); return;
@@ -17123,15 +17125,26 @@ PROOF_MODULES.define('autofill-test', core => {
   }
   function openBar() {
     try { if (!document.querySelector('#proof-wheel.proof-gpop')) closeWheel(); } catch (e) {}   // 0.12.2 (R6); 1.31.1 (Antigravity M51 4A): a grid number wheel stays, so its cells can be adjusted
-    makeBar(); barOpen = true; document.body.classList.add('proof-adjusting'); trayOpen = false;   // 1.27.2 (no. 32 #1): the Tools tray closes, so the page does not grow above the cell
+    const anc = pageAnchor();   // 1.34.2 (no. 34 #2): the cell in the middle of the screen stays put while the page switches into Edit (hidden Lines above came back: +120 px)
+    makeBar(); barOpen = true; document.body.classList.add('proof-adjusting');   // 1.34.2 (Danny 10:42 'we'll try that'): the Tools tray stays as it is (open = its buttons can be adjusted); 1.27.2 closed it
     try { if (inspectorWindowState !== 'closed') closeInspectorWindow(); } catch (e) {}
     if (isLiveInteraction) toggleInteractionState();
-    bar.style.display = 'block'; barSync(); placeBar(); decorate(); paintLine();
+    bar.style.display = 'block'; barSync(); placeBar(); decorate(); paintLine(); pageRestore(anc);
     lastAction = 'Adjust: tap a box, then pick Width, Size, Align, Wrap, Label or Nudge.';
   }
   // 1.32.1 (Danny 05:37 'I don't like the things jumping around'): the section gear box adjusts WITHOUT switching the page into Edit
   // (Edit shows hidden Lines and other screens' rows and drops the live strips, so the page moved). The page stays live and still;
   // a tap on a piece of that section only picks it (core/08), and the Adjust edits act on the picked piece as in Edit.
+  // 1.34.2: keep one cell (the one in the middle of the screen, else the first one seen) at the same place on the screen across a redraw
+  function pageAnchor() { try { const fr = document.getElementById('viewport-canvas-frame'); if (!fr) return null; const H = innerHeight, sel = '.grid-split-partition[data-pid]';
+      const bands = Array.from(fr.querySelectorAll(':scope > .grid-row-band')), RS = engineState.rows || [];
+      const okC = x => { const b = x && x.closest('.grid-row-band'), i = bands.indexOf(b); return i >= 0 && !(RS[i] && (RS[i].isTray || RS[i].sticky)); };   // never the Tools tray or a pinned top row (they do not scroll)
+      let c = (document.elementsFromPoint(innerWidth / 2, H / 2) || []).map(e => e.closest && e.closest(sel)).find(x => x && fr.contains(x) && okC(x)) || null;
+      if (!c) c = Array.from(fr.querySelectorAll(sel)).find(x => { const r = x.getBoundingClientRect(); return r.height && r.top >= 0 && r.top < H && okC(x); }) || null;
+      return c ? { pid: c.dataset.pid, top: c.getBoundingClientRect().top } : null; } catch (e) { return null; } }
+  function pageRestore(a, once) { if (!a) return; const s0 = JSON.stringify(engineState.activeSelection || null); const go = () => { if (JSON.stringify(engineState.activeSelection || null) !== s0) return; /* a box picked since: its own scroll wins */ const sc = document.getElementById('viewport-outer-scroller'), c = document.querySelector('#viewport-canvas-frame .grid-split-partition[data-pid="' + (window.CSS && CSS.escape ? CSS.escape(a.pid) : a.pid) + '"]');
+      if (!sc || !c || !c.getClientRects().length) return; const d = c.getBoundingClientRect().top - a.top; if (Math.abs(d) > 1) sc.scrollTop += d; };
+    go(); if (!once) requestAnimationFrame(() => { go(); requestAnimationFrame(go); }); }
   function openBarKeep() {
     try { if (!document.querySelector('#proof-wheel.proof-gpop')) closeWheel(); } catch (e) {}
     makeBar(); barOpen = true; document.body.classList.add('proof-gkeep'); bar.style.display = 'none';
@@ -17143,7 +17156,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (gearScope) { try { gearUnscope(true); } catch (e) {} }   // 1.32.0: the bar's parts go back from the section gear box
     commitLabel(); barOpen = false; document.body.classList.remove('proof-adjusting'); document.body.classList.remove('proof-gkeep');
     if (bar) bar.style.display = 'none';
-    if (!keepEdit) { engineState.activeSelection = null; if (!isLiveInteraction) toggleInteractionState(); else renderCanvas(); }
+    if (!keepEdit) { const anc = !isLiveInteraction ? pageAnchor() : null; engineState.activeSelection = null; if (!isLiveInteraction) toggleInteractionState(); else renderCanvas(); pageRestore(anc); }   // 1.34.2: no shift when Adjust closes either
     try { pzApply(); } catch (e) {}   // 1.33.0: a hidden piece is hidden again (faint only while adjusting)
     decorate(); paintLine();
     paintNotes();
@@ -18955,8 +18968,11 @@ PROOF_MODULES.define('autofill-test', core => {
     POP_DRAW = view; POP_NOW = { parts: SP, used: {} };
     H.stackHidden = (st, row) => { if (row.view !== view) return true; const sp = st.splits || []; return sp.length > 0 && sp.every(q => q.slot === 'pop-part' && !parts[q.proofKey]); };   // 1.27.2 (no. 32 #4, #8): other rows draw nothing; a Line hides only when ALL its cells are empty parts
     let ok = true;
-    try { if (main) main.id = 'proof-main-frame-hold'; g.id = 'viewport-canvas-frame'; ENG_RENDER(); } catch (e) { ok = false; POP_WHY = 'draw error: ' + String(e && e.message || e).slice(0, 80); }
-    finally { g.removeAttribute('id'); if (main) main.id = 'viewport-canvas-frame'; POP_DRAW = ''; POP_NOW = null; H.stackHidden = hk; try { renderMinimap(); renderSectionButtons(); } catch (e) {} }
+    // 1.34.2 (no. 34 #4, Antigravity M33 #4): in Edit / Adjust the engine drew EVERY main row (hidden) into the box (116 box renders per redraw);
+    // while the box draws, the other rows stand in as empty rows at the same place (cell addresses stay the same), then come back
+    const RS0 = engineState.rows || [], ROWS_ALL = RS0.slice(); let swapped = false;
+    try { if (main) main.id = 'proof-main-frame-hold'; g.id = 'viewport-canvas-frame'; RS0.forEach((r, i) => { if (r && r.view !== view) { RS0[i] = { id: r.id, name: r.name, view: r.view, isTray: r.isTray, sticky: r.sticky, heightPx: 56, containers: [] }; swapped = true; } }); ENG_RENDER(); } catch (e) { ok = false; POP_WHY = 'draw error: ' + String(e && e.message || e).slice(0, 80); }
+    finally { if (swapped) ROWS_ALL.forEach((r, i) => { RS0[i] = r; }); g.removeAttribute('id'); if (main) main.id = 'viewport-canvas-frame'; POP_DRAW = ''; POP_NOW = null; H.stackHidden = hk; try { renderMinimap(); renderSectionButtons(); } catch (e) {} }
     g.querySelectorAll('.grid-row-band').forEach(b => { if (b.style.display === 'none') b.classList.add('proof-pgone'); });   // 1.27.2 (no. 32 #3): what counts is what the box SHOWS (a hidden 2nd design never counts)
     const used = {}; g.querySelectorAll('.grid-row-band:not(.proof-pgone) .proof-ppart[data-part]').forEach(q => { used[q.dataset.part] = 1; });
     const lost = Object.keys(parts).filter(n => { const l = popListPart(n); return parts[n] && !(l && l.n > maxN) && (POP_MUST[n] || NODE[n] ? !!(POP_MUST[n] || NODE[n].v.matches(POP_NEED) || NODE[n].v.querySelector(POP_NEED)) : /<(button|a)[\s>]/i.test(parts[n]) || n === 'ask text') && !used[n]; });   // 1.28.0: list items past the last Line go to 'more'   // a button (or the question's words) that the rows do not show
