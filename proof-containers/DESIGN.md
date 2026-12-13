@@ -1485,6 +1485,22 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.36.0 THE LAST BOXES DRAWN BY THE GRID, ROUND 2 OF 2 (Container Engine Prompts no. 82; Danny 2026-12-13 11:22 'Let's get the stuff going'), released 2026-12-13; no door change (door 45)
+- The Scan bench, Compare visits and the Scan sheet can be drawn by the grid (Panels 'Inside' = 'pop scan bench' / 'pop compare visits' /
+  'pop scan'). Inside blank = today's boxes exactly. With this, every Panels pop-up can come from the grid.
+- New parts: bench title / status / summary / again / run / stop / save / close / list; cv title / x / dates / table (the dates strip and the
+  table still slide together); scan title / history / x / photo / album / speak / menu / menu list / read next / hint / paste text / paste buttons
+  / status / review / read as / retry / photos / lines / questions / copy / day list / other / undo / cancel / fill. 'scan other' holds anything
+  the Scan sheet shows that has no part of its own yet (nothing is ever lost); the read lines, photos and questions are one part each.
+- The Scan sheet repaints often (each read): every paint goes back through the grid; its two hidden file inputs stay in the box; when the grid
+  cannot draw it (a button left out) it paints today's sheet plainly once, with a note naming the part.
+- CSS (make.py): the Scan / bench button rows and the footer lose their own frame inside cells (the pinned bottom Section is the footer now).
+- Starter rows: fixtures/pop-more-rows.json now 67 Structure, 95 Items, 10 Panels Inside (Scan: top Freeze yes, footer Freeze bottom).
+- Tests: new test-proof-gridpop15.js (port 12790) T1-T6: Inside blank = today's 3 boxes; all 3 grid, no warning; Scan: … menu, Paste text, As is
+  -> lines in their cell, Fill pinned, X; bench Read again + Close, Compare visits table + X; Album left out = today's sheet + note (also after a
+  repaint); Gear yes on Scan = the gear box picks Close without closing. Lanes gridpop15 / 14 / 4, enginebox1 / 2, compare3, r83 pass (r83 UPG
+  needs an old build not here); scanbench hangs here on 1.34.1 too (the browser closes), not this round.
+
 ## 1.35.0 THE LAST BOXES DRAWN BY THE GRID, ROUND 1 OF 2 (Container Engine Prompts no. 82; Danny 2026-12-13 11:22 'Yeah, let's proceed... Let's get the stuff going'), released 2026-12-13; no door change (door 45)
 - 7 boxes can now be drawn by the grid, like Long text / Filter / Capacitor (1.30.0-1.31.0): the file card ('different from file'), Sign in,
   Templates, the Day list, the History compare date pop-up, the full-size photo viewer and the two-tabs cover. Panels 'Inside' = 'pop <name>'
