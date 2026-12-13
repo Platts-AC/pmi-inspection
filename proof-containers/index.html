@@ -1017,7 +1017,10 @@ body.light-theme #proof-gmenu{background:#f8fafc;color:#0f172a}body.light-theme 
 .proof-gpop .proof-pgrid .grid-split-partition{display:flex;align-items:stretch}.proof-gpop .proof-pgrid .grid-split-partition > div{display:flex;width:100%}
 .proof-gpop .proof-pgrid .grid-row-band.proof-pin-bottom{position:sticky!important;bottom:calc(var(--pframe,0px) - 12px);z-index:3;background:inherit!important;padding-top:6px!important;padding-bottom:12px!important;margin-bottom:-12px!important}
 .proof-gpop .proof-pgrid .grid-row-band:not(.proof-pin-bottom){isolation:isolate}   /* 1.27.2 (no. 32 #7): a cell's own layer (z 5) never shows over the pinned bottom */
-.proof-gpop .proof-ppart > *,.proof-gpop .proof-ppart button,.proof-gpop .proof-ppart .pg-step span{font-size:inherit!important;text-align:inherit!important}   /* 1.28.0 (no. 34 #3): every part's words follow its cell (blank Font size = today's size per part, core/01 POP_FS) */
+.proof-gpop .proof-ppart > *:not(.pp-sub):not(.pp-from),.proof-gpop .proof-ppart button,.proof-gpop .proof-ppart .pg-step span{font-size:inherit!important;text-align:inherit!important}   /* 1.28.0 (no. 34 #3): every part's words follow its cell (blank Font size = today's size per part, core/01 POP_FS) */
+#proof-pick.proof-gpop{overflow-y:auto;overscroll-behavior:contain}   /* 1.28.1 (Antigravity 2B): the grid comments list scrolls as a whole (Done always reachable) */
+body:not(.proof-adjusting) .proof-gpop .grid-split-partition,body:not(.proof-adjusting) .proof-gpop .grid-stack-row,body:not(.proof-adjusting) .proof-gpop .grid-container-cell,body:not(.proof-adjusting) .proof-gpop .grid-split-partition > div,body:not(.proof-adjusting) .proof-gpop .grid-row-band{background-color:transparent!important;-webkit-tap-highlight-color:transparent}   /* 1.28.1 (no. 37 #2): no shaded cell after a touch */
+.proof-pbar .pg-x{margin-left:6px;min-width:36px;min-height:32px;border-radius:8px;border:1px solid var(--th-frame,#2b4f7e);background:transparent;color:inherit;font:600 16px system-ui,sans-serif;cursor:pointer}   /* 1.28.1 (no. 37 #3): the Panels X */
 .proof-gpop .proof-ppart .pp-item,.proof-gpop .proof-ppart .pf-item,.proof-gpop .proof-ppart .pf-rm,.proof-gpop .proof-ppart .pf-close,.proof-gpop .proof-ppart .pp-add{margin:0!important;width:100%}.proof-gpop .proof-ppart .pp-add{display:flex}.proof-gpop .proof-ppart .pz-btn{width:100%;min-height:40px}.proof-gpop .proof-ppart .pp-more{display:flex;gap:8px;align-items:center;justify-content:space-between;color:#94a3b8}.proof-gpop .proof-ppart .pp-more button{min-height:36px;padding:0 12px;border-radius:8px}   /* 1.28.0 (no. 26 stage B): list parts fill their cell */
 .proof-gpop .proof-ppart .pg-step button{font-size:1.33em!important;text-align:center!important}   /* 1.27.2 (no. 32 #2): the part's Font size / Align show */.proof-gpop .proof-pgrid{background:inherit}   /* 1.27.1 (Task M29 fix 1): Freeze bottom = this Section stays at the box's bottom while the box scrolls */
 body.proof-adjusting .proof-gpop .proof-pgrid .grid-split-partition{cursor:pointer;outline:1px dashed rgba(148,163,184,.45)!important;outline-offset:1px}body.proof-adjusting .proof-gpop .proof-pgrid .grid-split-partition.selected-target{outline:2px solid #f59e0b!important}   /* 1.27.1: adjusting inside a grid pop-up */
@@ -4309,7 +4312,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.28.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.28.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4319,7 +4322,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.28.0', stamp: '2026-12-12 21:08:00', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.28.1', stamp: '2026-12-12 21:53:17', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10399,7 +10402,7 @@ PROOF_MODULES.define('follow-ups', core => {
   function gridFollow(el, l) { const P = { 'follow title': '<div class="pf-title">Follow-ups on this phone</div>', 'follow none': l.length ? '' : '<div class="pf-none">No open follow-ups.</div>', 'follow close': '<button type="button" class="pf-close">' + esc(T('ui.close')) + '</button>' };
     l.forEach((x, i) => { P['follow ' + (i + 1) + ': item'] = itemHtml(x, i); P['follow ' + (i + 1) + ': remove'] = '<button type="button" class="pf-rm" data-frm="' + i + '">' + esc(T('follow.rm')) + '</button>'; });
     return core.popGrid(el, 'follow-ups', P, { count: l.length, more: (sh, all) => '<div class="pp-more"><span>' + esc(T('pop.more', { n: all - sh, t: all })) + '</span><button type="button" class="pf-all">' + esc(T('pop.all')) + '</button></div>' }); }
-  function closeFollowList() { const el = document.getElementById('proof-follow'); if (el) el.style.display = 'none'; }
+  function closeFollowList() { plain = false; const el = document.getElementById('proof-follow');   /* 1.28.1 (Antigravity 2A, Task): next open = the grid again */ if (el) el.style.display = 'none'; }
   core.addLabels({ 'fu.q': ['{t} is open. What happens to it before the follow-up {n} opens?', '0.92.0 follow-up reopen with a call on screen'],
     'fu.pause': ['Pause {t} (kept on this phone) and open the follow-up', '0.92.0 button'], 'fu.finish': ['Finish {t} (saved, screen cleared) and open the follow-up', '0.92.0 button'],
     'fu.cancel': ['Cancel (nothing changes)', '0.92.0 button'], 'fu.testq': ['Test mode is on. A real follow-up opens only with test mode off.', '0.92.0 reopen in test mode'],
@@ -10820,7 +10823,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.28.0';
+  const PROOF_VERSION = '1.28.1';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -10875,7 +10878,7 @@ PROOF_MODULES.define('autofill-test', core => {
     'pop pick list': ['pick title', 'pick who', 'pick more', 'pick new', 'pick save', 'pick default', 'pick clear', 'pick cancel', 'pick done'] };
   const POP_LISTS = { 'pop paused calls': ['paused', ['title', 'when', 'resume', 'delete']], 'pop follow-ups': ['follow', ['item', 'remove']], 'pop pick list': ['pick', ['item']] };
   // a list item's part: { kind, prefix, n, part } or null ('paused 3: resume' -> item 3's Resume)
-  const popListPart = name => { const m = /^([a-z-]+) (\d{1,2}): ([a-z]+)$/.exec(String(name || '').toLowerCase().trim()); if (!m) return null;
+  const popListPart = name => { const m = /^([a-z-]+) ([1-9]\d?): ([a-z]+)$/.exec(String(name || '').toLowerCase().trim()); if (!m) return null;
     const kind = Object.keys(POP_LISTS).find(k => POP_LISTS[k][0] === m[1]); return kind && Number(m[2]) >= 1 && POP_LISTS[kind][1].indexOf(m[3]) >= 0 ? { kind, prefix: m[1], n: Number(m[2]), part: m[3] } : null; };
   // today's size of each part (blank Font size = today's look; 1.28.0: every part's own words follow its cell, no. 34 item 3)
   const POP_FS = { 'gear note': 12, 'pick who': 11, 'pick save': 13, 'follow title': 17, 'follow item': 14, 'follow remove': 13, 'paused when': 13 };
@@ -12124,7 +12127,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (ed || !String(call[id] || '').trim()) { openPick(p.proofField); return; }
     call.__ok = call.__ok || {}; call.__off = call.__off || {}; if (call.__dok) delete call.__dok[id];   /* 0.98.0: a tap = the tech's choice (untick = gone from the report, kept unticked) */
     if (call.__ok[id]) { delete call.__ok[id]; call.__off[id] = true; } else { call.__ok[id] = true; delete call.__off[id]; } lsSet(K.call, call); paintCm(); try { paintReport(); } catch (x) {} }, true);
-  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-pick'); if (o && !o.contains(e.target) && pOut('pick list')) { e.preventDefault(); e.stopPropagation(); closePick(); } }, true);
+  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-pick'); if (o && !o.contains(e.target) && !popHold(e.target) && pOut('pick list')) {   /* 1.28.1 (Antigravity 6A): a tap on the Adjust bar keeps it */ e.preventDefault(); e.stopPropagation(); closePick(); } }, true);
   // ---------- Round C4a: cap-editor and filter-picker (the main app 01.12.00 tools/capacitor.js and tools/filter-size.js) ----------
   // Chosen ONLY by the Items 'Input style' of the value box (capacitor, filter): the box is read-only and a tap opens the editor.
   // Wheels: one scroll list of 44 px rows, 3 rows shown (the main app's default, I-176), the middle row is the value; highest on top.
@@ -15126,7 +15129,7 @@ PROOF_MODULES.define('autofill-test', core => {
   let trayPinned = false;
   try { const tt = toggleTray; toggleTray = function () { const sc = document.getElementById('viewport-outer-scroller'); const wasPinned = trayPinned; trayPinned = !document.body.classList.contains('proof-tray-open') && !!(sc && sc.scrollTop > 4);
     if (trayPinned || wasPinned) keepPlace(() => tt.apply(this, arguments)); else tt.apply(this, arguments); }; } catch (e) {}
-  { const rc = renderCanvas; renderCanvas = function () { window.__proofRepaints++; try { closeWheel(); if (!(popAdj() && document.querySelector('#proof-ask.proof-gpop'))) closeAsk(); closePick(); } catch (e) {}   /* 0.12.2 (R6); 1.27.1: a grid question being adjusted stays */ try { applyEquip(); } catch (e) {} /* C4b */ const r = rc.apply(this, arguments); try { decorate(); } catch (e) {} try { paintFolds(); } catch (e) {} try { paintInc(); calcCells().forEach(paintCalcBox); paintCm(); } catch (e) {} try { paintClamp(); fitBoxLines(); syncMirrors(); pinTray(); } catch (e) {} /* 0.22.2 */ try { fitContacts(); } catch (e) {} /* 0.34.0 (B6) */ try { paintDebug(); } catch (e) {} /* 0.22.4 */ try { paintEmptyTa(); } catch (e) {} /* 0.23.0 */ try { paintSpec(); } catch (e) {} /* C7a */ try { paintNoCust(); } catch (e) {} /* 0.22.3 */ try { paintMissing(); } catch (e) {} /* 0.26.1 */ try { fitCondo(); } catch (e) {} /* 0.39.0 */ try { paintSiteTitle(); } catch (e) {} /* 0.41.0 */ try { popRepaint(); } catch (e) {} /* 1.27.1: open grid pop-ups follow the change */ return r; }; }
+  { const rc = renderCanvas; renderCanvas = function () { window.__proofRepaints++; try { closeWheel(); if (!(popAdj() && document.querySelector('#proof-ask.proof-gpop'))) closeAsk(); if (!(popAdj() && document.querySelector('#proof-pick.proof-gpop'))) closePick(); } catch (e) {}   /* 1.28.1 (Antigravity 6A): a grid pick list being adjusted stays */   /* 0.12.2 (R6); 1.27.1: a grid question being adjusted stays */ try { applyEquip(); } catch (e) {} /* C4b */ const r = rc.apply(this, arguments); try { decorate(); } catch (e) {} try { paintFolds(); } catch (e) {} try { paintInc(); calcCells().forEach(paintCalcBox); paintCm(); } catch (e) {} try { paintClamp(); fitBoxLines(); syncMirrors(); pinTray(); } catch (e) {} /* 0.22.2 */ try { fitContacts(); } catch (e) {} /* 0.34.0 (B6) */ try { paintDebug(); } catch (e) {} /* 0.22.4 */ try { paintEmptyTa(); } catch (e) {} /* 0.23.0 */ try { paintSpec(); } catch (e) {} /* C7a */ try { paintNoCust(); } catch (e) {} /* 0.22.3 */ try { paintMissing(); } catch (e) {} /* 0.26.1 */ try { fitCondo(); } catch (e) {} /* 0.39.0 */ try { paintSiteTitle(); } catch (e) {} /* 0.41.0 */ try { popRepaint(); } catch (e) {} /* 1.27.1: open grid pop-ups follow the change */ return r; }; }
 
   document.addEventListener('input', e => {
     const b = e.target && e.target.closest && e.target.closest('.proof-box'); if (!b) return;
@@ -18175,7 +18178,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // 1.26.3 (no. 6, Danny's iPhone): Settings 'Message line' = top: a row behind the switch never starts under that line (its bottom, --pmsg)
   const pMsgB = k => { if (!pEng(k) || !document.body.classList.contains('proof-msgtop')) return 0; return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pmsg')) || 0; };
   function pKeepH(el, k, h) { if (!pEng(k) || el.style.height) return; const now = el.getBoundingClientRect().height; if (now < h - 1) el.style.height = Math.min(h, pView().h) + 'px'; }
-  const PANEL_BASE = { drag: 'off', start: 'bottom', h: '', remember: 'no', collapse: 'no', expand: 'no', hExp: '100', hCol: '30', scroll: 'no', snap: 'no', dim: 'no', outside: 'yes', off: 'no', keep: '48', frame: '', corner: '', shadow: '', resize: 'no', inside: '' };   // inside '' = today's insides   // 1.26.6: Resize start no = no handle (today)   // 1.26.5: frame / corner / shadow blank = the box's own CSS look
+  const PANEL_BASE = { drag: 'off', start: 'bottom', h: '', remember: 'no', collapse: 'no', expand: 'no', hExp: '100', hCol: '30', scroll: 'no', snap: 'no', dim: 'no', outside: 'yes', off: 'no', keep: '48', frame: '', corner: '', shadow: '', resize: 'no', inside: '', closex: 'no' };   // 1.28.1: closex no = no X in the bar (today)   // inside '' = today's insides   // 1.26.6: Resize start no = no handle (today)   // 1.26.5: frame / corner / shadow blank = the box's own CSS look
   const PANEL_COLS = [['Drag', 'drag', ['title bar', 'grip', 'top edge', 'move + stretch', 'off']],   // 1.07.0 (no. 338 #6): 'move + stretch' = the grip (dots) MOVES it, the rest of the bar STRETCHES it taller; both remembered
       // 1.06.1 (no. 336): 'top edge' = drag the bar UP to make the panel TALLER (bottom stays)
    ['Start at', 'start', ['top', 'middle', 'bottom', 'last place']], ['Height %', 'h', [10, 100]], ['Remember place', 'remember', 'yn'], ['Collapse', 'collapse', 'yn'],
@@ -18188,7 +18191,7 @@ PROOF_MODULES.define('autofill-test', core => {
     ['Resize', 'resize', 'yn'],
     // 1.27.0 (Container Engine Prompts no. 26, stage A; Task M29 fix 4): Inside = the Structure Screen that draws the box's insides with the main-screen
     // grid: 'pop <panel>' or a second design 'pop <panel> <more words>' (e.g. pop question, pop gear b). One cell turns it on and picks the design. Blank = today's insides.
-    ['Inside', 'inside', 'pop']];   // the last 2: 0.64.0 (no. 220 E, CARRY 59)
+    ['Inside', 'inside', 'pop'], ['Close X', 'closex', 'yn']];   // 1.28.1 (no. 37 #3, Danny 21:32): yes = an X at the right of the Panels bar that closes the box (its own close)   // the last 2: 0.64.0 (no. 220 E, CARRY 59)
   let PANELS = {};
   const pDef = k => PANEL_DEFS.find(d => d[0] === k);
   const pToday = k => Object.assign({}, PANEL_BASE, (pDef(k) || [])[3] || {});
@@ -18282,7 +18285,8 @@ PROOF_MODULES.define('autofill-test', core => {
     const g = pGet(k) || {}, mode = g.mode || 'normal';
     b.innerHTML = (s.drag !== 'off' ? '<span class="pg-grip" aria-label="' + esc(T('pan.drag')) + '" title="' + esc(T('pan.drag')) + '">⠿</span>' : '') + '<span class="pg-fill"></span>' +
       (s.collapse === 'yes' ? '<button type="button" data-pg="collapse" aria-label="' + (mode === 'collapsed' ? 'Back to normal' : 'Collapse') + '">' + (mode === 'collapsed' ? '▴' : '▾') + '</button>' : '') +
-      (s.expand === 'yes' ? '<button type="button" data-pg="expand" aria-label="' + (mode === 'expanded' ? 'Back to normal' : 'Expand') + '">' + (mode === 'expanded' ? '⤡' : '⤢') + '</button>' : '');
+      (s.expand === 'yes' ? '<button type="button" data-pg="expand" aria-label="' + (mode === 'expanded' ? 'Back to normal' : 'Expand') + '">' + (mode === 'expanded' ? '⤡' : '⤢') + '</button>' : '') +
+      (s.closex === 'yes' ? '<button type="button" class="pg-x" data-pg="x" aria-label="' + esc(T('ui.close')) + '" title="' + esc(T('ui.close')) + '">✕</button>' : '');   // 1.28.1 (no. 37 #3): the X (its own close)
     return b; }
   const pOpen = {};   // key -> { el, mo }
   function pDim(k, on) { let d = document.getElementById('proof-pdim'); const want = Object.keys(pOpen).filter(x => pSet(x).dim === 'yes' && pVisible(pOpen[x].el));
@@ -18290,11 +18294,12 @@ PROOF_MODULES.define('autofill-test', core => {
     if (!d) { d = document.createElement('div'); d.id = 'proof-pdim'; d.addEventListener('pointerdown', e => { const top = Object.keys(pOpen).filter(x => pSet(x).dim === 'yes' && pVisible(pOpen[x].el)).pop(); if (top && pOut(top)) { const def = pDef(top); try { def[4](); } catch (x) {} setTimeout(panelsScan, 0); } e.preventDefault(); e.stopPropagation(); }); document.body.appendChild(d); }
     const el = pOpen[want[want.length - 1]].el, z = Number(getComputedStyle(el).zIndex) || 80; d.style.zIndex = String(Math.max(1, z - 1)); }
   const pVisible = el => { if (!el || !el.isConnected || el.hidden) return false; const cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden'; };
-  function pApply(k, el) { const s = pSet(k), want = s.drag !== 'off' || s.collapse === 'yes' || s.expand === 'yes';
+  const pWant = s => s.drag !== 'off' || s.collapse === 'yes' || s.expand === 'yes' || s.closex === 'yes';   // 1.28.1: the bar shows for the X too
+  function pApply(k, el) { const s = pSet(k), want = pWant(s);
     let b = el.querySelector(':scope > .proof-pbar'); const keep = b ? Array.from(b.querySelectorAll(':scope > .pg-keep')) : []; if (b) b.remove(); if (want) { const nb = pBar(el, k); keep.forEach(x => nb.insertBefore(x, nb.querySelector('.pg-fill'))); el.insertBefore(nb, el.firstChild); try { if (el.__intoBar) el.__intoBar(nb); } catch (x) {} }   /* 1.07.0 (no. 338 #7): what the panel put in its bar (the capacitor side tabs) stays */
     el.dataset.panel = k; if (pEng(k)) { el.dataset.peng = '1'; el.style.setProperty('--ppadt', getComputedStyle(el).paddingTop); } else { delete el.dataset.peng; el.style.removeProperty('--ppadt'); }   /* 1.26.9 (no. 22 item 6): the sticky bar uses the box's own top padding */   /* 1.26.8: the engine look in CSS (sticky bar) only with the switch on */ pGeom(el, k); pLook(el, k); pHandle(el, k); pDim(k); }
   function panelOn(k, el) { if (!pOpen[k] || pOpen[k].el !== el) { if (pOpen[k] && pOpen[k].mo) pOpen[k].mo.disconnect();
-      const mo = new MutationObserver(() => { if (!pVisible(el)) { panelsScan(); return; } if (pOpen[k] && pOpen[k].el === el && !pOpen[k].shown) { panelOn(k, el); return; } const s = pSet(k), want = s.drag !== 'off' || s.collapse === 'yes' || s.expand === 'yes'; if (want && !el.querySelector(':scope > .proof-pbar')) { const nb = pBar(el, k); el.insertBefore(nb, el.firstChild); try { if (el.__intoBar) el.__intoBar(nb); } catch (x) {} } if (pSet(k).resize === 'yes' && !el.querySelector(':scope > .pg-resize')) pHandle(el, k); });
+      const mo = new MutationObserver(() => { if (!pVisible(el)) { panelsScan(); return; } if (pOpen[k] && pOpen[k].el === el && !pOpen[k].shown) { panelOn(k, el); return; } const s = pSet(k), want = pWant(s); if (want && !el.querySelector(':scope > .proof-pbar')) { const nb = pBar(el, k); el.insertBefore(nb, el.firstChild); try { if (el.__intoBar) el.__intoBar(nb); } catch (x) {} } if (pSet(k).resize === 'yes' && !el.querySelector(':scope > .pg-resize')) pHandle(el, k); });
       mo.observe(el, { childList: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] }); pOpen[k] = { el, mo, shown: false }; }   // 0.63.1 (R4): class / hidden too
     if (!pVisible(el)) { pOpen[k].shown = false; pOpen[k].cur = null; pOpen[k].mode = null; pOpen[k].back = null; pDim(k); return; }
     if (!pOpen[k].shown) { pOpen[k].shown = true; pApply(k, el); } }
@@ -18366,10 +18371,11 @@ PROOF_MODULES.define('autofill-test', core => {
   document.addEventListener('pointerup', pEnd, true); document.addEventListener('pointercancel', pEnd, true);
   document.addEventListener('touchmove', e => { if (pDrag || pHold) e.preventDefault(); }, { passive: false, capture: true });   // a long press that turns into a drag never scrolls the page (0.63.1: Task R4 part 1 not reproduced: a swipe still scrolls, r88 D3)
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.proof-pbar button[data-pg]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const pe = pKeyOf(b); if (!pe) return; const k = pe.dataset.panel, g = pGet(k) || {}, cur = g.mode || 'normal', a = b.dataset.pg;
+    if (a === 'x') { if (popAdj()) return; try { pDef(k)[4](); } catch (x) {} setTimeout(panelsScan, 0); return; }   // 1.28.1: the X = the row's own close (as its Close button)
     pPut(k, { mode: cur === (a === 'collapse' ? 'collapsed' : 'expanded') ? 'normal' : (a === 'collapse' ? 'collapsed' : 'expanded') }); pApply(k, pe); }, true);
   // Close on outside tap for the panels that stay open today (file card, add system, scan): only when the tab says yes
   // 1.26.0: the rows behind 'Engine popup box' too (start value no = today; 1.26.8: Follow-ups / Photos with the switch on); a tap on a question (Delete? in the Paused list) is never 'outside'
-  document.addEventListener('pointerdown', e => { ['file card', 'add system', 'scan'].filter(k => !(k === 'scan' && document.querySelector('#proof-scanhist[data-panel]'))).concat(pEngine() && !(e.target.closest && e.target.closest('#proof-ask')) ? PANEL_DEFS.filter(d => d[5]).map(d => d[0]).filter(k => !pOpener(k, e.target)) : []).forEach(k => { const o = pOpen[k]; if (!o || !pVisible(o.el) || pSet(k).outside !== 'yes' || o.el.contains(e.target) || (e.target.closest && e.target.closest('#proof-pdim'))) return; try { pDef(k)[4](); } catch (x) {} setTimeout(panelsScan, 0); }); }, true);
+  document.addEventListener('pointerdown', e => { ['file card', 'add system', 'scan'].filter(k => !(k === 'scan' && document.querySelector('#proof-scanhist[data-panel]'))).concat(pEngine() && !(e.target.closest && e.target.closest('#proof-ask')) ? PANEL_DEFS.filter(d => d[5]).map(d => d[0]).filter(k => !pOpener(k, e.target)) : []).forEach(k => { const o = pOpen[k]; if (!o || !pVisible(o.el) || pSet(k).outside !== 'yes' || o.el.contains(e.target) || popHold(e.target) || (e.target.closest && e.target.closest('#proof-pdim'))) return; try { pDef(k)[4](); } catch (x) {} setTimeout(panelsScan, 0); }); }, true);
   // 1.27.0 (Container Engine Prompts no. 26, stage A): a pop-up drawn by the main-screen grid (FUNNEL: the grid engine draws it, nothing hand-built).
   // Panels Inside = 'pop <panel>' + Structure rows with Screen 'pop <panel>' -> the engine's own renderCanvas (ENG_RENDER) draws those rows into the box:
   // Sections = rows, Columns = columns, Lines = stacks, Cells = cells, Line height / Cell widths = the sizes. Items with Slot 'pop-part' hold the
@@ -18385,7 +18391,7 @@ PROOF_MODULES.define('autofill-test', core => {
   const popView = k => String(pSet(k).inside || '');   // Task M29 fix 4: the Screen named in Inside
   const popInside = k => { const v = popView(k); return !!v && popKind(v) === 'pop ' + k && (engineState.rows || []).some(r => r.view === v); };
   const popWarned = POP_WARNED;   // 1.28.0 (no. 34 #5): emptied on every sheet read (core/01)
-  function popGrid(el, k, parts, list) { if (!popInside(k)) { const v = popView(k); if (v && popKind(v) === 'pop ' + k && !popWarned[v]) { popWarned[v] = 1; say('Panels Inside "' + v + '": no Structure rows have that Screen; today\'s box used.', 'warn', 6000); } return false; }   // 1.27.2 (no. 32 #5): a typo Screen says so
+  function popGrid(el, k, parts, list) { const st0 = el.scrollTop; if (!popInside(k)) { const v = popView(k); if (v && popKind(v) === 'pop ' + k && !popWarned[v]) { popWarned[v] = 1; say('Panels Inside "' + v + '": no Structure rows have that Screen; today\'s box used.', 'warn', 6000); } return false; }   // 1.27.2 (no. 32 #5): a typo Screen says so
     if (!el.isConnected) document.body.appendChild(el);
     const main = document.getElementById('viewport-canvas-frame'), g = document.createElement('div'), H = window.EngineHooks = window.EngineHooks || {}, hk = H.stackHidden, view = popView(k);
     g.className = 'proof-pgrid'; { const old = el.querySelector(':scope > .proof-pgrid'); if (old) old.replaceWith(g); else { el.innerHTML = ''; el.appendChild(g); } }   // 1.27.1: a redraw keeps the Panels bar / resize handle
@@ -18410,13 +18416,16 @@ PROOF_MODULES.define('autofill-test', core => {
     g.querySelectorAll('.proof-ppart[data-empty]').forEach(q => { const c = q.closest('.grid-split-partition'); if (c) c.remove(); });
     g.querySelectorAll('.grid-stack-row').forEach(s => { if (!s.querySelector('.grid-split-partition')) s.remove(); }); g.querySelectorAll('.grid-row-band').forEach(b => { if (!b.querySelector('.grid-split-partition')) b.remove(); });   // 1.27.2 (no. 32 #8): no empty line / gap left
     g.querySelectorAll('[onclick]').forEach(x => x.removeAttribute('onclick'));   // taps go to the parts' own buttons (adjusting: core/16 capture click below)
+    // 1.28.1 (no. 37 #1): a Line grows to fit its words (the sheet's Line height is the least it takes), so wrapped text never runs into the next Line
+    if (g.getClientRects().length) Array.from(g.querySelectorAll('.grid-stack-row')).map(s => [s, s.getBoundingClientRect().height]).forEach(([s, h]) => { s.style.flex = '0 0 auto'; s.style.minHeight = Math.round(h) + 'px'; s.style.height = 'auto'; });
+    if (st0) el.scrollTop = st0;   // 1.28.1 (Task M37): a redraw (Delete, a tick) keeps the scroll place
     el.classList.add('proof-gpop'); el.dataset.inside = 'grid'; el.__pop = { k, parts, list }; el.dataset.popShown = String(maxN); return true; }
   // 1.27.1 (no. 26 stage A part 2): adjust INSIDE a grid pop-up. With the Adjust bar open (Tools > Adjust, or the gear's 'One item...'), a tap
   // on a cell of an open grid pop-up selects that cell (its buttons do not act) and the bar changes it like a main-screen cell (Width, Size,
   // Align, Label, Nudge; Save tweaks keeps it). Every redraw of the main screen redraws the open grid pop-ups, so the change shows at once.
   const popAdj = () => document.body.classList.contains('proof-adjusting');
   const popHold = t => popAdj() && !!(t && t.closest && t.closest('#proof-bar, .proof-gpop'));   // a tap on the bar never closes the pop-up being adjusted
-  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu'], ['paused calls', 'proof-paused'], ['follow-ups', 'proof-follow'], ['pick list', 'proof-pick']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop) { const st = el.scrollTop, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts, el.__pop.list)) { el.remove(); return; } el.scrollTop = st; Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
+  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu'], ['paused calls', 'proof-paused'], ['follow-ups', 'proof-follow'], ['pick list', 'proof-pick']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop && pVisible(el)) {   /* 1.28.1 (Antigravity 6C): a hidden box is not redrawn */ const st = el.scrollTop, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts, el.__pop.list)) { el.remove(); return; } el.scrollTop = st; Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
   document.addEventListener('click', e => { if (!popAdj()) return; const c = e.target && e.target.closest && e.target.closest('.proof-gpop .grid-split-partition[data-addr]'); if (!c) return;
     e.preventDefault(); e.stopPropagation(); const [r, ci, si, pi] = c.dataset.addr.split(',').map(Number); engineState.activeSelection = { rowIndex: r, containerIndex: ci, stackIndex: si, splitIndex: pi, tier: 'split' };
     try { renderCanvas(); } catch (x) {} try { barSync(); } catch (x) {} }, true);

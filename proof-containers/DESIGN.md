@@ -1485,6 +1485,21 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.28.1 FIX ROUND ON 1.28.0 + CLOSE X + LINES GROW TO FIT (Container Engine Brain, Prompts no. 37 row 38 + Antigravity no. 35 M36 + Task no. 36 M37), released 2026-12-12; no door change (door 43)
+- New Panels column 'Close X' (yes / blank = no): yes puts an X at the right of the pop-up's title bar; it closes the box exactly like
+  its own Close button (blank = today, no X). Works on any Panels row (paused calls, follow-ups, gear ...).
+- A pop-up Line grows to fit its words: the sheet's Line height is now the LEAST the Line takes, so a wrapped name never runs into the
+  next Line or its buttons (no. 37 #1, Danny's iPhone screenshot).
+- No shaded bands / cells inside grid pop-ups on phones (sticky hover / tap highlight) unless Adjust is open (no. 37 #2).
+- Comments pick list drawn by the grid scrolls as a whole when it is taller than the screen; Done can always be reached (M36 #1).
+- Adjust with a grid list open (pick list, paused calls, follow-ups): the list stays open, a tap on the Adjust bar never closes it, a tap
+  on its cell selects it (M36 #2, #3).
+- Follow-ups: after Show all, Close and open again = the grid list again (M36 #4, M37). Lists keep their scroll place on a redraw (M37).
+- Pop-ups that are not shown are not redrawn (M36 #5). Field menu's small grey lines keep 12 / 13 px with Inside set (M36 #6).
+- 'paused 02: title' (leading zero) = a footer note (M37). Engine unchanged.
+- Tests: test-proof-gridpop5.js T1-T8 (port 12680; 8/8 fail on 1.28.0, pass now); gridpop4 S7 tightened (real list parts = no note;
+  fails on 1.27.2). Short set 10 files 102/0 + mod-paused-calls 16/0.
+
 ## 1.28.0 LIST POP-UPS DRAWN BY THE GRID, STAGE B (Container Engine Brain, Prompts no. 26 row 27, stage B + no. 34 row 35 leftovers), released 2026-12-12; no door change (door 43)
 - The Paused calls list, the Follow-ups list and the comments pick list can now be drawn by the main-screen grid, the Entry-screen way:
   Structure Screen 'pop paused calls' / 'pop follow-ups' / 'pop pick list', one Line per list item, Items Slot 'pop-part' with Content
