@@ -936,6 +936,20 @@ body.proof-wheel-open #viewport-outer-scroller{overscroll-behavior:none}   /* 0.
 #proof-wheel .pw-mark{position:absolute;left:8px;right:8px;bottom:104px;height:52px;border-top:1px solid #22d3ee;border-bottom:1px solid #22d3ee;pointer-events:none}
 #proof-photosbox[data-closex]:not(.proof-gpop) .pp-x[data-p="close"],#proof-scanhist[data-closex]:not(.proof-gpop) button[data-h="close"]{display:none!important}   /* 1.31.1 (Antigravity M49): Close X = yes with today's box = one X (the bar's) */
 #proof-wheel .pw-dial{position:relative}#proof-wheel.proof-gpop .proof-pwrap.pw-top{border-bottom:0;padding:0;justify-content:center}#proof-wheel.proof-gpop .proof-pwrap.pw-top button{width:100%}#proof-wheel.proof-gpop .proof-ppart[data-part="wheel title"]{height:100%;display:flex;align-items:center;justify-content:center}   /* 1.31.0: the number wheel on the grid: the mark sits on the dial; Cancel / Done fill their cells */
+/* 1.35.0 (Container Engine Prompts no. 82): the boxes drawn by the grid in round 1. A cover (two tabs, the compare date) keeps its dim
+   backdrop; the grid takes the card look the inner box had. The photo viewer's arrows sit in their own cells (not over the photo). */
+#proof-tabcover.proof-gpop > .proof-pgrid{max-width:320px;width:calc(100% - 32px);margin:auto;padding:18px;border:1px solid #38bdf8;border-radius:12px;background:#0b1626;box-sizing:border-box}
+#proof-tabcover.proof-gpop .proof-ppart[data-part="tabs button"] button{width:100%;min-height:44px}
+#proof-hc-pop.proof-gpop > .proof-pgrid{background:var(--th-section,#0f172a);color:var(--th-text,#e2e8f0);border:1px solid var(--th-line,#334155);border-radius:14px 14px 0 0;width:100%;max-width:560px;max-height:75vh;overflow:auto;padding:12px 14px 18px;box-sizing:border-box;font:14px system-ui,sans-serif}
+#proof-hc-pop.proof-gpop .hcp-lines{display:block;width:100%}
+#proof-photoview.proof-gpop > .proof-pgrid{flex:1;padding:calc(env(safe-area-inset-top,0px) + 6px) 10px calc(env(safe-area-inset-bottom,0px) + 10px)}
+#proof-photoview.proof-gpop .pv-prev,#proof-photoview.proof-gpop .pv-next{position:static;width:100%}
+#proof-photoview.proof-gpop .pv-img{max-height:70vh}
+#proof-photoview.proof-gpop .pv-top,#proof-photoview.proof-gpop .pv-cap{padding:0}
+#proof-tpl.proof-gpop .proof-ppart[data-part="tpl list"] .pt-seg button,#proof-tpl.proof-gpop .proof-ppart[data-part="tpl list"] .pt-sec{font-size:13px!important;text-align:left!important}
+#proof-check.proof-gpop .proof-ppart[data-part^="day "] .pc-sec button{font-size:14px!important;text-align:center!important}
+#proof-tpl.proof-gpop .proof-ppart[data-part="tpl list"] .pt-seg button{text-align:center!important}
+#proof-diff.proof-gpop .proof-ppart button,#proof-signin.proof-gpop .proof-ppart > .proof-pwrap.ps-acts button,#proof-tpl.proof-gpop .proof-pwrap.pt-acts button{width:100%;margin:0}
 #proof-cap.proof-gpop .proof-pwrap.pc-top{position:static}#proof-cap.proof-gpop .proof-pwrap.pc-foot{position:static;margin:0!important;padding:0!important;background:transparent!important;border:0!important}#proof-cap.proof-gpop .proof-pwrap.pc-foot button{width:100%}#proof-cap.proof-gpop .grid-stack-row:has(.pc-repick[hidden]):not(:has(.grid-split-partition + .grid-split-partition)){display:none!important}   /* 1.31.0: the capacitor editor on the grid: the footer Line is the grid's (Freeze bottom); a hidden 'pick how' Line takes no room */
 #viewport-canvas-frame .proof-face:focus-within{outline:2px solid #22d3ee;border-color:#22d3ee}
 #viewport-canvas-frame .proof-box{width:100%;min-width:0;box-sizing:border-box;border:0;outline:none;background:transparent;color:#e2e8f0;padding:7px 0;-webkit-user-select:text;user-select:text}
@@ -1453,6 +1467,7 @@ body.light-theme #proof-wheel .pw-top button{border:1px solid #bacade!important;
 body.light-theme #proof-wheel .pw-top .pw-done{color:#085d6b!important}
 body.light-theme #proof-wheel .pw-title{color:#47556a!important}
 body.light-theme #proof-wheel .pw-item{color:#3d5677!important}
+body.light-theme #proof-tabcover.proof-gpop > .proof-pgrid{background-color:#eff4fa!important}
 body.light-theme #viewport-canvas-frame .proof-box{color:#3d5677!important}
 body.light-theme #viewport-canvas-frame .grid-split-partition.proof-inc{color:#545454!important}
 body.light-theme #viewport-canvas-frame .proof-face.proof-cm{border-color:#c2cad6!important;background-color:#eff2f9!important}
@@ -4431,7 +4446,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.34.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.35.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4441,7 +4456,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.34.2', stamp: '2026-12-13 11:13:04', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.35.0', stamp: '2026-12-13 11:49:24', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -9696,7 +9711,10 @@ PROOF_MODULES.define('history-compare', core => {
     let el = document.getElementById('proof-hc-pop'); if (el) el.remove(); el = document.createElement('div'); el.id = 'proof-hc-pop'; el.setAttribute('role', 'dialog');
     el.innerHTML = '<div class="hcp"><div class="hcp-h"><span>' + esc(c.today ? T('hc.today') : c.head) + (c.sub ? ' · ' + esc(c.sub) : '') + '</span><button type="button" data-hcp="x">' + esc(T('hc.pop.close')) + '</button></div>'
       + (L.length ? L.map(x => '<div class="hcp-l"><b>' + esc(x.k) + '</b>' + esc(x.v) + '</div>').join('') : '<div class="hcp-l">' + esc(T('hc.pop.none')) + '</div>') + '</div>';
-    el.addEventListener('click', e => { if (e.target === el || (e.target.closest && e.target.closest('[data-hcp="x"]'))) { e.preventDefault(); e.stopPropagation(); closePop(); } }); document.body.appendChild(el); }
+    el.addEventListener('click', e => { if (e.target === el || (e.target.closest && e.target.closest('[data-hcp="x"]'))) { e.preventDefault(); e.stopPropagation(); closePop(); } }); document.body.appendChild(el);
+    // 1.35.0 (Container Engine Prompts no. 82): Panels 'compare date' Inside = the grid places the title, the close button and the lines (one part)
+    if (core.popOn && core.popOn('compare date')) { const q = c => el.querySelector(c) || '', ls = document.createElement('div'); ls.className = 'hcp-lines'; el.querySelectorAll('.hcp-l').forEach(x => ls.appendChild(x)); const h = el.querySelector('.hcp'); if (h) h.appendChild(ls);
+      core.popKids(el, 'compare date', { 'hcdate title': q('.hcp-h span'), 'hcdate x': q('.hcp-h [data-hcp="x"]'), 'hcdate lines': ls }); } }
   function closePop() { const el = document.getElementById('proof-hc-pop'); if (el) el.remove(); }   // 1.26.8 (no. 20, Task row 19 M): the one way to close the date pop-up (the Panels frame uses it too)
   const sysOf = r => A().hg(r, 'System Id') || 'A';
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -10964,7 +10982,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.34.2';
+  const PROOF_VERSION = '1.35.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -11030,7 +11048,16 @@ PROOF_MODULES.define('autofill-test', core => {
     'pop filter': ['filter title', 'filter read', 'filter list', 'filter wheels', 'filter fractions', 'filter typing', 'filter add', 'filter type', 'filter cancel', 'filter clear', 'filter done'],
     // 1.31.0 (Danny 2026-12-13 00:00): the capacitor editor and the number wheel split into pieces the sheet places; the math and the wheel spin stay in code
     'pop capacitor': ['cap tabs', 'cap add', 'cap summary', 'cap rated', 'cap load', 'cap load result', 'cap bench', 'cap bench result', 'cap pick how', 'cap tools', 'cap report', 'cap undo', 'cap done'],
-    'pop number wheel': ['wheel cancel', 'wheel title', 'wheel done', 'wheel last', 'wheel dial'] };
+    'pop number wheel': ['wheel cancel', 'wheel title', 'wheel done', 'wheel last', 'wheel dial'],
+    // 1.35.0 (Container Engine Prompts no. 82, round 1; Danny 2026-12-13 11:22 'let's get the stuff going'): the last boxes drawn by their own code.
+    // Same way as 1.30.0: the box builds its pieces, the grid places them (a list that flows = one part, like 'photos list'); Inside blank = today
+    'pop file card': ['card title', 'card file', 'card entered', 'card hint', 'card conflict', 'card photo view', 'card keep', 'card take', 'card typo', 'card new', 'card leave', 'card follow', 'card later', 'card photo', 'card back'],
+    'pop sign in': ['signin title', 'signin x', 'signin who', 'signin role', 'signin look', 'signin device', 'signin message', 'signin switch', 'signin google', 'signin pass', 'signin out', 'signin door', 'signin test'],
+    'pop templates': ['tpl title', 'tpl x', 'tpl pick', 'tpl info', 'tpl use', 'tpl copy', 'tpl reset', 'tpl save', 'tpl owner', 'tpl new name', 'tpl list'],
+    'pop day list': ['day title', 'day x', 'day info', 'day new', 'day file', 'day maybe', 'day own'],
+    'pop compare date': ['hcdate title', 'hcdate x', 'hcdate lines'],
+    'pop photo viewer': ['viewer count', 'viewer x', 'viewer photo', 'viewer caption', 'viewer prev', 'viewer next'],
+    'pop two tabs': ['tabs text', 'tabs button'] };
   const POP_LISTS = { 'pop paused calls': ['paused', ['title', 'when', 'resume', 'delete']], 'pop follow-ups': ['follow', ['item', 'remove']], 'pop pick list': ['pick', ['item']], 'pop scan history': ['history', ['item']], 'pop pmi notes': ['note', ['under', 'row']], 'pop add system': ['addsys', ['choice']] };
   // a list item's part: { kind, prefix, n, part } or null ('paused 3: resume' -> item 3's Resume)
   const popListPart = name => { const m = /^([a-z-]+) ([1-9]\d?): ([a-z]+)$/.exec(String(name || '').toLowerCase().trim()); if (!m) return null;
@@ -11039,7 +11066,11 @@ PROOF_MODULES.define('autofill-test', core => {
   const POP_FS = { 'gear note': 12, 'pick who': 11, 'pick save': 13, 'follow title': 17, 'follow item': 14, 'follow remove': 13, 'paused when': 13,
     'photos call': 13, 'photos x': 22, 'photos status': 13, 'history back': 14, 'history bench': 14, 'history x': 14, 'history more': 13, 'history prev': 14, 'history of': 13, 'history next': 14, 'history facts': 13,
     'notes title': 16, 'notes sub': 13, 'note under': 12, 'filter read': 18, 'filter fractions': 14, 'filter add': 14, 'filter type': 14, 'filter cancel': 14, 'filter clear': 14, 'filter done': 14, 'ctw cancel': 14, 'ctw use': 14,
-    'cap tabs': 14, 'cap add': 12, 'cap summary': 14, 'cap rated': 14, 'cap load': 14, 'cap load result': 13, 'cap bench': 14, 'cap bench result': 13, 'cap pick how': 14, 'cap tools': 14, 'cap report': 12, 'cap undo': 14, 'cap done': 14, 'wheel cancel': 14, 'wheel title': 13, 'wheel done': 14, 'wheel last': 13, 'wheel dial': 26 };   // 1.31.0: today's sizes   // 1.30.0   // 1.29.0: today's sizes
+    'cap tabs': 14, 'cap add': 12, 'cap summary': 14, 'cap rated': 14, 'cap load': 14, 'cap load result': 13, 'cap bench': 14, 'cap bench result': 13, 'cap pick how': 14, 'cap tools': 14, 'cap report': 12, 'cap undo': 14, 'cap done': 14, 'wheel cancel': 14, 'wheel title': 13, 'wheel done': 14, 'wheel last': 13, 'wheel dial': 26,
+    // 1.35.0: today's sizes (Prompts no. 82 round 1)
+    'card hint': 13, 'card conflict': 13, 'signin title': 16, 'signin x': 22, 'signin who': 14, 'signin role': 14, 'signin look': 13, 'signin device': 13, 'signin message': 13, 'signin pass': 14, 'signin out': 14, 'signin door': 12, 'signin test': 12,
+    'tpl title': 16, 'tpl x': 22, 'tpl pick': 14, 'tpl info': 13, 'tpl use': 14, 'tpl copy': 14, 'tpl reset': 14, 'tpl save': 14, 'tpl owner': 13, 'tpl new name': 14, 'day x': 24, 'day info': 13,
+    'hcdate title': 14, 'hcdate x': 14, 'hcdate lines': 14, 'viewer count': 14, 'viewer x': 24, 'viewer prev': 34, 'viewer next': 34, 'tabs text': 16, 'tabs button': 16 };   // 1.31.0: today's sizes   // 1.30.0   // 1.29.0: today's sizes
   const popPartFs = name => { const l = popListPart(name); return POP_FS[l ? l.prefix + ' ' + l.part : String(name || '').toLowerCase()] || 15; };
   // a pop Screen = 'pop <panel>' or a second design 'pop <panel> <more words>' (Task M29 fix 4: Panels Inside picks one); '' = not a pop-up this page knows
   const popKind = sc => Object.keys(POP_PARTS).filter(k => sc === k || sc.indexOf(k + ' ') === 0).sort((a, b) => b.length - a.length)[0] || '';
@@ -11933,6 +11964,8 @@ PROOF_MODULES.define('autofill-test', core => {
       : '<div class="ptc-box"><p>This page is also open in another tab.</p><button type="button" data-t="here">' + esc(T('c03.continue')) + '</button></div>';
     el.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; e.stopPropagation(); tabClaim(); try { location.reload(); } catch (x) {} });
     (document.body || document.documentElement).appendChild(el);
+    // 1.35.0 (Prompts no. 82): Panels 'two tabs' Inside = the grid places the words and the button (blank = today's cover)
+    try { if (popView('two tabs')) popKids(el, 'two tabs', { 'tabs text': el.querySelector('.ptc-box p') || '', 'tabs button': el.querySelector('.ptc-box [data-t]') || '' }); } catch (x) {}
   }
   window.addEventListener('storage', e => {
     if (e.key === TAB_PING && TAB.owner && !TAB.passive) { const p = tabRead(e.newValue); if (p && p.id !== TAB.id) tabPut(TAB_PONG, { id: TAB.id, to: p.id }); }
@@ -12984,7 +13017,10 @@ PROOF_MODULES.define('autofill-test', core => {
     const slot = el.querySelector('.ps-gslot'); if (keep) slot.replaceWith(keep); else slot.outerHTML = '<div class="ps-gbtn"></div>';
     // 0.73.1 (Danny 11:29): signed in = a 'Switch account' button; Google's own button shows after it is tapped (Google's button text cannot be changed)
     const gb = el.querySelector('.ps-gbtn'), on = signedIn() && !switchOpen; if (gb) gb.classList.toggle('ps-hide', on);
-    if (on && gb) gb.insertAdjacentHTML('beforebegin', '<button type="button" class="ps-switch" data-g="switch">' + esc(T('auth.switch')) + '</button>'); }
+    if (on && gb) gb.insertAdjacentHTML('beforebegin', '<button type="button" class="ps-switch" data-g="switch">' + esc(T('auth.switch')) + '</button>');
+    // 1.35.0 (Prompts no. 82): Panels 'sign in' Inside = the grid places its pieces (Google's own button keeps its box; blank = today's box)
+    if (popView('sign in')) { const q = c => el.querySelector(c) || ''; popKids(el, 'sign in', { 'signin title': q('.pt-head b'), 'signin x': q('.pt-head [data-g="close"]'), 'signin who': q('.ps-who'), 'signin role': q('.ps-rolebad'), 'signin look': q('.ps-look'),
+      'signin device': q('.ps-dev'), 'signin message': q('.ps-gmsg'), 'signin switch': q('.ps-switch'), 'signin google': q('.ps-gbtn'), 'signin pass': q('.ps-acts [data-g="pass"]'), 'signin out': q('.ps-acts [data-g="out"]'), 'signin door': q('.ps-door'), 'signin test': q('.ps-test') }); } }
   let switchOpen = false;
   document.addEventListener('click', e => { const el = document.getElementById('proof-signin'); if (!el || !el.contains(e.target)) return; const b = e.target.closest('[data-g]'); if (!b) return; e.preventDefault(); e.stopPropagation();
     if (b.dataset.g === 'switch') { switchOpen = true; paintSignin(); return; }   // 0.73.1
@@ -13003,7 +13039,7 @@ PROOF_MODULES.define('autofill-test', core => {
   document.addEventListener('pointerdown', e => { const t = e.target; if (!t || !t.closest || t.closest('#proof-msg, #proof-testbar, #proof-ask, #proof-diff, #proof-pdim')) return;
     [['sign in', 'proof-signin', () => closeSignin()], ['templates', 'proof-tpl', () => closeTpl()]].forEach(([k, id, close]) => { const o = document.getElementById(id), a = document.activeElement;
       if (o && a && o.contains(a) && /^(INPUT|TEXTAREA)$/.test(a.tagName)) { try { a.blur(); } catch (x) {} return; }   // 0.78.0 (Task no. 247 T4): typing in the box: the outside tap only closes the keyboard
-      if (o && !o.contains(t) && pOut(k)) close(); }); }, true);
+      if (o && !o.contains(t) && pOut(k) && !popHold(t)) close(); }); }, true);   // 1.35.0: never while its own gear box / the Adjust bar works on it
   // ---------- 0.76.0 (Prompts no. 238 F4): TEST MODE (per phone, Tools > Sign in > Test mode). Scan, review, Fill, the match, Find and the
   // Report work; NOTHING of a call touched in test mode goes to the sheet (never queued, even after test mode is off; New starts clean);
   // Add place / new site / edit site are refused. An amber strip at the very top says so (tap = turn it off). Already queued rows still send.
@@ -13086,6 +13122,9 @@ PROOF_MODULES.define('autofill-test', core => {
         h += '<div class="pt-row' + (lit ? ' lit' : '') + '" data-f="' + esc(F.id) + '"><span class="pt-name">' + esc(F.name || F.id) + (lit ? ' <i>' + esc(T('tpl.mine')) + '</i>' : '') + '</span><span class="pt-seg" role="group">' +
           ['hide', 'show', 'pin'].map(k => '<button type="button" data-m="' + k + '"' + (m === k ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + (k === 'pin' && F.noReport ? ' disabled' : '') + '>' + esc(T('tpl.' + k)) + '</button>').join('') + '</span></div>'; }); });
     const keep = el.scrollTop; el.innerHTML = h + '</div>'; el.scrollTop = keep;
+    // 1.35.0 (Prompts no. 82): Panels 'templates' Inside = the grid places its pieces (the field list stays one part, it scrolls with the box)
+    if (popView('templates')) { const q = c => el.querySelector(c) || ''; if (popKids(el, 'templates', { 'tpl title': q('.pt-head b'), 'tpl x': q('.pt-head [data-t="close"]'), 'tpl pick': q('.pt-pick'), 'tpl info': q('.pt-info'),
+      'tpl use': q('.pt-acts [data-t="use"]'), 'tpl copy': q('.pt-acts [data-t="copy"]'), 'tpl reset': q('.pt-acts [data-t="reset"]'), 'tpl save': q('.pt-acts [data-t="save"]'), 'tpl owner': q('.pt-own'), 'tpl new name': q('.pt-copyrow'), 'tpl list': q('.pt-list') })) return; }
     const tp = el.querySelector('.pt-top'); if (tp) el.style.setProperty('--pth', Math.round(tp.getBoundingClientRect().height) + 'px'); }
   function tplApplyNow() { try { applyVis(); paintInc(); paintReport(); paintNotes(); } catch (e) {} }
   document.addEventListener('click', e => { const el = document.getElementById('proof-tpl'); if (!el || !el.contains(e.target)) return; const b = e.target.closest('button'); if (!b || b.disabled) return; e.preventDefault(); e.stopPropagation();
@@ -14781,11 +14820,14 @@ PROOF_MODULES.define('autofill-test', core => {
     const btn = (d, c, t, h) => '<button type="button" data-d="' + d + '" data-i="' + c.i + '"' + (h != null ? ' data-h="' + h + '"' : '') + (c.st && d !== 'close' ? ' disabled' : '') + '>' + esc(T(t)) + '</button>';
     let h = '<div class="pt-head"><b>' + esc(T('day.title', { n: C.length })) + '</b><button type="button" data-d="close" aria-label="' + esc(T('tpl.close')) + '">×</button></div>' + (dayBusy ? '<div class="pc-info">' + esc(T('day.adding')) + '</div>' : '');
     const nw = by('new'), fl = by('file'), mb = by('maybe'), ow = by('own');
-    h += '<div class="pc-sec"><div class="pc-h">' + esc(T('day.new', { n: nw.length })) + (nw.some(c => !c.st) ? ' <button type="button" data-d="all" class="pc-all">' + esc(T('day.addall', { n: nw.filter(c => !c.st).length })) + '</button>' : '') + '</div>' + nw.map(c => '<div class="pc-row" data-b="new">' + line(c) + st(c) + '<div class="pc-btns">' + btn('add', c, 'day.add') + '</div></div></div>').join('') + '</div>';
-    h += '<div class="pc-sec"><div class="pc-h">' + esc(T('day.file', { n: fl.length })) + '</div>' + fl.map(c => '<div class="pc-row" data-b="file">' + line(c) + '<div class="pc-on">' + esc(T('day.onfile', { p: c.m.hit.title })) + '</div>' + st(c) + '<div class="pc-btns">' + btn('skip', c, 'day.skip') + btn('start', c, 'day.start') + '</div></div></div>').join('') + '</div>';
-    h += '<div class="pc-sec"><div class="pc-h">' + esc(T('day.maybe', { n: mb.length })) + '</div>' + mb.map(c => '<div class="pc-row" data-b="maybe">' + line(c) + (c.m.maybe || []).slice(0, 3).map((x, k) => '<div class="pc-side"><div class="pc-l">' + esc(T('day.fromlist')) + '<br>' + esc(c.name) + '<br>' + esc(c.address) + '</div><div class="pc-r">' + esc(T('day.onfile0')) + '<br>' + esc(x.title) + '<br><i>' + esc(T('wo.why.' + x.why)) + '</i></div></div>' + st(c) + '<div class="pc-btns">' + btn('same', c, 'day.same', k) + btn('newp', c, 'day.newp', k) + '</div>').join('') + '</div></div>').join('') + '</div>';
-    if (ow.length) h += '<div class="pc-sec"><div class="pc-h">' + esc(T('day.own', { n: ow.length })) + '</div>' + ow.map(c => '<div class="pc-row" data-b="own">' + line(c) + '</div></div>').join('') + '</div>';
-    const keep = el.scrollTop; el.innerHTML = h; el.scrollTop = keep; }
+    h += '<div class="pc-sec" data-sec="new"><div class="pc-h">' + esc(T('day.new', { n: nw.length })) + (nw.some(c => !c.st) ? ' <button type="button" data-d="all" class="pc-all">' + esc(T('day.addall', { n: nw.filter(c => !c.st).length })) + '</button>' : '') + '</div>' + nw.map(c => '<div class="pc-row" data-b="new">' + line(c) + st(c) + '<div class="pc-btns">' + btn('add', c, 'day.add') + '</div></div></div>').join('') + '</div>';
+    h += '<div class="pc-sec" data-sec="file"><div class="pc-h">' + esc(T('day.file', { n: fl.length })) + '</div>' + fl.map(c => '<div class="pc-row" data-b="file">' + line(c) + '<div class="pc-on">' + esc(T('day.onfile', { p: c.m.hit.title })) + '</div>' + st(c) + '<div class="pc-btns">' + btn('skip', c, 'day.skip') + btn('start', c, 'day.start') + '</div></div></div>').join('') + '</div>';
+    h += '<div class="pc-sec" data-sec="maybe"><div class="pc-h">' + esc(T('day.maybe', { n: mb.length })) + '</div>' + mb.map(c => '<div class="pc-row" data-b="maybe">' + line(c) + (c.m.maybe || []).slice(0, 3).map((x, k) => '<div class="pc-side"><div class="pc-l">' + esc(T('day.fromlist')) + '<br>' + esc(c.name) + '<br>' + esc(c.address) + '</div><div class="pc-r">' + esc(T('day.onfile0')) + '<br>' + esc(x.title) + '<br><i>' + esc(T('wo.why.' + x.why)) + '</i></div></div>' + st(c) + '<div class="pc-btns">' + btn('same', c, 'day.same', k) + btn('newp', c, 'day.newp', k) + '</div>').join('') + '</div></div>').join('') + '</div>';
+    if (ow.length) h += '<div class="pc-sec" data-sec="own"><div class="pc-h">' + esc(T('day.own', { n: ow.length })) + '</div>' + ow.map(c => '<div class="pc-row" data-b="own">' + line(c) + '</div></div>').join('') + '</div>';
+    const keep = el.scrollTop; el.innerHTML = h; el.scrollTop = keep;
+    // 1.35.0 (Prompts no. 82): Panels 'day list' Inside = the grid places the title, X, the busy line and each group of cards (a group = one part)
+    if (popView('day list')) { const q = c => el.querySelector(c) || ''; popKids(el, 'day list', { 'day title': q('.pt-head b'), 'day x': q('.pt-head [data-d="close"]'), 'day info': q('.pc-info'),
+      'day new': q('.pc-sec[data-sec="new"]'), 'day file': q('.pc-sec[data-sec="file"]'), 'day maybe': q('.pc-sec[data-sec="maybe"]'), 'day own': q('.pc-sec[data-sec="own"]') }); } }
   let dayBusy = false;
   async function dayPlaces(L) { const url = scriptUrl(); if (!url || dayBusy) return; if (testBlock()) return;   // 0.76.0 (F4)
     if (needSign() && !signedIn()) { say(T('auth.first'), 'warn', 8000); return; } dayBusy = true; paintCheck();
@@ -17820,6 +17862,10 @@ PROOF_MODULES.define('autofill-test', core => {
       (d.hint ? '<div class="pd-hint">' + esc(d.hint) + '</div>' : '') + (d.conflict ? '<div class="pd-hint pd-conflict">' + esc(d.conflict) + '</div>' : '') + '<div class="pd-photo-view"></div>' +
       '<div class="pd-btns">' + (d.plan ? btn('keep', T('diff.keepmine')) + btn('take', T('diff.takesheet')) + btn('later', T('diff.later')) + (mode === 'close' ? btn('back', T('diff.back'), 'pd-back') : '') + '</div>' : '') + (d.plan ? '' : btn('typo', T('diff.typo')) + (contact ? '' : btn(house ? 'newCust' : 'newEquip', house ? T('diff.newcust') : T('diff.newequip'))) + (mode === 'close' ? btn('leave', T('diff.leave')) + btn('follow', T('diff.follow')) : (d.followup ? btn('leave', T('diff.leave')) : '') + btn('later', T('diff.later'))) +   /* 0.58.1 (B, Task R2): the Labels tab */   /* 0.29.0: a reopened follow-up can be settled with Leave as is */
       '<label class="pd-photo">' + esc(T('diff.photo')) + '<input type="file" accept="image/*" hidden></label>' + (mode === 'close' ? btn('back', T('diff.back'), 'pd-back') : '') + '</div>');   // 0.33.1 (R3): a plan line has its own 3 choices
+    // 1.35.0 (Prompts no. 82): Panels 'file card' Inside = the grid places the card's pieces (each button its own cell; blank = today's card)
+    if (popView('file card')) { const q = c => el.querySelector(c) || '', cols = el.querySelectorAll('.pd-cols > div'), ch = c => el.querySelector('.pd-btns [data-choice="' + c + '"]') || '';
+      popKids(el, 'file card', { 'card title': q('.pd-title'), 'card file': cols[0] || '', 'card entered': cols[1] || '', 'card hint': q('.pd-hint:not(.pd-conflict)'), 'card conflict': q('.pd-conflict'), 'card photo view': q('.pd-photo-view'),
+        'card keep': ch('keep'), 'card take': ch('take'), 'card typo': ch('typo'), 'card new': ch('newCust') || ch('newEquip'), 'card leave': ch('leave'), 'card follow': ch('follow'), 'card later': ch('later'), 'card photo': q('.pd-btns .pd-photo'), 'card back': ch('back') }); }
     el.dataset.id = id; el.dataset.mode = mode; el.style.display = ''; cardFor = { id, mode, next, view: currentView };   // 0.30.1 (R7): the screen it belongs to
     try { document.activeElement && document.activeElement.blur && document.activeElement.blur(); } catch (e) {}
   }
@@ -18193,7 +18239,7 @@ PROOF_MODULES.define('autofill-test', core => {
       reportOrder: () => (callView.order || []).slice(),   /* 1.09.0 (no. 340 #6): the report's own order (the arrows), notes included */
       setValChecked: (id, v) => { if (v === '' || v == null) delete call[id]; else call[id] = v; lsSet(K.call, call); try { refreshDiff(id); paintDiffs(); } catch (e) {} },   /* 0.98.1: + the file check of that box (mfg-date) */ applyVis: () => applyVis(), bullet: () => BUL(),
       closeBoxes: () => closeAllBoxes(),
-      popGrid: (el, k, parts, list) => popGrid(el, k, parts, list),   // 1.28.0 (no. 26 stage B): a list pop-up drawn by the grid (false = draw today's box)
+      popGrid: (el, k, parts, list) => popGrid(el, k, parts, list), popKids: (el, k, parts) => popKids(el, k, parts), popOn: k => !!popView(k),   /* 1.35.0: Panels Inside names a Screen for this box */   // 1.28.0 (no. 26 stage B): a list pop-up drawn by the grid (false = draw today's box)
       // follow-ups (0.91.0, split stage 2, no. 292): the call / view on screen, the reopen steps exactly as before, the file-check cards
       liveCall: () => call, liveView: () => callView,
       reopenCall: (c, v) => { call = c; callView = Object.assign(VIEW_DEFAULT(), v || {}, { needCust: false }); lsSet(K.call, call); saveView(); try { applyFolds(engineState); } catch (e) {} goView('entry'); },
@@ -18536,7 +18582,9 @@ PROOF_MODULES.define('autofill-test', core => {
     const src = phSrc(x); if (!src && x.fileId && !phRemote[x.id] && !phGone[x.id]) { say(T('ph.lost'), 'info', 4000); phFetch(x, false); }
     v.innerHTML = '<div class="pv-top"><span>' + (i + 1) + ' / ' + l.length + '</span><button type="button" data-v="close" aria-label="' + esc(T('ui.close')) + '">×</button></div><div class="pv-img">' + (src ? '<img alt="" data-pv="' + x.id + '" data-full="1" src="' + esc(src) + '">' : '<div class="pp-nopic">' + esc(T(phGone[x.id] || !x.fileId ? 'ph.nopic' : 'ph.getting')) + '</div>') + '</div>' +
       '<div class="pv-cap"><b>' + esc(x.label) + '</b>' + (x.note ? ' · ' + esc(x.note) : '') + '<br><span>' + esc(x.sysLabel + ' · ' + x.taken) + '</span>' + (x.scanKey && M('scan-history').capFor ? MC('scan-history', 'capFor', x.scanKey) || '' : '') /* hook: scan-history (0.93.0): what the scan read */ + '</div>' +
-      (l.length > 1 ? '<button type="button" class="pv-prev" data-v="prev" aria-label="' + esc(T('ph.prev')) + '">‹</button><button type="button" class="pv-next" data-v="next" aria-label="' + esc(T('ph.next')) + '">›</button>' : ''); }
+      (l.length > 1 ? '<button type="button" class="pv-prev" data-v="prev" aria-label="' + esc(T('ph.prev')) + '">‹</button><button type="button" class="pv-next" data-v="next" aria-label="' + esc(T('ph.next')) + '">›</button>' : '');
+    // 1.35.0 (Prompts no. 82): Panels 'photo viewer' Inside = the grid places the count, X, the photo, its words and ‹ › (pinch / swipe stay in code)
+    if (popView('photo viewer')) { const q = c => v.querySelector(c) || ''; popKids(v, 'photo viewer', { 'viewer count': q('.pv-top span'), 'viewer x': q('.pv-top [data-v="close"]'), 'viewer photo': q('.pv-img'), 'viewer caption': q('.pv-cap'), 'viewer prev': q('.pv-prev'), 'viewer next': q('.pv-next') }); } }
   function phViewStep(n) { const l = phViewList(), i = l.findIndex(x => x.id === phVi); if (!l.length) return; phVi = l[(i + n + l.length) % l.length].id; const v = document.getElementById('proof-photoview'); if (v) v.classList.remove('zoom'); phViewPaint(); }
   document.addEventListener('click', e => { const im = e.target && e.target.closest && e.target.closest('#proof-scan img[data-scv]'); if (!im) return; e.preventDefault(); e.stopPropagation(); scanView(im.dataset.scv); }, true);   // 0.85.0
   function phViewClose() { const v = document.getElementById('proof-photoview'); if (v) { v.style.display = 'none'; v.dataset.pvi = ''; v.classList.remove('pinched'); } phPinch.s = 1; phPinch.x = phPinch.y = 0; phPinch.g = null; phPinch.moved = false; phVi = null; phTemp = null; }   // 0.85.3 (#4): never reopens zoomed
@@ -19002,13 +19050,19 @@ PROOF_MODULES.define('autofill-test', core => {
         const T = top > 0 && top < H * 0.8 ? (top + 4) + 'px' : '', B = bot > 0 && bot < H * 0.8 ? (bot + 4) + 'px' : ''; if (el.style.scrollPaddingTop !== T) el.style.scrollPaddingTop = T; if (el.style.scrollPaddingBottom !== B) el.style.scrollPaddingBottom = B; };
       if (pt || pb) { pad(); if (!el.__psnap) { el.__psnap = 1; el.addEventListener('scroll', () => { try { el.__padfn && el.__padfn(); } catch (e) {} }, { passive: true }); } el.__padfn = pad; } else el.__padfn = null; }
     el.classList.add('proof-gpop'); el.dataset.inside = 'grid'; el.__pop = { k, parts, list }; el.dataset.popShown = String(maxN); return true; }
+  // 1.35.0 (Prompts no. 82): one call for a box whose parts are its OWN elements (picked by the box's code): Inside blank = nothing happens;
+  // the grid could not draw it = the box's own children go back exactly as they were (today's box), never a half-moved box
+  function popKids(el, k, parts) { if (!el || !popView(k)) return false; const kids = Array.from(el.childNodes);
+    if (popGrid(el, k, parts)) return true;
+    el.classList.remove('proof-gpop'); delete el.dataset.inside; el.__pop = null;
+    if (!kids.every(x => x.parentNode === el)) { el.innerHTML = ''; kids.forEach(x => el.appendChild(x)); } return false; }
   // 1.27.1 (no. 26 stage A part 2): adjust INSIDE a grid pop-up. With the Adjust bar open (Tools > Adjust, or the gear's 'One item...'), a tap
   // on a cell of an open grid pop-up selects that cell (its buttons do not act) and the bar changes it like a main-screen cell (Width, Size,
   // Align, Label, Nudge; Save tweaks keeps it). Every redraw of the main screen redraws the open grid pop-ups, so the change shows at once.
   const popAdj = () => document.body.classList.contains('proof-adjusting');
   const popHold = t => !!(t && t.closest) && ((popAdj() && !!t.closest('#proof-bar, .proof-gpop')) || !!(gearScope && gearScope.kind === 'pop') || !!t.closest('#proof-gmenu.proof-gpopscope'));   // a tap on the bar never closes the pop-up being adjusted; 1.34.0: nor any tap while a pop-up's gear box is open
   const popKeep = () => popAdj() || !!(gearScope && gearScope.kind === 'pop') || gearOpening;   // 1.34.0: a pop-up being adjusted from its gear stays open through redraws
-  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu'], ['paused calls', 'proof-paused'], ['follow-ups', 'proof-follow'], ['pick list', 'proof-pick'], ['photos', 'proof-photosbox'], ['scan history', 'proof-scanhist'], ['long text', 'proof-longtext'], ['pmi notes', 'proof-pnotes'], ['add system', 'proof-addsys'], ['call type wheel', 'proof-ctwheel'], ['filter', 'proof-filter'], ['capacitor', 'proof-cap'], ['number wheel', 'proof-wheel']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop && pVisible(el) && !(document.activeElement && el.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) {   /* 1.29.1 (Antigravity M41 #2, Task M42): never redrawn while typing in it (a photo note is kept) */   /* 1.28.1 (Antigravity 6C): a hidden box is not redrawn */ const st = el.scrollTop, fa = document.activeElement && el.contains(document.activeElement) ? document.activeElement : null, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts, el.__pop.list)) { if (k === 'gear' && gearScope) { gearUnscope(); return; } el.remove(); return; }   /* 1.32.1 (Task M62): the Adjust parts go back to the bar */ el.scrollTop = st; if (fa && fa.isConnected && el.contains(fa) && document.activeElement !== fa) try { fa.focus({ preventScroll: true }); } catch (x) {}   /* 1.30.2 (Task M45): a focused button / select keeps focus */ Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
+  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu'], ['paused calls', 'proof-paused'], ['follow-ups', 'proof-follow'], ['pick list', 'proof-pick'], ['photos', 'proof-photosbox'], ['scan history', 'proof-scanhist'], ['long text', 'proof-longtext'], ['pmi notes', 'proof-pnotes'], ['add system', 'proof-addsys'], ['call type wheel', 'proof-ctwheel'], ['filter', 'proof-filter'], ['capacitor', 'proof-cap'], ['number wheel', 'proof-wheel'], ['file card', 'proof-diff'], ['sign in', 'proof-signin'], ['templates', 'proof-tpl'], ['day list', 'proof-check'], ['compare date', 'proof-hc-pop'], ['photo viewer', 'proof-photoview'], ['two tabs', 'proof-tabcover']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop && pVisible(el) && !(document.activeElement && el.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) {   /* 1.29.1 (Antigravity M41 #2, Task M42): never redrawn while typing in it (a photo note is kept) */   /* 1.28.1 (Antigravity 6C): a hidden box is not redrawn */ const st = el.scrollTop, fa = document.activeElement && el.contains(document.activeElement) ? document.activeElement : null, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts, el.__pop.list)) { if (k === 'gear' && gearScope) { gearUnscope(); return; } el.remove(); return; }   /* 1.32.1 (Task M62): the Adjust parts go back to the bar */ el.scrollTop = st; if (fa && fa.isConnected && el.contains(fa) && document.activeElement !== fa) try { fa.focus({ preventScroll: true }); } catch (x) {}   /* 1.30.2 (Task M45): a focused button / select keeps focus */ Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
   document.addEventListener('click', e => { if (!popAdj()) return; const c = e.target && e.target.closest && e.target.closest('.proof-gpop .grid-split-partition[data-addr]'); if (!c) return; if (gearScope && c.closest('#proof-gmenu')) return;   /* 1.32.0 (no. 60 point 7): the scoped gear box never selects its own cells (its buttons act) */
     e.preventDefault(); e.stopPropagation(); const [r, ci, si, pi] = c.dataset.addr.split(',').map(Number); engineState.activeSelection = { rowIndex: r, containerIndex: ci, stackIndex: si, splitIndex: pi, tier: 'split' };
     try { renderCanvas(); } catch (x) {} try { barSync(); } catch (x) {} }, true);

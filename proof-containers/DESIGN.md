@@ -1485,6 +1485,28 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.35.0 THE LAST BOXES DRAWN BY THE GRID, ROUND 1 OF 2 (Container Engine Prompts no. 82; Danny 2026-12-13 11:22 'Yeah, let's proceed... Let's get the stuff going'), released 2026-12-13; no door change (door 45)
+- 7 boxes can now be drawn by the grid, like Long text / Filter / Capacitor (1.30.0-1.31.0): the file card ('different from file'), Sign in,
+  Templates, the Day list, the History compare date pop-up, the full-size photo viewer and the two-tabs cover. Panels 'Inside' = 'pop <name>'
+  + Structure Screen 'pop <name>' rows + Items Slot 'pop-part' (Content = the part). Inside blank = today's box exactly. Each box still builds
+  its own pieces (buttons, the door link input, Google's button, the pinch / swipe photo, the template field list); the grid only places them.
+  A list that flows is one part (the template field list, a day-list group of cards, the compare lines), like 'photos list'.
+- New parts (core/01 POP_PARTS; today's sizes in POP_FS): card title / file / entered / hint / conflict / photo view / keep / take / typo / new /
+  leave / follow / later / photo / back; signin title / x / who / role / look / device / message / switch / google / pass / out / door / test;
+  tpl title / x / pick / info / use / copy / reset / save / owner / new name / list; day title / x / info / new / file / maybe / own;
+  hcdate title / x / lines; viewer count / x / photo / caption / prev / next; tabs text / button. A button the rows leave out = today's box + a note.
+- One helper core/16 popKids(el, k, parts) (also core.popKids / core.popOn for modules): the grid could not draw it = the box's own children
+  go back exactly as they were. popRepaint knows the 7 boxes (a main redraw redraws them). FUNNEL: no new block; the existing popGrid way.
+- Once grid-drawn, Panels 'Gear' yes gives the box its gear on the title bar (1.34.0). Sign in / Templates no longer close on a tap in their own
+  gear box or the Adjust bar (core/05 outside tap + popHold).
+- CSS (make.py): the two covers keep their dim backdrop and the grid takes the card look; the photo viewer's arrows sit in their own cells;
+  list buttons inside one part keep their own sizes. Layout only, no sheet key needed.
+- Starter rows (made-up layout = today's order): fixtures/pop-more-rows.json (41 Structure, 57 Items, 7 Panels Inside).
+- Tests: new test-proof-gridpop14.js (port 12780) S1-S7 + S1b: Inside blank = today's 7 boxes (with or without the rows); Inside set = all 7 grid;
+  file card buttons in cells + Later; Sign in door input / Google box / Test mode + Templates X; Day list Skip + X; photo viewer › + X, two tabs,
+  compare date X; Copy left out = today's box + note; Gear yes on Sign in = gear box picks a line, Size + works. S1b / S2 fail on 1.34.1.
+  Lanes gridpop14 / 12 / 6 / 5 / 1, enginebox1 / 2, entryui = all pass; r92 (old builds missing here) and r103 D1 / D2 / D4 fail on 1.34.1 too.
+
 ## 1.34.2 ADJUST: PAGE STAYS STILL, TRAY BUTTONS ADJUSTABLE, FASTER POP-UPS + PLANNER TESTS (Container Engine Prompts no. 81; Danny 2026-12-13 10:41 'keep moving forward', 10:42 tray 'we'll try that', 10:43 Pop-up parts tab 'Yeah, okay'), released 2026-12-13; no door change (door 45)
 - Tools > Adjust opening / closing keeps the box in the middle of the screen where it was (core/12 pageAnchor / pageRestore; Edit shows hidden
   Lines above it, the page moved down 120 px). Not the Tools tray or pinned top rows as anchor. A box picked since wins (its own scroll).
