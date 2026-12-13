@@ -1485,6 +1485,23 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.34.0 THE GEAR BOX ON EVERY SECTION AND EVERY GRID POP-UP (Container Engine Prompts no. 77, Danny 2026-12-13 09:51 'Okay, go ahead'), released 2026-12-13; no door change (door 45)
+- New Structure column 'Gear' (first Line of a Section; blank = today): yes = that Section gets the gear on any screen (2+ columns, no title
+  Line, the header rows, the Tools tray, Report ...); no = never a gear. A Section with no title Line gets the gear in its top-right corner.
+  A bad value = a footer note and today's rule.
+- New Panels column 'Gear' (blank / no = today): yes = a gear on that pop-up's title bar, left of the X (only a pop-up drawn by the grid,
+  Inside set; never on the gear box itself). It opens THE gear box (same rows 'pop gear a' / 'pop gear b', same Adjust parts), titled
+  '<Pop-up>: whole box' (Labels 'gear.whole.pop'), floating above the pop-up. A tap in the pop-up picks that cell (its buttons do not act);
+  a tap on the main page does nothing; Size / Position / Save tweaks work as on a section. The same gear again closes it; closing the
+  pop-up closes the gear box and gives the Adjust parts back to the Adjust bar.
+- One scope for every place: the whole-box steps (Text size / widths / Back to the sheet) act on the Section's or the pop-up's cells.
+- The gear box closes when its Section is no longer shown (any screen), not only off the Entry screen.
+- A picked pop-up cell is named by its part ('paused 1: resume'), not its id.
+- Labels 'gear.whole.pop' ('{name}: whole box') and 'gear.bar' ('{name} settings', read aloud).
+- Not in this round: pop-ups still drawn by code (Compare visits, Day list, Sign in, Templates, file card, Scan sheet, photo viewer ...).
+- Values with no sheet key: the corner gear's 32 px size; the gear box over a pop-up sits above it (z-index).
+- Tests: test-proof-gridpop12.js (port 12760) N1-N6 (N2-N5 fail on 1.33.7); lanes with gridpop11 / 10 / 9 / 5 / 4 / 2: 64 PASS / 0 FAIL.
+
 ## 1.33.7 ANTIGRAVITY M77 FIXES: VALUES REALLY MOVE UP / DOWN (+ gear box leftovers) (Danny 2026-12-13 09:51 'Okay, go ahead'), released 2026-12-13; no door change (door 45)
 - Capacitor volts / amps values (typing boxes): iPhone keeps a typing box's words centred, so 1.33.6's padding did nothing there. Now a lined-up
   typing box shrinks to its words (no native look, line height 1.1, height auto) and the BOX moves inside its square (top / middle / bottom).
