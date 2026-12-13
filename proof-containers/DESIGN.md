@@ -1485,6 +1485,17 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.33.2 GEAR BOX IN FIXED ROWS (Danny 2026-12-13 08:12 'go ahead. Let's get this fixed'; Antigravity M69), released 2026-12-13; no door change (door 44)
+- The section gear box's Adjust parts sit in fixed rows that never move when the pick changes: the groups row (all 9 groups always there:
+  one that does not apply is GREY, never hidden, so Width no longer comes and goes; a Settings 'Adjust groups ...' list greys the others),
+  Select several on its own row, the chips as ONE strip (swipe sideways for more; always there, empty when nothing is picked), the
+  controls with a fixed minimum height (the D-pad fits), the Revert / Save row one line; the title, selected and field lines one line.
+- The check mark of a picked chip is drawn ON the chip (a small purple dot with a tick), so a chip never gets wider (Antigravity M69:
+  the '✓ ' text widened the chips and wrapped the strip, +38 px jump at 390 px).
+- Select several: the selected line names the field ('Chips: Capacitor volts').
+- Tests: test-proof-gridpop10.js K12 (fixed rows, no growth, grey groups, page not redrawn, chip un-pick, Whole, chips follow the 2nd box)
+  + K13 (390 x 664: the box keeps its scroll place); K8 hold 1200 ms; gridpop9 / gridpop10 count enabled groups. Engine unchanged.
+
 ## 1.33.1 SELECT SEVERAL WITH THE CHIPS, NO JUMPING (Danny 2026-12-13 07:52 test + 'Go: build 1.33.1'), released 2026-12-13; no door change (door 44)
 - Select several keeps the piece chips: each chip tap adds or removes that piece (check mark, purple), Whole adds / removes the whole box. The
   chips follow the box tapped last. So: pick Herm V value, Select several, tap the Fan V value chip, then L / C / R once = both.

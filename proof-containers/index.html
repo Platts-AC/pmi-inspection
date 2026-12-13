@@ -1075,10 +1075,14 @@ body.proof-typing #proof-notes{display:none}
 #proof-bar .pb-pieces button{flex:0 1 auto;min-height:34px;padding:0 8px;font-size:12px}
 #proof-bar .pb-pieces button.pb-pzset{border-style:dashed;border-color:#f59e0b}
 #proof-bar .pb-pieces.pb-pzmany button.on{background:#581c87;border-color:#c084fc;color:#fff}
+#proof-bar .pb-pieces button{position:relative}
+#proof-bar .pb-pieces.pb-pzmany button.on::after{content:'\2713';position:absolute;top:-7px;right:-5px;width:15px;height:15px;border-radius:8px;background:#c084fc;color:#1e0533;font-size:11px;line-height:15px;text-align:center}
+#proof-bar .pb-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%}
+#proof-bar .pb-ctl button{flex:1 1 0}
 #proof-bar .pb-cols{display:flex;flex-wrap:wrap;gap:4px;width:100%}
 #proof-bar .pb-cols button{flex:0 1 auto;min-height:36px;padding:0 8px;font-size:12px;display:inline-flex;align-items:center;gap:5px}
 #proof-bar .pb-cols button i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #64748b}
-#proof-bar .pb-groups button.pb-multi{flex:0 0 auto;padding:0 8px;border-color:#7e22ce}
+#proof-bar .pb-groups button.pb-multi{flex:0 0 100%;padding:0 8px;border-color:#7e22ce}
 #proof-bar .pb-groups button.pb-multi.on{background:#581c87;border-color:#c084fc;color:#fff}
 #proof-bar .pb-val{flex:1 1 0;text-align:center;font-weight:600}
 #proof-bar .pb-hint{color:#94a3b8;font-size:13px}
@@ -1255,10 +1259,14 @@ body.light-theme .proof-box{color:#0f172a}
 #proof-gmenu.proof-gscope .pb-pieces button{flex:0 1 auto;min-height:34px;padding:0 8px;font-size:12px}
 #proof-gmenu.proof-gscope .pb-pieces button.pb-pzset{border-style:dashed;border-color:#f59e0b}
 #proof-gmenu.proof-gscope .pb-pieces.pb-pzmany button.on{background:#581c87;border-color:#c084fc;color:#fff}
+#proof-gmenu.proof-gscope .pb-pieces button{position:relative}
+#proof-gmenu.proof-gscope .pb-pieces.pb-pzmany button.on::after{content:'\2713';position:absolute;top:-7px;right:-5px;width:15px;height:15px;border-radius:8px;background:#c084fc;color:#1e0533;font-size:11px;line-height:15px;text-align:center}
+#proof-gmenu.proof-gscope .pb-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%}
+#proof-gmenu.proof-gscope .pb-ctl button{flex:1 1 0}
 #proof-gmenu.proof-gscope .pb-cols{display:flex;flex-wrap:wrap;gap:4px;width:100%}
 #proof-gmenu.proof-gscope .pb-cols button{flex:0 1 auto;min-height:36px;padding:0 8px;font-size:12px;display:inline-flex;align-items:center;gap:5px}
 #proof-gmenu.proof-gscope .pb-cols button i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #64748b}
-#proof-gmenu.proof-gscope .pb-groups button.pb-multi{flex:0 0 auto;padding:0 8px;border-color:#7e22ce}
+#proof-gmenu.proof-gscope .pb-groups button.pb-multi{flex:0 0 100%;padding:0 8px;border-color:#7e22ce}
 #proof-gmenu.proof-gscope .pb-groups button.pb-multi.on{background:#581c87;border-color:#c084fc;color:#fff}
 #proof-gmenu.proof-gscope .pb-val{flex:1 1 0;text-align:center;font-weight:600}
 #proof-gmenu.proof-gscope .pb-hint{color:#94a3b8;font-size:13px}
@@ -1279,7 +1287,7 @@ body.light-theme .proof-box{color:#0f172a}
 #proof-gmenu.proof-gscope.pb-change-only .pb-mid .pb-chg{font-size:18px;color:inherit}
 #proof-gmenu.proof-gscope .pb-dot{flex:0 0 44px;display:flex;align-items:center;justify-content:center;padding:0}
 #proof-gmenu.proof-gscope .pb-dot i{display:block;width:12px;height:12px;border-radius:50%;background:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.25)}
-#proof-gmenu.proof-gscope .proof-ppart[data-part="gear options"]{min-height:60px}#proof-gmenu.proof-gscope .pb-groups,#proof-gmenu.proof-gscope .pb-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#proof-gmenu.proof-gscope .pg-map{font-size:12px;opacity:.8;overflow-wrap:anywhere}#proof-gmenu.proof-gscope .pb-foot{flex-wrap:nowrap}#proof-gmenu.proof-gscope #pb-status{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}#proof-gmenu.proof-gscope [data-pb="group"][hidden],#proof-bar [data-pb="group"][hidden]{display:none!important}body.proof-gkeep #viewport-canvas-frame .grid-split-partition :not(.proof-gear):not(.proof-gear *){pointer-events:none!important}body.proof-gkeep #viewport-canvas-frame .proof-gear{pointer-events:auto!important}body.proof-gkeep #viewport-canvas-frame .proof-gband .grid-split-partition[data-pid]{outline:1px dashed rgba(148,163,184,.55);outline-offset:-1px;cursor:pointer}body.proof-gkeep #viewport-canvas-frame .grid-split-partition.proof-gsel{outline:2px solid #f59e0b!important;outline-offset:-1px}#viewport-canvas-frame .proof-pzsel{outline:2px solid #f59e0b!important;outline-offset:1px;border-radius:3px}#viewport-canvas-frame .grid-split-partition.proof-pzmulti{outline:2px solid #c084fc!important;outline-offset:-2px;background:rgba(168,85,247,.18)!important}
+#proof-gmenu.proof-gscope .proof-ppart[data-part="gear options"]{min-height:60px}#proof-gmenu.proof-gscope .pb-groups,#proof-gmenu.proof-gscope .pb-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#proof-gmenu.proof-gscope .pg-map{font-size:12px;opacity:.8;overflow-wrap:anywhere}#proof-gmenu.proof-gscope .pb-foot{flex-wrap:nowrap}#proof-gmenu.proof-gscope .pb-pieces{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;height:44px;padding-top:7px;box-sizing:border-box;scrollbar-width:thin;margin:0}#proof-gmenu.proof-gscope .pb-pieces button{flex:0 0 auto;white-space:nowrap}#proof-gmenu.proof-gscope .pb-ctl{min-height:150px;align-content:flex-start}#proof-gmenu.proof-gscope .pp-title,#proof-gmenu.proof-gscope .pg-map,#proof-gmenu.proof-gscope #pb-sel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#proof-gmenu.proof-gscope [data-pb="group"]:disabled{opacity:.35}#proof-gmenu.proof-gscope #pb-status{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}#proof-gmenu.proof-gscope [data-pb="group"][hidden],#proof-bar [data-pb="group"][hidden]{display:none!important}body.proof-gkeep #viewport-canvas-frame .grid-split-partition :not(.proof-gear):not(.proof-gear *){pointer-events:none!important}body.proof-gkeep #viewport-canvas-frame .proof-gear{pointer-events:auto!important}body.proof-gkeep #viewport-canvas-frame .proof-gband .grid-split-partition[data-pid]{outline:1px dashed rgba(148,163,184,.55);outline-offset:-1px;cursor:pointer}body.proof-gkeep #viewport-canvas-frame .grid-split-partition.proof-gsel{outline:2px solid #f59e0b!important;outline-offset:-1px}#viewport-canvas-frame .proof-pzsel{outline:2px solid #f59e0b!important;outline-offset:1px;border-radius:3px}#viewport-canvas-frame .grid-split-partition.proof-pzmulti{outline:2px solid #c084fc!important;outline-offset:-2px;background:rgba(168,85,247,.18)!important}
 /* 0.53.0 light theme, made by lightgen.py from the rules above */
 body.light-theme #viewport-canvas-frame .proof-face{border:1px solid #bacade!important;background-color:#f0f5fc!important}
 body.light-theme #viewport-canvas-frame .proof-piece{color:#415670!important}
@@ -4395,7 +4403,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.33.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.33.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4405,7 +4413,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.33.1', stamp: '2026-12-13 08:01:04', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.33.2', stamp: '2026-12-13 08:18:19', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10928,7 +10936,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.33.1';
+  const PROOF_VERSION = '1.33.2';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -14898,7 +14906,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (g.el && g.el.isConnected) g.el.remove(); if (!fromBar && barOpen) closeBar(); try { gearMark(); } catch (e) {} }
   function gearSync(p, pz, many) { const g = gearScope; if (!g) return; const nm = p ? (p.label || (p.proofField && p.proofField.name) || p.proofId) + (pz ? ' \u00b7 ' + pz : '') : '';   // 1.33.0: + the picked piece
     if (g.title) g.title.textContent = many ? g.name + ' \u00b7 ' + many : p ? g.name + ' \u00b7 ' + nm : g.name + ': whole section';   // 1.33.1: Select several = how many are picked
-    const sl = document.getElementById('pb-sel'); if (sl) sl.textContent = many ? (p ? 'Chips: ' + (p.label || p.proofId) : many) : p ? 'Selected: ' + nm : 'Tap a piece in ' + g.name;
+    const sl = document.getElementById('pb-sel'); if (sl) sl.textContent = many ? (p ? 'Chips: ' + ((p.proofField && p.proofField.name) || p.label || p.proofId) : many)   /* 1.33.2 (Antigravity M69): the field name */ : p ? 'Selected: ' + nm : 'Tap a piece in ' + g.name;
     if (g.map) { const fd = p && p.proofField, lab = p ? (p.proofLabel || p.label || '') : '', act = p && p.clickAction && p.clickAction !== 'none' ? p.clickAction : '';
       g.map.textContent = p ? 'Field: ' + (fd ? (fd.name || fd.id) : '-') + ' \u00b7 Label: ' + (lab || '-') + ' \u00b7 Action: ' + (act || '-') : ''; } try { gearMark(); } catch (e) {} }
   // 1.32.1 (Danny 05:37: no gap, nothing moves): Start at 'section' = the box FLOATS over the page, opened under its section's heading once;
@@ -17110,7 +17118,7 @@ PROOF_MODULES.define('autofill-test', core => {
     document.getElementById('pb-sel').textContent = many ? (T0.cells.length + T0.pieces.length ? 'Selected: ' + (T0.cells.length + T0.pieces.length) + ' (Select several)' : 'Select several: tap the boxes or pieces') : !p ? 'Tap a box to adjust it' : isB ? 'Selected: version badge' : 'Selected: ' + p.proofId + (pt ? ' \u00b7 ' + pzName(pt) : (p.label && !p.slot ? ' (' + p.label + ')' : ''));
     const GF = pzMode ? { list: pzGroupList(), sheet: true } : groupsFor(p), uni = pzMode ? PZ_GROUPS.map(g => g[0]) : GROUPS.map(g => g[0]);
     if ((p || pt) && barGroup && GF.list.indexOf(barGroup) < 0) barGroup = GF.list[0];
-    document.querySelectorAll('#proof-bar [data-pb="group"], #proof-gmenu [data-pb="group"]').forEach(b => { const g = b.dataset.g, inU = uni.indexOf(g) >= 0; b.classList.toggle('on', g === barGroup); const off = !inU || (!!(p || pt) && GF.list.indexOf(g) < 0); b.disabled = off; b.hidden = !inU || (off && GF.sheet); });   /* 1.32.0: the sheet's list hides the others; today's badge rule only greys them; 1.33.0: a piece shows only the piece groups */
+    document.querySelectorAll('#proof-bar [data-pb="group"], #proof-gmenu [data-pb="group"]').forEach(b => { const g = b.dataset.g, inU = uni.indexOf(g) >= 0; b.classList.toggle('on', g === barGroup); const off = !inU || (!!(p || pt) && GF.list.indexOf(g) < 0); b.disabled = off; b.hidden = false; });   /* 1.32.0: the sheet's list; 1.33.0: a piece has the piece groups; 1.33.2 (Danny 08:12 'let's get this fixed'): a group that does not apply is GREY, never hidden, so the row never changes */
     document.querySelectorAll('#proof-bar [data-pb="multi"], #proof-gmenu [data-pb="multi"]').forEach(b => { b.classList.toggle('on', many); b.setAttribute('aria-pressed', many ? 'true' : 'false'); });
     const nPick = T0.cells.length + T0.pieces.length, mTxt = many ? (nPick ? nPick + ' picked (Select several)' : 'Select several: nothing picked yet') : '';
     try { gearSync(p, pt ? pzName(pt) : '', mTxt); } catch (e) {}   /* 1.33.1 (Task M68): the count stays on the title in Select several */
@@ -17134,6 +17142,9 @@ PROOF_MODULES.define('autofill-test', core => {
       if (cur && document.activeElement === cur) { barStatus(); return; }   // never rebuild the box being typed in
       body.innerHTML = chips + (pr.label === null || many ? '<div class="pb-hint">' + (many ? 'Label is one box at a time.' : 'This one has no label.') + '</div>' : '<input id="pb-label" type="text" autocomplete="off" autocorrect="off" spellcheck="false" value="' + esc(pr.label) + '"><button type="button" data-pb="done">' + esc(T('ui.done')) + '</button>');
     }
+    // 1.33.2: the gear box's parts sit in FIXED rows: the chips strip (one line, always there) and the controls (.pb-ctl, a minimum height)
+    if (gearScope && !body.querySelector(':scope > .pb-pieces')) body.insertAdjacentHTML('afterbegin', '<div class="pb-pieces pb-pzempty"></div>');
+    if (!body.querySelector(':scope > .pb-ctl')) { const c = document.createElement('div'); c.className = 'pb-ctl'; Array.from(body.childNodes).filter(n => !(n.classList && n.classList.contains('pb-pieces'))).forEach(n => c.appendChild(n)); body.appendChild(c); }
     barStatus(); placeBar();
   }
   const dpadAr = (k, d, t, c) => '<button type="button" data-pb="ng" data-k="' + k + '" data-d="' + d + '" aria-label="' + t + '">' + c + '</button>';
@@ -17252,7 +17263,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // the chips under the groups: Whole + each piece of the selected cell
   function pzChips(p, pt, many) { const part = pzPart(p.proofId); if (!part) return ''; const L = pzList(part, true); if (!L.length) return '';
     // 1.33.1 (Danny 07:52): the chips stay in Select several; there each chip ADDS or REMOVES that piece (Whole = the whole box), with a check mark
-    const ix = (cellIdxOf(part) || []).join('-'), on = id => many ? (id ? pzMulti.has(p.proofId + '#' + id) : multiSelectedKeys.has(ix)) : (id ? !!(pt && pt.id === id) : !pt), lab = (id, t) => (many && on(id) ? '\u2713 ' : '') + t;
+    const ix = (cellIdxOf(part) || []).join('-'), on = id => many ? (id ? pzMulti.has(p.proofId + '#' + id) : multiSelectedKeys.has(ix)) : (id ? !!(pt && pt.id === id) : !pt), lab = (id, t) => t;   // 1.33.2 (Antigravity M69): the check mark is drawn ON the chip (CSS), so a chip never gets wider
     return '<div class="pb-pieces' + (many ? ' pb-pzmany' : '') + '"><button type="button" data-pb="pz" data-id="" class="' + (on('') ? 'on' : '') + '">' + lab('', 'Whole') + '</button>' + L.map(x => '<button type="button" data-pb="pz" data-id="' + esc(x.id) + '" class="' + (on(x.id) ? 'on' : '') + ((p.pieces || {})[x.id] ? ' pb-pzset' : '') + '">' + esc(lab(x.id, x.name)) + '</button>').join('') + '</div>'; }
   function pzChipTap(id) { const pid = selectedId(); if (!pid) return;   // Select several: a chip adds / removes
     if (!id) { const part = pzPart(pid), ix = part && (cellIdxOf(part) || []).join('-'); if (ix) { if (multiSelectedKeys.has(ix)) multiSelectedKeys.delete(ix); else multiSelectedKeys.add(ix); } }
