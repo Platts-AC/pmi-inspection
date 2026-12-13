@@ -4318,7 +4318,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.31.3", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.31.4", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4328,7 +4328,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.31.3', stamp: '2026-12-13 04:21:35', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.31.4', stamp: '2026-12-13 04:42:08', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10851,7 +10851,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.31.3';
+  const PROOF_VERSION = '1.31.4';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -13518,7 +13518,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // 0.61.1 (no. 217 B, F): a label that goes to ONE unit's Field: the unit whose Model / Serial came just before it on the same read (else the
   // read's first unit, else Outdoor). The per-unit names (Condenser Mfg date, Air handler Product no. ...) are sent too and win.
   const SCAN_GEN = [['Manufactured date', 'mfg', F => /mfg|manufact/i.test(F.name || '')], ['Product No.', 'pn', F => /product\s*(no|number)/i.test(F.name || '')], ['MCA', 'mca', F => /(^|\s)mca$/i.test(String(F.name || '').trim()) && !/heat\s*kit/i.test(F.name || '')]];
-  const SCAN_KINDS = { tag: 'This is an equipment data tag or nameplate: model, serial, RLA, FLA, capacitor, refrigerant, charge.', joblink: 'This is a screenshot of the Fieldpiece Job Link app (or a Fieldpiece meter): capacitor under load, a bench capacitance reading in MFD / µF (write it as Capacitor Bench: <µF>), refrigerant side, air side (dry bulb, wet bulb), electrical or refrigerant diagnostics. The Air Side Diagnostics box: its Dry Bulb is Diagnostics Dry Bulb and its Target Dry Bulb is Target Dry Bulb (never Return or Supply Dry Bulb). Skip a number cut off at the top or bottom edge of the screenshot.',
+  const SCAN_KINDS = { tag: 'This is an equipment data tag or nameplate: model, serial, RLA, FLA, capacitor, refrigerant, charge.', joblink: 'This is a screenshot of the Fieldpiece Job Link app (or a Fieldpiece meter): capacitor under load, a bench capacitance reading in MFD / µF (write it as Capacitor Bench: <µF>), refrigerant side, air side (dry bulb, wet bulb), electrical or refrigerant diagnostics. The Air Side Diagnostics box: its Dry Bulb is Diagnostics Dry Bulb and its Target Dry Bulb is Target Dry Bulb (never Return or Supply Dry Bulb). Skip a number cut off at the top or bottom edge of the screenshot. A Capacitor Under Load box: always give Voltage Across Capacitor as Capacitor Volts (also when it is 0.0) and Amperage of Motor Start Winding as Capacitor Amps.',
     wo: 'This is a screenshot of a service work order: customer, address, contacts, problem code, site note, equipment.', daylist: 'This is a screenshot of a day list or a customer list: one card per customer.', other: '' };   // 0.74.0 (no. 236): wo, daylist
   // 0.74.0 (no. 236 S1, Task no. 230 W1-W7): a WORK ORDER read. The door adds the work-order rules (kind 'wo'); the page then cleans the lines
   // (testable, Q3): 'Last, First' -> 'First Last' (a comma and no company word), '-Main' / '-101' after the name -> the unit, a condo unit in
@@ -13536,7 +13536,7 @@ PROOF_MODULES.define('autofill-test', core => {
   function woName(v) {   // -> { name, unit }
     let t = String(v || '').trim(), unit = ''; const suf = /(\S)\s*-\s*(main|ph\s?\d+[a-z]?|[a-z]?\d+[a-z]?)\s*$/i.exec(t);
     // 0.76.1 (R10): '-101' / '-PH1' = the unit; never a name that is only digits around the dash ('7-11')
-    if (suf && /^\d{1,2}$/.test(suf[2])) { /* 1.31.2 (Danny 2026-12-13 dry run: 'One Main Financial-2' = their 2nd site, not Unit 2): a 1-2 digit number after the dash stays in the name; '-101' / '-PH1' / '-12A' are still units */ }
+    if (suf && /^\d{1,2}$/.test(suf[2])) { /* 1.31.2 (Danny 2026-12-13 dry run: 'Made-up Financial-2' = their 2nd site, not Unit 2): a 1-2 digit number after the dash stays in the name; '-101' / '-PH1' / '-12A' are still units */ }
     else if (suf && !(/^\d+$/.test(t.slice(0, suf.index + 1).trim()) && /^\d+$/.test(suf[2]))) { if (!/^main$/i.test(suf[2])) unit = suf[2].replace(/\s/g, '').toUpperCase(); t = t.slice(0, suf.index + 1).trim(); }
     if (t.indexOf(',') > 0 && !isCompany(t)) { let i = t.indexOf(','), last = t.slice(0, i).trim(), first = t.slice(i + 1).trim(), sx = '';
       const SX = /^(jr|sr|ii|iii|iv)\.?$/i;   // 0.76.1 (R10): 'Smith, John, Jr.' / 'Smith Jr, John' / 'John Smith, Jr.' keep the suffix at the end
@@ -13855,6 +13855,9 @@ PROOF_MODULES.define('autofill-test', core => {
     if (Object.keys(cap).length && cap.amps && !(Number(scanNum(cap.volts)) > 0)) { { const dn = Number(scanNum(cap.amps)), du = rows.findIndex(r => !r.printed && Number(scanNum(r.val)) === dn && (r.motor /* 1.21.0 d: the labelled line was itself already 'which motor?' (9581.PNG) */ || (r.t && r.t.k === 'f' && /^a$/i.test(String((scanFieldOf(r.t.id) || {}).unit || '').trim())))), dupe = du >= 0 ? rows.splice(du, 1)[0] : null;   /* 1.20.0 h: the same amps twice (a motor the reader guessed + the start-winding amps) = ONE line 'which motor?' */
       const a0 = scanAmpsRoute('', cap.amps, null), a = a0 && a0.motor && dupe ? Object.assign({}, a0, { guess: dupe.t ? dupe.t.id : (dupe.guess || a0.guess) }) : a0; if (a && a.motor) { rows.push({ read: read.id, lab: T('scan.ampsline'), val: scanNum(cap.amps) || cap.amps, t: null, motor: true, guess: a.guess || '' }); Object.keys(cap).forEach(k => delete cap[k]); }
       else { rows.push({ read: read.id, lab: T('scan.ampsline'), val: scanNum(cap.amps) || cap.amps, t: a && a.t ? a.t : null, bysize: !!(a && a.bysize), motor: !!(a && a.motor) }); } } Object.keys(cap).forEach(k => delete cap[k]); }
+    // 1.31.4 (Danny 2026-12-13 dry run 3: Electrical 4.76 A / 0.0 VAC, the capacitor box still showing 5 / -2.0 % / 4.9 from the last test): a capacitor
+    // screen whose Voltage Across Capacitor reads 0 is no capacitor test: its rated / variation / uF are leftovers (no capacitor line)
+    if (Object.keys(cap).length && String(cap.volts == null ? '' : cap.volts).trim() !== '' && Number(scanNum(cap.volts)) === 0) Object.keys(cap).forEach(k => delete cap[k]);
     // 1.17.0 d: a printed tolerance ('+-6%' on a capacitor's own label / a tag) is never a measured variation; a: a 'test' with no volts, no rated value and no result is dropped
     if (cap.var != null && !(Number(scanNum(cap.volts)) > 0) && !scanNum(cap.amps || '') && !cap.bench && ((read && read.kind === 'tag') || /\u00b1|\+\s*\/?\s*-/.test(String(cap.var)))) delete cap.var;
     if (Object.keys(cap).length && !(Number(scanNum(cap.volts)) > 0) && !String(cap.rated || '').trim() && !String(cap.var || '').trim() && !cap.bench) Object.keys(cap).forEach(k => delete cap[k]);
@@ -14009,7 +14012,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // c: an air DRY BULB off a refrigerant screen (it held the supply, read as return; a screen showing both return and supply is trusted); d: a Delta P that is a temperature difference;
   // f: a tag's model and product number that disagree in their shared characters (both 'check')
   function scanPlaus2(rows, lines, read) { const num = v => { const n = Number(scanNum(v)); return isFinite(n) ? n : null; };
-    const refr = lines.some(l => /superheat|subcool|suction|liquid|saturat|vapor|\bsst\b|\bslt\b|\bsh\b|\bsc\b/i.test(l.lab));
+    const refr = lines.some(l => /superheat|subcool|suction|liquid|saturat|\bvapou?r\b|\bsst\b|\bslt\b|\bsh\b|\bsc\b/i.test(l.lab));
     const airDb = re => rows.some(r => r.t && r.t.k === 'f' && !r.t.weak && re.test(r.lab) && /dry\s*bulb|\bdb\b/i.test(r.lab)), airBoth = airDb(/return/i) && airDb(/supply/i);   // 1.31.3
     // 1.17.0 h: the same for every screen: the box must fit the PRINTED name (door 38); with no printed words, any air dry bulb off a refrigerant screen
     rows.forEach(r => { if (r.plaus || r.cap || !r.t || r.t.k !== 'f') return; const F = scanFieldOf(r.t.id), nm = String((F && F.name) || '') + ' ' + r.lab; if (!/dry\s*bulb|\bdb\b|air\s*temp/i.test(nm) || /outdoor|ambient|wet/i.test(nm)) return;
@@ -14141,7 +14144,7 @@ PROOF_MODULES.define('autofill-test', core => {
       if (b.dataset.scvb) { try { scanView(b.dataset.scvb); } catch (q) {} return; }   // 1.31.2: that photo, full screen
       if (b.dataset.lv) { const k = b.dataset.lv.indexOf(':'), r = scanS.rows[Number(b.dataset.lv.slice(0, k))]; if (r) { r.val = b.dataset.lv.slice(k + 1); delete r.notlist; r.why = r.cur && cmpTrim(r.cur) === cmpTrim(r.val) ? 'same' : r.cur ? 'was' : ''; r.on = r.why !== 'same'; scanKeep(); paint(); } return; }   // 0.95.1 (#9): a list value picked
       if (b.dataset.tick != null) { const r = scanS.rows[Number(b.dataset.tick)]; if (r && r.t && (r.notlist || !scanListOk(r)) && !r.on) { r.notlist = r.notlist || scanListOf(r.t.k === 'f' ? (scanFieldOf(r.t.id) || {}).name : r.t.c); r.why = 'notlist'; paint(); return; }   /* 0.95.1 (#9): never ticked with a value the sheet's list refuses */
-        if (r && r.t && r.dupOff && !r.on) { scanDupPick(Number(b.dataset.tick)); scanKeep(); paint(); return; }   /* 1.31.2: ticking a value set aside by 'pick one' swaps the pick */
+        if (r && r.t && (r.dup || r.dupOff) && !r.on) { scanDupPick(Number(b.dataset.tick)); scanKeep(); paint(); return; }   /* 1.31.2: ticking a value set aside by 'pick one' swaps the pick */
         if (r && r.t) { r.on = !r.on;
           if (r.on && r.volts) scanS.rows.forEach(x => { if (x !== r && x.volts && x.t && JSON.stringify(x.t) === JSON.stringify(r.t)) x.on = false; });   // 0.93.0 (1c): 208 V or 230 V, one of them
           scanKeep(); paint(); } return; }
@@ -14284,7 +14287,7 @@ PROOF_MODULES.define('autofill-test', core => {
   const scanPicN = r => { const rd = (scanS.reads || []).find(x => x.id === r.read), pics = scanS.pics || [], j = rd && rd.pic ? pics.findIndex(p => p.id === rd.pic) : -1; return j >= 0 ? { n: j + 1, id: pics[j].id } : null; };
   function scanDupHtml(r, i) { const k = scanDupKey(r), R = scanS.rows; if (!k) return ''; const g = R.map((x, j) => [x, j]).filter(([x]) => scanDupKey(x) === k && !x.skipped);
     return '<div class="ps-sides ps-dupc">' + g.map(([x, j]) => { const ph = scanPicN(x); return '<span class="ps-dupv"><button type="button" data-dupv="' + i + ':' + j + '"' + (x === r ? ' class="on"' : '') + '>' + esc(String(x.val)) + '</button>' + (ph ? '<button type="button" class="ps-dupph" data-scvb="' + esc(ph.id) + '">' + esc(T('scan.dupphoto', { n: ph.n })) + '</button>' : '') + '</span>'; }).join('') + '</div>'; }
-  function scanDupPick(j) { const r = scanS.rows[j]; if (!r) return; const k = scanDupKey(r); scanS.rows.forEach(x => { if (x !== r && scanDupKey(x) === k && !x.moved) { x.on = false; x.skipped = true; x.dupOff = true; x.dup = false; } }); r.dup = false; r.skipped = false; r.dupOff = false; r.on = !(r.cur && cmpTrim(r.cur) === cmpTrim(r.val)); }
+  function scanDupPick(j) { const r = scanS.rows[j]; if (!r) return; const k = scanDupKey(r); scanS.rows.forEach(x => { if (x !== r && scanDupKey(x) === k) { x.on = false; x.skipped = true; x.dupOff = true; x.dup = false; } }); r.dup = false; r.skipped = false; r.dupOff = false; r.on = !(r.cur && cmpTrim(r.cur) === cmpTrim(r.val)); }
   function scanMoveTo(r, id) { if (id === 'skip') { r.on = false; r.skipped = true; return; } const F = scanFieldOf(id); if (!F) return; r.t = { k: 'f', id: F.id, label: F.name }; r.moved = true; r.motor = false; r.aside = ''; r.bysize = false; r.dup = false; r.check = false; r.skipped = false;
     const num = F.unit ? scanNum(r.val) : null; if (num != null) r.val = num; const cur = String(call[F.id] == null ? '' : call[F.id]).trim(); r.cur = cur; r.why = cur && cmpTrim(cur) === cmpTrim(r.val) ? 'same' : cur ? 'was' : ''; r.on = true; scanListFix(r, F.name, [cur]); }
   // 0.95.1 (no. 320 #5, Danny's 'Refrigerant Side' screen: SH 11.6 / SC 9.6 went INTO the line temps and overwrote 48.8 / 80.4):
@@ -14293,7 +14296,16 @@ PROOF_MODULES.define('autofill-test', core => {
   // (a) a SH / SC from the screen is shown against the app's own calculation ('Fieldpiece 11.6, calc 11.6'), flagged when more than 1 °F apart
   const scanFieldBy = rx => (FCTL || []).find(F => rx.test(String(F.name || ''))) || null;
   const scanDupKey = r => r.t && r.t.k !== 'cap' && r.t.k !== 'ct' ? r.t.k + ':' + (r.t.id || '') + ':' + (r.t.c || '') : '';
-  function scanSanity(S0) { const R = S0.rows; R.forEach(r => { r.dup = false; if (r.check && !r.moved) r.check = false; });
+  // 1.31.4 (Danny dry run 3: two identical '5 µF rated, -2.0 %, 4.9 µF bench' rows): capacitor rows with the same numbers = one row. A 'bench' row
+  // with a variation whose rated / variation / µF match an under-load test (a screen showing the last test's leftovers) goes too.
+  function scanCapMerge(S0) { const n = v => { const x = scanNum(String(v == null ? '' : v)); return x == null || x === '' ? '' : String(Number(x)); }, live = c => Number(scanNum(c.volts || '')) > 0;
+    const key = c => [n(c.rated), n(c.var), n(c.bench || c.meas), n(c.volts), n(c.amps)].join('|'), drop = new Set();
+    S0.rows.forEach((r, i) => { if (!r.cap || r.moved || drop.has(r)) return; const c = r.cap;
+      S0.rows.forEach((x, j) => { if (x === r || !x.cap || x.moved || drop.has(x)) return; const d = x.cap;
+        if (j > i && key(d) === key(c) && n(d.side) === n(c.side) && String(d.side || '') === String(c.side || '')) drop.add(x);
+        else if (d.bench && !live(d) && !d.amps && n(d.var) !== '' && live(c) && n(d.rated) === n(c.rated) && n(d.var) === n(c.var) && n(d.bench) === n(c.meas || c.bench)) drop.add(x); }); });
+    if (drop.size) S0.rows = S0.rows.filter(r => !drop.has(r)); }
+  function scanSanity(S0) { scanCapMerge(S0); const R = S0.rows; R.forEach(r => { r.dup = false; if (r.check && !r.moved) r.check = false; });
     R.forEach(r => { if (!r.t || !r.t.weak || r.moved) return; const strong = R.some(x => x !== r && x.t && x.t.id === r.t.id && !x.t.weak && !x.skipped); if (strong) { r.on = false; r.skipped = true; r.weakOff = true; } else if (r.weakOff) { r.skipped = false; r.weakOff = false; } });   // 1.31.2: the Diagnostics Dry Bulb only when no table line gave the Supply Dry Bulb
     const key = scanDupKey;
     const groups = {}; R.forEach(r => { const k = key(r); if (!k || r.volts || r.skipped) return; (groups[k] = groups[k] || []).push(r); });

@@ -1485,6 +1485,17 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.31.4 CAPACITOR 0 V SCREEN + SAME ROWS ONCE (Danny 2026-12-13 04:34 'go ahead'), released 2026-12-13; no door change (door 43)
+- A capacitor screen whose Voltage Across Capacitor reads 0 (0.0 VAC) is no capacitor test: its rated / variation / µF are leftovers of the
+  last test and make no capacitor row. Its amps (Amperage of Motor Start Winding) = one 'which motor?' line (Compressor / Outdoor fan / other),
+  as before. The reader is told to always give Voltage Across Capacitor (also 0.0) and the start-winding amps on that box.
+- Capacitor rows with the same numbers are one row (two identical bench reads = one). A 'bench' row with a variation whose rated / variation /
+  µF match an under-load test in the same review (a leftover screen read without its volts) is dropped.
+- Checkers' small fixes: ticking a 'pick one' row directly = the same as tapping its value (Task M56); picking a value also sets aside a row
+  moved there with '-> box' (Antigravity M55 3A); 'Evaporator' no longer counts as a refrigerant screen word (\bvapor\b, Antigravity M55 2A);
+  a real business name removed from a code comment (Task M56).
+- Tests: test-proof-scan5.js X6-X7 (fail 2/2 on 1.31.3). Engine unchanged.
+
 ## 1.31.3 SCAN FIXES FROM DANNY'S DRY RUN 2 (Danny 2026-12-13 04:10 'Go ahead. Proceed'), released 2026-12-13; no door change (door 43)
 - Air side: one read that gives BOTH a Return and a Supply Dry Bulb (a Fieldpiece Air Side table with RETURN / SUPPLY columns, printed
   'Dry Bulb' under each) is trusted: ticked, no 'check: which air? (a refrigerant screen)', even with the refrigerant side on the same photo.
