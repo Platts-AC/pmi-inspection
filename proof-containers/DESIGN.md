@@ -1485,6 +1485,22 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.29.0 PHOTOS BOX + SCAN HISTORY DRAWN BY THE GRID (Container Engine, Sheet controls Part D + Prompts row 40 leftovers + Antigravity no. 37 M38 + Task no. 38 M39), released 2026-12-12; no door change (door 43)
+- The Photos box and Scan history can now be drawn by the main-screen grid (Panels Inside = 'pop photos' / 'pop scan history'; blank =
+  today's box exactly). Photos parts: photos title / call / x / take / album / all / status / list (the photo tiles, one part; no photos =
+  its Line drops out) / close. Scan history: history title / bench / x / empty / more + one Line per read ('history 3: item', 10 Lines,
+  more reads = the more line + Show all = today's list) + one read's parts (history back / prev / of / next / photo / facts / lines / msg /
+  buttons), shown only while a read is open. Every button keeps today's taps (Take, Album, label chips, notes, Retry, Delete, Back, < >,
+  swipe, zoom, re-scan). Starter rows: fixtures/pop-media-rows.json (made-up layout). Not on the live sheet (Inside blank) until Danny OKs.
+- Freeze 'yes' on a pop-up Section = it stays at the top while the box scrolls (Scan history's title row, as today).
+- Lines are measured with the pop-up's own gaps (no few-pixel shrink on the first redraw) (Antigravity M38).
+- With Adjust open, Close X still closes a box the grid does not draw (only a grid box ignores it) (Task M39 #3).
+- No-shading rule no longer hides a cell's own inline background (Task M39 #1).
+- Tests: test-proof-gridpop6.js U1-U10 (port 12690; U1-U6 + U8 fail on 1.28.1, U7 / U9 / U10 guard earlier fixes: Follow-ups Remove +
+  missing-more fallback, hidden box not redrawn, scroll place kept). Short set 12 files 137/0. Engine unchanged.
+- Known look: in a box taller than its content the Lines spread out to fill it (as Paused calls today); live Photos / Scan history are
+  50 % framed boxes, so little spread.
+
 ## 1.28.1 FIX ROUND ON 1.28.0 + CLOSE X + LINES GROW TO FIT (Container Engine Brain, Prompts no. 37 row 38 + Antigravity no. 35 M36 + Task no. 36 M37), released 2026-12-12; no door change (door 43)
 - New Panels column 'Close X' (yes / blank = no): yes puts an X at the right of the pop-up's title bar; it closes the box exactly like
   its own Close button (blank = today, no X). Works on any Panels row (paused calls, follow-ups, gear ...).

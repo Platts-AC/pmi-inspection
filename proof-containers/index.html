@@ -1015,11 +1015,13 @@ body.light-theme #proof-gmenu{background:#f8fafc;color:#0f172a}body.light-theme 
 .proof-gpop .proof-pgrid .grid-container-cell,.proof-gpop .proof-pgrid .grid-stack-row,.proof-gpop .proof-pgrid .grid-split-partition{background:none!important;border:0!important;box-shadow:none!important;outline:0!important;margin:0!important;padding:0!important;min-width:0;min-height:0;overflow:visible}
 .proof-gpop .proof-pgrid .grid-container-cell{display:flex;flex-direction:column;gap:8px}.proof-gpop .proof-pgrid .grid-stack-row{display:flex;flex-direction:row;gap:8px}
 .proof-gpop .proof-pgrid .grid-split-partition{display:flex;align-items:stretch}.proof-gpop .proof-pgrid .grid-split-partition > div{display:flex;width:100%}
+.proof-gpop .proof-pgrid .grid-row-band.proof-pin-top{position:sticky!important;top:calc(var(--pframe,0px) - 12px);z-index:3;background:inherit!important}
+.proof-gpop:has(> .proof-pbar) .proof-pgrid .grid-row-band.proof-pin-top{top:calc(var(--pframe,0px) + 32px)}
 .proof-gpop .proof-pgrid .grid-row-band.proof-pin-bottom{position:sticky!important;bottom:calc(var(--pframe,0px) - 12px);z-index:3;background:inherit!important;padding-top:6px!important;padding-bottom:12px!important;margin-bottom:-12px!important}
 .proof-gpop .proof-pgrid .grid-row-band:not(.proof-pin-bottom){isolation:isolate}   /* 1.27.2 (no. 32 #7): a cell's own layer (z 5) never shows over the pinned bottom */
 .proof-gpop .proof-ppart > *:not(.pp-sub):not(.pp-from),.proof-gpop .proof-ppart button,.proof-gpop .proof-ppart .pg-step span{font-size:inherit!important;text-align:inherit!important}   /* 1.28.0 (no. 34 #3): every part's words follow its cell (blank Font size = today's size per part, core/01 POP_FS) */
 #proof-pick.proof-gpop{overflow-y:auto;overscroll-behavior:contain}   /* 1.28.1 (Antigravity 2B): the grid comments list scrolls as a whole (Done always reachable) */
-body:not(.proof-adjusting) .proof-gpop .grid-split-partition,body:not(.proof-adjusting) .proof-gpop .grid-stack-row,body:not(.proof-adjusting) .proof-gpop .grid-container-cell,body:not(.proof-adjusting) .proof-gpop .grid-split-partition > div,body:not(.proof-adjusting) .proof-gpop .grid-row-band{background-color:transparent!important;-webkit-tap-highlight-color:transparent}   /* 1.28.1 (no. 37 #2): no shaded cell after a touch */
+body:not(.proof-adjusting) .proof-gpop .grid-split-partition,body:not(.proof-adjusting) .proof-gpop .grid-stack-row,body:not(.proof-adjusting) .proof-gpop .grid-container-cell,body:not(.proof-adjusting) .proof-gpop .grid-split-partition > div:not([style*=background]),body:not(.proof-adjusting) .proof-gpop .grid-row-band{background-color:transparent!important;-webkit-tap-highlight-color:transparent}   /* 1.28.1 (no. 37 #2): no shaded cell after a touch */
 .proof-pbar .pg-x{margin-left:6px;min-width:36px;min-height:32px;border-radius:8px;border:1px solid var(--th-frame,#2b4f7e);background:transparent;color:inherit;font:600 16px system-ui,sans-serif;cursor:pointer}   /* 1.28.1 (no. 37 #3): the Panels X */
 .proof-gpop .proof-ppart .pp-item,.proof-gpop .proof-ppart .pf-item,.proof-gpop .proof-ppart .pf-rm,.proof-gpop .proof-ppart .pf-close,.proof-gpop .proof-ppart .pp-add{margin:0!important;width:100%}.proof-gpop .proof-ppart .pp-add{display:flex}.proof-gpop .proof-ppart .pz-btn{width:100%;min-height:40px}.proof-gpop .proof-ppart .pp-more{display:flex;gap:8px;align-items:center;justify-content:space-between;color:#94a3b8}.proof-gpop .proof-ppart .pp-more button{min-height:36px;padding:0 12px;border-radius:8px}   /* 1.28.0 (no. 26 stage B): list parts fill their cell */
 .proof-gpop .proof-ppart .pg-step button{font-size:1.33em!important;text-align:center!important}   /* 1.27.2 (no. 32 #2): the part's Font size / Align show */.proof-gpop .proof-pgrid{background:inherit}   /* 1.27.1 (Task M29 fix 1): Freeze bottom = this Section stays at the box's bottom while the box scrolls */
@@ -4312,7 +4314,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.28.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.29.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4322,7 +4324,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.28.1', stamp: '2026-12-12 21:53:17', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.29.0', stamp: '2026-12-12 22:37:28', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10566,25 +10568,38 @@ PROOF_MODULES.define('scan-history', core => {
       let sx = null; el.addEventListener('touchstart', ev => { sx = ev.touches && ev.touches[0] ? ev.touches[0].clientX : null; }, { passive: true });
       el.addEventListener('touchend', ev => { if (sx == null || !view) return; const ex = ev.changedTouches && ev.changedTouches[0] ? ev.changedTouches[0].clientX : sx; if (Math.abs(ex - sx) > 60) step(ex < sx ? 1 : -1); sx = null; }, { passive: true });
       el.addEventListener('click', ev => { const b = ev.target.closest('button,[data-e],[data-h]'); if (!b) return; ev.stopPropagation();
-        if (b.dataset.h === 'close') { close(); return; } if (b.dataset.h === 'bench') { close(); try { core.mod('scan-bench').open(); } catch (x) {} return; } if (b.dataset.h === 'back') { view = null; msg = ''; paint(); return; }
+        if (b.dataset.h === 'close') { close(); return; } if (b.dataset.h === 'all') { plain = true; paint(); return; }   /* 1.29.0: Show all = today's list */ if (b.dataset.h === 'bench') { close(); try { core.mod('scan-bench').open(); } catch (x) {} return; } if (b.dataset.h === 'back') { view = null; msg = ''; paint(); return; }
         if (b.dataset.h === 'prev' || b.dataset.h === 'next') { step(b.dataset.h === 'next' ? 1 : -1); return; } if (b.dataset.h === 'zoom') { big = !big; paint(); return; }
         if (b.dataset.e) { view = b.dataset.e; msg = ''; paint(); return; }
         if (b.dataset.h === 'rescan' || b.dataset.hk) { const e = list().find(x => x.id === view); if (!e) return; const why = core.scanFrom(e.phKey, b.dataset.hk || '', e.sys); if (why) { msg = why; paint(); } else close(); } }); }
-    view = null; msg = ''; paint(); }
+    view = null; msg = ''; plain = false; paint(); }
   function step(d) { const L = list(), i = L.findIndex(z => z.id === view), j = i + d; if (i < 0 || j < 0 || j >= L.length) return; view = L[j].id; msg = ''; big = false; paint(); }
-  function close() { const el = document.getElementById('proof-scanhist'); if (el) el.remove(); view = null; msg = ''; }
-  function paint() { const el = document.getElementById('proof-scanhist'); if (!el) return; const L = list(), x = '<button type="button" data-h="close" aria-label="' + core.esc(core.T('ui.close')) + '">×</button>';
-    if (!view) { const bn = (() => { try { const why = core.mod('scan-bench').why(); return why ? '<span class="sh-benchwhy">' + esc(why) + '</span>' : core.mod('scan-bench').can() ? '<button type="button" class="sh-bench" data-h="bench">' + esc(T('bench.open')) + '</button>' : ''; } catch (e) { return ''; } })();   /* 1.18.0 (no. 352 stage 2): not signed in / not the owner = it says so */   /* 1.14.0 (no. 350): the scan bench (owner, Settings Bench folder) */
-      el.innerHTML = '<div class="sh-head"><b>' + esc(T('scan.hist.title')) + '</b>' + bn + x + '</div>' + (L.length ? L.map(e => '<div class="sh-item" data-e="' + esc(e.id) + '" role="button" tabindex="0">' + (e.thumb ? '<img alt="" src="' + e.thumb + '">' : '<span class="sh-nopic">' + esc(e.mode === 'voice' ? '🎤' : '✎') + '</span>') +
-        '<div><b>' + esc((e.sysLab || '') + ' · ' + (e.time || '')) + '</b>' + (kindName(e.kind) ? ' · ' + esc(kindName(e.kind)) : '') + '<br><span>' + esc(e.unread ? T('scan.hist.unread') : facts(e)) + '</span><br><span>' + esc(['filled', 'skipped', 'read', 'discarded'].map(s => { const n = e.lines.filter(l => l.state === s).length; return n ? n + ' ' + T('scan.hist.' + s) : ''; }).filter(Boolean).join(', ')) + '</span></div></div>').join('') : '<p>' + esc(T('scan.hist.empty')) + '</p>'); return; }
-    const e = L.find(z => z.id === view); if (!e) { view = null; paint(); return; } const ph = e.phKey ? core.scanPhoto(e.phKey) : null, at = L.indexOf(e);
+  function close() { const el = document.getElementById('proof-scanhist'); if (el) el.remove(); view = null; msg = ''; plain = false; }
+  // 1.29.0 (Sheet controls Part D): the list and one read are drawn from parts, so Panels Inside 'pop scan history' lets the grid arrange them
+  // (blank = today's screen exactly). The list = one Line per read ('history 3: item'); a read's parts are empty while the list shows, and the other way round.
+  let plain = false;   // Show all (more reads than Lines) = today's list
+  function parts(el) { const L = list(), x = '<button type="button" data-h="close" aria-label="' + core.esc(core.T('ui.close')) + '">×</button>', P = { 'history x': x };
+    if (!view) { P['history bench'] = (() => { try { const why = core.mod('scan-bench').why(); return why ? '<span class="sh-benchwhy">' + esc(why) + '</span>' : core.mod('scan-bench').can() ? '<button type="button" class="sh-bench" data-h="bench">' + esc(T('bench.open')) + '</button>' : ''; } catch (e) { return ''; } })();   /* 1.18.0 (no. 352 stage 2): not signed in / not the owner = it says so */   /* 1.14.0 (no. 350): the scan bench (owner, Settings Bench folder) */
+      P['history title'] = '<b>' + esc(T('scan.hist.title')) + '</b>'; P['history empty'] = L.length ? '' : '<p>' + esc(T('scan.hist.empty')) + '</p>';
+      P.items = L.map(e => '<div class="sh-item" data-e="' + esc(e.id) + '" role="button" tabindex="0">' + (e.thumb ? '<img alt="" src="' + e.thumb + '">' : '<span class="sh-nopic">' + esc(e.mode === 'voice' ? '🎤' : '✎') + '</span>') +
+        '<div><b>' + esc((e.sysLab || '') + ' · ' + (e.time || '')) + '</b>' + (kindName(e.kind) ? ' · ' + esc(kindName(e.kind)) : '') + '<br><span>' + esc(e.unread ? T('scan.hist.unread') : facts(e)) + '</span><br><span>' + esc(['filled', 'skipped', 'read', 'discarded'].map(s => { const n = e.lines.filter(l => l.state === s).length; return n ? n + ' ' + T('scan.hist.' + s) : ''; }).filter(Boolean).join(', ')) + '</span></div></div>');
+      P.items.forEach((h, i) => { P['history ' + (i + 1) + ': item'] = h; }); return P; }
+    const e = L.find(z => z.id === view); if (!e) return null; const ph = e.phKey ? core.scanPhoto(e.phKey) : null, at = L.indexOf(e);
     // 0.95.1 (03B 6a / 6b): < > (and a swipe) step through this call's reads; the photo is a third of the screen (tap = full size)
-    el.innerHTML = '<div class="sh-head"><button type="button" data-h="back">' + esc(T('scan.hist.back')) + '</button><b>' + esc((e.sysLab || '') + ' · ' + (e.time || '')) + '</b>' + x + '</div>' +
-      '<div class="sh-nav"><button type="button" data-h="prev" aria-label="' + esc(T('scan.hist.prev')) + '"' + (at <= 0 ? ' disabled' : '') + '>&lt;</button><span>' + esc(T('scan.hist.of', { i: at + 1, n: L.length })) + '</span><button type="button" data-h="next" aria-label="' + esc(T('scan.hist.next')) + '"' + (at >= L.length - 1 ? ' disabled' : '') + '>&gt;</button></div>' +
-      (ph && ph.src ? '<img class="sh-big' + (big ? ' full' : '') + '" data-h="zoom" alt="" src="' + esc(ph.src) + '">' : '<p>' + esc(e.phKey ? T('scan.hist.gone') : T('scan.hist.nophoto')) + '</p>') +
-      '<div class="sh-facts">' + esc(e.unread ? T('scan.hist.unread') : [kindName(e.kind) ? T('scan.readas', { k: kindName(e.kind) }) : '', e.unit, facts(e)].filter(Boolean).join(' · ')) + '</div>' + e.lines.map(lineHtml).join('') +
-      (msg ? '<div class="sh-msg" role="status">' + esc(msg) + '</div>' : '') +
-      (ph && ph.local ? '<div class="sh-btns"><button type="button" data-h="rescan">' + esc(T('scan.rescan')) + '</button>' + ['tag', 'joblink', 'wo', 'daylist'].map(k => '<button type="button" data-hk="' + k + '">' + esc(T('scan.rescanas')) + ' ' + esc(kindName(k)) + '</button>').join('') + '</div>' : ''); }
+    P['history back'] = '<button type="button" data-h="back">' + esc(T('scan.hist.back')) + '</button>'; P['history title'] = '<b>' + esc((e.sysLab || '') + ' · ' + (e.time || '')) + '</b>';
+    P['history prev'] = '<button type="button" data-h="prev" aria-label="' + esc(T('scan.hist.prev')) + '"' + (at <= 0 ? ' disabled' : '') + '>&lt;</button>'; P['history of'] = '<span>' + esc(T('scan.hist.of', { i: at + 1, n: L.length })) + '</span>';
+    P['history next'] = '<button type="button" data-h="next" aria-label="' + esc(T('scan.hist.next')) + '"' + (at >= L.length - 1 ? ' disabled' : '') + '>&gt;</button>';
+    P['history photo'] = ph && ph.src ? '<img class="sh-big' + (big ? ' full' : '') + '" data-h="zoom" alt="" src="' + esc(ph.src) + '">' : '<p>' + esc(e.phKey ? T('scan.hist.gone') : T('scan.hist.nophoto')) + '</p>';
+    P['history facts'] = '<div class="sh-facts">' + esc(e.unread ? T('scan.hist.unread') : [kindName(e.kind) ? T('scan.readas', { k: kindName(e.kind) }) : '', e.unit, facts(e)].filter(Boolean).join(' · ')) + '</div>';
+    P['history lines'] = e.lines.length ? '<div class="sh-lines">' + e.lines.map(lineHtml).join('') + '</div>' : ''; P['history msg'] = msg ? '<div class="sh-msg" role="status">' + esc(msg) + '</div>' : '';
+    P['history buttons'] = ph && ph.local ? '<div class="sh-btns"><button type="button" data-h="rescan">' + esc(T('scan.rescan')) + '</button>' + ['tag', 'joblink', 'wo', 'daylist'].map(k => '<button type="button" data-hk="' + k + '">' + esc(T('scan.rescanas')) + ' ' + esc(kindName(k)) + '</button>').join('') + '</div>' : ''; P.e = e; return P; }
+  function paint() { const el = document.getElementById('proof-scanhist'); if (!el) return; const P = parts(el); if (!P) { view = null; paint(); return; }
+    const items = P.items, e = P.e; delete P.items; delete P.e;
+    if (!plain && core.popGrid(el, 'scan history', P, view ? null : { count: items.length, more: (sh, all) => '<div class="pp-more"><span>' + esc(T('pop.more', { n: all - sh, t: all })) + '</span><button type="button" data-h="all">' + esc(T('pop.all')) + '</button></div>' })) return;
+    el.classList.remove('proof-gpop'); delete el.dataset.inside; el.__pop = null;
+    if (!view) { el.innerHTML = '<div class="sh-head">' + P['history title'] + P['history bench'] + P['history x'] + '</div>' + (items.length ? items.join('') : P['history empty']); return; }
+    el.innerHTML = '<div class="sh-head">' + P['history back'] + P['history title'] + P['history x'] + '</div>' +
+      '<div class="sh-nav">' + P['history prev'] + P['history of'] + P['history next'] + '</div>' + P['history photo'] + P['history facts'] + e.lines.map(lineHtml).join('') + P['history msg'] + P['history buttons']; }
   function capFor(key) { const o = all(); let e = null; Object.keys(o).some(t => (e = (o[t] || []).find(z => z.phKey === key)) != null); if (!e) return '';
     return '<div class="pv-read">' + esc(T('scan.readas', { k: kindName(e.kind) || '?' })) + ' · ' + esc(facts(e)) + e.lines.slice(0, 14).map(ln => '<br>' + esc(ln.lab + ': ' + ln.val + ' (' + T('scan.hist.' + ln.state) + (ln.unsure ? ', ' + T('scan.unsure') : '') + ')')).join('') + '</div>'; }
   return { add, fill, discard, open, close, capFor, list };
@@ -10823,7 +10838,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.28.1';
+  const PROOF_VERSION = '1.29.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -10875,13 +10890,18 @@ PROOF_MODULES.define('autofill-test', core => {
     // one Structure Line per item ('pop paused calls · 3'), shown only when item n exists; '<prefix> more' = 'N more' + Show all when the Lines run out
     'pop paused calls': ['paused title', 'paused more', 'paused close'],
     'pop follow-ups': ['follow title', 'follow none', 'follow more', 'follow close'],
-    'pop pick list': ['pick title', 'pick who', 'pick more', 'pick new', 'pick save', 'pick default', 'pick clear', 'pick cancel', 'pick done'] };
-  const POP_LISTS = { 'pop paused calls': ['paused', ['title', 'when', 'resume', 'delete']], 'pop follow-ups': ['follow', ['item', 'remove']], 'pop pick list': ['pick', ['item']] };
+    'pop pick list': ['pick title', 'pick who', 'pick more', 'pick new', 'pick save', 'pick default', 'pick clear', 'pick cancel', 'pick done'],
+    // 1.29.0 (Sheet controls Part D): the Photos box and Scan history. The photo tiles flow 2-3 a row by screen width, so they stay ONE part ('photos list');
+    // Scan history = a list (one Line per read, 'history 3: item') + the parts of one read (shown only when a read is open: back, prev / of / next, photo ...)
+    'pop photos': ['photos title', 'photos call', 'photos x', 'photos take', 'photos album', 'photos all', 'photos status', 'photos list', 'photos close'],
+    'pop scan history': ['history back', 'history title', 'history bench', 'history x', 'history empty', 'history more', 'history prev', 'history of', 'history next', 'history photo', 'history facts', 'history lines', 'history msg', 'history buttons'] };
+  const POP_LISTS = { 'pop paused calls': ['paused', ['title', 'when', 'resume', 'delete']], 'pop follow-ups': ['follow', ['item', 'remove']], 'pop pick list': ['pick', ['item']], 'pop scan history': ['history', ['item']] };
   // a list item's part: { kind, prefix, n, part } or null ('paused 3: resume' -> item 3's Resume)
   const popListPart = name => { const m = /^([a-z-]+) ([1-9]\d?): ([a-z]+)$/.exec(String(name || '').toLowerCase().trim()); if (!m) return null;
     const kind = Object.keys(POP_LISTS).find(k => POP_LISTS[k][0] === m[1]); return kind && Number(m[2]) >= 1 && POP_LISTS[kind][1].indexOf(m[3]) >= 0 ? { kind, prefix: m[1], n: Number(m[2]), part: m[3] } : null; };
   // today's size of each part (blank Font size = today's look; 1.28.0: every part's own words follow its cell, no. 34 item 3)
-  const POP_FS = { 'gear note': 12, 'pick who': 11, 'pick save': 13, 'follow title': 17, 'follow item': 14, 'follow remove': 13, 'paused when': 13 };
+  const POP_FS = { 'gear note': 12, 'pick who': 11, 'pick save': 13, 'follow title': 17, 'follow item': 14, 'follow remove': 13, 'paused when': 13,
+    'photos call': 13, 'photos x': 22, 'photos status': 13, 'history back': 14, 'history bench': 14, 'history x': 14, 'history more': 13, 'history prev': 14, 'history of': 13, 'history next': 14, 'history facts': 13 };   // 1.29.0: today's sizes
   const popPartFs = name => { const l = popListPart(name); return POP_FS[l ? l.prefix + ' ' + l.part : String(name || '').toLowerCase()] || 15; };
   // a pop Screen = 'pop <panel>' or a second design 'pop <panel> <more words>' (Task M29 fix 4: Panels Inside picks one); '' = not a pop-up this page knows
   const popKind = sc => Object.keys(POP_PARTS).filter(k => sc === k || sc.indexOf(k + ' ') === 0).sort((a, b) => b.length - a.length)[0] || '';
@@ -17937,13 +17957,17 @@ PROOF_MODULES.define('autofill-test', core => {
   function phPaint() { const el = document.getElementById('proof-photosbox'); if (!el || el.style.display === 'none') return; const f = document.activeElement; if (f && el.contains(f) && f.tagName === 'INPUT' && f.type === 'text') return;
     const sys = (call.__sys && call.__sys.cur) || 'A', all = phMine(), list = (phAllSys ? all : all.filter(x => x.systemId === sys)).slice().reverse(), labs = phLabels();
     const st = x => x.state === 'sent' ? T('ph.sent') : x.state === 'waiting' ? T('ph.waiting') + (x.err ? ' (' + x.err.slice(0, 80) + ')' : '') : x.state === 'test' ? 'test mode' : T('ph.notsent', { w: x.err || '?' });
-    el.innerHTML = '<div class="pp-head"><b>' + esc(T('ph.title')) + '</b><span>' + esc(callTitle() || '') + '</span><button type="button" class="pp-x" data-p="close" aria-label="' + esc(T('ui.close')) + '">×</button></div>' +
-      '<div class="pp-acts"><label class="pp-btn">' + esc(T('ph.take')) + '<input type="file" accept="image/*" capture="environment" hidden data-p="cam"></label><label class="pp-btn">' + esc(T('ph.album')) + '<input type="file" accept="image/*" multiple hidden data-p="album"></label>' +
-      (call.__sys && call.__sys.order && call.__sys.order.length > 1 ? '<button type="button" class="pp-btn" data-p="all">' + esc(T(phAllSys ? 'ph.this' : 'ph.all')) + '</button>' : '') + '</div>' +
-      '<div class="pp-status">' + esc(phStatus()) + '</div><div class="pp-grid">' + list.map(x => '<div class="pp-item" data-st="' + x.state + '">' + (phSrc(x) ? '<img alt="" data-pv="' + x.id + '" src="' + esc(phSrc(x)) + '">' : '<div class="pp-nopic">' + esc(T(phGone[x.id] || !x.fileId ? 'ph.nopic' : 'ph.getting')) + '</div>') + '<div class="pp-state">' + esc(x.sysLabel + ' · ' + st(x)) + '</div>' +
+    // 1.29.0 (Sheet controls Part D): the same pieces as parts, so Panels Inside 'pop photos' lets the grid arrange them (blank = today's box exactly)
+    const P = { 'photos title': '<b>' + esc(T('ph.title')) + '</b>', 'photos call': '<span class="pp-call">' + esc(callTitle() || '') + '</span>', 'photos x': '<button type="button" class="pp-x" data-p="close" aria-label="' + esc(T('ui.close')) + '">×</button>',
+      'photos take': '<label class="pp-btn">' + esc(T('ph.take')) + '<input type="file" accept="image/*" capture="environment" hidden data-p="cam"></label>', 'photos album': '<label class="pp-btn">' + esc(T('ph.album')) + '<input type="file" accept="image/*" multiple hidden data-p="album"></label>',
+      'photos all': call.__sys && call.__sys.order && call.__sys.order.length > 1 ? '<button type="button" class="pp-btn" data-p="all">' + esc(T(phAllSys ? 'ph.this' : 'ph.all')) + '</button>' : '',
+      'photos status': '<div class="pp-status">' + esc(phStatus()) + '</div>', 'photos close': '<button type="button" class="pp-close" data-p="close">' + esc(T('ph.close')) + '</button>' };
+    P['photos list'] = '<div class="pp-grid">' + list.map(x => '<div class="pp-item" data-st="' + x.state + '">' + (phSrc(x) ? '<img alt="" data-pv="' + x.id + '" src="' + esc(phSrc(x)) + '">' : '<div class="pp-nopic">' + esc(T(phGone[x.id] || !x.fileId ? 'ph.nopic' : 'ph.getting')) + '</div>') + '<div class="pp-state">' + esc(x.sysLabel + ' · ' + st(x)) + '</div>' +
         '<div class="pp-labels">' + labs.map(l => '<button type="button" class="pp-chip' + (l === x.label ? ' on' : '') + '" data-pl="' + x.id + '|' + esc(l) + '">' + esc(l) + '</button>').join('') + '</div>' +
-        '<input type="text" class="pp-note" data-pn="' + x.id + '" placeholder="' + esc(T('ph.note')) + '" value="' + esc(x.note || '') + '">' + (x.state === 'failed' ? '<button type="button" class="pp-del pp-retry" data-pr="' + x.id + '">' + esc(T('ph.retry')) + '</button>' : '') + (x.state !== 'sent' ? '<button type="button" class="pp-del" data-pd="' + x.id + '">' + esc(T('ph.del')) + '</button>' : '') + '</div>').join('') + '</div>' +
-      '<button type="button" class="pp-close" data-p="close">' + esc(T('ph.close')) + '</button>';
+        '<input type="text" class="pp-note" data-pn="' + x.id + '" placeholder="' + esc(T('ph.note')) + '" value="' + esc(x.note || '') + '">' + (x.state === 'failed' ? '<button type="button" class="pp-del pp-retry" data-pr="' + x.id + '">' + esc(T('ph.retry')) + '</button>' : '') + (x.state !== 'sent' ? '<button type="button" class="pp-del" data-pd="' + x.id + '">' + esc(T('ph.del')) + '</button>' : '') + '</div>').join('') + '</div>';
+    if (!popGrid(el, 'photos', list.length ? P : Object.assign({}, P, { 'photos list': '' }))) {   // 1.29.0: no photos yet = the tiles' Line drops out (no empty gap)
+      el.classList.remove('proof-gpop'); delete el.dataset.inside; el.__pop = null;
+      el.innerHTML = '<div class="pp-head">' + P['photos title'] + '<span>' + esc(callTitle() || '') + '</span>' + P['photos x'] + '</div><div class="pp-acts">' + P['photos take'] + P['photos album'] + P['photos all'] + '</div>' + P['photos status'] + P['photos list'] + P['photos close']; }
     list.forEach(x => { if (!phLocal(x) && x.fileId && !phRemote[x.id] && !phGone[x.id]) phFetch(x, true); }); }
   const phAsk = {}, phKind = {};   // 0.83.1: one photoGet at a time per photo and size; phKind = what phRemote holds (t = thumbnail, f = file)
   function phFetch(x, thumb) { const k = x.id + (thumb ? ':t' : ':f'); if (phAsk[k]) return phAsk[k]; return (phAsk[k] = post({ op: 'photoGet', fileId: x.fileId, thumb: !!thumb }).then(d => { if (!d || !d.data) throw new Error('empty'); phRemote[x.id] = 'data:' + (d.mime || 'image/jpeg') + ';base64,' + d.data; phKind[x.id] = d.thumb ? 't' : 'f'; delete phGone[x.id]; phPaint(); phViewPaint(); }).catch(() => { phGone[x.id] = 1; phPaint(); phViewPaint(); }).then(() => { delete phAsk[k]; })); }
@@ -18371,7 +18395,7 @@ PROOF_MODULES.define('autofill-test', core => {
   document.addEventListener('pointerup', pEnd, true); document.addEventListener('pointercancel', pEnd, true);
   document.addEventListener('touchmove', e => { if (pDrag || pHold) e.preventDefault(); }, { passive: false, capture: true });   // a long press that turns into a drag never scrolls the page (0.63.1: Task R4 part 1 not reproduced: a swipe still scrolls, r88 D3)
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.proof-pbar button[data-pg]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const pe = pKeyOf(b); if (!pe) return; const k = pe.dataset.panel, g = pGet(k) || {}, cur = g.mode || 'normal', a = b.dataset.pg;
-    if (a === 'x') { if (popAdj()) return; try { pDef(k)[4](); } catch (x) {} setTimeout(panelsScan, 0); return; }   // 1.28.1: the X = the row's own close (as its Close button)
+    if (a === 'x') { if (popAdj() && pe.classList.contains('proof-gpop')) return;   /* 1.29.0 (Task M39): adjusting blocks the X only on a box the grid draws */ try { pDef(k)[4](); } catch (x) {} setTimeout(panelsScan, 0); return; }   // 1.28.1: the X = the row's own close (as its Close button)
     pPut(k, { mode: cur === (a === 'collapse' ? 'collapsed' : 'expanded') ? 'normal' : (a === 'collapse' ? 'collapsed' : 'expanded') }); pApply(k, pe); }, true);
   // Close on outside tap for the panels that stay open today (file card, add system, scan): only when the tab says yes
   // 1.26.0: the rows behind 'Engine popup box' too (start value no = today; 1.26.8: Follow-ups / Photos with the switch on); a tap on a question (Delete? in the Paused list) is never 'outside'
@@ -18410,13 +18434,14 @@ PROOF_MODULES.define('autofill-test', core => {
     const lost = Object.keys(parts).filter(n => { const l = popListPart(n); return parts[n] && !(l && l.n > maxN) && (/<(button|a)[\s>]/i.test(parts[n]) || n === 'ask text') && !used[n]; });   // 1.28.0: list items past the last Line go to 'more'   // a button (or the question's words) that the rows do not show
     if (!ok || lost.length) { g.remove(); el.classList.remove('proof-gpop'); if (lost.length) say('Pop-up "' + view + '": ' + lost.join(', ') + ' not in its rows (Structure / Items); today\'s box used.', 'warn', 6000); return false; }
     const RS = engineState.rows || [];   // 1.27.1: one band per row, in row order (before the hidden ones go)
-    Array.from(g.children).filter(b => b.classList.contains('grid-row-band')).forEach((b, i) => { if (RS[i] && RS[i].proofPin === 'bottom') b.classList.add('proof-pin-bottom'); });
+    Array.from(g.children).filter(b => b.classList.contains('grid-row-band')).forEach((b, i) => { if (RS[i] && RS[i].proofPin === 'bottom') b.classList.add('proof-pin-bottom'); else if (RS[i] && RS[i].sticky) b.classList.add('proof-pin-top'); });   // 1.29.0: Freeze yes = the Section stays at the box's top while it scrolls (Scan history's title row)
     g.querySelectorAll('.grid-split-partition[onclick]').forEach(c => { const m = /handleSplitClick\((\d+),\s*(\d+),\s*(\d+),\s*(\d+)/.exec(c.getAttribute('onclick') || ''); if (m) c.dataset.addr = m.slice(1).join(','); });   // 1.27.1: the cell's address, for Adjust
     g.querySelectorAll('.grid-row-band').forEach(b => { if (b.style.display === 'none') { b.remove(); return; } const h = b.style.height; if (h && h !== 'auto') { b.style.minHeight = h; b.style.height = 'auto'; } });
     g.querySelectorAll('.proof-ppart[data-empty]').forEach(q => { const c = q.closest('.grid-split-partition'); if (c) c.remove(); });
     g.querySelectorAll('.grid-stack-row').forEach(s => { if (!s.querySelector('.grid-split-partition')) s.remove(); }); g.querySelectorAll('.grid-row-band').forEach(b => { if (!b.querySelector('.grid-split-partition')) b.remove(); });   // 1.27.2 (no. 32 #8): no empty line / gap left
     g.querySelectorAll('[onclick]').forEach(x => x.removeAttribute('onclick'));   // taps go to the parts' own buttons (adjusting: core/16 capture click below)
     // 1.28.1 (no. 37 #1): a Line grows to fit its words (the sheet's Line height is the least it takes), so wrapped text never runs into the next Line
+    el.classList.add('proof-gpop');   // 1.29.0 (Antigravity M38): the pop-up's own gaps count BEFORE the Lines are measured (no shrink on the first redraw)
     if (g.getClientRects().length) Array.from(g.querySelectorAll('.grid-stack-row')).map(s => [s, s.getBoundingClientRect().height]).forEach(([s, h]) => { s.style.flex = '0 0 auto'; s.style.minHeight = Math.round(h) + 'px'; s.style.height = 'auto'; });
     if (st0) el.scrollTop = st0;   // 1.28.1 (Task M37): a redraw (Delete, a tick) keeps the scroll place
     el.classList.add('proof-gpop'); el.dataset.inside = 'grid'; el.__pop = { k, parts, list }; el.dataset.popShown = String(maxN); return true; }
@@ -18425,7 +18450,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // Align, Label, Nudge; Save tweaks keeps it). Every redraw of the main screen redraws the open grid pop-ups, so the change shows at once.
   const popAdj = () => document.body.classList.contains('proof-adjusting');
   const popHold = t => popAdj() && !!(t && t.closest && t.closest('#proof-bar, .proof-gpop'));   // a tap on the bar never closes the pop-up being adjusted
-  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu'], ['paused calls', 'proof-paused'], ['follow-ups', 'proof-follow'], ['pick list', 'proof-pick']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop && pVisible(el)) {   /* 1.28.1 (Antigravity 6C): a hidden box is not redrawn */ const st = el.scrollTop, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts, el.__pop.list)) { el.remove(); return; } el.scrollTop = st; Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
+  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu'], ['paused calls', 'proof-paused'], ['follow-ups', 'proof-follow'], ['pick list', 'proof-pick'], ['photos', 'proof-photosbox'], ['scan history', 'proof-scanhist']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop && pVisible(el)) {   /* 1.28.1 (Antigravity 6C): a hidden box is not redrawn */ const st = el.scrollTop, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts, el.__pop.list)) { el.remove(); return; } el.scrollTop = st; Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
   document.addEventListener('click', e => { if (!popAdj()) return; const c = e.target && e.target.closest && e.target.closest('.proof-gpop .grid-split-partition[data-addr]'); if (!c) return;
     e.preventDefault(); e.stopPropagation(); const [r, ci, si, pi] = c.dataset.addr.split(',').map(Number); engineState.activeSelection = { rowIndex: r, containerIndex: ci, stackIndex: si, splitIndex: pi, tier: 'split' };
     try { renderCanvas(); } catch (x) {} try { barSync(); } catch (x) {} }, true);
