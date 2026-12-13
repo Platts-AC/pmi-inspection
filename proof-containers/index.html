@@ -1020,7 +1020,7 @@ body.light-theme #proof-gmenu{background:#f8fafc;color:#0f172a}body.light-theme 
 .proof-gpop:has(> .proof-pbar) .proof-pgrid .grid-row-band.proof-pin-top{top:calc(var(--pframe,0px) + 32px)}
 .proof-gpop .proof-pgrid .grid-row-band.proof-pin-bottom{position:sticky!important;bottom:calc(var(--pframe,0px) - 12px);z-index:3;background:inherit!important;padding-top:6px!important;padding-bottom:12px!important;margin-bottom:-12px!important}
 .proof-gpop .proof-pgrid .grid-row-band:not(.proof-pin-bottom){isolation:isolate}   /* 1.27.2 (no. 32 #7): a cell's own layer (z 5) never shows over the pinned bottom */
-.proof-gpop .proof-ppart > *:not(.pp-sub):not(.pp-from),.proof-gpop .proof-ppart button:not(.pp-chip),.proof-gpop .proof-ppart .pg-step span{font-size:inherit!important;text-align:inherit!important}   /* 1.28.0 (no. 34 #3): every part's words follow its cell (blank Font size = today's size per part, core/01 POP_FS) */
+.proof-gpop .proof-ppart > *:not(.pp-sub):not(.pp-from),.proof-gpop .proof-ppart button:not(.pp-chip):not(.pc-item):not(.pw-item):not(.pp-x),.proof-gpop .proof-ppart .pg-step span{font-size:inherit!important;text-align:inherit!important}   /* 1.28.0 (no. 34 #3): every part's words follow its cell (blank Font size = today's size per part, core/01 POP_FS) */
 #proof-pick.proof-gpop{overflow-y:auto;overscroll-behavior:contain}   /* 1.28.1 (Antigravity 2B): the grid comments list scrolls as a whole (Done always reachable) */
 body:not(.proof-adjusting) .proof-gpop .grid-split-partition,body:not(.proof-adjusting) .proof-gpop .grid-stack-row,body:not(.proof-adjusting) .proof-gpop .grid-container-cell,body:not(.proof-adjusting) .proof-gpop .grid-split-partition > div:not([style*=background]),body:not(.proof-adjusting) .proof-gpop .grid-row-band{background-color:transparent!important;-webkit-tap-highlight-color:transparent}   /* 1.28.1 (no. 37 #2): no shaded cell after a touch */
 .proof-pbar .pg-x{margin-left:6px;min-width:36px;min-height:32px;border-radius:8px;border:1px solid var(--th-frame,#2b4f7e);background:transparent;color:inherit;font:600 16px system-ui,sans-serif;cursor:pointer}   /* 1.28.1 (no. 37 #3): the Panels X */
@@ -4315,7 +4315,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.29.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.30.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4325,7 +4325,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.29.1', stamp: '2026-12-12 23:19:21', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.30.0', stamp: '2026-12-12 23:30:50', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10125,7 +10125,11 @@ PROOF_MODULES.define('entry-ui', core => {
     const full = core.boxView ? core.boxView(id, core.val(id)) : core.val(id);   /* 1.10.0: no '[line]' note in the pop-up */
     el.innerHTML = '<div class="lt-title">' + core.esc(F.short || F.name) + '</div><textarea data-lt="1" placeholder="' + core.esc(core.T('pop.ph')) + '" autocomplete="off" autocorrect="on" spellcheck="true">' + core.esc(full) + '</textarea>'
       + '<div class="lt-btns"><button type="button" data-lta="cancel">' + core.esc(core.T('pop.cancel')) + '</button><button type="button" class="lt-done" data-lta="done">' + core.esc(core.T('pop.done')) + '</button></div>';
-    document.body.appendChild(el); place(); }
+    document.body.appendChild(el);
+    // 1.30.0 (Sheet controls Part D): Panels Inside 'pop long text' = the grid arranges the box's own pieces (blank = today's box)
+    const html = el.innerHTML, q = c => el.querySelector(c);
+    if (!core.popGrid(el, 'long text', { 'long title': q('.lt-title'), 'long text': q('textarea'), 'long cancel': q('[data-lta="cancel"]'), 'long done': q('[data-lta="done"]') })) { el.classList.remove('proof-gpop'); delete el.dataset.inside; el.__pop = null; el.innerHTML = html; }
+    place(); }
   function done() { const el = box(); if (!el) return; const id = el.dataset.fid, v = el.querySelector('textarea').value.replace(/\s+$/, ''); close();
     if (el.dataset.sys !== (core.curSys() || '')) return;   // another system came in meanwhile: nothing written into it
     const b = Array.from(document.querySelectorAll('#viewport-canvas-frame .proof-box[data-key="' + id + '"]')).find(x => x.offsetParent) || document.querySelector('#viewport-canvas-frame .proof-box[data-key="' + id + '"]');
@@ -10334,6 +10338,11 @@ PROOF_MODULES.define('pmi-notes', core => {
     el.innerHTML = '<div class="pn-title">' + core.esc(core.T('pn.title')) + '</div><div class="pn-sub">' + core.esc(core.T('pn.sub')) + '</div>'
       + L.map((t, i) => { const p = parse(t), F2 = p.at ? core.fieldDef(fidOf(p.at)) : null; return (p.at ? '<div class="pn-under">' + core.esc(core.T('pn.under', { line: (F2 && (F2.short || F2.name)) || p.at })) + '</div>' : '') + '<div class="pn-row"><input type="text" data-pn="' + i + '"' + (p.at ? ' data-at="' + core.esc(p.at) + '"' : '') + ' value="' + core.esc(p.text) + '" placeholder="' + core.esc(core.T('pn.ph')) + '" autocomplete="off" autocorrect="on" spellcheck="true"><button type="button" class="pn-x" data-pnx="' + i + '" aria-label="' + core.esc(core.T('pn.del')) + '">×</button></div>'; }).join('')
       + '<div class="pn-btns"><button type="button" data-pna="add">' + core.esc(core.T('pn.addline')) + '</button><button type="button" class="pn-done" data-pna="done">' + core.esc(core.T('pn.done')) + '</button></div>';
+    // 1.30.0 (Sheet controls Part D): Panels Inside 'pop pmi notes' = the grid arranges the box's own pieces, one Line per note ('note 3: row',
+    // its 'note 3: under' line above); more notes than Lines = today's box (notes are typed into, so no 'Show all' step)
+    { const html = el.innerHTML, P = { 'notes title': el.querySelector('.pn-title'), 'notes sub': el.querySelector('.pn-sub'), 'notes add': el.querySelector('[data-pna="add"]'), 'notes done': el.querySelector('[data-pna="done"]') };
+      Array.from(el.querySelectorAll('.pn-row')).forEach((r, i) => { const u = r.previousElementSibling; P['note ' + (i + 1) + ': row'] = r; P['note ' + (i + 1) + ': under'] = u && u.classList.contains('pn-under') ? u : ''; });
+      if (!core.popGrid(el, 'pmi notes', P, { count: L.length, more: null })) { el.classList.remove('proof-gpop'); delete el.dataset.inside; el.__pop = null; el.innerHTML = html; } }
     place(); const last = el.querySelector('input[data-pn="' + (L.length - 1) + '"]'); if (last && !last.value) setTimeout(() => { try { last.focus(); } catch (e) {} }, 30); }
   document.addEventListener('input', e => { if (e.target && e.target.closest && e.target.closest('#proof-pnotes')) write(false); }, true);
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.closest && e.target.closest('#proof-pnotes input')) { e.preventDefault(); write(false); open(true); } }, true);
@@ -10839,7 +10848,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.29.1';
+  const PROOF_VERSION = '1.30.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -10895,14 +10904,22 @@ PROOF_MODULES.define('autofill-test', core => {
     // 1.29.0 (Sheet controls Part D): the Photos box and Scan history. The photo tiles flow 2-3 a row by screen width, so they stay ONE part ('photos list');
     // Scan history = a list (one Line per read, 'history 3: item') + the parts of one read (shown only when a read is open: back, prev / of / next, photo ...)
     'pop photos': ['photos title', 'photos call', 'photos x', 'photos take', 'photos album', 'photos all', 'photos status', 'photos list', 'photos close'],
-    'pop scan history': ['history back', 'history title', 'history bench', 'history x', 'history empty', 'history more', 'history prev', 'history of', 'history next', 'history photo', 'history facts', 'history lines', 'history msg', 'history buttons'] };
-  const POP_LISTS = { 'pop paused calls': ['paused', ['title', 'when', 'resume', 'delete']], 'pop follow-ups': ['follow', ['item', 'remove']], 'pop pick list': ['pick', ['item']], 'pop scan history': ['history', ['item']] };
+    'pop scan history': ['history back', 'history title', 'history bench', 'history x', 'history empty', 'history more', 'history prev', 'history of', 'history next', 'history photo', 'history facts', 'history lines', 'history msg', 'history buttons'],
+    // 1.30.0 (Sheet controls Part D): boxes whose pieces are LIVE (wheels that turn, a textarea, note inputs): their parts are the box's own
+    // elements, moved into the grid's cells (popGrid takes a part that is an element), so a redraw never loses a typed word or a wheel's place
+    'pop long text': ['long title', 'long text', 'long cancel', 'long done'],
+    'pop pmi notes': ['notes title', 'notes sub', 'notes add', 'notes done'],
+    'pop add system': ['addsys title', 'addsys cancel'],
+    'pop call type wheel': ['ctw title', 'ctw wheel', 'ctw cancel', 'ctw use'],
+    'pop filter': ['filter title', 'filter read', 'filter list', 'filter wheels', 'filter fractions', 'filter typing', 'filter add', 'filter type', 'filter cancel', 'filter clear', 'filter done'] };
+  const POP_LISTS = { 'pop paused calls': ['paused', ['title', 'when', 'resume', 'delete']], 'pop follow-ups': ['follow', ['item', 'remove']], 'pop pick list': ['pick', ['item']], 'pop scan history': ['history', ['item']], 'pop pmi notes': ['note', ['under', 'row']], 'pop add system': ['addsys', ['choice']] };
   // a list item's part: { kind, prefix, n, part } or null ('paused 3: resume' -> item 3's Resume)
   const popListPart = name => { const m = /^([a-z-]+) ([1-9]\d?): ([a-z]+)$/.exec(String(name || '').toLowerCase().trim()); if (!m) return null;
     const kind = Object.keys(POP_LISTS).find(k => POP_LISTS[k][0] === m[1]); return kind && Number(m[2]) >= 1 && POP_LISTS[kind][1].indexOf(m[3]) >= 0 ? { kind, prefix: m[1], n: Number(m[2]), part: m[3] } : null; };
   // today's size of each part (blank Font size = today's look; 1.28.0: every part's own words follow its cell, no. 34 item 3)
   const POP_FS = { 'gear note': 12, 'pick who': 11, 'pick save': 13, 'follow title': 17, 'follow item': 14, 'follow remove': 13, 'paused when': 13,
-    'photos call': 13, 'photos x': 22, 'photos status': 13, 'history back': 14, 'history bench': 14, 'history x': 14, 'history more': 13, 'history prev': 14, 'history of': 13, 'history next': 14, 'history facts': 13 };   // 1.29.0: today's sizes
+    'photos call': 13, 'photos x': 22, 'photos status': 13, 'history back': 14, 'history bench': 14, 'history x': 14, 'history more': 13, 'history prev': 14, 'history of': 13, 'history next': 14, 'history facts': 13,
+    'notes title': 16, 'notes sub': 13, 'note under': 12, 'filter read': 18, 'filter fractions': 14, 'filter add': 14, 'filter type': 14, 'filter cancel': 14, 'filter clear': 14, 'filter done': 14, 'ctw cancel': 14, 'ctw use': 14 };   // 1.30.0   // 1.29.0: today's sizes
   const popPartFs = name => { const l = popListPart(name); return POP_FS[l ? l.prefix + ' ' + l.part : String(name || '').toLowerCase()] || 15; };
   // a pop Screen = 'pop <panel>' or a second design 'pop <panel> <more words>' (Task M29 fix 4: Panels Inside picks one); '' = not a pop-up this page knows
   const popKind = sc => Object.keys(POP_PARTS).filter(k => sc === k || sc.indexOf(k + ' ') === 0).sort((a, b) => b.length - a.length)[0] || '';
@@ -12447,6 +12464,7 @@ PROOF_MODULES.define('autofill-test', core => {
   const fFormat = (z, fr) => { const dd = (w, f) => w + (fr && f && f !== '0' ? ' ' + f : ''); return dd(z.w, z.wf) + 'x' + dd(z.l, z.lf) + 'x' + z.t; };
   const fSplit = t => String(t || '').split(/\s*(?:,|;|\band\b|&|\+)\s*/i).map(x => x.trim()).filter(Boolean);
   function closeFilter() { const o = document.getElementById('proof-filter'); if (o) o.remove(); }
+  window.__proofBoxes = { filter: F => openFilter(F), ct: () => openCallType('wheel') };   // 1.30.0: for the tests only
   function openFilter(F) { try { closeWheel(); } catch (e) {}   /* 0.85.3 (Task no. 272 #5): one bottom box at a time, no touch guard left behind */
     closeFilter(); closePick(); closeAsk(); closeCap();
     filterLists(); const have = fSplit(call[F.id]), parsed = have.map(fParse); let done = [], cur = null, startTyped = false;
@@ -12462,6 +12480,10 @@ PROOF_MODULES.define('autofill-test', core => {
       '<div class="pc-btns"><button type="button" data-f="add">' + esc(T('flt.add')) + '</button><button type="button" data-f="type">' + esc(T('flt.type')) + '</button></div>' +
       '<div class="pc-btns"><button type="button" data-f="cancel">' + esc(T('ui.cancel')) + '</button><button type="button" data-f="clear">' + esc(T('ui.clear')) + '</button><button type="button" data-f="done" class="pc-primary">' + esc(T('ui.done')) + '</button></div>';
     document.body.appendChild(el);
+    { const html = el.innerHTML, q = c => el.querySelector(c);   // 1.30.0 (Sheet controls Part D): Panels Inside 'pop filter' = the grid arranges the box's own pieces (the 3 wheels stay one part)
+      const P = { 'filter title': q('.pp-title'), 'filter read': q('.pf-read'), 'filter list': q('.pf-done'), 'filter wheels': q('.pf-wheels'), 'filter fractions': q('.pc-chk'), 'filter typing': q('.pf-typing') };
+      ['add', 'type', 'cancel', 'clear', 'done'].forEach(a => { P['filter ' + a] = q('[data-f="' + a + '"]'); });
+      if (!popGrid(el, 'filter', P)) { el.classList.remove('proof-gpop'); delete el.dataset.inside; el.__pop = null; el.innerHTML = html; } }
     const Ls = {}; ['w', 'wf', 'l', 'lf', 't'].forEach(k => { Ls[k] = el.querySelector('.pc-list[data-part="' + k + '"]'); });
     const typing = el.querySelector('.pf-typing'), inp = el.querySelector('.pf-type'); let typed = startTyped;
     const sizeNow = () => ({ w: wheelAt(Ls.w), wf: fr ? wheelAt(Ls.wf) : '0', l: wheelAt(Ls.l), lf: fr ? wheelAt(Ls.lf) : '0', t: wheelAt(Ls.t) });
@@ -13105,7 +13127,10 @@ PROOF_MODULES.define('autofill-test', core => {
     closeCtWheel(); try { closePick(); closeAsk(); closeCap(); closeFilter(); closeFMenu(); } catch (e) {}
     const el = document.createElement('div'); el.id = 'proof-ctwheel'; el.setAttribute('role', 'dialog');
     el.innerHTML = '<div class="pp-title">' + esc(T('ct.title')) + '</div>' + wheelHtml('ct', list.map(t => t.type)) + '<div class="pc-btns"><button type="button" data-w="cancel">' + esc(T('ui.cancel')) + '</button><button type="button" data-w="use" class="pc-primary">Use</button></div>';
-    document.body.appendChild(el); const l = el.querySelector('.pc-list'); wheelGo(l, callView.callType || list[0].type); wheelWire(l, () => {});
+    document.body.appendChild(el);
+    { const html = el.innerHTML, q = c => el.querySelector(c);   // 1.30.0 (Sheet controls Part D): Panels Inside 'pop call type wheel' = the grid arranges it (the wheel itself is one part)
+      if (!popGrid(el, 'call type wheel', { 'ctw title': q('.pp-title'), 'ctw wheel': q('.pc-wheel'), 'ctw cancel': q('[data-w="cancel"]'), 'ctw use': q('[data-w="use"]') })) { el.classList.remove('proof-gpop'); delete el.dataset.inside; el.__pop = null; el.innerHTML = html; } }
+    const l = el.querySelector('.pc-list'); wheelGo(l, callView.callType || list[0].type); wheelWire(l, () => {});
     el.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; e.stopPropagation();
       if (b.dataset.w === 'use') { const t = list.find(x => x.type === wheelAt(l)); closeCtWheel(); if (t) pickCallType(t); } else closeCtWheel(); });
   }
@@ -17729,6 +17754,11 @@ PROOF_MODULES.define('autofill-test', core => {
     if (n === 2) h = '<div class="pa-title">Which system does it replace?</div>' + [s.cur].concat(s.order.filter(x => x !== s.cur)).map(id => B('sys:' + id, s.labels[id] || id, id === s.cur ? 'the one selected now' : (s.areas[id] || ''))).join('');
     if (n === 3) h = '<div class="pa-title">Replace only the ' + esc(slotName(o.slot)) + ', or the whole system?</div>' + B('one:' + sid, 'Only the ' + slotName(o.slot), (s.labels[sid] || sid) + ': its other equipment stays') + B('all:' + sid, 'Whole system', (s.labels[sid] || sid) + ': all its equipment is replaced');
     el.innerHTML = h + B('cancel', 'Cancel', o.from === 'card' || o.from === 'menu' ? 'nothing changes; the line stays as it is' : ''); el.style.display = '';
+    // 1.30.0 (Sheet controls Part D): Panels Inside 'pop add system' = the grid arranges the title, one Line per choice ('addsys 2: choice') and
+    // Cancel; more choices than Lines = today's box (every choice must show)
+    const html = el.innerHTML, ch = Array.from(el.querySelectorAll(':scope > button')).filter(b => b.dataset.a !== 'cancel'), P = { 'addsys title': el.querySelector('.pa-title'), 'addsys cancel': el.querySelector('[data-a="cancel"]') };
+    ch.forEach((b, i) => { P['addsys ' + (i + 1) + ': choice'] = b; });
+    if (!popGrid(el, 'add system', P, { count: ch.length, more: null })) { el.classList.remove('proof-gpop'); delete el.dataset.inside; el.__pop = null; el.innerHTML = html; }
   }
   function flowClose() { const el = document.getElementById('proof-addsys'); if (el) el.style.display = 'none'; }
   document.addEventListener('click', e => { const el = document.getElementById('proof-addsys'); if (!el || !el.contains(e.target)) return; const b = e.target.closest('button[data-a]'); if (!b) return;
@@ -18416,24 +18446,32 @@ PROOF_MODULES.define('autofill-test', core => {
   const popView = k => String(pSet(k).inside || '');   // Task M29 fix 4: the Screen named in Inside
   const popInside = k => { const v = popView(k); return !!v && popKind(v) === 'pop ' + k && (engineState.rows || []).some(r => r.view === v); };
   const popWarned = POP_WARNED;   // 1.28.0 (no. 34 #5): emptied on every sheet read (core/01)
+  const POP_NEED = 'button,a,input,textarea,select';   // 1.30.0: an element part holding one of these must show (else today's box)
   function popGrid(el, k, parts, list) { const st0 = el.scrollTop; if (!popInside(k)) { const v = popView(k); if (v && popKind(v) === 'pop ' + k && !popWarned[v]) { popWarned[v] = 1; say('Panels Inside "' + v + '": no Structure rows have that Screen; today\'s box used.', 'warn', 6000); } return false; }   // 1.27.2 (no. 32 #5): a typo Screen says so
     if (!el.isConnected) document.body.appendChild(el);
+    // 1.30.0 (Sheet controls Part D): a part may be one of the box's own ELEMENTS (a wheel, a textarea, a note row): it is moved into its cell
+    // (not copied), so its handlers, its typed words and its scroll place stay; an element that sat in a wrapper (e.g. two buttons in .pc-btns)
+    // gets a wrapper of the same class around it, so today's look rules still reach it
+    const NODE = {}, SP = {}; Object.keys(parts).forEach(n => { const v = parts[n]; if (v && typeof v === 'object' && v.nodeType === 1) { if (v.__popWrap === undefined) v.__popWrap = v.parentElement && v.parentElement !== el ? v.parentElement.className : '';
+      NODE[n] = { v, sc: [v].concat(Array.from(v.querySelectorAll('*'))).filter(x => x.scrollTop).map(x => [x, x.scrollTop]) }; SP[n] = '<i data-popnode="' + esc(n) + '"></i>'; } else SP[n] = v; });
     const main = document.getElementById('viewport-canvas-frame'), g = document.createElement('div'), H = window.EngineHooks = window.EngineHooks || {}, hk = H.stackHidden, view = popView(k);
     g.className = 'proof-pgrid'; { const old = el.querySelector(':scope > .proof-pgrid'); if (old) old.replaceWith(g); else { el.innerHTML = ''; el.appendChild(g); } }   // 1.27.1: a redraw keeps the Panels bar / resize handle
     // 1.28.0 (no. 26 stage B): a LIST pop-up (list = { count, more(shown, total) }): item n's parts show on the Lines that hold 'prefix n: ...';
     // items past the last numbered Line = the 'prefix more' part ('2 more' + Show all = today's whole list), never lost in silence
     const LS = list && POP_LISTS['pop ' + k]; let maxN = 0;
     if (LS) { (engineState.rows || []).forEach(r => { if (r.view !== view) return; (r.containers || []).forEach(c => (c.stacks || []).forEach(st => (st.splits || []).forEach(q => { const l = q.slot === 'pop-part' && popListPart(q.proofKey); if (l && l.n > maxN) maxN = l.n; }))); });
-      parts[LS[0] + ' more'] = list.count > maxN ? list.more(maxN, list.count) : ''; }
-    POP_DRAW = view; POP_NOW = { parts, used: {} };
+      if (list.more === null && list.count > maxN) { g.remove(); el.classList.remove('proof-gpop'); return false; }   // 1.30.0: a list with no 'more' (editable notes, choices): more items than Lines = today's box
+      parts[LS[0] + ' more'] = SP[LS[0] + ' more'] = list.count > maxN && list.more ? list.more(maxN, list.count) : ''; }
+    POP_DRAW = view; POP_NOW = { parts: SP, used: {} };
     H.stackHidden = (st, row) => { if (row.view !== view) return true; const sp = st.splits || []; return sp.length > 0 && sp.every(q => q.slot === 'pop-part' && !parts[q.proofKey]); };   // 1.27.2 (no. 32 #4, #8): other rows draw nothing; a Line hides only when ALL its cells are empty parts
     let ok = true;
     try { if (main) main.id = 'proof-main-frame-hold'; g.id = 'viewport-canvas-frame'; ENG_RENDER(); } catch (e) { ok = false; }
     finally { g.removeAttribute('id'); if (main) main.id = 'viewport-canvas-frame'; POP_DRAW = ''; POP_NOW = null; H.stackHidden = hk; try { renderMinimap(); renderSectionButtons(); } catch (e) {} }
     g.querySelectorAll('.grid-row-band').forEach(b => { if (b.style.display === 'none') b.classList.add('proof-pgone'); });   // 1.27.2 (no. 32 #3): what counts is what the box SHOWS (a hidden 2nd design never counts)
     const used = {}; g.querySelectorAll('.grid-row-band:not(.proof-pgone) .proof-ppart[data-part]').forEach(q => { used[q.dataset.part] = 1; });
-    const lost = Object.keys(parts).filter(n => { const l = popListPart(n); return parts[n] && !(l && l.n > maxN) && (/<(button|a)[\s>]/i.test(parts[n]) || n === 'ask text') && !used[n]; });   // 1.28.0: list items past the last Line go to 'more'   // a button (or the question's words) that the rows do not show
+    const lost = Object.keys(parts).filter(n => { const l = popListPart(n); return parts[n] && !(l && l.n > maxN) && (NODE[n] ? !!(NODE[n].v.matches(POP_NEED) || NODE[n].v.querySelector(POP_NEED)) : /<(button|a)[\s>]/i.test(parts[n]) || n === 'ask text') && !used[n]; });   // 1.28.0: list items past the last Line go to 'more'   // a button (or the question's words) that the rows do not show
     if (!ok || lost.length) { g.remove(); el.classList.remove('proof-gpop'); if (lost.length) say('Pop-up "' + view + '": ' + lost.join(', ') + ' not in its rows (Structure / Items); today\'s box used.', 'warn', 6000); return false; }
+    g.querySelectorAll('i[data-popnode]').forEach(ph => { const o = NODE[ph.dataset.popnode]; if (!o) return; let n = o.v; if (o.v.__popWrap) { n = document.createElement('div'); n.className = 'proof-pwrap ' + o.v.__popWrap; n.appendChild(o.v); } ph.replaceWith(n); });   // 1.30.0: the element itself goes into its cell
     const RS = engineState.rows || [];   // 1.27.1: one band per row, in row order (before the hidden ones go)
     Array.from(g.children).filter(b => b.classList.contains('grid-row-band')).forEach((b, i) => { if (RS[i] && RS[i].proofPin === 'bottom') b.classList.add('proof-pin-bottom'); else if (RS[i] && RS[i].sticky) b.classList.add('proof-pin-top'); });   // 1.29.0: Freeze yes = the Section stays at the box's top while it scrolls (Scan history's title row)
     g.querySelectorAll('.grid-split-partition[onclick]').forEach(c => { const m = /handleSplitClick\((\d+),\s*(\d+),\s*(\d+),\s*(\d+)/.exec(c.getAttribute('onclick') || ''); if (m) c.dataset.addr = m.slice(1).join(','); });   // 1.27.1: the cell's address, for Adjust
@@ -18447,6 +18485,7 @@ PROOF_MODULES.define('autofill-test', core => {
     g.querySelectorAll('[onclick]').forEach(x => x.removeAttribute('onclick'));   // taps go to the parts' own buttons (adjusting: core/16 capture click below)
     // 1.28.1 (no. 37 #1): a Line grows to fit its words (the sheet's Line height is the least it takes), so wrapped text never runs into the next Line
     if (share.size) Array.from(g.querySelectorAll('.grid-stack-row')).forEach(s => { s.style.flex = '0 0 auto'; s.style.minHeight = Math.round(share.get(s) || 0) + 'px'; s.style.height = 'auto'; });   // 1.29.0 (Antigravity M38): measured with the pop-up's own gaps (class set above)
+    Object.keys(NODE).forEach(n => NODE[n].sc.forEach(([x, t]) => { x.scrollTop = t; }));   // 1.30.0: a wheel keeps its place
     if (st0) el.scrollTop = st0;   // 1.28.1 (Task M37): a redraw (Delete, a tick) keeps the scroll place
     el.classList.add('proof-gpop'); el.dataset.inside = 'grid'; el.__pop = { k, parts, list }; el.dataset.popShown = String(maxN); return true; }
   // 1.27.1 (no. 26 stage A part 2): adjust INSIDE a grid pop-up. With the Adjust bar open (Tools > Adjust, or the gear's 'One item...'), a tap
@@ -18454,7 +18493,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // Align, Label, Nudge; Save tweaks keeps it). Every redraw of the main screen redraws the open grid pop-ups, so the change shows at once.
   const popAdj = () => document.body.classList.contains('proof-adjusting');
   const popHold = t => popAdj() && !!(t && t.closest && t.closest('#proof-bar, .proof-gpop'));   // a tap on the bar never closes the pop-up being adjusted
-  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu'], ['paused calls', 'proof-paused'], ['follow-ups', 'proof-follow'], ['pick list', 'proof-pick'], ['photos', 'proof-photosbox'], ['scan history', 'proof-scanhist']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop && pVisible(el) && !(document.activeElement && el.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) {   /* 1.29.1 (Antigravity M41 #2, Task M42): never redrawn while typing in it (a photo note is kept) */   /* 1.28.1 (Antigravity 6C): a hidden box is not redrawn */ const st = el.scrollTop, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts, el.__pop.list)) { el.remove(); return; } el.scrollTop = st; Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
+  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu'], ['paused calls', 'proof-paused'], ['follow-ups', 'proof-follow'], ['pick list', 'proof-pick'], ['photos', 'proof-photosbox'], ['scan history', 'proof-scanhist'], ['long text', 'proof-longtext'], ['pmi notes', 'proof-pnotes'], ['add system', 'proof-addsys'], ['call type wheel', 'proof-ctwheel'], ['filter', 'proof-filter']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop && pVisible(el) && !(document.activeElement && el.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) {   /* 1.29.1 (Antigravity M41 #2, Task M42): never redrawn while typing in it (a photo note is kept) */   /* 1.28.1 (Antigravity 6C): a hidden box is not redrawn */ const st = el.scrollTop, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts, el.__pop.list)) { el.remove(); return; } el.scrollTop = st; Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
   document.addEventListener('click', e => { if (!popAdj()) return; const c = e.target && e.target.closest && e.target.closest('.proof-gpop .grid-split-partition[data-addr]'); if (!c) return;
     e.preventDefault(); e.stopPropagation(); const [r, ci, si, pi] = c.dataset.addr.split(',').map(Number); engineState.activeSelection = { rowIndex: r, containerIndex: ci, stackIndex: si, splitIndex: pi, tier: 'split' };
     try { renderCanvas(); } catch (x) {} try { barSync(); } catch (x) {} }, true);

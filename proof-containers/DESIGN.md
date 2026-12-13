@@ -1485,6 +1485,20 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.30.0 LIVE BOXES DRAWN BY THE GRID: LONG TEXT, PMI NOTES, ADD SYSTEM, CALL-TYPE WHEEL, FILTER SIZE (Container Engine, Sheet controls Part D), released 2026-12-12; no door change (door 43)
+- New reusable block: a grid pop-up part may be one of the box's OWN elements (a wheel, a textarea, a note row, a button). It is MOVED into
+  its cell, not copied, so its handlers, typed words and a wheel's place survive every redraw; an element that sat in a wrapper (two
+  buttons in .pc-btns / .pn-btns) gets a wrapper of the same class, so today's look rules still reach it. An element part holding a
+  button / input / textarea that the rows do not show = today's box + a message (never lost).
+- With it, five boxes can be drawn by the grid (Panels Inside; blank = today's box exactly): Long text (long title / text / cancel /
+  done), PMI Notes (notes title / sub / add / done + one Line per note 'note 3: row' with 'note 3: under' above; more notes than Lines =
+  today's box), + Add system / New equipment (addsys title / cancel + one Line per choice 'addsys 2: choice'), the call-type wheel (ctw
+  title / wheel / cancel / use), the filter size editor (filter title / read / list / wheels / fractions / typing / add / type / cancel /
+  clear / done). Starter rows: fixtures/pop-live-rows.json (made-up layout). Not on the live sheet until Danny OKs.
+- NOT in this round: the capacitor editor (its tabs, wheels and result lines repaint inside the box many times a second) and the number
+  wheel (its selection mark is placed against the whole box): both need their own pieces split first.
+- Tests: test-proof-gridpop7.js V1-V5 (port 12700; 5/5 fail on 1.29.1). Short set 11 files + gridpop6 rerun, 0 fail. Engine unchanged.
+
 ## 1.29.1 FIX ROUND ON 1.29.0 (Antigravity no. 40 M41 fix-first + Task no. 41 M42), released 2026-12-12; no door change (door 43)
 - Grid pop-up Lines no longer stretch when one Line holds tall words (3 photos made the Photos title / Take / status / Close Lines
   180-200 px tall above the photos; many scan lines stretched Scan history's < > / photo / facts Lines). Each Line's sheet share is now
