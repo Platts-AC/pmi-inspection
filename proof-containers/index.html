@@ -4430,7 +4430,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.34.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.34.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4440,7 +4440,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.34.0', stamp: '2026-12-13 10:16:56', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.34.1', stamp: '2026-12-13 10:36:03', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10963,7 +10963,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.34.0';
+  const PROOF_VERSION = '1.34.1';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -17064,7 +17064,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (a === 'save') { commitLabel(); barBusy(b, 'Saving...'); return saveTweaks().then(r => { barBusy(b, null); barNote(r.short, r.ok ? 'done' : 'warn'); barSync(); }); }
     if (a === 'revert') { commitLabel(); lastAction = 'Reverted to the saved layout ' + hhmm() + '.'; barBusy(b, 'Reverting...'); return load('revert').then(() => { barBusy(b, null); barNote('Back to saved ' + hhmm(), 'done'); barSync(); }); }
     if (a === 'done') return labelDone();
-    if (a === 'multi') return pzMultiToggle();   // 1.33.0: Select several (the engine's own multi-select)
+    if (a === 'multi') { if (gearScope && gearScope.kind === 'pop') return; return pzMultiToggle(); }   // 1.33.0: Select several (the engine's own multi-select); 1.34.1 (Task M80): not in a pop-up's gear box (one cell at a time)
     if (a === 'pz' && isBatchMode) { pzChipTap(b.dataset.id); try { pzApply(); } catch (x) {} return barSync(); }   // 1.33.1
     if (a === 'pz') { const id = selectedId(); pzSel = id && b.dataset.id ? { pid: id, id: b.dataset.id } : null; try { pzApply(); } catch (x) {} return barSync(); }   // 1.33.0: a piece chip (Whole = the cell)
     { const T1 = pzTargets(); if (!T1.cells.length && !T1.pieces.length) return; }
@@ -17186,7 +17186,7 @@ PROOF_MODULES.define('autofill-test', core => {
     const GF = pzMode ? { list: pzGroupList(), sheet: true } : groupsFor(p), uni = pzMode ? PZ_GROUPS.map(g => g[0]) : GROUPS.map(g => g[0]);
     barGroup = GMAP(barGroup); if ((p || pt) && barGroup && GF.list.indexOf(barGroup) < 0) barGroup = GF.list[0];
     document.querySelectorAll('#proof-bar [data-pb="group"], #proof-gmenu [data-pb="group"]').forEach(b => { const g = b.dataset.g, inU = uni.indexOf(g) >= 0; b.classList.toggle('on', g === barGroup); const off = !inU || (!!(p || pt) && GF.list.indexOf(g) < 0); b.disabled = off; b.hidden = false; });   /* 1.32.0: the sheet's list; 1.33.0: a piece has the piece groups; 1.33.2 (Danny 08:12 'let's get this fixed'): a group that does not apply is GREY, never hidden, so the row never changes */
-    document.querySelectorAll('#proof-bar [data-pb="multi"], #proof-gmenu [data-pb="multi"]').forEach(b => { b.classList.toggle('on', many); b.setAttribute('aria-pressed', many ? 'true' : 'false'); });
+    const popG = !!(gearScope && gearScope.kind === 'pop'); document.querySelectorAll('#proof-bar [data-pb="multi"], #proof-gmenu [data-pb="multi"]').forEach(b => { b.hidden = popG; /* 1.34.1 (Task M80): hidden in a pop-up's gear box */ b.classList.toggle('on', many); b.setAttribute('aria-pressed', many ? 'true' : 'false'); });
     const nPick = T0.cells.length + T0.pieces.length, mTxt = many ? (nPick ? nPick + ' picked (Select several)' : 'Select several: nothing picked yet') : '';
     try { gearSync(p, pt ? pzName(pt) : '', mTxt); } catch (e) {}   /* 1.33.1 (Task M68): the count stays on the title in Select several */
     const boxCell = p && p.slot === 'box', size = p ? (boxCell ? boxSize(p) : Number(p.fontSize) || 12) : 0;

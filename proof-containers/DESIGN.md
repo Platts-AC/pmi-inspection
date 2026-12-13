@@ -1485,6 +1485,12 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.34.1 POP-UP GEAR BOX: NO 'SELECT SEVERAL' + 6 MORE TESTS (Task M80; Danny 2026-12-13 10:30 'Go ahead'), released 2026-12-13; no door change (door 45)
+- A pop-up's gear box hides 'Select several' (it picked nothing there and stalled the edits until tapped off); a section's gear box shows it as before.
+- Tests (test-proof-gridpop12.js): N7 (fails on 1.34.0) Select several hidden in a pop-up gear box; N8 the comments list stays open while its
+  gear box changes a cell; N9 a pop-up change survives Reload; N10 Gear yes on the Tools tray and Report (closes back on Entry); N11 Gear on a
+  Section's 2nd Line = footer note; N12 Dim behind tap + the gear box's own X. Lanes gridpop12 / 11 / 10 / 2 = 45 PASS / 0 FAIL.
+
 ## 1.34.0 THE GEAR BOX ON EVERY SECTION AND EVERY GRID POP-UP (Container Engine Prompts no. 77, Danny 2026-12-13 09:51 'Okay, go ahead'), released 2026-12-13; no door change (door 45)
 - New Structure column 'Gear' (first Line of a Section; blank = today): yes = that Section gets the gear on any screen (2+ columns, no title
   Line, the header rows, the Tools tray, Report ...); no = never a gear. A Section with no title Line gets the gear in its top-right corner.
