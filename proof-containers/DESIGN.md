@@ -1485,6 +1485,16 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.31.1 FIX ROUND ON 1.31.0 (Antigravity no. 50 M51 + no. 48 M49, Task no. 51 M52), released 2026-12-13; no door change (door 43)
+- Tools > Adjust no longer closes a number wheel drawn by the grid (opening Adjust, a redraw and a tap on the Adjust bar all kept closing
+  it), so its cells can be adjusted (M51 4A).
+- Capacitor editor with a title bar: when the side tabs move into the bar, their empty Line at the top of the grid goes (a 49 px blank
+  strip stayed until the next redraw; the cell's hidden engine badges fooled the empty check) (M51 1B).
+- A typo Panels Inside on the capacitor editor / number wheel now says so (today's box + message), like the other pop-ups (M51 #3).
+- Capacitor: if the grid fails later in the same opening, Undo / Done go back into today's footer (Task M52).
+- Close X = yes with today's box (Inside blank) on Photos / Scan history: their own X hides, so there is one X (M49 caveat).
+- Tests: test-proof-gridpop8.js W6-W9 (fail 4/4 on 1.31.0). Engine unchanged.
+
 ## 1.31.0 CAPACITOR EDITOR + NUMBER WHEEL SPLIT INTO PIECES THE GRID PLACES (Danny 2026-12-13 00:00 'Go ahead'), released 2026-12-13; no door change (door 43)
 - Capacitor editor: Panels Inside 'pop capacitor' = the grid places its pieces: cap tabs / add / summary / rated (Rated + tolerance chips +
   Same for all) / load (volts + amps) / load result / bench / bench result / pick how / tools (Replaced, Remove, Settings) / report / undo / done.

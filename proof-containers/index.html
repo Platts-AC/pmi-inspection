@@ -934,6 +934,7 @@ body.light-theme .proof-report-body .proof-rp-row.pending{background:#fffbeb}
 body.proof-wheel-open #viewport-outer-scroller{overscroll-behavior:none}   /* 0.85.2 (no. 271): iOS never scrolls or bounces anything under / in the open wheel; our own code rolls the numbers */
 #proof-wheel .pw-item{display:block;width:100%;height:52px;border:0;background:transparent;color:#e2e8f0;font:600 26px system-ui,sans-serif}
 #proof-wheel .pw-mark{position:absolute;left:8px;right:8px;bottom:104px;height:52px;border-top:1px solid #22d3ee;border-bottom:1px solid #22d3ee;pointer-events:none}
+#proof-photosbox[data-closex]:not(.proof-gpop) .pp-x[data-p="close"],#proof-scanhist[data-closex]:not(.proof-gpop) button[data-h="close"]{display:none!important}   /* 1.31.1 (Antigravity M49): Close X = yes with today's box = one X (the bar's) */
 #proof-wheel .pw-dial{position:relative}#proof-wheel.proof-gpop .proof-pwrap.pw-top{border-bottom:0;padding:0;justify-content:center}#proof-wheel.proof-gpop .proof-pwrap.pw-top button{width:100%}#proof-wheel.proof-gpop .proof-ppart[data-part="wheel title"]{height:100%;display:flex;align-items:center;justify-content:center}   /* 1.31.0: the number wheel on the grid: the mark sits on the dial; Cancel / Done fill their cells */
 #proof-cap.proof-gpop .proof-pwrap.pc-top{position:static}#proof-cap.proof-gpop .proof-pwrap.pc-foot{position:static;margin:0!important;padding:0!important;background:transparent!important;border:0!important}#proof-cap.proof-gpop .proof-pwrap.pc-foot button{width:100%}#proof-cap.proof-gpop .grid-stack-row:has(.pc-repick[hidden]):not(:has(.grid-split-partition + .grid-split-partition)){display:none!important}   /* 1.31.0: the capacitor editor on the grid: the footer Line is the grid's (Freeze bottom); a hidden 'pick how' Line takes no room */
 #viewport-canvas-frame .proof-face:focus-within{outline:2px solid #22d3ee;border-color:#22d3ee}
@@ -4317,7 +4318,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.31.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.31.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4327,7 +4328,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.31.0', stamp: '2026-12-13 00:19:22', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.31.1', stamp: '2026-12-13 02:57:06', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10850,7 +10851,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.31.0';
+  const PROOF_VERSION = '1.31.1';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -12360,7 +12361,7 @@ PROOF_MODULES.define('autofill-test', core => {
     function intoBar(bar) { bar = bar || el.querySelector(':scope > .proof-pbar'); const t = el.querySelector('.pc-body .pc-tabs, .proof-pgrid .pc-tabs'), on = String(setOf('capacitor tabs in bar') || 'yes').trim().toLowerCase() !== 'no';
       if (!bar || !on || bar.classList.contains('no-drag')) { const old = bar && bar.querySelector(':scope > .pc-tabs'); if (old && !t) { const top = el.querySelector('.pc-body .pc-top'); if (top) top.insertBefore(old, top.firstChild); } return; }
       if (!t) return; const cellRow = t.closest('.proof-pgrid .grid-stack-row'); bar.querySelectorAll(':scope > .pc-tabs').forEach(x => x.remove()); t.classList.add('pg-keep'); const g = bar.querySelector('.pg-grip'); bar.insertBefore(t, g ? g.nextSibling : bar.firstChild);
-      if (cellRow) { if (el.__pop && el.__pop.parts) el.__pop.parts['cap tabs'] = ''; if (!cellRow.textContent.trim() && !cellRow.querySelector('button,input')) cellRow.remove(); } }   /* 1.31.0: tabs drawn in a grid cell move into the bar too (that Line goes) */
+      if (cellRow) { if (el.__pop && el.__pop.parts) el.__pop.parts['cap tabs'] = ''; if (Array.from(cellRow.querySelectorAll('.proof-ppart')).every(x => !x.querySelector('button,input,select,textarea,img,svg') && !x.textContent.trim())) cellRow.remove(); }   /* 1.31.1 (Antigravity M51 1B): judged by its parts (the cell's hidden engine badges have words) */ }   /* 1.31.0: tabs drawn in a grid cell move into the bar too (that Line goes) */
     el.__intoBar = b => intoBar(b);
     function render() {
       if (!d.sides[active]) active = d.list.filter(s => d.sides[s])[0];
@@ -12390,11 +12391,11 @@ PROOF_MODULES.define('autofill-test', core => {
     // stay on the box itself, over the rows, as today. The hidden body keeps the pieces the rows do not use (paint() still finds them).
     // Rows missing a button = today's box for this opening (+ message).
     let capFlat = false;
-    function capGrid(body) { if (capFlat || !popInside('capacitor')) return; const q = c => body.querySelector(c), foot = el.querySelector(':scope > .pc-foot'), two = body.querySelectorAll('.pc-two'), tl = q('.pc-tabs');
+    function capGrid(body) { if (capFlat || !popView('capacitor')) return;   /* 1.31.1 (Antigravity M51 #3): Inside set = popGrid decides (a typo Screen says so) */ const q = c => body.querySelector(c), foot = el.querySelector(':scope > .pc-foot'), two = body.querySelectorAll('.pc-two'), tl = q('.pc-tabs');
       const P = { 'cap tabs': tl || '', 'cap add': q('.pc-addrow') || '', 'cap summary': q('.pc-bar') || '', 'cap rated': q('.pc-tols') || '', 'cap load': two[0] || '', 'cap load result': q('.pc-lres') || '', 'cap bench': two[1] || '', 'cap bench result': q('.pc-bres') || '',
         'cap pick how': q('.pc-repick') || '', 'cap tools': (q('.pc-repl') || {}).parentElement || '', 'cap report': q('.pc-report') || '', 'cap undo': el.querySelector('[data-a="cancel"]') || '', 'cap done': el.querySelector('[data-a="use"]') || '' };
       const picks = Array.from(body.querySelectorAll('.pc-pick')), kids = Array.from(el.childNodes);
-      if (!popGrid(el, 'capacitor', P)) { capFlat = true; el.classList.remove('proof-gpop'); delete el.dataset.inside; el.__pop = null; el.innerHTML = ''; kids.filter(k => !(k.classList && k.classList.contains('proof-pgrid'))).forEach(k => el.appendChild(k)); body.hidden = false; if (foot) foot.hidden = false; return; }
+      if (!popGrid(el, 'capacitor', P)) { capFlat = true; if (foot && !foot.querySelector('[data-a="use"]')) [P['cap undo'], P['cap done']].forEach(b => { if (b) foot.appendChild(b); });   /* 1.31.1 (Task M52): a later fallback puts Undo / Done back in the footer */ el.classList.remove('proof-gpop'); delete el.dataset.inside; el.__pop = null; el.innerHTML = ''; kids.filter(k => !(k.classList && k.classList.contains('proof-pgrid'))).forEach(k => el.appendChild(k)); body.hidden = false; if (foot) foot.hidden = false; return; }
       body.hidden = true; el.appendChild(body); if (foot) { foot.hidden = true; el.appendChild(foot); } el.querySelectorAll(':scope > .pc-pick').forEach(x => x.remove()); picks.forEach(x => el.appendChild(x)); }   // the grid's first draw empties the box: the hidden body / footer go back (unused pieces), the wheels sit on the box
     const capFoot = () => el.querySelector(':scope > .pc-foot:not([hidden])') || el.querySelector('.proof-pgrid .proof-pin-bottom');   // 1.31.0: the grid's pinned bottom Line is the footer
     function openNum(key) {   // the main app's number picker: whole + decimal wheels; every stop is written at once (no Use)
@@ -15195,7 +15196,7 @@ PROOF_MODULES.define('autofill-test', core => {
   let trayPinned = false;
   try { const tt = toggleTray; toggleTray = function () { const sc = document.getElementById('viewport-outer-scroller'); const wasPinned = trayPinned; trayPinned = !document.body.classList.contains('proof-tray-open') && !!(sc && sc.scrollTop > 4);
     if (trayPinned || wasPinned) keepPlace(() => tt.apply(this, arguments)); else tt.apply(this, arguments); }; } catch (e) {}
-  { const rc = renderCanvas; renderCanvas = function () { window.__proofRepaints++; try { closeWheel(); if (!(popAdj() && document.querySelector('#proof-ask.proof-gpop'))) closeAsk(); if (!(popAdj() && document.querySelector('#proof-pick.proof-gpop'))) closePick(); } catch (e) {}   /* 1.28.1 (Antigravity 6A): a grid pick list being adjusted stays */   /* 0.12.2 (R6); 1.27.1: a grid question being adjusted stays */ try { applyEquip(); } catch (e) {} /* C4b */ const r = rc.apply(this, arguments); try { decorate(); } catch (e) {} try { paintFolds(); } catch (e) {} try { paintInc(); calcCells().forEach(paintCalcBox); paintCm(); } catch (e) {} try { paintClamp(); fitBoxLines(); syncMirrors(); pinTray(); } catch (e) {} /* 0.22.2 */ try { fitContacts(); } catch (e) {} /* 0.34.0 (B6) */ try { paintDebug(); } catch (e) {} /* 0.22.4 */ try { paintEmptyTa(); } catch (e) {} /* 0.23.0 */ try { paintSpec(); } catch (e) {} /* C7a */ try { paintNoCust(); } catch (e) {} /* 0.22.3 */ try { paintMissing(); } catch (e) {} /* 0.26.1 */ try { fitCondo(); } catch (e) {} /* 0.39.0 */ try { paintSiteTitle(); } catch (e) {} /* 0.41.0 */ try { popRepaint(); } catch (e) {} /* 1.27.1: open grid pop-ups follow the change */ return r; }; }
+  { const rc = renderCanvas; renderCanvas = function () { window.__proofRepaints++; try { if (!(popAdj() && document.querySelector('#proof-wheel.proof-gpop'))) closeWheel(); /* 1.31.1 (Antigravity M51 4A): a grid number wheel being adjusted stays */ if (!(popAdj() && document.querySelector('#proof-ask.proof-gpop'))) closeAsk(); if (!(popAdj() && document.querySelector('#proof-pick.proof-gpop'))) closePick(); } catch (e) {}   /* 1.28.1 (Antigravity 6A): a grid pick list being adjusted stays */   /* 0.12.2 (R6); 1.27.1: a grid question being adjusted stays */ try { applyEquip(); } catch (e) {} /* C4b */ const r = rc.apply(this, arguments); try { decorate(); } catch (e) {} try { paintFolds(); } catch (e) {} try { paintInc(); calcCells().forEach(paintCalcBox); paintCm(); } catch (e) {} try { paintClamp(); fitBoxLines(); syncMirrors(); pinTray(); } catch (e) {} /* 0.22.2 */ try { fitContacts(); } catch (e) {} /* 0.34.0 (B6) */ try { paintDebug(); } catch (e) {} /* 0.22.4 */ try { paintEmptyTa(); } catch (e) {} /* 0.23.0 */ try { paintSpec(); } catch (e) {} /* C7a */ try { paintNoCust(); } catch (e) {} /* 0.22.3 */ try { paintMissing(); } catch (e) {} /* 0.26.1 */ try { fitCondo(); } catch (e) {} /* 0.39.0 */ try { paintSiteTitle(); } catch (e) {} /* 0.41.0 */ try { popRepaint(); } catch (e) {} /* 1.27.1: open grid pop-ups follow the change */ return r; }; }
 
   document.addEventListener('input', e => {
     const b = e.target && e.target.closest && e.target.closest('.proof-box'); if (!b) return;
@@ -16851,7 +16852,7 @@ PROOF_MODULES.define('autofill-test', core => {
     try { recordHistorySnapshot(); } catch (e) {} saveStateToStorage(); renderCanvas(); keepSelectedVisible(); barStatus();
   }
   function openBar() {
-    try { closeWheel(); } catch (e) {}   // 0.12.2 (R6)
+    try { if (!document.querySelector('#proof-wheel.proof-gpop')) closeWheel(); } catch (e) {}   // 0.12.2 (R6); 1.31.1 (Antigravity M51 4A): a grid number wheel stays, so its cells can be adjusted
     makeBar(); barOpen = true; document.body.classList.add('proof-adjusting'); trayOpen = false;   // 1.27.2 (no. 32 #1): the Tools tray closes, so the page does not grow above the cell
     try { if (inspectorWindowState !== 'closed') closeInspectorWindow(); } catch (e) {}
     if (isLiveInteraction) toggleInteractionState();
@@ -18372,7 +18373,7 @@ PROOF_MODULES.define('autofill-test', core => {
   const pWant = s => s.drag !== 'off' || s.collapse === 'yes' || s.expand === 'yes' || s.closex === 'yes';   // 1.28.1: the bar shows for the X too
   function pApply(k, el) { const s = pSet(k), want = pWant(s);
     let b = el.querySelector(':scope > .proof-pbar'); const keep = b ? Array.from(b.querySelectorAll(':scope > .pg-keep')) : []; if (b) b.remove(); if (want) { const nb = pBar(el, k); keep.forEach(x => nb.insertBefore(x, nb.querySelector('.pg-fill'))); el.insertBefore(nb, el.firstChild); try { if (el.__intoBar) el.__intoBar(nb); } catch (x) {} }   /* 1.07.0 (no. 338 #7): what the panel put in its bar (the capacitor side tabs) stays */
-    el.dataset.panel = k; if (pEng(k)) el.dataset.peng = '1'; else delete el.dataset.peng; el.style.setProperty('--ppadt', getComputedStyle(el).paddingTop);   /* 1.30.1: every box's bar stays at its top (uses the box's own top padding) */   /* 1.26.9 (no. 22 item 6): the sticky bar uses the box's own top padding */   /* 1.26.8: the engine look in CSS (sticky bar) only with the switch on */ pGeom(el, k); pLook(el, k); pHandle(el, k); pDim(k); }
+    el.dataset.panel = k; if (pEng(k)) el.dataset.peng = '1'; else delete el.dataset.peng; if (s.closex === 'yes') el.dataset.closex = '1'; else delete el.dataset.closex;   /* 1.31.1 (Antigravity M49): Close X = yes hides today's own X too */ el.style.setProperty('--ppadt', getComputedStyle(el).paddingTop);   /* 1.30.1: every box's bar stays at its top (uses the box's own top padding) */   /* 1.26.9 (no. 22 item 6): the sticky bar uses the box's own top padding */   /* 1.26.8: the engine look in CSS (sticky bar) only with the switch on */ pGeom(el, k); pLook(el, k); pHandle(el, k); pDim(k); }
   function panelOn(k, el) { if (!pOpen[k] || pOpen[k].el !== el) { if (pOpen[k] && pOpen[k].mo) pOpen[k].mo.disconnect();
       const mo = new MutationObserver(() => { if (!pVisible(el)) { panelsScan(); return; } if (pOpen[k] && pOpen[k].el === el && !pOpen[k].shown) { panelOn(k, el); return; } const s = pSet(k), want = pWant(s); if (want && !el.querySelector(':scope > .proof-pbar')) { const nb = pBar(el, k); el.insertBefore(nb, el.firstChild); try { if (el.__intoBar) el.__intoBar(nb); } catch (x) {} } if (pSet(k).resize === 'yes' && !el.querySelector(':scope > .pg-resize')) pHandle(el, k); });
       mo.observe(el, { childList: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] }); pOpen[k] = { el, mo, shown: false }; }   // 0.63.1 (R4): class / hidden too
@@ -18773,7 +18774,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (pad.getBoundingClientRect().top >= vb + 1) kbPad(0); }, true);
   // 0.12.2 (R6): the wheel closes on any screen change, a redraw, Adjust / Advanced and a tap outside it
   { const sv = setView; setView = function () { mEmit('view', arguments[0]); /* hook: modules (0.89.1) */ closeWheel(); setTimeout(() => { try { phHolds(); } catch (e) {} }, 0); closeAsk(); closePick(); try { flowClose(); addsysFor = null; } catch (e) {} /* 0.33.1 (R7) */ tapGuardUntil = Date.now() + TAP_GUARD_MS; return sv.apply(this, arguments); }; }   // 0.14.1: C1B-43, C1B-52
-  document.addEventListener('pointerdown', e => { if (wheel && !wheel.el.contains(e.target) && pOut('number wheel')) closeWheel(); }, true);
+  document.addEventListener('pointerdown', e => { if (wheel && !wheel.el.contains(e.target) && pOut('number wheel') && !popHold(e.target)) closeWheel();   /* 1.31.1 (Antigravity M51 4A): a tap on the Adjust bar keeps it */ }, true);
   function openWheel(box) {
     const p = boxCell(box); if (!p || !p.proofWheel) return;
     closeWheel(); blurNow();
@@ -18786,7 +18787,7 @@ PROOF_MODULES.define('autofill-test', core => {
     document.body.appendChild(el); document.body.classList.add('proof-wheel-open');
     // 1.31.0 (Danny 2026-12-13 00:00): Panels Inside 'pop number wheel' = the grid places Cancel / the title / Done / the last-visit line /
     // the dial (the numbers + the selection mark, in their own box so the mark sits on the dial wherever the sheet puts it). The spin stays in code.
-    if (popInside('number wheel')) { const q = c => el.querySelector(c), kids = Array.from(el.childNodes), dial = document.createElement('div'); dial.className = 'pw-dial'; dial.appendChild(q('.pw-list')); dial.appendChild(q('.pw-mark'));
+    if (popView('number wheel')) { const q = c => el.querySelector(c), kids = Array.from(el.childNodes), dial = document.createElement('div'); dial.className = 'pw-dial'; dial.appendChild(q('.pw-list')); dial.appendChild(q('.pw-mark'));
       if (!popGrid(el, 'number wheel', { 'wheel cancel': q('[data-pw="cancel"]'), 'wheel title': q('.pw-title'), 'wheel done': q('[data-pw="done"]'), 'wheel last': q('.pw-last') || '', 'wheel dial': dial })) { el.classList.remove('proof-gpop'); delete el.dataset.inside; el.__pop = null; el.innerHTML = ''; kids.forEach(k => el.appendChild(k)); } }
     wheel = { el, box, p };
     const list = el.querySelector('.pw-list'), H = 52;   // 0.85.1 (item 5): bigger rows (the CSS .pw-item height)
