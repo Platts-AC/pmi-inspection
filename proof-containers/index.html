@@ -1015,9 +1015,11 @@ body.light-theme #proof-gmenu{background:#f8fafc;color:#0f172a}body.light-theme 
 .proof-gpop .proof-pgrid .grid-container-cell,.proof-gpop .proof-pgrid .grid-stack-row,.proof-gpop .proof-pgrid .grid-split-partition{background:none!important;border:0!important;box-shadow:none!important;outline:0!important;margin:0!important;padding:0!important;min-width:0;min-height:0;overflow:visible}
 .proof-gpop .proof-pgrid .grid-container-cell{display:flex;flex-direction:column;gap:8px}.proof-gpop .proof-pgrid .grid-stack-row{display:flex;flex-direction:row;gap:8px}
 .proof-gpop .proof-pgrid .grid-split-partition{display:flex;align-items:stretch}.proof-gpop .proof-pgrid .grid-split-partition > div{display:flex;width:100%}
-.proof-gpop .proof-pgrid .grid-row-band.proof-pin-bottom{position:sticky!important;bottom:-12px;z-index:3;background:inherit!important;padding-top:6px!important;padding-bottom:12px!important;margin-bottom:-12px!important}
+.proof-gpop .proof-pgrid .grid-row-band.proof-pin-bottom{position:sticky!important;bottom:calc(var(--pframe,0px) - 12px);z-index:3;background:inherit!important;padding-top:6px!important;padding-bottom:12px!important;margin-bottom:-12px!important}
 .proof-gpop .proof-pgrid .grid-row-band:not(.proof-pin-bottom){isolation:isolate}   /* 1.27.2 (no. 32 #7): a cell's own layer (z 5) never shows over the pinned bottom */
-.proof-gpop .proof-ppart button,.proof-gpop .proof-ppart .pp-title,.proof-gpop .proof-ppart .pa-text,.proof-gpop .proof-ppart .pg-step span{font-size:inherit!important;text-align:inherit!important}.proof-gpop .proof-ppart .pg-step button{font-size:1.33em!important;text-align:center!important}   /* 1.27.2 (no. 32 #2): the part's Font size / Align show */.proof-gpop .proof-pgrid{background:inherit}   /* 1.27.1 (Task M29 fix 1): Freeze bottom = this Section stays at the box's bottom while the box scrolls */
+.proof-gpop .proof-ppart > *,.proof-gpop .proof-ppart button,.proof-gpop .proof-ppart .pg-step span{font-size:inherit!important;text-align:inherit!important}   /* 1.28.0 (no. 34 #3): every part's words follow its cell (blank Font size = today's size per part, core/01 POP_FS) */
+.proof-gpop .proof-ppart .pp-item,.proof-gpop .proof-ppart .pf-item,.proof-gpop .proof-ppart .pf-rm,.proof-gpop .proof-ppart .pf-close,.proof-gpop .proof-ppart .pp-add{margin:0!important;width:100%}.proof-gpop .proof-ppart .pp-add{display:flex}.proof-gpop .proof-ppart .pz-btn{width:100%;min-height:40px}.proof-gpop .proof-ppart .pp-more{display:flex;gap:8px;align-items:center;justify-content:space-between;color:#94a3b8}.proof-gpop .proof-ppart .pp-more button{min-height:36px;padding:0 12px;border-radius:8px}   /* 1.28.0 (no. 26 stage B): list parts fill their cell */
+.proof-gpop .proof-ppart .pg-step button{font-size:1.33em!important;text-align:center!important}   /* 1.27.2 (no. 32 #2): the part's Font size / Align show */.proof-gpop .proof-pgrid{background:inherit}   /* 1.27.1 (Task M29 fix 1): Freeze bottom = this Section stays at the box's bottom while the box scrolls */
 body.proof-adjusting .proof-gpop .proof-pgrid .grid-split-partition{cursor:pointer;outline:1px dashed rgba(148,163,184,.45)!important;outline-offset:1px}body.proof-adjusting .proof-gpop .proof-pgrid .grid-split-partition.selected-target{outline:2px solid #f59e0b!important}   /* 1.27.1: adjusting inside a grid pop-up */
 body.proof-adjusting #proof-bar{z-index:2147483003}   /* 1.27.1: while adjusting, the bar stays above an open pop-up (it may cover it) */
 #proof-bar .pb-nrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:2px 0}#proof-bar .pb-nrow span{flex:1;font-size:13px;min-width:0}#proof-bar .pb-nrow i{font-style:normal;color:#94a3b8}#proof-bar .pb-nrow b{min-width:22px;text-align:center;font-size:13px}#proof-bar .pb-nrow button{min-width:34px;padding-left:4px;padding-right:4px}#proof-bar .pb-groups{flex-wrap:wrap}   /* 1.27.1: the Nudge group */
@@ -1409,6 +1411,7 @@ body.light-theme #proof-gmenu{background-color:#eff4fa!important;box-shadow:0 8p
 body.light-theme #proof-gmenu button{border:1px solid #bacade!important;background-color:#ecf2fa!important;color:#3d5677!important}
 body.light-theme #proof-gmenu button small{color:#47556a!important}
 body.light-theme #proof-gmenu .pg-now{color:#47556a!important}
+body.light-theme .proof-gpop .proof-ppart .pp-more{color:#47556a!important}
 body.light-theme #proof-bar .pb-nrow i{color:#47556a!important}
 body.light-theme #proof-ask.proof-gpop .proof-ppart > button{border:1px solid #bacade!important;background-color:#ecf2fa!important;color:#3d5677!important}
 body.light-theme .proof-fh-bar{background-color:#edfcfa!important;color:#08604e!important}
@@ -4306,7 +4309,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.27.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.28.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4316,7 +4319,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.27.2', stamp: '2026-12-12 20:46:12', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.28.0', stamp: '2026-12-12 21:08:00', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10024,13 +10027,24 @@ PROOF_MODULES.define('paused-calls', core => {
   function closeList() { const e = document.getElementById('proof-paused'); if (e) e.remove();
     if (askEl && askEl === document.getElementById('proof-ask')) core.closeAsk(); askEl = null; }
   ['view', 'call', 'system', 'close'].forEach(ev => core.on(ev, closeList));   // 0.90.1 (no. 288 #2): also 'close' (Scan, Photos, the Notes box open)   // 0.89.2 (Task no. 284 #3): the list never stays over another screen / call / system
+  // 1.28.0 (Container Engine Prompts no. 26 stage B): with Panels 'paused calls' Inside = 'pop paused calls' the GRID draws the list from the
+  // sheet (Structure Screen 'pop paused calls': one Line per call, 'paused 3: title / when / resume / delete'); a call past the last Line =
+  // 'paused more' (Show all = today's list). Blank Inside (or no rows) = today's list exactly.
+  let plain = false;
+  function gridList(el) { const esc = core.esc, P = { 'paused title': '<div class="pz-title"><b>' + esc(core.T('pc.title')) + '</b></div>', 'paused close': '<button type="button" class="pz-btn" data-pza="close">' + esc(core.T('pc.close')) + '</button>' };
+    L.forEach((e, i) => { const n = 'paused ' + (i + 1) + ': ', id = esc(e.id); P[n + 'title'] = '<div data-pz="' + id + '">' + esc(e.title) + '</div>';
+      P[n + 'when'] = '<div class="pz-sub" data-pz="' + id + '">' + esc(when(e.at) + (e.systems > 1 ? ' · ' + core.T('pc.systems', { n: e.systems }) : '')) + '</div>';
+      P[n + 'resume'] = '<button type="button" class="pz-btn pz-res" data-pza="resume" data-pz="' + id + '">' + esc(core.T('pc.resume')) + '</button>';
+      P[n + 'delete'] = '<button type="button" class="pz-btn" data-pza="del" data-pz="' + id + '">' + esc(core.T('pc.del')) + '</button>'; });
+    return core.popGrid(el, 'paused calls', P, { count: L.length, more: (sh, all) => '<div class="pp-more"><span>' + esc(core.T('pop.more', { n: all - sh, t: all })) + '</span><button type="button" data-pza="all">' + esc(core.T('pop.all')) + '</button></div>' }); }
   function paintList() { const el = document.getElementById('proof-paused'); if (!el) return; const esc = core.esc;
+    if (!plain && gridList(el)) return; el.classList.remove('proof-gpop'); delete el.dataset.inside; el.__pop = null;
     el.innerHTML = '<b>' + esc(core.T('pc.title')) + '</b>' + L.map(e => '<div class="pz-row" data-pz="' + esc(e.id) + '"><div>' + esc(e.title) + '</div><div class="pz-sub">' + esc(when(e.at) + (e.systems > 1 ? ' · ' + core.T('pc.systems', { n: e.systems }) : '')) + '</div>'
       + '<div class="pz-btns"><button type="button" class="pz-res" data-pza="resume">' + esc(core.T('pc.resume')) + '</button><button type="button" data-pza="del">' + esc(core.T('pc.del')) + '</button></div></div>').join('')
       + '<div class="pz-btns"><button type="button" data-pza="close">' + esc(core.T('pc.close')) + '</button></div>'; }
-  function open() { core.closeBoxes(); closeList(); const el = document.createElement('div'); el.id = 'proof-paused'; el.setAttribute('role', 'dialog'); document.body.appendChild(el); paintList();
+  function open() { core.closeBoxes(); closeList(); plain = false; const el = document.createElement('div'); el.id = 'proof-paused'; el.setAttribute('role', 'dialog'); document.body.appendChild(el); paintList();
     el.addEventListener('click', e => { const b = e.target.closest('[data-pza]'); if (!b) return; e.stopPropagation(); const row = b.closest('[data-pz]'), id = row && row.dataset.pz;
-      if (b.dataset.pza === 'close') return closeList(); if (b.dataset.pza === 'resume') return resume(id);
+      if (b.dataset.pza === 'close') return closeList(); if (b.dataset.pza === 'resume') return resume(id); if (b.dataset.pza === 'all') { plain = true; return paintList(); }   // 1.28.0: Show all = today's list
       const x = L.find(y => y.id === id); if (x) { core.ask(core.T('pc.delask', { t: x.title }), [[core.T('pc.delyes'), () => { askEl = null; remove(id); }], [core.T('pc.keep'), () => { askEl = null; }]]); askEl = document.getElementById('proof-ask'); } }); }
   core.action('pause-call', () => pause());   // 0.89.1 (Task S3#4): through core, never window.EngineActions directly
   core.action('open-paused', () => open());
@@ -10372,10 +10386,19 @@ PROOF_MODULES.define('follow-ups', core => {
   function openFollowList() { core.closeFor(['wheel']); core.closeFor(['signin', 'tpl', 'scan', 'check']);   /* 0.77.0 (no. 246 S2): one bottom box at a time */
     let el = document.getElementById('proof-follow'); if (!el) { el = document.createElement('div'); el.id = 'proof-follow'; document.body.appendChild(el); }
     const l = followList();
+    el.style.display = ''; if (!plain && gridFollow(el, l)) return; el.classList.remove('proof-gpop'); delete el.dataset.inside; el.__pop = null;
     el.innerHTML = '<div class="pf-title">Follow-ups on this phone</div>' + (l.length ? l.map((x, i) => '<div class="pf-row"><button type="button" class="pf-item" data-i="' + i + '"><b>' + esc(x.name) + '</b> · ' + esc(x.date) + (x.call && x.call.__test ? ' · ' + esc(T('follow.test')) : '') + '<br>' +
       x.qs.map(q => esc(q.name + ': on file ' + q.file + ', entered ' + q.entered) + (q.note ? '<br><i>' + esc(q.note) + '</i>' : '')).join('<br>') + '</button><button type="button" class="pf-rm" data-frm="' + i + '">' + esc(T('follow.rm')) + '</button></div>').join('') : '<div class="pf-none">No open follow-ups.</div>') + '<button type="button" class="pf-close">' + core.esc(core.T('ui.close')) + '</button>';
     el.style.display = '';
   }
+  // 1.28.0 (Container Engine Prompts no. 26 stage B): with Panels 'follow-ups' Inside = 'pop follow-ups' the GRID draws the list (one Line per
+  // follow-up: 'follow 3: item / remove'; past the last Line = 'follow more' + Show all = today's list). Blank Inside = today's list exactly.
+  let plain = false;
+  const itemHtml = (x, i) => '<button type="button" class="pf-item" data-i="' + i + '"><b>' + esc(x.name) + '</b> · ' + esc(x.date) + (x.call && x.call.__test ? ' · ' + esc(T('follow.test')) : '') + '<br>' +
+    x.qs.map(q => esc(q.name + ': on file ' + q.file + ', entered ' + q.entered) + (q.note ? '<br><i>' + esc(q.note) + '</i>' : '')).join('<br>') + '</button>';
+  function gridFollow(el, l) { const P = { 'follow title': '<div class="pf-title">Follow-ups on this phone</div>', 'follow none': l.length ? '' : '<div class="pf-none">No open follow-ups.</div>', 'follow close': '<button type="button" class="pf-close">' + esc(T('ui.close')) + '</button>' };
+    l.forEach((x, i) => { P['follow ' + (i + 1) + ': item'] = itemHtml(x, i); P['follow ' + (i + 1) + ': remove'] = '<button type="button" class="pf-rm" data-frm="' + i + '">' + esc(T('follow.rm')) + '</button>'; });
+    return core.popGrid(el, 'follow-ups', P, { count: l.length, more: (sh, all) => '<div class="pp-more"><span>' + esc(T('pop.more', { n: all - sh, t: all })) + '</span><button type="button" class="pf-all">' + esc(T('pop.all')) + '</button></div>' }); }
   function closeFollowList() { const el = document.getElementById('proof-follow'); if (el) el.style.display = 'none'; }
   core.addLabels({ 'fu.q': ['{t} is open. What happens to it before the follow-up {n} opens?', '0.92.0 follow-up reopen with a call on screen'],
     'fu.pause': ['Pause {t} (kept on this phone) and open the follow-up', '0.92.0 button'], 'fu.finish': ['Finish {t} (saved, screen cleared) and open the follow-up', '0.92.0 button'],
@@ -10399,11 +10422,12 @@ PROOF_MODULES.define('follow-ups', core => {
         const b = document.querySelector('#viewport-canvas-frame .proof-box[data-key="' + d.id + '"]'); if (b) b.scrollIntoView({ block: 'center' }); core.openCard(d.id, 'leave'); } catch (e) {} }, 350); };
     if (core.openDiffs().length) core.askAtClose(go); else go();
   }
-  core.action('open-followups', () => { try { if (document.body.classList.contains('proof-tray-open')) core.toggleTray(); } catch (e) {} openFollowList(); });   // 0.77.1 (C5): the Tools tray closes behind it
+  core.action('open-followups', () => { plain = false; try { if (document.body.classList.contains('proof-tray-open')) core.toggleTray(); } catch (e) {} openFollowList(); });   // 0.77.1 (C5): the Tools tray closes behind it
   document.addEventListener('click', e => {
     const t = e.target; if (!t || !t.closest) return;
     if (t.closest('.proof-followline') && core.live()) { e.stopPropagation(); if (followList().length) openFollowList(); return; }
-    const box = t.closest('#proof-follow'); if (!box) return; e.preventDefault(); e.stopPropagation();
+    const box = t.closest('#proof-follow'); if (!box) return; if (box.classList.contains('proof-gpop') && document.body.classList.contains('proof-adjusting')) return;   /* 1.28.0: adjusting a grid list = the tap selects (core/16) */ e.preventDefault(); e.stopPropagation();
+    if (t.closest('.pf-all')) { plain = true; openFollowList(); return; }   // 1.28.0: Show all = today's list
     if (t.closest('.pf-close')) { closeFollowList(); return; }
     const rmb = t.closest('.pf-rm'); if (rmb) { const x = followList()[Number(rmb.dataset.frm)]; if (!x) return;   // 0.76.2 (no. 242 P1): Remove from this phone's list (asks once)
       const ri = Number(rmb.dataset.frm); core.ask(T('follow.rmq', { n: x.name }), [[T('follow.rmyes'), () => { const L0 = followList(); lsSet(K_FOLLOW, L0.filter((y, j) => !(j === ri && y.vid === x.vid && y.at === x.at)));   /* 0.77.0 (S8): this one entry only */ paintFollow(); openFollowList(); say(T('follow.rmdone', { n: x.name }), 'done', 5000); }], [T('follow.keep'), () => {}]]); return; }
@@ -10796,7 +10820,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.27.2';
+  const PROOF_VERSION = '1.28.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -10843,10 +10867,24 @@ PROOF_MODULES.define('autofill-test', core => {
   const ENG_RENDER = renderCanvas;
   const POP_PARTS = { 'pop question': ['ask text', 'ask 1', 'ask 2', 'ask 3', 'ask 4', 'ask 5', 'ask 6'],
     'pop gear': ['gear title', 'gear text size', 'gear label width', 'gear value width', 'gear note', 'gear one', 'gear reset', 'gear close'],
-    'pop field menu': ['fmenu title', 'fmenu list', 'fmenu pin', 'fmenu systems', 'fmenu close'] };
+    'pop field menu': ['fmenu title', 'fmenu list', 'fmenu pin', 'fmenu systems', 'fmenu close'],
+    // 1.28.0 (no. 26 stage B): the LIST pop-ups. Fixed parts here; one list item's parts = '<prefix> <n>: <part>' (POP_LISTS), the Entry-screen way:
+    // one Structure Line per item ('pop paused calls · 3'), shown only when item n exists; '<prefix> more' = 'N more' + Show all when the Lines run out
+    'pop paused calls': ['paused title', 'paused more', 'paused close'],
+    'pop follow-ups': ['follow title', 'follow none', 'follow more', 'follow close'],
+    'pop pick list': ['pick title', 'pick who', 'pick more', 'pick new', 'pick save', 'pick default', 'pick clear', 'pick cancel', 'pick done'] };
+  const POP_LISTS = { 'pop paused calls': ['paused', ['title', 'when', 'resume', 'delete']], 'pop follow-ups': ['follow', ['item', 'remove']], 'pop pick list': ['pick', ['item']] };
+  // a list item's part: { kind, prefix, n, part } or null ('paused 3: resume' -> item 3's Resume)
+  const popListPart = name => { const m = /^([a-z-]+) (\d{1,2}): ([a-z]+)$/.exec(String(name || '').toLowerCase().trim()); if (!m) return null;
+    const kind = Object.keys(POP_LISTS).find(k => POP_LISTS[k][0] === m[1]); return kind && Number(m[2]) >= 1 && POP_LISTS[kind][1].indexOf(m[3]) >= 0 ? { kind, prefix: m[1], n: Number(m[2]), part: m[3] } : null; };
+  // today's size of each part (blank Font size = today's look; 1.28.0: every part's own words follow its cell, no. 34 item 3)
+  const POP_FS = { 'gear note': 12, 'pick who': 11, 'pick save': 13, 'follow title': 17, 'follow item': 14, 'follow remove': 13, 'paused when': 13 };
+  const popPartFs = name => { const l = popListPart(name); return POP_FS[l ? l.prefix + ' ' + l.part : String(name || '').toLowerCase()] || 15; };
   // a pop Screen = 'pop <panel>' or a second design 'pop <panel> <more words>' (Task M29 fix 4: Panels Inside picks one); '' = not a pop-up this page knows
   const popKind = sc => Object.keys(POP_PARTS).filter(k => sc === k || sc.indexOf(k + ' ') === 0).sort((a, b) => b.length - a.length)[0] || '';
   const POP_PART_OK = {}; Object.keys(POP_PARTS).forEach(k => POP_PARTS[k].forEach(n => { POP_PART_OK[n] = k; }));
+  const POP_WARNED = {};   // 1.28.0: Inside typo messages already shown (emptied when the sheet is read again, core/16)
+  const popPartOf = name => { const n = String(name || '').toLowerCase().trim(), l = popListPart(n); return l ? l.kind : (POP_PART_OK[n] || ''); };   // 1.28.0: the pop-up a part belongs to ('' = none)
   const tplName = x => { const t = String(x == null ? '' : x).trim(); return /^pm$/i.test(t) ? 'PMI' : t; };   // 0.53.0 (no. 198 stage 2, PART N): the template PM is called PMI now; an old 'PM' (phone, old rows) reads as PMI
   const TPL_NAME = /^[A-Za-z0-9][A-Za-z0-9 _.-]{0,29}$/, TPL_ACTION = /^set-template:([A-Za-z0-9][A-Za-z0-9 _.-]{0,29})?$/;   // round B2: set-template:<name> (set-template: alone = no template)
   // What a tweak can change (DESIGN.md). Each rule turns a value into its normal text form, or returns an error.
@@ -11096,6 +11134,7 @@ PROOF_MODULES.define('autofill-test', core => {
     'c03.continue': ['Continue here', '1.11.1 (no. 347): Layout tab picker continue (core/03)'],
     'c03.savelist': ['Save to my list', '1.11.1 (no. 347): Comments picker save button (core/03)'],
     'c03.makedef': ['Make default', '1.11.1 (no. 347): Comments picker default button (core/03)'],
+    'pop.more': ['{n} more not shown ({t} in all)', '1.28.0 (no. 26 stage B): a list pop-up drawn by the grid when its numbered Lines run out'], 'pop.all': ['Show all', '1.28.0: the button beside it (today\'s whole list)'],
     'c03.manual': ['Manual', '1.11.1 (no. 347): Calculated box manual badge (core/03)'],
     'c03.default': ['Default', '1.11.1 (no. 347): Calculated box default badge (core/03)'],
     'c03.typecom': ['Type a comment', '1.11.1 (no. 347): Comment box placeholder (core/03)'],
@@ -12042,14 +12081,31 @@ PROOF_MODULES.define('autofill-test', core => {
     closePick(); closeAsk(); if (!commentOf(F)) return;
     const cur = ((call.__cm || {})[F.id] || []).slice(), el = document.createElement('div'); el.id = 'proof-pick'; el.setAttribute('role', 'dialog');
     // 0.22.2 (F22, the main app): picks are numbered 1, 2, 3 in the order tapped and joined in that order (cur = that order)
-    const items = () => (dir ? choicesRaw(F).map((x, i) => ({ x, i })).sort((a, b) => ((a.x.d === dir ? 0 : 1) - (b.x.d === dir ? 0 : 1)) || (a.i - b.i)).map(o => o.x.t) : choicesOf(F)).map(t => { const n = cur.indexOf(t); return '<button type="button" class="pp-item' + (n >= 0 ? ' on' : '') + '" data-text="' + esc(t) + '">' + esc(t) + (n >= 0 ? '<span class="pp-num">' + (n + 1) + '</span>' : '') + '</button>'; }).join('');
-    el.innerHTML = '<div class="pp-title">' + esc(F.name) + '</div><div class="pp-who">Defaults for ' + esc(DEVICE) + ' · template ' + esc(tplKey() || 'none') + '</div><div class="pp-list">' + items() + '</div>' +
+    const itemsA = () => (dir ? choicesRaw(F).map((x, i) => ({ x, i })).sort((a, b) => ((a.x.d === dir ? 0 : 1) - (b.x.d === dir ? 0 : 1)) || (a.i - b.i)).map(o => o.x.t) : choicesOf(F)).map(t => { const n = cur.indexOf(t); return '<button type="button" class="pp-item' + (n >= 0 ? ' on' : '') + '" data-text="' + esc(t) + '">' + esc(t) + (n >= 0 ? '<span class="pp-num">' + (n + 1) + '</span>' : '') + '</button>'; });
+    const items = () => itemsA().join('');
+    // 1.28.0 (Container Engine Prompts no. 26 stage B): Panels 'pick list' Inside = 'pop pick list' = the GRID draws it (one Line per comment:
+    // 'pick 3: item'; past the last Line = 'pick more' + Show all = today's list). Blank Inside = today's list exactly.
+    let plain = false;
+    const gridDraw = () => { const nv = el.querySelector('.pp-new'), typed = nv ? nv.value : '', P = { 'pick title': '<div class="pp-title">' + esc(F.name) + '</div>', 'pick who': '<div class="pp-who">Defaults for ' + esc(DEVICE) + ' · template ' + esc(tplKey() || 'none') + '</div>',
+        'pick new': '<div class="pp-add"><input class="pp-new" placeholder="' + esc(T('c03.typecom')) + '" autocomplete="off"></div>', 'pick save': '<button type="button" data-pp="mine">' + esc(T('c03.savelist')) + '</button>',
+        'pick default': '<button type="button" data-pp="def">' + esc(T('c03.makedef')) + '</button>', 'pick clear': '<button type="button" data-pp="clear">' + esc(T('ui.clear')) + '</button>',
+        'pick cancel': '<button type="button" data-pp="cancel">' + esc(T('ui.cancel')) + '</button>', 'pick done': '<button type="button" data-pp="done">' + esc(T('ui.done')) + '</button>' };
+      const A = itemsA(); A.forEach((h, i) => { P['pick ' + (i + 1) + ': item'] = h; });
+      if (!popGrid(el, 'pick list', P, { count: A.length, more: (sh, all) => '<div class="pp-more"><span>' + esc(T('pop.more', { n: all - sh, t: all })) + '</span><button type="button" data-pp="all">' + esc(T('pop.all')) + '</button></div>' })) return false;
+      const n2 = el.querySelector('.pp-new'); if (n2) n2.value = typed; return true; };
+    if (!gridDraw()) el.innerHTML = '<div class="pp-title">' + esc(F.name) + '</div><div class="pp-who">Defaults for ' + esc(DEVICE) + ' · template ' + esc(tplKey() || 'none') + '</div><div class="pp-list">' + items() + '</div>' +
       '<div class="pp-add"><input class="pp-new" placeholder="' + esc(T('c03.typecom')) + '" autocomplete="off"><button type="button" data-pp="mine">' + esc(T('c03.savelist')) + '</button></div>' +
       '<div class="pp-btns"><button type="button" data-pp="def">' + esc(T('c03.makedef')) + '</button><button type="button" data-pp="clear">' + esc(T('ui.clear')) + '</button></div><div class="pp-btns"><button type="button" data-pp="cancel">' + esc(T('ui.cancel')) + '</button><button type="button" data-pp="done">' + esc(T('ui.done')) + '</button></div>';
     const picked = () => cur.slice();
-    const relist = () => { el.querySelector('.pp-list').innerHTML = items(); };
+    const relist = () => { if (el.dataset.inside === 'grid' && !plain && gridDraw()) return; const pl = el.querySelector('.pp-list'); if (pl) pl.innerHTML = items(); else plainDraw(); };
+    function plainDraw() { const nv = el.querySelector('.pp-new'), typed = nv ? nv.value : ''; el.classList.remove('proof-gpop'); delete el.dataset.inside; el.__pop = null;   // 1.28.0: Show all (today's list, same picks)
+      el.innerHTML = '<div class="pp-title">' + esc(F.name) + '</div><div class="pp-who">Defaults for ' + esc(DEVICE) + ' · template ' + esc(tplKey() || 'none') + '</div><div class="pp-list">' + items() + '</div>' +
+        '<div class="pp-add"><input class="pp-new" placeholder="' + esc(T('c03.typecom')) + '" autocomplete="off"><button type="button" data-pp="mine">' + esc(T('c03.savelist')) + '</button></div>' +
+        '<div class="pp-btns"><button type="button" data-pp="def">' + esc(T('c03.makedef')) + '</button><button type="button" data-pp="clear">' + esc(T('ui.clear')) + '</button></div><div class="pp-btns"><button type="button" data-pp="cancel">' + esc(T('ui.cancel')) + '</button><button type="button" data-pp="done">' + esc(T('ui.done')) + '</button></div>';
+      const n2 = el.querySelector('.pp-new'); if (n2) n2.value = typed; }
     el.addEventListener('click', e => { const it = e.target.closest('.pp-item'); if (it) { e.stopPropagation(); const t = it.dataset.text, n = cur.indexOf(t); if (n >= 0) cur.splice(n, 1); else cur.push(t); relist(); return; }
       const bt = e.target.closest('[data-pp]'); if (!bt) return; e.stopPropagation(); const a = bt.dataset.pp;
+      if (a === 'all') { plain = true; plainDraw(); return; }   // 1.28.0: Show all = today's list
       if (a === 'clear') { cur.splice(0, cur.length); relist(); return; }
       if (a === 'mine') { const t = el.querySelector('.pp-new').value.trim(); if (!t) return; const o = lsGet(K.mycm, {}) || {}; o[F.id] = (o[F.id] || []).filter(x => x !== t).concat([t]); lsSet(K.mycm, o);
         relist(); el.querySelector('.pp-new').value = ''; say('Saved to my list: ' + t, 'done'); return; }
@@ -15279,7 +15335,7 @@ PROOF_MODULES.define('autofill-test', core => {
         if (was.type.toLowerCase() !== 'button' || was.content !== 'proof-badge') { r = Object.assign({}, r, { 'Type': 'button', 'Content': 'proof-badge' }); warned.push(where + ': the version badge must be a button with the action proof-badge (Type "' + was.type + '", Content "' + was.content + '" not used).'); }
       }
       const screen = g('Screen').toLowerCase(), rowName = g('Row'), ci = +g('Container'), si = +g('Stack'), pi = +g('Cell'), w = Number(g('Weight'));
-      const type = g('Type').toLowerCase() || 'text', content = g('Content'), slot = g('Slot').toLowerCase(), fs = Number(g('Font size')) || (slot === 'pop-part' ? 15 : 12), align = g('Align').toLowerCase() || (slot === 'pop-part' ? (/^ask [1-6]$/i.test(content) ? 'center' : 'left') : 'center');   // 1.27.2 (no. 32 #2): a pop-up part starts at today's look (15 px; the question's buttons centred, the rest left)
+      const type = g('Type').toLowerCase() || 'text', content = g('Content'), slot = g('Slot').toLowerCase(), fs = Number(g('Font size')) || (slot === 'pop-part' ? popPartFs(content) : 12), align = g('Align').toLowerCase() || (slot === 'pop-part' ? (/^ask [1-6]$/i.test(content) ? 'center' : 'left') : 'center');   // 1.27.2 (no. 32 #2): a pop-up part starts at today's look (15 px; the question's buttons centred, the rest left)
       const vis = g('Visible when').toLowerCase() || 'always';
       const extra = {};   // round 3 columns: missing column = the old default; a bad value refuses the row
       Object.keys(COLPROP).forEach(col => { if (!(col in r)) return; const raw = g(col); if (raw === '' && col !== 'Wrap') return;
@@ -15312,7 +15368,7 @@ PROOF_MODULES.define('autofill-test', core => {
       if (slot && slot !== 'box' && slot !== 'results' && slot !== 'call-types' && slot !== 'condo-grid' && slot !== 'history' && slot !== 'site-builder' && slot !== 'report-body' && slot !== 'view-line' && slot !== 'save-chip' && slot !== 'check-count' && slot !== 'follow-line' && slot !== 'systems' && slot !== 'pop-part' && !((slot === 'unit' || slot === 'report-value' || FIELD_SLOTS[slot]) && fd)) why.push('unknown Slot "' + slot + '"');
       if (slot === 'box' && !fd && !FIELD_FALLBACK[content] && !FIND_KEYS[content]) why.push('unknown field "' + content + '"');
       if (/^pop /.test(screen) && !popKind(screen)) why.push('Screen "' + screen + '" is not a pop-up this page knows (' + Object.keys(POP_PARTS).join(', ') + ')');   // 1.27.0 (no. 26 stage A)
-      if (slot === 'pop-part' && (!popKind(screen) || POP_PART_OK[content.toLowerCase()] !== popKind(screen))) why.push('pop-part "' + content + '" is not a part of ' + (popKind(screen) ? '"' + screen + '" (' + POP_PARTS[popKind(screen)].join(', ') + ')' : 'this Screen (pop-parts live on a pop Screen)'));
+      if (slot === 'pop-part' && (!popKind(screen) || popPartOf(content) !== popKind(screen))) why.push('pop-part "' + content + '" is not a part of ' + (popKind(screen) ? '"' + screen + '" (' + POP_PARTS[popKind(screen)].join(', ') + (POP_LISTS[popKind(screen)] ? '; one item: ' + POP_LISTS[popKind(screen)][1].map(x => POP_LISTS[popKind(screen)][0] + ' 1: ' + x).join(', ') + ' ... (1 to 99)' : '') + ')' : 'this Screen (pop-parts live on a pop Screen)'));   // 1.28.0: list parts 'paused 3: resume'
       if (type === 'button') { const a = content; const ok = ACTIONS[a] || (/^set-view:/.test(a) && screens[a.slice(9)]) || /^set-show:(all|template|values)$/.test(a) || TPL_ACTION.test(a); /* round B2 actions */ if (!ok) why.push('unknown action "' + a + '" (this page may be out of date: tap Reload, or refresh the browser)'); }
       if (!VIS_RULES[vis]) why.push('Visible when must be always, never, when-filled, reserved or history');   // round B2: when-filled, reserved (Blueprint P9)
       if (!/^[A-Za-z0-9 ._\/-]{1,80}$/.test(id)) why.push('the Id may hold only letters, digits, space . _ / - (80 at most)');
@@ -17594,6 +17650,7 @@ PROOF_MODULES.define('autofill-test', core => {
       reportOrder: () => (callView.order || []).slice(),   /* 1.09.0 (no. 340 #6): the report's own order (the arrows), notes included */
       setValChecked: (id, v) => { if (v === '' || v == null) delete call[id]; else call[id] = v; lsSet(K.call, call); try { refreshDiff(id); paintDiffs(); } catch (e) {} },   /* 0.98.1: + the file check of that box (mfg-date) */ applyVis: () => applyVis(), bullet: () => BUL(),
       closeBoxes: () => closeAllBoxes(),
+      popGrid: (el, k, parts, list) => popGrid(el, k, parts, list),   // 1.28.0 (no. 26 stage B): a list pop-up drawn by the grid (false = draw today's box)
       // follow-ups (0.91.0, split stage 2, no. 292): the call / view on screen, the reopen steps exactly as before, the file-check cards
       liveCall: () => call, liveView: () => callView,
       reopenCall: (c, v) => { call = c; callView = Object.assign(VIEW_DEFAULT(), v || {}, { needCust: false }); lsSet(K.call, call); saveView(); try { applyFolds(engineState); } catch (e) {} goView('entry'); },
@@ -18137,7 +18194,7 @@ PROOF_MODULES.define('autofill-test', core => {
   const pToday = k => Object.assign({}, PANEL_BASE, (pDef(k) || [])[3] || {});
   const pSet = k => Object.assign(pToday(k), PANELS[k] || {});
   const pOut = k => pSet(k).outside === 'yes';
-  function parsePanels(rows, notes) { const out = {}; if (!rows) return out;
+  function parsePanels(rows, notes) { const out = {}; Object.keys(POP_WARNED).forEach(x => { delete POP_WARNED[x]; }); if (!rows) return out;   // 1.28.0 (no. 34 #5): a sheet read shows a typo message again
     rows.forEach((r, i) => { const name = String(r['Panel'] == null ? '' : r['Panel']).trim(), k = name.toLowerCase().replace(/\s+/g, ' '); if (!name) return;
       if (!pDef(k)) { notes.push('Panels row ' + (i + 2) + ': "' + name + '" is not a panel this page knows (' + PANEL_DEFS.map(d => d[0]).join(', ') + '); not used.'); return; }
       const o = {}; PANEL_COLS.forEach(([col, key, ok]) => { if (!(col in r)) return; const v0 = String(r[col] == null ? '' : r[col]).trim(), v = v0.toLowerCase().replace(/\s*%$/, ''); if (!v) return;
@@ -18327,11 +18384,16 @@ PROOF_MODULES.define('autofill-test', core => {
     return '<div class="proof-ppart" data-part="' + esc(k) + '"' + (h ? '' : ' data-empty="1"') + ' style="font-size:' + (Number(p.fontSize) || 15) + 'px;text-align:' + (p.align === 'right' ? 'right' : p.align === 'center' ? 'center' : 'left') + '">' + (h || '') + '</div>'; } };
   const popView = k => String(pSet(k).inside || '');   // Task M29 fix 4: the Screen named in Inside
   const popInside = k => { const v = popView(k); return !!v && popKind(v) === 'pop ' + k && (engineState.rows || []).some(r => r.view === v); };
-  const popWarned = {};
-  function popGrid(el, k, parts) { if (!popInside(k)) { const v = popView(k); if (v && popKind(v) === 'pop ' + k && !popWarned[v]) { popWarned[v] = 1; say('Panels Inside "' + v + '": no Structure rows have that Screen; today\'s box used.', 'warn', 6000); } return false; }   // 1.27.2 (no. 32 #5): a typo Screen says so
+  const popWarned = POP_WARNED;   // 1.28.0 (no. 34 #5): emptied on every sheet read (core/01)
+  function popGrid(el, k, parts, list) { if (!popInside(k)) { const v = popView(k); if (v && popKind(v) === 'pop ' + k && !popWarned[v]) { popWarned[v] = 1; say('Panels Inside "' + v + '": no Structure rows have that Screen; today\'s box used.', 'warn', 6000); } return false; }   // 1.27.2 (no. 32 #5): a typo Screen says so
     if (!el.isConnected) document.body.appendChild(el);
     const main = document.getElementById('viewport-canvas-frame'), g = document.createElement('div'), H = window.EngineHooks = window.EngineHooks || {}, hk = H.stackHidden, view = popView(k);
     g.className = 'proof-pgrid'; { const old = el.querySelector(':scope > .proof-pgrid'); if (old) old.replaceWith(g); else { el.innerHTML = ''; el.appendChild(g); } }   // 1.27.1: a redraw keeps the Panels bar / resize handle
+    // 1.28.0 (no. 26 stage B): a LIST pop-up (list = { count, more(shown, total) }): item n's parts show on the Lines that hold 'prefix n: ...';
+    // items past the last numbered Line = the 'prefix more' part ('2 more' + Show all = today's whole list), never lost in silence
+    const LS = list && POP_LISTS['pop ' + k]; let maxN = 0;
+    if (LS) { (engineState.rows || []).forEach(r => { if (r.view !== view) return; (r.containers || []).forEach(c => (c.stacks || []).forEach(st => (st.splits || []).forEach(q => { const l = q.slot === 'pop-part' && popListPart(q.proofKey); if (l && l.n > maxN) maxN = l.n; }))); });
+      parts[LS[0] + ' more'] = list.count > maxN ? list.more(maxN, list.count) : ''; }
     POP_DRAW = view; POP_NOW = { parts, used: {} };
     H.stackHidden = (st, row) => { if (row.view !== view) return true; const sp = st.splits || []; return sp.length > 0 && sp.every(q => q.slot === 'pop-part' && !parts[q.proofKey]); };   // 1.27.2 (no. 32 #4, #8): other rows draw nothing; a Line hides only when ALL its cells are empty parts
     let ok = true;
@@ -18339,7 +18401,7 @@ PROOF_MODULES.define('autofill-test', core => {
     finally { g.removeAttribute('id'); if (main) main.id = 'viewport-canvas-frame'; POP_DRAW = ''; POP_NOW = null; H.stackHidden = hk; try { renderMinimap(); renderSectionButtons(); } catch (e) {} }
     g.querySelectorAll('.grid-row-band').forEach(b => { if (b.style.display === 'none') b.classList.add('proof-pgone'); });   // 1.27.2 (no. 32 #3): what counts is what the box SHOWS (a hidden 2nd design never counts)
     const used = {}; g.querySelectorAll('.grid-row-band:not(.proof-pgone) .proof-ppart[data-part]').forEach(q => { used[q.dataset.part] = 1; });
-    const lost = Object.keys(parts).filter(n => parts[n] && (/<(button|a)[\s>]/i.test(parts[n]) || n === 'ask text') && !used[n]);   // a button (or the question's words) that the rows do not show
+    const lost = Object.keys(parts).filter(n => { const l = popListPart(n); return parts[n] && !(l && l.n > maxN) && (/<(button|a)[\s>]/i.test(parts[n]) || n === 'ask text') && !used[n]; });   // 1.28.0: list items past the last Line go to 'more'   // a button (or the question's words) that the rows do not show
     if (!ok || lost.length) { g.remove(); el.classList.remove('proof-gpop'); if (lost.length) say('Pop-up "' + view + '": ' + lost.join(', ') + ' not in its rows (Structure / Items); today\'s box used.', 'warn', 6000); return false; }
     const RS = engineState.rows || [];   // 1.27.1: one band per row, in row order (before the hidden ones go)
     Array.from(g.children).filter(b => b.classList.contains('grid-row-band')).forEach((b, i) => { if (RS[i] && RS[i].proofPin === 'bottom') b.classList.add('proof-pin-bottom'); });
@@ -18348,13 +18410,13 @@ PROOF_MODULES.define('autofill-test', core => {
     g.querySelectorAll('.proof-ppart[data-empty]').forEach(q => { const c = q.closest('.grid-split-partition'); if (c) c.remove(); });
     g.querySelectorAll('.grid-stack-row').forEach(s => { if (!s.querySelector('.grid-split-partition')) s.remove(); }); g.querySelectorAll('.grid-row-band').forEach(b => { if (!b.querySelector('.grid-split-partition')) b.remove(); });   // 1.27.2 (no. 32 #8): no empty line / gap left
     g.querySelectorAll('[onclick]').forEach(x => x.removeAttribute('onclick'));   // taps go to the parts' own buttons (adjusting: core/16 capture click below)
-    el.classList.add('proof-gpop'); el.dataset.inside = 'grid'; el.__pop = { k, parts }; return true; }
+    el.classList.add('proof-gpop'); el.dataset.inside = 'grid'; el.__pop = { k, parts, list }; el.dataset.popShown = String(maxN); return true; }
   // 1.27.1 (no. 26 stage A part 2): adjust INSIDE a grid pop-up. With the Adjust bar open (Tools > Adjust, or the gear's 'One item...'), a tap
   // on a cell of an open grid pop-up selects that cell (its buttons do not act) and the bar changes it like a main-screen cell (Width, Size,
   // Align, Label, Nudge; Save tweaks keeps it). Every redraw of the main screen redraws the open grid pop-ups, so the change shows at once.
   const popAdj = () => document.body.classList.contains('proof-adjusting');
   const popHold = t => popAdj() && !!(t && t.closest && t.closest('#proof-bar, .proof-gpop'));   // a tap on the bar never closes the pop-up being adjusted
-  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop) { const st = el.scrollTop, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts)) { el.remove(); return; } el.scrollTop = st; Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
+  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu'], ['paused calls', 'proof-paused'], ['follow-ups', 'proof-follow'], ['pick list', 'proof-pick']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop) { const st = el.scrollTop, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts, el.__pop.list)) { el.remove(); return; } el.scrollTop = st; Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
   document.addEventListener('click', e => { if (!popAdj()) return; const c = e.target && e.target.closest && e.target.closest('.proof-gpop .grid-split-partition[data-addr]'); if (!c) return;
     e.preventDefault(); e.stopPropagation(); const [r, ci, si, pi] = c.dataset.addr.split(',').map(Number); engineState.activeSelection = { rowIndex: r, containerIndex: ci, stackIndex: si, splitIndex: pi, tier: 'split' };
     try { renderCanvas(); } catch (x) {} try { barSync(); } catch (x) {} }, true);

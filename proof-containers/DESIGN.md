@@ -1485,6 +1485,25 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.28.0 LIST POP-UPS DRAWN BY THE GRID, STAGE B (Container Engine Brain, Prompts no. 26 row 27, stage B + no. 34 row 35 leftovers), released 2026-12-12; no door change (door 43)
+- The Paused calls list, the Follow-ups list and the comments pick list can now be drawn by the main-screen grid, the Entry-screen way:
+  Structure Screen 'pop paused calls' / 'pop follow-ups' / 'pop pick list', one Line per list item, Items Slot 'pop-part' with Content
+  '<prefix> <n>: <part>' (paused 3: title / when / resume / delete; follow 3: item / remove; pick 3: item). Item n's Lines show only when
+  item n exists (hidden in place, no gap); Resume / Delete / Remove / a comment tap act on THAT item, exactly as today's buttons.
+- More items than numbered Lines = the '<prefix> more' part: 'N more not shown (T in all)' + Show all (today's whole list); if the rows
+  hold no 'more' part the box falls back to today's list with a message (an item is never lost in silence).
+- Fixed parts: paused title / more / close; follow title / none / more / close; pick title / who / more / new / save / default / clear /
+  cancel / done. Panels 'Inside' = 'pop paused calls' etc. (blank = today's list exactly). Starter rows: fixtures/pop-list-rows.json
+  (5 paused Lines, 5 follow-up Lines, 12 comment Lines). Typed words in the pick list's box are kept when it redraws.
+- Leftovers (no. 34): every pop-up part's words follow its cell's Font size (blank = today's size per part, e.g. gear note 12 px, pick who
+  11 px); a typo in Inside shows its message again after the sheet is read again; the pinned bottom keeps the Panels frame edge visible
+  (Frame px); test R6 now needs the pinned Section itself.
+- Not yet: adjusting inside the pick list / question while Adjust is open (the page redraw closes them, as today); Edit mode still builds
+  the main rows while drawing a pop-up (removed after); the Tools tray while adjusting (checkers disagree; left as is).
+- Engine (app/src/engine) unchanged; the PMI main app unchanged.
+- Tests: new test-proof-gridpop4.js S1-S7 (all 7 fail on 1.27.2, pass now). Short lanes (9 files: gridpop1-4, r11, enginebox1/2,
+  mod-follow-ups, r122): 94 pass, 0 fail (4 min).
+
 ## 1.27.2 FIX ROUND ON 1.27.1: NO JUMP IN ADJUST, SIZE / ALIGN SHOW IN POP-UPS, NO LOST BUTTON (Container Engine Brain, Prompts no. 32 row 33; Danny 20:17 + Task row 32 M + Antigravity rows 27 / 31 M), released 2026-12-12; no door change (door 43)
 - No jump (Danny 20:17): Adjust now shows the same rows as the page (Edit showed every screen's rows + the Tools tray, so the page grew above the
   cell and the scroll place was lost); opening Adjust closes the Tools tray; the keep-in-view step ignores a tall sticky block. Tapping
