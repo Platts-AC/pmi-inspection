@@ -1485,6 +1485,12 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.37.2 SMALL FIX ROUND ON 1.37.1 (Container Engine Prompts no. 90; Antigravity M89 #1 + minor, Task M90 7b; Danny 2026-12-13 16:29 'Go ahead.'), released 2026-12-13; no door change (door 47)
+
+- Panels 'Who can see' with the Engine popup box switch off: the photo viewer (which only hides itself) is now removed when it is refused, so a 2nd open is refused too (1.37.1 let the 2nd open through).
+- Version badge: before the script has ever answered on a phone, a tap says 'this page needs door 47' (not 'test-door-47': live or test is not known yet). When the script does not answer, the message says when this phone last heard it ('... last answer this phone heard (at hh:mm)'); the time is kept on the phone ('proof-containers.doorat.v1'). Label door.last takes {at}.
+- Tests: test-proof-people3.js (port 12830) F1, W1 (both fail on 1.37.1). Small round: no Task / Antigravity rows (Danny 08:27).
+
 ## 1.37.1 FIX ROUND ON 1.37.0 (Container Engine Prompts no. 88; Antigravity M85 fix-first 1-5, Task M87 blocker, no. 87 badge; Danny 2026-12-13 15:27 'Proceed.'), released 2026-12-13; DOOR 47
 
 - Clear mine, signed in: clears ONLY your own look for this device type (Person + Device type rows). This phone's old rows and the group looks stay on the sheet, and the old phone rows no longer come back in their place (kept on the phone, 'proofc-twmig.v1'). Before: it deleted the phone's old rows and left yours.

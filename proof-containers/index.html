@@ -4456,7 +4456,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.37.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.37.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4466,7 +4466,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.37.1', stamp: '2026-12-13 15:32:35', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.37.2', stamp: '2026-12-13 16:30:47', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10998,7 +10998,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.37.1';
+  const PROOF_VERSION = '1.37.2';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -11386,7 +11386,7 @@ PROOF_MODULES.define('autofill-test', core => {
     'gear.bar': ['{name} settings', '1.34.0: the gear on a pop-up\'s title bar, read aloud (core/16)'],
     'adj.back': ['Back to the sheet', '1.11.1 (no. 347): Adjust mode reset button (core/08)'],
     'door.asking': ['Asking the script which door it is ...', '1.37.1 (no. 87): a tap on the version badge asks the door again first'],
-    'door.last': ['The script did NOT answer just now; the last answer this phone heard:', '1.37.1 (no. 87): the badge shows the last answer, not a fresh one'],
+    'door.last': ['The script did NOT answer just now; the last answer this phone heard{at}:', '1.37.1 (no. 87): the badge shows the last answer, not a fresh one'],
     'door.none': ['The script has not answered yet (this page needs {need}).', '1.37.1 (no. 87)'],
     'door.old': ['The script answering is {door} ({b}); this page needs {need}.', '1.37.1 (no. 87)'],
     'door.ok': ['The script answering is {door} ({b}): up to date.', '1.37.1 (no. 87)'],
@@ -17727,11 +17727,11 @@ PROOF_MODULES.define('autofill-test', core => {
   function noteDoor(v) { v = String(v || ''); if (!doorNum(v) || v === doorSeen) return; doorSeen = v; lsSet(K_DOOR, v); badge(); }
   // 1.37.1 (Container Engine no. 87; Danny 14:21 'live-door-45: up to date'): this page needs door 47; a tap on the badge ASKS the door again
   // first (the badge alone shows the last answer heard on this phone) and says so plainly when the door did not answer.
-  let doorHeard = 0;   // when the door last answered on this page (0 = not on this page yet)
+  const K_DOORAT = 'proof-containers.doorat.v1'; let doorHeard = Number(lsGet(K_DOORAT, 0)) || 0;   // when the door last answered on this phone (1.37.2: kept, so 'last heard' can say when)
   async function pingDoor() { const u = scriptUrl(); if (!u) return;
-    try { const r = await withTimeout(fetch(u + (u.indexOf('?') >= 0 ? '&' : '?') + 'op=ping&token=' + TOKEN, { cache: 'no-store' }).then(a => a.json()), 10000); if (r && r.ok && doorNum(r.version)) { noteDoor(r.version); doorHeard = Date.now(); return true; } } catch (e) {} return false; }
-  async function doorTap() { if (!scriptUrl()) return; say(T('door.asking'), '', 10000); const heard = await pingDoor(), n = doorNum(doorSeen), lv = /^live-/.test(doorSeen) ? 'live' : 'test', need = lv + '-door-' + DOOR_NEED;
-    const how = T('door.how', { link: RAW_GS }), last = heard ? '' : T('door.last') + ' ';
+    try { const r = await withTimeout(fetch(u + (u.indexOf('?') >= 0 ? '&' : '?') + 'op=ping&token=' + TOKEN, { cache: 'no-store' }).then(a => a.json()), 10000); if (r && r.ok && doorNum(r.version)) { noteDoor(r.version); doorHeard = Date.now(); lsSet(K_DOORAT, doorHeard); return true; } } catch (e) {} return false; }
+  async function doorTap() { if (!scriptUrl()) return; say(T('door.asking'), '', 10000); const heard = await pingDoor(), n = doorNum(doorSeen), lv = /^live-/.test(doorSeen) ? 'live' : 'test', need = n ? lv + '-door-' + DOOR_NEED : 'door ' + DOOR_NEED;   // 1.37.2 (Task M90 7b): not answered yet = just 'door 47' (live or test is not known)
+    const how = T('door.how', { link: RAW_GS }), last = heard ? '' : T('door.last', { at: doorHeard ? ' (at ' + hhmm(new Date(doorHeard)) + ')' : '' }) + ' ';
     const t = !n ? T('door.none', { need }) + ' ' + how
       : last + (n < DOOR_NEED ? T('door.old', { door: doorSeen, b: ddv(n), need }) + ' ' + how : T('door.ok', { door: doorSeen, b: ddv(n) }));
     say(t, n < DOOR_NEED || !heard ? 'warn' : 'done', 15000); lastAction = t; try { paintNotes(); } catch (e) {} }
@@ -19033,7 +19033,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // 1.37.1 (Antigravity M85 #3): Panels 'Who can see' also holds for a pop-up behind the 'Engine popup box' switch while the switch is off
   // (that row's frame is not used then, but who may open it is). The two-tabs cover is never hidden (it protects the saved call).
   const pSeeNo = k => { if (k === 'two tabs') return false; const nd = seeNeed(pSet(k).see || ''); return nd != null && nd > myRank(); };
-  function pNoSee(k, el) { if (el.__nosee) return; el.__nosee = 1; setTimeout(() => { try { const d = pDef(k); if (d && pVisible(el)) d[4](); if (pVisible(el)) el.remove(); } catch (x) {} el.__nosee = 0; say(T('pop.nosee', { name: popName(k) }), 'warn'); }, 0); }
+  function pNoSee(k, el) { if (el.__nosee) return; el.__nosee = 1; setTimeout(() => { try { const d = pDef(k); if (d && pVisible(el)) d[4](); if (pVisible(el) || (d && !pUsed(d))) el.remove(); } catch (x) {} el.__nosee = 0;   /* 1.37.2 (Antigravity M89 #1): a box that only HIDES itself (photo viewer) is removed too, so its next open is a new node the scan sees */ say(T('pop.nosee', { name: popName(k) }), 'warn'); }, 0); }
   function panelsScan() { PANEL_DEFS.forEach(d => { const [k, id] = d, el = document.getElementById(id), used = pUsed(d);
       if (el && !used && pVisible(el) && pSeeNo(k)) pNoSee(k, el);
       if (el && used) panelOn(k, el); else if (pOpen[k]) { if (pOpen[k].mo) pOpen[k].mo.disconnect(); if (!used && el && el.dataset.panel === k) { pClear(el); pLook(el, null); pHandle(el, null); const b = el.querySelector(':scope > .proof-pbar'); if (b) b.remove(); delete el.dataset.panel; delete el.dataset.peng; }   /* 1.26.0: switched off while open = today's box again */ delete pOpen[k]; } }); pDim(); }
