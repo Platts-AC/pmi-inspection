@@ -1485,6 +1485,21 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.33.7 ANTIGRAVITY M77 FIXES: VALUES REALLY MOVE UP / DOWN (+ gear box leftovers) (Danny 2026-12-13 09:51 'Okay, go ahead'), released 2026-12-13; no door change (door 45)
+- Capacitor volts / amps values (typing boxes): iPhone keeps a typing box's words centred, so 1.33.6's padding did nothing there. Now a lined-up
+  typing box shrinks to its words (no native look, line height 1.1, height auto) and the BOX moves inside its square (top / middle / bottom).
+  A tap anywhere in the square still types in it.
+- Capacitor uF value: its own top gap is dropped while lined up; at the bottom it takes the last place (its % line goes above it).
+- Regular value boxes (inside a form drawn as display: contents) now line up too (the real holder is found). A piece in a line of text (the
+  last-visit line) has no room: only the middle row of squares works for it.
+- Door 44 save: only a piece's vAlign rows stay on the phone; its other looks still save (before, every piece row was held back).
+- Gear box: the line-up squares and the D-pad are 24 px rows in the gear box, so all 9 fit between the pinned rows at Height % 40.
+- Leftovers: a whole-section step (text size, widths, Back to the sheet) updates the 'not saved' count at once; design B (no note line) says
+  the step on the Save row; tapping the same gear again closes the box; a pop-up cell's Label = its small label (Tools > Adjust).
+- Tests (fail on 1.33.6): gridpop11 M7 (at 40 %, 3 taps per square), M9 (screenshot pixels move), M11 (uF with a real reading), M12 (regular
+  box + last-visit line), M13 (door 44 holds only vAlign), M14 (leftovers); gridpop2 Q6 (pop-up cell small label). Lanes 6 files 60 PASS / 0 FAIL.
+  WebKit is not installed here, so the iPhone engine was not run; the fix avoids the native typing-box look on purpose.
+
 ## 1.33.6 UP / DOWN REALLY MOVES THE VALUE; NO ROW HALF UNDER THE PINNED GROUPS (Danny 2026-12-13 09:14, IMG_5639-5641), released 2026-12-13; no door change (door 45)
 - Bug: a capacitor value (its typing box) fills its box, so top / bottom had no room and nothing moved. Now a piece that fills what holds it
   moves its WORDS inside it: top = words at the top of the box, bottom = at the bottom (the box keeps its size and border).
