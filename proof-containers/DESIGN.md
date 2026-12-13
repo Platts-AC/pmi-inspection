@@ -1485,6 +1485,15 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.32.2 NUDGE = D-PAD (Danny 2026-12-13 06:45 'go ahead and proceed'), released 2026-12-13; no door change (door 43)
+- Adjust > Nudge (the bar and the section gear box) is a D-pad: up, down, left, right arrows and a centre 0 (back to none), the same layout as
+  the engine inspector's Micro-nudge pad. Up moves the text UP (before, '+' on the up / down row moved it down). Hold an arrow to keep moving.
+  The readout shows right and up as plus (→ 2 · ↑ 3). The small label gets its own pad when the cell has one. Saved values unchanged
+  (Nudge X / Nudge Y on the sheet: Y minus = up, as before).
+- Checkers: Antigravity M61 #2 the title-bar X closes the section gear box (test added; 1.32.1 already fixed it by staying live);
+  #1 and #3 were fixed in 1.32.1. Task M64: the gear box gets the change-only look on its first open; the section gear button always takes taps.
+- Tests: test-proof-gridpop9.js H9 (D-pad directions, 0, hold) + H10 (title-bar X) ; gridpop2 Q4 counts the pad. Engine unchanged.
+
 ## 1.32.1 SECTION GEAR BOX: FLOATS, NOTHING MOVES (Danny 2026-12-13 05:38 'Fix whatever I'm talking about'), released 2026-12-13; no door change (door 43)
 - The section gear box floats over the page like the other pop-ups: no gap, the section's fields are not pushed down. Start at 'section' places
   it under the section's heading ONCE when it opens; it does not follow the page, so a drag keeps it where Danny puts it.

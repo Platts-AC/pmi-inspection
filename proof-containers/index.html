@@ -1031,6 +1031,7 @@ body:not(.proof-adjusting) .proof-gpop .grid-split-partition,body:not(.proof-adj
 .proof-gpop .proof-ppart .pg-step button{font-size:1.33em!important;text-align:center!important}   /* 1.27.2 (no. 32 #2): the part's Font size / Align show */.proof-gpop .proof-pgrid{background:inherit}   /* 1.27.1 (Task M29 fix 1): Freeze bottom = this Section stays at the box's bottom while the box scrolls */
 body.proof-adjusting .proof-gpop .proof-pgrid .grid-split-partition{cursor:pointer;outline:1px dashed rgba(148,163,184,.45)!important;outline-offset:1px}body.proof-adjusting .proof-gpop .proof-pgrid .grid-split-partition.selected-target{outline:2px solid #f59e0b!important}   /* 1.27.1: adjusting inside a grid pop-up */
 body.proof-adjusting #proof-bar{z-index:2147483003}   /* 1.27.1: while adjusting, the bar stays above an open pop-up (it may cover it) */
+#proof-bar .pb-dpads{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}#proof-bar .pb-dpad{display:flex;flex-direction:column;align-items:center;gap:4px}#proof-bar .pb-dpad span{font-size:13px}#proof-bar .pb-dgrid{display:grid;grid-template-columns:repeat(3,44px);grid-auto-rows:40px;gap:4px}#proof-bar .pb-dgrid button{min-width:0;padding:0;font-size:16px;touch-action:none}   /* 1.32.2: the nudge D-pad (arrows 44 x 40 px) */
 #proof-bar .pb-nrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:2px 0}#proof-bar .pb-nrow span{flex:1;font-size:13px;min-width:0}#proof-bar .pb-nrow i{font-style:normal;color:#94a3b8}#proof-bar .pb-nrow b{min-width:22px;text-align:center;font-size:13px}#proof-bar .pb-nrow button{min-width:34px;padding-left:4px;padding-right:4px}#proof-bar .pb-groups{flex-wrap:wrap}   /* 1.27.1: the Nudge group */
 .proof-gpop .proof-ppart{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0;text-align:left}.proof-gpop .proof-ppart > button{width:100%}
 #proof-ask.proof-gpop .proof-ppart > button{min-height:44px;border-radius:8px;border:1px solid #2b4f7e;background:#0f213a;color:#e2e8f0;font:600 15px system-ui,sans-serif}
@@ -1220,6 +1221,11 @@ body.light-theme .proof-box{color:#0f172a}
 #viewport-canvas-frame .grid-split-partition:has(.proof-fbtn),#viewport-canvas-frame .grid-split-partition:has(.proof-fbtn) .proof-cell{overflow:visible}.proof-fbtn{z-index:1}.proof-hi-tick{z-index:1}#proof-cap button,#proof-filter button,#proof-cap .pc-add{min-height:40px}#viewport-canvas-frame .proof-sys-list{padding:6px 0}
 .proof-hist-b,.proof-fbtn,.proof-hi-sys button,.proof-hi-tog button,.proof-hi-cmpbar button,.proof-hi-usebar button,.proof-fh-bar button,#proof-scan .ps-tick,.proof-report-body .proof-rp-btns button,#proof-scan .ps-mline button{position:relative}
 .proof-hist-b::before,.proof-fbtn::before,.proof-hi-sys button::before,.proof-hi-tog button::before,.proof-hi-cmpbar button::before,.proof-hi-usebar button::before,.proof-fh-bar button::before,#proof-scan .ps-tick::before,.proof-hi-tick::before,#viewport-canvas-frame .proof-systems button::before,.proof-report-body .proof-rp-btns button::before,#proof-scan .ps-mline button::before{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+#proof-gmenu.proof-gscope .pb-dpads{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+#proof-gmenu.proof-gscope .pb-dpad{display:flex;flex-direction:column;align-items:center;gap:4px}
+#proof-gmenu.proof-gscope .pb-dpad span{font-size:13px}
+#proof-gmenu.proof-gscope .pb-dgrid{display:grid;grid-template-columns:repeat(3,44px);grid-auto-rows:40px;gap:4px}
+#proof-gmenu.proof-gscope .pb-dgrid button{min-width:0;padding:0;font-size:16px;touch-action:none}
 #proof-gmenu.proof-gscope .pb-nrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:2px 0}
 #proof-gmenu.proof-gscope .pb-nrow span{flex:1;font-size:13px;min-width:0}
 #proof-gmenu.proof-gscope .pb-nrow i{font-style:normal;color:#94a3b8}
@@ -1253,7 +1259,7 @@ body.light-theme .proof-box{color:#0f172a}
 #proof-gmenu.proof-gscope.pb-change-only .pb-mid .pb-chg{font-size:18px;color:inherit}
 #proof-gmenu.proof-gscope .pb-dot{flex:0 0 44px;display:flex;align-items:center;justify-content:center;padding:0}
 #proof-gmenu.proof-gscope .pb-dot i{display:block;width:12px;height:12px;border-radius:50%;background:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.25)}
-#proof-gmenu.proof-gscope .proof-ppart[data-part="gear options"]{min-height:60px}#proof-gmenu.proof-gscope .pb-groups,#proof-gmenu.proof-gscope .pb-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#proof-gmenu.proof-gscope .pg-map{font-size:12px;opacity:.8;overflow-wrap:anywhere}#proof-gmenu.proof-gscope [data-pb="group"][hidden],#proof-bar [data-pb="group"][hidden]{display:none!important}body.proof-gkeep #viewport-canvas-frame .grid-split-partition :not(.proof-gear):not(.proof-gear *){pointer-events:none!important}body.proof-gkeep #viewport-canvas-frame .proof-gband .grid-split-partition[data-pid]{outline:1px dashed rgba(148,163,184,.55);outline-offset:-1px;cursor:pointer}body.proof-gkeep #viewport-canvas-frame .grid-split-partition.proof-gsel{outline:2px solid #f59e0b!important;outline-offset:-1px}
+#proof-gmenu.proof-gscope .proof-ppart[data-part="gear options"]{min-height:60px}#proof-gmenu.proof-gscope .pb-groups,#proof-gmenu.proof-gscope .pb-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#proof-gmenu.proof-gscope .pg-map{font-size:12px;opacity:.8;overflow-wrap:anywhere}#proof-gmenu.proof-gscope [data-pb="group"][hidden],#proof-bar [data-pb="group"][hidden]{display:none!important}body.proof-gkeep #viewport-canvas-frame .grid-split-partition :not(.proof-gear):not(.proof-gear *){pointer-events:none!important}body.proof-gkeep #viewport-canvas-frame .proof-gear{pointer-events:auto!important}body.proof-gkeep #viewport-canvas-frame .proof-gband .grid-split-partition[data-pid]{outline:1px dashed rgba(148,163,184,.55);outline-offset:-1px;cursor:pointer}body.proof-gkeep #viewport-canvas-frame .grid-split-partition.proof-gsel{outline:2px solid #f59e0b!important;outline-offset:-1px}
 /* 0.53.0 light theme, made by lightgen.py from the rules above */
 body.light-theme #viewport-canvas-frame .proof-face{border:1px solid #bacade!important;background-color:#f0f5fc!important}
 body.light-theme #viewport-canvas-frame .proof-piece{color:#415670!important}
@@ -4365,7 +4371,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.32.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.32.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4375,7 +4381,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.32.1', stamp: '2026-12-13 06:26:13', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.32.2', stamp: '2026-12-13 06:52:05', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10898,7 +10904,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.32.1';
+  const PROOF_VERSION = '1.32.2';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -16916,7 +16922,9 @@ PROOF_MODULES.define('autofill-test', core => {
     // keyboard closing cannot pull the bar away and leave the release over a box (tester F2). Other bar buttons still act on press.
     bar.addEventListener('pointerdown', e => { const b = e.target.closest('button[data-pb]'); if (!b || b.disabled) return; e.preventDefault(); holdBar();
       if (b.dataset.pb === 'done') { doneArmed = true; return; }
-      lastPress = Date.now(); barAct(b); });
+      lastPress = Date.now(); barAct(b);
+      if (b.dataset.pb === 'ng') { const k = b.dataset.k, d = b.dataset.d; clearInterval(bar.__rep); clearTimeout(bar.__rep0); bar.__rep0 = setTimeout(() => { bar.__rep = setInterval(() => { const n = bar.querySelector('button[data-pb="ng"][data-k="' + k + '"][data-d="' + d + '"]'); if (n) barAct(n); else clearInterval(bar.__rep); }, 90); }, 400); } });   // 1.32.2: hold an arrow = keep moving
+    const stopRep = () => { clearTimeout(bar.__rep0); clearInterval(bar.__rep); }; ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => bar.addEventListener(t, stopRep));
     bar.addEventListener('pointerup', e => { const b = e.target.closest('button[data-pb]'); if (b && b.dataset.pb === 'done' && doneArmed) { doneArmed = false; lastPress = Date.now(); labelDone(); } });
     bar.addEventListener('click', e => { const b = e.target.closest('button[data-pb]'); if (!b) return; e.stopPropagation(); if (Date.now() - lastPress < 800 || b.disabled) return; barAct(b); });
     bar.addEventListener('input', e => { if (e.target.id === 'pb-label') typeLabel(e.target.value); });
@@ -16925,7 +16933,7 @@ PROOF_MODULES.define('autofill-test', core => {
   function barAct(b) {
     const a = b.dataset.pb, p = selCell();
     if (a === 'close') return closeBar();
-    if (a === 'group') { barGroup = b.dataset.g; if (/^(width|size|nudge)$/.test(barGroup)) barNote(barGroup === 'nudge' ? 'Tap \u2212 / + to move it' : 'Tap \u2212 / + to change it', 'done'); return barSync(); }   // 1.27.2 (no. 32 #1): say what to tap
+    if (a === 'group') { barGroup = b.dataset.g; if (/^(width|size|nudge)$/.test(barGroup)) barNote(barGroup === 'nudge' ? 'Tap the arrows to move it (hold to keep moving)' : 'Tap \u2212 / + to change it', 'done'); return barSync(); }   // 1.27.2 (no. 32 #1): say what to tap
     if (a === 'save') { commitLabel(); barBusy(b, 'Saving...'); return saveTweaks().then(r => { barBusy(b, null); barNote(r.short, r.ok ? 'done' : 'warn'); barSync(); }); }
     if (a === 'revert') { commitLabel(); lastAction = 'Reverted to the saved layout ' + hhmm() + '.'; barBusy(b, 'Reverting...'); return load('revert').then(() => { barBusy(b, null); barNote('Back to saved ' + hhmm(), 'done'); barSync(); }); }
     if (a === 'done') return labelDone();
@@ -17025,7 +17033,7 @@ PROOF_MODULES.define('autofill-test', core => {
     return { list: k === 'badge' ? ['size', 'align'] : all, sheet: false }; }
   function barSync() {
     if (!bar || !barOpen) return;
-    bar.classList.toggle('pb-change-only', MID_STYLE === 'change');
+    bar.classList.toggle('pb-change-only', MID_STYLE === 'change'); if (gearScope && gearScope.el) gearScope.el.classList.toggle('pb-change-only', MID_STYLE === 'change');   /* 1.32.2 (Task M64): the gear box gets it on its first open too */
     const p = selCell(), pr = p ? propsOf(p) : null, df = p ? defOf(p) : null, isB = isBadge(p);
     document.getElementById('pb-sel').textContent = !p ? 'Tap a box to adjust it' : isB ? 'Selected: version badge' : 'Selected: ' + p.proofId + (p.label && !p.slot ? ' (' + p.label + ')' : '');
     const GF = groupsFor(p); if (p && barGroup && GF.list.indexOf(barGroup) < 0) barGroup = GF.list[0];
@@ -17041,9 +17049,13 @@ PROOF_MODULES.define('autofill-test', core => {
     else if (barGroup === 'align') body.innerHTML = ['left', 'center', 'right'].map(v => '<button type="button" data-pb="al" data-v="' + v + '" class="' + (pr.align === v ? 'on' : '') + '">' + v[0].toUpperCase() + '</button>').join('') + (pr.align !== df.align ? dotHtml('align') : '');
     else if (barGroup === 'wrap') body.innerHTML = pr.wrap === null ? '<div class="pb-hint">A value box has no wrap.</div>' : ['yes', 'no'].map(v => '<button type="button" data-pb="wr" data-v="' + v + '" class="' + (pr.wrap === v ? 'on' : '') + '">' + (v === 'yes' ? 'Wrap on' : 'Wrap off') + '</button>').join('') + (pr.wrap !== df.wrap ? dotHtml('wrap') : '');
     else if (barGroup === 'nudge') { const sl = !!(p.subLabel && p.subLabel.enabled && p.subLabel.text);   // 1.27.1: text left / right, up / down; the small label too when the cell has one
-      const one = (k, a) => '<button type="button" data-pb="ng" data-k="' + k + '" data-d="-1" aria-label="' + a + ' less">\u2212</button><b title="' + a + '">' + pr[k] + '</b><button type="button" data-pb="ng" data-k="' + k + '" data-d="1" aria-label="' + a + ' more">+</button>';
-      const row = (kx, ky, t) => '<div class="pb-nrow"><span>' + t + '</span><i>\u2194</i>' + one(kx, t + ' right') + '<i>\u2195</i>' + one(ky, t + ' down') + ((Number(pr[kx]) || Number(pr[ky])) ? '<button type="button" data-pb="ng0" data-kx="' + kx + '" data-ky="' + ky + '">0</button>' : '') + '</div>';
-      body.innerHTML = row('nudgeX', 'nudgeY', 'Text') + (sl ? row('subNudgeX', 'subNudgeY', 'Small label') : ''); }
+      // 1.32.2 (Danny 06:41 'I'd rather have a D pad'; up must move it UP): the engine inspector's 4-way pad with a centre 0 (37-inspector-tab-appearance),
+      // on the bar's own 'ng' / 'ng0' actions: up = nudge Y -1 (the engine draws translate(x, y), so minus = up), left = nudge X -1; hold = repeat
+      const ar = (k, d, t, c) => '<button type="button" data-pb="ng" data-k="' + k + '" data-d="' + d + '" aria-label="' + t + '">' + c + '</button>';
+      const pad = (kx, ky, t) => '<div class="pb-dpad"><span>' + t + ' <b>\u2192 ' + (Number(pr[kx]) || 0) + ' \u00b7 \u2191 ' + (-(Number(pr[ky]) || 0)) + '</b></span><div class="pb-dgrid"><i></i>' + ar(ky, -1, t + ' up', '\u25B2') + '<i></i>' +
+        ar(kx, -1, t + ' left', '\u25C0') + '<button type="button" data-pb="ng0" data-kx="' + kx + '" data-ky="' + ky + '" aria-label="' + t + ' back to 0">0</button>' + ar(kx, 1, t + ' right', '\u25B6') +
+        '<i></i>' + ar(ky, 1, t + ' down', '\u25BC') + '<i></i></div></div>';
+      body.innerHTML = '<div class="pb-dpads">' + pad('nudgeX', 'nudgeY', 'Text') + (sl ? pad('subNudgeX', 'subNudgeY', 'Small label') : '') + '</div>'; }
     else if (barGroup === 'label') {
       const cur = document.getElementById('pb-label');
       if (cur && document.activeElement === cur) { barStatus(); return; }   // never rebuild the box being typed in
