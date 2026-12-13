@@ -1485,6 +1485,19 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.33.4 POSITION = LINE UP + MOVE IN ONE GROUP; GROUPS AND SAVE ALWAYS SEEN (Danny 2026-12-13 08:39 + 08:40 'go ahead'; IMG_5637), released 2026-12-13; no door change (door 44)
+- Align and Nudge are ONE group, Position. Left half: a 3 x 3 line-up grid (top / middle / bottom x left / center / right), so a box can now be
+  lined up to the top or bottom too (the cell's vAlign, already a Tweaks property). Right half: the D-pad. Every button sits in a fixed cell.
+  A cell with a small label gets a Text / Label switch above the D-pad. A piece (and the version badge) lines up left / center / right only
+  (the other 6 squares are grey): a piece's up / down line-up would need a door change; the badge's tweaks take no move.
+- The groups row is now 8 buttons + Select several (2 across) = exactly 2 rows of 5.
+- Settings 'Adjust groups box / label / button / title / badge / piece': 'position' is the new name; old lists with 'align' or 'nudge' still work
+  (read as position), no warning.
+- Sheet (not code): the gear box rows 'pop gear a' are split in 3 Sections: 'Gear A top' (title + groups, Freeze yes = stays at the top),
+  'Gear A' (chips + controls first, then the rest, scrolls), 'Gear A foot' (Save, Freeze bottom = stays at the bottom). Same in fixtures.
+- Values with no sheet key: the line-up squares' size (34 px rows) and the Text / Label switch look (CSS, like the rest of the gear box).
+- Tests: test-proof-gridpop11.js M1-M6 (port 12750); M1-M6 fail on 1.33.3. gridpop2 / 9 / 10 and r3 / r4 / r5 / r6 / r15 point at Position.
+
 ## 1.33.3 CHIPS IN A GRID, AMBER ON EVERY PICKED PIECE (Danny 2026-12-13 08:25-08:27 'go on both of them'; Antigravity M71), released 2026-12-13; no door change (door 44)
 - No sideways chip strip any more: the chips sit in a grid (4 across, uniform size, smaller text, each with its own border), all on screen
   at once. The groups and Select several sit in a 5-across grid (2 rows). Shorter chip names ('Herm V value', 'Visit date').

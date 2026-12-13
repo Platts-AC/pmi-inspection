@@ -1032,6 +1032,7 @@ body:not(.proof-adjusting) .proof-gpop .grid-split-partition,body:not(.proof-adj
 body.proof-adjusting .proof-gpop .proof-pgrid .grid-split-partition{cursor:pointer;outline:1px dashed rgba(148,163,184,.45)!important;outline-offset:1px}body.proof-adjusting .proof-gpop .proof-pgrid .grid-split-partition.selected-target{outline:2px solid #f59e0b!important}   /* 1.27.1: adjusting inside a grid pop-up */
 body.proof-adjusting #proof-bar{z-index:2147483003}   /* 1.27.1: while adjusting, the bar stays above an open pop-up (it may cover it) */
 #proof-bar .pb-dpads{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}#proof-bar .pb-dpad{display:flex;flex-direction:column;align-items:center;gap:4px}#proof-bar .pb-dpad span{font-size:13px}#proof-bar .pb-dgrid{display:grid;grid-template-columns:repeat(3,44px);grid-auto-rows:40px;gap:4px}#proof-bar .pb-dgrid button{min-width:0;padding:0;font-size:16px;touch-action:none}   /* 1.32.2: the nudge D-pad (arrows 44 x 40 px) */
+#proof-bar .pb-pos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;width:100%;align-items:start}#proof-bar .pb-posl,#proof-bar .pb-posr{display:flex;flex-direction:column;gap:4px;min-width:0}#proof-bar .pb-poscap{display:flex;align-items:center;gap:4px;height:22px;font-size:12px;color:#94a3b8;white-space:nowrap;overflow:hidden}#proof-bar .pb-poscap b{font-weight:600}#proof-bar .pb-poscap button{flex:0 0 auto;min-width:0;min-height:0;height:22px;padding:0 6px;font-size:11px}#proof-bar .pb-poscap .pb-dot{flex:0 0 26px;height:22px}#proof-bar .pb-agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:34px;gap:4px}#proof-bar .pb-agrid button{position:relative;min-width:0;min-height:0;height:34px;padding:0}#proof-bar .pb-agrid button:disabled{opacity:.3}#proof-bar .pb-sq{position:absolute;width:12px;height:4px;border-radius:2px;background:currentColor}#proof-bar .pb-sq-tl,#proof-bar .pb-sq-tc,#proof-bar .pb-sq-tr{top:6px}#proof-bar .pb-sq-ml,#proof-bar .pb-sq-mc,#proof-bar .pb-sq-mr{top:calc(50% - 2px)}#proof-bar .pb-sq-bl,#proof-bar .pb-sq-bc,#proof-bar .pb-sq-br{bottom:6px}#proof-bar .pb-sq-tl,#proof-bar .pb-sq-ml,#proof-bar .pb-sq-bl{left:7px}#proof-bar .pb-sq-tc,#proof-bar .pb-sq-mc,#proof-bar .pb-sq-bc{left:calc(50% - 6px)}#proof-bar .pb-sq-tr,#proof-bar .pb-sq-mr,#proof-bar .pb-sq-br{right:7px}#proof-bar .pb-posr .pb-dgrid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:34px}#proof-bar .pb-posr .pb-dgrid button{min-height:0;height:34px}   /* 1.33.4 (Danny 08:39): Position = the 3 x 3 line-up grid + the D-pad side by side */
 #proof-bar .pb-nrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:2px 0}#proof-bar .pb-nrow span{flex:1;font-size:13px;min-width:0}#proof-bar .pb-nrow i{font-style:normal;color:#94a3b8}#proof-bar .pb-nrow b{min-width:22px;text-align:center;font-size:13px}#proof-bar .pb-nrow button{min-width:34px;padding-left:4px;padding-right:4px}#proof-bar .pb-groups{flex-wrap:wrap}   /* 1.27.1: the Nudge group */
 .proof-gpop .proof-ppart{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0;text-align:left}.proof-gpop .proof-ppart > button{width:100%}
 #proof-ask.proof-gpop .proof-ppart > button{min-height:44px;border-radius:8px;border:1px solid #2b4f7e;background:#0f213a;color:#e2e8f0;font:600 15px system-ui,sans-serif}
@@ -1240,6 +1241,24 @@ body.light-theme .proof-box{color:#0f172a}
 #proof-gmenu.proof-gscope .pb-dpad span{font-size:13px}
 #proof-gmenu.proof-gscope .pb-dgrid{display:grid;grid-template-columns:repeat(3,44px);grid-auto-rows:40px;gap:4px}
 #proof-gmenu.proof-gscope .pb-dgrid button{min-width:0;padding:0;font-size:16px;touch-action:none}
+#proof-gmenu.proof-gscope .pb-pos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;width:100%;align-items:start}
+#proof-gmenu.proof-gscope .pb-posl,#proof-gmenu.proof-gscope .pb-posr{display:flex;flex-direction:column;gap:4px;min-width:0}
+#proof-gmenu.proof-gscope .pb-poscap{display:flex;align-items:center;gap:4px;height:22px;font-size:12px;color:#94a3b8;white-space:nowrap;overflow:hidden}
+#proof-gmenu.proof-gscope .pb-poscap b{font-weight:600}
+#proof-gmenu.proof-gscope .pb-poscap button{flex:0 0 auto;min-width:0;min-height:0;height:22px;padding:0 6px;font-size:11px}
+#proof-gmenu.proof-gscope .pb-poscap .pb-dot{flex:0 0 26px;height:22px}
+#proof-gmenu.proof-gscope .pb-agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:34px;gap:4px}
+#proof-gmenu.proof-gscope .pb-agrid button{position:relative;min-width:0;min-height:0;height:34px;padding:0}
+#proof-gmenu.proof-gscope .pb-agrid button:disabled{opacity:.3}
+#proof-gmenu.proof-gscope .pb-sq{position:absolute;width:12px;height:4px;border-radius:2px;background:currentColor}
+#proof-gmenu.proof-gscope .pb-sq-tl,#proof-gmenu.proof-gscope .pb-sq-tc,#proof-gmenu.proof-gscope .pb-sq-tr{top:6px}
+#proof-gmenu.proof-gscope .pb-sq-ml,#proof-gmenu.proof-gscope .pb-sq-mc,#proof-gmenu.proof-gscope .pb-sq-mr{top:calc(50% - 2px)}
+#proof-gmenu.proof-gscope .pb-sq-bl,#proof-gmenu.proof-gscope .pb-sq-bc,#proof-gmenu.proof-gscope .pb-sq-br{bottom:6px}
+#proof-gmenu.proof-gscope .pb-sq-tl,#proof-gmenu.proof-gscope .pb-sq-ml,#proof-gmenu.proof-gscope .pb-sq-bl{left:7px}
+#proof-gmenu.proof-gscope .pb-sq-tc,#proof-gmenu.proof-gscope .pb-sq-mc,#proof-gmenu.proof-gscope .pb-sq-bc{left:calc(50% - 6px)}
+#proof-gmenu.proof-gscope .pb-sq-tr,#proof-gmenu.proof-gscope .pb-sq-mr,#proof-gmenu.proof-gscope .pb-sq-br{right:7px}
+#proof-gmenu.proof-gscope .pb-posr .pb-dgrid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:34px}
+#proof-gmenu.proof-gscope .pb-posr .pb-dgrid button{min-height:0;height:34px}
 #proof-gmenu.proof-gscope .pb-nrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:2px 0}
 #proof-gmenu.proof-gscope .pb-nrow span{flex:1;font-size:13px;min-width:0}
 #proof-gmenu.proof-gscope .pb-nrow i{font-style:normal;color:#94a3b8}
@@ -1287,7 +1306,7 @@ body.light-theme .proof-box{color:#0f172a}
 #proof-gmenu.proof-gscope.pb-change-only .pb-mid .pb-chg{font-size:18px;color:inherit}
 #proof-gmenu.proof-gscope .pb-dot{flex:0 0 44px;display:flex;align-items:center;justify-content:center;padding:0}
 #proof-gmenu.proof-gscope .pb-dot i{display:block;width:12px;height:12px;border-radius:50%;background:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.25)}
-#proof-gmenu.proof-gscope .proof-ppart[data-part="gear options"]{min-height:60px}#proof-gmenu.proof-gscope .pb-groups,#proof-gmenu.proof-gscope .pb-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#proof-gmenu.proof-gscope .pg-map{font-size:12px;opacity:.8;overflow-wrap:anywhere}#proof-gmenu.proof-gscope .pb-foot{flex-wrap:nowrap}#proof-gmenu.proof-gscope .pb-groups{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#proof-gmenu.proof-gscope .pb-groups button{min-width:0!important;min-height:34px!important;padding:0 2px!important;font-size:12px!important;flex:none!important}#proof-gmenu.proof-gscope .pb-pieces{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:32px;gap:4px;min-height:104px;align-content:start;margin:0 0 4px;padding-top:6px;box-sizing:border-box}#proof-gmenu.proof-gscope .pb-pieces button{min-width:0!important;min-height:0!important;height:32px;padding:0 3px!important;font-size:11px!important;line-height:1.1;white-space:normal;overflow:hidden;border:1px solid #3b5f8a!important}#proof-gmenu.proof-gscope .pb-ctl{min-height:136px;align-content:flex-start}#proof-gmenu.proof-gscope .pb-pieces.pb-pzmany button.on::after{top:2px!important;right:2px!important;width:13px!important;height:13px!important;line-height:13px!important;font-size:9px!important}#proof-gmenu.proof-gscope .pb-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:32px;gap:4px}#proof-gmenu.proof-gscope .pb-cols button{min-width:0!important;min-height:0!important;height:32px;padding:0 3px!important;font-size:11px!important;justify-content:center}#proof-gmenu.proof-gscope .pb-dgrid{grid-template-columns:repeat(3,44px)!important;grid-auto-rows:34px!important}#proof-gmenu.proof-gscope .pb-dgrid button{min-height:0!important;height:34px}#proof-gmenu.proof-gscope .pp-title,#proof-gmenu.proof-gscope .pg-map,#proof-gmenu.proof-gscope #pb-sel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#proof-gmenu.proof-gscope [data-pb="group"]:disabled{opacity:.35}#proof-gmenu.proof-gscope #pb-status{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}#proof-gmenu.proof-gscope [data-pb="group"][hidden],#proof-bar [data-pb="group"][hidden]{display:none!important}body.proof-gkeep #viewport-canvas-frame .grid-split-partition :not(.proof-gear):not(.proof-gear *){pointer-events:none!important}body.proof-gkeep #viewport-canvas-frame .proof-gear{pointer-events:auto!important}body.proof-gkeep #viewport-canvas-frame .proof-gband .grid-split-partition[data-pid]{outline:1px dashed rgba(148,163,184,.55);outline-offset:-1px;cursor:pointer}body.proof-gkeep #viewport-canvas-frame .grid-split-partition.proof-gsel{outline:2px solid #f59e0b!important;outline-offset:-1px}#viewport-canvas-frame .proof-pzsel{outline:2px solid #f59e0b!important;outline-offset:1px;border-radius:3px}#viewport-canvas-frame input.proof-pzsel,#viewport-canvas-frame .pcs-uf.proof-pzsel,#viewport-canvas-frame .pcs-two.proof-pzsel{outline-offset:-2px!important}#viewport-canvas-frame .grid-split-partition.proof-pzmulti{outline:2px solid #c084fc!important;outline-offset:-2px;background:rgba(168,85,247,.18)!important}
+#proof-gmenu.proof-gscope .proof-ppart[data-part="gear options"]{min-height:60px}#proof-gmenu.proof-gscope .pb-groups,#proof-gmenu.proof-gscope .pb-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#proof-gmenu.proof-gscope .pg-map{font-size:12px;opacity:.8;overflow-wrap:anywhere}#proof-gmenu.proof-gscope .pb-foot{flex-wrap:nowrap}#proof-gmenu.proof-gscope .pb-groups{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#proof-gmenu.proof-gscope .pb-groups button{min-width:0!important;min-height:34px!important;padding:0 2px!important;font-size:12px!important;flex:none!important}#proof-gmenu.proof-gscope .pb-pieces{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:32px;gap:4px;min-height:104px;align-content:start;margin:0 0 4px;padding-top:6px;box-sizing:border-box}#proof-gmenu.proof-gscope .pb-pieces button{min-width:0!important;min-height:0!important;height:32px;padding:0 3px!important;font-size:11px!important;line-height:1.1;white-space:normal;overflow:hidden;border:1px solid #3b5f8a!important}#proof-gmenu.proof-gscope .pb-ctl{min-height:136px;align-content:flex-start}#proof-gmenu.proof-gscope .pb-pieces.pb-pzmany button.on::after{top:2px!important;right:2px!important;width:13px!important;height:13px!important;line-height:13px!important;font-size:9px!important}#proof-gmenu.proof-gscope .pb-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:32px;gap:4px}#proof-gmenu.proof-gscope .pb-cols button{min-width:0!important;min-height:0!important;height:32px;padding:0 3px!important;font-size:11px!important;justify-content:center}#proof-gmenu.proof-gscope .pb-dgrid{grid-template-columns:repeat(3,44px)!important;grid-auto-rows:34px!important}#proof-gmenu.proof-gscope .pb-dgrid button{min-height:0!important;height:34px}#proof-gmenu.proof-gscope .pb-posr .pb-dgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}#proof-gmenu.proof-gscope .pb-groups button.pb-multi{grid-column:span 2}#proof-gmenu.proof-gscope .pb-agrid button,#proof-gmenu.proof-gscope .pb-posr .pb-dgrid button{min-width:0!important}#proof-gmenu.proof-gscope .pp-title,#proof-gmenu.proof-gscope .pg-map,#proof-gmenu.proof-gscope #pb-sel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#proof-gmenu.proof-gscope [data-pb="group"]:disabled{opacity:.35}#proof-gmenu.proof-gscope #pb-status{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}#proof-gmenu.proof-gscope [data-pb="group"][hidden],#proof-bar [data-pb="group"][hidden]{display:none!important}body.proof-gkeep #viewport-canvas-frame .grid-split-partition :not(.proof-gear):not(.proof-gear *){pointer-events:none!important}body.proof-gkeep #viewport-canvas-frame .proof-gear{pointer-events:auto!important}body.proof-gkeep #viewport-canvas-frame .proof-gband .grid-split-partition[data-pid]{outline:1px dashed rgba(148,163,184,.55);outline-offset:-1px;cursor:pointer}body.proof-gkeep #viewport-canvas-frame .grid-split-partition.proof-gsel{outline:2px solid #f59e0b!important;outline-offset:-1px}#viewport-canvas-frame .proof-pzsel{outline:2px solid #f59e0b!important;outline-offset:1px;border-radius:3px}#viewport-canvas-frame input.proof-pzsel,#viewport-canvas-frame .pcs-uf.proof-pzsel,#viewport-canvas-frame .pcs-two.proof-pzsel{outline-offset:-2px!important}#viewport-canvas-frame .grid-split-partition.proof-pzmulti{outline:2px solid #c084fc!important;outline-offset:-2px;background:rgba(168,85,247,.18)!important}
 /* 0.53.0 light theme, made by lightgen.py from the rules above */
 body.light-theme #viewport-canvas-frame .proof-face{border:1px solid #bacade!important;background-color:#f0f5fc!important}
 body.light-theme #viewport-canvas-frame .proof-piece{color:#415670!important}
@@ -1489,6 +1508,7 @@ body.light-theme #proof-gmenu button{border:1px solid #bacade!important;backgrou
 body.light-theme #proof-gmenu button small{color:#47556a!important}
 body.light-theme #proof-gmenu .pg-now{color:#47556a!important}
 body.light-theme .proof-gpop .proof-ppart .pp-more{color:#47556a!important}
+body.light-theme #proof-bar .pb-poscap{color:#47556a!important}
 body.light-theme #proof-bar .pb-nrow i{color:#47556a!important}
 body.light-theme #proof-ask.proof-gpop .proof-ppart > button{border:1px solid #bacade!important;background-color:#ecf2fa!important;color:#3d5677!important}
 body.light-theme .proof-fh-bar{background-color:#edfcfa!important;color:#08604e!important}
@@ -1636,6 +1656,7 @@ body.light-theme #proof-scan .ps-oldhead{color:#6d4f02!important}
 body.light-theme #proof-scan .ps-row.ps-old{background-color:#f9f7f2!important;border-color:#dec7ba!important}
 body.light-theme #proof-scan .ps-errs{color:#6d4f02!important}
 body.light-theme #proof-undo{background-color:#d4f7f5!important;color:#0d604d!important;box-shadow:0 4px 12px rgba(0,0,0,0.14)!important}
+body.light-theme #proof-gmenu.proof-gscope .pb-poscap{color:#47556a!important}
 body.light-theme #proof-gmenu.proof-gscope .pb-nrow i{color:#47556a!important}
 body.light-theme #proof-gmenu.proof-gscope button[data-pb]{border:1px solid #bacade!important;background-color:#eef3fa!important;color:#3d5677!important}
 body.light-theme #proof-gmenu.proof-gscope button[data-pb].on{background-color:#d3eef7!important;color:#545454!important}
@@ -4403,7 +4424,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.33.3", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.33.4", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4413,7 +4434,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.33.3', stamp: '2026-12-13 08:32:55', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.33.4', stamp: '2026-12-13 08:52:06', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10936,7 +10957,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.33.3';
+  const PROOF_VERSION = '1.33.4';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -11690,9 +11711,9 @@ PROOF_MODULES.define('autofill-test', core => {
   // 0.56.0 (no. 202 H9, H10, H5): checks for the free-text settings (a bad value = a footer note + the built-in value)
   const numList = t => String(t).split(',').map(x => x.trim()).filter(Boolean);
   const numChk = (lo, hi) => v => { const n = Number(String(v).replace(',', '.')); return isFinite(n) && n >= lo && n <= hi ? '' : 'must be a number from ' + lo + ' to ' + hi; };   // 1.12.0 (no. 348)
-  const grpChk = v => { const ok = ['width', 'size', 'align', 'wrap', 'label', 'nudge'], bad = String(v).split(/[,;]/).map(x => x.trim().toLowerCase()).filter(x => x && ok.indexOf(x) < 0); return bad.length ? 'not a group: ' + bad.join(', ') + ' (use width, size, align, wrap, label, nudge)' : ''; };   // 1.32.0
-  const PZ_GROUP_KEYS = ['size', 'nudge', 'align', 'colour', 'bold', 'hide'];   // 1.33.0 (Container Engine no. 66): a PIECE's groups (Settings 'Adjust groups piece')
-  const pzGrpChk = v => { const bad = String(v).split(/[,;]/).map(x => x.trim().toLowerCase()).filter(x => x && PZ_GROUP_KEYS.indexOf(x) < 0); return bad.length ? 'not a piece group: ' + bad.join(', ') + ' (use ' + PZ_GROUP_KEYS.join(', ') + ')' : ''; };
+  const grpChk = v => { const ok = ['width', 'size', 'position', 'align', 'wrap', 'label', 'nudge'], bad = String(v).split(/[,;]/).map(x => x.trim().toLowerCase()).filter(x => x && ok.indexOf(x) < 0); return bad.length ? 'not a group: ' + bad.join(', ') + ' (use width, size, position, wrap, label)' : ''; };   // 1.32.0; 1.33.4: 'position' (old 'align' / 'nudge' = position)
+  const PZ_GROUP_KEYS = ['size', 'position', 'colour', 'bold', 'hide', 'nudge', 'align'];   // 1.33.4: Position (old 'nudge' / 'align' still read as position)   // 1.33.0 (Container Engine no. 66): a PIECE's groups (Settings 'Adjust groups piece')
+  const pzGrpChk = v => { const bad = String(v).split(/[,;]/).map(x => x.trim().toLowerCase()).filter(x => x && PZ_GROUP_KEYS.indexOf(x) < 0); return bad.length ? 'not a piece group: ' + bad.join(', ') + ' (use ' + PZ_GROUP_KEYS.slice(0, 5).join(', ') + ')' : ''; };
   const pzColChk = v => { const bad = String(v).split(/[,;]/).map(x => x.trim().toLowerCase()).filter(x => x && !TH_ROLES.some(R => R[0] === x)); return bad.length ? 'not a Theme role: ' + bad.join(', ') : ''; };
   const SETTING_CHECK = { 'adjust groups piece': pzGrpChk, 'adjust piece colours': pzColChk, 'adjust groups box': grpChk, 'adjust groups label': grpChk, 'adjust groups button': grpChk, 'adjust groups title': grpChk, 'adjust groups badge': grpChk, 'auto-save seconds': numChk(5, 600), 'photo max px': numChk(320, 8000), 'photo quality': numChk(0.3, 1), 'max photos per visit': numChk(1, 500), 'scan max photos': numChk(1, 20), 'scan max px': numChk(320, 8000), 'scan timeout seconds': numChk(10, 600), 'max paused calls': numChk(1, 50), 'resume spot hours': numChk(0, 168), 'long press ms': numChk(200, 3000), 'max compare visits': numChk(1, 10), 'find max results': numChk(1, 500), 'max follow-ups': numChk(1, 500), 'systems strip border px': numChk(0, 6), 'module font scale': numChk(0.5, 2), 'min touch target px': numChk(0, 80), 
     // 0.60.1 (no. 212 B, C, D): History default view, Source tag pattern, Gear steps
@@ -16951,7 +16972,11 @@ PROOF_MODULES.define('autofill-test', core => {
   // Same properties and the same Save tweaks path as the tab columns. While the Label box has focus only the selected cell's
   // text is changed in place (no renderCanvas), so the phone keyboard stays up. The bar sits on the visible screen above the keyboard.
   let barOpen = false, barGroup = 'width', bar = null;
-  const GROUPS = [['width', 'Width'], ['size', 'Size'], ['align', 'Align'], ['wrap', 'Wrap'], ['label', 'Label'], ['nudge', 'Nudge']];   // 1.27.1 (no. 26 rev. 4 point 5): Nudge = move the text / the small label a few px
+  const GROUPS = [['width', 'Width'], ['size', 'Size'], ['position', 'Position'], ['wrap', 'Wrap'], ['label', 'Label']];   // 1.27.1 (no. 26 rev. 4 point 5): Nudge = move the text / the small label a few px
+  // 1.33.4 (Danny 08:39 'the nudge control could be in the alignment ... with the D controller'): Align + Nudge = ONE group, Position: a 3 x 3
+  // line-up grid (top / middle / bottom x left / center / right) and the D-pad side by side. Old names in a Settings 'Adjust groups' list still work.
+  const GMAP = g => g === 'align' || g === 'nudge' ? 'position' : g, gUniq = L => L.map(GMAP).filter((x, i, a) => a.indexOf(x) === i);
+  let barNudge = 'text';   // 1.33.4: the D-pad moves the text or (a cell with a small label) the small label
   function selCell() {
     const sel = engineState.activeSelection; if (!sel || sel.tier !== 'split') return null;
     const p = engineState.rows[sel.rowIndex]?.containers[sel.containerIndex]?.stacks[sel.stackIndex]?.splits[sel.splitIndex];
@@ -16995,7 +17020,8 @@ PROOF_MODULES.define('autofill-test', core => {
   function barAct(b) {
     const a = b.dataset.pb, p = selCell();
     if (a === 'close') return closeBar();
-    if (a === 'group') { barGroup = b.dataset.g; if (/^(width|size|nudge)$/.test(barGroup)) barNote(barGroup === 'nudge' ? 'Tap the arrows to move it (hold to keep moving)' : 'Tap \u2212 / + to change it', 'done'); return barSync(); }   // 1.27.2 (no. 32 #1): say what to tap
+    if (a === 'group') { barGroup = GMAP(b.dataset.g); if (/^(width|size|position)$/.test(barGroup)) barNote(barGroup === 'position' ? 'Tap a square to line it up, the arrows to move it' : 'Tap \u2212 / + to change it', 'done'); return barSync(); }
+    if (a === 'nwhich') { barNudge = b.dataset.v === 'sub' ? 'sub' : 'text'; return barSync(); }   // 1.33.4: the D-pad moves the text / the small label   // 1.27.2 (no. 32 #1): say what to tap
     if (a === 'save') { commitLabel(); barBusy(b, 'Saving...'); return saveTweaks().then(r => { barBusy(b, null); barNote(r.short, r.ok ? 'done' : 'warn'); barSync(); }); }
     if (a === 'revert') { commitLabel(); lastAction = 'Reverted to the saved layout ' + hhmm() + '.'; barBusy(b, 'Reverting...'); return load('revert').then(() => { barBusy(b, null); barNote('Back to saved ' + hhmm(), 'done'); barSync(); }); }
     if (a === 'done') return labelDone();
@@ -17006,12 +17032,13 @@ PROOF_MODULES.define('autofill-test', core => {
     // 1.33.0 (Container Engine no. 66): every edit goes to ALL picked cells (each with its own limits) and the same change to the picked PIECES
     const lim = q => limits(q), sz = q => q.slot === 'box' ? boxSize(q) : (Number(q.fontSize) || 12), cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
     if (a === 'mid') return edit(q => { const df = defOf(q); if (barGroup === 'width') q.weight = Number(df.weight); else q.fontSize = Number(df.fontSize); }, barGroup === 'width' ? null : o => { o.fontSize = ''; });   // 1.33.1 (Task M68): Width's middle never touches a piece
-    if (a === 'dot') { const k = b.dataset.prop; return edit(q => setProp(q, k, defOf(q)[k]), o => { if (k in PZ_RULES) o[k] = ''; }); }
+    if (a === 'dot') { const ks = String(b.dataset.prop).split(','); return edit(q => ks.forEach(k => { if (k === 'vAlign' && isBadge(q)) return; setProp(q, k, defOf(q)[k]); }), o => ks.forEach(k => { if (k in PZ_RULES) o[k] = ''; })); }   // 1.33.4: one dot can put back align + vAlign
     if (a === 'w-') edit(q => { q.weight = Math.max(0.25, +((Number(q.weight) || 1) - 0.25).toFixed(2)); });
     if (a === 'w+') edit(q => { q.weight = Math.min(100, +((Number(q.weight) || 1) + 0.25).toFixed(2)); });
     if (a === 's-') edit(q => { q.fontSize = Math.max(lim(q).lo, sz(q) - 1); }, (o, t) => { o.fontSize = String(cl(Math.round((Number(o.fontSize) || pzBase(t)) - 1), 6, 48)); });
     if (a === 's+') edit(q => { q.fontSize = Math.min(lim(q).hi, sz(q) + 1); }, (o, t) => { o.fontSize = String(cl(Math.round((Number(o.fontSize) || pzBase(t)) + 1), 6, 48)); });
-    if (a === 'al') edit(q => { q.align = b.dataset.v; }, o => { o.align = b.dataset.v; });
+    if (a === 'al' || a === 'alv') { const vv = a === 'alv' ? b.dataset.vv : 'middle';   // 1.33.4: the 3 x 3 line-up grid (middle row = 'al', as before); a piece and the badge only line up left / center / right
+      edit(q => { q.align = b.dataset.v; if (!isBadge(q) && propsOf(q).vAlign !== vv) setProp(q, 'vAlign', vv); }, a === 'al' ? o => { o.align = b.dataset.v; } : null); }
     if (a === 'wr') edit(q => { q.wrap = b.dataset.v === 'yes'; });
     if (a === 'ng0') { const kx = b.dataset.kx, ky = b.dataset.ky; edit(q => { setProp(q, kx, '0'); setProp(q, ky, '0'); }, /^sub/.test(kx) ? null : o => { o.nudgeX = ''; o.nudgeY = ''; }); }
     if (a === 'ng') { const k = b.dataset.k, d = Number(b.dataset.d) || 0; edit(q => { const cur = Number(propsOf(q)[k]) || 0; setProp(q, k, String(d ? Math.max(-60, Math.min(60, cur + d)) : 0)); },   // 1.27.1: nudge 1 px (0 = back to none)
@@ -17103,8 +17130,8 @@ PROOF_MODULES.define('autofill-test', core => {
     if (p.type === 'button' || (p.clickAction && p.clickAction !== 'none')) return 'button'; const sel = engineState.activeSelection, row = sel && engineState.rows[sel.rowIndex];
     try { if (sel && sel.stackIndex === 0 && sel.containerIndex === 0 && row && titleHead(row)) return 'title'; } catch (e) {} return ''; }
   function groupsFor(p) { const k = pieceKind(p), all = GROUPS.map(g => g[0]), raw = k ? String(setOf('adjust groups ' + k) || '').trim().toLowerCase() : '';
-    if (raw) { const L = raw.split(/[,;]/).map(x => x.trim()).filter(x => all.indexOf(x) >= 0); if (L.length) return { list: L, sheet: true }; }
-    return { list: k === 'badge' ? ['size', 'align'] : all, sheet: false }; }
+    if (raw) { const L = gUniq(raw.split(/[,;]/).map(x => x.trim())).filter(x => all.indexOf(x) >= 0); if (L.length) return { list: L, sheet: true }; }   // 1.33.4: 'align' / 'nudge' = Position
+    return { list: k === 'badge' ? ['size', 'position'] : all, sheet: false }; }
   function barSync() {
     if (!bar || !barOpen) return;
     const keepSc = gearScope && gearScope.el ? [gearScope.el].concat(Array.from(gearScope.el.querySelectorAll('*'))).filter(n => n.scrollTop > 0).map(n => [n, n.scrollTop]) : [];   // 1.33.1 (Danny 07:52 'a lot of jumping around'): the box keeps its scroll place
@@ -17117,7 +17144,7 @@ PROOF_MODULES.define('autofill-test', core => {
     const pzName = t => { const x = pzFind(t); return x ? x.name : t.id; };
     document.getElementById('pb-sel').textContent = many ? (T0.cells.length + T0.pieces.length ? 'Selected: ' + (T0.cells.length + T0.pieces.length) + ' (Select several)' : 'Select several: tap the boxes or pieces') : !p ? 'Tap a box to adjust it' : isB ? 'Selected: version badge' : 'Selected: ' + p.proofId + (pt ? ' \u00b7 ' + pzName(pt) : (p.label && !p.slot ? ' (' + p.label + ')' : ''));
     const GF = pzMode ? { list: pzGroupList(), sheet: true } : groupsFor(p), uni = pzMode ? PZ_GROUPS.map(g => g[0]) : GROUPS.map(g => g[0]);
-    if ((p || pt) && barGroup && GF.list.indexOf(barGroup) < 0) barGroup = GF.list[0];
+    barGroup = GMAP(barGroup); if ((p || pt) && barGroup && GF.list.indexOf(barGroup) < 0) barGroup = GF.list[0];
     document.querySelectorAll('#proof-bar [data-pb="group"], #proof-gmenu [data-pb="group"]').forEach(b => { const g = b.dataset.g, inU = uni.indexOf(g) >= 0; b.classList.toggle('on', g === barGroup); const off = !inU || (!!(p || pt) && GF.list.indexOf(g) < 0); b.disabled = off; b.hidden = false; });   /* 1.32.0: the sheet's list; 1.33.0: a piece has the piece groups; 1.33.2 (Danny 08:12 'let's get this fixed'): a group that does not apply is GREY, never hidden, so the row never changes */
     document.querySelectorAll('#proof-bar [data-pb="multi"], #proof-gmenu [data-pb="multi"]').forEach(b => { b.classList.toggle('on', many); b.setAttribute('aria-pressed', many ? 'true' : 'false'); });
     const nPick = T0.cells.length + T0.pieces.length, mTxt = many ? (nPick ? nPick + ' picked (Select several)' : 'Select several: nothing picked yet') : '';
@@ -17131,12 +17158,8 @@ PROOF_MODULES.define('autofill-test', core => {
     else if (pzMode) body.innerHTML = chips + pzBody(pt);
     else if (barGroup === 'width') body.innerHTML = chips + midHtml('w-', 'w+', pr.weight, df.weight, Number(pr.weight) <= 0.25, Number(pr.weight) >= 100);
     else if (barGroup === 'size') body.innerHTML = chips + midHtml('s-', 's+', size, df.fontSize, size <= lo, size >= hi);
-    else if (barGroup === 'align') body.innerHTML = chips + ['left', 'center', 'right'].map(v => '<button type="button" data-pb="al" data-v="' + v + '" class="' + (pr.align === v ? 'on' : '') + '">' + v[0].toUpperCase() + '</button>').join('') + (pr.align !== df.align ? dotHtml('align') : '');
+    else if (barGroup === 'position') body.innerHTML = chips + posHtml(pr, df, isB ? 'badge' : 'cell', !many && !!(p.subLabel && p.subLabel.enabled && p.subLabel.text));   // 1.33.4: Align + Nudge in one
     else if (barGroup === 'wrap') body.innerHTML = chips + (pr.wrap === null ? '<div class="pb-hint">A value box has no wrap.</div>' : ['yes', 'no'].map(v => '<button type="button" data-pb="wr" data-v="' + v + '" class="' + (pr.wrap === v ? 'on' : '') + '">' + (v === 'yes' ? 'Wrap on' : 'Wrap off') + '</button>').join('') + (pr.wrap !== df.wrap ? dotHtml('wrap') : ''));
-    else if (barGroup === 'nudge') { const sl = !many && !!(p.subLabel && p.subLabel.enabled && p.subLabel.text);   // 1.27.1: text left / right, up / down; the small label too when the cell has one
-      // 1.32.2 (Danny 06:41 'I'd rather have a D pad'; up must move it UP): the engine inspector's 4-way pad with a centre 0 (37-inspector-tab-appearance),
-      // on the bar's own 'ng' / 'ng0' actions: up = nudge Y -1 (the engine draws translate(x, y), so minus = up), left = nudge X -1; hold = repeat
-      body.innerHTML = chips + '<div class="pb-dpads">' + dpad('nudgeX', 'nudgeY', 'Text', pr) + (sl ? dpad('subNudgeX', 'subNudgeY', 'Small label', pr) : '') + '</div>'; }
     else if (barGroup === 'label') {
       const cur = document.getElementById('pb-label');
       if (cur && document.activeElement === cur) { barStatus(); return; }   // never rebuild the box being typed in
@@ -17151,6 +17174,16 @@ PROOF_MODULES.define('autofill-test', core => {
   const dpad = (kx, ky, t, o) => '<div class="pb-dpad"><span>' + t + ' <b>\u2192 ' + (Number(o[kx]) || 0) + ' \u00b7 \u2191 ' + (-(Number(o[ky]) || 0)) + '</b></span><div class="pb-dgrid"><i></i>' + dpadAr(ky, -1, t + ' up', '\u25B2') + '<i></i>' +
     dpadAr(kx, -1, t + ' left', '\u25C0') + '<button type="button" data-pb="ng0" data-kx="' + kx + '" data-ky="' + ky + '" aria-label="' + t + ' back to 0">0</button>' + dpadAr(kx, 1, t + ' right', '\u25B6') +
     '<i></i>' + dpadAr(ky, 1, t + ' down', '\u25BC') + '<i></i></div></div>';
+  // 1.33.4 (Danny 08:39): POSITION = the line-up grid (left half) + the D-pad (right half), every button in a fixed cell. mode 'cell' = all 9
+  // squares; 'piece' / 'badge' = only the middle row (a piece / the badge has no up / down line-up), the badge has no D-pad (its tweaks take none)
+  function posHtml(o, df, mode, sl) { const H = ['left', 'center', 'right'], V = ['top', 'middle', 'bottom'], h = o.align || (mode === 'piece' ? '' : 'center'), v = mode === 'cell' ? (o.vAlign || 'middle') : 'middle';
+    const chg = mode === 'piece' ? !!o.align : (o.align !== df.align || (mode === 'cell' && o.vAlign !== df.vAlign));
+    const sq = V.map(r => H.map(c => { const mid = r === 'middle', off = !mid && mode !== 'cell', on = h === c && v === r && (mode !== 'piece' || !!o.align);
+      return '<button type="button" data-pb="' + (mid ? 'al' : 'alv') + '" data-v="' + c + '"' + (mid ? '' : ' data-vv="' + r + '"') + ' class="' + (on ? 'on' : '') + '"' + (off ? ' disabled' : '') + ' aria-label="' + r + ' ' + c + '"><i class="pb-sq pb-sq-' + r[0] + c[0] + '"></i></button>'; }).join('')).join('');
+    const which = sl && mode === 'cell' ? barNudge : 'text', kx = which === 'sub' ? 'subNudgeX' : 'nudgeX', ky = which === 'sub' ? 'subNudgeY' : 'nudgeY', t = which === 'sub' ? 'Small label' : mode === 'piece' ? 'Piece' : 'Text';
+    const cap = '<span class="pb-poscap">' + (sl && mode === 'cell' ? '<button type="button" data-pb="nwhich" data-v="text" class="' + (which === 'text' ? 'on' : '') + '">Text</button><button type="button" data-pb="nwhich" data-v="sub" class="' + (which === 'sub' ? 'on' : '') + '">Label</button>' : 'Move') + ' <b>\u2192 ' + (Number(o[kx]) || 0) + ' \u00b7 \u2191 ' + (-(Number(o[ky]) || 0)) + '</b></span>';
+    const pad = mode === 'badge' ? '<div class="pb-hint">The badge does not move.</div>' : '<div class="pb-dgrid"><i></i>' + dpadAr(ky, -1, t + ' up', '\u25B2') + '<i></i>' + dpadAr(kx, -1, t + ' left', '\u25C0') + '<button type="button" data-pb="ng0" data-kx="' + kx + '" data-ky="' + ky + '" aria-label="' + t + ' back to 0">0</button>' + dpadAr(kx, 1, t + ' right', '\u25B6') + '<i></i>' + dpadAr(ky, 1, t + ' down', '\u25BC') + '<i></i></div>';
+    return '<div class="pb-pos"><div class="pb-posl"><span class="pb-poscap">Line up' + (chg ? ' ' + dotHtml(mode === 'cell' ? 'align,vAlign' : 'align') : '') + '</span><div class="pb-agrid">' + sq + '</div></div><div class="pb-posr">' + cap + pad + '</div></div>'; }
   function barStatus() {
     const st = bar && document.getElementById('pb-status'); if (!st) return;
     const n = info.readAt ? changedFrom(applied).length : 0, fresh = note && note.until > Date.now();
@@ -17191,14 +17224,14 @@ PROOF_MODULES.define('autofill-test', core => {
   // on the page for the modules that draw later) and saved by Save tweaks as rows '<Id>#<piece>' (door 44). No looks = the page is not touched.
   // SELECT SEVERAL = the engine's own multi-select (isBatchMode + multiSelectedKeys: the cells get its '✓ SEL' look) + the picked pieces
   // (pzMulti 'Id#piece'): one change goes to all of them.
-  const PZ_GROUPS = [['size', 'Size'], ['nudge', 'Nudge'], ['align', 'Align'], ['colour', 'Colour'], ['bold', 'Bold'], ['hide', 'Hide']];
+  const PZ_GROUPS = [['size', 'Size'], ['position', 'Position'], ['colour', 'Colour'], ['bold', 'Bold'], ['hide', 'Hide']];   // 1.33.4: Align + Nudge = Position
   const PZ_COLOURS = ['text', 'faint', 'bright', 'hi', 'info', 'amber', 'warn', 'ok', 'pass', 'fail'];   // blank Settings 'Adjust piece colours' = these Theme roles
   const PZ_RULES = { fontSize: num(6, 48, 'Font size'), nudgeX: num(-60, 60, 'Nudge X'), nudgeY: num(-60, 60, 'Nudge Y'), align: oneOf({ left: 1, center: 1, right: 1 }, 'Align'),
     pzColor: v => { const x = String(v).trim().toLowerCase(); return TH_ROLES.some(R => R[0] === x) ? { v: x } : { err: 'Colour must be a Theme role (text, faint, warn ...)' }; },
     pzBold: oneOf({ yes: 1, no: 1 }, 'Bold'), pzHide: oneOf({ yes: 1, no: 1 }, 'Hide') };
   const PZ_ID = /^[a-z0-9]+(\.[a-z0-9]+)*$/;
   const pzList0 = k => { const raw = String(setOf(k) || '').trim().toLowerCase(); return raw ? raw.split(/[,;]/).map(x => x.trim()).filter(Boolean) : []; };
-  function pzGroupList() { const L = pzList0('adjust groups piece').filter(x => PZ_GROUPS.some(g => g[0] === x)); return L.length ? L : PZ_GROUPS.map(g => g[0]); }
+  function pzGroupList() { const L = gUniq(pzList0('adjust groups piece')).filter(x => PZ_GROUPS.some(g => g[0] === x)); return L.length ? L : PZ_GROUPS.map(g => g[0]); }
   function pzColours() { const L = pzList0('adjust piece colours').filter(x => TH_ROLES.some(R => R[0] === x)); return L.length ? L : PZ_COLOURS; }
   let pzSel = null;             // { pid, id }: the picked piece of the selected cell (null = the whole cell)
   const pzMulti = new Set();    // Select several: 'Id#piece'
@@ -17272,8 +17305,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // a piece's group body (Size / Nudge / Align / Colour / Bold / Hide)
   function pzBody(t) { const o = (t.p.pieces || {})[t.id] || {}, g = barGroup, base = pzBase(t), cur = Number(o.fontSize) || base;
     if (g === 'size') return midHtml('s-', 's+', cur, base, cur <= 6, cur >= 48);
-    if (g === 'nudge') return '<div class="pb-dpads">' + dpad('nudgeX', 'nudgeY', 'Piece', o) + '</div>';
-    if (g === 'align') return ['left', 'center', 'right'].map(v => '<button type="button" data-pb="al" data-v="' + v + '" class="' + (o.align === v ? 'on' : '') + '">' + v[0].toUpperCase() + '</button>').join('') + (o.align ? dotHtml('align') : '');
+    if (g === 'position') return posHtml(o, {}, 'piece', false);   // 1.33.4: Align + Nudge in one
     if (g === 'colour') return '<div class="pb-cols"><button type="button" data-pb="col" data-v="" class="' + (o.pzColor ? '' : 'on') + '">As drawn</button>' + pzColours().map(k => { const R = TH_ROLES.find(x => x[0] === k); return '<button type="button" data-pb="col" data-v="' + k + '" class="' + (o.pzColor === k ? 'on' : '') + '"><i style="background:var(--th-' + k + ')"></i>' + esc(R ? R[1] : k) + '</button>'; }).join('') + '</div>';
     if (g === 'bold') return [['yes', 'Bold'], ['no', 'Not bold'], ['', 'As drawn']].map(v => '<button type="button" data-pb="bold" data-v="' + v[0] + '" class="' + ((o.pzBold || '') === v[0] ? 'on' : '') + '">' + v[1] + '</button>').join('');
     if (g === 'hide') return [['yes', 'Hide'], ['', 'Show']].map(v => '<button type="button" data-pb="hide" data-v="' + v[0] + '" class="' + ((o.pzHide || '') === v[0] ? 'on' : '') + '">' + v[1] + '</button>').join('') + '<div class="pb-hint">A hidden piece shows faint while Adjust is open.</div>';
