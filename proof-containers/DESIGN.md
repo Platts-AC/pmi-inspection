@@ -1485,6 +1485,16 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.33.1 SELECT SEVERAL WITH THE CHIPS, NO JUMPING (Danny 2026-12-13 07:52 test + 'Go: build 1.33.1'), released 2026-12-13; no door change (door 44)
+- Select several keeps the piece chips: each chip tap adds or removes that piece (check mark, purple), Whole adds / removes the whole box. The
+  chips follow the box tapped last. So: pick Herm V value, Select several, tap the Fan V value chip, then L / C / R once = both.
+- No jumping: the gear box's status line is one line (a long note made the Revert / Save row three lines tall, so the box grew and its
+  contents moved); turning Select several on / off no longer redraws the page (the engine's toggle redrew the cap boxes); the box keeps its
+  own scroll place when its options are redrawn; the chips stay when a module redraws a box.
+- The title says how many are picked ('Electrical · 2 picked (Select several)') instead of the first box (Task M68).
+- Task M68: Width's middle (back to default) never clears a piece's size; reopening the gear box shows a hidden piece faint at once.
+- Tests: test-proof-gridpop10.js K10 + K11 (fail on 1.33.0, pass now). Engine unchanged.
+
 ## 1.33.0 PIECES INSIDE A CELL + SELECT SEVERAL (Container Engine Prompts no. 66; Danny 2026-12-13 07:11 'Yeah, proceed'), released 2026-12-13; DOOR 44
 - Adjust (the section gear box and Tools > Adjust): the 1st tap on a box picks the whole box, a 2nd tap on the same box picks the PIECE under
   the finger: on the capacitor boxes each side's name ('Herm V'), value, high / low hints, % and icon; on a value box its value and its unit;

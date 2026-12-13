@@ -1074,6 +1074,7 @@ body.proof-typing #proof-notes{display:none}
 #proof-bar .pb-pieces{display:flex;flex-wrap:wrap;gap:4px;width:100%;margin:0 0 4px}
 #proof-bar .pb-pieces button{flex:0 1 auto;min-height:34px;padding:0 8px;font-size:12px}
 #proof-bar .pb-pieces button.pb-pzset{border-style:dashed;border-color:#f59e0b}
+#proof-bar .pb-pieces.pb-pzmany button.on{background:#581c87;border-color:#c084fc;color:#fff}
 #proof-bar .pb-cols{display:flex;flex-wrap:wrap;gap:4px;width:100%}
 #proof-bar .pb-cols button{flex:0 1 auto;min-height:36px;padding:0 8px;font-size:12px;display:inline-flex;align-items:center;gap:5px}
 #proof-bar .pb-cols button i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #64748b}
@@ -1253,6 +1254,7 @@ body.light-theme .proof-box{color:#0f172a}
 #proof-gmenu.proof-gscope .pb-pieces{display:flex;flex-wrap:wrap;gap:4px;width:100%;margin:0 0 4px}
 #proof-gmenu.proof-gscope .pb-pieces button{flex:0 1 auto;min-height:34px;padding:0 8px;font-size:12px}
 #proof-gmenu.proof-gscope .pb-pieces button.pb-pzset{border-style:dashed;border-color:#f59e0b}
+#proof-gmenu.proof-gscope .pb-pieces.pb-pzmany button.on{background:#581c87;border-color:#c084fc;color:#fff}
 #proof-gmenu.proof-gscope .pb-cols{display:flex;flex-wrap:wrap;gap:4px;width:100%}
 #proof-gmenu.proof-gscope .pb-cols button{flex:0 1 auto;min-height:36px;padding:0 8px;font-size:12px;display:inline-flex;align-items:center;gap:5px}
 #proof-gmenu.proof-gscope .pb-cols button i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #64748b}
@@ -1277,7 +1279,7 @@ body.light-theme .proof-box{color:#0f172a}
 #proof-gmenu.proof-gscope.pb-change-only .pb-mid .pb-chg{font-size:18px;color:inherit}
 #proof-gmenu.proof-gscope .pb-dot{flex:0 0 44px;display:flex;align-items:center;justify-content:center;padding:0}
 #proof-gmenu.proof-gscope .pb-dot i{display:block;width:12px;height:12px;border-radius:50%;background:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.25)}
-#proof-gmenu.proof-gscope .proof-ppart[data-part="gear options"]{min-height:60px}#proof-gmenu.proof-gscope .pb-groups,#proof-gmenu.proof-gscope .pb-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#proof-gmenu.proof-gscope .pg-map{font-size:12px;opacity:.8;overflow-wrap:anywhere}#proof-gmenu.proof-gscope [data-pb="group"][hidden],#proof-bar [data-pb="group"][hidden]{display:none!important}body.proof-gkeep #viewport-canvas-frame .grid-split-partition :not(.proof-gear):not(.proof-gear *){pointer-events:none!important}body.proof-gkeep #viewport-canvas-frame .proof-gear{pointer-events:auto!important}body.proof-gkeep #viewport-canvas-frame .proof-gband .grid-split-partition[data-pid]{outline:1px dashed rgba(148,163,184,.55);outline-offset:-1px;cursor:pointer}body.proof-gkeep #viewport-canvas-frame .grid-split-partition.proof-gsel{outline:2px solid #f59e0b!important;outline-offset:-1px}#viewport-canvas-frame .proof-pzsel{outline:2px solid #f59e0b!important;outline-offset:1px;border-radius:3px}#viewport-canvas-frame .grid-split-partition.proof-pzmulti{outline:2px solid #c084fc!important;outline-offset:-2px;background:rgba(168,85,247,.18)!important}
+#proof-gmenu.proof-gscope .proof-ppart[data-part="gear options"]{min-height:60px}#proof-gmenu.proof-gscope .pb-groups,#proof-gmenu.proof-gscope .pb-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#proof-gmenu.proof-gscope .pg-map{font-size:12px;opacity:.8;overflow-wrap:anywhere}#proof-gmenu.proof-gscope .pb-foot{flex-wrap:nowrap}#proof-gmenu.proof-gscope #pb-status{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}#proof-gmenu.proof-gscope [data-pb="group"][hidden],#proof-bar [data-pb="group"][hidden]{display:none!important}body.proof-gkeep #viewport-canvas-frame .grid-split-partition :not(.proof-gear):not(.proof-gear *){pointer-events:none!important}body.proof-gkeep #viewport-canvas-frame .proof-gear{pointer-events:auto!important}body.proof-gkeep #viewport-canvas-frame .proof-gband .grid-split-partition[data-pid]{outline:1px dashed rgba(148,163,184,.55);outline-offset:-1px;cursor:pointer}body.proof-gkeep #viewport-canvas-frame .grid-split-partition.proof-gsel{outline:2px solid #f59e0b!important;outline-offset:-1px}#viewport-canvas-frame .proof-pzsel{outline:2px solid #f59e0b!important;outline-offset:1px;border-radius:3px}#viewport-canvas-frame .grid-split-partition.proof-pzmulti{outline:2px solid #c084fc!important;outline-offset:-2px;background:rgba(168,85,247,.18)!important}
 /* 0.53.0 light theme, made by lightgen.py from the rules above */
 body.light-theme #viewport-canvas-frame .proof-face{border:1px solid #bacade!important;background-color:#f0f5fc!important}
 body.light-theme #viewport-canvas-frame .proof-piece{color:#415670!important}
@@ -1496,6 +1498,7 @@ body.light-theme #proof-bar{background-color:#eff4fa!important;color:#3d5677!imp
 body.light-theme #proof-bar button{border:1px solid #bacade!important;background-color:#eef3fa!important;color:#3d5677!important}
 body.light-theme #proof-bar button.on{background-color:#d3eef7!important;color:#545454!important}
 body.light-theme #proof-bar .pb-top{color:#47556a!important}
+body.light-theme #proof-bar .pb-pieces.pb-pzmany button.on{background-color:#e4cef5!important;color:#545454!important}
 body.light-theme #proof-bar .pb-groups button.pb-multi.on{background-color:#e4cef5!important;color:#545454!important}
 body.light-theme #proof-bar .pb-hint{color:#47556a!important}
 body.light-theme #proof-bar #pb-label{background-color:#f2f5fb!important;color:#545454!important}
@@ -1629,6 +1632,7 @@ body.light-theme #proof-gmenu.proof-gscope .pb-nrow i{color:#47556a!important}
 body.light-theme #proof-gmenu.proof-gscope button[data-pb]{border:1px solid #bacade!important;background-color:#eef3fa!important;color:#3d5677!important}
 body.light-theme #proof-gmenu.proof-gscope button[data-pb].on{background-color:#d3eef7!important;color:#545454!important}
 body.light-theme #proof-gmenu.proof-gscope .pb-top{color:#47556a!important}
+body.light-theme #proof-gmenu.proof-gscope .pb-pieces.pb-pzmany button.on{background-color:#e4cef5!important;color:#545454!important}
 body.light-theme #proof-gmenu.proof-gscope .pb-groups button.pb-multi.on{background-color:#e4cef5!important;color:#545454!important}
 body.light-theme #proof-gmenu.proof-gscope .pb-hint{color:#47556a!important}
 body.light-theme #proof-gmenu.proof-gscope #pb-label{background-color:#f2f5fb!important;color:#545454!important}
@@ -4391,7 +4395,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.33.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.33.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4401,7 +4405,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.33.0', stamp: '2026-12-13 07:38:21', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.33.1', stamp: '2026-12-13 08:01:04', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10924,7 +10928,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.33.0';
+  const PROOF_VERSION = '1.33.1';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -14892,9 +14896,9 @@ PROOF_MODULES.define('autofill-test', core => {
   function gearUnscope(fromBar) { const g = gearScope; if (!g) return; gearScope = null; const b = makeBar(), top = b.querySelector('.pb-top');
     if (g.sel && top) top.insertBefore(g.sel, top.firstChild); [g.groups, g.body, g.foot].forEach(n => { if (n) b.appendChild(n); });
     if (g.el && g.el.isConnected) g.el.remove(); if (!fromBar && barOpen) closeBar(); try { gearMark(); } catch (e) {} }
-  function gearSync(p, pz) { const g = gearScope; if (!g) return; const nm = p ? (p.label || (p.proofField && p.proofField.name) || p.proofId) + (pz ? ' \u00b7 ' + pz : '') : '';   // 1.33.0: + the picked piece
-    if (g.title) g.title.textContent = p ? g.name + ' \u00b7 ' + nm : g.name + ': whole section';
-    const sl = document.getElementById('pb-sel'); if (sl) sl.textContent = p ? 'Selected: ' + nm : 'Tap a piece in ' + g.name;
+  function gearSync(p, pz, many) { const g = gearScope; if (!g) return; const nm = p ? (p.label || (p.proofField && p.proofField.name) || p.proofId) + (pz ? ' \u00b7 ' + pz : '') : '';   // 1.33.0: + the picked piece
+    if (g.title) g.title.textContent = many ? g.name + ' \u00b7 ' + many : p ? g.name + ' \u00b7 ' + nm : g.name + ': whole section';   // 1.33.1: Select several = how many are picked
+    const sl = document.getElementById('pb-sel'); if (sl) sl.textContent = many ? (p ? 'Chips: ' + (p.label || p.proofId) : many) : p ? 'Selected: ' + nm : 'Tap a piece in ' + g.name;
     if (g.map) { const fd = p && p.proofField, lab = p ? (p.proofLabel || p.label || '') : '', act = p && p.clickAction && p.clickAction !== 'none' ? p.clickAction : '';
       g.map.textContent = p ? 'Field: ' + (fd ? (fd.name || fd.id) : '-') + ' \u00b7 Label: ' + (lab || '-') + ' \u00b7 Action: ' + (act || '-') : ''; } try { gearMark(); } catch (e) {} }
   // 1.32.1 (Danny 05:37: no gap, nothing moves): Start at 'section' = the box FLOATS over the page, opened under its section's heading once;
@@ -14915,7 +14919,7 @@ PROOF_MODULES.define('autofill-test', core => {
       Object.assign(parts, { 'gear title': t, 'gear selected': gearScope.sel, 'gear groups': gearScope.groups, 'gear options': gearScope.body, 'gear save': gearScope.foot, 'gear mapping': mp }); delete parts['gear one'];
       b.style.display = 'none'; wireBar(el); }
     if (!((plain && popHasPart('gear', 'gear options')) ? false : popGrid(el, 'gear', parts))) { if (scoped) { const why = POP_WHY; gearUnscope(); el.remove(); say('The gear box could not be drawn from its rows' + (why ? ' (' + why + ')' : '') + '; today\'s gear used.', 'warn', 6000); return openGMenu(ri, true); }   /* 1.32.1: the real reason, once; rows made for the Adjust parts never fall back to a grid that asks for 'gear one' (today's box instead) */ el.innerHTML = POP_PARTS['pop gear'].map(n => parts[n]).join(''); }
-    if (scoped) { el.classList.add('proof-gscope'); el.classList.toggle('pb-change-only', !!(bar && bar.classList.contains('pb-change-only'))); try { barSync(); } catch (e) {} }   // 1.32.1: no scroll-follow (the box stays where it is)
+    if (scoped) { el.classList.add('proof-gscope'); el.classList.toggle('pb-change-only', !!(bar && bar.classList.contains('pb-change-only'))); try { barSync(); } catch (e) {} try { pzApply(); } catch (e) {} }   /* 1.33.1 (Task M68): a hidden piece shows faint at once */   // 1.32.1: no scroll-follow (the box stays where it is)
     el.addEventListener('click', e => { const b = e.target.closest('[data-g]:not([data-pb])'); if (!b) return; e.stopPropagation(); const g = b.dataset.g;
       if (g === 'close') { closeGMenu(); return; }
       if (g === 'one') { if (!el.classList.contains('proof-gpop')) closeGMenu(); /* 1.27.1: a grid gear menu stays open, so its own cells can be adjusted too */ try { window.EngineActions['proof-adjust'](); } catch (x) {} say('Tap the cell to adjust.', 'info', 4000); return; }
@@ -16836,7 +16840,7 @@ PROOF_MODULES.define('autofill-test', core => {
       let d; try { d = await post({ op: 'replace', rows }); }
       catch (e) { held = rows.filter(r => /#/.test(r.cell) || /^subNudge/.test(r.prop)); if (!held.length || !/unknown Property|bad Cell id/.test(e.message)) throw e;   // 1.33.0: a door before 44 does not know piece looks (or the small-label nudge):
         d = await post({ op: 'replace', rows: rows.filter(r => held.indexOf(r) < 0) }); }                                                                         // the rest is saved, those stay on this phone
-      if (held.length) { applied = snapshot(); info.pending = true; lastAction = 'Saved ' + d.saved + ' tweak(s) to the sheet at ' + hhmm() + '; ' + held.length + ' piece look(s) stay on this phone only: the door (Apps Script) is older than door 44 and does not take them yet.'; paintNotes(); return { ok: false, short: 'Saved; ' + held.length + ' piece look(s) on this phone only (door 44 needed)' }; }
+      if (held.length) { applied = snapshot(); info.pending = true; lastAction = 'Saved ' + d.saved + ' tweak(s) to the sheet at ' + hhmm() + '; ' + held.length + ' piece look(s) / small-label nudge(s) stay on this phone only: the door (Apps Script) is older than door 44 and does not take them yet.'; paintNotes(); return { ok: false, short: 'Saved; ' + held.length + ' piece look(s) on this phone only (door 44 needed)' }; }
       const now = keyMap(rows), was = savedMap[profile] || {};
       const changed = Object.keys(now).filter(k => was[k] !== now[k]).length + Object.keys(was).filter(k => !(k in now)).length;
       savedMap[profile] = now;
@@ -16988,11 +16992,12 @@ PROOF_MODULES.define('autofill-test', core => {
     if (a === 'revert') { commitLabel(); lastAction = 'Reverted to the saved layout ' + hhmm() + '.'; barBusy(b, 'Reverting...'); return load('revert').then(() => { barBusy(b, null); barNote('Back to saved ' + hhmm(), 'done'); barSync(); }); }
     if (a === 'done') return labelDone();
     if (a === 'multi') return pzMultiToggle();   // 1.33.0: Select several (the engine's own multi-select)
+    if (a === 'pz' && isBatchMode) { pzChipTap(b.dataset.id); try { pzApply(); } catch (x) {} return barSync(); }   // 1.33.1
     if (a === 'pz') { const id = selectedId(); pzSel = id && b.dataset.id ? { pid: id, id: b.dataset.id } : null; try { pzApply(); } catch (x) {} return barSync(); }   // 1.33.0: a piece chip (Whole = the cell)
     { const T1 = pzTargets(); if (!T1.cells.length && !T1.pieces.length) return; }
     // 1.33.0 (Container Engine no. 66): every edit goes to ALL picked cells (each with its own limits) and the same change to the picked PIECES
     const lim = q => limits(q), sz = q => q.slot === 'box' ? boxSize(q) : (Number(q.fontSize) || 12), cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-    if (a === 'mid') return edit(q => { const df = defOf(q); if (barGroup === 'width') q.weight = Number(df.weight); else q.fontSize = Number(df.fontSize); }, o => { o.fontSize = ''; });
+    if (a === 'mid') return edit(q => { const df = defOf(q); if (barGroup === 'width') q.weight = Number(df.weight); else q.fontSize = Number(df.fontSize); }, barGroup === 'width' ? null : o => { o.fontSize = ''; });   // 1.33.1 (Task M68): Width's middle never touches a piece
     if (a === 'dot') { const k = b.dataset.prop; return edit(q => setProp(q, k, defOf(q)[k]), o => { if (k in PZ_RULES) o[k] = ''; }); }
     if (a === 'w-') edit(q => { q.weight = Math.max(0.25, +((Number(q.weight) || 1) - 0.25).toFixed(2)); });
     if (a === 'w+') edit(q => { q.weight = Math.min(100, +((Number(q.weight) || 1) + 0.25).toFixed(2)); });
@@ -17094,6 +17099,9 @@ PROOF_MODULES.define('autofill-test', core => {
     return { list: k === 'badge' ? ['size', 'align'] : all, sheet: false }; }
   function barSync() {
     if (!bar || !barOpen) return;
+    const keepSc = gearScope && gearScope.el ? [gearScope.el].concat(Array.from(gearScope.el.querySelectorAll('*'))).filter(n => n.scrollTop > 0).map(n => [n, n.scrollTop]) : [];   // 1.33.1 (Danny 07:52 'a lot of jumping around'): the box keeps its scroll place
+    try { barSync0(); } finally { keepSc.forEach(x => { if (x[0].isConnected && x[0].scrollTop !== x[1]) x[0].scrollTop = x[1]; }); } }
+  function barSync0() {
     bar.classList.toggle('pb-change-only', MID_STYLE === 'change'); if (gearScope && gearScope.el) gearScope.el.classList.toggle('pb-change-only', MID_STYLE === 'change');   /* 1.32.2 (Task M64): the gear box gets it on its first open too */
     // 1.33.0 (Container Engine no. 66): what is picked: one cell, one PIECE of it, or several (Select several); a piece has its own groups
     const T0 = pzTargets(), pzMode = T0.pieces.length > 0 && !T0.cells.length, many = isBatchMode, pt = pzMode ? T0.pieces[0] : null;
@@ -17104,11 +17112,12 @@ PROOF_MODULES.define('autofill-test', core => {
     if ((p || pt) && barGroup && GF.list.indexOf(barGroup) < 0) barGroup = GF.list[0];
     document.querySelectorAll('#proof-bar [data-pb="group"], #proof-gmenu [data-pb="group"]').forEach(b => { const g = b.dataset.g, inU = uni.indexOf(g) >= 0; b.classList.toggle('on', g === barGroup); const off = !inU || (!!(p || pt) && GF.list.indexOf(g) < 0); b.disabled = off; b.hidden = !inU || (off && GF.sheet); });   /* 1.32.0: the sheet's list hides the others; today's badge rule only greys them; 1.33.0: a piece shows only the piece groups */
     document.querySelectorAll('#proof-bar [data-pb="multi"], #proof-gmenu [data-pb="multi"]').forEach(b => { b.classList.toggle('on', many); b.setAttribute('aria-pressed', many ? 'true' : 'false'); });
-    try { gearSync(p, pt ? pzName(pt) : ''); } catch (e) {}
+    const nPick = T0.cells.length + T0.pieces.length, mTxt = many ? (nPick ? nPick + ' picked (Select several)' : 'Select several: nothing picked yet') : '';
+    try { gearSync(p, pt ? pzName(pt) : '', mTxt); } catch (e) {}   /* 1.33.1 (Task M68): the count stays on the title in Select several */
     const boxCell = p && p.slot === 'box', size = p ? (boxCell ? boxSize(p) : Number(p.fontSize) || 12) : 0;
     const { lo, hi } = p ? limits(p) : { lo: SIZE_LO, hi: SIZE_HI };
     const body = document.getElementById('pb-body');
-    const chips = !many && p && !isB ? pzChips(p, pt) : '';
+    const chips = p && !isB ? pzChips(p, pt, many) : '';   // 1.33.1: also in Select several
     if (!p) body.innerHTML = '<div class="pb-hint">' + esc(many ? 'Tap each box (2nd tap = the piece under your finger), then pick a change.' : gearScope ? 'Tap a piece in ' + gearScope.name + '.' : 'Tap any box, label or button on the page.') + '</div>';
     else if (!barGroup) body.innerHTML = chips + '<div class="pb-hint">Pick ' + GF.list.map(g => (PZ_GROUPS.concat(GROUPS).find(x => x[0] === g) || [g, g])[1]).join(', ') + '.</div>';
     else if (pzMode) body.innerHTML = chips + pzBody(pt);
@@ -17218,7 +17227,7 @@ PROOF_MODULES.define('autofill-test', core => {
       else if (ix && multiSelectedKeys.has(ix)) { multiSelectedKeys.delete(ix); if (pk) pzMulti.add(pk); }
       else if (pk && (vis || Array.from(pzMulti).some(k => k.indexOf(pid + '#') === 0))) pzMulti.add(pk);
       else if (ix) multiSelectedKeys.add(ix);
-      if (!selCell()) reselect(pid); try { updateBatchModeUI(); } catch (e) {} if (!isLiveInteraction) { try { renderCanvas(); } catch (e) {} } }   // the live page (gear box) is not redrawn: pzApply marks the cells
+      reselect(pid); /* 1.33.1: the chips follow the box tapped last */ try { updateBatchModeUI(); } catch (e) {} if (!isLiveInteraction) { try { renderCanvas(); } catch (e) {} } }   // the live page (gear box) is not redrawn: pzApply marks the cells
     else if (selectedId() !== pid) { reselect(pid); pzSel = vis ? { pid, id: vis.id } : null; if (!isLiveInteraction) { try { renderCanvas(); } catch (e) {} } }
     else { pzSel = hit && !(pzSel && pzSel.id === hit.id && !vis) ? { pid, id: hit.id } : null; }
     try { pzApply(); } catch (e) {} barSync(); try { gearMark(); } catch (e) {} }
@@ -17230,16 +17239,25 @@ PROOF_MODULES.define('autofill-test', core => {
     pzTap(own, e.clientX, e.clientY, hit || L[0] || null); return true; }
   window.addEventListener('click', e => { if (!barOpen || gearScope || isLiveInteraction || !e.target || !e.target.closest || !e.target.closest('#viewport-canvas-frame .proof-pv-rib')) return;   // Tools > Adjust (Edit)
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); pzRibTap(e); }, true);
+  // 1.33.1 (Danny 07:52 'a lot of jumping around'): on the live page (the gear box) Select several does NOT redraw the page (the engine's
+  // toggle redraws; the cap boxes and visit lines were drawn again); pzApply marks the picked boxes. In Edit the engine's own toggle (its '✓ SEL').
+  function pzBatch(on) { if (isLiveInteraction) { isBatchMode = on; if (!on) multiSelectedKeys.clear(); try { updateBatchModeUI(); } catch (e) {} } else if (isBatchMode !== on) { try { toggleSelectionMode(); } catch (e) { isBatchMode = on; } } }
   function pzMultiToggle() { const was = isBatchMode, p = selCell(), t = pzSel;
-    if (!was) { multiSelectedKeys.clear(); pzMulti.clear(); }
-    try { toggleSelectionMode(); } catch (e) { isBatchMode = !was; }
-    if (!was && p) { if (t && t.pid === p.proofId) pzMulti.add(t.pid + '#' + t.id); else { const part = pzPart(p.proofId), ix = part && cellIdxOf(part); if (ix) multiSelectedKeys.add(ix.join('-')); } try { renderCanvas(); } catch (e) {} }   // what was picked stays picked
-    if (was) { pzMulti.clear(); multiSelectedKeys.clear(); pzSel = null; try { renderCanvas(); } catch (e) {} }
-    barNote(isBatchMode ? 'Select several: tap each one, then change it once' : 'One at a time', 'done'); try { pzApply(); } catch (e) {} barSync(); }
-  function pzEnd() { pzSel = null; pzMulti.clear(); if (isBatchMode) { try { toggleSelectionMode(); } catch (e) { isBatchMode = false; } } multiSelectedKeys.clear(); }
+    if (!was) { multiSelectedKeys.clear(); pzMulti.clear(); pzBatch(true);
+      if (p) { if (t && t.pid === p.proofId) pzMulti.add(t.pid + '#' + t.id); else { const part = pzPart(p.proofId), ix = part && cellIdxOf(part); if (ix) multiSelectedKeys.add(ix.join('-')); } } }   // what was picked stays picked
+    else { pzMulti.clear(); multiSelectedKeys.clear(); pzSel = null; pzBatch(false); }
+    if (!isLiveInteraction) { try { renderCanvas(); } catch (e) {} }
+    barNote(isBatchMode ? 'Tap boxes or chips' : 'One at a time', 'done'); try { pzApply(); } catch (e) {} barSync(); }
+  function pzEnd() { pzSel = null; pzMulti.clear(); if (isBatchMode) pzBatch(false); multiSelectedKeys.clear(); }
   // the chips under the groups: Whole + each piece of the selected cell
-  function pzChips(p, pt) { const part = pzPart(p.proofId); if (!part) return ''; const L = pzList(part, true); if (!L.length) return '';
-    return '<div class="pb-pieces"><button type="button" data-pb="pz" data-id="" class="' + (pt ? '' : 'on') + '">Whole</button>' + L.map(x => '<button type="button" data-pb="pz" data-id="' + esc(x.id) + '" class="' + (pt && pt.id === x.id ? 'on' : '') + ((p.pieces || {})[x.id] ? ' pb-pzset' : '') + '">' + esc(x.name) + '</button>').join('') + '</div>'; }
+  function pzChips(p, pt, many) { const part = pzPart(p.proofId); if (!part) return ''; const L = pzList(part, true); if (!L.length) return '';
+    // 1.33.1 (Danny 07:52): the chips stay in Select several; there each chip ADDS or REMOVES that piece (Whole = the whole box), with a check mark
+    const ix = (cellIdxOf(part) || []).join('-'), on = id => many ? (id ? pzMulti.has(p.proofId + '#' + id) : multiSelectedKeys.has(ix)) : (id ? !!(pt && pt.id === id) : !pt), lab = (id, t) => (many && on(id) ? '\u2713 ' : '') + t;
+    return '<div class="pb-pieces' + (many ? ' pb-pzmany' : '') + '"><button type="button" data-pb="pz" data-id="" class="' + (on('') ? 'on' : '') + '">' + lab('', 'Whole') + '</button>' + L.map(x => '<button type="button" data-pb="pz" data-id="' + esc(x.id) + '" class="' + (on(x.id) ? 'on' : '') + ((p.pieces || {})[x.id] ? ' pb-pzset' : '') + '">' + esc(lab(x.id, x.name)) + '</button>').join('') + '</div>'; }
+  function pzChipTap(id) { const pid = selectedId(); if (!pid) return;   // Select several: a chip adds / removes
+    if (!id) { const part = pzPart(pid), ix = part && (cellIdxOf(part) || []).join('-'); if (ix) { if (multiSelectedKeys.has(ix)) multiSelectedKeys.delete(ix); else multiSelectedKeys.add(ix); } }
+    else { const k = pid + '#' + id; if (pzMulti.has(k)) pzMulti.delete(k); else pzMulti.add(k); }
+    try { updateBatchModeUI(); } catch (e) {} if (!isLiveInteraction) { try { renderCanvas(); } catch (e) {} } }
   // a piece's group body (Size / Nudge / Align / Colour / Bold / Hide)
   function pzBody(t) { const o = (t.p.pieces || {})[t.id] || {}, g = barGroup, base = pzBase(t), cur = Number(o.fontSize) || base;
     if (g === 'size') return midHtml('s-', 's+', cur, base, cur <= 6, cur >= 48);
@@ -17275,7 +17293,7 @@ PROOF_MODULES.define('autofill-test', core => {
           x.els.forEach(el => { pzTouched.add(el); if (o) pzLook(el, o); if (on) el.classList.add('proof-pzsel'); }); }); }); }
     finally { pzBusy = false; } }
   function pzWatch() { const fr = document.getElementById('viewport-canvas-frame'); if (!fr || (pzMo && pzMo.__fr === fr)) return; if (pzMo) pzMo.disconnect();   // the modules draw some pieces after the page (cap boxes, last-visit lines)
-    pzMo = new MutationObserver(() => { if (pzRaf || pzBusy) return; pzRaf = requestAnimationFrame(() => { pzRaf = 0; try { if (pzTouched.size || pzSelKeys().size || pzHasLooks()) pzApply(); } catch (e) {} try { if (barOpen && selCell() && !barHold) barSync(); } catch (e) {} }); });   // a module drew its pieces again: the chips follow
+    pzMo = new MutationObserver(() => { if (pzRaf || pzBusy) return; pzRaf = requestAnimationFrame(() => { pzRaf = 0; try { if (pzTouched.size || pzSelKeys().size || pzHasLooks()) pzApply(); } catch (e) {} try { if (barOpen && selCell()) barSync(); } catch (e) {} }); });   // a module drew its pieces again: the chips follow
     pzMo.__fr = fr; pzMo.observe(fr, { childList: true, subtree: true }); }
   window.__proofPieces = { list: pid => { const part = pzPart(pid); return part ? pzList(part, true).map(x => ({ id: x.id, name: x.name, n: x.els.length })) : null; }, sel: () => pzSel, multi: () => Array.from(pzMulti), cells: () => Array.from(multiSelectedKeys), batch: () => isBatchMode,
     fs: pid => { const p = pzCell(pid); return p ? (Number(p.fontSize) || 12) : null; }, looks: pid => { const p = pzCell(pid); return p && p.pieces ? JSON.parse(JSON.stringify(p.pieces)) : null; }, apply: () => pzApply(), redraw: () => renderCanvas() };   // test hooks
