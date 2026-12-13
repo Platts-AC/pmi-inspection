@@ -1009,13 +1009,15 @@ body.light-theme .proof-gear{background:#fff;border-color:#cbd5e1;color:#334155}
 #proof-gmenu .pg-step{display:flex;align-items:center;gap:8px}#proof-gmenu .pg-step span{flex:1}#proof-gmenu .pg-step button{width:48px;text-align:center;font-size:20px;padding:0}
 #proof-gmenu .pg-now{font-size:12px;color:#94a3b8}
 body.light-theme #proof-gmenu{background:#f8fafc;color:#0f172a}body.light-theme #proof-gmenu button{background:#fff;color:#0f172a;border-color:#cbd5e1}
-.proof-gpop .proof-pgrid{display:flex;flex-direction:column;gap:8px;min-width:0}   /* 1.27.0 (Container Engine Prompts no. 26, stage A): a pop-up drawn by the grid (Panels Inside = grid); the look of today's box */
+.proof-gpop .proof-pgrid{display:flex;flex-direction:column;gap:8px;min-width:0}   /* 1.27.0 (Container Engine Prompts no. 26, stage A): a pop-up drawn by the grid (Panels Inside = 'pop <panel>'); the look of today's box */
 .proof-gpop .proof-pgrid .grid-row-band{position:relative;display:flex;flex-direction:row;gap:8px;background:none!important;border:0!important;box-shadow:none!important;margin:0!important;padding:0!important;border-radius:0!important;min-width:0;overflow:visible}
 .proof-gpop .proof-pgrid .row-name-tag,.proof-gpop .proof-pgrid .stack-height-tag,.proof-gpop .proof-pgrid .split-width-tag,.proof-gpop .proof-pgrid .cell-corner-tag,.proof-gpop .proof-pgrid .batch-selection-check-badge{display:none!important}
 .proof-gpop .proof-pgrid .grid-container-cell,.proof-gpop .proof-pgrid .grid-stack-row,.proof-gpop .proof-pgrid .grid-split-partition{background:none!important;border:0!important;box-shadow:none!important;outline:0!important;margin:0!important;padding:0!important;min-width:0;min-height:0;overflow:visible}
 .proof-gpop .proof-pgrid .grid-container-cell{display:flex;flex-direction:column;gap:8px}.proof-gpop .proof-pgrid .grid-stack-row{display:flex;flex-direction:row;gap:8px}
 .proof-gpop .proof-pgrid .grid-split-partition{display:flex;align-items:stretch}.proof-gpop .proof-pgrid .grid-split-partition > div{display:flex;width:100%}
-.proof-gpop .proof-pgrid .grid-row-band.proof-pin-bottom{position:sticky!important;bottom:0;z-index:3;background:inherit!important;padding-top:6px!important}.proof-gpop .proof-pgrid{background:inherit}   /* 1.27.1 (Task M29 fix 1): Freeze bottom = this Section stays at the box's bottom while the box scrolls */
+.proof-gpop .proof-pgrid .grid-row-band.proof-pin-bottom{position:sticky!important;bottom:-12px;z-index:3;background:inherit!important;padding-top:6px!important;padding-bottom:12px!important;margin-bottom:-12px!important}
+.proof-gpop .proof-pgrid .grid-row-band:not(.proof-pin-bottom){isolation:isolate}   /* 1.27.2 (no. 32 #7): a cell's own layer (z 5) never shows over the pinned bottom */
+.proof-gpop .proof-ppart button,.proof-gpop .proof-ppart .pp-title,.proof-gpop .proof-ppart .pa-text,.proof-gpop .proof-ppart .pg-step span{font-size:inherit!important;text-align:inherit!important}.proof-gpop .proof-ppart .pg-step button{font-size:1.33em!important;text-align:center!important}   /* 1.27.2 (no. 32 #2): the part's Font size / Align show */.proof-gpop .proof-pgrid{background:inherit}   /* 1.27.1 (Task M29 fix 1): Freeze bottom = this Section stays at the box's bottom while the box scrolls */
 body.proof-adjusting .proof-gpop .proof-pgrid .grid-split-partition{cursor:pointer;outline:1px dashed rgba(148,163,184,.45)!important;outline-offset:1px}body.proof-adjusting .proof-gpop .proof-pgrid .grid-split-partition.selected-target{outline:2px solid #f59e0b!important}   /* 1.27.1: adjusting inside a grid pop-up */
 body.proof-adjusting #proof-bar{z-index:2147483003}   /* 1.27.1: while adjusting, the bar stays above an open pop-up (it may cover it) */
 #proof-bar .pb-nrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:2px 0}#proof-bar .pb-nrow span{flex:1;font-size:13px;min-width:0}#proof-bar .pb-nrow i{font-style:normal;color:#94a3b8}#proof-bar .pb-nrow b{min-width:22px;text-align:center;font-size:13px}#proof-bar .pb-nrow button{min-width:34px;padding-left:4px;padding-right:4px}#proof-bar .pb-groups{flex-wrap:wrap}   /* 1.27.1: the Nudge group */
@@ -4304,7 +4306,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.27.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.27.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4314,7 +4316,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.27.1', stamp: '2026-12-12 20:10:26', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.27.2', stamp: '2026-12-12 20:46:12', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10794,7 +10796,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.27.1';
+  const PROOF_VERSION = '1.27.2';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -12474,7 +12476,7 @@ PROOF_MODULES.define('autofill-test', core => {
     const pinned = isPinned(F.id), el = document.createElement('div'); el.id = 'proof-fmenu'; el.setAttribute('role', 'dialog');
     const groups = [F, nameOfLine(F)].filter(Boolean).map(G => ({ G, o: preOptions(G), cur: (call.__pre || {})[G.id] })).filter(g => g.o.length);   // 0.31.0 (CT-28): the line's choices, before or while typing
     const fr = fromOf(F.id), frHtml = fr ? '<div class="pp-sub">' + esc(T('menu.brought')) + '</div><div class="pp-from">' + esc(fromCardText(fr)) + '</div>' + (fr.vid && fr.place ? '<button type="button" data-m="openvisit">' + esc(T('menu.openvisit')) + '<small>That visit in History (read only); Back returns here</small></button>' : '') : '';   // 0.49.0 (PART M)
-    const parts = { 'fmenu title': '<div class="pp-title">' + esc(lineName(F)) + '</div>',   // 1.27.0 (no. 26 stage A): the parts for Panels Inside = grid (blank = today's box, same order)
+    const parts = { 'fmenu title': '<div class="pp-title">' + esc(lineName(F)) + '</div>',   // 1.27.0 (no. 26 stage A): the parts for Panels Inside = 'pop <panel>' (blank = today's box, same order)
       'fmenu list': (M('previous-visits').menuHtml ? M('previous-visits').menuHtml(F) : '') /* hook: previous-visits (was last-hints) */ + frHtml + menuExtra(F) + groups.map(g => (groups.length > 1 || g.G !== F ? '<div class="pp-sub">' + esc(g.G.name) + '</div>' : '') + fileHead(g.G) + g.o.map(o => '<button type="button" data-m="pc:' + esc(g.G.id) + ':' + o[0] + '"' + (g.cur === o[0] ? ' class="on"' : '') + '>' + (g.cur === o[0] ? '\u2713 ' : '') + esc(o[1]) + '<small>' + esc(o[2]) + '</small></button>').join('')).join(''),
       'fmenu pin': F.inReport === 'no' ? '' : '<button type="button" data-m="pin">' + esc(pinned ? T('menu.unpin') : T('menu.pin')) + '<small>' + esc(T('menu.tpl', { t: tplKey() || 'none' })) + '</small></button>',   /* 0.67.0 (Task no. 225 R1): no pin for In report = no */
       'fmenu systems': call.__sys && call.__sys.order.length > 1 ? '<button type="button" data-m="incall">' + esc(T('sys.incall')) + '<small>This line in every system\'s report</small></button><button type="button" data-m="excall">' + esc(T('sys.remall')) + '<small>This line out of every system\'s report</small></button>' : '',   /* 0.34.0 (B1) */
@@ -14648,7 +14650,7 @@ PROOF_MODULES.define('autofill-test', core => {
   function openGMenu(ri) { closeGMenu(); try { closeFMenu(); closeAsk(); } catch (e) {} const row = engineState.rows[ri]; if (!row) return;
     const el = document.createElement('div'); el.id = 'proof-gmenu'; el.setAttribute('role', 'dialog'); el.dataset.row = String(ri);
     const st = (w, t) => '<div class="pg-step"><span>' + t + '</span><button type="button" data-g="' + w + ':-1" aria-label="' + t + ' smaller">−</button><button type="button" data-g="' + w + ':1" aria-label="' + t + ' bigger">+</button></div>';
-    const parts = { 'gear title': '<div class="pp-title">' + esc(row.name || 'Section') + ': the whole section</div>', 'gear text size': st('fs', 'Text size'), 'gear label width': st('lw', 'Label width'), 'gear value width': st('vw', 'Value width'),   // 1.27.0 (no. 26 stage A): the parts for Panels Inside = grid
+    const parts = { 'gear title': '<div class="pp-title">' + esc(row.name || 'Section') + ': the whole section</div>', 'gear text size': st('fs', 'Text size'), 'gear label width': st('lw', 'Label width'), 'gear value width': st('vw', 'Value width'),   // 1.27.0 (no. 26 stage A): the parts for Panels Inside = 'pop <panel>'
       'gear note': '<div class="pg-now" aria-live="polite">Changes stay on this phone; Save tweaks (Tools) keeps them on the sheet.</div>',
       'gear one': '<button type="button" data-g="one">One item...<small>' + esc(T('adj.tap')) + '</small></button>', 'gear reset': '<button type="button" data-g="reset">' + esc(T('adj.back')) + '<small>This section\'s text size and widths as the sheet says</small></button>', 'gear close': '<button type="button" data-g="close">' + esc(T('ui.close')) + '</button>' };
     if (!popGrid(el, 'gear', parts)) el.innerHTML = POP_PARTS['pop gear'].map(n => parts[n]).join('');
@@ -15185,7 +15187,7 @@ PROOF_MODULES.define('autofill-test', core => {
   function ask(text, choices) { try { closeWheel(); } catch (e) {}   /* 0.85.3 (Task no. 272 #5): one bottom box at a time, no touch guard left behind */
     closeAsk(); const el = document.createElement('div'); el.id = 'proof-ask'; el.setAttribute('role', 'dialog');
     const bt = choices.map((c, i) => '<button type="button" data-i="' + i + '"' + (c[2] ? ' data-k="' + esc(c[2]) + '"' : '') + '>' + esc(c[0]) + '</button>');   /* 0.92.1 (no. 306 B): an optional key per button (data-k): tests click by it, never by the words */
-    const parts = { 'ask text': '<div class="pa-text">' + esc(text) + '</div>' }; bt.forEach((h, i) => { parts['ask ' + (i + 1)] = h; });   // 1.27.0 (no. 26 stage A): the parts for Panels Inside = grid
+    const parts = { 'ask text': '<div class="pa-text">' + esc(text) + '</div>' }; bt.forEach((h, i) => { parts['ask ' + (i + 1)] = h; });   // 1.27.0 (no. 26 stage A): the parts for Panels Inside = 'pop <panel>'
     if (!popGrid(el, 'question', parts)) el.innerHTML = parts['ask text'] + '<div class="pa-btns">' + bt.join('') + '</div>';
     el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); closeAsk(); choices[+b.dataset.i][1](); });
     document.body.appendChild(el);
@@ -15277,7 +15279,7 @@ PROOF_MODULES.define('autofill-test', core => {
         if (was.type.toLowerCase() !== 'button' || was.content !== 'proof-badge') { r = Object.assign({}, r, { 'Type': 'button', 'Content': 'proof-badge' }); warned.push(where + ': the version badge must be a button with the action proof-badge (Type "' + was.type + '", Content "' + was.content + '" not used).'); }
       }
       const screen = g('Screen').toLowerCase(), rowName = g('Row'), ci = +g('Container'), si = +g('Stack'), pi = +g('Cell'), w = Number(g('Weight'));
-      const type = g('Type').toLowerCase() || 'text', content = g('Content'), slot = g('Slot').toLowerCase(), fs = Number(g('Font size')) || 12, align = g('Align').toLowerCase() || 'center';
+      const type = g('Type').toLowerCase() || 'text', content = g('Content'), slot = g('Slot').toLowerCase(), fs = Number(g('Font size')) || (slot === 'pop-part' ? 15 : 12), align = g('Align').toLowerCase() || (slot === 'pop-part' ? (/^ask [1-6]$/i.test(content) ? 'center' : 'left') : 'center');   // 1.27.2 (no. 32 #2): a pop-up part starts at today's look (15 px; the question's buttons centred, the rest left)
       const vis = g('Visible when').toLowerCase() || 'always';
       const extra = {};   // round 3 columns: missing column = the old default; a bad value refuses the row
       Object.keys(COLPROP).forEach(col => { if (!(col in r)) return; const raw = g(col); if (raw === '' && col !== 'Wrap') return;
@@ -16674,7 +16676,7 @@ PROOF_MODULES.define('autofill-test', core => {
   function barAct(b) {
     const a = b.dataset.pb, p = selCell();
     if (a === 'close') return closeBar();
-    if (a === 'group') { barGroup = b.dataset.g; return barSync(); }
+    if (a === 'group') { barGroup = b.dataset.g; if (/^(width|size|nudge)$/.test(barGroup)) barNote(barGroup === 'nudge' ? 'Tap \u2212 / + to move it' : 'Tap \u2212 / + to change it', 'done'); return barSync(); }   // 1.27.2 (no. 32 #1): say what to tap
     if (a === 'save') { commitLabel(); barBusy(b, 'Saving...'); return saveTweaks().then(r => { barBusy(b, null); barNote(r.short, r.ok ? 'done' : 'warn'); barSync(); }); }
     if (a === 'revert') { commitLabel(); lastAction = 'Reverted to the saved layout ' + hhmm() + '.'; barBusy(b, 'Reverting...'); return load('revert').then(() => { barBusy(b, null); barNote('Back to saved ' + hhmm(), 'done'); barSync(); }); }
     if (a === 'done') return labelDone();
@@ -16725,11 +16727,11 @@ PROOF_MODULES.define('autofill-test', core => {
   }
   function openBar() {
     try { closeWheel(); } catch (e) {}   // 0.12.2 (R6)
-    makeBar(); barOpen = true; document.body.classList.add('proof-adjusting');
+    makeBar(); barOpen = true; document.body.classList.add('proof-adjusting'); trayOpen = false;   // 1.27.2 (no. 32 #1): the Tools tray closes, so the page does not grow above the cell
     try { if (inspectorWindowState !== 'closed') closeInspectorWindow(); } catch (e) {}
     if (isLiveInteraction) toggleInteractionState();
     bar.style.display = 'block'; barSync(); placeBar(); decorate(); paintLine();
-    lastAction = 'Adjust: tap a box, then pick Width, Size, Align, Wrap or Label.';
+    lastAction = 'Adjust: tap a box, then pick Width, Size, Align, Wrap, Label or Nudge.';
   }
   function closeBar(keepEdit) {
     commitLabel(); barOpen = false; document.body.classList.remove('proof-adjusting');
@@ -16802,7 +16804,7 @@ PROOF_MODULES.define('autofill-test', core => {
       const el = document.querySelector('#viewport-canvas-frame .grid-split-partition.selected-target'); if (!el || !bar) return;
       const r = el.getBoundingClientRect(), barTop = bar.getBoundingClientRect().top;
       const vv = window.visualViewport, vvTop = vv ? vv.offsetTop : 0;   // on iPhone the visible part can start below the top of the page box
-      const sticky = Math.max(vvTop, Array.from(document.querySelectorAll('.row-sticky')).reduce((m, x) => Math.max(m, x.getBoundingClientRect().bottom), 0));
+      const sticky = Math.max(vvTop, Array.from(document.querySelectorAll('.row-sticky')).reduce((m, x) => { const b = x.getBoundingClientRect().bottom; return b < innerHeight * 0.5 ? Math.max(m, b) : m; }, 0));   // 1.27.2 (no. 32 #1): a tall sticky block never counts as the top rows
       let dy = 0;
       if (r.top < sticky + 4) dy = r.top - (sticky + 4);
       else if (r.bottom > barTop - 8) dy = Math.min(r.bottom - (barTop - 8), r.top - (sticky + 4));
@@ -18116,7 +18118,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // 1.26.3 (no. 6, Danny's iPhone): Settings 'Message line' = top: a row behind the switch never starts under that line (its bottom, --pmsg)
   const pMsgB = k => { if (!pEng(k) || !document.body.classList.contains('proof-msgtop')) return 0; return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pmsg')) || 0; };
   function pKeepH(el, k, h) { if (!pEng(k) || el.style.height) return; const now = el.getBoundingClientRect().height; if (now < h - 1) el.style.height = Math.min(h, pView().h) + 'px'; }
-  const PANEL_BASE = { drag: 'off', start: 'bottom', h: '', remember: 'no', collapse: 'no', expand: 'no', hExp: '100', hCol: '30', scroll: 'no', snap: 'no', dim: 'no', outside: 'yes', off: 'no', keep: '48', frame: '', corner: '', shadow: '', resize: 'no', inside: '' };   // 1.26.6: Resize start no = no handle (today)   // 1.26.5: frame / corner / shadow blank = the box's own CSS look
+  const PANEL_BASE = { drag: 'off', start: 'bottom', h: '', remember: 'no', collapse: 'no', expand: 'no', hExp: '100', hCol: '30', scroll: 'no', snap: 'no', dim: 'no', outside: 'yes', off: 'no', keep: '48', frame: '', corner: '', shadow: '', resize: 'no', inside: '' };   // inside '' = today's insides   // 1.26.6: Resize start no = no handle (today)   // 1.26.5: frame / corner / shadow blank = the box's own CSS look
   const PANEL_COLS = [['Drag', 'drag', ['title bar', 'grip', 'top edge', 'move + stretch', 'off']],   // 1.07.0 (no. 338 #6): 'move + stretch' = the grip (dots) MOVES it, the rest of the bar STRETCHES it taller; both remembered
       // 1.06.1 (no. 336): 'top edge' = drag the bar UP to make the panel TALLER (bottom stays)
    ['Start at', 'start', ['top', 'middle', 'bottom', 'last place']], ['Height %', 'h', [10, 100]], ['Remember place', 'remember', 'yn'], ['Collapse', 'collapse', 'yn'],
@@ -18139,7 +18141,7 @@ PROOF_MODULES.define('autofill-test', core => {
     rows.forEach((r, i) => { const name = String(r['Panel'] == null ? '' : r['Panel']).trim(), k = name.toLowerCase().replace(/\s+/g, ' '); if (!name) return;
       if (!pDef(k)) { notes.push('Panels row ' + (i + 2) + ': "' + name + '" is not a panel this page knows (' + PANEL_DEFS.map(d => d[0]).join(', ') + '); not used.'); return; }
       const o = {}; PANEL_COLS.forEach(([col, key, ok]) => { if (!(col in r)) return; const v0 = String(r[col] == null ? '' : r[col]).trim(), v = v0.toLowerCase().replace(/\s*%$/, ''); if (!v) return;
-        let good = false; if (ok === 'yn') good = v === 'yes' || v === 'no'; else if (ok === 'pop') good = popKind(v.replace(/\s+/g, ' ')) === 'pop ' + k; else if (Array.isArray(ok) && typeof ok[0] === 'number') { const n = Number(v); good = isFinite(n) && n >= ok[0] && n <= ok[1]; } else good = ok.indexOf(v) >= 0;
+        let good = false; if (ok === 'yn') good = v === 'yes' || v === 'no'; else if (ok === 'pop') { if (!POP_PARTS['pop ' + k]) { notes.push('Panels row ' + (i + 2) + ' (' + name + '): Inside "' + v0 + '" not used: this pop-up can\'t be drawn by the grid yet (only ' + Object.keys(POP_PARTS).map(x => x.slice(4)).join(', ') + ').'); return; } good = popKind(v.replace(/\s+/g, ' ')) === 'pop ' + k; } /* 1.27.2 (no. 32 #5): a panel the grid can't draw yet says so */ else if (Array.isArray(ok) && typeof ok[0] === 'number') { const n = Number(v); good = isFinite(n) && n >= ok[0] && n <= ok[1]; } else good = ok.indexOf(v) >= 0;
         if (!good) { notes.push('Panels row ' + (i + 2) + ' (' + name + '): ' + col + ' "' + v0 + '" must be ' + (ok === 'yn' ? 'yes or no' : ok === 'pop' ? 'a Structure Screen "pop ' + k + '" (or "pop ' + k + ' <more words>")' : typeof ok[0] === 'number' ? ok[0] + ' to ' + ok[1] : ok.join(', ')) + '; today\'s is used.'); return; }
         o[key] = ok === 'pop' ? v.replace(/\s+/g, ' ') : typeof ok[0] === 'number' ? String(Math.round(Number(v))) : v; });
       out[k] = o; });
@@ -18312,41 +18314,47 @@ PROOF_MODULES.define('autofill-test', core => {
   // 1.26.0: the rows behind 'Engine popup box' too (start value no = today; 1.26.8: Follow-ups / Photos with the switch on); a tap on a question (Delete? in the Paused list) is never 'outside'
   document.addEventListener('pointerdown', e => { ['file card', 'add system', 'scan'].filter(k => !(k === 'scan' && document.querySelector('#proof-scanhist[data-panel]'))).concat(pEngine() && !(e.target.closest && e.target.closest('#proof-ask')) ? PANEL_DEFS.filter(d => d[5]).map(d => d[0]).filter(k => !pOpener(k, e.target)) : []).forEach(k => { const o = pOpen[k]; if (!o || !pVisible(o.el) || pSet(k).outside !== 'yes' || o.el.contains(e.target) || (e.target.closest && e.target.closest('#proof-pdim'))) return; try { pDef(k)[4](); } catch (x) {} setTimeout(panelsScan, 0); }); }, true);
   // 1.27.0 (Container Engine Prompts no. 26, stage A): a pop-up drawn by the main-screen grid (FUNNEL: the grid engine draws it, nothing hand-built).
-  // Panels Inside = grid + Structure rows with Screen 'pop <panel>' -> the engine's own renderCanvas (ENG_RENDER) draws those rows into the box:
+  // Panels Inside = 'pop <panel>' + Structure rows with Screen 'pop <panel>' -> the engine's own renderCanvas (ENG_RENDER) draws those rows into the box:
   // Sections = rows, Columns = columns, Lines = stacks, Cells = cells, Line height / Cell widths = the sizes. Items with Slot 'pop-part' hold the
   // box's parts (today's own buttons, so every tap works as today). An empty part hides its cell (and a Line with only empty parts), like
   // when-filled. Safety: a part with a button that the rows do not hold -> today's box + a note (no button is ever lost).
   // The pop rows never show on the main screen. The engine files are not changed (the main PMI app is byte-same).
   let POP_DRAW = '', POP_NOW = null;
-  { const rv = rowIsVisible; rowIsVisible = function (row) { const v = String((row && row.view) || ''); if (POP_DRAW) return v === POP_DRAW; if (/^pop /.test(v)) return false; return rv.apply(this, arguments); }; }
-  window.EngineSlots['pop-part'] = { render(p) { const k = p.proofKey || '', h = POP_NOW && POP_NOW.parts[k];
-    if (POP_NOW) POP_NOW.used[k] = 1; return '<div class="proof-ppart" data-part="' + esc(k) + '"' + (h ? '' : ' data-empty="1"') + '>' + (h || '') + '</div>'; } };
+  { const rv = rowIsVisible; rowIsVisible = function (row) { const v = String((row && row.view) || ''); if (POP_DRAW) return v === POP_DRAW; if (/^pop /.test(v)) return false;
+    if (document.body.classList.contains('proof-adjusting')) { if (row.isTray) return trayOpen; return !v || v === 'all' || v === currentView; }   // 1.27.2 (no. 32 #1, Danny 20:17): Adjust shows the same rows as the page (Edit shows every screen's rows: the page grew and jumped)
+    return rv.apply(this, arguments); }; }
+  window.EngineSlots['pop-part'] = { render(p) { const k = p.proofKey || '', h = POP_NOW && POP_NOW.parts[k];   // 1.27.2 (no. 32 #2): the cell's Font size / Align show (the box's buttons take them)
+    return '<div class="proof-ppart" data-part="' + esc(k) + '"' + (h ? '' : ' data-empty="1"') + ' style="font-size:' + (Number(p.fontSize) || 15) + 'px;text-align:' + (p.align === 'right' ? 'right' : p.align === 'center' ? 'center' : 'left') + '">' + (h || '') + '</div>'; } };
   const popView = k => String(pSet(k).inside || '');   // Task M29 fix 4: the Screen named in Inside
   const popInside = k => { const v = popView(k); return !!v && popKind(v) === 'pop ' + k && (engineState.rows || []).some(r => r.view === v); };
-  function popGrid(el, k, parts) { if (!popInside(k)) return false;
+  const popWarned = {};
+  function popGrid(el, k, parts) { if (!popInside(k)) { const v = popView(k); if (v && popKind(v) === 'pop ' + k && !popWarned[v]) { popWarned[v] = 1; say('Panels Inside "' + v + '": no Structure rows have that Screen; today\'s box used.', 'warn', 6000); } return false; }   // 1.27.2 (no. 32 #5): a typo Screen says so
     if (!el.isConnected) document.body.appendChild(el);
     const main = document.getElementById('viewport-canvas-frame'), g = document.createElement('div'), H = window.EngineHooks = window.EngineHooks || {}, hk = H.stackHidden, view = popView(k);
     g.className = 'proof-pgrid'; { const old = el.querySelector(':scope > .proof-pgrid'); if (old) old.replaceWith(g); else { el.innerHTML = ''; el.appendChild(g); } }   // 1.27.1: a redraw keeps the Panels bar / resize handle
     POP_DRAW = view; POP_NOW = { parts, used: {} };
-    H.stackHidden = (st, row) => { if (row.view !== view) return typeof hk === 'function' ? hk(st, row) : false; const ps = (st.splits || []).filter(q => q.slot === 'pop-part'); return ps.length > 0 && ps.every(q => !parts[q.proofKey]); };
-    let ok = true; const used = POP_NOW.used;
+    H.stackHidden = (st, row) => { if (row.view !== view) return true; const sp = st.splits || []; return sp.length > 0 && sp.every(q => q.slot === 'pop-part' && !parts[q.proofKey]); };   // 1.27.2 (no. 32 #4, #8): other rows draw nothing; a Line hides only when ALL its cells are empty parts
+    let ok = true;
     try { if (main) main.id = 'proof-main-frame-hold'; g.id = 'viewport-canvas-frame'; ENG_RENDER(); } catch (e) { ok = false; }
     finally { g.removeAttribute('id'); if (main) main.id = 'viewport-canvas-frame'; POP_DRAW = ''; POP_NOW = null; H.stackHidden = hk; try { renderMinimap(); renderSectionButtons(); } catch (e) {} }
-    const lost = Object.keys(parts).filter(n => parts[n] && /<(button|a)[\s>]/.test(parts[n]) && !used[n]);
+    g.querySelectorAll('.grid-row-band').forEach(b => { if (b.style.display === 'none') b.classList.add('proof-pgone'); });   // 1.27.2 (no. 32 #3): what counts is what the box SHOWS (a hidden 2nd design never counts)
+    const used = {}; g.querySelectorAll('.grid-row-band:not(.proof-pgone) .proof-ppart[data-part]').forEach(q => { used[q.dataset.part] = 1; });
+    const lost = Object.keys(parts).filter(n => parts[n] && (/<(button|a)[\s>]/i.test(parts[n]) || n === 'ask text') && !used[n]);   // a button (or the question's words) that the rows do not show
     if (!ok || lost.length) { g.remove(); el.classList.remove('proof-gpop'); if (lost.length) say('Pop-up "' + view + '": ' + lost.join(', ') + ' not in its rows (Structure / Items); today\'s box used.', 'warn', 6000); return false; }
     const RS = engineState.rows || [];   // 1.27.1: one band per row, in row order (before the hidden ones go)
     Array.from(g.children).filter(b => b.classList.contains('grid-row-band')).forEach((b, i) => { if (RS[i] && RS[i].proofPin === 'bottom') b.classList.add('proof-pin-bottom'); });
     g.querySelectorAll('.grid-split-partition[onclick]').forEach(c => { const m = /handleSplitClick\((\d+),\s*(\d+),\s*(\d+),\s*(\d+)/.exec(c.getAttribute('onclick') || ''); if (m) c.dataset.addr = m.slice(1).join(','); });   // 1.27.1: the cell's address, for Adjust
     g.querySelectorAll('.grid-row-band').forEach(b => { if (b.style.display === 'none') { b.remove(); return; } const h = b.style.height; if (h && h !== 'auto') { b.style.minHeight = h; b.style.height = 'auto'; } });
     g.querySelectorAll('.proof-ppart[data-empty]').forEach(q => { const c = q.closest('.grid-split-partition'); if (c) c.remove(); });
-    g.querySelectorAll('[onclick]').forEach(x => x.removeAttribute('onclick'));   // stage A: taps go to the parts' own buttons (tap-to-adjust in pop-ups = 1.27.1)
+    g.querySelectorAll('.grid-stack-row').forEach(s => { if (!s.querySelector('.grid-split-partition')) s.remove(); }); g.querySelectorAll('.grid-row-band').forEach(b => { if (!b.querySelector('.grid-split-partition')) b.remove(); });   // 1.27.2 (no. 32 #8): no empty line / gap left
+    g.querySelectorAll('[onclick]').forEach(x => x.removeAttribute('onclick'));   // taps go to the parts' own buttons (adjusting: core/16 capture click below)
     el.classList.add('proof-gpop'); el.dataset.inside = 'grid'; el.__pop = { k, parts }; return true; }
   // 1.27.1 (no. 26 stage A part 2): adjust INSIDE a grid pop-up. With the Adjust bar open (Tools > Adjust, or the gear's 'One item...'), a tap
   // on a cell of an open grid pop-up selects that cell (its buttons do not act) and the bar changes it like a main-screen cell (Width, Size,
   // Align, Label, Nudge; Save tweaks keeps it). Every redraw of the main screen redraws the open grid pop-ups, so the change shows at once.
   const popAdj = () => document.body.classList.contains('proof-adjusting');
   const popHold = t => popAdj() && !!(t && t.closest && t.closest('#proof-bar, .proof-gpop'));   // a tap on the bar never closes the pop-up being adjusted
-  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop) { const st = el.scrollTop; if (!popGrid(el, k, el.__pop.parts)) { el.remove(); return; } el.scrollTop = st; } }); }
+  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop) { const st = el.scrollTop, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts)) { el.remove(); return; } el.scrollTop = st; Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
   document.addEventListener('click', e => { if (!popAdj()) return; const c = e.target && e.target.closest && e.target.closest('.proof-gpop .grid-split-partition[data-addr]'); if (!c) return;
     e.preventDefault(); e.stopPropagation(); const [r, ci, si, pi] = c.dataset.addr.split(',').map(Number); engineState.activeSelection = { rowIndex: r, containerIndex: ci, stackIndex: si, splitIndex: pi, tier: 'split' };
     try { renderCanvas(); } catch (x) {} try { barSync(); } catch (x) {} }, true);

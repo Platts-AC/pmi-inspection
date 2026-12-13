@@ -1485,6 +1485,25 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.27.2 FIX ROUND ON 1.27.1: NO JUMP IN ADJUST, SIZE / ALIGN SHOW IN POP-UPS, NO LOST BUTTON (Container Engine Brain, Prompts no. 32 row 33; Danny 20:17 + Task row 32 M + Antigravity rows 27 / 31 M), released 2026-12-12; no door change (door 43)
+- No jump (Danny 20:17): Adjust now shows the same rows as the page (Edit showed every screen's rows + the Tools tray, so the page grew above the
+  cell and the scroll place was lost); opening Adjust closes the Tools tray; the keep-in-view step ignores a tall sticky block. Tapping
+  Width / Size / Nudge says 'Tap - / + to change it'. The first Adjust hint names Nudge too.
+- Size / Align show in grid pop-ups: a pop-part cell takes the Items Font size / Align (blank = today's look: 15 px; the question's buttons
+  centred, the rest left); the box's buttons / words follow it.
+- No lost button: the parts a grid pop-up holds are counted from what the box SHOWS (a hidden 2nd design never counts). A button or the
+  question's words ('ask text') not shown = today's box + a message naming the part.
+- Only the pop-up's rows are drawn into it (other rows draw nothing there); a Line hides only when all its cells are empty parts (a fixed label
+  next to an empty part stays); empty lines / Sections leave no gap.
+- Notes: Inside naming a pop Screen with no Structure rows = a message (today's box); Inside on a panel the grid can't draw yet = footer note
+  'this pop-up can't be drawn by the grid yet (only question, gear, field menu)'.
+- The gear menu's note keeps its latest words when the box redraws. No strip of the list shows under a pinned bottom (Freeze bottom).
+- Small: button check case-insensitive; stale 'Inside = grid' comments fixed. Closing Adjust already clears the selection (checked).
+- Tests: new test-proof-gridpop3.js R1-R6 (all 6 fail on 1.27.1, pass now); gridpop2 Q3 now asserts Size + makes the button bigger; gridpop1
+  P8 fixed (it passed on 1.27.1 only because design b silently lost ask 3; now design b holds all 3 buttons). Not added (left to the checkers'
+  wider runs): Q2 reload round-trip / subNudgeY / 0 reset, Q1 at other scroll places, field menu list clicks, more than 6 choices, P7 hash.
+  Short lanes (6 files): all pass except r15 G (needs the old 0.12.0 build, known).
+
 ## 1.27.1 ADJUST INSIDE GRID POP-UPS + PINNED BOTTOM + SUB LABEL NUDGE KEPT (Container Engine Brain, Prompts no. 26 row 27, stage A part 2; Task row 29 M fixes 1 + 2), released 2026-12-12; no door change (door 43)
 - Freeze bottom (Task M29 fix 1): Structure Freeze = bottom on a pop-up Screen's Section (first Line, like Freeze yes) keeps that Section at the
   box's bottom while the box scrolls (e.g. a Close line). Done Container-side (row.proofPin + CSS); the engine is not changed. Freeze bottom
