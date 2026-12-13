@@ -1,4 +1,4 @@
-// DOOR 46 - 2026-12-13 - Tweaks by person and device type (Tweaks columns G Person, H Device type; group looks); test-door-46
+// DOOR 47 - 2026-12-13 - Tweaks: Who can adjust checked, no person / group look without columns G/H, says if the columns are there; test-door-47
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
 // door-35 (proof 0.95.1, Prompts no. 320 item 8; PASTE NEEDED): a cell the sheet's DATA VALIDATION refuses (e.g. Equipment Metering 'TXV/EXV'
@@ -151,7 +151,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-46', DOOR_NO_ = 46;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-47', DOOR_NO_ = 47;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
@@ -284,7 +284,7 @@ function tweaksGet_(p) {
     var sh = tab_(), ext = twExt_(sh), me = String(p.person || '').trim().toLowerCase().slice(0, 80);   // door-46: + this person's rows (all their device types) + the group rows
     var rows = readRows_(sh, twWidth_(sh)).filter(function (r) { var pe = ext ? String(r[6]).trim().toLowerCase() : ''; return (r[0] === dev && !pe) || (ext && pe && ((me && pe === me) || has_(TW_GROUPS_, pe))); })
       .map(function (r) { return { device: r[0], profile: r[1], cell: r[2], prop: r[3], value: r[4], savedAt: r[5], person: ext ? r[6] : '', type: ext ? r[7] : '' }; });
-    return out_({ ok: true, version: SCRIPT_VERSION, device: dev, rows: rows, at: now_() });
+    return out_({ ok: true, version: SCRIPT_VERSION, device: dev, rows: rows, people: ext, at: now_() });   // door-47: people = the Person / Device type columns are there
   } catch (err) { return out_({ ok: false, error: String(err && err.message || err) }); }
 }
 
@@ -302,10 +302,18 @@ function tweaksPost_(b, body) {
     for (var i = 0; i < add.length; i++) { var why = checkRow_(add[i]); if (why) return out_({ ok: false, error: why }); }
     lock.waitLock(10000);
     var sh = tab_(), at = now_(), ext = twExt_(sh), W = ext ? HEAD.length + EXT_HEAD_.length : HEAD.length;
-    var scope = ext && (b.scope === 'person' || b.scope === 'group') ? b.scope : 'device', who = b.who || {}, pe = '', ty = '';   // door-46: no Person columns = door 45 (by device)
+    var who = b.who || {}, pe = '', ty = '', rank = has_(ROLE_RANK_, who.role) ? ROLE_RANK_[who.role] : -1;
+    // door-47 (Container 1.37.1, Antigravity M85 #4): a look by person or for a group is REFUSED without the 2 columns (door 46 saved it by device:
+    // a group look then overwrote this phone's own rows). No scope = by device, as door 45.
+    if ((b.scope === 'person' || b.scope === 'group') && !ext) return out_({ ok: false, version: SCRIPT_VERSION, error: 'the Tweaks tab has no Person / Device type columns (G, H): nothing saved', noPeople: true });
+    var scope = b.scope === 'person' || b.scope === 'group' ? b.scope : 'device';
+    // door-47 (Antigravity M85 #2): Settings 'Who can adjust' (blank / everyone = all) is checked here too, for every save and clear
+    var adj = settingOf_(ss_(), 'Who can adjust'), need = adj ? seeRank_(adj) : 0;
+    if (need > 0 && rank < need) return out_({ ok: false, version: SCRIPT_VERSION, error: (who.email || 'you') + ' (' + (who.role || '?') + ') may not adjust (Settings: Who can adjust = ' + adj.slice(0, 20) + ').', needAdjust: true, role: who.role });   // not needRole: a tech may still save calls
     if (scope === 'person') { pe = String(who.person || who.email || '').trim().slice(0, 80); ty = twType_(b.type); if (!pe) return out_({ ok: false, error: 'no person (sign in first)' }); if (!ty) return out_({ ok: false, error: 'unknown device type' }); }
     if (scope === 'group') { pe = String(b.group || '').trim().toLowerCase(); ty = b.type ? twType_(b.type) : ''; if (!has_(TW_GROUPS_, pe)) return out_({ ok: false, error: 'unknown group "' + pe.slice(0, 20) + '"' });
-      if ((has_(ROLE_RANK_, who.role) ? ROLE_RANK_[who.role] : -1) < seeRank_(settingOf_(ss_(), 'Who can save looks for a group') || 'owner only')) return out_({ ok: false, version: SCRIPT_VERSION, error: (who.email || 'you') + ' (' + (who.role || '?') + ') may not save a look for a group.', needRole: 'owner', role: who.role }); }
+      if (b.type && !ty) return out_({ ok: false, error: 'unknown device type' });   // door-47 (Antigravity M85 minor): a bad type is refused, not made 'every type'
+      if (rank < seeRank_(settingOf_(ss_(), 'Who can save looks for a group') || 'owner only')) return out_({ ok: false, version: SCRIPT_VERSION, error: (who.email || 'you') + ' (' + (who.role || '?') + ') may not save a look for a group.', needAdjust: true, role: who.role }); }   // door-47: needAdjust, not needRole (that would hold this phone's call saves)
     var old = readRows_(sh, W), low = pe.toLowerCase();
     var mineRow = function (r) { var rp = String(r[6] || '').trim().toLowerCase(), rt = String(r[7] || '').trim().toLowerCase();
       return scope === 'device' ? (r[0] === dev && r[1] === prof && !rp) : (rp === low && rt === ty.toLowerCase() && r[1] === prof); };   // other devices / people / types / profiles stay
@@ -318,7 +326,7 @@ function tweaksPost_(b, body) {
     if (last > 1) sh.getRange(2, 1, last - 1, W).clearContent();   // only columns A to F (A to H with Person + Device type); the Save address right of them stays
     if (all.length) { var rg = sh.getRange(2, 1, all.length, W); rg.setNumberFormat('@'); rg.setValues(all); }
     SpreadsheetApp.flush();
-    return out_({ ok: true, version: SCRIPT_VERSION, device: dev, profile: prof, scope: ext ? scope : undefined, person: pe, type: ty, saved: fresh.length, removed: old.length - keep.length, at: at });
+    return out_({ ok: true, version: SCRIPT_VERSION, device: dev, profile: prof, scope: scope, person: pe, type: ty, saved: fresh.length, removed: old.length - keep.length, at: at });
   } catch (err) {
     return out_({ ok: false, error: String(err && err.message || err) });
   } finally {

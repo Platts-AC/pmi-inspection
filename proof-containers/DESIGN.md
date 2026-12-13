@@ -1485,6 +1485,18 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.37.1 FIX ROUND ON 1.37.0 (Container Engine Prompts no. 88; Antigravity M85 fix-first 1-5, Task M87 blocker, no. 87 badge; Danny 2026-12-13 15:27 'Proceed.'), released 2026-12-13; DOOR 47
+
+- Clear mine, signed in: clears ONLY your own look for this device type (Person + Device type rows). This phone's old rows and the group looks stay on the sheet, and the old phone rows no longer come back in their place (kept on the phone, 'proofc-twmig.v1'). Before: it deleted the phone's old rows and left yours.
+- Settings 'Who can adjust' now also hides / blocks Live / edit, Advanced (the inspector), Clear mine and the section gear menu; door 47 checks it too for every save and clear (a refusal never holds this phone's call saves).
+- Panels 'Who can see' also works for the 9 pop-ups behind the 'Engine popup box' switch while the switch is OFF (e.g. the Paused list). The two-tabs cover is never hidden.
+- Old-door safety: a look by person, or for a group, is sent only when the door answering is 46 or newer AND the Tweaks tab has columns G Person, H Device type (the page learns this from the sheet read; door 47 also says it). Otherwise Save / Clear mine work by this phone's name as before, and 'For: everyone' says 'Not saved (newer door needed)'. Door 47 refuses a person / group save without the columns (door 46 wrote it by device). The one-time copy also runs on the quick start (the phone's saved copy).
+- A group's piece looks (e.g. a label's own size) are no longer counted as your changes (they were copied into your own look on Save).
+- Version badge: this page needs door 47 (was 12, so door 45 said 'up to date'). A tap on the badge asks the door again first; when it does not answer it says 'did NOT answer just now; the last answer this phone heard: ...'. The amber message says to use the pencil on the EXISTING deployment (a new deployment gets a new link). A Reload whose door ping failed adds 'script NOT answering'. Words: Labels door.asking / door.last / door.none / door.old / door.ok / door.how / door.noanswer.
+- Small: Save for also offers viewers; door 47 refuses a group look with an unknown device type.
+- Door 47 (test-script/Code.gs, line 1 '// DOOR 47'): Who can adjust check (needAdjust), no person / group save without columns G/H (noPeople), Tweaks GET answers people true / false, bad group type refused. Paste needed.
+- Tests: test-proof-people2.js (port 12820) D5, D6, C1, C2, A1, V1, O1, Q1, B1 (all fail on 1.37.0); test-proof-people1.js D2 now expects the door-47 refusal.
+
 ## 1.37.0 LOOKS PER PERSON + DEVICE TYPE, ACCESS LEVELS FROM THE SHEET (Container Engine Prompts no. 84; Danny 2026-12-13 13:05 'linked to the phone', 13:22 'Proceed.'), released 2026-12-13; DOOR 46
 
 - A saved look (Tools > Save tweaks, the gear box's Save) belongs to the signed-in PERSON + the DEVICE TYPE (iPhone, Android, iPad, Mac, Windows, ChromeOS, Linux): an iPhone look and an Android look are kept apart; a new phone of the same type gets the person's look. Not signed in = this phone's name as before.
