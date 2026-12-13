@@ -1485,6 +1485,14 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.29.1 FIX ROUND ON 1.29.0 (Antigravity no. 40 M41 fix-first + Task no. 41 M42), released 2026-12-12; no door change (door 43)
+- Grid pop-up Lines no longer stretch when one Line holds tall words (3 photos made the Photos title / Take / status / Close Lines
+  180-200 px tall above the photos; many scan lines stretched Scan history's < > / photo / facts Lines). Each Line's sheet share is now
+  measured before any words can stretch it (M41 #1).
+- A redraw of the page never redraws a pop-up while you type in it: a photo note being typed is kept, keyboard stays (M41 #2, M42).
+- Photo label chips keep 13 px centred; the Photos X is centred; the call line under the title is dim and cut with ... (M41 #3).
+- Tests: gridpop6 U7 now checks the cell's own div (fails on 1.28.1); new U11-U13 (fail on 1.29.0). Short set 10 files 89/0. Engine unchanged.
+
 ## 1.29.0 PHOTOS BOX + SCAN HISTORY DRAWN BY THE GRID (Container Engine, Sheet controls Part D + Prompts row 40 leftovers + Antigravity no. 37 M38 + Task no. 38 M39), released 2026-12-12; no door change (door 43)
 - The Photos box and Scan history can now be drawn by the main-screen grid (Panels Inside = 'pop photos' / 'pop scan history'; blank =
   today's box exactly). Photos parts: photos title / call / x / take / album / all / status / list (the photo tiles, one part; no photos =

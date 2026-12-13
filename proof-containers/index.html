@@ -1015,11 +1015,12 @@ body.light-theme #proof-gmenu{background:#f8fafc;color:#0f172a}body.light-theme 
 .proof-gpop .proof-pgrid .grid-container-cell,.proof-gpop .proof-pgrid .grid-stack-row,.proof-gpop .proof-pgrid .grid-split-partition{background:none!important;border:0!important;box-shadow:none!important;outline:0!important;margin:0!important;padding:0!important;min-width:0;min-height:0;overflow:visible}
 .proof-gpop .proof-pgrid .grid-container-cell{display:flex;flex-direction:column;gap:8px}.proof-gpop .proof-pgrid .grid-stack-row{display:flex;flex-direction:row;gap:8px}
 .proof-gpop .proof-pgrid .grid-split-partition{display:flex;align-items:stretch}.proof-gpop .proof-pgrid .grid-split-partition > div{display:flex;width:100%}
+.proof-gpop .proof-ppart > button.pp-x:not(.pp-sub){text-align:center!important}#proof-photosbox .pp-call{display:block;opacity:.8;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* 1.29.1 (Antigravity M41 #3): photo label chips keep 13 px centred, the X centred, the call line dim + cut with ... */
 .proof-gpop .proof-pgrid .grid-row-band.proof-pin-top{position:sticky!important;top:calc(var(--pframe,0px) - 12px);z-index:3;background:inherit!important}
 .proof-gpop:has(> .proof-pbar) .proof-pgrid .grid-row-band.proof-pin-top{top:calc(var(--pframe,0px) + 32px)}
 .proof-gpop .proof-pgrid .grid-row-band.proof-pin-bottom{position:sticky!important;bottom:calc(var(--pframe,0px) - 12px);z-index:3;background:inherit!important;padding-top:6px!important;padding-bottom:12px!important;margin-bottom:-12px!important}
 .proof-gpop .proof-pgrid .grid-row-band:not(.proof-pin-bottom){isolation:isolate}   /* 1.27.2 (no. 32 #7): a cell's own layer (z 5) never shows over the pinned bottom */
-.proof-gpop .proof-ppart > *:not(.pp-sub):not(.pp-from),.proof-gpop .proof-ppart button,.proof-gpop .proof-ppart .pg-step span{font-size:inherit!important;text-align:inherit!important}   /* 1.28.0 (no. 34 #3): every part's words follow its cell (blank Font size = today's size per part, core/01 POP_FS) */
+.proof-gpop .proof-ppart > *:not(.pp-sub):not(.pp-from),.proof-gpop .proof-ppart button:not(.pp-chip),.proof-gpop .proof-ppart .pg-step span{font-size:inherit!important;text-align:inherit!important}   /* 1.28.0 (no. 34 #3): every part's words follow its cell (blank Font size = today's size per part, core/01 POP_FS) */
 #proof-pick.proof-gpop{overflow-y:auto;overscroll-behavior:contain}   /* 1.28.1 (Antigravity 2B): the grid comments list scrolls as a whole (Done always reachable) */
 body:not(.proof-adjusting) .proof-gpop .grid-split-partition,body:not(.proof-adjusting) .proof-gpop .grid-stack-row,body:not(.proof-adjusting) .proof-gpop .grid-container-cell,body:not(.proof-adjusting) .proof-gpop .grid-split-partition > div:not([style*=background]),body:not(.proof-adjusting) .proof-gpop .grid-row-band{background-color:transparent!important;-webkit-tap-highlight-color:transparent}   /* 1.28.1 (no. 37 #2): no shaded cell after a touch */
 .proof-pbar .pg-x{margin-left:6px;min-width:36px;min-height:32px;border-radius:8px;border:1px solid var(--th-frame,#2b4f7e);background:transparent;color:inherit;font:600 16px system-ui,sans-serif;cursor:pointer}   /* 1.28.1 (no. 37 #3): the Panels X */
@@ -4314,7 +4315,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.29.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.29.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4324,7 +4325,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.29.0', stamp: '2026-12-12 22:37:28', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.29.1', stamp: '2026-12-12 23:19:21', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10838,7 +10839,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.29.0';
+  const PROOF_VERSION = '1.29.1';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -18436,13 +18437,16 @@ PROOF_MODULES.define('autofill-test', core => {
     const RS = engineState.rows || [];   // 1.27.1: one band per row, in row order (before the hidden ones go)
     Array.from(g.children).filter(b => b.classList.contains('grid-row-band')).forEach((b, i) => { if (RS[i] && RS[i].proofPin === 'bottom') b.classList.add('proof-pin-bottom'); else if (RS[i] && RS[i].sticky) b.classList.add('proof-pin-top'); });   // 1.29.0: Freeze yes = the Section stays at the box's top while it scrolls (Scan history's title row)
     g.querySelectorAll('.grid-split-partition[onclick]').forEach(c => { const m = /handleSplitClick\((\d+),\s*(\d+),\s*(\d+),\s*(\d+)/.exec(c.getAttribute('onclick') || ''); if (m) c.dataset.addr = m.slice(1).join(','); });   // 1.27.1: the cell's address, for Adjust
+    // 1.29.1 (Antigravity M41 #1): each Line's sheet share is measured while its Section still has the sheet's height and no Line's words can stretch
+    // the others (a tall photo list or many scan lines used to blow up the title / buttons / nav Lines); the share is the least the Line takes
+    el.classList.add('proof-gpop'); const share = new Map();
+    if (g.getClientRects().length) { const ss = Array.from(g.querySelectorAll('.grid-stack-row')); ss.forEach(x => { x.style.minHeight = '0px'; x.style.overflow = 'hidden'; }); ss.forEach(x => share.set(x, x.getBoundingClientRect().height)); ss.forEach(x => { x.style.minHeight = ''; x.style.overflow = ''; }); }
     g.querySelectorAll('.grid-row-band').forEach(b => { if (b.style.display === 'none') { b.remove(); return; } const h = b.style.height; if (h && h !== 'auto') { b.style.minHeight = h; b.style.height = 'auto'; } });
     g.querySelectorAll('.proof-ppart[data-empty]').forEach(q => { const c = q.closest('.grid-split-partition'); if (c) c.remove(); });
     g.querySelectorAll('.grid-stack-row').forEach(s => { if (!s.querySelector('.grid-split-partition')) s.remove(); }); g.querySelectorAll('.grid-row-band').forEach(b => { if (!b.querySelector('.grid-split-partition')) b.remove(); });   // 1.27.2 (no. 32 #8): no empty line / gap left
     g.querySelectorAll('[onclick]').forEach(x => x.removeAttribute('onclick'));   // taps go to the parts' own buttons (adjusting: core/16 capture click below)
     // 1.28.1 (no. 37 #1): a Line grows to fit its words (the sheet's Line height is the least it takes), so wrapped text never runs into the next Line
-    el.classList.add('proof-gpop');   // 1.29.0 (Antigravity M38): the pop-up's own gaps count BEFORE the Lines are measured (no shrink on the first redraw)
-    if (g.getClientRects().length) Array.from(g.querySelectorAll('.grid-stack-row')).map(s => [s, s.getBoundingClientRect().height]).forEach(([s, h]) => { s.style.flex = '0 0 auto'; s.style.minHeight = Math.round(h) + 'px'; s.style.height = 'auto'; });
+    if (share.size) Array.from(g.querySelectorAll('.grid-stack-row')).forEach(s => { s.style.flex = '0 0 auto'; s.style.minHeight = Math.round(share.get(s) || 0) + 'px'; s.style.height = 'auto'; });   // 1.29.0 (Antigravity M38): measured with the pop-up's own gaps (class set above)
     if (st0) el.scrollTop = st0;   // 1.28.1 (Task M37): a redraw (Delete, a tick) keeps the scroll place
     el.classList.add('proof-gpop'); el.dataset.inside = 'grid'; el.__pop = { k, parts, list }; el.dataset.popShown = String(maxN); return true; }
   // 1.27.1 (no. 26 stage A part 2): adjust INSIDE a grid pop-up. With the Adjust bar open (Tools > Adjust, or the gear's 'One item...'), a tap
@@ -18450,7 +18454,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // Align, Label, Nudge; Save tweaks keeps it). Every redraw of the main screen redraws the open grid pop-ups, so the change shows at once.
   const popAdj = () => document.body.classList.contains('proof-adjusting');
   const popHold = t => popAdj() && !!(t && t.closest && t.closest('#proof-bar, .proof-gpop'));   // a tap on the bar never closes the pop-up being adjusted
-  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu'], ['paused calls', 'proof-paused'], ['follow-ups', 'proof-follow'], ['pick list', 'proof-pick'], ['photos', 'proof-photosbox'], ['scan history', 'proof-scanhist']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop && pVisible(el)) {   /* 1.28.1 (Antigravity 6C): a hidden box is not redrawn */ const st = el.scrollTop, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts, el.__pop.list)) { el.remove(); return; } el.scrollTop = st; Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
+  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu'], ['paused calls', 'proof-paused'], ['follow-ups', 'proof-follow'], ['pick list', 'proof-pick'], ['photos', 'proof-photosbox'], ['scan history', 'proof-scanhist']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop && pVisible(el) && !(document.activeElement && el.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) {   /* 1.29.1 (Antigravity M41 #2, Task M42): never redrawn while typing in it (a photo note is kept) */   /* 1.28.1 (Antigravity 6C): a hidden box is not redrawn */ const st = el.scrollTop, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts, el.__pop.list)) { el.remove(); return; } el.scrollTop = st; Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
   document.addEventListener('click', e => { if (!popAdj()) return; const c = e.target && e.target.closest && e.target.closest('.proof-gpop .grid-split-partition[data-addr]'); if (!c) return;
     e.preventDefault(); e.stopPropagation(); const [r, ci, si, pi] = c.dataset.addr.split(',').map(Number); engineState.activeSelection = { rowIndex: r, containerIndex: ci, stackIndex: si, splitIndex: pi, tier: 'split' };
     try { renderCanvas(); } catch (x) {} try { barSync(); } catch (x) {} }, true);
