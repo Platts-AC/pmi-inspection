@@ -4318,7 +4318,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.31.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.31.3", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4328,7 +4328,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.31.2', stamp: '2026-12-13 03:51:13', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.31.3', stamp: '2026-12-13 04:21:35', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10851,7 +10851,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.31.2';
+  const PROOF_VERSION = '1.31.3';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -11085,7 +11085,7 @@ PROOF_MODULES.define('autofill-test', core => {
     'scan.unread': ['Not read', '0.95.1 Scan: a picture whose read never came back'], 'scan.readagain': ['Read again', '0.95.1 Scan: read that picture again (pick how)'],
     'scan.letdecide': ['Let it decide', '0.95.1 Scan: Rescan / Read again without a kind'], 'scan.bysize': ['by size', '0.95.1 Scan: amps put on a motor by their size (check it)'],
     'scan.goesto': ['Goes to:', '0.95.1 Scan: the box choice of a line'], 'scan.otherbox': ['Other box\u2026', '0.95.1 Scan: every Entry box'], 'scan.skip': ['Skip', '0.95.1 Scan: leave the line out'],
-    'scan.dup': ['two values: pick one', '0.95.1 Scan: two lines for the same box'], 'scan.dupphoto': ['photo {n}', '1.31.2 Scan: the photo a "pick one" value came from (tap = see it)'], 'scan.check': ['check', '0.95.1 Scan: a line temperature that does not fit its saturation'],
+    'scan.dup': ['two values: pick one', '0.95.1 Scan: two lines for the same box'], 'scan.zero': ['Nothing read from that photo: tap Read again on it.', '1.31.3 Scan: a photo read that returned no lines (the photo shows Not read + Read again)'], 'scan.zerotap': ['Tap Read again on the photo.', '1.31.3 Scan: after Nothing read: {why}'], 'scan.dupphoto': ['photo {n}', '1.31.2 Scan: the photo a "pick one" value came from (tap = see it)'], 'scan.check': ['check', '0.95.1 Scan: a line temperature that does not fit its saturation'],
     'scan.chkline': ['Fieldpiece {fp}, calc {calc}', '0.95.1 Scan: a SH / SC read from the screen against the app\u2019s own'], 'scan.chkdiff': ['more than 1 \u00b0F apart', '0.95.1 Scan: the check differs'],
     'scan.ampsline': ['Amps (running)', '0.95.1 Scan: the amps of a capacitor screen with no volts = a running draw'], 'scan.chktick': ['Tick to put this reading in {box} as measured.', '0.98.0 Scan: a Fieldpiece SH / SC line (no. 326 B)'], 'scan.chkon': ['Goes into {box} as measured (the calculation is not used).', '0.98.0 Scan: a ticked SH / SC line'],
     'scan.kepthist': ['The photos are kept in History.', '0.95.1 Scan: after Fill'],
@@ -14010,10 +14010,14 @@ PROOF_MODULES.define('autofill-test', core => {
   // f: a tag's model and product number that disagree in their shared characters (both 'check')
   function scanPlaus2(rows, lines, read) { const num = v => { const n = Number(scanNum(v)); return isFinite(n) ? n : null; };
     const refr = lines.some(l => /superheat|subcool|suction|liquid|saturat|vapor|\bsst\b|\bslt\b|\bsh\b|\bsc\b/i.test(l.lab));
+    const airDb = re => rows.some(r => r.t && r.t.k === 'f' && !r.t.weak && re.test(r.lab) && /dry\s*bulb|\bdb\b/i.test(r.lab)), airBoth = airDb(/return/i) && airDb(/supply/i);   // 1.31.3
     // 1.17.0 h: the same for every screen: the box must fit the PRINTED name (door 38); with no printed words, any air dry bulb off a refrigerant screen
     rows.forEach(r => { if (r.plaus || r.cap || !r.t || r.t.k !== 'f') return; const F = scanFieldOf(r.t.id), nm = String((F && F.name) || '') + ' ' + r.lab; if (!/dry\s*bulb|\bdb\b|air\s*temp/i.test(nm) || /outdoor|ambient|wet/i.test(nm)) return;
       const side = /return/i.test(nm) ? 'return' : /supply/i.test(nm) ? 'supply' : '', pw = String(r.printed || '').toLowerCase();
-      if (pw ? (side && pw.indexOf(side) < 0) : refr) r.plaus = 'air'; });
+      // 1.31.3 (Danny 2026-12-13 dry run 2: Air Side RETURN / SUPPLY columns, printed 'Dry Bulb' under each): one read that gives BOTH a return and a
+      // supply dry bulb read the column headers: trusted (ticked), unless the printed words name the OTHER side
+      const other = side === 'return' ? 'supply' : side === 'supply' ? 'return' : '', both = side && airBoth;
+      if (pw ? (side && pw.indexOf(side) < 0 && !(both && pw.indexOf(other) < 0)) : (refr && !both)) r.plaus = 'air'; });
     // 1.17.0 e: Max fuse below MCA, or MCA below RLA (same voltage column) = both 'check'
     if (read && read.kind === 'tag') { const by = re => rows.filter(r => !r.cap && re.test(r.lab + ' ' + (r.printed || '')) && !/heat\s*kit|heater/i.test(r.lab)), pairs = (A, B) => A.forEach(a => B.forEach(b => { if ((a.volts || '') !== (b.volts || '')) return; const x = num(a.val), y = num(b.val); if (x != null && y != null && x < y) [a, b].forEach(r => { if (!r.plaus) r.plaus = 'order'; }); }));
       // (Task no. 353 B2, Danny 10:29) only STRICTLY below; nothing at all when the tag shows no RLA (an air handler); two compressors (two RLA values) = no MCA / RLA compare
@@ -14243,7 +14247,9 @@ PROOF_MODULES.define('autofill-test', core => {
       return fin();
       function fin() {
       const tx = Array.isArray(d.items) ? d.items.map(x => x.label + ': ' + x.value + (x.volts ? ' [' + x.volts + ' V]' : '') + (x.sure === false ? ' [unsure]' : '')).join('\n') : d.text;
-      scanAdd(k2 === 'daylist' ? d.text : tx, m2, S0); if (again && again.short) { S0.status = nOf(d) ? T('scan.twiceok', { n: nOf(d) }) : T('scan.empty', { why: String(d.reason || '').trim() || '-' }); S0.paint && S0.paint(); } else if (Array.isArray(d.items) && !d.items.length && String(d.reason || '').trim()) { S0.status = T('scan.empty', { why: String(d.reason).trim() }); S0.paint && S0.paint(); } return true; } },   /* 1.16.0: still empty = 'Nothing read' + the reader's reason */
+      scanAdd(k2 === 'daylist' ? d.text : tx, m2, S0); if (again && again.short) { S0.status = nOf(d) ? T('scan.twiceok', { n: nOf(d) }) : T('scan.empty', { why: String(d.reason || '').trim() || '-' }); S0.paint && S0.paint(); } else if (Array.isArray(d.items) && !d.items.length && String(d.reason || '').trim()) { S0.status = T('scan.empty', { why: String(d.reason).trim() }); S0.paint && S0.paint(); }
+        if (mode === 'photo' && k2 !== 'daylist' && !nOf(d)) { scanUnread(S0, m2, readId); S0.status = String(d.reason || '').trim() ? T('scan.empty', { why: String(d.reason).trim() }) + ' ' + T('scan.zerotap') : T('scan.zero'); S0.paint && S0.paint(); }   // 1.31.3 (Danny's capacitor photo 'Read as: ? · 0 lines'): an empty photo read = 'Not read' + Read again on that photo, and the status says so
+        return true; } },   /* 1.16.0: still empty = 'Nothing read' + the reader's reason */
       e => { if (S0.gen !== gen || S0.callRef !== call) return false; S0.pend = { mode, extra, kind, meta, readId }; S0.status = T('scan.noanswer'); scanUnread(S0, meta, readId); return false; })
       .then(x => { S0.busy = Math.max(0, S0.busy - 1); S0.paint && S0.paint(); return x; }); }
   const scanMinLines = k => { const m = {}; String(setOf('scan min lines') || '').split(',').forEach(p => { const x = /^\s*([a-z]+)\s+(\d+)\s*$/i.exec(p); if (x) m[x[1].toLowerCase()] = Number(x[2]); }); return m[String(k || 'other').toLowerCase()] || 0; };

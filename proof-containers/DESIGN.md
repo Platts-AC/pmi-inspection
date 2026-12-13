@@ -1485,6 +1485,16 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.31.3 SCAN FIXES FROM DANNY'S DRY RUN 2 (Danny 2026-12-13 04:10 'Go ahead. Proceed'), released 2026-12-13; no door change (door 43)
+- Air side: one read that gives BOTH a Return and a Supply Dry Bulb (a Fieldpiece Air Side table with RETURN / SUPPLY columns, printed
+  'Dry Bulb' under each) is trusted: ticked, no 'check: which air? (a refrigerant screen)', even with the refrigerant side on the same photo.
+  A lone air dry bulb off a refrigerant screen, or printed words naming the OTHER side, still get the check.
+- A photo read that comes back with no lines ('Read as: ? · 0 lines') now marks that photo 'Not read' + 'Read again' (and Scan history
+  'not read'); the status says 'Nothing read from that photo: tap Read again on it.' New label keys scan.zero, scan.zerotap.
+- Capacitor box with Under load picked: SHEET ONLY, no code. Live Settings 'Capacitor box shows' both -> report choice (1.06 setting):
+  the main-screen uF box shows the Bench / Under load / Both pick; the other reading stays saved (switching back to Both brings it back).
+- Tests: test-proof-scan5.js X4-X5 (fail 2/2 on 1.31.2). Engine unchanged.
+
 ## 1.31.2 SCAN FIXES FROM DANNY'S DRY RUN (Danny 2026-12-13 03:40 'Go ahead and fix this thing if you can'), released 2026-12-13; no door change (door 43)
 - Work order: a 1-2 digit number after a dash stays in the customer name ('Made-up Financial-2' = their 2nd site, not Unit 2, and no '#2'
   in the address). '-101', '-PH1', '-12A' are still units. (Code rule, no sheet key yet: no Settings row says which suffixes are units.)
