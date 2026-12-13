@@ -1249,11 +1249,11 @@ body.light-theme .proof-box{color:#0f172a}
 #proof-gmenu.proof-gscope .pb-mid .pb-chg{font-size:11px;color:#94a3b8;font-weight:500}
 #proof-gmenu.proof-gscope .pb-mid.changed{background:#7c2d12;border-color:#f97316}
 #proof-gmenu.proof-gscope .pb-mid.changed .pb-chg{color:#fed7aa}
-#proof-gmenu.proof-gscope .pb-mid .pb-num{display:none}
-#proof-gmenu.proof-gscope .pb-mid .pb-chg{font-size:18px;color:inherit}
+#proof-gmenu.proof-gscope.pb-change-only .pb-mid .pb-num{display:none}
+#proof-gmenu.proof-gscope.pb-change-only .pb-mid .pb-chg{font-size:18px;color:inherit}
 #proof-gmenu.proof-gscope .pb-dot{flex:0 0 44px;display:flex;align-items:center;justify-content:center;padding:0}
 #proof-gmenu.proof-gscope .pb-dot i{display:block;width:12px;height:12px;border-radius:50%;background:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.25)}
-#proof-gmenu.proof-gscope .proof-ppart[data-part="gear options"]{min-height:60px}#proof-gmenu.proof-gscope .pb-groups,#proof-gmenu.proof-gscope .pb-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#proof-gmenu.proof-gscope .pg-map{font-size:12px;opacity:.8;overflow-wrap:anywhere}#proof-gmenu.proof-gscope [data-pb="group"][hidden],#proof-bar [data-pb="group"][hidden]{display:none!important}
+#proof-gmenu.proof-gscope .proof-ppart[data-part="gear options"]{min-height:60px}#proof-gmenu.proof-gscope .pb-groups,#proof-gmenu.proof-gscope .pb-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#proof-gmenu.proof-gscope .pg-map{font-size:12px;opacity:.8;overflow-wrap:anywhere}#proof-gmenu.proof-gscope [data-pb="group"][hidden],#proof-bar [data-pb="group"][hidden]{display:none!important}body.proof-gkeep #viewport-canvas-frame .grid-split-partition :not(.proof-gear):not(.proof-gear *){pointer-events:none!important}body.proof-gkeep #viewport-canvas-frame .proof-gband .grid-split-partition[data-pid]{outline:1px dashed rgba(148,163,184,.55);outline-offset:-1px;cursor:pointer}body.proof-gkeep #viewport-canvas-frame .grid-split-partition.proof-gsel{outline:2px solid #f59e0b!important;outline-offset:-1px}
 /* 0.53.0 light theme, made by lightgen.py from the rules above */
 body.light-theme #viewport-canvas-frame .proof-face{border:1px solid #bacade!important;background-color:#f0f5fc!important}
 body.light-theme #viewport-canvas-frame .proof-piece{color:#415670!important}
@@ -4365,7 +4365,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.32.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.32.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4375,7 +4375,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.32.0', stamp: '2026-12-13 05:26:12', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.32.1', stamp: '2026-12-13 06:26:13', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10898,7 +10898,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.32.0';
+  const PROOF_VERSION = '1.32.1';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -14861,23 +14861,18 @@ PROOF_MODULES.define('autofill-test', core => {
   const popHasPart = (k, part) => { const v = popView(k); return !!v && (engineState.rows || []).some(r => r.view === v && (r.containers || []).some(c => (c.stacks || []).some(st => (st.splits || []).some(q => q.slot === 'pop-part' && q.proofKey === part)))); };
   function gearUnscope(fromBar) { const g = gearScope; if (!g) return; gearScope = null; const b = makeBar(), top = b.querySelector('.pb-top');
     if (g.sel && top) top.insertBefore(g.sel, top.firstChild); [g.groups, g.body, g.foot].forEach(n => { if (n) b.appendChild(n); });
-    if (g.el && g.el.isConnected) g.el.remove(); if (g.onScroll) document.removeEventListener('scroll', g.onScroll, true); if (!fromBar && barOpen) closeBar(); try { gearSpace(); } catch (e) {} }
+    if (g.el && g.el.isConnected) g.el.remove(); if (!fromBar && barOpen) closeBar(); try { gearMark(); } catch (e) {} }
   function gearSync(p) { const g = gearScope; if (!g) return; const nm = p ? (p.label || (p.proofField && p.proofField.name) || p.proofId) : '';
     if (g.title) g.title.textContent = p ? g.name + ' \u00b7 ' + nm : g.name + ': whole section';
     const sl = document.getElementById('pb-sel'); if (sl) sl.textContent = p ? 'Selected: ' + nm : 'Tap a piece in ' + g.name;
     if (g.map) { const fd = p && p.proofField, lab = p ? (p.proofLabel || p.label || '') : '', act = p && p.clickAction && p.clickAction !== 'none' ? p.clickAction : '';
-      g.map.textContent = p ? 'Field: ' + (fd ? (fd.name || fd.id) : '-') + ' \u00b7 Label: ' + (lab || '-') + ' \u00b7 Action: ' + (act || '-') : ''; } }
-  // 1.32.0: Start at 'section': the section's pieces move down under the box (a gap after its heading the box's height), so none is covered at first
-  function gearSpace() { const o = document.getElementById('proof-gmenu'), on = !!(o && o.isConnected && o.__anchor && pSet('gear').start === 'section'), hd = on ? o.__anchor() : null;
-    document.querySelectorAll('#viewport-canvas-frame .proof-gspacer').forEach(x => { if (hd && x.previousElementSibling === hd) return; const b = x.closest('.grid-row-band'); x.remove(); if (b && b.dataset.gh0 != null) { b.style.height = b.dataset.gh0; delete b.dataset.gh0; } });
-    if (!hd || !hd.parentElement) return; const b = hd.closest('.grid-row-band'), gap = Math.round(o.getBoundingClientRect().height) + 6; let sp = hd.nextElementSibling;
-    if (!sp || !sp.classList.contains('proof-gspacer')) { sp = document.createElement('div'); sp.className = 'proof-gspacer'; sp.setAttribute('aria-hidden', 'true'); hd.after(sp); }
-    if (sp.dataset.gap !== String(gap)) { sp.dataset.gap = String(gap); sp.style.flex = '0 0 ' + gap + 'px'; }
-    if (b) { if (b.dataset.gh0 == null) b.dataset.gh0 = b.style.height || ''; const h0 = parseFloat(b.dataset.gh0); if (h0) b.style.height = (h0 + gap) + 'px'; } }   // 1.32.0: a gap the box's height after the section's heading (the band grows by it; its Lines keep their sizes)
-  function closeGMenu() { if (gearScope) { gearUnscope(); gearSpace(); return; } const o = document.getElementById('proof-gmenu'); if (o) o.remove(); gearSpace(); }
+      g.map.textContent = p ? 'Field: ' + (fd ? (fd.name || fd.id) : '-') + ' \u00b7 Label: ' + (lab || '-') + ' \u00b7 Action: ' + (act || '-') : ''; } try { gearMark(); } catch (e) {} }
+  // 1.32.1 (Danny 05:37: no gap, nothing moves): Start at 'section' = the box FLOATS over the page, opened under its section's heading once;
+  // the page is never pushed down and the box does not follow the page (it stays where it is or where it is dragged)
+  function closeGMenu() { if (gearScope) { gearUnscope(); return; } const o = document.getElementById('proof-gmenu'); if (o) o.remove(); }
   function openGMenu(ri, plain) { closeGMenu(); try { closeFMenu(); closeAsk(); } catch (e) {} const row = engineState.rows[ri]; if (!row) return;
     const scoped = !plain && popInside('gear') && popHasPart('gear', 'gear options');
-    if (scoped) { if (!barOpen) openBar(); engineState.activeSelection = null; }
+    if (scoped) { if (barOpen) closeBar(); openBarKeep(); engineState.activeSelection = null; }   // 1.32.1: the page stays live (no Edit switch)
     const el = document.createElement('div'); el.id = 'proof-gmenu'; el.setAttribute('role', 'dialog'); el.dataset.row = String(ri);
     el.__anchor = () => { const b = document.querySelectorAll('#viewport-canvas-frame .grid-row-band')[ri], h = b && b.querySelector('.grid-stack-row'); return h || b || null; };   // 1.32.0: Panels Start at 'section'
     const st = (w, t) => '<div class="pg-step"><span>' + t + '</span><button type="button" data-g="' + w + ':-1" aria-label="' + t + ' smaller">−</button><button type="button" data-g="' + w + ':1" aria-label="' + t + ' bigger">+</button></div>';
@@ -14889,9 +14884,8 @@ PROOF_MODULES.define('autofill-test', core => {
       gearScope = { ri, el, name: nm, title: t, map: mp, sel: b.querySelector('#pb-sel'), groups: b.querySelector('.pb-groups'), body: b.querySelector('.pb-body'), foot: b.querySelector('.pb-foot') };
       Object.assign(parts, { 'gear title': t, 'gear selected': gearScope.sel, 'gear groups': gearScope.groups, 'gear options': gearScope.body, 'gear save': gearScope.foot, 'gear mapping': mp }); delete parts['gear one'];
       b.style.display = 'none'; wireBar(el); }
-    if (!popGrid(el, 'gear', parts)) { if (scoped) { gearUnscope(); say('The gear box could not hold the Adjust parts; today\'s gear used.', 'warn', 5000); el.remove(); return openGMenu(ri, true); } el.innerHTML = POP_PARTS['pop gear'].map(n => parts[n]).join(''); }
-    if (scoped) { el.classList.add('proof-gscope'); try { barSync(); } catch (e) {} const onScroll = () => { if (!gearScope || gearScope.el !== el) return; cancelAnimationFrame(onScroll.f); onScroll.f = requestAnimationFrame(() => { try { if (pSet('gear').start === 'section') pGeom(el, 'gear'); } catch (e) {} }); }; gearScope.onScroll = onScroll; document.addEventListener('scroll', onScroll, true); }
-    else if (pSet('gear').start === 'section') { const onScroll = () => { if (!el.isConnected) { document.removeEventListener('scroll', onScroll, true); return; } cancelAnimationFrame(onScroll.f); onScroll.f = requestAnimationFrame(() => { try { pGeom(el, 'gear'); } catch (e) {} }); }; document.addEventListener('scroll', onScroll, true); }
+    if (!((plain && popHasPart('gear', 'gear options')) ? false : popGrid(el, 'gear', parts))) { if (scoped) { const why = POP_WHY; gearUnscope(); el.remove(); say('The gear box could not be drawn from its rows' + (why ? ' (' + why + ')' : '') + '; today\'s gear used.', 'warn', 6000); return openGMenu(ri, true); }   /* 1.32.1: the real reason, once; rows made for the Adjust parts never fall back to a grid that asks for 'gear one' (today's box instead) */ el.innerHTML = POP_PARTS['pop gear'].map(n => parts[n]).join(''); }
+    if (scoped) { el.classList.add('proof-gscope'); el.classList.toggle('pb-change-only', !!(bar && bar.classList.contains('pb-change-only'))); try { barSync(); } catch (e) {} }   // 1.32.1: no scroll-follow (the box stays where it is)
     el.addEventListener('click', e => { const b = e.target.closest('[data-g]:not([data-pb])'); if (!b) return; e.stopPropagation(); const g = b.dataset.g;
       if (g === 'close') { closeGMenu(); return; }
       if (g === 'one') { if (!el.classList.contains('proof-gpop')) closeGMenu(); /* 1.27.1: a grid gear menu stays open, so its own cells can be adjusted too */ try { window.EngineActions['proof-adjust'](); } catch (x) {} say('Tap the cell to adjust.', 'info', 4000); return; }
@@ -14900,10 +14894,19 @@ PROOF_MODULES.define('autofill-test', core => {
       const m = /^(fs|lw|vw):(-?1)$/.exec(g); if (!m) return; const r = secStep(ri, m[1], Number(m[2]));
       const pn = el.querySelector('.pg-now'); if (pn) pn.textContent = r.n ? (row.name || 'Section') + ': ' + r.now + ' (this phone; Save tweaks keeps it).' : 'At its limit.'; });
     document.body.appendChild(el); }
-  // 1.32.0 (no. 60 point 3): while the gear box is scoped, a tap on the page selects only that section's pieces; elsewhere nothing happens
-  document.addEventListener('click', e => { const g0 = gearScope; if (!g0 || !e.target || !e.target.closest || !e.target.closest('#viewport-canvas-frame') || e.target.closest('.proof-gear')) return;
-    const c = e.target.closest('[onclick]'), m = c && /(?:selectTarget|handleSplitClick|handleHeaderStackClick)\((\d+)/.exec(c.getAttribute('onclick') || ''); if (m && Number(m[1]) === g0.ri) return;
-    e.preventDefault(); e.stopPropagation(); try { barNote('Only ' + g0.name + ' while this is open', 'warn'); } catch (x) {} }, true);
+  // 1.32.0 (no. 60 point 3): while the gear box is scoped, a tap on the page picks only that section's pieces; elsewhere nothing happens.
+  // 1.32.1: the page stays live, so the tap never reaches a box (no keyboard, no menu): CSS lets only the piece itself take it (make.py proof-gkeep)
+  const gearBand = () => { const g0 = gearScope; return g0 ? document.querySelectorAll('#viewport-canvas-frame .grid-row-band')[g0.ri] || null : null; };
+  function gearMark() { if (gearScope && currentView !== 'entry') { closeGMenu(); return; }   // 1.32.1 (Task M62): another screen = the section gear box closes
+    const g0 = gearScope, id = g0 ? selectedId() : '', b0 = gearBand();
+    document.querySelectorAll('#viewport-canvas-frame .proof-gsel').forEach(x => { if (!(id && x.dataset.pid === id)) x.classList.remove('proof-gsel'); });
+    document.querySelectorAll('#viewport-canvas-frame .proof-gband').forEach(x => { if (x !== b0) x.classList.remove('proof-gband'); });
+    if (b0) b0.classList.add('proof-gband'); if (id && b0) b0.querySelectorAll('.grid-split-partition[data-pid="' + id + '"]').forEach(x => x.classList.add('proof-gsel')); }
+  window.addEventListener('click', e => { const g0 = gearScope; if (!g0 || !e.target || !e.target.closest || !e.target.closest('#viewport-canvas-frame') || e.target.closest('.proof-gear')) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    const c = e.target.closest('.grid-split-partition[data-pid]'), b = e.target.closest('.grid-row-band');
+    if (!c || b !== gearBand()) { try { barNote('Only ' + g0.name + ' while this is open', 'warn'); } catch (x) {} return; }
+    reselect(c.dataset.pid); try { barSync(); } catch (x) {} gearMark(); }, true);
   document.addEventListener('click', e => { const g = e.target && e.target.closest && e.target.closest('#viewport-canvas-frame .proof-gear'); if (!g) return; e.preventDefault(); e.stopPropagation(); if (Date.now() < tapGuardUntil) return; blurNow(); openGMenu(Number(g.dataset.row)); }, true);
   document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-gmenu'); if (o && !gearScope && !o.contains(e.target) && pOut('gear') && !popHold(e.target) && !(e.target.closest && e.target.closest('.proof-gear'))) { e.preventDefault(); e.stopPropagation(); closeGMenu(); } }, true);
   // 0.51.0 (PART I): how light the grey placeholder text is: Settings 'Placeholder lightness' (0 = dark, 100 = very light; blank = 50), changed on
@@ -16979,9 +16982,18 @@ PROOF_MODULES.define('autofill-test', core => {
     bar.style.display = 'block'; barSync(); placeBar(); decorate(); paintLine();
     lastAction = 'Adjust: tap a box, then pick Width, Size, Align, Wrap, Label or Nudge.';
   }
+  // 1.32.1 (Danny 05:37 'I don't like the things jumping around'): the section gear box adjusts WITHOUT switching the page into Edit
+  // (Edit shows hidden Lines and other screens' rows and drops the live strips, so the page moved). The page stays live and still;
+  // a tap on a piece of that section only picks it (core/08), and the Adjust edits act on the picked piece as in Edit.
+  function openBarKeep() {
+    try { if (!document.querySelector('#proof-wheel.proof-gpop')) closeWheel(); } catch (e) {}
+    makeBar(); barOpen = true; document.body.classList.add('proof-gkeep'); bar.style.display = 'none';
+    try { const a = document.activeElement; if (a && a.blur && a !== document.body) a.blur(); } catch (e) {}
+    lastAction = 'Adjust: tap a box, then pick Width, Size, Align, Wrap, Label or Nudge.';
+  }
   function closeBar(keepEdit) {
     if (gearScope) { try { gearUnscope(true); } catch (e) {} }   // 1.32.0: the bar's parts go back from the section gear box
-    commitLabel(); barOpen = false; document.body.classList.remove('proof-adjusting');
+    commitLabel(); barOpen = false; document.body.classList.remove('proof-adjusting'); document.body.classList.remove('proof-gkeep');
     if (bar) bar.style.display = 'none';
     if (!keepEdit) { engineState.activeSelection = null; if (!isLiveInteraction) toggleInteractionState(); else renderCanvas(); }
     decorate(); paintLine();
@@ -17056,7 +17068,7 @@ PROOF_MODULES.define('autofill-test', core => {
     keepSelectedVisible();
   }
   function keepSelectedVisible() {
-    if (!barOpen) return;
+    if (!barOpen || gearScope) return;   // 1.32.1 (Danny 05:37): with the section gear box open the page never scrolls by itself
     requestAnimationFrame(() => {
       const el = document.querySelector('#viewport-canvas-frame .grid-split-partition.selected-target'); if (!el || !bar) return;
       const r = el.getBoundingClientRect(), barTop = bar.getBoundingClientRect().top;
@@ -18478,7 +18490,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (mode === 'normal' && g.rh != null) { const ph = Math.round(v.h * g.rh / 100), pw = Math.round(v.w * g.rw / 100); Object.assign(el.style, { height: ph + 'px', maxHeight: ph + 'px', width: Math.min(pw, v.w) + 'px', overflowY: 'auto', overscrollBehavior: 'contain' }); if (g.x == null) { el.style.left = v.left + Math.max(0, (v.w - Math.min(pw, v.w)) / 2) + 'px'; el.style.right = 'auto'; } }   // 1.26.6: the corner handle's size (centred sideways unless moved)
     const r = el.getBoundingClientRect(), w = r.width, h = r.height;
     if (g.x != null) { Object.assign(el.style, { left: (v.left + g.x * v.w / 100) + 'px', top: (mode === 'tucked' ? v.bottom - pBarH(el) : v.top + g.y * v.h / 100) + 'px', right: 'auto', bottom: 'auto', width: Math.min(w, v.w) + 'px' }); pKeepH(el, k, h); }   // 0.64.1 (R1): a tucked panel sits on the bottom whatever the screen
-    else if (s.start === 'section' && el.__anchor && el.__anchor()) { const ar = el.__anchor().getBoundingClientRect(); Object.assign(el.style, { top: Math.max(v.top, pMsgB(k), Math.min(ar.bottom, v.bottom - Math.min(h, v.h))) + 'px', bottom: 'auto' }); pKeepH(el, k, h); try { gearSpace(); } catch (e) {} }   // 1.32.0: under its section (kept on the screen)
+    else if (s.start === 'section' && (el.__secTop != null || (el.__anchor && el.__anchor()))) { if (el.__secTop == null) el.__secTop = el.__anchor().getBoundingClientRect().bottom; Object.assign(el.style, { top: Math.max(v.top, pMsgB(k), Math.min(el.__secTop, v.bottom - Math.min(h, v.h))) + 'px', bottom: 'auto' }); pKeepH(el, k, h); }   // 1.32.0: under its section (kept on the screen); 1.32.1: measured ONCE at open, the box floats (the page is not pushed, the box does not follow the page)
     else if (s.start === 'top') { Object.assign(el.style, { top: Math.max(v.top + 8, pMsgB(k)) + 'px', bottom: 'auto' }); pKeepH(el, k, h); }   // 1.26.2 (no. 4): keep the height (scan history); 1.26.3: under the message line
     else if (s.start === 'middle') { Object.assign(el.style, { top: Math.max(v.top, pMsgB(k), v.top + (v.h - h) / 2) + 'px', bottom: 'auto' }); pKeepH(el, k, h); }   // 1.26.2: centred on the height it keeps
     else if (hp && pEng(k)) { el.style.top = 'auto'; const bb = pBotB(el, k); if (bb != null) el.style.bottom = bb + 'px'; pKeepH(el, k, h); }   // 1.26.1 (no. 3, check a): Start at bottom with a height = on the bottom (scan history's CSS top 0 is not kept)
@@ -18600,7 +18612,8 @@ PROOF_MODULES.define('autofill-test', core => {
   const popInside = k => { const v = popView(k); return !!v && popKind(v) === 'pop ' + k && (engineState.rows || []).some(r => r.view === v); };
   const popWarned = POP_WARNED;   // 1.28.0 (no. 34 #5): emptied on every sheet read (core/01)
   const POP_NEED = 'button,a,input,textarea,select', POP_MUST = { 'filter read': 1, 'filter list': 1 };   // 1.30.2 (Task M45): parts the box's own code looks up later must show too   // 1.30.0: an element part holding one of these must show (else today's box)
-  function popGrid(el, k, parts, list) { const st0 = el.scrollTop; if (!popInside(k)) { const v = popView(k); if (v && popKind(v) === 'pop ' + k && !popWarned[v]) { popWarned[v] = 1; say('Panels Inside "' + v + '": no Structure rows have that Screen; today\'s box used.', 'warn', 6000); } return false; }
+  let POP_WHY = '';   // 1.32.1: why the last grid pop-up was not drawn (the gear box says it)
+  function popGrid(el, k, parts, list) { const st0 = el.scrollTop; POP_WHY = ''; if (!popInside(k)) { POP_WHY = 'no rows for ' + popView(k); const v = popView(k); if (v && popKind(v) === 'pop ' + k && !popWarned[v]) { popWarned[v] = 1; say('Panels Inside "' + v + '": no Structure rows have that Screen; today\'s box used.', 'warn', 6000); } return false; }
     if (pSet(k).closex === 'yes' && Object.keys(parts).some(n => /^[a-z-]+ x$/.test(n) && parts[n])) { parts = Object.assign({}, parts); Object.keys(parts).forEach(n => { if (/^[a-z-]+ x$/.test(n)) parts[n] = ''; }); }   // 1.30.1 (Danny 23:34): Panels Close X = yes puts THE X on the title bar (it stays at the top); a box's own X part then drops out (one X, the same place on every pop-up)   // 1.27.2 (no. 32 #5): a typo Screen says so
     if (!el.isConnected) document.body.appendChild(el);
     // 1.30.0 (Sheet controls Part D): a part may be one of the box's own ELEMENTS (a wheel, a textarea, a note row): it is moved into its cell
@@ -18619,12 +18632,12 @@ PROOF_MODULES.define('autofill-test', core => {
     POP_DRAW = view; POP_NOW = { parts: SP, used: {} };
     H.stackHidden = (st, row) => { if (row.view !== view) return true; const sp = st.splits || []; return sp.length > 0 && sp.every(q => q.slot === 'pop-part' && !parts[q.proofKey]); };   // 1.27.2 (no. 32 #4, #8): other rows draw nothing; a Line hides only when ALL its cells are empty parts
     let ok = true;
-    try { if (main) main.id = 'proof-main-frame-hold'; g.id = 'viewport-canvas-frame'; ENG_RENDER(); } catch (e) { ok = false; }
+    try { if (main) main.id = 'proof-main-frame-hold'; g.id = 'viewport-canvas-frame'; ENG_RENDER(); } catch (e) { ok = false; POP_WHY = 'draw error: ' + String(e && e.message || e).slice(0, 80); }
     finally { g.removeAttribute('id'); if (main) main.id = 'viewport-canvas-frame'; POP_DRAW = ''; POP_NOW = null; H.stackHidden = hk; try { renderMinimap(); renderSectionButtons(); } catch (e) {} }
     g.querySelectorAll('.grid-row-band').forEach(b => { if (b.style.display === 'none') b.classList.add('proof-pgone'); });   // 1.27.2 (no. 32 #3): what counts is what the box SHOWS (a hidden 2nd design never counts)
     const used = {}; g.querySelectorAll('.grid-row-band:not(.proof-pgone) .proof-ppart[data-part]').forEach(q => { used[q.dataset.part] = 1; });
     const lost = Object.keys(parts).filter(n => { const l = popListPart(n); return parts[n] && !(l && l.n > maxN) && (POP_MUST[n] || NODE[n] ? !!(POP_MUST[n] || NODE[n].v.matches(POP_NEED) || NODE[n].v.querySelector(POP_NEED)) : /<(button|a)[\s>]/i.test(parts[n]) || n === 'ask text') && !used[n]; });   // 1.28.0: list items past the last Line go to 'more'   // a button (or the question's words) that the rows do not show
-    if (!ok || lost.length) { g.remove(); el.classList.remove('proof-gpop'); if (lost.length) say('Pop-up "' + view + '": ' + lost.join(', ') + ' not in its rows (Structure / Items); today\'s box used.', 'warn', 6000); return false; }
+    if (!ok || lost.length) { g.remove(); el.classList.remove('proof-gpop'); if (lost.length) POP_WHY = lost.join(', ') + ' not in its rows'; if (lost.length && !(k === 'gear' && gearScope)) say('Pop-up "' + view + '": ' + lost.join(', ') + ' not in its rows (Structure / Items); today\'s box used.', 'warn', 6000); return false; }
     const RS = engineState.rows || [];   // 1.27.1: one band per row, in row order (before the hidden ones go)
     Array.from(g.children).filter(b => b.classList.contains('grid-row-band')).forEach((b, i) => { if (RS[i] && RS[i].proofPin === 'bottom') b.classList.add('proof-pin-bottom'); else if (RS[i] && RS[i].sticky) b.classList.add('proof-pin-top'); });   // 1.29.0: Freeze yes = the Section stays at the box's top while it scrolls (Scan history's title row)
     g.querySelectorAll('.grid-split-partition[onclick]').forEach(c => { const m = /handleSplitClick\((\d+),\s*(\d+),\s*(\d+),\s*(\d+)/.exec(c.getAttribute('onclick') || ''); if (m) c.dataset.addr = m.slice(1).join(','); });   // 1.27.1: the cell's address, for Adjust
@@ -18647,7 +18660,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // Align, Label, Nudge; Save tweaks keeps it). Every redraw of the main screen redraws the open grid pop-ups, so the change shows at once.
   const popAdj = () => document.body.classList.contains('proof-adjusting');
   const popHold = t => popAdj() && !!(t && t.closest && t.closest('#proof-bar, .proof-gpop'));   // a tap on the bar never closes the pop-up being adjusted
-  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu'], ['paused calls', 'proof-paused'], ['follow-ups', 'proof-follow'], ['pick list', 'proof-pick'], ['photos', 'proof-photosbox'], ['scan history', 'proof-scanhist'], ['long text', 'proof-longtext'], ['pmi notes', 'proof-pnotes'], ['add system', 'proof-addsys'], ['call type wheel', 'proof-ctwheel'], ['filter', 'proof-filter'], ['capacitor', 'proof-cap'], ['number wheel', 'proof-wheel']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop && pVisible(el) && !(document.activeElement && el.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) {   /* 1.29.1 (Antigravity M41 #2, Task M42): never redrawn while typing in it (a photo note is kept) */   /* 1.28.1 (Antigravity 6C): a hidden box is not redrawn */ const st = el.scrollTop, fa = document.activeElement && el.contains(document.activeElement) ? document.activeElement : null, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts, el.__pop.list)) { el.remove(); return; } el.scrollTop = st; if (fa && fa.isConnected && el.contains(fa) && document.activeElement !== fa) try { fa.focus({ preventScroll: true }); } catch (x) {}   /* 1.30.2 (Task M45): a focused button / select keeps focus */ Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
+  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu'], ['paused calls', 'proof-paused'], ['follow-ups', 'proof-follow'], ['pick list', 'proof-pick'], ['photos', 'proof-photosbox'], ['scan history', 'proof-scanhist'], ['long text', 'proof-longtext'], ['pmi notes', 'proof-pnotes'], ['add system', 'proof-addsys'], ['call type wheel', 'proof-ctwheel'], ['filter', 'proof-filter'], ['capacitor', 'proof-cap'], ['number wheel', 'proof-wheel']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop && pVisible(el) && !(document.activeElement && el.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) {   /* 1.29.1 (Antigravity M41 #2, Task M42): never redrawn while typing in it (a photo note is kept) */   /* 1.28.1 (Antigravity 6C): a hidden box is not redrawn */ const st = el.scrollTop, fa = document.activeElement && el.contains(document.activeElement) ? document.activeElement : null, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts, el.__pop.list)) { if (k === 'gear' && gearScope) { gearUnscope(); return; } el.remove(); return; }   /* 1.32.1 (Task M62): the Adjust parts go back to the bar */ el.scrollTop = st; if (fa && fa.isConnected && el.contains(fa) && document.activeElement !== fa) try { fa.focus({ preventScroll: true }); } catch (x) {}   /* 1.30.2 (Task M45): a focused button / select keeps focus */ Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
   document.addEventListener('click', e => { if (!popAdj()) return; const c = e.target && e.target.closest && e.target.closest('.proof-gpop .grid-split-partition[data-addr]'); if (!c) return; if (gearScope && c.closest('#proof-gmenu')) return;   /* 1.32.0 (no. 60 point 7): the scoped gear box never selects its own cells (its buttons act) */
     e.preventDefault(); e.stopPropagation(); const [r, ci, si, pi] = c.dataset.addr.split(',').map(Number); engineState.activeSelection = { rowIndex: r, containerIndex: ci, stackIndex: si, splitIndex: pi, tier: 'split' };
     try { renderCanvas(); } catch (x) {} try { barSync(); } catch (x) {} }, true);
@@ -18759,7 +18772,7 @@ PROOF_MODULES.define('autofill-test', core => {
     try { paintFindMode(); paintFromTags(); } catch (e) {}   // 0.45.0; 0.46.0 (PART 5)
     try { paintIcons(); } catch (e) {}   // 0.50.0
     try { paintGears(); phApply(); fitTexts(); } catch (e) {}   // 0.51.0 (PARTS G, I, J)
-    try { gearSpace(); } catch (e) {}   // 1.32.0: the gap under a section whose gear box is open (Start at section)
+    try { gearMark(); } catch (e) {}   // 1.32.1: the section gear box's section + picked piece stay marked after a redraw
     try { paintViewLine(); paintChip(); paintDiffs(); MC('follow-ups', 'paint'); MC('follow-ups', 'note'); /* hook: follow-ups (0.91.0) */ paintPreTags(); paintStrip(); if (cardFor && cardFor.view !== currentView) closeCard(); } catch (e) {}   // 0.30.1 (R7): another screen closes the card   // 0.22.2 (F12); C7b: the save chip
     const frame = document.getElementById('viewport-canvas-frame'); if (!frame || visBusy) return;
     visBusy = true;

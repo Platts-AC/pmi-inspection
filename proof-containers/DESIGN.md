@@ -1485,6 +1485,20 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.32.1 SECTION GEAR BOX: FLOATS, NOTHING MOVES (Danny 2026-12-13 05:38 'Fix whatever I'm talking about'), released 2026-12-13; no door change (door 43)
+- The section gear box floats over the page like the other pop-ups: no gap, the section's fields are not pushed down. Start at 'section' places
+  it under the section's heading ONCE when it opens; it does not follow the page, so a drag keeps it where Danny puts it.
+- Nothing on the page moves while it is open: the page stays live (it no longer switches into Edit, which showed hidden Lines, other
+  screens' rows and dropped the visits strip), and picking or changing a piece never scrolls the page (keepSelectedVisible is off while the
+  box is open). A tap reaches only the piece itself (no box focus, no keyboard, no menu); the section has a dashed outline, the picked piece
+  an amber one. Another screen closes the box (Task M62).
+- The yellow 'gear one not in its rows' warning: when the box cannot be drawn it now says the real reason once, and rows made for the Adjust
+  parts never fall back to a grid that asks for 'gear one' (today's gear box instead).
+- Checkers (Task M62): the Adjust bar's change-only look stays change-only in the box; a redraw that fails puts the parts back in the bar.
+- LIVE (sheet only): Panels N2 (gear, Off screen) yes -> no, so a dragged box stays fully on screen (Save and X not cut off).
+- Tests: test-proof-gridpop9.js H1 rewritten (floats, no gap) + H8 (a real tap, Size +, Close: same scroll, rows, height; page live; box
+  stays put) = fail on 1.32.0, pass now; H2-H4 tap by script (the box floats over the section). Engine unchanged.
+
 ## 1.32.0 SECTION GEAR BOX = ITS OWN SETTINGS POP-UP (Container Engine Prompts no. 60; Danny 2026-12-13 04:59 'Let's give it a shot'), released 2026-12-13; no door change (door 43)
 - Panels 'Start at' takes 'section': the box opens right under the heading of the section it belongs to (the gear box), the section's
   fields move down by the box's height (nothing covered) and the box follows the section when the page scrolls.
