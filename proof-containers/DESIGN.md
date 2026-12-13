@@ -1485,6 +1485,17 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.33.5 ALL 9 LINE-UP SQUARES WORK, PIECES TOO (Danny 2026-12-13 09:02, IMG_5638), released 2026-12-13; DOOR 45 (only for saving a piece's up / down)
+- Bug: in the gear box the line-up squares were 44 px tall in 34 px rows (the bar's 44 px button rule won), so the middle row covered the top
+  and bottom rows and only left / center / right could be tapped. Now every square is 34 px and takes its own tap.
+- A piece (and Select several with pieces) now lines up top / middle / bottom too (was the middle row only). Its look p.pieces[id].vAlign is
+  drawn after each redraw (a piece held by a column = its top / bottom margins, by a row = align-self, a floating one = top / bottom).
+  Horizontal line-up of a piece in a row now uses its margins (align-self moves it up / down there).
+- Door 45: Save tweaks takes a piece's vAlign ('<Id>#<piece>' rows). With door 44 those rows stay on this phone (the note says so); the rest saves.
+- The two half-hidden buttons above Save in IMG_5638 are 'Back to the sheet' and 'Close' (the last middle Line); scrolled to the bottom they show in full.
+- Tests: test-proof-gridpop11.js + M7 (squares full size, each tappable), M8 (Select several, two pieces: top-left / bottom-right + Save rows);
+  M3 now expects all 9 for a piece. M3 / M7 / M8 fail on 1.33.4. Lanes gridpop11 / 10 / 9 / 2 + r4 = 105 PASS / 0 FAIL.
+
 ## 1.33.4 POSITION = LINE UP + MOVE IN ONE GROUP; GROUPS AND SAVE ALWAYS SEEN (Danny 2026-12-13 08:39 + 08:40 'go ahead'; IMG_5637), released 2026-12-13; no door change (door 44)
 - Align and Nudge are ONE group, Position. Left half: a 3 x 3 line-up grid (top / middle / bottom x left / center / right), so a box can now be
   lined up to the top or bottom too (the cell's vAlign, already a Tweaks property). Right half: the D-pad. Every button sits in a fixed cell.

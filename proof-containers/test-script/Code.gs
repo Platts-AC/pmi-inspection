@@ -1,4 +1,4 @@
-// DOOR 44 - 2026-12-13 - Save tweaks also keeps a piece's own look (rows '<Id>#<piece>': size, nudge, align, colour, bold, hide) and the small-label nudge; nothing else changed
+// DOOR 45 - 2026-12-13 - Save tweaks also keeps a piece's up / down line-up (rows '<Id>#<piece>' Property vAlign: top, middle, bottom); nothing else changed
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
 // door-35 (proof 0.95.1, Prompts no. 320 item 8; PASTE NEEDED): a cell the sheet's DATA VALIDATION refuses (e.g. Equipment Metering 'TXV/EXV'
@@ -144,13 +144,14 @@ var TAB = 'Tweaks';
 var HEAD = ['Device name', 'Profile', 'Cell id', 'Property', 'Value', 'Saved at'];
 var PROFILES = { phone: 1, wide: 1, android: 1, iphone: 1 };
 var PROPS = { weight: 1, fontSize: 1, label: 1, align: 1, wrap: 1, padX: 1, padY: 1, vAlign: 1, nudgeX: 1, nudgeY: 1, accent: 1, subLabel: 1, subLabelSize: 1, subLabelPlace: 1, subNudgeX: 1, subNudgeY: 1 };
-var PIECE_PROPS_ = { fontSize: 1, nudgeX: 1, nudgeY: 1, align: 1, pzColor: 1, pzBold: 1, pzHide: 1 };   // door-44 (Container 1.33.0, Container Engine no. 66): a piece inside a cell ('<Id>#<piece>'); + the small-label nudge (page 1.27.1)
+var PIECE_PROPS_ = { fontSize: 1, nudgeX: 1, nudgeY: 1, align: 1, vAlign: 1, pzColor: 1, pzBold: 1, pzHide: 1 };   // door-45 (Container 1.33.5): + vAlign (a piece's up / down line-up)
+//   door-44 (Container 1.33.0, Container Engine no. 66): a piece inside a cell ('<Id>#<piece>'); + the small-label nudge (page 1.27.1)
 var PLACES = { 'top-left': 1, 'top-center': 1, 'top-right': 1, 'middle-left': 1, 'middle': 1, 'middle-right': 1, 'bottom-left': 1, 'bottom-center': 1, 'bottom-right': 1 };
 var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-44', DOOR_NO_ = 44;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-45', DOOR_NO_ = 45;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
