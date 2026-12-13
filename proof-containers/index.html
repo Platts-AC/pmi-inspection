@@ -1220,6 +1220,40 @@ body.light-theme .proof-box{color:#0f172a}
 #viewport-canvas-frame .grid-split-partition:has(.proof-fbtn),#viewport-canvas-frame .grid-split-partition:has(.proof-fbtn) .proof-cell{overflow:visible}.proof-fbtn{z-index:1}.proof-hi-tick{z-index:1}#proof-cap button,#proof-filter button,#proof-cap .pc-add{min-height:40px}#viewport-canvas-frame .proof-sys-list{padding:6px 0}
 .proof-hist-b,.proof-fbtn,.proof-hi-sys button,.proof-hi-tog button,.proof-hi-cmpbar button,.proof-hi-usebar button,.proof-fh-bar button,#proof-scan .ps-tick,.proof-report-body .proof-rp-btns button,#proof-scan .ps-mline button{position:relative}
 .proof-hist-b::before,.proof-fbtn::before,.proof-hi-sys button::before,.proof-hi-tog button::before,.proof-hi-cmpbar button::before,.proof-hi-usebar button::before,.proof-fh-bar button::before,#proof-scan .ps-tick::before,.proof-hi-tick::before,#viewport-canvas-frame .proof-systems button::before,.proof-report-body .proof-rp-btns button::before,#proof-scan .ps-mline button::before{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+#proof-gmenu.proof-gscope .pb-nrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:2px 0}
+#proof-gmenu.proof-gscope .pb-nrow span{flex:1;font-size:13px;min-width:0}
+#proof-gmenu.proof-gscope .pb-nrow i{font-style:normal;color:#94a3b8}
+#proof-gmenu.proof-gscope .pb-nrow b{min-width:22px;text-align:center;font-size:13px}
+#proof-gmenu.proof-gscope .pb-nrow button{min-width:34px;padding-left:4px;padding-right:4px}
+#proof-gmenu.proof-gscope .pb-groups{flex-wrap:wrap}
+#proof-gmenu.proof-gscope button[data-pb]{min-height:44px;min-width:44px;border-radius:10px;border:1px solid #1e3e68;background:#0e1c31;color:#e2e8f0;font:600 15px system-ui,sans-serif;padding:0 12px}
+#proof-gmenu.proof-gscope button[data-pb].on{background:#155e75;border-color:#22d3ee;color:#fff}
+#proof-gmenu.proof-gscope .pb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#94a3b8}
+#proof-gmenu.proof-gscope .pb-top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#proof-gmenu.proof-gscope .pb-groups{display:flex;gap:4px;margin:4px 0}
+#proof-gmenu.proof-gscope .pb-groups button{flex:1 1 0;padding:0 2px;font-size:13px}
+#proof-gmenu.proof-gscope .pb-body{display:flex;align-items:center;gap:8px;min-height:48px}
+#proof-gmenu.proof-gscope .pb-body button{flex:1 1 0}
+#proof-gmenu.proof-gscope .pb-val{flex:1 1 0;text-align:center;font-weight:600}
+#proof-gmenu.proof-gscope .pb-hint{color:#94a3b8;font-size:13px}
+#proof-gmenu.proof-gscope #pb-label{flex:3 1 0;min-width:0;height:44px;border-radius:10px;border:1px solid #22d3ee;background:#060c16;color:#fff;font-size:16px;padding:0 10px}
+#proof-gmenu.proof-gscope .pb-foot{display:flex;align-items:center;gap:8px;margin-top:4px}
+#proof-gmenu.proof-gscope #pb-status{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.25;color:#94a3b8;text-align:center;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+#proof-gmenu.proof-gscope .pb-foot button{flex:0 0 auto}
+#proof-gmenu.proof-gscope #pb-status.done{color:#6ee7b7}
+#proof-gmenu.proof-gscope button[data-pb]:disabled{opacity:.35}
+#proof-gmenu.proof-gscope #pb-status.warn{color:#fda4af}
+#proof-gmenu.proof-gscope .pb-save{background:#78350f;border-color:#f59e0b}
+#proof-gmenu.proof-gscope .pb-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:2px 6px}
+#proof-gmenu.proof-gscope .pb-mid .pb-num{font-size:18px}
+#proof-gmenu.proof-gscope .pb-mid .pb-chg{font-size:11px;color:#94a3b8;font-weight:500}
+#proof-gmenu.proof-gscope .pb-mid.changed{background:#7c2d12;border-color:#f97316}
+#proof-gmenu.proof-gscope .pb-mid.changed .pb-chg{color:#fed7aa}
+#proof-gmenu.proof-gscope .pb-mid .pb-num{display:none}
+#proof-gmenu.proof-gscope .pb-mid .pb-chg{font-size:18px;color:inherit}
+#proof-gmenu.proof-gscope .pb-dot{flex:0 0 44px;display:flex;align-items:center;justify-content:center;padding:0}
+#proof-gmenu.proof-gscope .pb-dot i{display:block;width:12px;height:12px;border-radius:50%;background:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.25)}
+#proof-gmenu.proof-gscope .proof-ppart[data-part="gear options"]{min-height:60px}#proof-gmenu.proof-gscope .pb-groups,#proof-gmenu.proof-gscope .pb-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#proof-gmenu.proof-gscope .pg-map{font-size:12px;opacity:.8;overflow-wrap:anywhere}#proof-gmenu.proof-gscope [data-pb="group"][hidden],#proof-bar [data-pb="group"][hidden]{display:none!important}
 /* 0.53.0 light theme, made by lightgen.py from the rules above */
 body.light-theme #viewport-canvas-frame .proof-face{border:1px solid #bacade!important;background-color:#f0f5fc!important}
 body.light-theme #viewport-canvas-frame .proof-piece{color:#415670!important}
@@ -1566,6 +1600,19 @@ body.light-theme #proof-scan .ps-oldhead{color:#6d4f02!important}
 body.light-theme #proof-scan .ps-row.ps-old{background-color:#f9f7f2!important;border-color:#dec7ba!important}
 body.light-theme #proof-scan .ps-errs{color:#6d4f02!important}
 body.light-theme #proof-undo{background-color:#d4f7f5!important;color:#0d604d!important;box-shadow:0 4px 12px rgba(0,0,0,0.14)!important}
+body.light-theme #proof-gmenu.proof-gscope .pb-nrow i{color:#47556a!important}
+body.light-theme #proof-gmenu.proof-gscope button[data-pb]{border:1px solid #bacade!important;background-color:#eef3fa!important;color:#3d5677!important}
+body.light-theme #proof-gmenu.proof-gscope button[data-pb].on{background-color:#d3eef7!important;color:#545454!important}
+body.light-theme #proof-gmenu.proof-gscope .pb-top{color:#47556a!important}
+body.light-theme #proof-gmenu.proof-gscope .pb-hint{color:#47556a!important}
+body.light-theme #proof-gmenu.proof-gscope #pb-label{background-color:#f2f5fb!important;color:#545454!important}
+body.light-theme #proof-gmenu.proof-gscope #pb-status{color:#47556a!important}
+body.light-theme #proof-gmenu.proof-gscope #pb-status.done{color:#106041!important}
+body.light-theme #proof-gmenu.proof-gscope #pb-status.warn{color:#ac0419!important}
+body.light-theme #proof-gmenu.proof-gscope .pb-save{background-color:#f7e0d3!important}
+body.light-theme #proof-gmenu.proof-gscope .pb-mid .pb-chg{color:#47556a!important}
+body.light-theme #proof-gmenu.proof-gscope .pb-mid.changed{background-color:#f7dbd2!important}
+body.light-theme #proof-gmenu.proof-gscope .pb-mid.changed .pb-chg{color:#804602!important}
 /* 0.53.0 light theme: hand-set */
 html body.light-theme .proof-fh-bar{background:#fef3c7!important;color:#78350f!important;border-color:#d97706!important}
 html body.light-theme .proof-fh-bar button{background:#fff!important;color:#0f766e!important;border-color:#0f766e!important}
@@ -4318,7 +4365,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.31.4", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.32.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4328,7 +4375,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.31.4', stamp: '2026-12-13 04:42:08', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.32.0', stamp: '2026-12-13 05:26:12', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10851,7 +10898,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.31.4';
+  const PROOF_VERSION = '1.32.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -10897,7 +10944,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // its pieces: Items Slot 'pop-part', Content = the part's name below. A name not on this list refuses the Item (footer note).
   const ENG_RENDER = renderCanvas;
   const POP_PARTS = { 'pop question': ['ask text', 'ask 1', 'ask 2', 'ask 3', 'ask 4', 'ask 5', 'ask 6'],
-    'pop gear': ['gear title', 'gear text size', 'gear label width', 'gear value width', 'gear note', 'gear one', 'gear reset', 'gear close'],
+    'pop gear': ['gear title', 'gear text size', 'gear label width', 'gear value width', 'gear note', 'gear one', 'gear reset', 'gear close', 'gear selected', 'gear groups', 'gear options', 'gear save', 'gear mapping'],   // 1.32.0: the last 5 = the Adjust bar's own parts (scoped gear box)
     'pop field menu': ['fmenu title', 'fmenu list', 'fmenu pin', 'fmenu systems', 'fmenu close'],
     // 1.28.0 (no. 26 stage B): the LIST pop-ups. Fixed parts here; one list item's parts = '<prefix> <n>: <part>' (POP_LISTS), the Entry-screen way:
     // one Structure Line per item ('pop paused calls · 3'), shown only when item n exists; '<prefix> more' = 'N more' + Show all when the Lines run out
@@ -11596,15 +11643,16 @@ PROOF_MODULES.define('autofill-test', core => {
   // ---------- 0.22.3 (Prompts no. 151): the 'Settings' tab (columns Setting, Value), read like Sites / Call types ----------
   // Customer required: no / remind (start value: blank or missing) / yes
   let SETTINGS = {};
-  const SETTING_VALUES = { 'engine popup box': ['off', 'on'], /* 1.26.0 (Container Engine no. 2) */ 'systems strip border px': '*', /* 1.26.2 */ 'tag one voltage column': ['tick', 'check'], 'product suffix rules': '*', /* 1.25.0 (no. 363) */ 'site draft ask hours': '*', /* 1.23.0 (no. 360) */ 'equipment library sheet': '*', 'equipment library tabs': '*', 'library unverified rows': ['offer', 'hide'], 'library missing chip': ['no', 'yes'], 'entry source colours': ['no', 'yes'], 'library tabs by slot': '*', 'library chip font size': '*', /* 1.22.0 (no. 358) */ 'scan circuit words': '*', 'scan circuit boxes': '*', /* 1.21.1 (no. 357 b) */ 'tag supply voltage': ['', '208', '230', '240', '480'], /* 1.22.0: + 480 (package units) */ /* 1.21.0 (no. 356) */ 'tag check tolerance amps': '*', /* 1.20.0 (no. 355) */ 'scan fine print words': '*', 'scan rating units': '*', 'scan top tile words': '*', 'standard fuse sizes': '*', 'scan own tag checks': ['yes', 'no'], /* 1.19.0 (no. 354) */ 'scan blank words': '*', 'inrush amps field': '*', 'scan amps by size': ['yes', 'no'], 'scan tag second read': ['yes', 'no'], /* 1.17.0 (no. 352) */ 'factory charge unit': ['lb', 'oz', 'kg'], 'factory charge decimals': '*', 'capacitor check percent': '*', /* 1.16.0 (no. 351) */ 'scan min lines': '*', 'scan own checks': ['yes', 'no'], 'scan voltage-column words': '*', 'auto-save seconds': '*', 'photo max px': '*', 'photo labels': '*' /* 1.26.7: was missing (the sheet row was refused) */, 'photo quality': '*', 'max photos per visit': '*', 'scan max photos': '*', 'scan max px': '*', 'scan timeout seconds': '*', 'max paused calls': '*', 'resume spot hours': '*', 'long press ms': '*', 'max compare visits': '*', 'find max results': '*', 'max follow-ups': '*', 'module font scale': '*', 'min touch target px': '*', 'start from saved copy': ['yes', 'no'], /* 0.95.0 (no. 316 S2) */ 'maps app': ['google', 'apple'], /* 0.84.0 (no. 268) */ 'scan tag': ['off', 'on'], 'save scanned photos': ['yes', 'no'], 'sc tolerance': '*', 'sh tolerance': '*', 'sc report line': '*', 'sh report line': '*', /* 0.85.0 (no. 269) */ 'undo seconds': '*', 'ai model': ['gemini-2.5-flash', 'gemini-3.5-flash'], 'history default view': '*', 'source tag pattern': '*', 'gear text step': '*', 'gear width step': '*', 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
+  const SETTING_VALUES = { 'adjust groups box': '*', 'adjust groups label': '*', 'adjust groups button': '*', 'adjust groups title': '*', 'adjust groups badge': '*', /* 1.32.0 (Container Engine no. 60): which Adjust groups show for each kind of piece */ 'engine popup box': ['off', 'on'], /* 1.26.0 (Container Engine no. 2) */ 'systems strip border px': '*', /* 1.26.2 */ 'tag one voltage column': ['tick', 'check'], 'product suffix rules': '*', /* 1.25.0 (no. 363) */ 'site draft ask hours': '*', /* 1.23.0 (no. 360) */ 'equipment library sheet': '*', 'equipment library tabs': '*', 'library unverified rows': ['offer', 'hide'], 'library missing chip': ['no', 'yes'], 'entry source colours': ['no', 'yes'], 'library tabs by slot': '*', 'library chip font size': '*', /* 1.22.0 (no. 358) */ 'scan circuit words': '*', 'scan circuit boxes': '*', /* 1.21.1 (no. 357 b) */ 'tag supply voltage': ['', '208', '230', '240', '480'], /* 1.22.0: + 480 (package units) */ /* 1.21.0 (no. 356) */ 'tag check tolerance amps': '*', /* 1.20.0 (no. 355) */ 'scan fine print words': '*', 'scan rating units': '*', 'scan top tile words': '*', 'standard fuse sizes': '*', 'scan own tag checks': ['yes', 'no'], /* 1.19.0 (no. 354) */ 'scan blank words': '*', 'inrush amps field': '*', 'scan amps by size': ['yes', 'no'], 'scan tag second read': ['yes', 'no'], /* 1.17.0 (no. 352) */ 'factory charge unit': ['lb', 'oz', 'kg'], 'factory charge decimals': '*', 'capacitor check percent': '*', /* 1.16.0 (no. 351) */ 'scan min lines': '*', 'scan own checks': ['yes', 'no'], 'scan voltage-column words': '*', 'auto-save seconds': '*', 'photo max px': '*', 'photo labels': '*' /* 1.26.7: was missing (the sheet row was refused) */, 'photo quality': '*', 'max photos per visit': '*', 'scan max photos': '*', 'scan max px': '*', 'scan timeout seconds': '*', 'max paused calls': '*', 'resume spot hours': '*', 'long press ms': '*', 'max compare visits': '*', 'find max results': '*', 'max follow-ups': '*', 'module font scale': '*', 'min touch target px': '*', 'start from saved copy': ['yes', 'no'], /* 0.95.0 (no. 316 S2) */ 'maps app': ['google', 'apple'], /* 0.84.0 (no. 268) */ 'scan tag': ['off', 'on'], 'save scanned photos': ['yes', 'no'], 'sc tolerance': '*', 'sh tolerance': '*', 'sc report line': '*', 'sh report line': '*', /* 0.85.0 (no. 269) */ 'undo seconds': '*', 'ai model': ['gemini-2.5-flash', 'gemini-3.5-flash'], 'history default view': '*', 'source tag pattern': '*', 'gear text step': '*', 'gear width step': '*', 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
     'script url': '*', 'save chip': '*', 'tech name': '*', 'location at save': ['only when i used gps on the call', 'silent read at save if i did not use gps', 'off'], 'template owner': '*', 'sign-in required for writes': ['yes', 'no'], 'message line': ['top', 'off'], 'message lines': ['1', '2', '3'], 'animations': ['follow phone', 'always', 'never'], 'animation speed': '*', 'logo': '*', 'accent color': '*', 'theme': ['phone', 'dark', 'light'], 'header height': '*', 'our company': '*', 'company words': '*',
     'defaults start ticked': ['yes', 'no'], 'report empty readings': ['pending', 'hide'],   /* 0.98.0 (no. 326 A) */
     'section gear': ['on', 'off'], 'placeholder lightness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'placeholder boldness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'system label': '*', 'compare equipment columns': '*', 'area temp compare tolerance': '*', 'report bullet': '*', 'report section style': ['upper', 'as typed'], 'report empty text': '*', 'capacitor in range word': '*', 'capacitor default method': ['live', 'under load', 'bench', 'bench test'], 'capacitor default tolerance': '*', 'capacitor tolerances': '*', 'capacitor report details': ['yes', 'no'], 'filter default size': '*', 'filter widths': '*', 'filter thicknesses': '*', 'outdoor types': '*', 'indoor 1 types': '*', 'indoor 2 types': '*',   /* 0.56.0 (no. 202 H3, H5, H9, H10) */ 'find card main': '*', 'find card lines': '*', 'history card lines': '*' };   // 0.51.0 (no. 195 stage 3, PARTS G, I, K)   // 1.26.7: 'reveal chip' (0.47.0) removed (it did nothing)   // 0.38.0 (C7e): Location at save   // '*' = free text, kept as typed (C7b, 0.25.0)   // Debug boxes: 0.22.4; Report format: 0.24.0 (C7a)
-  const SETTING_START = { 'sign-in required for writes': '', 'template owner': '', /* 1.26.7 (Antigravity map row 15 M): blank = today's */ 'engine popup box': 'off', /* 1.26.0 */ 'systems strip border px': '0', /* 1.26.2 */ 'tag one voltage column': 'tick', 'product suffix rules': '', /* 1.25.0 (no. 363) */ 'site draft ask hours': '12', /* 1.23.0 (no. 360) */ 'equipment library sheet': '', 'equipment library tabs': 'Condensers, Heat pumps, Air handlers, Furnaces, Package units, Mini-splits', 'library unverified rows': 'offer', 'library missing chip': 'no', 'entry source colours': 'no', 'library tabs by slot': 'Outdoor: Condensers, Heat pumps, Package units, Mini-splits; Indoor 1: Air handlers; Indoor 2: Furnaces', 'library chip font size': '10', /* 1.22.0 (no. 358) */ 'scan circuit words': 'circuit 2, circuit b, ckt 2, comp 2, comp b, compressor 2, compressor b, system 2, sys 2', 'scan circuit boxes': 'charge, RLA, LRA', /* 1.21.1 (no. 357 b) */ 'tag supply voltage': '', /* 1.21.0 (no. 356) */ 'tag check tolerance amps': '0.5', /* 1.20.0 (no. 355) */ 'scan fine print words': 'LISTED, AHRI, CERTIFIED, PATENT, SHORT-CIRCUIT, ASHRAE, WARNING, CAUTION, DANGER, ASSEMBLED, CLEARANCE, COMPLIES, INSTALLED, ACCORDANCE, SCRATCH, MADE IN', 'scan rating units': 'A, AMP, AMPS, V, VAC, VOLT, VOLTS, PSI, PSIG, LB, LBS, OZ, KG, KW, HP, UF, MFD', 'scan top tile words': 'Electrical', 'standard fuse sizes': '15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200', 'scan own tag checks': 'yes', /* 1.19.0 (no. 354) */ 'scan blank words': '--, ---, ENTER, LINK TOOL', 'inrush amps field': 'Compressor Inrush Amps', 'scan amps by size': 'no', 'scan tag second read': 'yes', /* 1.17.0 (no. 352) */ 'factory charge unit': 'lb', 'factory charge decimals': '2', 'capacitor check percent': '25', /* 1.16.0 (no. 351) */ 'scan min lines': '', 'scan own checks': 'yes', 'scan voltage-column words': 'mca, mocp, fuse, breaker, heat kit, kw', /* 1.13.0 (no. 350) */ 'auto-save seconds': '30', 'photo max px': '2048', 'photo quality': '0.85', 'max photos per visit': '30', 'scan max photos': '6', 'scan max px': '2048', 'scan timeout seconds': '60', 'max paused calls': '5', 'resume spot hours': '12', 'long press ms': '520', 'max compare visits': '3', 'find max results': '50', 'max follow-ups': '50', 'module font scale': '1', 'min touch target px': '44', /* 1.12.0 (no. 348): sizes / limits from the sheet */ 'defaults start ticked': 'yes', 'report empty readings': 'pending', /* 0.98.0 (no. 326 A) */ 'start from saved copy': 'yes', 'scan tag': 'off', 'save scanned photos': 'yes', 'sc tolerance': '3', 'sh tolerance': '5', 'sc report line': '', 'sh report line': '', /* 0.85.0 (no. 269) */ 'maps app': 'google', /* 0.84.0 (no. 268): Google Maps (Apple = Apple Maps on an iPhone / Mac) */ 'photo labels': 'Data tag, Before, After, Problem, Other', /* 0.82.0 */ 'undo seconds': '30', 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '', 'message line': 'top', 'message lines': '2', 'animations': 'follow phone', 'animation speed': '1', 'logo': '', 'accent color': '', 'theme': 'phone', 'header height': '100', 'our company': "Platt's AC", 'company words': '' };
+  const SETTING_START = { 'adjust groups box': '', 'adjust groups label': '', 'adjust groups button': '', 'adjust groups title': '', 'adjust groups badge': '', /* 1.32.0: blank = today's groups */ 'sign-in required for writes': '', 'template owner': '', /* 1.26.7 (Antigravity map row 15 M): blank = today's */ 'engine popup box': 'off', /* 1.26.0 */ 'systems strip border px': '0', /* 1.26.2 */ 'tag one voltage column': 'tick', 'product suffix rules': '', /* 1.25.0 (no. 363) */ 'site draft ask hours': '12', /* 1.23.0 (no. 360) */ 'equipment library sheet': '', 'equipment library tabs': 'Condensers, Heat pumps, Air handlers, Furnaces, Package units, Mini-splits', 'library unverified rows': 'offer', 'library missing chip': 'no', 'entry source colours': 'no', 'library tabs by slot': 'Outdoor: Condensers, Heat pumps, Package units, Mini-splits; Indoor 1: Air handlers; Indoor 2: Furnaces', 'library chip font size': '10', /* 1.22.0 (no. 358) */ 'scan circuit words': 'circuit 2, circuit b, ckt 2, comp 2, comp b, compressor 2, compressor b, system 2, sys 2', 'scan circuit boxes': 'charge, RLA, LRA', /* 1.21.1 (no. 357 b) */ 'tag supply voltage': '', /* 1.21.0 (no. 356) */ 'tag check tolerance amps': '0.5', /* 1.20.0 (no. 355) */ 'scan fine print words': 'LISTED, AHRI, CERTIFIED, PATENT, SHORT-CIRCUIT, ASHRAE, WARNING, CAUTION, DANGER, ASSEMBLED, CLEARANCE, COMPLIES, INSTALLED, ACCORDANCE, SCRATCH, MADE IN', 'scan rating units': 'A, AMP, AMPS, V, VAC, VOLT, VOLTS, PSI, PSIG, LB, LBS, OZ, KG, KW, HP, UF, MFD', 'scan top tile words': 'Electrical', 'standard fuse sizes': '15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200', 'scan own tag checks': 'yes', /* 1.19.0 (no. 354) */ 'scan blank words': '--, ---, ENTER, LINK TOOL', 'inrush amps field': 'Compressor Inrush Amps', 'scan amps by size': 'no', 'scan tag second read': 'yes', /* 1.17.0 (no. 352) */ 'factory charge unit': 'lb', 'factory charge decimals': '2', 'capacitor check percent': '25', /* 1.16.0 (no. 351) */ 'scan min lines': '', 'scan own checks': 'yes', 'scan voltage-column words': 'mca, mocp, fuse, breaker, heat kit, kw', /* 1.13.0 (no. 350) */ 'auto-save seconds': '30', 'photo max px': '2048', 'photo quality': '0.85', 'max photos per visit': '30', 'scan max photos': '6', 'scan max px': '2048', 'scan timeout seconds': '60', 'max paused calls': '5', 'resume spot hours': '12', 'long press ms': '520', 'max compare visits': '3', 'find max results': '50', 'max follow-ups': '50', 'module font scale': '1', 'min touch target px': '44', /* 1.12.0 (no. 348): sizes / limits from the sheet */ 'defaults start ticked': 'yes', 'report empty readings': 'pending', /* 0.98.0 (no. 326 A) */ 'start from saved copy': 'yes', 'scan tag': 'off', 'save scanned photos': 'yes', 'sc tolerance': '3', 'sh tolerance': '5', 'sc report line': '', 'sh report line': '', /* 0.85.0 (no. 269) */ 'maps app': 'google', /* 0.84.0 (no. 268): Google Maps (Apple = Apple Maps on an iPhone / Mac) */ 'photo labels': 'Data tag, Before, After, Problem, Other', /* 0.82.0 */ 'undo seconds': '30', 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '', 'message line': 'top', 'message lines': '2', 'animations': 'follow phone', 'animation speed': '1', 'logo': '', 'accent color': '', 'theme': 'phone', 'header height': '100', 'our company': "Platt's AC", 'company words': '' };
   // 0.56.0 (no. 202 H9, H10, H5): checks for the free-text settings (a bad value = a footer note + the built-in value)
   const numList = t => String(t).split(',').map(x => x.trim()).filter(Boolean);
   const numChk = (lo, hi) => v => { const n = Number(String(v).replace(',', '.')); return isFinite(n) && n >= lo && n <= hi ? '' : 'must be a number from ' + lo + ' to ' + hi; };   // 1.12.0 (no. 348)
-  const SETTING_CHECK = { 'auto-save seconds': numChk(5, 600), 'photo max px': numChk(320, 8000), 'photo quality': numChk(0.3, 1), 'max photos per visit': numChk(1, 500), 'scan max photos': numChk(1, 20), 'scan max px': numChk(320, 8000), 'scan timeout seconds': numChk(10, 600), 'max paused calls': numChk(1, 50), 'resume spot hours': numChk(0, 168), 'long press ms': numChk(200, 3000), 'max compare visits': numChk(1, 10), 'find max results': numChk(1, 500), 'max follow-ups': numChk(1, 500), 'systems strip border px': numChk(0, 6), 'module font scale': numChk(0.5, 2), 'min touch target px': numChk(0, 80), 
+  const grpChk = v => { const ok = ['width', 'size', 'align', 'wrap', 'label', 'nudge'], bad = String(v).split(/[,;]/).map(x => x.trim().toLowerCase()).filter(x => x && ok.indexOf(x) < 0); return bad.length ? 'not a group: ' + bad.join(', ') + ' (use width, size, align, wrap, label, nudge)' : ''; };   // 1.32.0
+  const SETTING_CHECK = { 'adjust groups box': grpChk, 'adjust groups label': grpChk, 'adjust groups button': grpChk, 'adjust groups title': grpChk, 'adjust groups badge': grpChk, 'auto-save seconds': numChk(5, 600), 'photo max px': numChk(320, 8000), 'photo quality': numChk(0.3, 1), 'max photos per visit': numChk(1, 500), 'scan max photos': numChk(1, 20), 'scan max px': numChk(320, 8000), 'scan timeout seconds': numChk(10, 600), 'max paused calls': numChk(1, 50), 'resume spot hours': numChk(0, 168), 'long press ms': numChk(200, 3000), 'max compare visits': numChk(1, 10), 'find max results': numChk(1, 500), 'max follow-ups': numChk(1, 500), 'systems strip border px': numChk(0, 6), 'module font scale': numChk(0.5, 2), 'min touch target px': numChk(0, 80), 
     // 0.60.1 (no. 212 B, C, D): History default view, Source tag pattern, Gear steps
     'source tag pattern': v => { const bad = (String(v).match(/\{[^}]*\}/g) || []).filter(x => TAG_KEYS.indexOf(x.slice(1, -1).trim().toLowerCase()) < 0); return bad.length ? 'unknown placeholder ' + bad.join(', ') + ' (use ' + TAG_KEYS.map(k => '{' + k + '}').join(' ') + ')' : (/\{/.test(v) ? '' : 'has no {placeholder}'); },
     'gear text step': v => { const n = Number(String(v).replace(',', '.')); return isFinite(n) ? '' : 'must be a number (px, 0.5 to 4)'; },
@@ -14806,23 +14854,58 @@ PROOF_MODULES.define('autofill-test', core => {
     else cells.forEach(p => { if (!(what === 'lw' ? labelPiece(p) : valuePiece(p))) return; const v = Math.max(1, Math.min(20, (Number(p.weight) || 1) + d * gearStep('gear width step', 1, 5, true))); if (v !== Number(p.weight)) { p.weight = v; n++; } now = (what === 'lw' ? 'label width ' : 'value width ') + v; });
     if (n) { try { renderCanvas(); } catch (e) {} } return { n, now }; }
   function secReset(ri) { let n = 0; secCells(ri).forEach(p => { const b0 = base && base[p.proofId]; if (!b0) return; ['fontSize', 'weight'].forEach(k => { if (b0[k] != null && String(propsOf(p)[k]) !== b0[k]) { setProp(p, k, b0[k]); n++; } }); }); if (n) { try { renderCanvas(); } catch (e) {} } return n; }
-  function closeGMenu() { const o = document.getElementById('proof-gmenu'); if (o) o.remove(); }
-  function openGMenu(ri) { closeGMenu(); try { closeFMenu(); closeAsk(); } catch (e) {} const row = engineState.rows[ri]; if (!row) return;
+  // 1.32.0 (Container Engine no. 60): the SECTION GEAR BOX. When the gear's grid rows (Panels gear Inside) hold the parts 'gear options' (and
+  // 'gear selected' / 'gear groups' / 'gear save' / 'gear mapping'), the gear opens Adjust SCOPED to its section: the Adjust bar's own parts
+  // move into the box (one set of option code), the bottom bar stays hidden, and only that section's pieces can be picked. Close = all back.
+  let gearScope = null;
+  const popHasPart = (k, part) => { const v = popView(k); return !!v && (engineState.rows || []).some(r => r.view === v && (r.containers || []).some(c => (c.stacks || []).some(st => (st.splits || []).some(q => q.slot === 'pop-part' && q.proofKey === part)))); };
+  function gearUnscope(fromBar) { const g = gearScope; if (!g) return; gearScope = null; const b = makeBar(), top = b.querySelector('.pb-top');
+    if (g.sel && top) top.insertBefore(g.sel, top.firstChild); [g.groups, g.body, g.foot].forEach(n => { if (n) b.appendChild(n); });
+    if (g.el && g.el.isConnected) g.el.remove(); if (g.onScroll) document.removeEventListener('scroll', g.onScroll, true); if (!fromBar && barOpen) closeBar(); try { gearSpace(); } catch (e) {} }
+  function gearSync(p) { const g = gearScope; if (!g) return; const nm = p ? (p.label || (p.proofField && p.proofField.name) || p.proofId) : '';
+    if (g.title) g.title.textContent = p ? g.name + ' \u00b7 ' + nm : g.name + ': whole section';
+    const sl = document.getElementById('pb-sel'); if (sl) sl.textContent = p ? 'Selected: ' + nm : 'Tap a piece in ' + g.name;
+    if (g.map) { const fd = p && p.proofField, lab = p ? (p.proofLabel || p.label || '') : '', act = p && p.clickAction && p.clickAction !== 'none' ? p.clickAction : '';
+      g.map.textContent = p ? 'Field: ' + (fd ? (fd.name || fd.id) : '-') + ' \u00b7 Label: ' + (lab || '-') + ' \u00b7 Action: ' + (act || '-') : ''; } }
+  // 1.32.0: Start at 'section': the section's pieces move down under the box (a gap after its heading the box's height), so none is covered at first
+  function gearSpace() { const o = document.getElementById('proof-gmenu'), on = !!(o && o.isConnected && o.__anchor && pSet('gear').start === 'section'), hd = on ? o.__anchor() : null;
+    document.querySelectorAll('#viewport-canvas-frame .proof-gspacer').forEach(x => { if (hd && x.previousElementSibling === hd) return; const b = x.closest('.grid-row-band'); x.remove(); if (b && b.dataset.gh0 != null) { b.style.height = b.dataset.gh0; delete b.dataset.gh0; } });
+    if (!hd || !hd.parentElement) return; const b = hd.closest('.grid-row-band'), gap = Math.round(o.getBoundingClientRect().height) + 6; let sp = hd.nextElementSibling;
+    if (!sp || !sp.classList.contains('proof-gspacer')) { sp = document.createElement('div'); sp.className = 'proof-gspacer'; sp.setAttribute('aria-hidden', 'true'); hd.after(sp); }
+    if (sp.dataset.gap !== String(gap)) { sp.dataset.gap = String(gap); sp.style.flex = '0 0 ' + gap + 'px'; }
+    if (b) { if (b.dataset.gh0 == null) b.dataset.gh0 = b.style.height || ''; const h0 = parseFloat(b.dataset.gh0); if (h0) b.style.height = (h0 + gap) + 'px'; } }   // 1.32.0: a gap the box's height after the section's heading (the band grows by it; its Lines keep their sizes)
+  function closeGMenu() { if (gearScope) { gearUnscope(); gearSpace(); return; } const o = document.getElementById('proof-gmenu'); if (o) o.remove(); gearSpace(); }
+  function openGMenu(ri, plain) { closeGMenu(); try { closeFMenu(); closeAsk(); } catch (e) {} const row = engineState.rows[ri]; if (!row) return;
+    const scoped = !plain && popInside('gear') && popHasPart('gear', 'gear options');
+    if (scoped) { if (!barOpen) openBar(); engineState.activeSelection = null; }
     const el = document.createElement('div'); el.id = 'proof-gmenu'; el.setAttribute('role', 'dialog'); el.dataset.row = String(ri);
+    el.__anchor = () => { const b = document.querySelectorAll('#viewport-canvas-frame .grid-row-band')[ri], h = b && b.querySelector('.grid-stack-row'); return h || b || null; };   // 1.32.0: Panels Start at 'section'
     const st = (w, t) => '<div class="pg-step"><span>' + t + '</span><button type="button" data-g="' + w + ':-1" aria-label="' + t + ' smaller">−</button><button type="button" data-g="' + w + ':1" aria-label="' + t + ' bigger">+</button></div>';
     const parts = { 'gear title': '<div class="pp-title">' + esc(row.name || 'Section') + ': the whole section</div>', 'gear text size': st('fs', 'Text size'), 'gear label width': st('lw', 'Label width'), 'gear value width': st('vw', 'Value width'),   // 1.27.0 (no. 26 stage A): the parts for Panels Inside = 'pop <panel>'
       'gear note': '<div class="pg-now" aria-live="polite">Changes stay on this phone; Save tweaks (Tools) keeps them on the sheet.</div>',
+      'gear selected': '', 'gear groups': '', 'gear options': '', 'gear save': '', 'gear mapping': '',
       'gear one': '<button type="button" data-g="one">One item...<small>' + esc(T('adj.tap')) + '</small></button>', 'gear reset': '<button type="button" data-g="reset">' + esc(T('adj.back')) + '<small>This section\'s text size and widths as the sheet says</small></button>', 'gear close': '<button type="button" data-g="close">' + esc(T('ui.close')) + '</button>' };
-    if (!popGrid(el, 'gear', parts)) el.innerHTML = POP_PARTS['pop gear'].map(n => parts[n]).join('');
-    el.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; e.stopPropagation(); const g = b.dataset.g;
+    if (scoped) { const b = makeBar(), nm = row.name || 'Section', t = document.createElement('div'), mp = document.createElement('div'); t.className = 'pp-title'; t.textContent = nm + ': whole section'; mp.className = 'pg-map';
+      gearScope = { ri, el, name: nm, title: t, map: mp, sel: b.querySelector('#pb-sel'), groups: b.querySelector('.pb-groups'), body: b.querySelector('.pb-body'), foot: b.querySelector('.pb-foot') };
+      Object.assign(parts, { 'gear title': t, 'gear selected': gearScope.sel, 'gear groups': gearScope.groups, 'gear options': gearScope.body, 'gear save': gearScope.foot, 'gear mapping': mp }); delete parts['gear one'];
+      b.style.display = 'none'; wireBar(el); }
+    if (!popGrid(el, 'gear', parts)) { if (scoped) { gearUnscope(); say('The gear box could not hold the Adjust parts; today\'s gear used.', 'warn', 5000); el.remove(); return openGMenu(ri, true); } el.innerHTML = POP_PARTS['pop gear'].map(n => parts[n]).join(''); }
+    if (scoped) { el.classList.add('proof-gscope'); try { barSync(); } catch (e) {} const onScroll = () => { if (!gearScope || gearScope.el !== el) return; cancelAnimationFrame(onScroll.f); onScroll.f = requestAnimationFrame(() => { try { if (pSet('gear').start === 'section') pGeom(el, 'gear'); } catch (e) {} }); }; gearScope.onScroll = onScroll; document.addEventListener('scroll', onScroll, true); }
+    else if (pSet('gear').start === 'section') { const onScroll = () => { if (!el.isConnected) { document.removeEventListener('scroll', onScroll, true); return; } cancelAnimationFrame(onScroll.f); onScroll.f = requestAnimationFrame(() => { try { pGeom(el, 'gear'); } catch (e) {} }); }; document.addEventListener('scroll', onScroll, true); }
+    el.addEventListener('click', e => { const b = e.target.closest('[data-g]:not([data-pb])'); if (!b) return; e.stopPropagation(); const g = b.dataset.g;
       if (g === 'close') { closeGMenu(); return; }
       if (g === 'one') { if (!el.classList.contains('proof-gpop')) closeGMenu(); /* 1.27.1: a grid gear menu stays open, so its own cells can be adjusted too */ try { window.EngineActions['proof-adjust'](); } catch (x) {} say('Tap the cell to adjust.', 'info', 4000); return; }
-      if (g === 'reset') { const n = secReset(ri); const pn = el.querySelector('.pg-now'); if (pn) pn.textContent = n ? 'Back to the sheet (' + n + ' change' + (n === 1 ? '' : 's') + ').' : 'Already as the sheet says.'; return; }
+      if (g === 'reset' && !(el.__rst && Date.now() - el.__rst < 4000)) { el.__rst = Date.now(); const pn = el.querySelector('.pg-now'); const w = 'Tap Back to the sheet again to put ' + (row.name || 'this section') + ' back as the sheet says.'; if (pn) pn.textContent = w; else say(w, 'info', 4000); return; }   // 1.32.0 (no. 60 point 7): Reset asks once more (a 2nd tap within 4 s)
+      if (g === 'reset') { el.__rst = 0; const n = secReset(ri); const pn = el.querySelector('.pg-now'); if (pn) pn.textContent = n ? 'Back to the sheet (' + n + ' change' + (n === 1 ? '' : 's') + ').' : 'Already as the sheet says.'; return; }
       const m = /^(fs|lw|vw):(-?1)$/.exec(g); if (!m) return; const r = secStep(ri, m[1], Number(m[2]));
       const pn = el.querySelector('.pg-now'); if (pn) pn.textContent = r.n ? (row.name || 'Section') + ': ' + r.now + ' (this phone; Save tweaks keeps it).' : 'At its limit.'; });
     document.body.appendChild(el); }
+  // 1.32.0 (no. 60 point 3): while the gear box is scoped, a tap on the page selects only that section's pieces; elsewhere nothing happens
+  document.addEventListener('click', e => { const g0 = gearScope; if (!g0 || !e.target || !e.target.closest || !e.target.closest('#viewport-canvas-frame') || e.target.closest('.proof-gear')) return;
+    const c = e.target.closest('[onclick]'), m = c && /(?:selectTarget|handleSplitClick|handleHeaderStackClick)\((\d+)/.exec(c.getAttribute('onclick') || ''); if (m && Number(m[1]) === g0.ri) return;
+    e.preventDefault(); e.stopPropagation(); try { barNote('Only ' + g0.name + ' while this is open', 'warn'); } catch (x) {} }, true);
   document.addEventListener('click', e => { const g = e.target && e.target.closest && e.target.closest('#viewport-canvas-frame .proof-gear'); if (!g) return; e.preventDefault(); e.stopPropagation(); if (Date.now() < tapGuardUntil) return; blurNow(); openGMenu(Number(g.dataset.row)); }, true);
-  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-gmenu'); if (o && !o.contains(e.target) && pOut('gear') && !popHold(e.target) && !(e.target.closest && e.target.closest('.proof-gear'))) { e.preventDefault(); e.stopPropagation(); closeGMenu(); } }, true);
+  document.addEventListener('pointerdown', e => { const o = document.getElementById('proof-gmenu'); if (o && !gearScope && !o.contains(e.target) && pOut('gear') && !popHold(e.target) && !(e.target.closest && e.target.closest('.proof-gear'))) { e.preventDefault(); e.stopPropagation(); closeGMenu(); } }, true);
   // 0.51.0 (PART I): how light the grey placeholder text is: Settings 'Placeholder lightness' (0 = dark, 100 = very light; blank = 50), changed on
   // this phone in steps of 10 with the tray's - / + (kept on the phone; blank on the phone = the sheet's value). No slider.
   // 0.53.0 (no. 198 stage 2, PART L): it is 'Placeholder boldness' now (0 = faint ... 100 = bold; + = bolder; blank = 50). An old 'Placeholder
@@ -16817,6 +16900,14 @@ PROOF_MODULES.define('autofill-test', core => {
       '<div class="pb-foot"><button type="button" data-pb="revert">' + esc(T('ui.revert')) + '</button><span id="pb-status"></span><button type="button" data-pb="save" class="pb-save">' + esc(T('ui.save')) + '</button></div>';
     // Round 4: a bar button acts on PRESS (pointerdown). On phones the keyboard closing moved the bar before a release
     // landed, so Done "did nothing". preventDefault also keeps the Label box from losing focus to the button.
+    wireBar(bar);
+    document.body.appendChild(bar);
+    if (window.visualViewport) { visualViewport.addEventListener('resize', placeBar); visualViewport.addEventListener('scroll', placeBar); }
+    window.addEventListener('resize', placeBar);
+    return bar;
+  }
+  // 1.32.0 (Container Engine no. 60): the bar's handlers on a node, so the section gear box that holds the bar's own parts (moved there) acts the same (one set of option code)
+  function wireBar(node) { if (node.__pbWired) return; node.__pbWired = true; const bar = node;
     let lastPress = 0;
     // Round 6: Done acts when the finger LIFTS (pointerup) and the bar stays where it is while a finger is down on it, so the
     // keyboard closing cannot pull the bar away and leave the release over a box (tester F2). Other bar buttons still act on press.
@@ -16827,12 +16918,7 @@ PROOF_MODULES.define('autofill-test', core => {
     bar.addEventListener('click', e => { const b = e.target.closest('button[data-pb]'); if (!b) return; e.stopPropagation(); if (Date.now() - lastPress < 800 || b.disabled) return; barAct(b); });
     bar.addEventListener('input', e => { if (e.target.id === 'pb-label') typeLabel(e.target.value); });
     bar.addEventListener('keydown', e => { if (e.target.id === 'pb-label' && e.key === 'Enter') { e.preventDefault(); labelDone(); } });
-    bar.addEventListener('focusout', e => { if (e.target.id === 'pb-label') setTimeout(commitLabel, 0); });
-    document.body.appendChild(bar);
-    if (window.visualViewport) { visualViewport.addEventListener('resize', placeBar); visualViewport.addEventListener('scroll', placeBar); }
-    window.addEventListener('resize', placeBar);
-    return bar;
-  }
+    bar.addEventListener('focusout', e => { if (e.target.id === 'pb-label') setTimeout(commitLabel, 0); }); }
   function barAct(b) {
     const a = b.dataset.pb, p = selCell();
     if (a === 'close') return closeBar();
@@ -16894,6 +16980,7 @@ PROOF_MODULES.define('autofill-test', core => {
     lastAction = 'Adjust: tap a box, then pick Width, Size, Align, Wrap, Label or Nudge.';
   }
   function closeBar(keepEdit) {
+    if (gearScope) { try { gearUnscope(true); } catch (e) {} }   // 1.32.0: the bar's parts go back from the section gear box
     commitLabel(); barOpen = false; document.body.classList.remove('proof-adjusting');
     if (bar) bar.style.display = 'none';
     if (!keepEdit) { engineState.activeSelection = null; if (!isLiveInteraction) toggleInteractionState(); else renderCanvas(); }
@@ -16916,17 +17003,26 @@ PROOF_MODULES.define('autofill-test', core => {
       '<button type="button" data-pb="' + plus + '"' + (plusOff ? ' disabled' : '') + '>+</button>';
   }
   const dotHtml = prop => '<button type="button" data-pb="dot" data-prop="' + prop + '" class="pb-dot" title="' + esc(T('ui.backsheet')) + '" aria-label="' + esc(T('ui.backsheet')) + '"><i></i></button>';
+  // 1.32.0 (no. 60 point 4): which groups show for each kind of piece: Settings 'Adjust groups box / label / button / title / badge' (a list like
+  // 'size, width, align, nudge'); blank = today's groups (all; the badge Size + Align)
+  function pieceKind(p) { if (!p) return ''; if (isBadge(p)) return 'badge'; if (p.slot === 'box') return 'box'; if (p.proofLabelOf) return 'label';
+    if (p.type === 'button' || (p.clickAction && p.clickAction !== 'none')) return 'button'; const sel = engineState.activeSelection, row = sel && engineState.rows[sel.rowIndex];
+    try { if (sel && sel.stackIndex === 0 && sel.containerIndex === 0 && row && titleHead(row)) return 'title'; } catch (e) {} return ''; }
+  function groupsFor(p) { const k = pieceKind(p), all = GROUPS.map(g => g[0]), raw = k ? String(setOf('adjust groups ' + k) || '').trim().toLowerCase() : '';
+    if (raw) { const L = raw.split(/[,;]/).map(x => x.trim()).filter(x => all.indexOf(x) >= 0); if (L.length) return { list: L, sheet: true }; }
+    return { list: k === 'badge' ? ['size', 'align'] : all, sheet: false }; }
   function barSync() {
     if (!bar || !barOpen) return;
     bar.classList.toggle('pb-change-only', MID_STYLE === 'change');
     const p = selCell(), pr = p ? propsOf(p) : null, df = p ? defOf(p) : null, isB = isBadge(p);
     document.getElementById('pb-sel').textContent = !p ? 'Tap a box to adjust it' : isB ? 'Selected: version badge' : 'Selected: ' + p.proofId + (p.label && !p.slot ? ' (' + p.label + ')' : '');
-    if (isB && !/^(size|align)$/.test(barGroup)) barGroup = 'size';
-    bar.querySelectorAll('[data-pb="group"]').forEach(b => { b.classList.toggle('on', b.dataset.g === barGroup); b.disabled = isB && !/^(size|align)$/.test(b.dataset.g); });
+    const GF = groupsFor(p); if (p && barGroup && GF.list.indexOf(barGroup) < 0) barGroup = GF.list[0];
+    document.querySelectorAll('#proof-bar [data-pb="group"], #proof-gmenu [data-pb="group"]').forEach(b => { b.classList.toggle('on', b.dataset.g === barGroup); const off = !!p && GF.list.indexOf(b.dataset.g) < 0; b.disabled = off; b.hidden = off && GF.sheet; });   /* 1.32.0: the sheet's list hides the others; today's badge rule only greys them */
+    try { gearSync(p); } catch (e) {}
     const boxCell = p && p.slot === 'box', size = p ? (boxCell ? boxSize(p) : Number(p.fontSize) || 12) : 0;
     const { lo, hi } = p ? limits(p) : { lo: SIZE_LO, hi: SIZE_HI };
     const body = document.getElementById('pb-body');
-    if (!p) body.innerHTML = '<div class="pb-hint">Tap any box, label or button on the page.</div>';
+    if (!p) body.innerHTML = '<div class="pb-hint">' + esc(gearScope ? 'Tap a piece in ' + gearScope.name + '.' : 'Tap any box, label or button on the page.') + '</div>';
     else if (!barGroup) body.innerHTML = '<div class="pb-hint">Pick Width, Size, Align, Wrap, Label or Nudge.</div>';
     else if (barGroup === 'width') body.innerHTML = midHtml('w-', 'w+', pr.weight, df.weight, Number(pr.weight) <= 0.25, Number(pr.weight) >= 100);
     else if (barGroup === 'size') body.innerHTML = midHtml('s-', 's+', size, df.fontSize, size <= lo, size >= hi);
@@ -16953,6 +17049,7 @@ PROOF_MODULES.define('autofill-test', core => {
   }
   function placeBar() {
     if (!bar || !barOpen || barHold) return;   // never move the bar while a finger is down on it
+    if (gearScope) { bar.style.display = 'none'; return; }   // 1.32.0: the section gear box holds the bar's parts
     const vv = window.visualViewport, h = bar.offsetHeight;
     const bottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
     bar.style.top = Math.max(0, bottom - h) + 'px';
@@ -18291,7 +18388,7 @@ PROOF_MODULES.define('autofill-test', core => {
   const PANEL_BASE = { drag: 'off', start: 'bottom', h: '', remember: 'no', collapse: 'no', expand: 'no', hExp: '100', hCol: '30', scroll: 'no', snap: 'no', dim: 'no', outside: 'yes', off: 'no', keep: '48', frame: '', corner: '', shadow: '', resize: 'no', inside: '', closex: 'no' };   // 1.28.1: closex no = no X in the bar (today)   // inside '' = today's insides   // 1.26.6: Resize start no = no handle (today)   // 1.26.5: frame / corner / shadow blank = the box's own CSS look
   const PANEL_COLS = [['Drag', 'drag', ['title bar', 'grip', 'top edge', 'move + stretch', 'off']],   // 1.07.0 (no. 338 #6): 'move + stretch' = the grip (dots) MOVES it, the rest of the bar STRETCHES it taller; both remembered
       // 1.06.1 (no. 336): 'top edge' = drag the bar UP to make the panel TALLER (bottom stays)
-   ['Start at', 'start', ['top', 'middle', 'bottom', 'last place']], ['Height %', 'h', [10, 100]], ['Remember place', 'remember', 'yn'], ['Collapse', 'collapse', 'yn'],
+   ['Start at', 'start', ['top', 'middle', 'bottom', 'last place', 'section']], ['Height %', 'h', [10, 100]], ['Remember place', 'remember', 'yn'], ['Collapse', 'collapse', 'yn'],   // 1.32.0 (no. 60 point 1): Start at 'section' = right under the section it belongs to (the gear box), following it when the page scrolls
     ['Expand', 'expand', 'yn'], ['Height % expanded', 'hExp', [30, 100]], ['Height % collapsed', 'hCol', [10, 90]], ['Scroll inside', 'scroll', 'yn'], ['Snap to edge', 'snap', 'yn'], ['Dim behind', 'dim', 'yn'], ['Close on outside tap', 'outside', 'yn'], ['Off screen', 'off', 'yn'], ['Keep visible px', 'keep', [24, 200]],
     // 1.26.5 (Container Engine Prompts no. 10, Danny 14:44: 'like it was packaged as a different window'): the box's own window look. Frame px = a line
     // inside its edge in the Theme's Frame colour; Corner px = rounded corners; Shadow = none / soft / strong under it. Blank = its own CSS look.
@@ -18381,6 +18478,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (mode === 'normal' && g.rh != null) { const ph = Math.round(v.h * g.rh / 100), pw = Math.round(v.w * g.rw / 100); Object.assign(el.style, { height: ph + 'px', maxHeight: ph + 'px', width: Math.min(pw, v.w) + 'px', overflowY: 'auto', overscrollBehavior: 'contain' }); if (g.x == null) { el.style.left = v.left + Math.max(0, (v.w - Math.min(pw, v.w)) / 2) + 'px'; el.style.right = 'auto'; } }   // 1.26.6: the corner handle's size (centred sideways unless moved)
     const r = el.getBoundingClientRect(), w = r.width, h = r.height;
     if (g.x != null) { Object.assign(el.style, { left: (v.left + g.x * v.w / 100) + 'px', top: (mode === 'tucked' ? v.bottom - pBarH(el) : v.top + g.y * v.h / 100) + 'px', right: 'auto', bottom: 'auto', width: Math.min(w, v.w) + 'px' }); pKeepH(el, k, h); }   // 0.64.1 (R1): a tucked panel sits on the bottom whatever the screen
+    else if (s.start === 'section' && el.__anchor && el.__anchor()) { const ar = el.__anchor().getBoundingClientRect(); Object.assign(el.style, { top: Math.max(v.top, pMsgB(k), Math.min(ar.bottom, v.bottom - Math.min(h, v.h))) + 'px', bottom: 'auto' }); pKeepH(el, k, h); try { gearSpace(); } catch (e) {} }   // 1.32.0: under its section (kept on the screen)
     else if (s.start === 'top') { Object.assign(el.style, { top: Math.max(v.top + 8, pMsgB(k)) + 'px', bottom: 'auto' }); pKeepH(el, k, h); }   // 1.26.2 (no. 4): keep the height (scan history); 1.26.3: under the message line
     else if (s.start === 'middle') { Object.assign(el.style, { top: Math.max(v.top, pMsgB(k), v.top + (v.h - h) / 2) + 'px', bottom: 'auto' }); pKeepH(el, k, h); }   // 1.26.2: centred on the height it keeps
     else if (hp && pEng(k)) { el.style.top = 'auto'; const bb = pBotB(el, k); if (bb != null) el.style.bottom = bb + 'px'; pKeepH(el, k, h); }   // 1.26.1 (no. 3, check a): Start at bottom with a height = on the bottom (scan history's CSS top 0 is not kept)
@@ -18531,7 +18629,7 @@ PROOF_MODULES.define('autofill-test', core => {
     Array.from(g.children).filter(b => b.classList.contains('grid-row-band')).forEach((b, i) => { if (RS[i] && RS[i].proofPin === 'bottom') b.classList.add('proof-pin-bottom'); else if (RS[i] && RS[i].sticky) b.classList.add('proof-pin-top'); });   // 1.29.0: Freeze yes = the Section stays at the box's top while it scrolls (Scan history's title row)
     g.querySelectorAll('.grid-split-partition[onclick]').forEach(c => { const m = /handleSplitClick\((\d+),\s*(\d+),\s*(\d+),\s*(\d+)/.exec(c.getAttribute('onclick') || ''); if (m) c.dataset.addr = m.slice(1).join(','); });   // 1.27.1: the cell's address, for Adjust
     g.querySelectorAll('[onclick]').forEach(x => x.removeAttribute('onclick'));   // taps go to the parts' own buttons (adjusting: core/16 capture click below)   /* 1.30.2 (Task M45): stripped BEFORE the box's own elements move in (their inline handlers stay) */
-    g.querySelectorAll('i[data-popnode]').forEach(ph => { const o = NODE[ph.dataset.popnode]; if (!o) return; let n = o.v; if (o.v.__popWrap) { n = document.createElement('div'); n.className = 'proof-pwrap ' + o.v.__popWrap; n.appendChild(o.v); } ph.replaceWith(n); });   // 1.30.0: the element itself goes into its cell
+    g.querySelectorAll('.grid-row-band:not(.proof-pgone) i[data-popnode]').forEach(ph => {   /* 1.32.0: never into a hidden 2nd design's cell (it is removed below, the element with it) */ const o = NODE[ph.dataset.popnode]; if (!o) return; let n = o.v; if (o.v.__popWrap) { n = document.createElement('div'); n.className = 'proof-pwrap ' + o.v.__popWrap; n.appendChild(o.v); } ph.replaceWith(n); });   // 1.30.0: the element itself goes into its cell
     // 1.29.1 (Antigravity M41 #1): each Line's sheet share is measured while its Section still has the sheet's height and no Line's words can stretch
     // the others (a tall photo list or many scan lines used to blow up the title / buttons / nav Lines); the share is the least the Line takes
     el.classList.add('proof-gpop'); const share = new Map();
@@ -18550,7 +18648,7 @@ PROOF_MODULES.define('autofill-test', core => {
   const popAdj = () => document.body.classList.contains('proof-adjusting');
   const popHold = t => popAdj() && !!(t && t.closest && t.closest('#proof-bar, .proof-gpop'));   // a tap on the bar never closes the pop-up being adjusted
   function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu'], ['paused calls', 'proof-paused'], ['follow-ups', 'proof-follow'], ['pick list', 'proof-pick'], ['photos', 'proof-photosbox'], ['scan history', 'proof-scanhist'], ['long text', 'proof-longtext'], ['pmi notes', 'proof-pnotes'], ['add system', 'proof-addsys'], ['call type wheel', 'proof-ctwheel'], ['filter', 'proof-filter'], ['capacitor', 'proof-cap'], ['number wheel', 'proof-wheel']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop && pVisible(el) && !(document.activeElement && el.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) {   /* 1.29.1 (Antigravity M41 #2, Task M42): never redrawn while typing in it (a photo note is kept) */   /* 1.28.1 (Antigravity 6C): a hidden box is not redrawn */ const st = el.scrollTop, fa = document.activeElement && el.contains(document.activeElement) ? document.activeElement : null, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts, el.__pop.list)) { el.remove(); return; } el.scrollTop = st; if (fa && fa.isConnected && el.contains(fa) && document.activeElement !== fa) try { fa.focus({ preventScroll: true }); } catch (x) {}   /* 1.30.2 (Task M45): a focused button / select keeps focus */ Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
-  document.addEventListener('click', e => { if (!popAdj()) return; const c = e.target && e.target.closest && e.target.closest('.proof-gpop .grid-split-partition[data-addr]'); if (!c) return;
+  document.addEventListener('click', e => { if (!popAdj()) return; const c = e.target && e.target.closest && e.target.closest('.proof-gpop .grid-split-partition[data-addr]'); if (!c) return; if (gearScope && c.closest('#proof-gmenu')) return;   /* 1.32.0 (no. 60 point 7): the scoped gear box never selects its own cells (its buttons act) */
     e.preventDefault(); e.stopPropagation(); const [r, ci, si, pi] = c.dataset.addr.split(',').map(Number); engineState.activeSelection = { rowIndex: r, containerIndex: ci, stackIndex: si, splitIndex: pi, tier: 'split' };
     try { renderCanvas(); } catch (x) {} try { barSync(); } catch (x) {} }, true);
   window.__proofPanels = { close: k => { const d = pDef(k); if (d) d[4](); }, inside: k => popInside(k), repaint: () => popRepaint(),   /* 1.26.9: the tests run a row's close action */ set: k => pSet(k), today: k => pToday(k), parsed: () => PANELS, open: () => Object.keys(pOpen).filter(k => pVisible(pOpen[k].el)), mem: () => pMem };   // the tests
@@ -18661,6 +18759,7 @@ PROOF_MODULES.define('autofill-test', core => {
     try { paintFindMode(); paintFromTags(); } catch (e) {}   // 0.45.0; 0.46.0 (PART 5)
     try { paintIcons(); } catch (e) {}   // 0.50.0
     try { paintGears(); phApply(); fitTexts(); } catch (e) {}   // 0.51.0 (PARTS G, I, J)
+    try { gearSpace(); } catch (e) {}   // 1.32.0: the gap under a section whose gear box is open (Start at section)
     try { paintViewLine(); paintChip(); paintDiffs(); MC('follow-ups', 'paint'); MC('follow-ups', 'note'); /* hook: follow-ups (0.91.0) */ paintPreTags(); paintStrip(); if (cardFor && cardFor.view !== currentView) closeCard(); } catch (e) {}   // 0.30.1 (R7): another screen closes the card   // 0.22.2 (F12); C7b: the save chip
     const frame = document.getElementById('viewport-canvas-frame'); if (!frame || visBusy) return;
     visBusy = true;

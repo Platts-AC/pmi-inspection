@@ -1485,6 +1485,20 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.32.0 SECTION GEAR BOX = ITS OWN SETTINGS POP-UP (Container Engine Prompts no. 60; Danny 2026-12-13 04:59 'Let's give it a shot'), released 2026-12-13; no door change (door 43)
+- Panels 'Start at' takes 'section': the box opens right under the heading of the section it belongs to (the gear box), the section's
+  fields move down by the box's height (nothing covered) and the box follows the section when the page scrolls.
+- Panels gear Inside = a Screen that holds the new parts 'gear selected', 'gear groups', 'gear options', 'gear save', 'gear mapping'
+  (fixtures/pop-gear2-rows.json: 'pop gear a' and a 2nd order 'pop gear b'): the gear opens the Adjust tools INSIDE that box, scoped to that
+  section. Its title says '<Section>: whole section' or '<Section> · <piece>'; the mapping line says Field / Label / Action of the piece.
+  Taps outside the section do nothing ('Only <Section> while this is open'); the box never selects its own cells; Save = Adjust's Save.
+  Close puts the Adjust parts back. Old 'pop gear' rows (no 'gear options') = today's gear menu ('One item...').
+- New Settings keys 'Adjust groups box' / 'label' / 'button' / 'title' / 'badge' (blank = today's groups): the option groups shown for that
+  kind of piece (width, size, align, wrap, label, nudge). Groups not listed are hidden.
+- 'Back to the sheet' in the gear asks once more (2nd tap within 4 s).
+- Fix: a hidden 2nd design of a grid pop-up no longer takes the box's own elements.
+- Tests: test-proof-gridpop9.js H1-H7 (fail 6/7 on 1.31.4; H7 = old rows unchanged); gridpop1 P3 taps Back to the sheet twice. Engine unchanged.
+
 ## 1.31.4 CAPACITOR 0 V SCREEN + SAME ROWS ONCE (Danny 2026-12-13 04:34 'go ahead'), released 2026-12-13; no door change (door 43)
 - A capacitor screen whose Voltage Across Capacitor reads 0 (0.0 VAC) is no capacitor test: its rated / variation / µF are leftovers of the
   last test and make no capacitor row. Its amps (Amperage of Motor Start Winding) = one 'which motor?' line (Compressor / Outdoor fan / other),
