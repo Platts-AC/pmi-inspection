@@ -1485,6 +1485,18 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.31.0 CAPACITOR EDITOR + NUMBER WHEEL SPLIT INTO PIECES THE GRID PLACES (Danny 2026-12-13 00:00 'Go ahead'), released 2026-12-13; no door change (door 43)
+- Capacitor editor: Panels Inside 'pop capacitor' = the grid places its pieces: cap tabs / add / summary / rated (Rated + tolerance chips +
+  Same for all) / load (volts + amps) / load result / bench / bench result / pick how / tools (Replaced, Remove, Settings) / report / undo / done.
+  The math, the live writes (every wheel stop / typed value goes straight to the call) and the wheels stay in code: the wheels open on the box
+  itself over the rows, as today; the side tabs still go into the Panels title bar. Pieces the rows leave out stay hidden in the box (the
+  results still repaint). Rows missing a button = today's box + a message.
+- Number wheel: Panels Inside 'pop number wheel' = wheel cancel / title / done / last (the last-visit line) / dial. The dial = the numbers + the
+  selection mark in one box, so the mark sits on the dial wherever the sheet puts it. The spin stays in code.
+- Starter rows: fixtures/pop-capwheel-rows.json (made-up layout close to today's). Panels Inside stays BLANK on the live sheet.
+- Tests: test-proof-gridpop8.js W1-W5 (port 12710; fail on 1.30.2, where the new test hooks __proofBoxes.cap / wheel and the parts do not
+  exist). Engine unchanged.
+
 ## 1.30.2 FIX ROUND ON 1.30.0 (Antigravity no. 43 M44 fix-first + Task no. 44 M45), released 2026-12-13; no door change (door 43)
 - PMI Notes on the grid: X on a note now rebuilds the box, so a later redraw can no longer bring the deleted note back (it was also saved
   back onto the call) or leave an empty Line (M44 2A).

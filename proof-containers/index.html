@@ -934,6 +934,8 @@ body.light-theme .proof-report-body .proof-rp-row.pending{background:#fffbeb}
 body.proof-wheel-open #viewport-outer-scroller{overscroll-behavior:none}   /* 0.85.2 (no. 271): iOS never scrolls or bounces anything under / in the open wheel; our own code rolls the numbers */
 #proof-wheel .pw-item{display:block;width:100%;height:52px;border:0;background:transparent;color:#e2e8f0;font:600 26px system-ui,sans-serif}
 #proof-wheel .pw-mark{position:absolute;left:8px;right:8px;bottom:104px;height:52px;border-top:1px solid #22d3ee;border-bottom:1px solid #22d3ee;pointer-events:none}
+#proof-wheel .pw-dial{position:relative}#proof-wheel.proof-gpop .proof-pwrap.pw-top{border-bottom:0;padding:0;justify-content:center}#proof-wheel.proof-gpop .proof-pwrap.pw-top button{width:100%}#proof-wheel.proof-gpop .proof-ppart[data-part="wheel title"]{height:100%;display:flex;align-items:center;justify-content:center}   /* 1.31.0: the number wheel on the grid: the mark sits on the dial; Cancel / Done fill their cells */
+#proof-cap.proof-gpop .proof-pwrap.pc-top{position:static}#proof-cap.proof-gpop .proof-pwrap.pc-foot{position:static;margin:0!important;padding:0!important;background:transparent!important;border:0!important}#proof-cap.proof-gpop .proof-pwrap.pc-foot button{width:100%}#proof-cap.proof-gpop .grid-stack-row:has(.pc-repick[hidden]):not(:has(.grid-split-partition + .grid-split-partition)){display:none!important}   /* 1.31.0: the capacitor editor on the grid: the footer Line is the grid's (Freeze bottom); a hidden 'pick how' Line takes no room */
 #viewport-canvas-frame .proof-face:focus-within{outline:2px solid #22d3ee;border-color:#22d3ee}
 #viewport-canvas-frame .proof-box{width:100%;min-width:0;box-sizing:border-box;border:0;outline:none;background:transparent;color:#e2e8f0;padding:7px 0;-webkit-user-select:text;user-select:text}
 .grid-split-partition:has(.proof-cell){align-items:stretch}
@@ -4315,7 +4317,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.30.2", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.31.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4325,7 +4327,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.30.2', stamp: '2026-12-13 00:04:49', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.31.0', stamp: '2026-12-13 00:19:22', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10848,7 +10850,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.30.2';
+  const PROOF_VERSION = '1.31.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -10911,7 +10913,10 @@ PROOF_MODULES.define('autofill-test', core => {
     'pop pmi notes': ['notes title', 'notes sub', 'notes add', 'notes done'],
     'pop add system': ['addsys title', 'addsys cancel'],
     'pop call type wheel': ['ctw title', 'ctw wheel', 'ctw cancel', 'ctw use'],
-    'pop filter': ['filter title', 'filter read', 'filter list', 'filter wheels', 'filter fractions', 'filter typing', 'filter add', 'filter type', 'filter cancel', 'filter clear', 'filter done'] };
+    'pop filter': ['filter title', 'filter read', 'filter list', 'filter wheels', 'filter fractions', 'filter typing', 'filter add', 'filter type', 'filter cancel', 'filter clear', 'filter done'],
+    // 1.31.0 (Danny 2026-12-13 00:00): the capacitor editor and the number wheel split into pieces the sheet places; the math and the wheel spin stay in code
+    'pop capacitor': ['cap tabs', 'cap add', 'cap summary', 'cap rated', 'cap load', 'cap load result', 'cap bench', 'cap bench result', 'cap pick how', 'cap tools', 'cap report', 'cap undo', 'cap done'],
+    'pop number wheel': ['wheel cancel', 'wheel title', 'wheel done', 'wheel last', 'wheel dial'] };
   const POP_LISTS = { 'pop paused calls': ['paused', ['title', 'when', 'resume', 'delete']], 'pop follow-ups': ['follow', ['item', 'remove']], 'pop pick list': ['pick', ['item']], 'pop scan history': ['history', ['item']], 'pop pmi notes': ['note', ['under', 'row']], 'pop add system': ['addsys', ['choice']] };
   // a list item's part: { kind, prefix, n, part } or null ('paused 3: resume' -> item 3's Resume)
   const popListPart = name => { const m = /^([a-z-]+) ([1-9]\d?): ([a-z]+)$/.exec(String(name || '').toLowerCase().trim()); if (!m) return null;
@@ -10919,7 +10924,8 @@ PROOF_MODULES.define('autofill-test', core => {
   // today's size of each part (blank Font size = today's look; 1.28.0: every part's own words follow its cell, no. 34 item 3)
   const POP_FS = { 'gear note': 12, 'pick who': 11, 'pick save': 13, 'follow title': 17, 'follow item': 14, 'follow remove': 13, 'paused when': 13,
     'photos call': 13, 'photos x': 22, 'photos status': 13, 'history back': 14, 'history bench': 14, 'history x': 14, 'history more': 13, 'history prev': 14, 'history of': 13, 'history next': 14, 'history facts': 13,
-    'notes title': 16, 'notes sub': 13, 'note under': 12, 'filter read': 18, 'filter fractions': 14, 'filter add': 14, 'filter type': 14, 'filter cancel': 14, 'filter clear': 14, 'filter done': 14, 'ctw cancel': 14, 'ctw use': 14 };   // 1.30.0   // 1.29.0: today's sizes
+    'notes title': 16, 'notes sub': 13, 'note under': 12, 'filter read': 18, 'filter fractions': 14, 'filter add': 14, 'filter type': 14, 'filter cancel': 14, 'filter clear': 14, 'filter done': 14, 'ctw cancel': 14, 'ctw use': 14,
+    'cap tabs': 14, 'cap add': 12, 'cap summary': 14, 'cap rated': 14, 'cap load': 14, 'cap load result': 13, 'cap bench': 14, 'cap bench result': 13, 'cap pick how': 14, 'cap tools': 14, 'cap report': 12, 'cap undo': 14, 'cap done': 14, 'wheel cancel': 14, 'wheel title': 13, 'wheel done': 14, 'wheel last': 13, 'wheel dial': 26 };   // 1.31.0: today's sizes   // 1.30.0   // 1.29.0: today's sizes
   const popPartFs = name => { const l = popListPart(name); return POP_FS[l ? l.prefix + ' ' + l.part : String(name || '').toLowerCase()] || 15; };
   // a pop Screen = 'pop <panel>' or a second design 'pop <panel> <more words>' (Task M29 fix 4: Panels Inside picks one); '' = not a pop-up this page knows
   const popKind = sc => Object.keys(POP_PARTS).filter(k => sc === k || sc.indexOf(k + ' ') === 0).sort((a, b) => b.length - a.length)[0] || '';
@@ -12351,9 +12357,10 @@ PROOF_MODULES.define('autofill-test', core => {
     }
     let addOpen = false;
     // 1.07.0 (no. 338 #7): Settings 'Capacitor tabs in bar' = yes (default) + a Panels drag bar = the side tabs (ODF, +) sit IN the bar row
-    function intoBar(bar) { bar = bar || el.querySelector(':scope > .proof-pbar'); const t = el.querySelector('.pc-body .pc-tabs'), on = String(setOf('capacitor tabs in bar') || 'yes').trim().toLowerCase() !== 'no';
+    function intoBar(bar) { bar = bar || el.querySelector(':scope > .proof-pbar'); const t = el.querySelector('.pc-body .pc-tabs, .proof-pgrid .pc-tabs'), on = String(setOf('capacitor tabs in bar') || 'yes').trim().toLowerCase() !== 'no';
       if (!bar || !on || bar.classList.contains('no-drag')) { const old = bar && bar.querySelector(':scope > .pc-tabs'); if (old && !t) { const top = el.querySelector('.pc-body .pc-top'); if (top) top.insertBefore(old, top.firstChild); } return; }
-      if (!t) return; bar.querySelectorAll(':scope > .pc-tabs').forEach(x => x.remove()); t.classList.add('pg-keep'); const g = bar.querySelector('.pg-grip'); bar.insertBefore(t, g ? g.nextSibling : bar.firstChild); }
+      if (!t) return; const cellRow = t.closest('.proof-pgrid .grid-stack-row'); bar.querySelectorAll(':scope > .pc-tabs').forEach(x => x.remove()); t.classList.add('pg-keep'); const g = bar.querySelector('.pg-grip'); bar.insertBefore(t, g ? g.nextSibling : bar.firstChild);
+      if (cellRow) { if (el.__pop && el.__pop.parts) el.__pop.parts['cap tabs'] = ''; if (!cellRow.textContent.trim() && !cellRow.querySelector('button,input')) cellRow.remove(); } }   /* 1.31.0: tabs drawn in a grid cell move into the bar too (that Line goes) */
     el.__intoBar = b => intoBar(b);
     function render() {
       if (!d.sides[active]) active = d.list.filter(s => d.sides[s])[0];
@@ -12375,8 +12382,21 @@ PROOF_MODULES.define('autofill-test', core => {
       if (!el.querySelector(':scope > .pc-foot')) el.insertAdjacentHTML('beforeend', '<div class="pc-btns pc-foot"><button type="button" data-a="cancel">' + esc(T('cap.undo')) + '</button><button type="button" data-a="use" class="pc-primary">' + esc(T('cap.done')) + '</button></div>');
       intoBar(); el.scrollTop = keepTop;
       const det = el.querySelector('.pc-settings'); det.addEventListener('toggle', () => { setOpen = det.open; });
+      capGrid(body);
       paint(); if (openKey) { const k = openKey; openKey = ''; if (k === 'rating') openRating(); else openNum(k); }
     }
+    // 1.31.0 (Danny 2026-12-13 00:00): Panels Inside 'pop capacitor' = the grid places the editor's pieces (tabs, rated + tolerance, under
+    // load, bench, results, tools, report, Undo / Done). The math, the live writes and the wheels stay in this code: the wheels (.pc-pick)
+    // stay on the box itself, over the rows, as today. The hidden body keeps the pieces the rows do not use (paint() still finds them).
+    // Rows missing a button = today's box for this opening (+ message).
+    let capFlat = false;
+    function capGrid(body) { if (capFlat || !popInside('capacitor')) return; const q = c => body.querySelector(c), foot = el.querySelector(':scope > .pc-foot'), two = body.querySelectorAll('.pc-two'), tl = q('.pc-tabs');
+      const P = { 'cap tabs': tl || '', 'cap add': q('.pc-addrow') || '', 'cap summary': q('.pc-bar') || '', 'cap rated': q('.pc-tols') || '', 'cap load': two[0] || '', 'cap load result': q('.pc-lres') || '', 'cap bench': two[1] || '', 'cap bench result': q('.pc-bres') || '',
+        'cap pick how': q('.pc-repick') || '', 'cap tools': (q('.pc-repl') || {}).parentElement || '', 'cap report': q('.pc-report') || '', 'cap undo': el.querySelector('[data-a="cancel"]') || '', 'cap done': el.querySelector('[data-a="use"]') || '' };
+      const picks = Array.from(body.querySelectorAll('.pc-pick')), kids = Array.from(el.childNodes);
+      if (!popGrid(el, 'capacitor', P)) { capFlat = true; el.classList.remove('proof-gpop'); delete el.dataset.inside; el.__pop = null; el.innerHTML = ''; kids.filter(k => !(k.classList && k.classList.contains('proof-pgrid'))).forEach(k => el.appendChild(k)); body.hidden = false; if (foot) foot.hidden = false; return; }
+      body.hidden = true; el.appendChild(body); if (foot) { foot.hidden = true; el.appendChild(foot); } el.querySelectorAll(':scope > .pc-pick').forEach(x => x.remove()); picks.forEach(x => el.appendChild(x)); }   // the grid's first draw empties the box: the hidden body / footer go back (unused pieces), the wheels sit on the box
+    const capFoot = () => el.querySelector(':scope > .pc-foot:not([hidden])') || el.querySelector('.proof-pgrid .proof-pin-bottom');   // 1.31.0: the grid's pinned bottom Line is the footer
     function openNum(key) {   // the main app's number picker: whole + decimal wheels; every stop is written at once (no Use)
       const c = d.sides[active], N = CAP_NUM[key], host = el.querySelector('.pc-pick[data-for="' + key + '"]'); if (!host) return; if (host.innerHTML) { host.innerHTML = ''; return; } closePicks(); popAt(host, el.querySelector('.pc-choose[data-key="' + key + '"]'));
       const start = String(c[key] || '').trim() !== '' ? Number(c[key]) : capStart(c, active, key), sc = Math.pow(10, N.prec), v0 = Math.round(start * sc) / sc;
@@ -12409,12 +12429,12 @@ PROOF_MODULES.define('autofill-test', core => {
     function popAt(host, btn) { if (!btn) return; host.style.top = (btn.getBoundingClientRect().bottom - el.getBoundingClientRect().top + el.scrollTop + 4) + 'px';
       setTimeout(() => { if (!host.innerHTML) return; const wh = host.querySelector('.pc-wheels'); if (wh && !host.querySelector('.pc-pclose')) wh.insertAdjacentHTML('beforeend', '<button type="button" class="pc-pclose" aria-label="' + esc(T('cap.wheelclose')) + '">' + ICON.check + '</button>');
         const x = host.querySelector('.pc-pclose'); if (x) x.onclick = e => { e.stopPropagation(); try { if (host.__flush) host.__flush(); } catch (q) {} host.innerHTML = ''; };
-        const place = () => { const vv = window.visualViewport, er = el.getBoundingClientRect(), br = btn.getBoundingClientRect(), foot = el.querySelector(':scope > .pc-foot'), fTop = foot ? foot.getBoundingClientRect().top : er.bottom, h = host.offsetHeight;
+        const place = () => { const vv = window.visualViewport, er = el.getBoundingClientRect(), br = btn.getBoundingClientRect(), foot = capFoot(), fTop = foot ? foot.getBoundingClientRect().top : er.bottom, h = host.offsetHeight;
           const top0 = Math.max(er.top, vv ? vv.offsetTop : 0, (el.querySelector('.proof-pbar') || { getBoundingClientRect: () => ({ bottom: 0 }) }).getBoundingClientRect().bottom), bot0 = Math.min(fTop, vv ? vv.offsetTop + vv.height : innerHeight) - 4;
           if (br.bottom + 4 + h <= bot0) { host.style.top = (br.bottom - er.top + el.scrollTop + 4) + 'px'; return true; }
           if (br.top - 4 - h >= top0) { host.style.top = (br.top - er.top + el.scrollTop - 4 - h) + 'px'; return true; }
           return false; };
-        if (!place()) { el.scrollTop += (btn.getBoundingClientRect().bottom + 4 + host.offsetHeight) - (Math.min((el.querySelector(':scope > .pc-foot') || el).getBoundingClientRect().top, window.visualViewport ? window.visualViewport.offsetTop + window.visualViewport.height : innerHeight) - 4); place(); }
+        if (!place()) { el.scrollTop += (btn.getBoundingClientRect().bottom + 4 + host.offsetHeight) - (Math.min((capFoot() || el).getBoundingClientRect().top, window.visualViewport ? window.visualViewport.offsetTop + window.visualViewport.height : innerHeight) - 4); place(); }
       }, 0); }   /* the value is already saved: Close only closes the wheel */
     el.addEventListener('click', e => {
       if (!e.target.closest('.pc-pick') && !e.target.closest('.pc-choose, .pc-rated') && el.querySelector('.pc-pick:not(:empty)')) { closePicks(); if (!e.target.closest('button')) { e.stopPropagation(); return; } }   /* 1.06.0: a tap anywhere else closes the wheel; 1.06.1 (K340 b3): a tap on a blank spot closes ONLY the wheel; a button (Undo / Done, a side tab, another key) closes it and still works */
@@ -12464,7 +12484,7 @@ PROOF_MODULES.define('autofill-test', core => {
   const fFormat = (z, fr) => { const dd = (w, f) => w + (fr && f && f !== '0' ? ' ' + f : ''); return dd(z.w, z.wf) + 'x' + dd(z.l, z.lf) + 'x' + z.t; };
   const fSplit = t => String(t || '').split(/\s*(?:,|;|\band\b|&|\+)\s*/i).map(x => x.trim()).filter(Boolean);
   function closeFilter() { const o = document.getElementById('proof-filter'); if (o) o.remove(); }
-  window.__proofBoxes = { filter: F => openFilter(F), ct: () => openCallType('wheel'), val: id => call[id], callType: () => callView.callType };   // 1.30.0: for the tests only (1.30.2: what landed on the call)
+  window.__proofBoxes = { filter: F => openFilter(F), ct: () => openCallType('wheel'), val: id => call[id], callType: () => callView.callType, cap: (F, at) => openCap(F, at) };   // 1.30.0: for the tests only (1.30.2: what landed on the call)
   function openFilter(F) { try { closeWheel(); } catch (e) {}   /* 0.85.3 (Task no. 272 #5): one bottom box at a time, no touch guard left behind */
     closeFilter(); closePick(); closeAsk(); closeCap();
     filterLists(); const have = fSplit(call[F.id]), parsed = have.map(fParse); let done = [], cur = null, startTyped = false;
@@ -18494,7 +18514,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // Align, Label, Nudge; Save tweaks keeps it). Every redraw of the main screen redraws the open grid pop-ups, so the change shows at once.
   const popAdj = () => document.body.classList.contains('proof-adjusting');
   const popHold = t => popAdj() && !!(t && t.closest && t.closest('#proof-bar, .proof-gpop'));   // a tap on the bar never closes the pop-up being adjusted
-  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu'], ['paused calls', 'proof-paused'], ['follow-ups', 'proof-follow'], ['pick list', 'proof-pick'], ['photos', 'proof-photosbox'], ['scan history', 'proof-scanhist'], ['long text', 'proof-longtext'], ['pmi notes', 'proof-pnotes'], ['add system', 'proof-addsys'], ['call type wheel', 'proof-ctwheel'], ['filter', 'proof-filter']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop && pVisible(el) && !(document.activeElement && el.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) {   /* 1.29.1 (Antigravity M41 #2, Task M42): never redrawn while typing in it (a photo note is kept) */   /* 1.28.1 (Antigravity 6C): a hidden box is not redrawn */ const st = el.scrollTop, fa = document.activeElement && el.contains(document.activeElement) ? document.activeElement : null, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts, el.__pop.list)) { el.remove(); return; } el.scrollTop = st; if (fa && fa.isConnected && el.contains(fa) && document.activeElement !== fa) try { fa.focus({ preventScroll: true }); } catch (x) {}   /* 1.30.2 (Task M45): a focused button / select keeps focus */ Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
+  function popRepaint() { [['question', 'proof-ask'], ['gear', 'proof-gmenu'], ['field menu', 'proof-fmenu'], ['paused calls', 'proof-paused'], ['follow-ups', 'proof-follow'], ['pick list', 'proof-pick'], ['photos', 'proof-photosbox'], ['scan history', 'proof-scanhist'], ['long text', 'proof-longtext'], ['pmi notes', 'proof-pnotes'], ['add system', 'proof-addsys'], ['call type wheel', 'proof-ctwheel'], ['filter', 'proof-filter'], ['capacitor', 'proof-cap'], ['number wheel', 'proof-wheel']].forEach(([k, id]) => { const el = document.getElementById(id); if (el && el.dataset.inside === 'grid' && el.__pop && pVisible(el) && !(document.activeElement && el.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) {   /* 1.29.1 (Antigravity M41 #2, Task M42): never redrawn while typing in it (a photo note is kept) */   /* 1.28.1 (Antigravity 6C): a hidden box is not redrawn */ const st = el.scrollTop, fa = document.activeElement && el.contains(document.activeElement) ? document.activeElement : null, lv = Array.from(el.querySelectorAll('[aria-live]')).map(x => x.textContent);   /* 1.27.2 (no. 32 #6): the gear note keeps its latest words */ if (!popGrid(el, k, el.__pop.parts, el.__pop.list)) { el.remove(); return; } el.scrollTop = st; if (fa && fa.isConnected && el.contains(fa) && document.activeElement !== fa) try { fa.focus({ preventScroll: true }); } catch (x) {}   /* 1.30.2 (Task M45): a focused button / select keeps focus */ Array.from(el.querySelectorAll('[aria-live]')).forEach((x, i) => { if (lv[i] != null) x.textContent = lv[i]; }); } }); }
   document.addEventListener('click', e => { if (!popAdj()) return; const c = e.target && e.target.closest && e.target.closest('.proof-gpop .grid-split-partition[data-addr]'); if (!c) return;
     e.preventDefault(); e.stopPropagation(); const [r, ci, si, pi] = c.dataset.addr.split(',').map(Number); engineState.activeSelection = { rowIndex: r, containerIndex: ci, stackIndex: si, splitIndex: pi, tier: 'split' };
     try { renderCanvas(); } catch (x) {} try { barSync(); } catch (x) {} }, true);
@@ -18764,6 +18784,10 @@ PROOF_MODULES.define('autofill-test', core => {
       '<div class="pw-list">' + W.items.map((x, i) => '<button type="button" class="pw-item" data-i="' + i + '">' + esc(x) + '</button>').join('') + '</div><div class="pw-mark"></div>';
     try { const lt = M('previous-visits').wheelLine ? M('previous-visits').wheelLine(p.proofField) : ''; /* hook: previous-visits */ if (lt) el.querySelector('.pw-top').insertAdjacentHTML('afterend', '<div class="pw-last">' + esc(lt) + '</div>'); } catch (e) {}   // hook: last-hints
     document.body.appendChild(el); document.body.classList.add('proof-wheel-open');
+    // 1.31.0 (Danny 2026-12-13 00:00): Panels Inside 'pop number wheel' = the grid places Cancel / the title / Done / the last-visit line /
+    // the dial (the numbers + the selection mark, in their own box so the mark sits on the dial wherever the sheet puts it). The spin stays in code.
+    if (popInside('number wheel')) { const q = c => el.querySelector(c), kids = Array.from(el.childNodes), dial = document.createElement('div'); dial.className = 'pw-dial'; dial.appendChild(q('.pw-list')); dial.appendChild(q('.pw-mark'));
+      if (!popGrid(el, 'number wheel', { 'wheel cancel': q('[data-pw="cancel"]'), 'wheel title': q('.pw-title'), 'wheel done': q('[data-pw="done"]'), 'wheel last': q('.pw-last') || '', 'wheel dial': dial })) { el.classList.remove('proof-gpop'); delete el.dataset.inside; el.__pop = null; el.innerHTML = ''; kids.forEach(k => el.appendChild(k)); } }
     wheel = { el, box, p };
     const list = el.querySelector('.pw-list'), H = 52;   // 0.85.1 (item 5): bigger rows (the CSS .pw-item height)
     list.scrollTop = at * H;
@@ -18809,6 +18833,7 @@ PROOF_MODULES.define('autofill-test', core => {
       if (Math.abs(v) < 0.04 || l.scrollTop === before) { wheelAnim = 0; wheelSnap(l); return; } wheelAnim = requestAnimationFrame(step); };
     wheelAnim = requestAnimationFrame(step); }
   window.__proofWheelTouch = { stop: () => wheelStop() };
+  try { window.__proofBoxes.wheel = () => { const b = Array.from(document.querySelectorAll('#viewport-canvas-frame .proof-box')).find(x => { const p = boxCell(x); return p && p.proofWheel && x.offsetParent; }); if (b) openWheel(b); return b ? b.dataset.key : ''; }; } catch (e) {}   // 1.31.0: for the tests only
   document.addEventListener('touchstart', e => { const w = document.getElementById('proof-wheel'); if (!w || !wheel || !w.contains(e.target) || e.touches.length !== 1 || (e.target.closest && e.target.closest('[data-pw]'))) { wheelT = null; return; }   /* 0.85.3 (#5): a tap on Cancel / Done is never a swipe */
     wheelStop(); const y = e.touches[0].clientY; wheelT = { y, y0: y, s: [{ y, t: performance.now() }] }; }, { passive: true, capture: true });
   document.addEventListener('touchmove', e => { const w = document.getElementById('proof-wheel'); if (!w || !wheel || !w.isConnected) return; if (e.cancelable) e.preventDefault();   // nothing scrolls or bounces while the wheel is open
