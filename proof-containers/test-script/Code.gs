@@ -1,4 +1,4 @@
-// DOOR 45 - 2026-12-13 - Save tweaks also keeps a piece's up / down line-up (rows '<Id>#<piece>' Property vAlign: top, middle, bottom); nothing else changed
+// DOOR 46 - 2026-12-13 - Tweaks by person and device type (Tweaks columns G Person, H Device type; group looks); test-door-46
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
 // door-35 (proof 0.95.1, Prompts no. 320 item 8; PASTE NEEDED): a cell the sheet's DATA VALIDATION refuses (e.g. Equipment Metering 'TXV/EXV'
@@ -151,7 +151,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-45', DOOR_NO_ = 45;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-46', DOOR_NO_ = 46;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
@@ -233,11 +233,24 @@ function tab_() {
   for (var i = 0; i < HEAD.length; i++) if (String(h[i]).trim() !== HEAD[i]) throw new Error('the Tweaks headings changed (column ' + (i + 1) + ' should be ' + HEAD[i] + ')');
   return sh;
 }
-function readRows_(sh) {
-  var n = sh.getLastRow() - 1;
+// door-46 (Container 1.37.0, Container Engine no. 84): a saved look belongs to a PERSON + DEVICE TYPE. Optional Tweaks columns G 'Person' and
+// H 'Device type' (the 'Save address' moves right of them). Person = the Access Person (from the sign-in, never from the page), or a group
+// word (everyone / viewer / tech / admin / owner); Device type = iPhone, Android, iPad, Mac, Windows, ChromeOS, Linux, Device, or blank (= every type,
+// group looks only). Both blank = an old Device name row (as before). Without the 2 columns the tab works exactly as door 45.
+var EXT_HEAD_ = ['Person', 'Device type'], TW_GROUPS_ = { everyone: 1, viewer: 1, tech: 1, admin: 1, owner: 1 };
+var TW_TYPES_ = { iphone: 'iPhone', android: 'Android', ipad: 'iPad', mac: 'Mac', windows: 'Windows', chromeos: 'ChromeOS', linux: 'Linux', device: 'Device' };
+function twExt_(sh) { var w = Math.max(HEAD.length + EXT_HEAD_.length, Math.min(sh.getLastColumn ? sh.getLastColumn() : 8, 30)), h = sh.getRange(1, 1, 1, w).getDisplayValues()[0].map(function (x) { return String(x).trim(); });
+  var ip = h.indexOf(EXT_HEAD_[0]), it = h.indexOf(EXT_HEAD_[1]); if (ip < 0 && it < 0) return false;
+  if (ip !== HEAD.length || it !== HEAD.length + 1) throw new Error('Tweaks: put Person in column G and Device type in column H');
+  return true; }
+function twWidth_(sh) { return HEAD.length + (twExt_(sh) ? EXT_HEAD_.length : 0); }
+function readRows_(sh, w) {
+  var n = sh.getLastRow() - 1; w = w || HEAD.length;
   if (n <= 0) return [];
-  return sh.getRange(2, 1, n, HEAD.length).getDisplayValues().filter(function (r) { return r.some(function (x) { return String(x).trim() !== ''; }); });
+  return sh.getRange(2, 1, n, w).getDisplayValues().filter(function (r) { return r.slice(0, HEAD.length).some(function (x) { return String(x).trim() !== ''; }); }).map(function (r) { while (r.length < HEAD.length + EXT_HEAD_.length) r.push(''); return r; });
 }
+function twType_(v) { var k = String(v || '').trim().toLowerCase(); return has_(TW_TYPES_, k) ? TW_TYPES_[k] : ''; }
+function seeRank_(v) { var k = String(v || '').trim().toLowerCase().replace(/\s+/g, ' '); return k === '' || k === 'everyone' ? 0 : k === 'tech and up' ? 1 : k === 'admin and up' ? 2 : k === 'owner only' ? 3 : 3; }
 
 function checkRow_(r) {   // returns an error text, or '' when the row is fine
   if (!r || typeof r !== 'object') return 'a row is not an object';
@@ -268,8 +281,9 @@ function tweaksGet_(p) {
   try {
     var dev = String(p.device || '');
     if (!okDevice_(dev)) return out_({ ok: false, error: 'bad device name' });
-    var rows = readRows_(tab_()).filter(function (r) { return r[0] === dev; })
-      .map(function (r) { return { device: r[0], profile: r[1], cell: r[2], prop: r[3], value: r[4], savedAt: r[5] }; });
+    var sh = tab_(), ext = twExt_(sh), me = String(p.person || '').trim().toLowerCase().slice(0, 80);   // door-46: + this person's rows (all their device types) + the group rows
+    var rows = readRows_(sh, twWidth_(sh)).filter(function (r) { var pe = ext ? String(r[6]).trim().toLowerCase() : ''; return (r[0] === dev && !pe) || (ext && pe && ((me && pe === me) || has_(TW_GROUPS_, pe))); })
+      .map(function (r) { return { device: r[0], profile: r[1], cell: r[2], prop: r[3], value: r[4], savedAt: r[5], person: ext ? r[6] : '', type: ext ? r[7] : '' }; });
     return out_({ ok: true, version: SCRIPT_VERSION, device: dev, rows: rows, at: now_() });
   } catch (err) { return out_({ ok: false, error: String(err && err.message || err) }); }
 }
@@ -287,17 +301,24 @@ function tweaksPost_(b, body) {
     if (add.length > MAX_ROWS_PER_SAVE) return out_({ ok: false, error: 'too many rows (' + add.length + ')' });
     for (var i = 0; i < add.length; i++) { var why = checkRow_(add[i]); if (why) return out_({ ok: false, error: why }); }
     lock.waitLock(10000);
-    var sh = tab_(), at = now_();
-    var old = readRows_(sh);
-    var keep = old.filter(function (r) { return !(r[0] === dev && r[1] === prof); });   // other devices and other profiles stay
-    var fresh = add.map(function (r) { return [dev, prof, String(r.cell), String(r.prop), String(r.value), at]; });
-    var all = keep.concat(fresh);
+    var sh = tab_(), at = now_(), ext = twExt_(sh), W = ext ? HEAD.length + EXT_HEAD_.length : HEAD.length;
+    var scope = ext && (b.scope === 'person' || b.scope === 'group') ? b.scope : 'device', who = b.who || {}, pe = '', ty = '';   // door-46: no Person columns = door 45 (by device)
+    if (scope === 'person') { pe = String(who.person || who.email || '').trim().slice(0, 80); ty = twType_(b.type); if (!pe) return out_({ ok: false, error: 'no person (sign in first)' }); if (!ty) return out_({ ok: false, error: 'unknown device type' }); }
+    if (scope === 'group') { pe = String(b.group || '').trim().toLowerCase(); ty = b.type ? twType_(b.type) : ''; if (!has_(TW_GROUPS_, pe)) return out_({ ok: false, error: 'unknown group "' + pe.slice(0, 20) + '"' });
+      if ((has_(ROLE_RANK_, who.role) ? ROLE_RANK_[who.role] : -1) < seeRank_(settingOf_(ss_(), 'Who can save looks for a group') || 'owner only')) return out_({ ok: false, version: SCRIPT_VERSION, error: (who.email || 'you') + ' (' + (who.role || '?') + ') may not save a look for a group.', needRole: 'owner', role: who.role }); }
+    var old = readRows_(sh, W), low = pe.toLowerCase();
+    var mineRow = function (r) { var rp = String(r[6] || '').trim().toLowerCase(), rt = String(r[7] || '').trim().toLowerCase();
+      return scope === 'device' ? (r[0] === dev && r[1] === prof && !rp) : (rp === low && rt === ty.toLowerCase() && r[1] === prof); };   // other devices / people / types / profiles stay
+    if (scope === 'person' && b.migrate && old.some(mineRow)) return out_({ ok: true, version: SCRIPT_VERSION, scope: scope, person: pe, type: ty, profile: prof, saved: 0, skipped: 'this person already has rows for this device type' });   // the copy happens once
+    var keep = old.filter(function (r) { return !mineRow(r); });
+    var fresh = add.map(function (r) { var x = [dev, prof, String(r.cell), String(r.prop), String(r.value), at]; if (ext) x.push(scope === 'device' ? '' : (scope === 'group' ? low : pe), ty); return x; });
+    var all = keep.map(function (r) { return r.slice(0, W); }).concat(fresh);
     if (all.length > MAX_TOTAL_ROWS) return out_({ ok: false, error: 'the Tweaks tab is full' });
     var last = sh.getLastRow();
-    if (last > 1) sh.getRange(2, 1, last - 1, HEAD.length).clearContent();   // only columns A to F; the Save address in H2 stays
-    if (all.length) { var rg = sh.getRange(2, 1, all.length, HEAD.length); rg.setNumberFormat('@'); rg.setValues(all); }
+    if (last > 1) sh.getRange(2, 1, last - 1, W).clearContent();   // only columns A to F (A to H with Person + Device type); the Save address right of them stays
+    if (all.length) { var rg = sh.getRange(2, 1, all.length, W); rg.setNumberFormat('@'); rg.setValues(all); }
     SpreadsheetApp.flush();
-    return out_({ ok: true, version: SCRIPT_VERSION, device: dev, profile: prof, saved: fresh.length, removed: old.length - keep.length, at: at });
+    return out_({ ok: true, version: SCRIPT_VERSION, device: dev, profile: prof, scope: ext ? scope : undefined, person: pe, type: ty, saved: fresh.length, removed: old.length - keep.length, at: at });
   } catch (err) {
     return out_({ ok: false, error: String(err && err.message || err) });
   } finally {

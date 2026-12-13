@@ -1485,6 +1485,19 @@ DRAFTS (one new + one edit, phone only, with 'at'), TEST MODE (per phone). Rules
   scanPlaus2: own() rows, swap, order with tol; scanTagFix: rows cleaned ('WORDS PRINTED', '?'), no-colon pairs.
 - Code.gs door 40: AI_ROWS_PROMPT_ reworded; four reader sentences.
 
+## 1.37.0 LOOKS PER PERSON + DEVICE TYPE, ACCESS LEVELS FROM THE SHEET (Container Engine Prompts no. 84; Danny 2026-12-13 13:05 'linked to the phone', 13:22 'Proceed.'), released 2026-12-13; DOOR 46
+
+- A saved look (Tools > Save tweaks, the gear box's Save) belongs to the signed-in PERSON + the DEVICE TYPE (iPhone, Android, iPad, Mac, Windows, ChromeOS, Linux): an iPhone look and an Android look are kept apart; a new phone of the same type gets the person's look. Not signed in = this phone's name as before.
+- Tweaks tab: new columns G 'Person' and H 'Device type' (the 'Save address' moves right of them). Person = the Access Person (the door takes it from the sign-in, never from the page), or a group word: everyone / viewer / tech / admin / owner. Both blank = an old phone-name row. Without the 2 columns everything works as today.
+- Layers, one order: the sheet -> group looks (everyone, then the person's role) -> the person's look for this device type (or, until they have one, this phone's old rows) -> unsaved changes on this phone.
+- The first signed-in open on a phone COPIES that phone's old rows to the person + type, once (the old rows stay; undo = delete the Person rows).
+- Save for: the owner (or the roles in Settings 'Who can save looks for a group') gets a 'For: me (iPhone)' button next to Save: tap = everyone / techs / admins / owners; that saves the look on screen for that group (all device types).
+- Settings 'Who can adjust' (blank = everyone = today): below it, no Adjust in the tray, no section / pop-up gears, Tools > Adjust and Save tweaks say it is not open to your role.
+- Panels column 'Who can see' (blank = everyone): a role below it never gets that pop-up (it closes at once with a note).
+- DOOR 46: Tweaks read (GET) also sends the person's rows and the group rows; Tweaks write takes scope person (Person from the sign-in) / group (role checked against 'Who can save looks for a group', blank = owner only) / device (as door 45); the copy is skipped when the person already has rows for that type.
+- Values with no sheet key: the device-type words (from the browser), the group words, the Save for order (me, everyone, tech, admin, owner).
+- Tests: test-proof-people1.js D1-D4 (door) + P1-P7 (page); 10 of 11 fail on 1.36.1 (D2 = the no-columns case, same as door 45 on purpose). test-harness.js: option tweaksExt / tweaksRows, Tweaks read uses the tab's own headings.
+
 ## 1.36.1 FIX ROUND ON THE LAST GRID BOXES (Container Engine Prompts no. 85; Antigravity M83 + Task M84 + Danny's 'Label bar under the keyboard'), released 2026-12-13; no door change (door 45)
 
 - The gear box on the full-screen photo viewer and Compare visits opens IN FRONT of them (they step under it while it is open; before, it opened hidden behind and the X stopped working).

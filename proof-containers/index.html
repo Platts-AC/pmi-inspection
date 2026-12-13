@@ -1123,7 +1123,7 @@ body.proof-typing #proof-notes{display:none}
 #proof-bar #pb-status.done{color:#6ee7b7}
 #proof-bar button:disabled{opacity:.35}
 #proof-bar #pb-status.warn{color:#fda4af}
-#proof-bar .pb-save{background:#78350f;border-color:#f59e0b}
+#proof-bar .pb-save{background:#78350f;border-color:#f59e0b}#proof-bar .pb-sfor[hidden],#proof-gmenu .pb-sfor[hidden]{display:none!important}.pb-sfor{font-size:12px!important;white-space:nowrap}.pb-sfor.on{border-color:#f59e0b!important;color:#fbbf24!important}   /* 1.37.0: Save for (owner) */
 body.proof-adjusting #proof-notes{display:none}
 body.proof-adjusting #viewport-outer-scroller{padding-bottom:300px}
 /* round 4 (8): ONE shared press look for every button, a busy look, a done look. The sheet's 'Press style' only CHOOSES among these. */
@@ -1326,6 +1326,7 @@ body.light-theme .proof-box{color:#0f172a}
 #proof-gmenu.proof-gscope button[data-pb]:disabled{opacity:.35}
 #proof-gmenu.proof-gscope #pb-status.warn{color:#fda4af}
 #proof-gmenu.proof-gscope .pb-save{background:#78350f;border-color:#f59e0b}
+#proof-gmenu.proof-gscope .pb-sfor[hidden]{display:none!important}
 #proof-gmenu.proof-gscope .pb-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:2px 6px}
 #proof-gmenu.proof-gscope .pb-mid .pb-num{font-size:18px}
 #proof-gmenu.proof-gscope .pb-mid .pb-chg{font-size:11px;color:#94a3b8;font-weight:500}
@@ -1564,6 +1565,7 @@ body.light-theme #proof-bar #pb-status{color:#47556a!important}
 body.light-theme #proof-bar #pb-status.done{color:#106041!important}
 body.light-theme #proof-bar #pb-status.warn{color:#ac0419!important}
 body.light-theme #proof-bar .pb-save{background-color:#f7e0d3!important}
+body.light-theme .pb-sfor.on{color:#6d4f02!important}
 body.light-theme #viewport-canvas-frame .grid-split-partition button#proof-badge{color:#47556a!important;background-color:#eff2f9!important;border:1px solid #bfcad9!important}
 body.light-theme #viewport-canvas-frame .grid-split-partition button#proof-badge.stale{color:#545454!important;background-color:#f5dbc8!important}
 body.light-theme #proof-autofill{color:#3d5677!important}
@@ -4454,7 +4456,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
   </div>
 
   <!-- Dedicated Storage Node for Portable Offline Snapshots -->
-  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.36.1", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
+  <script type="application/json" id="embedded-layout-state">{"layoutVersion": "proof-1.37.0", "viewportWidth": "auto", "showWireframes": false, "activeSelection": null, "rows": [{"id": "PR1", "name": "Loading", "heightPx": 60, "isAutoHeight": false, "containers": [{"id": "C1", "weight": 1, "stacks": [{"id": "S1", "weight": 1, "splits": [{"id": "P1", "weight": 1, "type": "text", "label": "Loading the layout ...", "fontSize": 13, "align": "center", "vAlign": "center", "nudgeX": 0, "nudgeY": 0, "isDisabled": false}]}]}]}]}</script>
 
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
@@ -4464,7 +4466,7 @@ html body.light-theme #viewport-canvas-frame textarea.proof-box.proof-ro-src::pl
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    const ENGINE_BUILD = { version: 'proof-1.36.1', stamp: '2026-12-13 13:33:07', name: 'pmi-container-proof' };
+    const ENGINE_BUILD = { version: 'proof-1.37.0', stamp: '2026-12-13 13:45:40', name: 'pmi-container-proof' };
     // Visitor mode: a published page (data-visitor-mode="1" on <body>) hides the editor.
     // Add #edit to the page address to open the full editor again.
     const IS_VISITOR_MODE = document.body.getAttribute('data-visitor-mode') === '1' && location.hash !== '#edit';
@@ -10996,7 +10998,7 @@ PROOF_MODULES.define('autofill-test', core => {
 // results cell. That is what keeps the phone keyboard up.
 // =====================================================================================================
 (function () {
-  const PROOF_VERSION = '1.36.1';
+  const PROOF_VERSION = '1.37.0';
   // 0.78.0 (Prompts no. 248 Stage 2, the main app's way): NO sheet id in the page. The hosted page reads ONLY through the door (its link is
   // kept on the phone: Tools > Sign in > Door link, or a one-time '#door=' link). Only the test harness gives a sheet id (window.__PROOF_TEST_SHEET)
   // so the older tests can still use the browser read ways; a private sheet refuses those anyway.
@@ -11383,6 +11385,11 @@ PROOF_MODULES.define('autofill-test', core => {
     'gear.whole.pop': ['{name}: whole box', '1.34.0 (Container Engine no. 77): the gear box title on a pop-up before a piece is picked (core/08)'],
     'gear.bar': ['{name} settings', '1.34.0: the gear on a pop-up\'s title bar, read aloud (core/16)'],
     'adj.back': ['Back to the sheet', '1.11.1 (no. 347): Adjust mode reset button (core/08)'],
+    'adj.notyou': ['Adjusting is not open to your role', '1.37.0 (Container Engine no. 84): Settings Who can adjust leaves this person out'],
+    'adj.for.me': ['For: me ({type})', '1.37.0: Save for button in the Adjust bar / gear box foot (owner or Who can save looks for a group)'],
+    'adj.for.everyone': ['For: everyone', '1.37.0: Save for = every person (a group look)'],
+    'adj.for.role': ['For: {role}s', '1.37.0: Save for = one role (a group look)'],
+    'pop.nosee': ['{name} is not open to your role', '1.37.0: Panels Who can see leaves this person out'],
     'adj.savetweaks': ['Save tweaks', '1.11.1 (no. 347): Adjust bar save button (core/17)'],
     'adj.notes': ['Tap to see all the notes (tap again for one line)', '1.11.1 (no. 347): Footer notes toggle (core/17)'],
     'tol.call': ['Tolerance for this call', '1.11.1 (no. 347): SC / SH per-call tolerance button (core/11)'],
@@ -11766,11 +11773,11 @@ PROOF_MODULES.define('autofill-test', core => {
   // ---------- 0.22.3 (Prompts no. 151): the 'Settings' tab (columns Setting, Value), read like Sites / Call types ----------
   // Customer required: no / remind (start value: blank or missing) / yes
   let SETTINGS = {};
-  const SETTING_VALUES = { 'adjust groups piece': '*', 'adjust piece colours': '*', /* 1.33.0 (Container Engine no. 66): a piece's groups + its colour chips */ 'adjust groups box': '*', 'adjust groups label': '*', 'adjust groups button': '*', 'adjust groups title': '*', 'adjust groups badge': '*', /* 1.32.0 (Container Engine no. 60): which Adjust groups show for each kind of piece */ 'engine popup box': ['off', 'on'], /* 1.26.0 (Container Engine no. 2) */ 'systems strip border px': '*', /* 1.26.2 */ 'tag one voltage column': ['tick', 'check'], 'product suffix rules': '*', /* 1.25.0 (no. 363) */ 'site draft ask hours': '*', /* 1.23.0 (no. 360) */ 'equipment library sheet': '*', 'equipment library tabs': '*', 'library unverified rows': ['offer', 'hide'], 'library missing chip': ['no', 'yes'], 'entry source colours': ['no', 'yes'], 'library tabs by slot': '*', 'library chip font size': '*', /* 1.22.0 (no. 358) */ 'scan circuit words': '*', 'scan circuit boxes': '*', /* 1.21.1 (no. 357 b) */ 'tag supply voltage': ['', '208', '230', '240', '480'], /* 1.22.0: + 480 (package units) */ /* 1.21.0 (no. 356) */ 'tag check tolerance amps': '*', /* 1.20.0 (no. 355) */ 'scan fine print words': '*', 'scan rating units': '*', 'scan top tile words': '*', 'standard fuse sizes': '*', 'scan own tag checks': ['yes', 'no'], /* 1.19.0 (no. 354) */ 'scan blank words': '*', 'inrush amps field': '*', 'scan amps by size': ['yes', 'no'], 'scan tag second read': ['yes', 'no'], /* 1.17.0 (no. 352) */ 'factory charge unit': ['lb', 'oz', 'kg'], 'factory charge decimals': '*', 'capacitor check percent': '*', /* 1.16.0 (no. 351) */ 'scan min lines': '*', 'scan own checks': ['yes', 'no'], 'scan voltage-column words': '*', 'auto-save seconds': '*', 'photo max px': '*', 'photo labels': '*' /* 1.26.7: was missing (the sheet row was refused) */, 'photo quality': '*', 'max photos per visit': '*', 'scan max photos': '*', 'scan max px': '*', 'scan timeout seconds': '*', 'max paused calls': '*', 'resume spot hours': '*', 'long press ms': '*', 'max compare visits': '*', 'find max results': '*', 'max follow-ups': '*', 'module font scale': '*', 'min touch target px': '*', 'start from saved copy': ['yes', 'no'], /* 0.95.0 (no. 316 S2) */ 'maps app': ['google', 'apple'], /* 0.84.0 (no. 268) */ 'scan tag': ['off', 'on'], 'save scanned photos': ['yes', 'no'], 'sc tolerance': '*', 'sh tolerance': '*', 'sc report line': '*', 'sh report line': '*', /* 0.85.0 (no. 269) */ 'undo seconds': '*', 'ai model': ['gemini-2.5-flash', 'gemini-3.5-flash'], 'history default view': '*', 'source tag pattern': '*', 'gear text step': '*', 'gear width step': '*', 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
+  const SETTING_VALUES = { 'who can adjust': ['everyone', 'tech and up', 'admin and up', 'owner only'], 'who can save looks for a group': ['everyone', 'tech and up', 'admin and up', 'owner only'], /* 1.37.0 (Container Engine no. 84): blank = everyone / owner only */ 'adjust groups piece': '*', 'adjust piece colours': '*', /* 1.33.0 (Container Engine no. 66): a piece's groups + its colour chips */ 'adjust groups box': '*', 'adjust groups label': '*', 'adjust groups button': '*', 'adjust groups title': '*', 'adjust groups badge': '*', /* 1.32.0 (Container Engine no. 60): which Adjust groups show for each kind of piece */ 'engine popup box': ['off', 'on'], /* 1.26.0 (Container Engine no. 2) */ 'systems strip border px': '*', /* 1.26.2 */ 'tag one voltage column': ['tick', 'check'], 'product suffix rules': '*', /* 1.25.0 (no. 363) */ 'site draft ask hours': '*', /* 1.23.0 (no. 360) */ 'equipment library sheet': '*', 'equipment library tabs': '*', 'library unverified rows': ['offer', 'hide'], 'library missing chip': ['no', 'yes'], 'entry source colours': ['no', 'yes'], 'library tabs by slot': '*', 'library chip font size': '*', /* 1.22.0 (no. 358) */ 'scan circuit words': '*', 'scan circuit boxes': '*', /* 1.21.1 (no. 357 b) */ 'tag supply voltage': ['', '208', '230', '240', '480'], /* 1.22.0: + 480 (package units) */ /* 1.21.0 (no. 356) */ 'tag check tolerance amps': '*', /* 1.20.0 (no. 355) */ 'scan fine print words': '*', 'scan rating units': '*', 'scan top tile words': '*', 'standard fuse sizes': '*', 'scan own tag checks': ['yes', 'no'], /* 1.19.0 (no. 354) */ 'scan blank words': '*', 'inrush amps field': '*', 'scan amps by size': ['yes', 'no'], 'scan tag second read': ['yes', 'no'], /* 1.17.0 (no. 352) */ 'factory charge unit': ['lb', 'oz', 'kg'], 'factory charge decimals': '*', 'capacitor check percent': '*', /* 1.16.0 (no. 351) */ 'scan min lines': '*', 'scan own checks': ['yes', 'no'], 'scan voltage-column words': '*', 'auto-save seconds': '*', 'photo max px': '*', 'photo labels': '*' /* 1.26.7: was missing (the sheet row was refused) */, 'photo quality': '*', 'max photos per visit': '*', 'scan max photos': '*', 'scan max px': '*', 'scan timeout seconds': '*', 'max paused calls': '*', 'resume spot hours': '*', 'long press ms': '*', 'max compare visits': '*', 'find max results': '*', 'max follow-ups': '*', 'module font scale': '*', 'min touch target px': '*', 'start from saved copy': ['yes', 'no'], /* 0.95.0 (no. 316 S2) */ 'maps app': ['google', 'apple'], /* 0.84.0 (no. 268) */ 'scan tag': ['off', 'on'], 'save scanned photos': ['yes', 'no'], 'sc tolerance': '*', 'sh tolerance': '*', 'sc report line': '*', 'sh report line': '*', /* 0.85.0 (no. 269) */ 'undo seconds': '*', 'ai model': ['gemini-2.5-flash', 'gemini-3.5-flash'], 'history default view': '*', 'source tag pattern': '*', 'gear text step': '*', 'gear width step': '*', 'customer required': ['no', 'remind', 'yes'], 'debug boxes': ['no', 'yes'], 'report format': ['rated first', 'within range', 'measured first', 'slash'],
     'script url': '*', 'save chip': '*', 'tech name': '*', 'location at save': ['only when i used gps on the call', 'silent read at save if i did not use gps', 'off'], 'template owner': '*', 'sign-in required for writes': ['yes', 'no'], 'message line': ['top', 'off'], 'message lines': ['1', '2', '3'], 'animations': ['follow phone', 'always', 'never'], 'animation speed': '*', 'logo': '*', 'accent color': '*', 'theme': ['phone', 'dark', 'light'], 'header height': '*', 'our company': '*', 'company words': '*',
     'defaults start ticked': ['yes', 'no'], 'report empty readings': ['pending', 'hide'],   /* 0.98.0 (no. 326 A) */
     'section gear': ['on', 'off'], 'placeholder lightness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'placeholder boldness': ['0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], 'system label': '*', 'compare equipment columns': '*', 'area temp compare tolerance': '*', 'report bullet': '*', 'report section style': ['upper', 'as typed'], 'report empty text': '*', 'capacitor in range word': '*', 'capacitor default method': ['live', 'under load', 'bench', 'bench test'], 'capacitor default tolerance': '*', 'capacitor tolerances': '*', 'capacitor report details': ['yes', 'no'], 'filter default size': '*', 'filter widths': '*', 'filter thicknesses': '*', 'outdoor types': '*', 'indoor 1 types': '*', 'indoor 2 types': '*',   /* 0.56.0 (no. 202 H3, H5, H9, H10) */ 'find card main': '*', 'find card lines': '*', 'history card lines': '*' };   // 0.51.0 (no. 195 stage 3, PARTS G, I, K)   // 1.26.7: 'reveal chip' (0.47.0) removed (it did nothing)   // 0.38.0 (C7e): Location at save   // '*' = free text, kept as typed (C7b, 0.25.0)   // Debug boxes: 0.22.4; Report format: 0.24.0 (C7a)
-  const SETTING_START = { 'adjust groups piece': '', 'adjust piece colours': '', /* 1.33.0: blank = all piece groups / today's colour list */ 'adjust groups box': '', 'adjust groups label': '', 'adjust groups button': '', 'adjust groups title': '', 'adjust groups badge': '', /* 1.32.0: blank = today's groups */ 'sign-in required for writes': '', 'template owner': '', /* 1.26.7 (Antigravity map row 15 M): blank = today's */ 'engine popup box': 'off', /* 1.26.0 */ 'systems strip border px': '0', /* 1.26.2 */ 'tag one voltage column': 'tick', 'product suffix rules': '', /* 1.25.0 (no. 363) */ 'site draft ask hours': '12', /* 1.23.0 (no. 360) */ 'equipment library sheet': '', 'equipment library tabs': 'Condensers, Heat pumps, Air handlers, Furnaces, Package units, Mini-splits', 'library unverified rows': 'offer', 'library missing chip': 'no', 'entry source colours': 'no', 'library tabs by slot': 'Outdoor: Condensers, Heat pumps, Package units, Mini-splits; Indoor 1: Air handlers; Indoor 2: Furnaces', 'library chip font size': '10', /* 1.22.0 (no. 358) */ 'scan circuit words': 'circuit 2, circuit b, ckt 2, comp 2, comp b, compressor 2, compressor b, system 2, sys 2', 'scan circuit boxes': 'charge, RLA, LRA', /* 1.21.1 (no. 357 b) */ 'tag supply voltage': '', /* 1.21.0 (no. 356) */ 'tag check tolerance amps': '0.5', /* 1.20.0 (no. 355) */ 'scan fine print words': 'LISTED, AHRI, CERTIFIED, PATENT, SHORT-CIRCUIT, ASHRAE, WARNING, CAUTION, DANGER, ASSEMBLED, CLEARANCE, COMPLIES, INSTALLED, ACCORDANCE, SCRATCH, MADE IN', 'scan rating units': 'A, AMP, AMPS, V, VAC, VOLT, VOLTS, PSI, PSIG, LB, LBS, OZ, KG, KW, HP, UF, MFD', 'scan top tile words': 'Electrical', 'standard fuse sizes': '15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200', 'scan own tag checks': 'yes', /* 1.19.0 (no. 354) */ 'scan blank words': '--, ---, ENTER, LINK TOOL', 'inrush amps field': 'Compressor Inrush Amps', 'scan amps by size': 'no', 'scan tag second read': 'yes', /* 1.17.0 (no. 352) */ 'factory charge unit': 'lb', 'factory charge decimals': '2', 'capacitor check percent': '25', /* 1.16.0 (no. 351) */ 'scan min lines': '', 'scan own checks': 'yes', 'scan voltage-column words': 'mca, mocp, fuse, breaker, heat kit, kw', /* 1.13.0 (no. 350) */ 'auto-save seconds': '30', 'photo max px': '2048', 'photo quality': '0.85', 'max photos per visit': '30', 'scan max photos': '6', 'scan max px': '2048', 'scan timeout seconds': '60', 'max paused calls': '5', 'resume spot hours': '12', 'long press ms': '520', 'max compare visits': '3', 'find max results': '50', 'max follow-ups': '50', 'module font scale': '1', 'min touch target px': '44', /* 1.12.0 (no. 348): sizes / limits from the sheet */ 'defaults start ticked': 'yes', 'report empty readings': 'pending', /* 0.98.0 (no. 326 A) */ 'start from saved copy': 'yes', 'scan tag': 'off', 'save scanned photos': 'yes', 'sc tolerance': '3', 'sh tolerance': '5', 'sc report line': '', 'sh report line': '', /* 0.85.0 (no. 269) */ 'maps app': 'google', /* 0.84.0 (no. 268): Google Maps (Apple = Apple Maps on an iPhone / Mac) */ 'photo labels': 'Data tag, Before, After, Problem, Other', /* 0.82.0 */ 'undo seconds': '30', 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '', 'message line': 'top', 'message lines': '2', 'animations': 'follow phone', 'animation speed': '1', 'logo': '', 'accent color': '', 'theme': 'phone', 'header height': '100', 'our company': "Platt's AC", 'company words': '' };
+  const SETTING_START = { 'who can adjust': '', 'who can save looks for a group': '', 'adjust groups piece': '', 'adjust piece colours': '', /* 1.33.0: blank = all piece groups / today's colour list */ 'adjust groups box': '', 'adjust groups label': '', 'adjust groups button': '', 'adjust groups title': '', 'adjust groups badge': '', /* 1.32.0: blank = today's groups */ 'sign-in required for writes': '', 'template owner': '', /* 1.26.7 (Antigravity map row 15 M): blank = today's */ 'engine popup box': 'off', /* 1.26.0 */ 'systems strip border px': '0', /* 1.26.2 */ 'tag one voltage column': 'tick', 'product suffix rules': '', /* 1.25.0 (no. 363) */ 'site draft ask hours': '12', /* 1.23.0 (no. 360) */ 'equipment library sheet': '', 'equipment library tabs': 'Condensers, Heat pumps, Air handlers, Furnaces, Package units, Mini-splits', 'library unverified rows': 'offer', 'library missing chip': 'no', 'entry source colours': 'no', 'library tabs by slot': 'Outdoor: Condensers, Heat pumps, Package units, Mini-splits; Indoor 1: Air handlers; Indoor 2: Furnaces', 'library chip font size': '10', /* 1.22.0 (no. 358) */ 'scan circuit words': 'circuit 2, circuit b, ckt 2, comp 2, comp b, compressor 2, compressor b, system 2, sys 2', 'scan circuit boxes': 'charge, RLA, LRA', /* 1.21.1 (no. 357 b) */ 'tag supply voltage': '', /* 1.21.0 (no. 356) */ 'tag check tolerance amps': '0.5', /* 1.20.0 (no. 355) */ 'scan fine print words': 'LISTED, AHRI, CERTIFIED, PATENT, SHORT-CIRCUIT, ASHRAE, WARNING, CAUTION, DANGER, ASSEMBLED, CLEARANCE, COMPLIES, INSTALLED, ACCORDANCE, SCRATCH, MADE IN', 'scan rating units': 'A, AMP, AMPS, V, VAC, VOLT, VOLTS, PSI, PSIG, LB, LBS, OZ, KG, KW, HP, UF, MFD', 'scan top tile words': 'Electrical', 'standard fuse sizes': '15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200', 'scan own tag checks': 'yes', /* 1.19.0 (no. 354) */ 'scan blank words': '--, ---, ENTER, LINK TOOL', 'inrush amps field': 'Compressor Inrush Amps', 'scan amps by size': 'no', 'scan tag second read': 'yes', /* 1.17.0 (no. 352) */ 'factory charge unit': 'lb', 'factory charge decimals': '2', 'capacitor check percent': '25', /* 1.16.0 (no. 351) */ 'scan min lines': '', 'scan own checks': 'yes', 'scan voltage-column words': 'mca, mocp, fuse, breaker, heat kit, kw', /* 1.13.0 (no. 350) */ 'auto-save seconds': '30', 'photo max px': '2048', 'photo quality': '0.85', 'max photos per visit': '30', 'scan max photos': '6', 'scan max px': '2048', 'scan timeout seconds': '60', 'max paused calls': '5', 'resume spot hours': '12', 'long press ms': '520', 'max compare visits': '3', 'find max results': '50', 'max follow-ups': '50', 'module font scale': '1', 'min touch target px': '44', /* 1.12.0 (no. 348): sizes / limits from the sheet */ 'defaults start ticked': 'yes', 'report empty readings': 'pending', /* 0.98.0 (no. 326 A) */ 'start from saved copy': 'yes', 'scan tag': 'off', 'save scanned photos': 'yes', 'sc tolerance': '3', 'sh tolerance': '5', 'sc report line': '', 'sh report line': '', /* 0.85.0 (no. 269) */ 'maps app': 'google', /* 0.84.0 (no. 268): Google Maps (Apple = Apple Maps on an iPhone / Mac) */ 'photo labels': 'Data tag, Before, After, Problem, Other', /* 0.82.0 */ 'undo seconds': '30', 'ai model': 'gemini-2.5-flash', 'history default view': '', 'source tag pattern': '', 'gear text step': '1', 'gear width step': '1', 'customer required': 'remind', 'debug boxes': 'no', 'report format': 'rated first', 'script url': '', 'save chip': 'Saved {time}', 'tech name': '', 'location at save': 'only when i used gps on the call', 'section gear': 'on', 'placeholder lightness': '', 'placeholder boldness': '', 'system label': '', 'compare equipment columns': '', 'area temp compare tolerance': '', 'report bullet': '►', 'report section style': 'as typed', 'report empty text': 'Nothing in the report yet.', 'capacitor in range word': 'within range', 'capacitor default method': 'live', 'capacitor default tolerance': '10', 'capacitor tolerances': '5, 6, 10', 'capacitor report details': 'no', 'filter default size': '20x20x1', 'filter widths': '6-40', 'filter thicknesses': '1, 2, 3, 4, 5', 'outdoor types': 'Condenser, Heat pump, Package unit, RTU, Mini-split', 'indoor 1 types': 'Air handler, Coil, High wall, Cassette, Furnace', 'indoor 2 types': 'Furnace, Coil, Air handler, High wall, Cassette', 'find card main': '', 'find card lines': '', 'history card lines': '', 'message line': 'top', 'message lines': '2', 'animations': 'follow phone', 'animation speed': '1', 'logo': '', 'accent color': '', 'theme': 'phone', 'header height': '100', 'our company': "Platt's AC", 'company words': '' };
   // 0.56.0 (no. 202 H9, H10, H5): checks for the free-text settings (a bad value = a footer note + the built-in value)
   const numList = t => String(t).split(',').map(x => x.trim()).filter(Boolean);
   const numChk = (lo, hi) => v => { const n = Number(String(v).replace(',', '.')); return isFinite(n) && n >= lo && n <= hi ? '' : 'must be a number from ' + lo + ' to ' + hi; };   // 1.12.0 (no. 348)
@@ -12025,6 +12032,11 @@ PROOF_MODULES.define('autofill-test', core => {
     d = os + ' ' + br + ' ' + rnd; lsSet(K.device, d); return d;
   }
   let DEVICE = deviceName();   // 0.20.0: read again once the store has started
+  // 1.37.0 (Container Engine Prompts no. 84, Danny 13:05: 'iPhone or Android ... linked to the phone'): the DEVICE TYPE = the OS word of the
+  // user agent (iPhone / Android / iPad / Mac / Windows / ChromeOS / Linux / Device); a typed device name never changes it. A look is kept per person + type.
+  function deviceType() { const ua = navigator.userAgent || '', mt = navigator.maxTouchPoints || 0;
+    return /Android/.test(ua) ? 'Android' : /iPhone/.test(ua) ? 'iPhone' : (/iPad/.test(ua) || (/Macintosh/.test(ua) && mt > 1)) ? 'iPad' : /CrOS/.test(ua) ? 'ChromeOS' : /Windows/.test(ua) ? 'Windows' : /Macintosh/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux' : 'Device'; }
+  const DTYPE = deviceType();
 
   // ---------- profile ----------
   const chosenProfile = () => { const c = lsGet(K.profile, 'auto'); return PROFILES.indexOf(c) >= 0 ? c : 'auto'; };
@@ -13008,8 +13020,13 @@ PROOF_MODULES.define('autofill-test', core => {
   function roleRefused(r) { if (!r || !r.needRole) return false; roleNo = String(r.role || myRole() || 'viewer'); const a = authGet(); if (r.role && ROLES[r.role] != null && a.role !== r.role) { a.role = r.role; authSave(a); } try { paintChip(); paintNotes(); } catch (e) {} return true; }
   function seeNeed(v) { const k = String(v == null ? '' : v).trim().toLowerCase().replace(/\s+/g, ' '); return k in SEE ? SEE[k] : null; }
   const NEVER_HIDE = a => a === 'proof-badge' || a === 'toggle-tray' || a === 'google-signin';
+  // 1.37.0 (Container Engine no. 84): Settings 'Who can adjust' (blank = everyone = today) decides who gets Tools > Adjust, the gears and Save tweaks;
+  // 'Who can save looks for a group' (blank = owner only) who may save a look for everyone / a role. Same words as 'Who can see'.
+  const ADJ_ACTS = { 'proof-adjust': 1, 'proof-save-tweaks': 1, 'proof-clear-tweaks': 1 };
+  const canAdjust = () => { const nd = seeNeed((typeof SETTINGS !== 'undefined' && SETTINGS && SETTINGS['who can adjust']) || ''); return nd == null || myRank() >= nd; };
+  const canGroup = () => { if (!signedIn()) return false; const v = String((SETTINGS && SETTINGS['who can save looks for a group']) || '').trim(), nd = v ? seeNeed(v) : 3; return myRank() >= (nd == null ? 3 : Math.max(nd, 0)); };
   function paintSee() { const rk = myRank(), frame = document.getElementById('viewport-canvas-frame'); if (!frame) return;
-    frame.querySelectorAll('.grid-split-partition').forEach(part => { const c = cellOfPart(part); const hid = !!(c && c.proofSee > rk && !NEVER_HIDE(c.clickAction || '')); if (part.classList.contains('proof-nosee') !== hid) part.classList.toggle('proof-nosee', hid); });
+    frame.querySelectorAll('.grid-split-partition').forEach(part => { const c = cellOfPart(part); const hid = !!(c && ((c.proofSee > rk && !NEVER_HIDE(c.clickAction || '')) || (ADJ_ACTS[c.clickAction || ''] && !canAdjust())));   /* 1.37.0: Who can adjust */ if (part.classList.contains('proof-nosee') !== hid) part.classList.toggle('proof-nosee', hid); });
     frame.querySelectorAll('.grid-row-band').forEach(b => { const ps = Array.from(b.querySelectorAll('.grid-split-partition')), all = ps.length && ps.every(p => p.classList.contains('proof-nosee') || p.classList.contains('proof-blank'));
       const sec = all && ps.some(p => p.classList.contains('proof-nosee')); if (b.classList.contains('proof-nosee-band') !== sec) b.classList.toggle('proof-nosee-band', sec); }); }
   function authRefused(r) { if (!r || !r.needSignIn) return false; const a = authGet(); a.session = null; authSave(a); gTok = null; try { paintNotes(); paintChip(); } catch (e) {} return true; }   // 0.69.0 (Task S4): the door said no: the pass and the token go
@@ -14996,7 +15013,7 @@ PROOF_MODULES.define('autofill-test', core => {
   const gearRows = () => (engineState.rows || []).map((row, ri) => ({ row, ri })).filter(x => { const r = x.row, gv = r.proofGear; if (gv === 'no' || /^pop /.test(r.view || '')) return false;
     if (gv === 'yes') return rowIsVisible(r); return currentView === 'entry' && r.view === 'entry' && !r.sticky && !r.isTray && gearInHead(r); });
   function paintGears() { const bands = document.querySelectorAll('#viewport-canvas-frame .grid-row-band'), want = {};
-    if (gearOn() && isLiveInteraction) gearRows().forEach(({ row, ri }) => { const b = bands[ri], inHead = gearInHead(row), host = inHead ? b && b.querySelector('.grid-stack-row') : b; if (!host) return; want[ri] = 1;
+    if (gearOn() && isLiveInteraction && canAdjust()) gearRows().forEach(({ row, ri }) => { const b = bands[ri], inHead = gearInHead(row), host = inHead ? b && b.querySelector('.grid-stack-row') : b; if (!host) return; want[ri] = 1;
       b.classList.add('proof-has-gear');   // 0.57.1 (T1): the reveal chip moves left of the gear
       let g = host.querySelector(':scope > .proof-gear'); if (!g) { g = document.createElement('button'); g.type = 'button'; g.className = 'proof-gear' + (inHead ? '' : ' proof-gear-corner'); /* 1.34.0: no title Line = the band's top-right corner */ g.innerHTML = ICON_GEAR; host.appendChild(g); if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; }
       g.dataset.row = String(ri); g.setAttribute('aria-label', (row.name || 'Section') + ' settings'); });
@@ -16808,23 +16825,35 @@ PROOF_MODULES.define('autofill-test', core => {
       if (g.labels.indexOf('Device name') < 0) throw new Error('the tab "Tweaks" is missing');
       const a = g.rows.map(r => String(r['Save address'] || '').trim()).find(x => /^https:\/\/script\.google(usercontent)?\.com\//.test(x));
       if (a && a !== endpoint && !DOOR_LINK) { endpoint = a; lsSet(K.endpoint, a); }   // 0.82.1 (Task no. 261 T1): the Tweaks 'Save address' only for a phone with NO door link (it can point at another door)
-      sheetRows = g.rows.filter(r => String(r['Device name']).trim() === DEVICE).map(r => ({ profile: String(r['Profile']).trim(), cell: String(r['Cell id']).trim(), prop: String(r['Property']).trim(), value: r['Value'] == null ? '' : String(r['Value']) }));
+      sheetRows = g.rows.map(r => ({ device: String(r['Device name'] == null ? '' : r['Device name']).trim(), person: String(r['Person'] == null ? '' : r['Person']).trim(), type: String(r['Device type'] == null ? '' : r['Device type']).trim(), profile: String(r['Profile']).trim(), cell: String(r['Cell id']).trim(), prop: String(r['Property']).trim(), value: r['Value'] == null ? '' : String(r['Value']) })).filter(r => r.cell);   // 1.37.0: every row; twLayers picks
       how = 'sheet';
     } catch (e) { notes.push('Tweaks not read from the sheet (' + e.message + ').'); }
     const tu = scriptUrl();   // 0.82.1 (T1): the phone's door link first
     if (tu) {   // the script's answer is fresher than Google's table, so use it when it works
       try {
-        const r = await withTimeout(fetch(tu + '?token=' + TOKEN + '&device=' + encodeURIComponent(DEVICE) + '&t=' + Date.now()), 10000);
+        const me = twMe(), r = await withTimeout(fetch(tu + '?token=' + TOKEN + '&device=' + encodeURIComponent(DEVICE) + (me ? '&person=' + encodeURIComponent(me) + '&type=' + encodeURIComponent(DTYPE) : '') + '&t=' + Date.now()), 10000);   // 1.37.0: door 46 also sends this person's rows + the group rows
         const d = JSON.parse(await r.text());
-        if (d && d.ok && Array.isArray(d.rows)) { sheetRows = d.rows.map(x => ({ profile: x.profile, cell: x.cell, prop: x.prop, value: String(x.value) })); how = 'script'; }
+        if (d && d.ok && Array.isArray(d.rows)) { sheetRows = d.rows.map(x => ({ device: String(x.device == null ? DEVICE : x.device), person: String(x.person || ''), type: String(x.type || ''), profile: x.profile, cell: x.cell, prop: x.prop, value: String(x.value) })); how = 'script'; }
       } catch (e) {}
     }
-    const local = (lsGet(K.tweaks, {}) || {})[profile];
-    if (local && local.state === 'pending') return { rows: local.rows, from: 'device', pending: true };
-    if (sheetRows) return { rows: sheetRows.filter(r => r.profile === profile), from: how };
-    if (local) return { rows: local.rows, from: 'device' };
-    return { rows: [], from: 'none' };
+    const local = (lsGet(K.tweaks, {}) || {})[profile], Ly = twLayers(sheetRows || [], profile);
+    if (local && local.state === 'pending') return Object.assign(Ly, { rows: local.rows, from: 'device', pending: true });
+    if (sheetRows) return Object.assign(Ly, { from: how });
+    if (local) return Object.assign(Ly, { rows: local.rows, from: 'device' });
+    return Object.assign(Ly, { rows: [], from: 'none' });
   }
+  // 1.37.0 (Container Engine Prompts no. 84): a saved look belongs to a PERSON + DEVICE TYPE (Tweaks columns 'Person' + 'Device type').
+  // Layers, one order: the sheet -> group rows (Person 'everyone', then this person's role word; Device type blank or this type) -> this person's
+  // rows for this type -> (no person rows for this type yet) this phone's old Device name rows -> unsaved changes on this phone.
+  // Not signed in = this phone's Device name rows as before. Both new columns blank = an old Device name row.
+  const TW_GROUPS = ['everyone', 'viewer', 'tech', 'admin', 'owner'];
+  const twMe = () => { try { return signedIn() ? String(personNow() || '').trim() : ''; } catch (e) { return ''; } };
+  function twLayers(all, profile) { const me = twMe(), low = me.toLowerCase(), role = (() => { try { return myRole(); } catch (e) { return ''; } })(), ty = DTYPE.toLowerCase();
+    const mine = all.filter(r => r.profile === profile), typeOk = r => !r.type || r.type.toLowerCase() === ty;
+    const group = mine.filter(r => r.person.toLowerCase() === 'everyone' && typeOk(r)).concat(role ? mine.filter(r => r.person.toLowerCase() === role && typeOk(r)) : []);
+    const person = me ? mine.filter(r => r.person && r.person.toLowerCase() === low && r.type.toLowerCase() === ty) : [];
+    const device = mine.filter(r => !r.person && r.device === DEVICE);
+    return { rows: person.length ? person : device, group, mode: me ? 'person' : 'device', person: me, type: DTYPE, ownFrom: person.length ? 'person' : device.length ? 'device' : 'none', deviceRows: device, personRows: person }; }
   function withTimeout(p, ms) { return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('no answer')), ms))]); }
   // Round B1 (BD-2, P26): a width tweak belongs to the Cell: it is saved under '<Line name>/<Cell>' (p.proofLoc). An older width tweak
   // saved by Item Id still applies to the cell that item sits in, unless that cell has a new-style width tweak (it is replaced at the next Save).
@@ -16856,6 +16885,7 @@ PROOF_MODULES.define('autofill-test', core => {
   // ---------- the page state ----------
   let base = {};       // proofId -> props from the tab (before tweaks)
   let applied = {};    // proofId -> props after tweaks (what was last loaded or saved)
+  let base0 = {}, twNow = { mode: 'device', person: '', type: '', own: '', group: 0, deviceRows: [], personRows: [] }, twFor = 'me';   // 1.37.0: the sheet alone; whose look this is; Save for (me / everyone / a role)
   let info = { profile: '', fellBack: false, rows: 0, refused: 0, tweaks: 0, readAt: null, source: '' };
   let notes = [], lastAction = '';
 
@@ -16885,7 +16915,10 @@ PROOF_MODULES.define('autofill-test', core => {
     else if (reason === 'clear') savedMap[L.profile] = {};
     const b = build(L.rows);
     if (!b.state.rows.length) { n.push('The layout had no usable rows.'); notes = n; paintNotes(); return false; }
+    base0 = {}; eachCell(b.state, p => { if (p.proofId) base0[p.proofId] = propsOf(p); });   // 1.37.0: the sheet alone (a look saved for a group = the changes from this)
+    if (T.group && T.group.length) applyTweaks(b.state, T.group, n);   // 1.37.0: group looks (everyone, then the role) come first; this person's own sit on top
     base = {}; eachCell(b.state, p => { if (p.proofId) base[p.proofId] = propsOf(p); });
+    twNow = { mode: T.mode || 'device', person: T.person || '', type: T.type || DTYPE, own: T.ownFrom || '', group: (T.group || []).length, deviceRows: T.deviceRows || [], personRows: T.personRows || [], from: T.from };
     const nt = applyTweaks(b.state, T.rows, n);
     eachCell(b.state, p => { if (p.clickAction === 'proof-profile') p.label = 'Profile: ' + L.profile + (chosenProfile() === 'auto' ? ' (auto)' : ''); if (isBadge(p)) p.label = badgeText(); });
     applyFolds(b.state);   // C2a
@@ -16953,8 +16986,18 @@ PROOF_MODULES.define('autofill-test', core => {
     if (!build(L.rows).state.rows.length) { n.push('The layout had no usable rows.'); notes = n; paintNotes(); return; }
     const T = await readTweaks(L.profile, n);
     if (isTyping()) { setTimeout(() => load(reason), 0); return; }   // the person started typing while we were reading: wait
-    show(L, T, n, reason, wanted); afterRead(reason);
+    show(L, T, n, reason, wanted); afterRead(reason); setTimeout(() => { twMigrate(T, L.profile).catch(() => {}); }, 0);
   }
+  // 1.37.0 (no. 84 e): the first signed-in open on a device COPIES this phone's old Device name rows to this person + device type (same
+  // Profile), once: kept on the phone ('proofc-twmig.v1') and only when the sheet has no rows for that person + type yet. The old rows stay.
+  // A door before 46 (no 'scope' in its answer) copies nothing and is asked again next time.
+  const K_TWMIG = 'proofc-twmig.v1';
+  async function twMigrate(T, profile) { if (!T || T.mode !== 'person' || T.ownFrom !== 'device' || !(T.deviceRows || []).length || T.pending || !(T.from === 'sheet' || T.from === 'script') || testMode) return;
+    const key = [T.person.toLowerCase(), DTYPE, profile, DEVICE].join('|'), m = lsGet(K_TWMIG, {}) || {}; if (m[key]) return;
+    const rows = T.deviceRows.map(r => ({ cell: r.cell, prop: r.prop, value: r.value }));
+    let d = null; try { d = await post({ op: 'replace', rows, scope: 'person', type: DTYPE, migrate: true }); } catch (e) { return; }
+    if (!d || d.scope !== 'person') return; m[key] = Date.now(); lsSet(K_TWMIG, m); twNow.own = 'person'; twNow.personRows = rows;
+    lastAction = 'Copied this phone\'s ' + rows.length + ' saved tweak(s) to ' + twWho() + ' (profile ' + profile + ') at ' + hhmm() + '; the old rows stay on the sheet.'; paintNotes(); }
   // 0.78.0 (Prompts no. 248 (c)): no pass = the layout is read but the customer tabs are not: say so once; the places are this phone's copy
   let signSaid = 0;
   function afterRead(reason) { if (!readSignIn) return; if (Date.now() - signSaid < 60000 && reason !== 'reload') return; signSaid = Date.now();
@@ -16979,17 +17022,23 @@ PROOF_MODULES.define('autofill-test', core => {
   // Round 6: what this device last stored per profile, so Save can say how many tweaks changed (added, changed or removed).
   const savedMap = {};
   const keyMap = rows => { const m = {}; (rows || []).forEach(r => { m[r.cell + '\u0001' + r.prop] = String(r.value); }); return m; };
-  async function saveTweaks() {
+  // 1.37.0: who a Save is for. Signed in = this person + this device type (door 46); 'Save for' everyone / a role = a group look (all device
+  // types), only for the roles in Settings 'Who can save looks for a group' (blank = owner only); not signed in = this phone's name as before.
+  const twScope = () => (twFor !== 'me' && canGroup()) ? { scope: 'group', group: twFor, type: '' } : twNow.mode === 'person' ? { scope: 'person', type: DTYPE } : {};
+  const twWho = () => twNow.mode === 'person' ? (twNow.person || 'you') + ' (' + DTYPE + ')' : DEVICE;
+  async function saveTweaks() { if (!canAdjust()) return { ok: false, short: T('adj.notyou') };
+    const sc = twScope(), grp = sc.scope === 'group';
+    if (grp) return saveGroup(sc);
     const rows = changedFrom(base).filter(r => !r.gone), profile = info.profile;
     setLocal(profile, { rows, state: 'pending', at: Date.now() });
     lastAction = 'Saving ' + rows.length + ' tweak(s) ...'; paintNotes();
     let held = [];
     try {
-      let d; try { d = await post({ op: 'replace', rows }); }
+      let d; try { d = await post(Object.assign({ op: 'replace', rows }, sc)); }
       catch (e) { if (!/unknown Property|bad Cell id/.test(e.message)) throw e;   // 1.33.0: a door before 44 does not know piece looks (or the small-label nudge): the rest is saved, those stay on this phone
         held = rows.filter(r => /#/.test(r.cell) && r.prop === 'vAlign');   // 1.33.7 (Antigravity M77 #3): door 44 knows every piece look but a piece's vAlign (door 45): hold ONLY those first
-        let d0 = null; if (held.length) { try { d0 = await post({ op: 'replace', rows: rows.filter(r => held.indexOf(r) < 0) }); } catch (e2) { if (!/unknown Property|bad Cell id/.test(e2.message)) throw e2; } }
-        if (d0) d = d0; else { held = rows.filter(r => /#/.test(r.cell) || /^subNudge/.test(r.prop)); if (!held.length) throw e; d = await post({ op: 'replace', rows: rows.filter(r => held.indexOf(r) < 0) }); } }
+        let d0 = null; if (held.length) { try { d0 = await post(Object.assign({ op: 'replace', rows: rows.filter(r => held.indexOf(r) < 0) }, sc)); } catch (e2) { if (!/unknown Property|bad Cell id/.test(e2.message)) throw e2; } }
+        if (d0) d = d0; else { held = rows.filter(r => /#/.test(r.cell) || /^subNudge/.test(r.prop)); if (!held.length) throw e; d = await post(Object.assign({ op: 'replace', rows: rows.filter(r => held.indexOf(r) < 0) }, sc)); } }
       if (held.length) { applied = snapshot(); info.pending = true; lastAction = 'Saved ' + d.saved + ' tweak(s) to the sheet at ' + hhmm() + '; ' + held.length + ' piece look(s) / small-label nudge(s) stay on this phone only: the door (Apps Script) is older than door 44 (a piece up / down: door 45) and does not take them yet.'; paintNotes(); return { ok: false, short: 'Saved; ' + held.length + ' piece look(s) on this phone only (newer door needed)' }; }
       const now = keyMap(rows), was = savedMap[profile] || {};
       const changed = Object.keys(now).filter(k => was[k] !== now[k]).length + Object.keys(was).filter(k => !(k in now)).length;
@@ -16997,21 +17046,32 @@ PROOF_MODULES.define('autofill-test', core => {
       setLocal(profile, { rows, state: 'saved', at: Date.now() });
       applied = snapshot(); info.tweaks = rows.length; info.pending = false;
       notes = notes.filter(x => !/not saved to the sheet yet/.test(x));
-      lastAction = 'Saved ' + d.saved + ' tweak(s) to the sheet at ' + hhmm() + ' (' + DEVICE + ', profile ' + profile + '). Saved: width, text size, label, align, wrap, padding, v align, nudge, accent, sub label.';
-      paintNotes(); return { ok: true, short: 'Saved: ' + (changed ? changed + ' changed' : 'nothing new') + ', ' + d.saved + ' total ' + hhmm() };   // round 6
+      const asP = sc.scope === 'person' && d.scope === 'person', old = sc.scope === 'person' && !d.scope;   // 1.37.0: door 45 saves by this phone's name (it does not know people yet)
+      if (asP) { twNow.own = 'person'; twNow.personRows = rows; }
+      lastAction = 'Saved ' + d.saved + ' tweak(s) to the sheet at ' + hhmm() + ' (' + (asP ? 'for ' + twWho() : DEVICE) + ', profile ' + profile + ').' + (old ? ' Saved under this phone\'s name, not for ' + twWho() + ': the door is older than door 46, or the Tweaks tab has no Person / Device type columns (G, H) yet.' : '') + ' Saved: width, text size, label, align, wrap, padding, v align, nudge, accent, sub label.';
+      paintNotes(); return { ok: true, short: (asP ? 'Saved for ' + twWho() + ': ' : 'Saved: ') + (changed ? changed + ' changed' : 'nothing new') + ', ' + d.saved + ' total ' + hhmm() };   // round 6
     } catch (e) {
       info.pending = true;
       lastAction = 'NOT saved to the sheet: ' + e.message + '. The ' + rows.length + ' tweak(s) stay on this device and are used here; press Save tweaks again later.';
       paintNotes(); return { ok: false, short: 'Not saved: kept on this phone' };
     }
   }
+  // 1.37.0: a look for a group = every change from the sheet on screen now (this person's own look included), saved as Person 'everyone' / '<role>'
+  // rows for all device types; this person's own rows stay as they are. Then the page reads again (the layers change).
+  async function saveGroup(sc) { const rows = changedFrom(base0).filter(r => !r.gone), who = sc.group === 'everyone' ? 'everyone' : sc.group + 's';
+    lastAction = 'Saving the look for ' + who + ' ...'; paintNotes();
+    try { const d = await post({ op: 'replace', rows, scope: 'group', group: sc.group, type: '' });
+      if (d.scope !== 'group') throw new Error('the door is older than door 46 (it saved nothing for ' + who + ')');
+      lastAction = 'Saved ' + d.saved + ' tweak(s) as the look for ' + who + ' (all device types, profile ' + info.profile + ') at ' + hhmm() + '.'; twFor = 'me'; paintNotes();
+      try { await load('group'); } catch (e) {} return { ok: true, short: 'Saved for ' + who + ': ' + d.saved + ' ' + hhmm() };
+    } catch (e) { lastAction = 'NOT saved for ' + who + ': ' + e.message + '.'; paintNotes(); return { ok: false, short: 'Not saved for ' + who }; } }
   async function clearTweaks() {
     const profile = info.profile;
     setLocal(profile, { rows: [], state: 'pending', at: Date.now() });
     lastAction = 'Clearing this device\'s tweaks on the sheet ...';
     if (lastL && lastL.profile === profile) show(lastL, { rows: [], from: 'device' }, [], 'clear', wantedProfile());   // back to the tab on screen at once
     else await load('clear');
-    try { await post({ op: 'clear' }); setLocal(profile, null); lastAction = 'Cleared this device\'s tweaks for profile ' + profile + ' at ' + hhmm() + '.'; lastShort = 'Cleared ' + hhmm(); }
+    try { await post(Object.assign({ op: 'clear' }, twNow.mode === 'person' ? { scope: 'person', type: DTYPE } : {})); setLocal(profile, null); lastAction = 'Cleared this device\'s tweaks for profile ' + profile + ' at ' + hhmm() + '.'; lastShort = 'Cleared ' + hhmm(); }
     catch (e) { lastAction = 'Cleared on this device, NOT on the sheet: ' + e.message + '. Press Clear mine again later.'; lastShort = 'Cleared here, NOT on the sheet'; }
     paintNotes(); if (barOpen) barStatus();
   }
@@ -17032,11 +17092,11 @@ PROOF_MODULES.define('autofill-test', core => {
   // 0.14.1 (F8): Reload also asks version.json; a newer published version is loaded as a badge tap does
   async function reloadIfNewer() { try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const v = String(((await r.json()) || {}).version || '').trim();
     if (/^\d+\.\d+\.\d+$/.test(v) && newer(v, PRETEND || PROOF_VERSION)) { staleV = v; reloadTo(v); } } catch (e) {} }
-  window.EngineActions['proof-save-tweaks'] = () => runBusy('proof-save-tweaks', 'Saving...', () => saveTweaks());
+  window.EngineActions['proof-save-tweaks'] = () => canAdjust() ? runBusy('proof-save-tweaks', 'Saving...', () => saveTweaks()) : say(T('adj.notyou'), 'warn');
   window.EngineActions['proof-clear-tweaks'] = () => runBusy('proof-clear-tweaks', 'Clearing...', () => clearTweaks());
   window.EngineActions['proof-profile'] = () => { nextProfile(); };
   window.EngineActions['proof-badge'] = () => { if (staleV) reloadTo(staleV); else doorTap(); };   // no newer version: 0.30.0 says which test script answers
-  window.EngineActions['proof-adjust'] = () => { if (barOpen) closeBar(); else openBar(); };
+  window.EngineActions['proof-adjust'] = () => { if (barOpen) closeBar(); else if (!canAdjust()) say(T('adj.notyou'), 'warn'); else openBar(); };   // 1.37.0: Settings Who can adjust
   // round 9: New starts an empty call: every Entry value box and the saved draft are cleared, then Find opens (as before).
   // When something is typed, the first tap only asks; a second tap within 5 s clears.
   let newArmed = 0;
@@ -17111,7 +17171,7 @@ PROOF_MODULES.define('autofill-test', core => {
       '<div class="pb-groups">' + GROUPS.concat(PZ_GROUPS.filter(g => !GROUPS.some(x => x[0] === g[0]))).map(g => '<button type="button" data-pb="group" data-g="' + g[0] + '">' + g[1] + '</button>').join('') +
       '<button type="button" data-pb="multi" class="pb-multi" aria-pressed="false">' + esc(T('adj.multi')) + '</button></div>' +   /* 1.33.0 (Container Engine no. 66): the piece groups + Select several */
       '<div class="pb-body" id="pb-body"></div>' +
-      '<div class="pb-foot"><button type="button" data-pb="revert">' + esc(T('ui.revert')) + '</button><span id="pb-status"></span><button type="button" data-pb="save" class="pb-save">' + esc(T('ui.save')) + '</button></div>';
+      '<div class="pb-foot"><button type="button" data-pb="revert">' + esc(T('ui.revert')) + '</button><span id="pb-status"></span><button type="button" data-pb="sfor" class="pb-sfor" hidden></button><button type="button" data-pb="save" class="pb-save">' + esc(T('ui.save')) + '</button></div>';
     // Round 4: a bar button acts on PRESS (pointerdown). On phones the keyboard closing moved the bar before a release
     // landed, so Done "did nothing". preventDefault also keeps the Label box from losing focus to the button.
     wireBar(bar);
@@ -17144,6 +17204,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (a === 'close') return closeBar();
     if (a === 'group') { barGroup = GMAP(b.dataset.g); if (/^(width|size|position)$/.test(barGroup)) barNote(barGroup === 'position' ? 'Tap a square to line it up, the arrows to move it' : 'Tap \u2212 / + to change it', 'done'); return barSync(); }
     if (a === 'nwhich') { barNudge = b.dataset.v === 'sub' ? 'sub' : 'text'; return barSync(); }   // 1.33.4: the D-pad moves the text / the small label   // 1.27.2 (no. 32 #1): say what to tap
+    if (a === 'sfor') { const L = ['me', 'everyone', 'tech', 'admin', 'owner']; twFor = L[(L.indexOf(twFor) + 1) % L.length]; return sforPaint(); }   // 1.37.0: Save for: me / everyone / a role
     if (a === 'save') { commitLabel(); barBusy(b, 'Saving...'); return saveTweaks().then(r => { barBusy(b, null); barNote(r.short, r.ok ? 'done' : 'warn'); barSync(); }); }
     if (a === 'revert') { commitLabel(); lastAction = 'Reverted to the saved layout ' + hhmm() + '.'; barBusy(b, 'Reverting...'); return load('revert').then(() => { barBusy(b, null); barNote('Back to saved ' + hhmm(), 'done'); barSync(); }); }
     if (a === 'done') return labelDone();
@@ -17270,7 +17331,9 @@ PROOF_MODULES.define('autofill-test', core => {
     if (!bar || !barOpen) return;
     const keepSc = gearScope && gearScope.el ? [gearScope.el].concat(Array.from(gearScope.el.querySelectorAll('*'))).filter(n => n.scrollTop > 0).map(n => [n, n.scrollTop]) : [];   // 1.33.1 (Danny 07:52 'a lot of jumping around'): the box keeps its scroll place
     try { barSync0(); } finally { keepSc.forEach(x => { if (x[0].isConnected && x[0].scrollTop !== x[1]) x[0].scrollTop = x[1]; }); } }
-  function barSync0() {
+  function sforPaint() { const b = document.querySelector('[data-pb="sfor"]'); if (!b) return; const on = canGroup(); b.hidden = !on; if (!on) { twFor = 'me'; return; }
+    b.textContent = twFor === 'me' ? T('adj.for.me', { type: DTYPE }) : twFor === 'everyone' ? T('adj.for.everyone') : T('adj.for.role', { role: twFor }); b.classList.toggle('on', twFor !== 'me'); }
+  function barSync0() { try { sforPaint(); } catch (e) {}
     bar.classList.toggle('pb-change-only', MID_STYLE === 'change'); if (gearScope && gearScope.el) gearScope.el.classList.toggle('pb-change-only', MID_STYLE === 'change');   /* 1.32.2 (Task M64): the gear box gets it on its first open too */
     // 1.33.0 (Container Engine no. 66): what is picked: one cell, one PIECE of it, or several (Select several); a piece has its own groups
     const T0 = pzTargets(), pzMode = T0.pieces.length > 0 && !T0.cells.length, many = isBatchMode, pt = pzMode ? T0.pieces[0] : null;
@@ -18827,7 +18890,7 @@ PROOF_MODULES.define('autofill-test', core => {
     ['Resize', 'resize', 'yn'],
     // 1.27.0 (Container Engine Prompts no. 26, stage A; Task M29 fix 4): Inside = the Structure Screen that draws the box's insides with the main-screen
     // grid: 'pop <panel>' or a second design 'pop <panel> <more words>' (e.g. pop question, pop gear b). One cell turns it on and picks the design. Blank = today's insides.
-    ['Inside', 'inside', 'pop'], ['Close X', 'closex', 'yn'],
+    ['Inside', 'inside', 'pop'], ['Close X', 'closex', 'yn'], ['Who can see', 'see', ['everyone', 'tech and up', 'admin and up', 'owner only']],   // 1.37.0 (no. 84): a role below it never gets this pop-up
     // 1.34.0 (Container Engine no. 77): Gear yes = a gear on the bar (left of the X) that opens THE gear box scoped to this pop-up's cells (only a
     // pop-up drawn by the grid, Inside set; never the gear box itself). Blank / no = none (today)
     ['Gear', 'gear', 'yn']];   // 1.28.1 (no. 37 #3, Danny 21:32): yes = an X at the right of the Panels bar that closes the box (its own close)   // the last 2: 0.64.0 (no. 220 E, CARRY 59)
@@ -18935,7 +18998,7 @@ PROOF_MODULES.define('autofill-test', core => {
     if (!d) { d = document.createElement('div'); d.id = 'proof-pdim'; d.addEventListener('pointerdown', e => { if (gearScope && gearScope.kind === 'pop') { e.preventDefault(); e.stopPropagation(); return; } /* 1.34.0 */ const top = Object.keys(pOpen).filter(x => pSet(x).dim === 'yes' && pVisible(pOpen[x].el)).pop(); if (top && pOut(top)) { const def = pDef(top); try { def[4](); } catch (x) {} setTimeout(panelsScan, 0); } e.preventDefault(); e.stopPropagation(); }); document.body.appendChild(d); }
     const el = pOpen[want[want.length - 1]].el, z = Number(getComputedStyle(el).zIndex) || 80; d.style.zIndex = String(Math.max(1, z - 1)); }
   const pVisible = el => { if (!el || !el.isConnected || el.hidden) return false; const cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden'; };
-  const pGearOn = (k, s) => (s || pSet(k)).gear === 'yes' && k !== 'gear' && popInside(k);   // 1.34.0: never on the gear box itself (no self-edit); only a grid pop-up
+  const pGearOn = (k, s) => (s || pSet(k)).gear === 'yes' && k !== 'gear' && popInside(k) && canAdjust();   /* 1.37.0: Who can adjust */   // 1.34.0: never on the gear box itself (no self-edit); only a grid pop-up
   const pWant = (s, k) => s.drag !== 'off' || s.collapse === 'yes' || s.expand === 'yes' || s.closex === 'yes' || (!!k && pGearOn(k, s));   // 1.28.1: the bar shows for the X too; 1.34.0: and for the gear
   function pApply(k, el) { const s = pSet(k), want = pWant(s, k);
     let b = el.querySelector(':scope > .proof-pbar'); const keep = b ? Array.from(b.querySelectorAll(':scope > .pg-keep')) : []; if (b) b.remove(); if (want) { const nb = pBar(el, k); keep.forEach(x => nb.insertBefore(x, nb.querySelector('.pg-fill'))); el.insertBefore(nb, el.firstChild); try { if (el.__intoBar) el.__intoBar(nb); } catch (x) {} }   /* 1.07.0 (no. 338 #7): what the panel put in its bar (the capacitor side tabs) stays */
@@ -18944,7 +19007,8 @@ PROOF_MODULES.define('autofill-test', core => {
       const mo = new MutationObserver(() => { if (!pVisible(el)) { panelsScan(); return; } if (pOpen[k] && pOpen[k].el === el && !pOpen[k].shown) { panelOn(k, el); return; } const s = pSet(k), want = pWant(s, k); if (want && !el.querySelector(':scope > .proof-pbar')) { const nb = pBar(el, k); el.insertBefore(nb, el.firstChild); try { if (el.__intoBar) el.__intoBar(nb); } catch (x) {} } if (pSet(k).resize === 'yes' && !el.querySelector(':scope > .pg-resize')) pHandle(el, k); });
       mo.observe(el, { childList: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] }); pOpen[k] = { el, mo, shown: false }; }   // 0.63.1 (R4): class / hidden too
     if (!pVisible(el)) { pOpen[k].shown = false; pOpen[k].cur = null; pOpen[k].mode = null; pOpen[k].back = null; pDim(k); return; }
-    if (!pOpen[k].shown) { pOpen[k].shown = true; pApply(k, el); } }
+    if (!pOpen[k].shown) { const nd = seeNeed(pSet(k).see || ''); if (nd != null && nd > myRank()) { pOpen[k].shown = false; setTimeout(() => { try { const d = pDef(k); if (d && pVisible(el)) d[4](); if (pVisible(el)) el.remove(); } catch (x) {} say(T('pop.nosee', { name: popName(k) }), 'warn'); }, 0); return; }   /* 1.37.0: Panels Who can see */
+      pOpen[k].shown = true; pApply(k, el); } }
   function panelsScan() { PANEL_DEFS.forEach(d => { const [k, id] = d, el = document.getElementById(id), used = pUsed(d);
       if (el && used) panelOn(k, el); else if (pOpen[k]) { if (pOpen[k].mo) pOpen[k].mo.disconnect(); if (!used && el && el.dataset.panel === k) { pClear(el); pLook(el, null); pHandle(el, null); const b = el.querySelector(':scope > .proof-pbar'); if (b) b.remove(); delete el.dataset.panel; delete el.dataset.peng; }   /* 1.26.0: switched off while open = today's box again */ delete pOpen[k]; } }); pDim(); }
   function panelsRefresh() { if (PANEL_DEFS.some(d => d[5] === true && (pEngine() ? !!document.getElementById(d[1]) && !pOpen[d[0]] : !!pOpen[d[0]]))) panelsScan();   // 1.26.0: 'Engine popup box' changed by a sheet read
