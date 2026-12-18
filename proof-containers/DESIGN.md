@@ -395,6 +395,14 @@
 - Test sheet: Settings rows 10-14; Structure 'Widths like' (Contact 1-6 = Job details 7, the same widths), Line Tools 7 (Placeholder lightness - / +); Fields 'Fit text' yes on Customer Name, Address. Fixture tools/convert-to-0510.js, S51.
 - Tests: r67 (G1, G3, G2, H1, I1, J1, K1, K2, P1 x2, UPG; fails on 0.50.0: 9 of 10, G2 passes there as there is no gear at all).
 
+## Door 48 (no page change, the page stays 1.37.2) THE SERVER BENCH (Smart PMI Prompts no. 366, Danny 2026-12-18), released 2026-12-18
+- benchServerStart / benchServerStep / benchServerStop in test-script/Code.gs, run from the Apps Script EDITOR only (no op, no request can start it). A 1-minute timer reads every photo of Settings 'Bench server folder' with the door's own reader (actionAi_: the same prompt, schema, model, fallback as a field scan): first read, and for a tag the second row-by-row read. One raw row per photo to the tab 'App reader raw' of the spreadsheet in Settings 'Bench server sheet' (never this door's sheet), with the photo's facts from Drive (date taken, GPS latitude / longitude / altitude, camera make / model, Drive created; no AI read). The request (labels, tag words, model) comes from that spreadsheet's 'App reader setup' B1 (B2 run name, B3 only these file ids, B4 status line).
+- Not counted on anyone's daily AI reads (BSRV_ON_, set only inside benchServerStep). Own cap: Settings 'Bench server max reads' (800) per Start. Stops when done, at the cap, after 12 failures in a row, or by benchServerStop; Start goes on where it stopped.
+- A home Google account may run timers 90 minutes a day: the first 24 photos are read one by one with each read timed; the rest 6 at a time (UrlFetchApp.fetchAll, same requests and answers, batch seconds in 'Timing').
+- The reader's code changed by ONE expression (aiCall_: BSRV_FETCH_ ? BSRV_FETCH_(u, o) : UrlFetchApp.fetch(u, o); null for every request).
+- Code-only (run mechanics, Danny OK): 1-minute timer, 2 workers, 4 minutes per step, 24 timed photos, 6 per batch, 12 failures.
+- Tests: test-proof-benchserver.js S1-S9 (fails on door 47); harness: ScriptApp triggers, UrlFetchApp.fetchAll, insertSheet on another book, Drive file facts.
+
 ## 0.52.0 (Prompts no. 198 stage 1: the 0.51.0 review + iPhone-check fixes)
 - A: icon and picture SVG is an ALLOWLIST (cleanSvg): only plain shapes (svg, g, path, circle, ellipse, rect, line, polyline, polygon, title, defs, gradients, stop, clipPath, text, tspan) and plain shape attributes stay; style, animate*, image, use, filters, foreignObject, url(...), javascript:, data:, backslash escapes, expression and @import are dropped and named in the footer. A picture link is kept only for Drive or *.googleusercontent.com.
 - B: a box left a moment before Find (history) starts is saved first (pendLeft, flushed by saveBeforeHist). Each rating keeps its own source: call.__from['sk:id#col'] (old one-key sources still read).

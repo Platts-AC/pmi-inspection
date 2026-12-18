@@ -1,4 +1,4 @@
-// DOOR 47 - 2026-12-13 - Tweaks: Who can adjust checked, no person / group look without columns G/H, says if the columns are there; test-door-47
+// DOOR 48 - 2026-12-18 - SERVER BENCH: run benchServerStart from this editor to read every photo of Settings 'Bench server folder' with the app's own reader (no phone, not on anyone's daily reads) into the sheet of Settings 'Bench server sheet', with each photo's date taken / GPS / camera; nothing else changed
 // =====================================================================================================
 // PMI container proof (TEST) - Apps Script web app for the TEST sheet 'PMI container proof (test)' ONLY.
 // door-35 (proof 0.95.1, Prompts no. 320 item 8; PASTE NEEDED): a cell the sheet's DATA VALIDATION refuses (e.g. Equipment Metering 'TXV/EXV'
@@ -151,7 +151,7 @@ var ACCENTS = { '': 1, cyan: 1, emerald: 1, amber: 1, purple: 1, rose: 1 };
 var MAX_BODY = 20000;          // characters in one save
 var MAX_ROWS_PER_SAVE = 100;   // tweak rows in one save
 var MAX_TOTAL_ROWS = 2000;     // tweak rows on the whole tab
-var SCRIPT_VERSION = 'test-door-47', DOOR_NO_ = 47;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
+var SCRIPT_VERSION = 'test-door-48', DOOR_NO_ = 48;   // door-28: 'live-door-28' when this code runs as the LIVE door (see ss_)
 var NUM_FMT = 'General';   // test-door-4: the Automatic number format ('35', '2.5'); 0.#### shows a bare dot ('35.')
 var VISITS_TAB = 'Visits';
 var VISITS_FIXED = ['Visit Id', 'Call token', 'Date', 'Time', 'Tech', 'Call type', 'Template', 'Place Id', 'System Id', 'System label', 'Status', 'Team tag', 'Merged into', 'Revision of', 'Follow-up', 'Area temp', 'Lat', 'Lng', 'Created', 'Last saved', 'Report text', 'Tech email', 'Scan extras', 'Test', 'Photos'];   // test-door-11: + Report text; door-28: + Test
@@ -1138,13 +1138,13 @@ function actionAi_(b) {
   if (sid) { var got = aiIdClaim_(sid);   // test-door-14 (R3): a repeat of a read never calls Gemini again
     if (got === 'wait') { got = aiIdWait_(sid); if (!got) return { ok: false, busy: true, readId: id, error: 'Still reading. Tap Try again in a moment.' }; }
     if (got) { got.repeat = true; return got; } }
-  var why = aiReserve_(who); if (why) { if (sid) aiIdDone_(sid, null); return { ok: false, error: why, limit: /limit/.test(why) }; }
+  var why = BSRV_ON_ ? '' : aiReserve_(who); if (why) { if (sid) aiIdDone_(sid, null); return { ok: false, error: why, limit: /limit/.test(why) }; }   // door-48: the server bench is not a person's scan (BSRV_ON_ is set only by benchServerStep, never by a request)
   var res = aiCall_(b, key, parts, kind !== 'daylist' && !rowsMode);
   if (rowsMode && res.ok) { res.rows = String(res.text || '').split(/\n/).map(function (x) { return aiClip_(x.replace(/^[\s*\-\u2022]+/, '').trim(), 160); }).filter(String).slice(0, 120); res.text = ''; }
   // test-door-34: the reader says it is a DAY LIST (the page picked no kind): the same picture is read again with the day-list reader (a 2nd read)
-  if (res.ok && auto && !rowsMode && res.kind === 'daylist' && mode !== 'voice') { var why2 = aiReserve_(who);
-    if (!why2) { var p2 = [{ text: aiDayList_(mode, hint0) }].concat(parts.slice(1)), r2 = aiCall_(b, key, p2, false); if (r2.ok) { r2.kind = 'daylist'; r2.reads = 2; res = r2; } else aiGiveBack_(who); } }
-  if (!res.ok) aiGiveBack_(who);   // test-door-14 (R1): a failed read does not count
+  if (res.ok && auto && !rowsMode && res.kind === 'daylist' && mode !== 'voice') { var why2 = BSRV_ON_ ? '' : aiReserve_(who);
+    if (!why2) { var p2 = [{ text: aiDayList_(mode, hint0) }].concat(parts.slice(1)), r2 = aiCall_(b, key, p2, false); if (r2.ok) { r2.kind = 'daylist'; r2.reads = 2; res = r2; } else if (!BSRV_ON_) aiGiveBack_(who); } }
+  if (!res.ok && !BSRV_ON_) aiGiveBack_(who);   // test-door-14 (R1): a failed read does not count
   if (sid) { res.readId = id; aiIdDone_(sid, res); }
   return res;
 }
@@ -1164,10 +1164,10 @@ function aiCall_(b, key, parts, json) {
   var lastErr = 'The AI service did not answer.';
   for (var i = 0; i < models.length; i++) {
     var res;
-    try { res = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + models[i] + ':generateContent', {
+    try { var u0 = 'https://generativelanguage.googleapis.com/v1beta/models/' + models[i] + ':generateContent', o0 = {
       method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': key }, muteHttpExceptions: true,
       payload: JSON.stringify({ contents: [{ parts: parts }], generationConfig: aiGen_(models[i], json) })
-    }); } catch (e) { var m = String(e && e.message || e);
+    }; res = BSRV_FETCH_ ? BSRV_FETCH_(u0, o0) : UrlFetchApp.fetch(u0, o0); }   /* door-48: BSRV_FETCH_ is null for every request to the door; only the server bench sets it (to send several photos at once) */ catch (e) { var m = String(e && e.message || e);
       if (/permission|authori[sz]|scope|UrlFetchApp/i.test(m)) return { ok: false, error: 'The test script may not call the internet yet. Open the script, run authorizeAi once, then deploy a new version.', setup: true };
       return { ok: false, error: aiClip_(m, 200) }; }
     var code = res.getResponseCode(), j = null;
@@ -1387,6 +1387,119 @@ function benchSave_(b) { var rows = Array.isArray(b.rows) ? b.rows.slice(0, BENC
     var vals = rows.map(function (r) { return head.map(function (c) { var v = r && BENCH_COLS_.indexOf(c) >= 0 && r[c] != null ? r[c] : ''; v = String(v); return v.length > 45000 ? v.slice(0, 45000) : v; }); });
     sh.getRange(sh.getLastRow() + 1, 1, vals.length, head.length).setValues(vals); return out_({ ok: true, version: SCRIPT_VERSION, saved: vals.length }); }
   finally { lock.releaseLock(); } }
+
+// =====================================================================================================================================
+// door-48 (Smart PMI Prompts no. 366, Danny 2026-12-18: 'speed AND accuracy', is the second tag read worth it): THE SERVER BENCH.
+// Run benchServerStart from this editor (function list > benchServerStart > Run; approve the one permission question: the timer). A timer
+// then runs benchServerStep every minute in Google's cloud, up to 2 side by side, each for about 4 minutes: it takes the next photos of the
+// Drive folder in Settings 'Bench server folder' and reads each one with THIS door's own reader (actionAi_: the same prompt, schema, model and
+// fallback as a field scan): the FIRST read, and for a data tag the SECOND row-by-row read, each timed. One raw row per photo goes to the tab
+// 'App reader raw' of the spreadsheet in Settings 'Bench server sheet' (NOT this door's sheet), with the photo's own facts from Drive (date
+// taken, GPS, camera; no AI read). The request (labels, tag words, model: exactly what the page sends) is read from that spreadsheet's tab
+// 'App reader setup' (B1 = the request JSON, B2 = the run's name, B3 = only these file ids, blank = all; B4 = this bench's status line).
+// It stops by itself when every photo is read, at Settings 'Bench server max reads' (800), after 6 failures in a row, or by benchServerStop.
+// These reads are NOT counted on anyone's daily AI reads. Nothing of this can be started by a request to the door (no op): only from the editor.
+// A blank 'Bench server folder' or 'Bench server sheet' = it does nothing. This door's own sheet is never written by the bench.
+// TIME: a home Google account may run timers for 90 minutes a day in all, so only the first BSRV_TIMED_ (24) photos are read one after another with
+// each read timed ('Seconds 1' / 'Seconds 2'); the rest go BSRV_BATCH_ (6) at a time side by side (UrlFetchApp.fetchAll: the same requests, the same
+// answers; 'Timing' then holds the batch's seconds, an upper bound per photo). About 50 minutes of timer time for 300 photos.
+// Code-only (run mechanics, Danny OK 2026-12-18): the 1-minute timer, 2 workers, 4 minutes of work per step, 24 timed photos, 6 per batch.
+var BSRV_ON_ = false, BSRV_FETCH_ = null, BSRV_RAW_ = 'App reader raw', BSRV_SETUP_ = 'App reader setup', BSRV_WORKERS_ = 2, BSRV_STEP_MS_ = 240000, BSRV_CLAIM_MS_ = 420000, BSRV_FAILS_ = 12, BSRV_MAX_FILES_ = 2000, BSRV_TIMED_ = 24, BSRV_BATCH_ = 6;
+var BSRV_COLS_ = ['Run', 'File ID', 'File name', 'Read at', 'Status', 'Error', 'Kind', 'Model 1', 'Seconds 1', 'Model 2', 'Seconds 2', 'Timing', 'Answer 1', 'Answer 2', 'Picture', 'Date taken', 'GPS latitude', 'GPS longitude', 'GPS altitude', 'Camera make', 'Camera model', 'Drive created', 'Door'];
+function bsrvCfg_() { var bk = book_(), g = function (k) { try { return String(settingOf_(bk, k) || '').trim(); } catch (e) { return ''; } }, n = Number(g('Bench server max reads')), px = Number(g('Scan max px'));
+  return { folder: g('Bench server folder'), sheet: g('Bench server sheet'), max: isFinite(n) && n >= 1 && n <= 5000 ? Math.floor(n) : 800, px: isFinite(px) && px >= 320 && px <= 4000 ? Math.floor(px) : 2048 }; }
+function bsrvBook_(cfg) { if (!/^[A-Za-z0-9_-]{20,}$/.test(cfg.sheet)) return null; try { return SpreadsheetApp.openById(cfg.sheet); } catch (e) { return null; } }
+function bsrvSetup_(ss) { var sh = ss.getSheetByName(BSRV_SETUP_); if (!sh) return null; var v = sh.getRange(1, 2, 3, 1).getDisplayValues(), req = null; try { req = JSON.parse(String(v[0][0] || '')); } catch (e) { req = null; }
+  if (!req || !Array.isArray(req.labels) || !req.labels.length) return null;
+  return { sh: sh, req: req, run: String(v[1][0] || '').trim() || 'run1', only: String(v[2][0] || '').split(/[\s,;]+/).map(function (x) { return x.trim(); }).filter(function (x) { return /^[A-Za-z0-9_-]{20,}$/.test(x); }) }; }
+function bsrvSay_(st, msg) { try { st.sh.getRange(4, 1, 1, 2).setValues([['Status', now_() + ' ' + msg]]); } catch (e) {} try { Logger.log(msg); } catch (e) {} return msg; }
+function bsrvRaw_(ss) { var sh = ss.getSheetByName(BSRV_RAW_); if (!sh) { sh = ss.insertSheet(BSRV_RAW_); sh.getRange(1, 1, 1, BSRV_COLS_.length).setValues([BSRV_COLS_]); } return sh; }
+function bsrvTriggers_() { var a = []; try { a = ScriptApp.getProjectTriggers().filter(function (t) { return t.getHandlerFunction() === 'benchServerStep'; }); } catch (e) { a = []; } return a; }
+function bsrvTimerOff_() { bsrvTriggers_().forEach(function (t) { try { ScriptApp.deleteTrigger(t); } catch (e) {} }); }
+function bsrvProp_(k, v) { var pr = PropertiesService.getScriptProperties(); if (v === undefined) { var x = null; try { x = JSON.parse(pr.getProperty(k) || 'null'); } catch (e) { x = null; } return x; } if (v === null) pr.deleteProperty(k); else pr.setProperty(k, JSON.stringify(v)); return v; }
+function benchServerStart() { var cfg = bsrvCfg_(); if (!cfg.folder || !cfg.sheet) return bsrvOut_('NOT STARTED: Settings Bench server folder / Bench server sheet are blank.');
+  var ss = bsrvBook_(cfg); if (!ss) return bsrvOut_('NOT STARTED: the sheet in Settings Bench server sheet could not be opened.');
+  var st = bsrvSetup_(ss); if (!st) return bsrvOut_('NOT STARTED: the tab ' + BSRV_SETUP_ + ' has no request in B1 (the builder writes it).');
+  var f = null; try { f = DriveApp.getFolderById(cfg.folder); } catch (e) { f = null; } if (!f) return bsrvOut_('NOT STARTED: the folder in Settings Bench server folder could not be opened.');
+  bsrvRaw_(ss); bsrvProp_('bsrv-state', { run: st.run, state: 'running', fails: 0, reads: 0, started: now_() }); bsrvProp_('bsrv-work', {});
+  if (!bsrvTriggers_().length) ScriptApp.newTrigger('benchServerStep').timeBased().everyMinutes(1).create();
+  return bsrvOut_(bsrvSay_(st, 'STARTED run ' + st.run + ' (door ' + DOOR_NO_ + '): the timer reads the photos by itself; this line shows the progress. To stop: run benchServerStop.')); }
+function benchServerStop() { bsrvTimerOff_(); var s0 = bsrvProp_('bsrv-state') || {}; s0.state = 'stopped'; bsrvProp_('bsrv-state', s0); var cfg = bsrvCfg_(), ss = bsrvBook_(cfg), st = ss ? bsrvSetup_(ss) : null; var m = 'STOPPED by benchServerStop. Run benchServerStart to go on where it stopped.'; if (st) bsrvSay_(st, m); return bsrvOut_(m); }
+function bsrvMix_(a, b) { for (var k in b) if (Object.prototype.hasOwnProperty.call(b, k)) a[k] = b[k]; return a; }
+function bsrvOut_(m) { try { Logger.log(m); } catch (e) {} return m; }
+// the photos' facts + pictures from Drive (the script's own sign-in), side by side: thumbnail at px (Drive makes one for HEIC too), EXIF as Drive holds it
+function bsrvPhotos_(xs, px) { var h = { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, num = function (v) { return v == null || v === '' || !isFinite(Number(v)) ? '' : String(v); };
+  var all = function (reqs) { try { return UrlFetchApp.fetchAll(reqs); } catch (e) { return reqs.map(function (r) { try { return UrlFetchApp.fetch(r.url, r); } catch (e2) { return null; } }); } };
+  var ms = all(xs.map(function (x) { return { url: 'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(x.getId()) + '?fields=thumbnailLink,imageMediaMetadata,createdTime&supportsAllDrives=true', headers: h, muteHttpExceptions: true }; }));
+  var out = xs.map(function (x, i) { var j = {}; try { if (ms[i] && ms[i].getResponseCode() === 200) j = JSON.parse(ms[i].getContentText()) || {}; } catch (e) { j = {}; } var im = j.imageMediaMetadata || {}, loc = im.location || {};
+    return { mime: '', data: '', pic: '', link: String(j.thumbnailLink || ''), meta: { taken: String(im.time || ''), lat: num(loc.latitude), lng: num(loc.longitude), alt: num(loc.altitude), make: String(im.cameraMake || ''), model: String(im.cameraModel || ''), created: String(j.createdTime || '') } }; });
+  var want = []; out.forEach(function (o, i) { if (o.link) want.push(i); });
+  var ts = want.length ? all(want.map(function (i) { return { url: out[i].link.replace(/=s\d+$/, '') + '=s' + px, headers: h, muteHttpExceptions: true }; })) : [];
+  want.forEach(function (i, k) { var o = out[i], t = ts[k]; try { if (t && t.getResponseCode() === 200) { var bl = t.getBlob(), by = bl.getBytes(), mt = String(bl.getContentType() || 'image/jpeg').toLowerCase().split(';')[0]; if (by && by.length && by.length <= PHOTO_MAX_ && /^image\/(jpeg|png|webp)$/.test(mt)) { o.mime = mt; o.data = Utilities.base64Encode(by); o.pic = 'Drive preview ' + px + ' px, ' + by.length + ' bytes'; } } } catch (e) {} });
+  out.forEach(function (o, i) { delete o.link; if (o.data) return; var x = xs[i]; try { var m = String(x.getMimeType() || '').toLowerCase(); if (['image/jpeg', 'image/png', 'image/webp'].indexOf(m) >= 0 && x.getSize() <= PHOTO_MAX_) { var b2 = x.getBlob(); o.mime = m; o.data = Utilities.base64Encode(b2.getBytes()); o.pic = 'original file, ' + x.getSize() + ' bytes'; } } catch (e) {} });
+  return out; }
+// several reads at once: each body goes through actionAi_ TWICE: once to build its request (BSRV_FETCH_ takes it instead of sending), then, after
+// UrlFetchApp.fetchAll has sent them side by side, once more with its own answer handed back, so the reader's parsing / fallback code is the live one
+function bsrvAsk_(bodies) { var reqs = [], pre = {}, cl = function (b) { return bsrvMix_({}, b); };
+  try { bodies.forEach(function (b, i) { BSRV_FETCH_ = function (u, o) { reqs.push({ i: i, u: u, o: o }); throw new Error('BSRV_COLLECT'); }; var r = actionAi_(cl(b)); if (!(r && !r.ok && r.error === 'BSRV_COLLECT')) pre[i] = r; }); } finally { BSRV_FETCH_ = null; }
+  var resp = null; try { resp = UrlFetchApp.fetchAll(reqs.map(function (x) { return bsrvMix_({ url: x.u }, x.o); })); } catch (e) { resp = null; }
+  var by = {}; if (resp) reqs.forEach(function (x, k) { by[x.i] = resp[k]; });
+  try { return bodies.map(function (b, i) { if (pre[i]) return pre[i]; var used = false; BSRV_FETCH_ = by[i] ? function (u, o) { if (!used) { used = true; return by[i]; } return UrlFetchApp.fetch(u, o); } : null; return actionAi_(cl(b)); }); } finally { BSRV_FETCH_ = null; } }
+// the photos of one batch (1 = timed, one after another): first read, an empty one once more (as the page), then the second read of every tag
+function bsrvReadMany_(xs, st, cfg) { var q = st.req, timed = xs.length === 1, rows = [], bodies = [], at = [];
+  var phs = bsrvPhotos_(xs, cfg.px);
+  xs.forEach(function (x, xi) { var ph = phs[xi], m = ph.meta, row = { 'Run': st.run, 'File ID': x.getId(), 'File name': String(x.getName() || ''), 'Picture': ph.pic, 'Date taken': m.taken, 'GPS latitude': m.lat, 'GPS longitude': m.lng, 'GPS altitude': m.alt, 'Camera make': m.make, 'Camera model': m.model, 'Drive created': m.created, 'Door': SCRIPT_VERSION, reads: 0, ph: ph };
+    rows.push(row); if (!ph.data) { row['Status'] = 'failed'; row['Error'] = 'Drive gave no picture this door can send (no preview, or over 4 MB).'; return; }
+    at.push(row); bodies.push({ mode: 'photo', mime: ph.mime, data: ph.data, labels: q.labels, hint: '', kind: '', fmt: 'json2', model: String(q.model || ''), words: Array.isArray(q.words) ? q.words : [], techKey: 'bench-server' }); });
+  var ask = function (bs) { return bs.length === 1 ? [actionAi_(bsrvMix_({}, bs[0]))] : bsrvAsk_(bs); }, secs = function (t) { return String(Math.round((Date.now() - t) / 100) / 10); };
+  BSRV_ON_ = true;
+  try { var t0 = Date.now(), a = bodies.length ? ask(bodies) : []; at.forEach(function (r) { r.reads++; });
+    var again = []; a.forEach(function (x, i) { if (x && x.ok && Array.isArray(x.items) && !x.items.length && !String(x.reason || '').trim()) again.push(i); });
+    if (again.length) { var a1 = ask(again.map(function (i) { return bodies[i]; })); again.forEach(function (i, k) { at[i].reads++; if (a1[k] && a1[k].ok) a[i] = a1[k]; }); }
+    var s1 = secs(t0), tags = [];
+    at.forEach(function (row, i) { var x = a[i]; if (timed) row['Seconds 1'] = s1;
+      if (!x || !x.ok) { row['Status'] = 'failed'; row['Error'] = String((x && x.error) || 'no answer').slice(0, 500); return; }
+      row['Kind'] = String(x.kind || ''); row['Model 1'] = String(x.model || ''); row['Answer 1'] = JSON.stringify({ kind: x.kind || '', unit: x.unit || '', legible: x.legible || '', reason: x.reason || '', lines: x.items || [], text: Array.isArray(x.items) ? undefined : String(x.text || '') }).slice(0, 45000);
+      row['Status'] = Array.isArray(x.items) && !x.items.length ? 'empty' : 'read'; if (x.kind === 'tag' && (x.items || []).length) tags.push(i); });
+    var t1 = Date.now(), r2 = tags.length ? ask(tags.map(function (i) { return { mode: 'photo', rows: true, mime: at[i].ph.mime, data: at[i].ph.data, model: String(q.model || ''), techKey: 'bench-server' }; })) : [], s2 = secs(t1);
+    tags.forEach(function (i, k) { var row = at[i], y = r2[k]; row.reads++; if (timed) row['Seconds 2'] = s2; row['Model 2'] = String((y && y.model) || '');
+      if (y && y.ok && Array.isArray(y.rows)) row['Answer 2'] = JSON.stringify(y.rows).slice(0, 45000); else row['Error'] = 'second read: ' + String((y && y.error) || 'no answer').slice(0, 300); });
+    at.forEach(function (row) { row['Timing'] = timed ? 'timed alone' : 'batch of ' + at.length + ': read 1 ' + s1 + ' s' + (tags.length ? ', read 2 (' + tags.length + ' tags) ' + s2 + ' s' : ''); });
+  } catch (e) { at.forEach(function (row) { if (!row['Status']) { row['Status'] = 'failed'; row['Error'] = String(e && e.message || e).slice(0, 500); } }); } finally { BSRV_ON_ = false; BSRV_FETCH_ = null; }
+  rows.forEach(function (r) { delete r.ph; }); return rows; }
+function benchServerStep() { var t0 = Date.now(), me = Utilities.getUuid().slice(0, 8), cfg = bsrvCfg_(), s0 = bsrvProp_('bsrv-state');
+  if (!s0 || s0.state !== 'running') { bsrvTimerOff_(); return 'not running'; }
+  if (!cfg.folder || !cfg.sheet) { bsrvTimerOff_(); return 'off'; }
+  var ss = bsrvBook_(cfg), st = ss ? bsrvSetup_(ss) : null, folder = null; try { folder = DriveApp.getFolderById(cfg.folder); } catch (e) { folder = null; }
+  if (!st || !folder) { bsrvTimerOff_(); return 'no setup'; }
+  var raw = bsrvRaw_(ss), lock = LockService.getScriptLock(), with_ = function (fn) { try { lock.waitLock(20000); } catch (e) { return null; } try { return fn(); } finally { try { lock.releaseLock(); } catch (e) {} } };
+  // the photos of the folder (or only the listed ids), in name order so every worker sees the same list
+  var files = [], it = folder.getFiles(); while (it.hasNext() && files.length < BSRV_MAX_FILES_) { var x = it.next(); if (x.isTrashed() || !/^image\//.test(String(x.getMimeType() || ''))) continue; if (st.only.length && st.only.indexOf(x.getId()) < 0) continue; files.push(x); }
+  files = files.map(function (x) { return { x: x, n: String(x.getName() || ''), id: x.getId() }; }).sort(function (a, b) { return a.n < b.n ? -1 : a.n > b.n ? 1 : (a.id < b.id ? -1 : 1); }).map(function (o) { return o.x; });
+  var doneOf = function () { var lr = raw.getLastRow(), d = {}, fl = {}; if (lr > 1) raw.getRange(2, 1, lr - 1, 5).getDisplayValues().forEach(function (r) { if (String(r[0]).trim() !== st.run) return; var id = String(r[1]).trim(); if (String(r[4]).trim().toLowerCase() === 'failed') fl[id] = (fl[id] || 0) + 1; else d[id] = 1; }); return { d: d, fl: fl, dn: Object.keys(d).length }; };
+  // a seat: at most BSRV_WORKERS_ steps work at once
+  var seat = with_(function () { var w = bsrvProp_('bsrv-work') || {}, now = Date.now(); Object.keys(w).forEach(function (k) { if (k.indexOf('w:') === 0 && now - Number(w[k]) > BSRV_CLAIM_MS_) delete w[k]; if (k.indexOf('f:') === 0 && now - Number(w[k]) > BSRV_CLAIM_MS_) delete w[k]; });
+    if (Object.keys(w).filter(function (k) { return k.indexOf('w:') === 0; }).length >= BSRV_WORKERS_) return false; w['w:' + me] = now; bsrvProp_('bsrv-work', w); return true; });
+  if (!seat) return 'busy';
+  var n = 0, end = '';
+  try { while (Date.now() - t0 < BSRV_STEP_MS_) {
+      var pick = with_(function () { var s1 = bsrvProp_('bsrv-state') || {}; if (s1.state !== 'running') return { stop: 'stopped' }; if (Number(s1.reads || 0) >= cfg.max) return { stop: 'the read cap of Settings Bench server max reads (' + cfg.max + ') is reached' };
+        if (Number(s1.fails || 0) >= BSRV_FAILS_) return { stop: BSRV_FAILS_ + ' photos failed in a row (see the Error column)' };
+        var dn = doneOf(), w = bsrvProp_('bsrv-work') || {}, left = files.filter(function (f) { return !dn.d[f.getId()] && (dn.fl[f.getId()] || 0) < 2; }), free = left.filter(function (f) { return !w['f:' + f.getId()]; });
+        if (!left.length) return { stop: 'DONE', done: Object.keys(dn.d).length }; if (!free.length) return { wait: true };
+        var nd = Object.keys(dn.d).length + Object.keys(w).filter(function (k) { return k.indexOf('f:') === 0; }).length, take = free.slice(0, nd < BSRV_TIMED_ ? 1 : BSRV_BATCH_);   /* the first BSRV_TIMED_ photos one by one (timed), then batches */
+        take.forEach(function (f) { w['f:' + f.getId()] = Date.now(); }); bsrvProp_('bsrv-work', w); return { fs: take, left: left.length, done: Object.keys(dn.d).length }; });
+      if (!pick || pick.wait) break; if (pick.stop) { end = pick.stop; break; }
+      var rws = bsrvReadMany_(pick.fs, st, cfg), nowS = now_();
+      with_(function () { var vals = rws.map(function (row) { row['Read at'] = nowS; return BSRV_COLS_.map(function (c) { return row[c] == null ? '' : String(row[c]); }); }); raw.getRange(raw.getLastRow() + 1, 1, vals.length, BSRV_COLS_.length).setValues(vals);
+        var s2 = bsrvProp_('bsrv-state') || {}; rws.forEach(function (row) { s2.reads = Number(s2.reads || 0) + row.reads; s2.fails = row['Status'] === 'failed' ? Number(s2.fails || 0) + 1 : 0; }); bsrvProp_('bsrv-state', s2);
+        var w = bsrvProp_('bsrv-work') || {}; pick.fs.forEach(function (f) { delete w['f:' + f.getId()]; }); bsrvProp_('bsrv-work', w);
+        bsrvSay_(st, 'RUNNING run ' + st.run + ': ' + doneOf().dn + ' of ' + files.length + ' photos done, ' + s2.reads + ' reads so far.'); });
+      n += rws.length; }
+  } finally { with_(function () { var w = bsrvProp_('bsrv-work') || {}; delete w['w:' + me]; bsrvProp_('bsrv-work', w); }); }
+  if (end) { with_(function () { var s3 = bsrvProp_('bsrv-state') || {}; if (s3.state === 'running') { s3.state = end === 'DONE' ? 'done' : 'stopped'; bsrvProp_('bsrv-state', s3); bsrvTimerOff_();
+        var dn = doneOf(); bsrvSay_(st, (end === 'DONE' ? 'DONE run ' + st.run + ': ' + Object.keys(dn.d).length + ' of ' + files.length + ' photos read, ' + Object.keys(dn.fl).filter(function (k) { return !dn.d[k]; }).length + ' failed, ' + Number(s3.reads || 0) + ' reads. The timer is off.' : 'STOPPED run ' + st.run + ': ' + end + '. The timer is off. benchServerStart goes on where it stopped.')); } }); }
+  return 'step ' + n + (end ? ' ' + end : ''); }
 
 // =====================================================================================================================================
 // door-31 (Prompts no. 266, Task no. 265 Round 1): PARITY MIGRATION. Run from the Apps Script editor (Run menu) of the door whose sheet
