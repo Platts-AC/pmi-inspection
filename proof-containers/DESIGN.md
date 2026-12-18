@@ -395,6 +395,20 @@
 - Test sheet: Settings rows 10-14; Structure 'Widths like' (Contact 1-6 = Job details 7, the same widths), Line Tools 7 (Placeholder lightness - / +); Fields 'Fit text' yes on Customer Name, Address. Fixture tools/convert-to-0510.js, S51.
 - Tests: r67 (G1, G3, G2, H1, I1, J1, K1, K2, P1 x2, UPG; fails on 0.50.0: 9 of 10, G2 passes there as there is no gear at all).
 
+## 1.38.0 + DOOR 49: TAG READER RULES ROUND, goal ONE scan per tag (Smart PMI Prompts no. 367; found by the server bench run1 on 303 real tags), released 2026-12-18
+- PAGE (core/07-scan.js; no AI, no extra time). On run1's own answers the first read alone goes from 79.6% to 86.8% right-and-ticked (88.5% with the Fields rows below); wrong-and-ticked 2.2% -> 2.6%.
+  1. 'model and product no. differ' flagged two different numbering schemes (83 right values unticked against 10 wrong). Now only a few characters apart (Settings 'Scan model check differences', 1; 0 = off, 99 = the old rule) or apart before the model's last 3 characters.
+  2. 'which voltage?': rated lines given once per voltage with the same number, a heater table and a 'Line Voltage' line are no sign of two columns (72 right against 2 wrong). The sign is another unit MCA / fuse / breaker line with a 208 / 230 mark. Settings 'Tag one voltage column' = check = the old caution.
+  3. ONE printed fuse / breaker value fills both Max fuse and Max breaker (Settings 'Tag one fuse value fills both', yes).
+  4. The same number for both voltages ('96/96') is one number.
+  5. A bare 'Model' / 'Model No.' / 'Serial' / 'Serial No.' / 'M/N' / 'S/N' on a tag or work order = the scanned unit's own box.
+  6. 'spell' (door 49): the reader gives a model / product no. / serial a second time in the same read, one character at a time; when the two differ the line is unticked 'check: read two ways (..)' (Labels scan.plaus.spell).
+  7. A rating moved to the scanned piece's own box now names that box in the review.
+- DOOR 49 (prompt rules only + the 'spell' field in the schema and the answer): one voltage column or two; the unit's own MCA / fuse are always wanted; the NO HEAT row of a heater table is the unit's; model / product / serial character by character (O / 0, S / 5, I / 1 ...; models do use the letter O) + spell; factory charge in LB not KG; the Furnace / Air handler / Condenser labels by unit.
+- SHEET rows for 03C (tested on the test fixture): Fields 'Air handler Max fuse', 'Air handler Max breaker', 'Furnace Max fuse', 'Furnace Max breaker', 'Furnace Product no.', 'Furnace MCA' (+ the no. 363 rows still missing).
+- CODE-ONLY (named): the sentences of the reader's prompt (door); the list of bare labels (Model, Model No., Model Number, M/N, Serial, Serial No., Serial Number, S/N); 'the model's last 3 characters' and 'start alike on 4+ characters' in the model check.
+- Tests: test-proof-tagrules.js R1-R7 + D1 (all fail on 1.37.2 / door 48).
+
 ## Door 48 (no page change, the page stays 1.37.2) THE SERVER BENCH (Smart PMI Prompts no. 366, Danny 2026-12-18), released 2026-12-18
 - benchServerStart / benchServerStep / benchServerStop in test-script/Code.gs, run from the Apps Script EDITOR only (no op, no request can start it). A 1-minute timer reads every photo of Settings 'Bench server folder' with the door's own reader (actionAi_: the same prompt, schema, model, fallback as a field scan): first read, and for a tag the second row-by-row read. One raw row per photo to the tab 'App reader raw' of the spreadsheet in Settings 'Bench server sheet' (never this door's sheet), with the photo's facts from Drive (date taken, GPS latitude / longitude / altitude, camera make / model, Drive created; no AI read). The request (labels, tag words, model) comes from that spreadsheet's 'App reader setup' B1 (B2 run name, B3 only these file ids, B4 status line).
 - Not counted on anyone's daily AI reads (BSRV_ON_, set only inside benchServerStep). Own cap: Settings 'Bench server max reads' (800) per Start. Stops when done, at the cap, after 12 failures in a row, or by benchServerStop; Start goes on where it stopped.
