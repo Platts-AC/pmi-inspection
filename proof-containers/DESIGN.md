@@ -395,6 +395,14 @@
 - Test sheet: Settings rows 10-14; Structure 'Widths like' (Contact 1-6 = Job details 7, the same widths), Line Tools 7 (Placeholder lightness - / +); Fields 'Fit text' yes on Customer Name, Address. Fixture tools/convert-to-0510.js, S51.
 - Tests: r67 (G1, G3, G2, H1, I1, J1, K1, K2, P1 x2, UPG; fails on 0.50.0: 9 of 10, G2 passes there as there is no gear at all).
 
+## 1.39.1: a breaker (or fuse) filled from the tag's ONE printed value comes in UNTICKED (Smart PMI Prompts no. 373), released 2026-12-19
+- Round2 (no. 371): Max breaker was the most common wrong-and-ticked box (12 of 52), mostly the 1.38.0 rule 'one fuse value fills both'.
+- Settings 'Tag one fuse value fills both' = yes / no / unticked. NEW value unticked: the box the tag labelled keeps its tick, the copied box comes in
+  unticked 'check: copied from Max fuse' (Labels scan.plaus.copied). yes = both ticked (1.38.0), no = one box. No door change. No code-only value.
+- THE START VALUE STAYS yes (not the plan's unticked): rescoring round2's saved reads, unticked takes only 2 wrong breakers off the ticks (12 -> 10) and unticks
+  31 right ones (right-and-ticked 91.0% -> 89.7%, under the 90% target). The other 10 wrong breakers do not come from the copy. Danny / 03C decide the live value.
+- Tests: test-proof-breakertwin.js T1-T3 (fail on 1.39.0); test-proof-tagrules.js pinned to 'yes'.
+
 ## 1.39.0 + DOOR 50: ONE SCAN PER TAG, round 2 (Smart PMI Prompts no. 371), released 2026-12-19
 - WHY: rules2 (no. 367) reached 90.4% right-and-ticked on the first read but 3.0% WRONG-and-ticked (target 1.5%); 37 of the 73 were model / product numbers.
 - SECOND READ ONLY FOR THE ID LINES: Settings 'Scan tag second read' = ids (yes / no as before). The second request asks only for model / product no. / serial (door 50
