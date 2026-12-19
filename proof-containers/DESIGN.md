@@ -395,6 +395,24 @@
 - Test sheet: Settings rows 10-14; Structure 'Widths like' (Contact 1-6 = Job details 7, the same widths), Line Tools 7 (Placeholder lightness - / +); Fields 'Fit text' yes on Customer Name, Address. Fixture tools/convert-to-0510.js, S51.
 - Tests: r67 (G1, G3, G2, H1, I1, J1, K1, K2, P1 x2, UPG; fails on 0.50.0: 9 of 10, G2 passes there as there is no gear at all).
 
+## 1.39.0 + DOOR 50: ONE SCAN PER TAG, round 2 (Smart PMI Prompts no. 371), released 2026-12-19
+- WHY: rules2 (no. 367) reached 90.4% right-and-ticked on the first read but 3.0% WRONG-and-ticked (target 1.5%); 37 of the 73 were model / product numbers.
+- SECOND READ ONLY FOR THE ID LINES: Settings 'Scan tag second read' = ids (yes / no as before). The second request asks only for model / product no. / serial (door 50
+  'ids': true, a short answer) and is compared only with those lines (Settings 'Scan second read lines'): the two differ = unticked 'two reads differ (a / b)', not in
+  it = 'not in the second read'. Every number is the first read's. NOT asked at all when the first read's model is a library row with nothing to check
+  (Settings 'Scan second read skip on library match'; never skipped on a row with 'Needs check' or 'Verify note' model NOT found online - Danny 2026-12-19).
+- LIBRARY CHECK (no reader call): a model / product no. ONE look-alike character from a library model (Settings 'Scan look-alike characters': O0, I1, S5, B8, Z2, XY,
+  G6, D0, UV; 'any' = any character) = unticked 'check: library has <model>' with the library's model as a one-tap chip. No row near = as before. Rows 'model NOT found
+  online' never count. Settings 'Scan library near check'.
+- SERIAL DATE CHECK (no reader call): the build date decoded from the serial by the new 'Serial dates' tab (Brand words | Pattern | Year digits | Week digits | Month
+  digits | Notes; the code's 6 rows only when the tab is missing). More than Settings 'Scan serial date months' (1) from the tag's Mfg date = the date AND the serial
+  unticked 'check: serial says YYYY-MM'; no Mfg date on the tag = filled from the serial, unticked. Brand not in the table / no brand read = no check.
+  Settings 'Scan serial date check'.
+- DOOR 50: the letter-O sentence now says copy what is printed, never change a character by a rule, unsure when the print does not tell. 'spell' dropped (caught 0 of
+  116). 'ids' second read. Server bench: the request's "second": "ids".
+- CODE-ONLY (named): the reader's prompt sentences; 'one character away'; week -> month; a 2-digit year = this century unless in the future; the fallback serial rows.
+- Tests: test-proof-oneread2.js I1-I3, L1-L2, S1-S4, D1 (8 of 10 fail on 1.38.0 / door 49; I2 and S1 are 'stays as before' guards). Harness: the ID prompt counts as a row call.
+
 ## 1.38.0 + DOOR 49: TAG READER RULES ROUND, goal ONE scan per tag (Smart PMI Prompts no. 367; found by the server bench run1 on 303 real tags), released 2026-12-18
 - PAGE (core/07-scan.js; no AI, no extra time). On run1's own answers the first read alone goes from 79.6% to 86.8% right-and-ticked (88.5% with the Fields rows below); wrong-and-ticked 2.2% -> 2.6%.
   1. 'model and product no. differ' flagged two different numbering schemes (83 right values unticked against 10 wrong). Now only a few characters apart (Settings 'Scan model check differences', 1; 0 = off, 99 = the old rule) or apart before the model's last 3 characters.
