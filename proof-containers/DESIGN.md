@@ -395,6 +395,20 @@
 - Test sheet: Settings rows 10-14; Structure 'Widths like' (Contact 1-6 = Job details 7, the same widths), Line Tools 7 (Placeholder lightness - / +); Fields 'Fit text' yes on Customer Name, Address. Fixture tools/convert-to-0510.js, S51.
 - Tests: r67 (G1, G3, G2, H1, I1, J1, K1, K2, P1 x2, UPG; fails on 0.50.0: 9 of 10, G2 passes there as there is no gear at all).
 
+## 1.41.0: SCAN SAFETY, stage 2 (Smart PMI Prompts no. 374 B, F, G), released 2026-12-21
+- G1 (Danny 06:46: 'I'd rather just have the RLA there. LRA should be in the inrush field'): the Compressor box no longer repeats a rating another box SHOWS
+  (Fields Save to 'show: Equipment.LRA' on the Inrush box): it says 'rated 23.7 A'. The LRA is still read, saved to Equipment.LRA and shown beside Inrush.
+  No sheet change, no Setting: the live rows already say it. A sheet with no box that shows the LRA keeps 'rated .. · LRA ..'.
+- G2: the Inrush box showed no LRA on Danny's call because a 'show:' box read only the piece ON FILE; a rating scanned on THIS call is shown too.
+- G3 INVERTER: a tag line whose label / printed words hold Settings 'Scan inverter words' (mrc, max rated current, maximum rated current) never takes the LRA
+  column. With an MRC column on the sheet (Fields f:compressor Save to 'Equipment.RLA, LRA, MRC', Equipment column MRC, f:compInrush 'show: Equipment.LRA, MRC')
+  it is saved as MRC and the Inrush box says 'inverter: no LRA (MRC 35.0)' (Labels spec.inverter). Without the column the line has no box.
+- F: Settings 'Library never fills' (start: heat kit): what was installed in THIS unit never comes from a library row. Capacity (tons), the HEAT PACKAGE
+  sticker and the thermostat are sheet rows (tested); the thermostat is two visit Fields: a Thermostat PIECE would need a 4th Equipment slot (not built).
+- B: already so since 0.95.1 (tag photo against screenshot, another value = both unticked 'two values: pick one'); now a test guards it.
+- CODE-ONLY: 'MRC' in the Equipment tab's known columns list (the page checks Save to against that list).
+- Tests: test-proof-safety2.js G1-G3, B1, F1.
+
 ## 1.40.0: SCAN SAFETY, stage 1 (Smart PMI Prompts no. 374 A, C, D, E; Danny's field test 2026-12-21), released 2026-12-21
 - WHY: a Carrier FE5 air handler's model was read FE6BNBD60 (the product no. FE5BNBD60L00EAAA was right); the library's look-alike row FE4BNBD60 (the older
   R-410A unit) then offered 410A / MCA; the maker line CAC/BDP was offered in place of the brand Carrier; the Mfg date showed Aug 2026 for a tag AUG 2025.
