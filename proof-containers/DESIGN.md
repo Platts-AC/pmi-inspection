@@ -395,6 +395,25 @@
 - Test sheet: Settings rows 10-14; Structure 'Widths like' (Contact 1-6 = Job details 7, the same widths), Line Tools 7 (Placeholder lightness - / +); Fields 'Fit text' yes on Customer Name, Address. Fixture tools/convert-to-0510.js, S51.
 - Tests: r67 (G1, G3, G2, H1, I1, J1, K1, K2, P1 x2, UPG; fails on 0.50.0: 9 of 10, G2 passes there as there is no gear at all).
 
+## 1.40.0: SCAN SAFETY, stage 1 (Smart PMI Prompts no. 374 A, C, D, E; Danny's field test 2026-12-21), released 2026-12-21
+- WHY: a Carrier FE5 air handler's model was read FE6BNBD60 (the product no. FE5BNBD60L00EAAA was right); the library's look-alike row FE4BNBD60 (the older
+  R-410A unit) then offered 410A / MCA; the maker line CAC/BDP was offered in place of the brand Carrier; the Mfg date showed Aug 2026 for a tag AUG 2025.
+- A. MODEL vs PRODUCT NO.: when the model and the start of the product no. are a misread apart (the 1.38.0 rule, Settings 'Scan model check differences'), the
+  Model row shows 'two values: pick one' with BOTH as taps (the read model, the product no.'s start), unticked. A tap puts it in and settles the product no. too.
+  The library now looks up both candidates: one that IS a library row is used ('check the model first', unticked).
+- C. NEAR MATCH ONLY IN THE SAME FAMILY: the library row's 'Model family' cell (Danny), or the first N characters of its model when blank (Settings 'Library
+  family characters', 6). Another family = ONE note 'near match <model>: different family, nothing offered', no values. A same-family near row never offers
+  Settings 'Library near match never offers' (refrigerant, fla, rla, lra, mca, mocp, fuse, breaker, volt, phase, charge).
+- D. MFG DATE: every printed form tested (AUG 2025, 08/25, 8-2025, 2025-08, AUG 25 ...) gives Aug 2025: the 'Aug 2026' could NOT be reproduced from the date
+  code. The one path that gives it: the serial read 3126F12241 (the same 5 -> 6 misread as the model) and the date taken from the serial. Now the printed date
+  against the serial's date = 'two values: pick one (tag / serial)', both as taps, unticked.
+- E. BRAND ALIASES: Settings 'Brand aliases' ('CAC/BDP=Carrier; Carrier Corporation=Carrier'; no code list). An alias of the brand on file = the same brand,
+  never 'Replaces'; a tag's or a library row's alias fills as the brand's own name; also used by the serial-date brand match.
+- FIX of 1.39.0: the label of the library look-alike check ('check: library has <model>') never showed: its key was the same as the 1.22.0 'near match' label.
+  It is now scan.plaus.libalt.
+- CODE-ONLY: 'the start of the product no., as long as the model' (A).
+- Tests: test-proof-safety1.js A1, A2, C1, C2, D1, E1.
+
 ## 1.39.1: a breaker (or fuse) filled from the tag's ONE printed value comes in UNTICKED (Smart PMI Prompts no. 373), released 2026-12-19
 - Round2 (no. 371): Max breaker was the most common wrong-and-ticked box (12 of 52), mostly the 1.38.0 rule 'one fuse value fills both'.
 - Settings 'Tag one fuse value fills both' = yes / no / unticked. NEW value unticked: the box the tag labelled keeps its tick, the copied box comes in
